@@ -94,6 +94,7 @@ def evaluate_engine2_supply(
     extra_timber_m3: float = 0.0,
 ) -> tuple[Engine2Report, GateResult]:
     """Evaluate coupled upstream quarry, barge, consumables, labor, and fauna closure (Gate G7)."""
+    ec = primitives.engine  # uncited engine judgement constants (evidence/engine-constants.yaml)
     da = plan.disputed_assumptions
     profile = labor_regime_factors(da.labor_regime)
     work_days_yr = da.working_days_per_year
@@ -144,8 +145,8 @@ def evaluate_engine2_supply(
     # 2. Local Quarry Linear Working-Face Concurrency (consistent 1.55x 2nd-shift multiplier)
     local_q = next((q for q in site.quarries if q.transport_mode == "overland"), None)
     base_face_m = local_q.max_working_face_m if local_q else 900.0
-    eff_face_m = base_face_m * (1.0 + 0.55 * (da.quarry_active_benches - 1))
-    max_face_quarrymen_per_shift = int(eff_face_m * 1.05)
+    eff_face_m = base_face_m * (1.0 + ec.extra_bench_face_gain.central * (da.quarry_active_benches - 1))
+    max_face_quarrymen_per_shift = int(eff_face_m * ec.quarrymen_per_m_face.central)
     workforce_quarry_cap = max(100, int(da.peak_workforce * 0.30))
     # Total daily quarryman headcount across shifts (2nd shift adds real people!)
     active_quarrymen_per_shift = min(max_face_quarrymen_per_shift, workforce_quarry_cap // shifts)
@@ -257,7 +258,7 @@ def evaluate_engine2_supply(
         eff_bulk_pre_stall
         + engine1_granite_years
         + granite_stall_years
-        + 0.65 * engine1_temp_finish_years
+        + ec.temp_finish_serial_frac.central * engine1_temp_finish_years
         + engine1_transition_years
         + extra_schedule_delay_years
     )
@@ -371,8 +372,18 @@ def evaluate_engine2_supply(
     q_rise_m = max(0.0, local_q_s.elevation_below_base_m if local_q_s else 15.0)
     daily_q_work_j = daily_q_vol * rho_core * 9.81 * (q_rise_m + 0.18 * q_dist_m)
     p_hum_q_w = primitives.human_sustained_power_w.pick(corner) * profile.power_multiplier
-    shift_net_s_q = da.effective_shift_hours * 3600.0 * (0.85 if da.shifts_per_day == 1 else 0.82)
-    energy_q_haulers = int(math.ceil((1.7 * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5)))
+    shift_net_s_q = (
+        da.effective_shift_hours
+        * 3600.0
+        * (
+            ec.shift_productive_frac_1shift.central
+            if da.shifts_per_day == 1
+            else ec.shift_productive_frac_2shift.central
+        )
+    )
+    energy_q_haulers = int(
+        math.ceil((ec.quarry_haul_overhead.central * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5))
+    )
     quarry_haul_workers = max(int(math.ceil(daily_q_vol * 0.45)), energy_q_haulers)
     # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
     earthworks_worker_days = (
@@ -440,7 +451,7 @@ def evaluate_engine2_supply(
 
     # v3.2: Realistic on-site camp & auxiliary trades support (0.28 covers bakers, brewers, mortar-mixers/
     # porters, track/sledge carpenters, tool-runners & camp logistics — still excludes agricultural hinterland!)
-    support_ratio = 0.28 + profile.guard_overseer_fraction
+    support_ratio = ec.camp_support_ratio.central + profile.guard_overseer_fraction
     support_and_guards = int(math.ceil(direct_workers * support_ratio))
     total_support = support_and_guards + animal_support_workers + water_carrier_workers + rope_maker_workers
     peak_headcount_required = direct_workers + total_support

@@ -11,7 +11,8 @@ Skipped literals: exact 0 and +/-1 (identities and guards), ``round()`` digit ar
 subscript indices. Integer literals are moved by at least 1 (floor/ceil) so that small counts
 still change.
 
-The source files on disk are never modified.
+Since v4.0 commit A most contested constants live in evidence/engine-constants.yaml; each field there is
+perturbed through PrimitiveSet.engine. The source files on disk are never modified.
 
 A second mode (``--joint N``) draws every literal group in ``CONTESTED`` simultaneously and
 independently from a uniform ``[1 - spread, 1 + spread]`` multiplier (default +/-25%) for ``N``
@@ -72,111 +73,47 @@ IDENTITIES: list[tuple[str, float]] = [
 ]
 
 # Unsourced engine constants that flip at least one Khufu verdict (or move headcount/duration materially)
-# at +/-25% in Simulator v3.2, grouped so that one physical parameter written on several lines moves
-# together. Each entry: (group name, [(module, exact stripped line, literal value), ...]).
+# at +/-25% in Simulator v3.2, grouped so that one physical parameter moves as one unit.
+# Since v4.0 commit A all but the five ramp headways live in evidence/engine-constants.yaml; a member
+# (ENGINE, field, None) perturbs that field everywhere the engine reads it. A member
+# (module, exact stripped line, literal value) perturbs a literal still hardcoded in the engine.
+# Group names and order are kept from v3.2 so the seeded joint draws stay comparable.
 # See docs/contested-constants.md for the argument and the sourcing each one still needs.
-CONTESTED: list[tuple[str, list[tuple[str, str, float]]]] = [
-    ("rope_diameter_cap_m", [(G, "if not has_hardened_tech and mp.rope_diameter_m > 0.11:", 0.11)]),
-    ("rope_derate_splice", [(G, "k_splice = 0.80", 0.80)]),
-    ("rope_derate_bend", [(G, 'k_bend = 0.78 if redirection != "none" else 0.95', 0.78)]),
-    ("rope_derate_wear", [(G, "k_wear = 0.84", 0.84)]),
-    ("summit_cap_height_frac", [(G, "is_summit_cap = c_bot_z >= 0.80 * site.original_height_m", 0.80)]),
-    ("summit_min_step_w_m", [(G, "elif min_step_w < 0.35:", 0.35)]),
-    ("haulers_per_m_lane", [(G, "max_team_in_lane = max(8, int((phase.lane_width_m / 1.0) * 28))", 28)]),
-    (
-        "hatnub_max_grade",
-        [
-            (
-                G,
-                "if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP and m_grade > 0.25 and not has_hardened_tech:",
-                0.25,
-            ),
-            (
-                G,
-                "if phase.edge_type == EdgeType.HATNUB_RAMP and grade > 0.25 and not has_hardened_tech:",
-                0.25,
-            ),
-        ],
-    ),
-    (
-        "ier_check_height_frac",
-        [(G, "else min(phase.course_end - 1, max(0, int(len(site.courses) * 0.88) - 1))", 0.88)],
-    ),
-    ("ier_min_vert_pitch_m", [(G, "if vert_pitch < 2.5:", 2.5)]),
-    ("meg_file_spacing_m", [(G, "int(mp.corridor_width_m / 0.85),", 0.85)]),
-    (
-        "meg_haulers_per_file",
-        [(G, "max_meg_haulers = min(plan.disputed_assumptions.peak_workforce, max(10, n_files * 38))", 38)],
-    ),
-    ("sheave_min_width_m", [(G, "else max(2.2 * mp.rope_diameter_m, 0.18)", 0.18)]),
-    ("gallery_sheave_width_frac", [(G, "avail_sheave_w = eff_corridor_w * 0.85", 0.85)]),
-    (
-        "shift_heat_factor_1shift",
-        [
-            (G, "shift_heat_factor = 0.85 if shifts_day == 1 else 0.82", 0.85),
-            (
-                S,
-                "shift_net_s_q = da.effective_shift_hours * 3600.0 * (0.85 if da.shifts_per_day == 1 else 0.82)",
-                0.85,
-            ),
-        ],
-    ),
-    (
-        "shift_heat_factor_2shift",
-        [
-            (G, "shift_heat_factor = 0.85 if shifts_day == 1 else 0.82", 0.82),
-            (
-                S,
-                "shift_net_s_q = da.effective_shift_hours * 3600.0 * (0.85 if da.shifts_per_day == 1 else 0.82)",
-                0.82,
-            ),
-        ],
-    ),
-    ("two_shift_daily_mult", [(G, "daily_shift_mult = 1.0 if shifts_day == 1 else 1.35", 1.35)]),
+ENGINE = "evidence/engine-constants.yaml"
+INTEGER_ENGINE_FIELDS = {"bulk_haulers_per_m_lane", "megalith_haulers_per_file"}
+CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
+    ("rope_diameter_cap_m", [(ENGINE, "rope_diameter_cap_m", None)]),
+    ("rope_derate_splice", [(ENGINE, "rope_splice_efficiency", None)]),
+    ("rope_derate_bend", [(ENGINE, "rope_bend_efficiency_redirected", None)]),
+    ("rope_derate_wear", [(ENGINE, "rope_wear_efficiency", None)]),
+    ("summit_cap_height_frac", [(ENGINE, "summit_cap_height_frac", None)]),
+    ("summit_min_step_w_m", [(ENGINE, "summit_min_step_width_m", None)]),
+    ("haulers_per_m_lane", [(ENGINE, "bulk_haulers_per_m_lane", None)]),
+    ("hatnub_max_grade", [(ENGINE, "hatnub_max_grade", None)]),
+    ("ier_check_height_frac", [(ENGINE, "upper_check_height_frac", None)]),
+    ("ier_min_vert_pitch_m", [(ENGINE, "ier_min_vertical_pitch_m", None)]),
+    ("meg_file_spacing_m", [(ENGINE, "hauler_file_pitch_m", None)]),
+    ("meg_haulers_per_file", [(ENGINE, "megalith_haulers_per_file", None)]),
+    ("sheave_min_width_m", [(ENGINE, "sheave_min_pitch_m", None)]),
+    ("gallery_sheave_width_frac", [(ENGINE, "gallery_sheave_width_frac", None)]),
+    ("shift_heat_factor_1shift", [(ENGINE, "shift_productive_frac_1shift", None)]),
+    ("shift_heat_factor_2shift", [(ENGINE, "shift_productive_frac_2shift", None)]),
+    ("two_shift_daily_mult", [(ENGINE, "two_shift_daily_multiplier", None)]),
     ("headway_straight_s", [(G, "headway_s = 180.0", 180.0)]),
     ("headway_spiral_s", [(G, "headway_s = 210.0", 210.0)]),
     ("headway_ier_s", [(G, "headway_s = 280.0", 280.0)]),
     ("headway_zigzag_s", [(G, "headway_s = 360.0", 360.0)]),
     ("headway_internal_s", [(G, "headway_s = 420.0", 420.0)]),
-    ("pace_ref_mu", [(G, "ref_drag = math.sin(theta) + 0.18 * math.cos(theta)", 0.18)]),
-    ("earthwork_m3_day_loose", [(G, "earthwork_rate_loose = 1200.0 * labor_prof.power_multiplier", 1200.0)]),
-    (
-        "earthwork_m3_day_masonry",
-        [(G, "earthwork_rate_masonry = 600.0 * labor_prof.power_multiplier", 600.0)],
-    ),
-    (
-        "lever_stack_workforce_frac",
-        [
-            (
-                G,
-                "avail_stack_tmp = max(20, int(plan.disputed_assumptions.peak_workforce * 0.55) // shifts_day)",
-                0.55,
-            )
-        ],
-    ),
-    (
-        "temp_finish_serial_frac",
-        [
-            (G, "total_years = bulk_years + granite_years + 0.65 * temp_fin_years + transition_years", 0.65),
-            (S, "+ 0.65 * engine1_temp_finish_years", 0.65),
-        ],
-    ),
-    ("quarrymen_per_m_face", [(S, "max_face_quarrymen_per_shift = int(eff_face_m * 1.05)", 1.05)]),
-    (
-        "extra_bench_face_gain",
-        [(S, "eff_face_m = base_face_m * (1.0 + 0.55 * (da.quarry_active_benches - 1))", 0.55)],
-    ),
-    ("camp_support_ratio", [(S, "support_ratio = 0.28 + profile.guard_overseer_fraction", 0.28)]),
-    (
-        "quarry_haul_overhead",
-        [
-            (
-                S,
-                "energy_q_haulers = int(math.ceil((1.7 * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5)))",
-                1.7,
-            )
-        ],
-    ),
+    ("pace_ref_mu", [(ENGINE, "pace_reference_mu_k", None)]),
+    ("earthwork_m3_day_loose", [(ENGINE, "earthwork_loose_m3_per_day", None)]),
+    ("earthwork_m3_day_masonry", [(ENGINE, "earthwork_masonry_m3_per_day", None)]),
+    ("lever_stack_workforce_frac", [(ENGINE, "stack_workforce_frac", None)]),
+    ("temp_finish_serial_frac", [(ENGINE, "temp_finish_serial_frac", None)]),
+    ("quarrymen_per_m_face", [(ENGINE, "quarrymen_per_m_face", None)]),
+    ("extra_bench_face_gain", [(ENGINE, "extra_bench_face_gain", None)]),
+    ("camp_support_ratio", [(ENGINE, "camp_support_ratio", None)]),
+    ("quarry_haul_overhead", [(ENGINE, "quarry_haul_overhead", None)]),
+    ("rope_bend_straight", [(ENGINE, "rope_bend_efficiency_straight", None)]),  # added at v4.0 commit A
 ]
 
 # Worker globals (populated before fork).
@@ -224,6 +161,40 @@ def _collect_literals(mod_name: str, src: bytes) -> list[dict[str, Any]]:
     return out
 
 
+def _engine_literals(prims: Any) -> list[dict[str, Any]]:
+    """One pseudo-literal per field of evidence/engine-constants.yaml (perturbed via PrimitiveSet.engine)."""
+    out = []
+    for field in type(prims.engine).model_fields:
+        c = getattr(prims.engine, field).central
+        out.append(
+            {
+                "module": ENGINE,
+                "line": 0,
+                "col": 0,
+                "end_col": 0,
+                "value": int(c) if field in INTEGER_ENGINE_FIELDS else c,
+                "code": field,
+                "cited_nearby": getattr(prims.engine, field).source_id != "unsourced_engine_judgement_v3",
+                "identity": False,
+            }
+        )
+    return out
+
+
+def _engine_prims(updates: dict[str, float]) -> Any:
+    """Copy of the loaded PrimitiveSet with some engine-constant centrals replaced."""
+    if not updates:
+        return _PRIMS
+    eng = _PRIMS.engine
+    new_fields = {}
+    for field, v in updates.items():
+        bv = getattr(eng, field)
+        new_fields[field] = bv.model_copy(
+            update={"central": float(v), "low": min(bv.low, v), "high": max(bv.high, v)}
+        )
+    return _PRIMS.model_copy(update={"engine": eng.model_copy(update=new_fields)})
+
+
 def _scaled(value: int | float, factor: float) -> int | float:
     if isinstance(value, int):
         new = math.floor(value * factor) if factor < 1 else math.ceil(value * factor)
@@ -256,10 +227,10 @@ def _resolve_groups() -> list[tuple[str, list[int]]]:
             hits = [
                 i
                 for i, lit in enumerate(_LITERALS)
-                if lit["module"] == mod and lit["code"] == code and lit["value"] == value
+                if lit["module"] == mod and lit["code"] == code and (value is None or lit["value"] == value)
             ]
             if not hits:
-                raise SystemExit(f"CONTESTED group {name!r}: no literal {value!r} on line {code!r} in {mod}")
+                raise SystemExit(f"CONTESTED group {name!r}: no literal {value!r} / field {code!r} in {mod}")
             idxs.extend(hits)
         groups.append((name, idxs))
     return groups
@@ -278,11 +249,12 @@ def _run_joint(job: tuple[int, int, float]) -> tuple[int, dict[str, float], dict
             v = lit["value"]
             nv: int | float = max(1, round(v * mults[name])) if isinstance(v, int) else v * mults[name]
             per_mod.setdefault(lit["module"], []).append((lit, nv))
+    engine_edits = {lit["code"]: nv for lit, nv in per_mod.pop(ENGINE, [])}
     undo: list[tuple[types.ModuleType, str, Any]] = []
     try:
         for mod, edits in per_mod.items():
             undo += _swap_in(mod, _multi_mutated_source(_SOURCES[mod], edits))
-        return draw, mults, _evaluate_all()
+        return draw, mults, _evaluate_all(_engine_prims(engine_edits))
     finally:
         for m, attr, val in reversed(undo):
             setattr(m, attr, val)
@@ -313,11 +285,11 @@ def _swap_in(mod_name: str, new_src: bytes) -> list[tuple[types.ModuleType, str,
     return undo
 
 
-def _evaluate_all() -> dict[str, dict[str, Any]]:
+def _evaluate_all(prims: Any = None) -> dict[str, dict[str, Any]]:
     res = {}
     for pid, site, plan in _PLANS:
         try:
-            r = evaluate_plan(site, _PRIMS, plan, SimulatorConfig(supply_mode="coupled"))
+            r = evaluate_plan(site, prims or _PRIMS, plan, SimulatorConfig(supply_mode="coupled"))
             res[pid] = {
                 "verdict": str(r.overall_physics_verdict),
                 "years": float(r.estimated_years_total),
@@ -339,6 +311,8 @@ def _evaluate_all() -> dict[str, dict[str, Any]]:
 def _run_mutation(job: tuple[int, dict[str, Any], float]) -> tuple[int, float, dict[str, Any]]:
     idx, lit, factor = job
     new_val = _scaled(lit["value"], factor)
+    if lit["module"] == ENGINE:
+        return idx, factor, _evaluate_all(_engine_prims({lit["code"]: new_val}))
     src = _mutated_source(_SOURCES[lit["module"]], lit, new_val)
     undo = _swap_in(lit["module"], src)
     try:
@@ -405,6 +379,7 @@ def main() -> None:
         _FILES[mod_name] = path
         _SOURCES[mod_name] = Path(path).read_bytes()
         literals.extend(_collect_literals(mod_name, _SOURCES[mod_name]))
+    literals.extend(_engine_literals(_PRIMS))
 
     baseline = _evaluate_all()
     if args.joint:
@@ -545,6 +520,12 @@ def _joint(args: argparse.Namespace, baseline: dict[str, Any]) -> None:
     print(f"wrote {out.with_suffix('.json')} and {out.with_suffix('.md')}")
 
 
+def _loc(r: dict[str, Any]) -> str:
+    if r["module"] == ENGINE:
+        return f"engine-constants.yaml:{r['code']}"
+    return f"{r['module'].split('.')[-1]}.py:{r['line']}"
+
+
 def _write_markdown(
     path: Path, args: argparse.Namespace, baseline: dict[str, Any], rows: list[dict[str, Any]]
 ) -> None:
@@ -557,7 +538,7 @@ def _write_markdown(
         "",
         "Generated by `uv run python scripts/constant_sensitivity_audit.py "
         f"--factors {' '.join(f'{f:g}' for f in args.factors)}`. One literal at a time is scaled {fac} in "
-        f"`{'`, `'.join(args.modules)}`; all {len(baseline)} `{args.site}` plans are re-evaluated "
+        f"`{'`, `'.join(args.modules)}` and each field of `{ENGINE}`; all {len(baseline)} `{args.site}` plans are re-evaluated "
         "(coupled supply, no Micro-DES, no shocks, G8 off). A *flip* is a change between "
         "PASS/MARGINAL and HARD_FAIL (or an exception).",
         "",
@@ -597,7 +578,7 @@ def _write_markdown(
         if len(code) > 110:
             code = code[:107] + "..."
         L.append(
-            f"| {i} | `{r['module'].split('.')[-1]}.py:{r['line']}` | {r['value']} | "
+            f"| {i} | `{_loc(r)}` | {r['value']} | "
             f"{'identity' if r['identity'] else 'parameter'} | "
             f"{'yes' if r['cited_nearby'] else '**no**'} | {r['n_flips']} | {r['max_abs_delta_years']:.2f} | "
             f"{r['max_rel_delta_headcount'] * 100:.0f}% | {'<br>'.join(flips)} | `{code}` |"

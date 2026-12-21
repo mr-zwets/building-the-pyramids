@@ -350,7 +350,8 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
     rng = random.Random(seed)
 
     # Pre-sample 200 correlated T3 PrimitiveSets + monolith mass multipliers (low=0.75, central=1.0, high=1.20)
-    field_names = list(PrimitiveSet.model_fields.keys())
+    # Uncited engine constants (nested `engine` set) are not part of this T3 primitive draw.
+    field_names = [f for f in PrimitiveSet.model_fields if f != "engine"]
     sampled_worlds: list[tuple[PrimitiveSet, float]] = []
     for _ in range(n_draws):
         kwargs: dict[str, BoundedValue] = {}
@@ -368,7 +369,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
                 val = rng.triangular(bv.low, bv.high, bv.central)
             kwargs[fname] = bv.model_copy(update={"central": val})
         meg_mass_scale = rng.triangular(0.75, 1.20, 1.00)
-        sampled_worlds.append((PrimitiveSet(**kwargs), meg_mass_scale))
+        sampled_worlds.append((PrimitiveSet(**kwargs, engine=base_prims.engine), meg_mass_scale))
 
     raw_plans: list[tuple[str, ConstructionPlan]] = [
         ("04b-houdin-as-submitted", load_plan(root / "plans/baselines/04b-houdin-steelman-2shift.yaml")),

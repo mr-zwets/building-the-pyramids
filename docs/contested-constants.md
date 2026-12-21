@@ -268,7 +268,13 @@ or `supply.py` and belong in `evidence/sites/giza-khufu/site.yaml`:
 The engine files currently carry uncommitted `v3.3` edits from another agent, so this audit changes
 no engine code. In order of priority:
 
-1. **Move every `CONTESTED` group into `evidence/primitives.yaml`** with `low / central / high`,
+1. **[Done, v4.0 commit A: 26 groups (27 fields) now live in `evidence/engine-constants.yaml`,
+   loaded as `PrimitiveSet.engine`; every `central` equals the former literal and all 198
+   plan × corner × supply-mode evaluations, every gate margin and message, and the phase 4/5/6 and
+   experiment reports reproduce exactly. They sit in a separate file from `primitives.yaml` so that
+   cited primitives and uncited engine judgement stay distinguishable. Ranges are still the
+   placeholder `±25%` band. The five ramp headways stay hardcoded until Item #4 replaces them.]**
+   Originally: **Move every `CONTESTED` group into `evidence/primitives.yaml`** with `low / central / high`,
    `source_id`, `tier`, and `adverse_direction`. Keep the current value as `central` and mark it
    `[verify in E3]` until a source is found. The existing 3×3 T3 survival and shadow-price machinery
    then covers these constants automatically.

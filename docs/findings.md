@@ -628,3 +628,26 @@ the latter only. (3) The un-tuned Rosell Roig timeline agreement in
 `docs/external-validation-and-citations.md` restates the hardcoded IER headway; IER grade does not
 affect throughput. (4) `docs/methodology.md` rule 5 (treat surprising Wildcard passes as bugs) was
 made symmetric and a rule 6 (symmetric auditing) added.
+
+## 2026-12-21 — v4.0 Commit A: Contested Constants Moved to `evidence/engine-constants.yaml` (No Behaviour Change)
+
+- **Change:** 27 uncited engine constants (26 audit groups + the unredirected rope bend factor)
+  moved from literals in `gates.py` / `supply.py` into `evidence/engine-constants.yaml`
+  (`PrimitiveSet.engine`, tier `T4`, `source_id: unsourced_engine_judgement_v3`, placeholder `±25%`
+  bands). Engine code reads `.central`. Where one physical parameter was written on several lines,
+  all of them now read the same field (rope-diameter cap: bulk + megalith; hauler file pitch: 3
+  sites; upper check-course fraction: IER + flank deck; stacking workforce fraction: 2 sites;
+  sheave minimum pitch: bulk + megalith). The five ramp headways remain literals until Item #4.
+- **Verification:** all 198 `plans/**` × {central, pessimistic, optimistic} × {infinite_base,
+  coupled} evaluations identical (verdict, years, headcount, every gate status, margin and violation
+  text); `pyramids phase4/phase5/phase6` and `scripts/run_novel_insight_experiments.py` outputs
+  identical apart from runtime fields; joint `±25%` pass fractions identical for all 30 Khufu plans;
+  one-at-a-time effects of single-site constants identical.
+- **Pre-existing drift found while verifying (not caused by this change):** regenerating
+  `reports/novel-insights-experiments.json` from the committed `cadedb2`/`77f10c6` code already gives
+  Exp 4 passing cells Sacsayhuamán `40/56` (committed report and key-insights Finding 3: `47/56`),
+  Puma Punku `38/56` (`44/56`), Giza 200 t temples `4/56` (`8/56`), and Sacsayhuamán minimum passing
+  width `16 m` (`12 m`); Phase 4 pessimistic-corner shadow price `+4.4 yr` (`+3.9`). The committed
+  reports predate a v3.3 engine change; Finding 3 needs refreshing.
+- **Reproduce:** `uv run pytest -q`; `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
+

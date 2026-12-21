@@ -80,6 +80,7 @@ def load_site(site_id: str = "giza-khufu", base_dir: Path | None = None) -> Site
 def load_primitives(base_dir: Path | None = None) -> PrimitiveSet:
     root = base_dir or repo_root()
     data = load_yaml(root / "evidence" / "primitives.yaml")
+    data["engine"] = load_yaml(root / "evidence" / "engine-constants.yaml")
     return PrimitiveSet.model_validate(data)
 
 

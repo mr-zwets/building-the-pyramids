@@ -1,0 +1,334 @@
+# Engine judgement constants (Simulator v4.0 migration, commit A).
+#
+# These values were hardcoded literals in gates.py / supply.py through v3.3.1. None has a published
+# source; each `central` is the former literal, unchanged. `low` / `high` are a placeholder +/-25%
+# band (clipped to physical limits), the same band used by scripts/constant_sensitivity_audit.py,
+# NOT an elicited or sourced range. Replace them with sourced ranges as evidence arrives
+# [verify in E3]; see docs/contested-constants.md and docs/human-engineer-review-sheet.md.
+#
+# Kept apart from evidence/primitives.yaml on purpose: that file holds cited physical primitives,
+# this one holds uncited engineering judgement.
+
+rope_diameter_cap_m:
+  low: 0.0825
+  central: 0.11
+  high: 0.1375
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Max plant-fibre rope diameter without hardened tech (bulk + megalith G4). Placeholder +/-25% band; [verify in E3].
+
+rope_splice_efficiency:
+  low: 0.6
+  central: 0.8
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Eye-splice / knot efficiency in rope derating (G4). Placeholder +/-25% band; [verify in E3].
+
+rope_bend_efficiency_redirected:
+  low: 0.585
+  central: 0.78
+  high: 0.975
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Bend-over-sheave/beam fatigue factor when rope is redirected (G4). Placeholder +/-25% band; [verify in E3].
+
+rope_bend_efficiency_straight:
+  low: 0.7125
+  central: 0.95
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Bend factor for unredirected rope (G4). Placeholder +/-25% band; [verify in E3].
+
+rope_wear_efficiency:
+  low: 0.63
+  central: 0.84
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Dust/UV in-service wear factor in rope derating (G4). Placeholder +/-25% band; [verify in E3].
+
+summit_cap_height_frac:
+  low: 0.6
+  central: 0.8
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Height fraction above which LEVER_TIER uses the summit step floor instead of the full tread check (G2, rule R11; added v3.2). Placeholder +/-25% band; [verify in E3].
+
+summit_min_step_width_m:
+  low: 0.2625
+  central: 0.35
+  high: 0.4375
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Minimum summit step width for lever staging (G2, rule R11; added v3.2). Placeholder +/-25% band; [verify in E3].
+
+bulk_haulers_per_m_lane:
+  low: 21.0
+  central: 28.0
+  high: 35.0
+  unit: "1/m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Bulk-block hauling team cap per metre of lane width (G5). Integer-valued. Inconsistent with megalith packing (hauler_file_pitch_m x megalith_haulers_per_file ~ 44.7 /m). Placeholder +/-25% band; [verify in E3].
+
+hatnub_max_grade:
+  low: 0.1875
+  central: 0.25
+  high: 0.3125
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Grade cap for HATNUB_RAMP bulk phases and megalith lifts without hardened tech (G5). Published Hatnub ramp slope is reported as >= 20% (docs/external-validation-and-citations.md); 0.25 is not that number. Placeholder +/-25% band; [verify in E3].
+
+upper_check_height_frac:
+  low: 0.66
+  central: 0.88
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Course (as fraction of course count) at which IER clearance and flank-deck crowding are checked instead of every course (G2/G5). Modelling shortcut flagged by Agent #1 whistleblower notes; should become a check over all courses. Placeholder +/-25% band; [verify in E3].
+
+ier_min_vertical_pitch_m:
+  low: 1.875
+  central: 2.5
+  high: 3.125
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Minimum vertical headroom between integrated-edge-ramp wraps (G2). Placeholder +/-25% band; [verify in E3].
+
+hauler_file_pitch_m:
+  low: 0.6375
+  central: 0.85
+  high: 1.0625
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Lateral spacing of parallel hauler files (flank deck and megalith G5). Placeholder +/-25% band; [verify in E3].
+
+megalith_haulers_per_file:
+  low: 28.5
+  central: 38.0
+  high: 47.5
+  unit: "1"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Max haulers per file on a megalith rope (G5). Integer-valued. Placeholder +/-25% band; [verify in E3].
+
+sheave_min_pitch_m:
+  low: 0.135
+  central: 0.18
+  high: 0.225
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Floor on per-rope sheave pitch without hardened tech (bulk + megalith G4). Placeholder +/-25% band; [verify in E3].
+
+gallery_sheave_width_frac:
+  low: 0.6375
+  central: 0.85
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Usable fraction of corridor / Grand Gallery width for sheave banks (G4). Placeholder +/-25% band; [verify in E3].
+
+shift_productive_frac_1shift:
+  low: 0.6375
+  central: 0.85
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Productive fraction of a single daylight shift (heat, transit) in G6 and quarry haul billing (G7). Placeholder +/-25% band; [verify in E3].
+
+shift_productive_frac_2shift:
+  low: 0.615
+  central: 0.82
+  high: 1.0
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Productive fraction per shift when running two shifts (G6, G7). Placeholder +/-25% band; [verify in E3].
+
+two_shift_daily_multiplier:
+  low: 1.0125
+  central: 1.35
+  high: 1.6875
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Daily output multiplier for two shifts vs one (G6). Was 1.55 before v3.2. Placeholder +/-25% band; [verify in E3].
+
+pace_reference_mu_k:
+  low: 0.135
+  central: 0.18
+  high: 0.225
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Reference friction for scaling ramp headway with actual drag (G6). Placeholder +/-25% band; [verify in E3].
+
+earthwork_loose_m3_per_day:
+  low: 900.0
+  central: 1200.0
+  high: 1500.0
+  unit: "m3/day"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Site-wide loose-fill temp-works rate, not scaled by crew size (G6). Largest single duration lever found. Should become per-worker productivity x crew. Placeholder +/-25% band; [verify in E3].
+
+earthwork_masonry_m3_per_day:
+  low: 450.0
+  central: 600.0
+  high: 750.0
+  unit: "m3/day"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Site-wide retaining-masonry temp-works rate, not scaled by crew size (G6). Placeholder +/-25% band; [verify in E3].
+
+stack_workforce_frac:
+  low: 0.4125
+  central: 0.55
+  high: 0.6875
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Fraction of peak workforce available to stacking/lever crews (G6). Placeholder +/-25% band; [verify in E3].
+
+temp_finish_serial_frac:
+  low: 0.4875
+  central: 0.65
+  high: 0.8125
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Fraction of temp-works + finishing time on the critical path (G6, G7). Placeholder +/-25% band; [verify in E3].
+
+quarrymen_per_m_face:
+  low: 0.7875
+  central: 1.05
+  high: 1.3125
+  unit: "1/m"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Quarrymen per metre of active quarry face per shift (G7). Sets the quarry-bound vs lift-bound switch. Placeholder +/-25% band; [verify in E3].
+
+extra_bench_face_gain:
+  low: 0.4125
+  central: 0.55
+  high: 0.6875
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Effective face-length gain per additional quarry bench (G7). Placeholder +/-25% band; [verify in E3].
+
+camp_support_ratio:
+  low: 0.21
+  central: 0.28
+  high: 0.35
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    On-site camp/auxiliary support workers per direct worker (G7 headcount). Raised from 0.16 in v3.2; that change moved Strict W1a headcount across Lehner's 15,000 bound (calibrated, not validated). Placeholder +/-25% band; [verify in E3].
+
+quarry_haul_overhead:
+  low: 1.275
+  central: 1.7
+  high: 2.125
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v3"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Return-walk/rigging overhead on the work-energy quarry hauler bill (G7). Placeholder +/-25% band; [verify in E3].

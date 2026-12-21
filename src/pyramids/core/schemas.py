@@ -244,6 +244,44 @@ class SiteDossier(BaseModel):
         return s * s
 
 
+class EngineConstantSet(BaseModel):
+    """Uncited engine judgement constants migrated out of gates.py / supply.py (v4.0, commit A).
+
+    Loaded from evidence/engine-constants.yaml. Each `central` equals the former hardcoded literal;
+    `low` / `high` are placeholder bands, not sourced ranges (see docs/contested-constants.md).
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    rope_diameter_cap_m: BoundedValue
+    rope_splice_efficiency: BoundedValue
+    rope_bend_efficiency_redirected: BoundedValue
+    rope_bend_efficiency_straight: BoundedValue
+    rope_wear_efficiency: BoundedValue
+    summit_cap_height_frac: BoundedValue
+    summit_min_step_width_m: BoundedValue
+    bulk_haulers_per_m_lane: BoundedValue
+    hatnub_max_grade: BoundedValue
+    upper_check_height_frac: BoundedValue
+    ier_min_vertical_pitch_m: BoundedValue
+    hauler_file_pitch_m: BoundedValue
+    megalith_haulers_per_file: BoundedValue
+    sheave_min_pitch_m: BoundedValue
+    gallery_sheave_width_frac: BoundedValue
+    shift_productive_frac_1shift: BoundedValue
+    shift_productive_frac_2shift: BoundedValue
+    two_shift_daily_multiplier: BoundedValue
+    pace_reference_mu_k: BoundedValue
+    earthwork_loose_m3_per_day: BoundedValue
+    earthwork_masonry_m3_per_day: BoundedValue
+    stack_workforce_frac: BoundedValue
+    temp_finish_serial_frac: BoundedValue
+    quarrymen_per_m_face: BoundedValue
+    extra_bench_face_gain: BoundedValue
+    camp_support_ratio: BoundedValue
+    quarry_haul_overhead: BoundedValue
+
+
 class PrimitiveSet(BaseModel):
     """Cited [low, central, high] physical, material, and biological primitives (T3)."""
 
@@ -284,6 +322,7 @@ class PrimitiveSet(BaseModel):
     copper_loss_g_per_cm3_granite: BoundedValue
     dolerite_pound_granite_cm3_per_hr: BoundedValue
     limestone_quarry_m3_per_worker_day: BoundedValue
+    engine: EngineConstantSet  # uncited engine judgement constants (evidence/engine-constants.yaml)
 
 
 class DraftAnimalConfig(BaseModel):

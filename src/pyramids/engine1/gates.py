@@ -32,6 +32,7 @@ from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
     EdgeType,
+    EngineConstantSet,
     GateResult,
     GateStatus,
     LiftingPhase,
@@ -119,6 +120,7 @@ def _rope_derating_factor(
     n_ropes: int,
     redirection: str,
     has_hardened_tech: bool,
+    ec: EngineConstantSet,
 ) -> float:
     """Effective tensile capacity derating for Bronze-Age plant-fiber rigging.
 
@@ -127,9 +129,13 @@ def _rope_derating_factor(
     """
     if has_hardened_tech:
         return 0.85
-    k_splice = 0.80
-    k_bend = 0.78 if redirection != "none" else 0.95
-    k_wear = 0.84
+    k_splice = ec.rope_splice_efficiency.central
+    k_bend = (
+        ec.rope_bend_efficiency_redirected.central
+        if redirection != "none"
+        else ec.rope_bend_efficiency_straight.central
+    )
+    k_wear = ec.rope_wear_efficiency.central
     # Paired timber spreader bars reduce uneven sharing vs raw knots, capped at 1.75x
     k_uneven = min(1.75, 1.0 + 0.032 * max(0, n_ropes - 1))
     return (k_splice * k_bend * k_wear) / k_uneven
@@ -279,6 +285,7 @@ def evaluate_engine1_gates(
     bedrock_corner: Corner = "central",
 ) -> Engine1Metrics:
     """Run Gates G1-G6 across all courses and any site megaliths (Simulator v2)."""
+    ec = primitives.engine  # uncited engine judgement constants (evidence/engine-constants.yaml)
     g = primitives.gravity_m_s2.pick(corner)
     rho_core = site.core_density_kg_m3.pick(corner)
     rho_casing = site.casing_density_kg_m3.pick(corner)
@@ -579,7 +586,10 @@ def evaluate_engine1_gates(
             check_course_idx = (
                 phase.course_end - 1
                 if is_abutting_ramp
-                else min(phase.course_end - 1, max(0, int(len(site.courses) * 0.88) - 1))
+                else min(
+                    phase.course_end - 1,
+                    max(0, int(len(site.courses) * ec.upper_check_height_frac.central) - 1),
+                )
             )
             check_c = site.courses[check_course_idx]
             width_cap = check_c.side_length_m * 0.90
@@ -611,7 +621,7 @@ def evaluate_engine1_gates(
             elif phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
                 n_helices = max(1, len(phase.active_faces) * phase.parallel_tracks_per_face)
                 vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / n_helices
-                if vert_pitch < 2.5:
+                if vert_pitch < ec.ier_min_vertical_pitch_m.central:
                     g2_violations.append(
                         f"Phase '{phase.name}': recessed IER vertical pitch {vert_pitch:.2f} m "
                         f"at Course {check_c.course} < 2.50 m minimum headroom"
@@ -633,7 +643,7 @@ def evaluate_engine1_gates(
                 for c in range(phase.course_start, phase.course_end + 1)
             )
             c_bot_z = site.courses[phase.course_start - 1].z_bottom_m
-            is_summit_cap = c_bot_z >= 0.80 * site.original_height_m
+            is_summit_cap = c_bot_z >= ec.summit_cap_height_frac.central * site.original_height_m
             if not is_summit_cap:
                 max_blk_d = max(
                     (site.courses[c - 1].typical_block_mass_kg / rho_core) ** (1.0 / 3.0)
@@ -646,7 +656,7 @@ def evaluate_engine1_gates(
                         f"< {req_ledge_m:.2f} m required for {max_blk_d:.2f} m block + lever crew footing "
                         f"(unshored step-levering requires wide-stepped faces, not {site.slope_deg:.1f} deg slope)"
                     )
-            elif min_step_w < 0.35:
+            elif min_step_w < ec.summit_min_step_width_m.central:
                 g2_violations.append(
                     f"Phase '{phase.name}': upper course step width {min_step_w:.2f} m too narrow "
                     f"for summit lever staging"
@@ -1013,7 +1023,7 @@ def evaluate_engine1_gates(
         )
         cap_mult = _rope_capstan_multiplier(phase.rope_redirection, primitives, corner, wrap_rad)
         total_rope_tension_n = (hf.design_pull_n + rope_self_weight_n) * cap_mult
-        derate = _rope_derating_factor(phase.rope_count, phase.rope_redirection, has_hardened_tech)
+        derate = _rope_derating_factor(phase.rope_count, phase.rope_redirection, has_hardened_tech, ec)
         rope_fos = (rope_ult_pa * derate * rope_area_m2) / max(total_rope_tension_n, 1.0)
         if rope_fos < g4_min_fos:
             g4_min_fos = rope_fos
@@ -1064,11 +1074,11 @@ def evaluate_engine1_gates(
                     f"FoS={roll_fos_b:.2f})"
                 )
 
-        if not has_hardened_tech and phase.rope_diameter_m > 0.11:
-            g4_min_fos = min(g4_min_fos, 0.11 / phase.rope_diameter_m)
+        if not has_hardened_tech and phase.rope_diameter_m > ec.rope_diameter_cap_m.central:
+            g4_min_fos = min(g4_min_fos, ec.rope_diameter_cap_m.central / phase.rope_diameter_m)
             g4_violations.append(
                 f"Phase '{phase.name}': Bronze-Age plant-fiber rope diameter {phase.rope_diameter_m * 1e3:.0f} mm "
-                f"exceeds 110 mm practical handling & bend-radius limit"
+                f"exceeds {ec.rope_diameter_cap_m.central * 1e3:.0f} mm practical handling & bend-radius limit"
             )
         # v2.9 Whistleblower fix (Wildcard #9): enforce Bronze-Age MA <= 2.5x on bulk NOVEL_EDGE phases too!
         if (
@@ -1130,7 +1140,7 @@ def evaluate_engine1_gates(
             pitch_m = (
                 max(1.6 * phase.rope_diameter_m, 0.14)
                 if has_hardened_tech
-                else max(2.2 * phase.rope_diameter_m, 0.18)
+                else max(2.2 * phase.rope_diameter_m, ec.sheave_min_pitch_m.central)
             )
             req_sheave_w = math.ceil(phase.rope_count / 2.0) * pitch_m
             avail_sheave_w = phase.lane_width_m * 0.85
@@ -1325,11 +1335,11 @@ def evaluate_engine1_gates(
                     f"Megalith '{meg.id}': compound mechanical advantage MA={ma_factor:.1f}x > 2.5x "
                     f"requires hardened_alloy_mechanical tier (anachronistic multi-fall polyspaston in Bronze Age)"
                 )
-            if not has_hardened_tech and mp.rope_diameter_m > 0.11:
-                g4_min_fos = min(g4_min_fos, 0.11 / mp.rope_diameter_m)
+            if not has_hardened_tech and mp.rope_diameter_m > ec.rope_diameter_cap_m.central:
+                g4_min_fos = min(g4_min_fos, ec.rope_diameter_cap_m.central / mp.rope_diameter_m)
                 g4_violations.append(
                     f"Megalith '{meg.id}': Bronze-Age plant-fiber rope diameter {mp.rope_diameter_m * 1e3:.0f} mm "
-                    f"exceeds 110 mm practical handling & bend-radius limit"
+                    f"exceeds {ec.rope_diameter_cap_m.central * 1e3:.0f} mm practical handling & bend-radius limit"
                 )
             meg_d_mass_scale = (mp.rope_diameter_m / 0.055) ** 2
             meg_rope_work_km_blocks += (
@@ -1354,7 +1364,7 @@ def evaluate_engine1_gates(
             # Newton's 3rd Law: total parallel rope cross-section carries 100% of F_load regardless of MA!
             # (Capstan levers/tackles reduce operator force in G5, NEVER dividing total rope tension in G4.)
             m_tension_n = (m_hf.design_pull_n + meg_rope_wt_n) * meg_cap
-            meg_derate = _rope_derating_factor(mp.rope_count, mp.rope_redirection, has_hardened_tech)
+            meg_derate = _rope_derating_factor(mp.rope_count, mp.rope_redirection, has_hardened_tech, ec)
             m_rope_fos = (rope_ult_pa * meg_derate * meg_rope_area) / max(m_tension_n, 1.0)
             if m_rope_fos < meg_rope_fos:
                 meg_rope_fos = m_rope_fos
@@ -1377,7 +1387,7 @@ def evaluate_engine1_gates(
             pitch_m = (
                 max(1.6 * mp.rope_diameter_m, 0.14)
                 if has_hardened_tech
-                else max(2.2 * mp.rope_diameter_m, 0.18)
+                else max(2.2 * mp.rope_diameter_m, ec.sheave_min_pitch_m.central)
             )
             if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT and site.has_grand_gallery:
                 eff_corridor_w = min(mp.corridor_width_m, site.grand_gallery_width_m)
@@ -1386,7 +1396,7 @@ def evaluate_engine1_gates(
                 eff_corridor_w = mp.corridor_width_m
                 n_banks = 2
             req_sheave_w = math.ceil(mp.rope_count / n_banks) * pitch_m
-            avail_sheave_w = eff_corridor_w * 0.85
+            avail_sheave_w = eff_corridor_w * ec.gallery_sheave_width_frac.central
             if req_sheave_w > avail_sheave_w:
                 g4_min_fos = min(g4_min_fos, avail_sheave_w / max(req_sheave_w, 0.01))
                 g4_violations.append(
@@ -1554,9 +1564,14 @@ def evaluate_engine1_gates(
             if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
             else phase.grade_tan_theta
         )
-        if phase.edge_type == EdgeType.HATNUB_RAMP and grade > 0.25 and not has_hardened_tech:
+        if (
+            phase.edge_type == EdgeType.HATNUB_RAMP
+            and grade > ec.hatnub_max_grade.central
+            and not has_hardened_tech
+        ):
             g5_violations.append(
-                f"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds Khufu-attested 0.25 (14 deg) limit"
+                f"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds engine cap "
+                f"{ec.hatnub_max_grade.central:.2f} (hatnub_max_grade, unsourced)"
             )
         # v3.2: Loose cylindrical wooden rollers are statically unstable (sin(theta) > mu_r*cos(theta))
         # and cannot stay seated under stones on inclines > 10% (let alone 51.84 deg flanks!)
@@ -1670,7 +1685,10 @@ def evaluate_engine1_gates(
                     )
                 else:
                     req_flank_team = max(4, math.ceil(hf.steady_pull_n / f_hum_sus))
-                    chk_idx = min(phase.course_end - 1, max(0, int(len(site.courses) * 0.88) - 1))
+                    chk_idx = min(
+                        phase.course_end - 1,
+                        max(0, int(len(site.courses) * ec.upper_check_height_frac.central) - 1),
+                    )
                     chk_c = site.courses[chk_idx]
                     concurrent_deck_haulers = (
                         req_flank_team
@@ -1680,7 +1698,7 @@ def evaluate_engine1_gates(
                     )
                     max_deck_pullers = max(8, int(chk_c.area_m2 * 0.35))
                     # Rope train run length across deck (1.0 m rank pitch across lane_width_m files)
-                    files_lane = max(1, int(phase.lane_width_m / 0.85))
+                    files_lane = max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central))
                     train_len_m = math.ceil(req_flank_team / files_lane) * 1.1
                     deck_margin = min(
                         (max_deck_pullers - concurrent_deck_haulers) / max(concurrent_deck_haulers, 1),
@@ -1711,7 +1729,7 @@ def evaluate_engine1_gates(
                 else 1.0
             )
             req_team = max(4, math.ceil(hf.steady_pull_n / (f_hum_sus * foot_mult)))
-            max_team_in_lane = max(8, int((phase.lane_width_m / 1.0) * 28))
+            max_team_in_lane = max(8, int((phase.lane_width_m / 1.0) * ec.bulk_haulers_per_m_lane.central))
             traction_margin = (max_team_in_lane - req_team) / max(req_team, 1)
             if traction_margin < g5_min_margin:
                 g5_min_margin = traction_margin
@@ -1938,9 +1956,14 @@ def evaluate_engine1_gates(
                     f"exceeding {max_yoke_ox}-ox multi-yoke harness coordination limit"
                 )
         else:
-            if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP and m_grade > 0.25 and not has_hardened_tech:
+            if (
+                mp.final_lift_mechanism == EdgeType.HATNUB_RAMP
+                and m_grade > ec.hatnub_max_grade.central
+                and not has_hardened_tech
+            ):
                 g5_violations.append(
-                    f"Megalith '{meg.id}': Hatnub stepped ramp grade {m_grade:.2f} exceeds 0.25 (14 deg) limit"
+                    f"Megalith '{meg.id}': Hatnub stepped ramp grade {m_grade:.2f} exceeds engine cap "
+                    f"{ec.hatnub_max_grade.central:.2f} (hatnub_max_grade, unsourced)"
                 )
             f_per_hauler = (
                 primitives.human_peak_pull_n.pick(corner) if mp.burst_heave_and_chock else f_hum_sus
@@ -1957,11 +1980,14 @@ def evaluate_engine1_gates(
             peak_meg_crew_workers = max(peak_meg_crew_workers, req_meg_haulers)
             # Parallel hauler files cannot exceed rope_count or extreme lateral rope splay (>9 m/side)!
             n_files = min(
-                int(mp.corridor_width_m / 0.85),
+                int(mp.corridor_width_m / ec.hauler_file_pitch_m.central),
                 max(4, mp.rope_count),
-                max(12, int((meg.width_m + 18.0) / 0.85)),
+                max(12, int((meg.width_m + 18.0) / ec.hauler_file_pitch_m.central)),
             )
-            max_meg_haulers = min(plan.disputed_assumptions.peak_workforce, max(10, n_files * 38))
+            max_meg_haulers = min(
+                plan.disputed_assumptions.peak_workforce,
+                max(10, int(n_files * ec.megalith_haulers_per_file.central)),
+            )
             meg_trac_margin = (max_meg_haulers - req_meg_haulers) / max(req_meg_haulers, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
@@ -2002,9 +2028,13 @@ def evaluate_engine1_gates(
     work_days_yr = plan.disputed_assumptions.working_days_per_year
     shift_hrs = plan.disputed_assumptions.effective_shift_hours
     shifts_day = plan.disputed_assumptions.shifts_per_day
-    shift_heat_factor = 0.85 if shifts_day == 1 else 0.82
+    shift_heat_factor = (
+        ec.shift_productive_frac_1shift.central
+        if shifts_day == 1
+        else ec.shift_productive_frac_2shift.central
+    )
     # v3.2: 2-shift operation in 2560 BCE incurs real twilight/night-hauling efficiency penalty (1.35x vs 1.55x)
-    daily_shift_mult = 1.0 if shifts_day == 1 else 1.35
+    daily_shift_mult = 1.0 if shifts_day == 1 else ec.two_shift_daily_multiplier.central
     single_shift_net_s = shift_hrs * 3600.0 * shift_heat_factor
     net_daily_s = single_shift_net_s * daily_shift_mult
 
@@ -2159,7 +2189,10 @@ def evaluate_engine1_gates(
             headway_s = 900.0
         elif phase.edge_type == EdgeType.LEVER_TIER:
             perim_slots = max(1, int((len(phase.active_faces) * c.side_length_m) / 16.0))
-            avail_stack_tmp = max(20, int(plan.disputed_assumptions.peak_workforce * 0.55) // shifts_day)
+            avail_stack_tmp = max(
+                20,
+                int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts_day,
+            )
             max_staffed_lanes = max(1, avail_stack_tmp // max(1, c.course * 14))
             lanes = min(perim_slots, max_staffed_lanes)
             headway_s = 1800.0
@@ -2180,7 +2213,7 @@ def evaluate_engine1_gates(
             if phase.edge_type == EdgeType.LEVER_TIER:
                 t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * p_ratio))
             else:
-                ref_drag = math.sin(theta) + 0.18 * math.cos(theta)
+                ref_drag = math.sin(theta) + ec.pace_reference_mu_k.central * math.cos(theta)
                 act_drag = math.sin(theta) + mu_k * math.cos(theta)
                 t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * (act_drag / max(ref_drag, 0.05)) * p_ratio))
             headway_s *= t3_pace_mult
@@ -2198,7 +2231,9 @@ def evaluate_engine1_gates(
         lane_blocks_day = (lanes * bidir_factor * eff_avail * (net_daily_s / headway_s)) / rework_div
 
         # Workforce energy/hauling cap (properly distinguishes single-shift vs 2-shift headcount!)
-        avail_stack_workers_total = int(plan.disputed_assumptions.peak_workforce * 0.55)
+        avail_stack_workers_total = int(
+            plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central
+        )
         avail_per_shift = max(20, avail_stack_workers_total // shifts_day)
         animal_w = (
             plan.disputed_assumptions.draft_animals.oxen * 450.0
@@ -2279,8 +2314,8 @@ def evaluate_engine1_gates(
 
     # Parasitic temp-works build+teardown: dressed Rankine masonry lays at ~600 m3/d vs ~1,200 m3/d loose fill
     loose_fill_v = max(0.0, total_temp_vol - ramp_masonry_vol)
-    earthwork_rate_loose = 1200.0 * labor_prof.power_multiplier
-    earthwork_rate_masonry = 600.0 * labor_prof.power_multiplier
+    earthwork_rate_loose = ec.earthwork_loose_m3_per_day.central * labor_prof.power_multiplier
+    earthwork_rate_masonry = ec.earthwork_masonry_m3_per_day.central * labor_prof.power_multiplier
     temp_work_days = ramp_masonry_vol / max(earthwork_rate_masonry, 150.0) + (
         loose_fill_v + disposed_vol
     ) / max(earthwork_rate_loose, 200.0)
@@ -2309,7 +2344,9 @@ def evaluate_engine1_gates(
     granite_years = granite_days / work_days_yr
     temp_fin_years = (temp_work_days + casing_dress_days) / work_days_yr
     # Temp ramp build overlaps ~35%, teardown & dressing sequential; transition_years 100% sequential!
-    total_years = bulk_years + granite_years + 0.65 * temp_fin_years + transition_years
+    total_years = (
+        bulk_years + granite_years + ec.temp_finish_serial_frac.central * temp_fin_years + transition_years
+    )
 
     max_years = plan.disputed_assumptions.max_duration_years
     g6_margin = (max_years - total_years) / max(max_years, 1.0)
