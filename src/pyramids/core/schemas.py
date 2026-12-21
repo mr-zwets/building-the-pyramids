@@ -280,6 +280,10 @@ class EngineConstantSet(BaseModel):
     extra_bench_face_gain: BoundedValue
     camp_support_ratio: BoundedValue
     quarry_haul_overhead: BoundedValue
+    ramp_safety_buffer_m: BoundedValue
+    ramp_turn_90_dwell_s: BoundedValue
+    ramp_turn_180_dwell_s: BoundedValue
+    internal_tunnel_dwell_s: BoundedValue
 
 
 class PrimitiveSet(BaseModel):

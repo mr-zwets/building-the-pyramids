@@ -2149,6 +2149,15 @@ def evaluate_engine1_gates(
         lanes = phase.lanes_up * eff_face_tracks
         bidir_factor = 0.42 if phase.lanes_down == 0 else 1.0
 
+        p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
+        is_kinematic_ramp = phase.edge_type in (
+            EdgeType.STRAIGHT_RAMP,
+            EdgeType.HATNUB_RAMP,
+            EdgeType.SPIRAL_RAMP,
+            EdgeType.INTEGRATED_EDGE_RAMP,
+            EdgeType.ZIGZAG_RAMP,
+            EdgeType.INTERNAL_RAMP,
+        )
         if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
             na = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
             # Realistic Bronze-Age vertical hoist speed <= 0.18 m/s (scaled by labor regime power!)
@@ -2165,16 +2174,27 @@ def evaluate_engine1_gates(
                 t_board = 60.0 + 2.0 * n_r_c
             t_kinematic = t_board + (2.0 * path_len) / max(v_max_ms, 0.08)
             headway_s = max(na.cycle_time_s, t_kinematic)
-        elif phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
-            headway_s = 180.0
-        elif phase.edge_type == EdgeType.SPIRAL_RAMP:
-            headway_s = 210.0
-        elif phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
-            headway_s = 280.0
-        elif phase.edge_type == EdgeType.INTERNAL_RAMP:
-            headway_s = 420.0
-        elif phase.edge_type == EdgeType.ZIGZAG_RAMP:
-            headway_s = 360.0
+        elif is_kinematic_ramp:
+            # v4.0 commit C: Derive ramp headway from first-principles hauling speed, rope-train
+            # spacing, and corner-turning dwell (replaces 5 hardcoded 180/210/280/360/420 s literals!).
+            # Worker power conservation: P_w = v_haul * (F_pull_per_worker + m_human * g * sin(theta))
+            f_drag_c = c.typical_block_mass_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
+            n_crew_c = max(4, math.ceil(f_drag_c / max(f_hum_sus, 50.0)))
+            f_per_worker = f_drag_c / n_crew_c
+            v_haul_ms = min(0.55, p_hum_w / max(f_per_worker + 70.0 * g * math.sin(theta), 60.0))
+            if has_hardened_tech:
+                v_haul_ms = max(v_haul_ms, 0.65)
+            files_c = max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central))
+            train_len_c = math.ceil(n_crew_c / files_c) * 1.1
+            spacing_m = 3.0 + train_len_c + ec.ramp_safety_buffer_m.central
+            t_turn_s = 0.0
+            if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
+                t_turn_s = ec.ramp_turn_90_dwell_s.central
+            elif phase.edge_type == EdgeType.ZIGZAG_RAMP:
+                t_turn_s = ec.ramp_turn_180_dwell_s.central
+            elif phase.edge_type == EdgeType.INTERNAL_RAMP:
+                t_turn_s = ec.ramp_turn_90_dwell_s.central + ec.internal_tunnel_dwell_s.central
+            headway_s = spacing_m / max(v_haul_ms, 0.08) + t_turn_s
         elif phase.edge_type == EdgeType.COUNTERWEIGHT:
             headway_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
         elif phase.edge_type == EdgeType.FLANK_TRACK:
@@ -2205,10 +2225,9 @@ def evaluate_engine1_gates(
             )
             headway_s = max(260.0, 90.0 + (2.0 * path_len) / max(v_cradle_ms, 0.08))
 
-        # Weakly couple headway_s to T3 friction & effective human power (incl. labor_prof.power_multiplier!)
-        # Normalized to 1.00 identically at central primitives + rotating_corvee_plus_pros (power_mult=1.0).
-        p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
-        if phase.edge_type != EdgeType.WATER_LOCK and not has_hardened_tech:
+        # Weakly couple non-kinematic headway_s to T3 friction & effective human power
+        # (kinematic ramps above already incorporate p_hum_w, f_hum_sus, mu_k, and grade directly!)
+        if phase.edge_type != EdgeType.WATER_LOCK and not is_kinematic_ramp and not has_hardened_tech:
             p_ratio = primitives.human_sustained_power_w.central / max(p_hum_w, 20.0)
             if phase.edge_type == EdgeType.LEVER_TIER:
                 t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * p_ratio))

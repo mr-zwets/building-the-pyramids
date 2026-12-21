@@ -48,11 +48,18 @@ def test_archived_pharaoh_agent_runs_all_pass_simulator_v2() -> None:
         rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
         if rdir.name == "2026-12-21-w6-wildcard-hydro-roll-tower":
             # v3.2 cold-read audit fix: unshored step-levering from Course 145 (0.43 m tread) + 2-shift fuel
-            # now rightly triggers HARD_FAIL on the archived Round 3 w6 plan!
+            # now triggers PHYSICALLY_BLOCKED on the archived Round 3 w6 plan!
+            assert rep.detailed_verdict == "PHYSICALLY_BLOCKED"
             assert rep.gates["G2"].status == GateStatus.HARD_FAIL
             continue
+        if rdir.name == "2026-12-21-mode-a-blind-funicular-hybrid":
+            # v4.0 commit C physics-derived straight-ramp headway speeds lower ramp dispatch, pushing peak
+            # stacking headcount to ~26.9k > 25k declared cap (BUDGET_EXCEEDED, zero physical blockers!)
+            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
+            assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
+            continue
         assert rep.overall_physics_verdict == "PASS", (
-            f"{rdir.name} failed v3.2 physics: {rep.bottleneck_summary}"
+            f"{rdir.name} failed v4.0 physics: {rep.bottleneck_summary}"
         )
         assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
         if plan.worldview_id == "W1a":

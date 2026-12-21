@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "4675868 + uncommitted src/ edits",
+ "source": "7dcc5ca + uncommitted src/ edits",
  "rules": [
   {
    "module": "pyramids.engine1.gates",
@@ -1875,11 +1875,11 @@
   {
    "module": "pyramids.engine1.gates",
    "list": "g6_violations",
-   "line": 2355,
+   "line": 2374,
    "col": 8,
-   "end_line": 2358,
+   "end_line": 2377,
    "end_col": 9,
-   "cond_line": 2354,
+   "cond_line": 2373,
    "condition": "total_years > max_years",
    "message": "g6_violations.append( f\"Total stacking + monolith + temp-works + transition duration ({total_years:.1f} yr) \" f\"exceeds plan limit ({max_years:.1f} yr)\" )",
    "cited_nearby": false,
@@ -2095,11 +2095,20 @@
  ],
  "plans": {
   "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": {
-   "baseline_fail": false,
+   "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 18.63,
-   "fired": [],
-   "fired_budget": []
+   "years": 16.83,
+   "fired": [
+    89
+   ],
+   "fired_budget": [
+    89
+   ],
+   "rescue_set": [
+    89
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
   },
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
    "baseline_fail": false,
@@ -2111,23 +2120,13 @@
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 27.36,
+   "years": 25.74,
    "fired": [
-    10,
-    85,
-    91,
-    94
+    10
    ],
-   "fired_budget": [
-    85,
-    91,
-    94
-   ],
+   "fired_budget": [],
    "rescue_set": [
-    10,
-    85,
-    91,
-    94
+    10
    ],
    "categorical_rescue_set": [
     10
@@ -2137,7 +2136,7 @@
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 99.91,
+   "years": 96.8,
    "fired": [
     0,
     1,
@@ -2179,16 +2178,28 @@
    "fails_on_budgets_only": false
   },
   "plans/baselines/02-hybrid-external-ramp.yaml": {
-   "baseline_fail": false,
+   "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 26.77,
-   "fired": [],
-   "fired_budget": []
+   "years": 27.45,
+   "fired": [
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    85,
+    94
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
   },
   "plans/baselines/03-hatnub-steep-ramp.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 37.08,
+   "years": 38.92,
    "fired": [
     69,
     84,
@@ -2214,7 +2225,7 @@
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 31.19,
+   "years": 32.16,
    "fired": [
     85,
     94
@@ -2233,7 +2244,7 @@
   "plans/baselines/04-houdin-internal-spiral.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 43.74,
+   "years": 36.81,
    "fired": [
     24,
     85,
@@ -2256,7 +2267,7 @@
   "plans/baselines/04b-houdin-steelman-2shift.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 19.47,
+   "years": 16.04,
    "fired": [],
    "fired_budget": []
   },
@@ -2311,7 +2322,7 @@
   "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 21.48,
+   "years": 20.78,
    "fired": [
     69,
     84
@@ -2330,7 +2341,7 @@
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 21.07,
+   "years": 19.29,
    "fired": [],
    "fired_budget": []
   },
@@ -2403,7 +2414,7 @@
   "plans/baselines/09-green-sahara-elephants.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 45.35,
+   "years": 38.34,
    "fired": [
     59,
     67
@@ -2422,7 +2433,7 @@
   "plans/baselines/10-wildcard-novel-cradle.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 40.82,
+   "years": 37.86,
    "fired": [
     35,
     69,
@@ -2530,7 +2541,7 @@
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "baseline_fail": false,
    "concordance": "TENSIONED",
-   "years": 18.89,
+   "years": 23.75,
    "fired": [],
    "fired_budget": []
   },
@@ -2569,14 +2580,14 @@
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 18.8,
+   "years": 18.0,
    "fired": [],
    "fired_budget": []
   },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 48.14,
+   "years": 48.1,
    "fired": [
     17,
     32,
@@ -2608,7 +2619,7 @@
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "baseline_fail": false,
    "concordance": "ATTESTED",
-   "years": 17.21,
+   "years": 16.84,
    "fired": [],
    "fired_budget": []
   },
@@ -2672,6 +2683,8 @@
     "plans/baselines/06-rosell-roig-edge-ramp.yaml"
    ],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03-hatnub-steep-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/04-houdin-internal-spiral.yaml",
@@ -2683,6 +2696,8 @@
    "n_categorical_rules": 10,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
@@ -2691,6 +2706,8 @@
    "n_categorical_rules": 8,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05-scheuring-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
@@ -2700,6 +2717,8 @@
    "n_categorical_rules": 2,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
@@ -2708,6 +2727,8 @@
    "n_categorical_rules": 12,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
@@ -2716,6 +2737,8 @@
    "n_categorical_rules": 1,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
@@ -2726,6 +2749,8 @@
     "plans/wildcards/wildcard-arid-oxen-v1.yaml"
    ],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml"
@@ -2735,6 +2760,8 @@
    "n_categorical_rules": 3,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
@@ -2743,6 +2770,8 @@
    "n_categorical_rules": 1,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
@@ -2750,10 +2779,13 @@
   "v3.2": {
    "n_categorical_rules": 9,
    "rescued_with_budgets": [
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
     "plans/baselines/09-green-sahara-elephants.yaml"
    ],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/09-green-sahara-elephants.yaml",
@@ -2767,6 +2799,8 @@
    "n_categorical_rules": 5,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]

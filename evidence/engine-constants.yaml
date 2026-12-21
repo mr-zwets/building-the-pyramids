@@ -332,3 +332,51 @@ quarry_haul_overhead:
   adverse_direction: "high"
   notes: >-
     Return-walk/rigging overhead on the work-energy quarry hauler bill (G7). Placeholder +/-25% band; [verify in E3].
+
+ramp_safety_buffer_m:
+  low: 18.75
+  central: 25.0
+  high: 31.25
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Clear safety spacing between consecutive hauling teams along an inclined ramp lane (G6 physics-derived headway, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
+
+ramp_turn_90_dwell_s:
+  low: 90.0
+  central: 120.0
+  high: 150.0
+  unit: "s"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Corner-pad lever-pivoting dwell per 90-deg turn on spiral, IER, and internal ramps (G6, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
+
+ramp_turn_180_dwell_s:
+  low: 157.5
+  central: 210.0
+  high: 262.5
+  unit: "s"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Hairpin switchback reversal dwell per 180-deg turn on zigzag ramps (G6, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
+
+internal_tunnel_dwell_s:
+  low: 90.0
+  central: 120.0
+  high: 150.0
+  unit: "s"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Additional confined-corridor clearance and lighting dwell on INTERNAL_RAMP (G6, v4.0 commit C). Placeholder +/-25% band; [verify in E3].

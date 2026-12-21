@@ -6,10 +6,12 @@
  ],
  "baseline": {
   "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": {
-   "verdict": "PASS",
-   "years": 18.63,
-   "fails": [],
-   "headcount": 22910.0
+   "verdict": "HARD_FAIL",
+   "years": 16.83,
+   "fails": [
+    "G7"
+   ],
+   "headcount": 26925.0
   },
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
    "verdict": "PASS",
@@ -19,17 +21,15 @@
   },
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 27.36,
+   "years": 25.74,
    "fails": [
-    "G2",
-    "G6",
-    "G7"
+    "G2"
    ],
-   "headcount": 21228.0
+   "headcount": 21353.0
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 99.91,
+   "years": 96.8,
    "fails": [
     "G1",
     "G2",
@@ -37,48 +37,51 @@
     "G6",
     "G7"
    ],
-   "headcount": 15833.0
+   "headcount": 19685.0
   },
   "plans/baselines/02-hybrid-external-ramp.yaml": {
-   "verdict": "PASS",
-   "years": 26.77,
-   "fails": [],
-   "headcount": 15010.0
+   "verdict": "HARD_FAIL",
+   "years": 27.45,
+   "fails": [
+    "G6",
+    "G7"
+   ],
+   "headcount": 14941.0
   },
   "plans/baselines/03-hatnub-steep-ramp.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 37.08,
+   "years": 38.92,
    "fails": [
     "G5",
     "G6",
     "G7"
    ],
-   "headcount": 7045.0
+   "headcount": 6989.0
   },
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 31.19,
+   "years": 32.16,
    "fails": [
     "G6",
     "G7"
    ],
-   "headcount": 7674.0
+   "headcount": 7813.0
   },
   "plans/baselines/04-houdin-internal-spiral.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 43.74,
+   "years": 36.81,
    "fails": [
     "G3",
     "G6",
     "G7"
    ],
-   "headcount": 8175.0
+   "headcount": 9225.0
   },
   "plans/baselines/04b-houdin-steelman-2shift.yaml": {
    "verdict": "PASS",
-   "years": 19.47,
+   "years": 16.04,
    "fails": [],
-   "headcount": 15064.0
+   "headcount": 17995.0
   },
   "plans/baselines/05-scheuring-counterweight.yaml": {
    "verdict": "HARD_FAIL",
@@ -101,17 +104,17 @@
   },
   "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 21.48,
+   "years": 20.78,
    "fails": [
     "G5"
    ],
-   "headcount": 8037.0
+   "headcount": 8386.0
   },
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "verdict": "PASS",
-   "years": 21.07,
+   "years": 19.29,
    "fails": [],
-   "headcount": 8339.0
+   "headcount": 8886.0
   },
   "plans/baselines/07-herodotus-levers-only.yaml": {
    "verdict": "HARD_FAIL",
@@ -137,22 +140,22 @@
   },
   "plans/baselines/09-green-sahara-elephants.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 45.35,
+   "years": 38.34,
    "fails": [
     "G5"
    ],
-   "headcount": 5833.0
+   "headcount": 6041.0
   },
   "plans/baselines/10-wildcard-novel-cradle.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 40.82,
+   "years": 37.86,
    "fails": [
     "G4",
     "G5",
     "G6",
     "G7"
    ],
-   "headcount": 8134.0
+   "headcount": 9141.0
   },
   "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": {
    "verdict": "PASS",
@@ -173,7 +176,7 @@
    "verdict": "PASS",
    "years": 13.08,
    "fails": [],
-   "headcount": 18454.0
+   "headcount": 20162.0
   },
   "plans/wildcards/wildcard-arid-oxen-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -192,13 +195,13 @@
     "G5",
     "G7"
    ],
-   "headcount": 5514.0
+   "headcount": 5527.0
   },
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "verdict": "PASS",
-   "years": 18.89,
+   "years": 23.75,
    "fails": [],
-   "headcount": 16956.0
+   "headcount": 16127.0
   },
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -214,13 +217,13 @@
   },
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "verdict": "PASS",
-   "years": 18.8,
+   "years": 18.0,
    "fails": [],
-   "headcount": 9701.0
+   "headcount": 9824.0
   },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 48.14,
+   "years": 48.1,
    "fails": [
     "G2",
     "G4",
@@ -232,9 +235,9 @@
   },
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "verdict": "PASS",
-   "years": 17.21,
+   "years": 16.84,
    "fails": [],
-   "headcount": 17634.0
+   "headcount": 17799.0
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "verdict": "PASS",
@@ -363,20 +366,20 @@
      "new_value": 0.099,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.15,
-     "max_rel_delta_headcount": 0.0042
+     "max_abs_delta_years": 0.16,
+     "max_rel_delta_headcount": 0.0034
     },
     "1.1": {
      "new_value": 0.12100000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.15,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0038
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.15,
-   "max_rel_delta_headcount": 0.0042
+   "max_abs_delta_years": 0.16,
+   "max_rel_delta_headcount": 0.0038
   },
   {
    "module": "pyramids.engine1.gates",
@@ -538,19 +541,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 7.43,
-     "max_rel_delta_headcount": 0.0397
+     "max_rel_delta_headcount": 0.0392
     },
     "1.1": {
      "new_value": 1.375,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 7.43,
-     "max_rel_delta_headcount": 0.0399
+     "max_abs_delta_years": 7.44,
+     "max_rel_delta_headcount": 0.0394
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 7.43,
-   "max_rel_delta_headcount": 0.0399
+   "max_abs_delta_years": 7.44,
+   "max_rel_delta_headcount": 0.0394
   },
   {
    "module": "pyramids.engine1.gates",
@@ -566,8 +569,8 @@
      "new_value": 1.8,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.44,
-     "max_rel_delta_headcount": 0.0026
+     "max_abs_delta_years": 0.45,
+     "max_rel_delta_headcount": 0.0031
     },
     "1.1": {
      "new_value": 2.2,
@@ -590,7 +593,7 @@
        ]
       }
      ],
-     "max_abs_delta_years": 0.45,
+     "max_abs_delta_years": 0.44,
      "max_rel_delta_headcount": 0.0073
     }
    },
@@ -629,19 +632,19 @@
        ]
       }
      ],
-     "max_abs_delta_years": 0.5,
+     "max_abs_delta_years": 0.49,
      "max_rel_delta_headcount": 0.0077
     },
     "1.1": {
      "new_value": 3.3000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.4,
-     "max_rel_delta_headcount": 0.0024
+     "max_abs_delta_years": 0.41,
+     "max_rel_delta_headcount": 0.003
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.5,
+   "max_abs_delta_years": 0.49,
    "max_rel_delta_headcount": 0.0077
   },
   {
@@ -658,8 +661,8 @@
      "new_value": 0.5625,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.44,
-     "max_rel_delta_headcount": 0.0026
+     "max_abs_delta_years": 0.45,
+     "max_rel_delta_headcount": 0.0031
     },
     "1.1": {
      "new_value": 0.6875,
@@ -682,7 +685,7 @@
        ]
       }
      ],
-     "max_abs_delta_years": 0.45,
+     "max_abs_delta_years": 0.44,
      "max_rel_delta_headcount": 0.0073
     }
    },
@@ -705,7 +708,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0003
     },
     "1.1": {
      "new_value": 2.2,
@@ -741,7 +744,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -763,7 +766,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0003
     },
     "1.1": {
      "new_value": 0.6875,
@@ -920,15 +923,6 @@
        "fails": [
         "G7"
        ]
-      },
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
       }
      ],
      "gate_set_changes": [
@@ -947,7 +941,7 @@
      "max_rel_delta_headcount": 0.0091
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 6.3,
    "max_rel_delta_headcount": 0.0091
   },
@@ -1053,19 +1047,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.12,
-   "max_rel_delta_headcount": 0.0003
+   "max_rel_delta_headcount": 0.0004
   },
   {
    "module": "pyramids.engine1.gates",
@@ -1082,19 +1076,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 49.50000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.12,
-   "max_rel_delta_headcount": 0.0003
+   "max_rel_delta_headcount": 0.0004
   },
   {
    "module": "pyramids.engine1.gates",
@@ -1574,14 +1568,14 @@
      "new_value": 0.315,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.01,
+     "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
@@ -1669,7 +1663,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0001
     }
    },
    "n_flips": 0,
@@ -1691,7 +1685,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_rel_delta_headcount": 0.0001
     },
     "1.1": {
      "new_value": 550.0,
@@ -1749,19 +1743,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.04,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0002
     },
     "1.1": {
      "new_value": 0.33,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.04,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0002
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.04,
-   "max_rel_delta_headcount": 0.0001
+   "max_rel_delta_headcount": 0.0002
   },
   {
    "module": "pyramids.engine1.gates",
@@ -1956,23 +1950,13 @@
     },
     "1.1": {
      "new_value": 2.2,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.4,
      "max_rel_delta_headcount": 0.0053
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 0.4,
    "max_rel_delta_headcount": 0.0053
   },
@@ -1988,17 +1972,7 @@
    "effects": {
     "0.9": {
      "new_value": 2.7,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.45,
      "max_rel_delta_headcount": 0.0054
@@ -2011,7 +1985,7 @@
      "max_rel_delta_headcount": 0.0016
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 0.45,
    "max_rel_delta_headcount": 0.0054
   },
@@ -2034,23 +2008,13 @@
     },
     "1.1": {
      "new_value": 0.6875,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.4,
      "max_rel_delta_headcount": 0.0053
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 0.4,
    "max_rel_delta_headcount": 0.0053
   },
@@ -2489,14 +2453,6 @@
        ]
       },
       {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G2"
-       ]
-      },
-      {
        "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -2506,6 +2462,18 @@
       }
      ],
      "gate_set_changes": [
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
       {
        "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
        "from": [
@@ -2547,7 +2515,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 3,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -4490,14 +4458,6 @@
      "new_value": 1,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -4516,17 +4476,23 @@
      ],
      "gate_set_changes": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
        "from": [
-        "G2",
-        "G6",
         "G7"
        ],
        "to": [
-        "G2",
         "G4",
-        "G6",
         "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
        ]
       },
       {
@@ -4597,23 +4563,7 @@
      "new_value": 3,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
        "fails": [
@@ -4695,17 +4645,23 @@
      ],
      "gate_set_changes": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
        "from": [
-        "G2",
-        "G6",
         "G7"
        ],
        "to": [
-        "G2",
         "G4",
-        "G6",
         "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
        ]
       },
       {
@@ -4722,6 +4678,18 @@
         "G2",
         "G4",
         "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
         "G6",
         "G7"
        ]
@@ -4825,7 +4793,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 15,
+   "n_flips": 12,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -5053,14 +5021,6 @@
      "new_value": 3,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -5095,17 +5055,23 @@
      ],
      "gate_set_changes": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
        "from": [
-        "G2",
-        "G6",
         "G7"
        ],
        "to": [
-        "G2",
         "G4",
-        "G6",
         "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
        ]
       },
       {
@@ -5173,7 +5139,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 5,
+   "n_flips": 4,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -8093,7 +8059,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_rel_delta_headcount": 0.0001
     }
    },
    "n_flips": 0,
@@ -8304,23 +8270,7 @@
      "new_value": 3,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
        "fails": [
@@ -8402,17 +8352,23 @@
      ],
      "gate_set_changes": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
        "from": [
-        "G2",
-        "G6",
         "G7"
        ],
        "to": [
-        "G2",
         "G4",
-        "G6",
         "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
        ]
       },
       {
@@ -8429,6 +8385,18 @@
         "G2",
         "G4",
         "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
         "G6",
         "G7"
        ]
@@ -8532,7 +8500,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 16,
+   "n_flips": 14,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -8772,15 +8740,11 @@
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
        "from": [
-        "G2",
-        "G6",
-        "G7"
+        "G2"
        ],
        "to": [
         "G2",
-        "G4",
-        "G6",
-        "G7"
+        "G4"
        ]
       },
       {
@@ -8846,15 +8810,11 @@
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
        "from": [
-        "G2",
-        "G6",
-        "G7"
+        "G2"
        ],
        "to": [
         "G2",
-        "G4",
-        "G6",
-        "G7"
+        "G4"
        ]
       },
       {
@@ -12434,7 +12394,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
@@ -12550,7 +12510,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
@@ -12868,12 +12828,12 @@
      "new_value": 88.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.04,
+     "max_abs_delta_years": 0.05,
      "max_rel_delta_headcount": 0.0001
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.04,
+   "max_abs_delta_years": 0.05,
    "max_rel_delta_headcount": 0.0004
   },
   {
@@ -12927,12 +12887,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0002
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.02,
-   "max_rel_delta_headcount": 0.0003
+   "max_rel_delta_headcount": 0.0002
   },
   {
    "module": "pyramids.engine1.gates",
@@ -13903,18 +13863,19 @@
    "effects": {
     "0.9": {
      "new_value": 3240.0,
-     "verdict_flips": [
+     "verdict_flips": [],
+     "gate_set_changes": [
       {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
         "G6",
         "G7"
        ]
-      }
-     ],
-     "gate_set_changes": [
+      },
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
@@ -13944,31 +13905,26 @@
       }
      ],
      "max_abs_delta_years": 7.41,
-     "max_rel_delta_headcount": 0.0549
+     "max_rel_delta_headcount": 0.0371
     },
     "1.1": {
      "new_value": 3960.0000000000005,
-     "verdict_flips": [],
-     "gate_set_changes": [
+     "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": "HARD_FAIL",
+       "to": "PASS",
+       "fails": []
       }
      ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 6.07,
-     "max_rel_delta_headcount": 0.0585
+     "max_rel_delta_headcount": 0.0307
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 7.41,
-   "max_rel_delta_headcount": 0.0585
+   "max_rel_delta_headcount": 0.0371
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14070,19 +14026,7 @@
     "0.9": {
      "new_value": 0.45,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 5.06,
      "max_rel_delta_headcount": 0.0603
     },
@@ -14183,19 +14127,19 @@
      "new_value": 0.036000000000000004,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.09,
+     "max_abs_delta_years": 0.07,
      "max_rel_delta_headcount": 0.0007
     },
     "1.1": {
      "new_value": 0.044000000000000004,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0002
+     "max_abs_delta_years": 0.02,
+     "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.1,
+   "max_abs_delta_years": 0.07,
    "max_rel_delta_headcount": 0.0007
   },
   {
@@ -14300,19 +14244,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0353
+     "max_rel_delta_headcount": 0.0359
     },
     "1.1": {
      "new_value": 0.060500000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0261
+     "max_rel_delta_headcount": 0.0266
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0353
+   "max_rel_delta_headcount": 0.0359
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14329,19 +14273,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0417
+     "max_rel_delta_headcount": 0.0381
     },
     "1.1": {
      "new_value": 3,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0593
+     "max_rel_delta_headcount": 0.0543
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0593
+   "max_rel_delta_headcount": 0.0543
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14358,19 +14302,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0167
+     "max_rel_delta_headcount": 0.017
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0137
+     "max_rel_delta_headcount": 0.0138
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0167
+   "max_rel_delta_headcount": 0.017
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14387,19 +14331,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.007
+     "max_rel_delta_headcount": 0.0089
     },
     "1.1": {
      "new_value": 0.528,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0071
+     "max_rel_delta_headcount": 0.0092
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0071
+   "max_rel_delta_headcount": 0.0092
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14423,12 +14367,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0112
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0067
+   "max_rel_delta_headcount": 0.0112
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14445,19 +14389,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.007
+     "max_rel_delta_headcount": 0.0089
     },
     "1.1": {
      "new_value": 0.30800000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0071
+     "max_rel_delta_headcount": 0.0112
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0071
+   "max_rel_delta_headcount": 0.0112
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14908,24 +14852,24 @@
      "new_value": 0.378,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 3.43,
-     "max_rel_delta_headcount": 0.0095
+     "max_abs_delta_years": 2.97,
+     "max_rel_delta_headcount": 0.0105
     },
     "1.1": {
      "new_value": 0.462,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 2.8,
-     "max_rel_delta_headcount": 0.0089
+     "max_abs_delta_years": 2.43,
+     "max_rel_delta_headcount": 0.01
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 3.43,
-   "max_rel_delta_headcount": 0.0095
+   "max_abs_delta_years": 2.97,
+   "max_rel_delta_headcount": 0.0105
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2156,
+   "line": 2165,
    "col": 27,
    "end_col": 30,
    "value": 1.5,
@@ -14954,7 +14898,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2158,
+   "line": 2167,
    "col": 31,
    "end_col": 35,
    "value": 0.45,
@@ -14983,7 +14927,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2158,
+   "line": 2167,
    "col": 37,
    "end_col": 41,
    "value": 0.18,
@@ -15014,19 +14958,7 @@
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 1.88,
      "max_rel_delta_headcount": 0.042
     }
@@ -15037,7 +14969,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2158,
+   "line": 2167,
    "col": 65,
    "end_col": 69,
    "value": 0.15,
@@ -15066,7 +14998,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2159,
+   "line": 2168,
    "col": 22,
    "end_col": 26,
    "value": 90.0,
@@ -15095,7 +15027,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2163,
+   "line": 2172,
    "col": 23,
    "end_col": 27,
    "value": 70.0,
@@ -15108,7 +15040,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0013
+     "max_rel_delta_headcount": 0.0012
     },
     "1.1": {
      "new_value": 77.0,
@@ -15120,11 +15052,11 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.1,
-   "max_rel_delta_headcount": 0.0013
+   "max_rel_delta_headcount": 0.0012
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2163,
+   "line": 2172,
    "col": 76,
    "end_col": 80,
    "value": 0.05,
@@ -15153,7 +15085,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2165,
+   "line": 2174,
    "col": 26,
    "end_col": 30,
    "value": 60.0,
@@ -15166,23 +15098,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.07,
-     "max_rel_delta_headcount": 0.0008
+     "max_rel_delta_headcount": 0.0009
     },
     "1.1": {
      "new_value": 66.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.08,
-   "max_rel_delta_headcount": 0.0008
+   "max_rel_delta_headcount": 0.0009
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2165,
+   "line": 2174,
    "col": 33,
    "end_col": 36,
    "value": 2.0,
@@ -15211,7 +15143,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2166,
+   "line": 2175,
    "col": 37,
    "end_col": 40,
    "value": 2.0,
@@ -15222,19 +15154,7 @@
     "0.9": {
      "new_value": 1.8,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 2.07,
      "max_rel_delta_headcount": 0.0471
     },
@@ -15265,7 +15185,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2166,
+   "line": 2175,
    "col": 69,
    "end_col": 73,
    "value": 0.08,
@@ -15294,184 +15214,268 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2169,
-   "col": 24,
-   "end_col": 29,
-   "value": 180.0,
-   "code": "headway_s = 180.0",
+   "line": 2182,
+   "col": 27,
+   "end_col": 28,
+   "value": 4,
+   "code": "n_crew_c = max(4, math.ceil(f_drag_c / max(f_hum_sus, 50.0)))",
    "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 162.0,
+     "new_value": 3,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
-     "max_abs_delta_years": 2.03,
-     "max_rel_delta_headcount": 0.082
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
-     "new_value": 198.00000000000003,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 2.04,
-     "max_rel_delta_headcount": 0.0645
-    }
-   },
-   "n_flips": 1,
-   "max_abs_delta_years": 2.04,
-   "max_rel_delta_headcount": 0.082
-  },
-  {
-   "module": "pyramids.engine1.gates",
-   "line": 2171,
-   "col": 24,
-   "end_col": 29,
-   "value": 210.0,
-   "code": "headway_s = 210.0",
-   "cited_nearby": false,
-   "identity": false,
-   "effects": {
-    "0.9": {
-     "new_value": 189.0,
+     "new_value": 5,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 1.42,
-     "max_rel_delta_headcount": 0.0147
-    },
-    "1.1": {
-     "new_value": 231.00000000000003,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 1.42,
-     "max_rel_delta_headcount": 0.0095
-    }
-   },
-   "n_flips": 1,
-   "max_abs_delta_years": 1.42,
-   "max_rel_delta_headcount": 0.0147
-  },
-  {
-   "module": "pyramids.engine1.gates",
-   "line": 2173,
-   "col": 24,
-   "end_col": 29,
-   "value": 280.0,
-   "code": "headway_s = 280.0",
-   "cited_nearby": false,
-   "identity": false,
-   "effects": {
-    "0.9": {
-     "new_value": 252.0,
-     "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 1.95,
-     "max_rel_delta_headcount": 0.0581
-    },
-    "1.1": {
-     "new_value": 308.0,
-     "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 1.96,
-     "max_rel_delta_headcount": 0.0426
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 1.96,
-   "max_rel_delta_headcount": 0.0581
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2175,
-   "col": 24,
-   "end_col": 29,
-   "value": 420.0,
-   "code": "headway_s = 420.0",
+   "line": 2182,
+   "col": 66,
+   "end_col": 70,
+   "value": 50.0,
+   "code": "n_crew_c = max(4, math.ceil(f_drag_c / max(f_hum_sus, 50.0)))",
    "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 378.0,
+     "new_value": 45.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 3.08,
-     "max_rel_delta_headcount": 0.0112
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
-     "new_value": 462.00000000000006,
+     "new_value": 55.00000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 3.08,
-     "max_rel_delta_headcount": 0.0138
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 3.08,
-   "max_rel_delta_headcount": 0.0138
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2177,
-   "col": 24,
-   "end_col": 29,
-   "value": 360.0,
-   "code": "headway_s = 360.0",
+   "line": 2184,
+   "col": 28,
+   "end_col": 32,
+   "value": 0.55,
+   "code": "v_haul_ms = min(0.55, p_hum_w / max(f_per_worker + 70.0 * g * math.sin(theta), 60.0))",
    "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 324.0,
+     "new_value": 0.49500000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.56,
-     "max_rel_delta_headcount": 0.0126
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
-     "new_value": 396.00000000000006,
+     "new_value": 0.6050000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.55,
-     "max_rel_delta_headcount": 0.0087
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.56,
-   "max_rel_delta_headcount": 0.0126
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2179,
+   "line": 2184,
+   "col": 63,
+   "end_col": 67,
+   "value": 70.0,
+   "code": "v_haul_ms = min(0.55, p_hum_w / max(f_per_worker + 70.0 * g * math.sin(theta), 60.0))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 63.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.01,
+     "max_rel_delta_headcount": 0.0157
+    },
+    "1.1": {
+     "new_value": 77.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.01,
+     "max_rel_delta_headcount": 0.0144
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 1.01,
+   "max_rel_delta_headcount": 0.0157
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2184,
+   "col": 91,
+   "end_col": 95,
+   "value": 60.0,
+   "code": "v_haul_ms = min(0.55, p_hum_w / max(f_per_worker + 70.0 * g * math.sin(theta), 60.0))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 54.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 66.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2186,
+   "col": 43,
+   "end_col": 47,
+   "value": 0.65,
+   "code": "v_haul_ms = max(v_haul_ms, 0.65)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.5850000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.7150000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2188,
+   "col": 58,
+   "end_col": 61,
+   "value": 1.1,
+   "code": "train_len_c = math.ceil(n_crew_c / files_c) * 1.1",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.9900000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.91,
+     "max_rel_delta_headcount": 0.0154
+    },
+    "1.1": {
+     "new_value": 1.2100000000000002,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.91,
+     "max_rel_delta_headcount": 0.0178
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.91,
+   "max_rel_delta_headcount": 0.0178
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2189,
+   "col": 24,
+   "end_col": 27,
+   "value": 3.0,
+   "code": "spacing_m = 3.0 + train_len_c + ec.ramp_safety_buffer_m.central",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 2.7,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.19,
+     "max_rel_delta_headcount": 0.0039
+    },
+    "1.1": {
+     "new_value": 3.3000000000000003,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.19,
+     "max_rel_delta_headcount": 0.004
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.19,
+   "max_rel_delta_headcount": 0.004
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2197,
+   "col": 51,
+   "end_col": 55,
+   "value": 0.08,
+   "code": "headway_s = spacing_m / max(v_haul_ms, 0.08) + t_turn_s",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.07200000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.08800000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2199,
    "col": 28,
    "end_col": 33,
    "value": 420.0,
@@ -15500,7 +15504,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2179,
+   "line": 2199,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -15529,7 +15533,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2179,
+   "line": 2199,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -15558,7 +15562,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2179,
+   "line": 2199,
    "col": 61,
    "end_col": 65,
    "value": 0.4,
@@ -15587,7 +15591,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2183,
+   "line": 2203,
    "col": 16,
    "end_col": 19,
    "value": 1.5,
@@ -15616,7 +15620,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2185,
+   "line": 2205,
    "col": 25,
    "end_col": 29,
    "value": 0.45,
@@ -15645,7 +15649,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2185,
+   "line": 2205,
    "col": 31,
    "end_col": 35,
    "value": 0.18,
@@ -15665,7 +15669,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.2,
-     "max_rel_delta_headcount": 0.0039
+     "max_rel_delta_headcount": 0.004
     }
    },
    "n_flips": 0,
@@ -15674,7 +15678,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2185,
+   "line": 2205,
    "col": 59,
    "end_col": 63,
    "value": 0.15,
@@ -15703,7 +15707,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2187,
+   "line": 2207,
    "col": 28,
    "end_col": 33,
    "value": 240.0,
@@ -15732,7 +15736,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2187,
+   "line": 2207,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -15761,7 +15765,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2187,
+   "line": 2207,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -15790,7 +15794,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2187,
+   "line": 2207,
    "col": 77,
    "end_col": 81,
    "value": 0.08,
@@ -15819,7 +15823,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2189,
+   "line": 2209,
    "col": 24,
    "end_col": 29,
    "value": 900.0,
@@ -15848,7 +15852,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2191,
+   "line": 2211,
    "col": 83,
    "end_col": 87,
    "value": 16.0,
@@ -15861,23 +15865,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.33,
-     "max_rel_delta_headcount": 0.1096
+     "max_rel_delta_headcount": 0.11
     },
     "1.1": {
      "new_value": 17.6,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.38,
-     "max_rel_delta_headcount": 0.1061
+     "max_rel_delta_headcount": 0.1066
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.38,
-   "max_rel_delta_headcount": 0.1096
+   "max_rel_delta_headcount": 0.11
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2193,
+   "line": 2213,
    "col": 16,
    "end_col": 18,
    "value": 20,
@@ -15906,7 +15910,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2196,
+   "line": 2216,
    "col": 76,
    "end_col": 78,
    "value": 14,
@@ -15917,20 +15921,7 @@
     "0.9": {
      "new_value": 12,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 3.02,
      "max_rel_delta_headcount": 0.1264
     },
@@ -15964,7 +15955,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2198,
+   "line": 2218,
    "col": 24,
    "end_col": 30,
    "value": 1800.0,
@@ -15975,19 +15966,7 @@
     "0.9": {
      "new_value": 1620.0,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 2.42,
      "max_rel_delta_headcount": 0.0077
     },
@@ -16021,7 +16000,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2202,
+   "line": 2222,
    "col": 16,
    "end_col": 19,
    "value": 1.5,
@@ -16050,7 +16029,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2204,
+   "line": 2224,
    "col": 25,
    "end_col": 29,
    "value": 0.45,
@@ -16079,7 +16058,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2204,
+   "line": 2224,
    "col": 31,
    "end_col": 35,
    "value": 0.18,
@@ -16092,23 +16071,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.93,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0147
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.4,
-     "max_rel_delta_headcount": 0.0113
+     "max_rel_delta_headcount": 0.0167
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.93,
-   "max_rel_delta_headcount": 0.0113
+   "max_rel_delta_headcount": 0.0167
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2204,
+   "line": 2224,
    "col": 59,
    "end_col": 63,
    "value": 0.15,
@@ -16137,7 +16116,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2206,
+   "line": 2226,
    "col": 28,
    "end_col": 33,
    "value": 260.0,
@@ -16166,7 +16145,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2206,
+   "line": 2226,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -16179,23 +16158,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.32,
-     "max_rel_delta_headcount": 0.001
+     "max_rel_delta_headcount": 0.0017
     },
     "1.1": {
      "new_value": 99.00000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.32,
-     "max_rel_delta_headcount": 0.0009
+     "max_rel_delta_headcount": 0.0017
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.32,
-   "max_rel_delta_headcount": 0.001
+   "max_rel_delta_headcount": 0.0017
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2206,
+   "line": 2226,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -16208,23 +16187,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.64,
-     "max_rel_delta_headcount": 0.0123
+     "max_rel_delta_headcount": 0.0182
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.63,
-     "max_rel_delta_headcount": 0.0094
+     "max_rel_delta_headcount": 0.0137
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.64,
-   "max_rel_delta_headcount": 0.0123
+   "max_rel_delta_headcount": 0.0182
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2206,
+   "line": 2226,
    "col": 78,
    "end_col": 82,
    "value": 0.08,
@@ -16253,7 +16232,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2212,
+   "line": 2231,
    "col": 80,
    "end_col": 84,
    "value": 20.0,
@@ -16282,7 +16261,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2214,
+   "line": 2233,
    "col": 35,
    "end_col": 39,
    "value": 1.65,
@@ -16311,7 +16290,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2214,
+   "line": 2233,
    "col": 45,
    "end_col": 49,
    "value": 0.8,
@@ -16340,7 +16319,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2214,
+   "line": 2233,
    "col": 51,
    "end_col": 55,
    "value": 0.65,
@@ -16385,7 +16364,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2214,
+   "line": 2233,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -16414,7 +16393,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2218,
+   "line": 2237,
    "col": 35,
    "end_col": 39,
    "value": 1.65,
@@ -16443,7 +16422,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2218,
+   "line": 2237,
    "col": 45,
    "end_col": 49,
    "value": 0.8,
@@ -16472,7 +16451,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2218,
+   "line": 2237,
    "col": 51,
    "end_col": 55,
    "value": 0.65,
@@ -16483,35 +16462,13 @@
     "0.9": {
      "new_value": 0.5850000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 4.33,
-     "max_rel_delta_headcount": 0.0525
+     "max_rel_delta_headcount": 0.0383
     },
     "1.1": {
      "new_value": 0.7150000000000001,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [
       {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -16527,16 +16484,16 @@
       }
      ],
      "max_abs_delta_years": 4.33,
-     "max_rel_delta_headcount": 0.0436
+     "max_rel_delta_headcount": 0.0327
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 4.33,
-   "max_rel_delta_headcount": 0.0525
+   "max_rel_delta_headcount": 0.0383
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2218,
+   "line": 2237,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -16547,35 +16504,13 @@
     "0.9": {
      "new_value": 0.315,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 2.33,
-     "max_rel_delta_headcount": 0.0289
+     "max_rel_delta_headcount": 0.0191
     },
     "1.1": {
      "new_value": 0.385,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [
       {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -16591,16 +16526,16 @@
       }
      ],
      "max_abs_delta_years": 2.33,
-     "max_rel_delta_headcount": 0.0241
+     "max_rel_delta_headcount": 0.0171
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 2.33,
-   "max_rel_delta_headcount": 0.0289
+   "max_rel_delta_headcount": 0.0191
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2218,
+   "line": 2237,
    "col": 91,
    "end_col": 95,
    "value": 0.05,
@@ -16629,7 +16564,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2223,
+   "line": 2242,
    "col": 35,
    "end_col": 39,
    "value": 45.0,
@@ -16641,24 +16576,24 @@
      "new_value": 40.5,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0008
+     "max_abs_delta_years": 0.03,
+     "max_rel_delta_headcount": 0.0005
     },
     "1.1": {
      "new_value": 49.50000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.03,
-     "max_rel_delta_headcount": 0.0024
+     "max_rel_delta_headcount": 0.0031
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.03,
-   "max_rel_delta_headcount": 0.0024
+   "max_rel_delta_headcount": 0.0031
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2223,
+   "line": 2242,
    "col": 89,
    "end_col": 93,
    "value": 0.08,
@@ -16687,7 +16622,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2225,
+   "line": 2244,
    "col": 62,
    "end_col": 68,
    "value": 1500.0,
@@ -16700,7 +16635,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.03,
-     "max_rel_delta_headcount": 0.001
+     "max_rel_delta_headcount": 0.0005
     },
     "1.1": {
      "new_value": 1650.0000000000002,
@@ -16716,7 +16651,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2229,
+   "line": 2248,
    "col": 39,
    "end_col": 43,
    "value": 0.78,
@@ -16758,7 +16693,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2237,
+   "line": 2256,
    "col": 30,
    "end_col": 32,
    "value": 20,
@@ -16787,7 +16722,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2239,
+   "line": 2258,
    "col": 59,
    "end_col": 64,
    "value": 450.0,
@@ -16816,7 +16751,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2240,
+   "line": 2259,
    "col": 66,
    "end_col": 72,
    "value": 1800.0,
@@ -16845,7 +16780,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2247,
+   "line": 2266,
    "col": 29,
    "end_col": 32,
    "value": 0.5,
@@ -16874,7 +16809,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2254,
+   "line": 2273,
    "col": 66,
    "end_col": 72,
    "value": 1500.0,
@@ -16894,16 +16829,16 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0052
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.005
+   "max_rel_delta_headcount": 0.0052
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2254,
+   "line": 2273,
    "col": 102,
    "end_col": 103,
    "value": 6,
@@ -16923,16 +16858,16 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0076
+     "max_rel_delta_headcount": 0.0097
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0076
+   "max_rel_delta_headcount": 0.0097
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2258,
+   "line": 2277,
    "col": 51,
    "end_col": 53,
    "value": 14,
@@ -16950,7 +16885,18 @@
     "1.1": {
      "new_value": 16,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.1003
     }
@@ -16961,7 +16907,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2258,
+   "line": 2277,
    "col": 56,
    "end_col": 60,
    "value": 0.45,
@@ -16990,7 +16936,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2260,
+   "line": 2279,
    "col": 12,
    "end_col": 14,
    "value": 20,
@@ -17019,7 +16965,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2262,
+   "line": 2281,
    "col": 69,
    "end_col": 73,
    "value": 1.7,
@@ -17048,7 +16994,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2284,
+   "line": 2303,
    "col": 99,
    "end_col": 103,
    "value": 1.8,
@@ -17077,7 +17023,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2299,
+   "line": 2318,
    "col": 18,
    "end_col": 26,
    "value": 25000.0,
@@ -17106,7 +17052,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2300,
+   "line": 2319,
    "col": 40,
    "end_col": 44,
    "value": 0.08,
@@ -17125,17 +17071,17 @@
      "new_value": 0.08800000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.0,
+   "max_abs_delta_years": 0.01,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2300,
+   "line": 2319,
    "col": 48,
    "end_col": 51,
    "value": 1.2,
@@ -17164,7 +17110,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2303,
+   "line": 2322,
    "col": 61,
    "end_col": 66,
    "value": 200.0,
@@ -17193,7 +17139,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2304,
+   "line": 2323,
    "col": 31,
    "end_col": 34,
    "value": 2.0,
@@ -17222,7 +17168,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2304,
+   "line": 2323,
    "col": 50,
    "end_col": 54,
    "value": 35.0,
@@ -17251,7 +17197,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2304,
+   "line": 2323,
    "col": 65,
    "end_col": 69,
    "value": 10.0,
@@ -17280,7 +17226,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2307,
+   "line": 2326,
    "col": 21,
    "end_col": 24,
    "value": 2.5,
@@ -17293,7 +17239,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.07,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 2.75,
@@ -17305,11 +17251,11 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.07,
-   "max_rel_delta_headcount": 0.0005
+   "max_rel_delta_headcount": 0.0004
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2307,
+   "line": 2326,
    "col": 56,
    "end_col": 59,
    "value": 5.5,
@@ -17321,14 +17267,14 @@
      "new_value": 4.95,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.09,
+     "max_abs_delta_years": 0.1,
      "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 6.050000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.1,
+     "max_abs_delta_years": 0.09,
      "max_rel_delta_headcount": 0.0004
     }
    },
@@ -17338,7 +17284,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2309,
+   "line": 2328,
    "col": 26,
    "end_col": 29,
    "value": 1.6,
@@ -17367,7 +17313,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2311,
+   "line": 2330,
    "col": 22,
    "end_col": 25,
    "value": 0.8,
@@ -17396,7 +17342,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2312,
+   "line": 2331,
    "col": 29,
    "end_col": 33,
    "value": 0.35,
@@ -17425,7 +17371,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2312,
+   "line": 2331,
    "col": 43,
    "end_col": 51,
    "value": 60000.0,
@@ -17438,23 +17384,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     },
     "1.1": {
      "new_value": 66000.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.06,
-     "max_rel_delta_headcount": 0.0006
+     "max_abs_delta_years": 0.07,
+     "max_rel_delta_headcount": 0.0005
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.08,
-   "max_rel_delta_headcount": 0.0007
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2312,
+   "line": 2331,
    "col": 56,
    "end_col": 60,
    "value": 0.7,
@@ -17473,7 +17419,7 @@
      "new_value": 0.77,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.02,
+     "max_abs_delta_years": 0.03,
      "max_rel_delta_headcount": 0.0002
     }
    },
@@ -17483,7 +17429,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2319,
+   "line": 2338,
    "col": 68,
    "end_col": 73,
    "value": 150.0,
@@ -17512,7 +17458,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2321,
+   "line": 2340,
    "col": 34,
    "end_col": 39,
    "value": 200.0,
@@ -17541,7 +17487,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2330,
+   "line": 2349,
    "col": 32,
    "end_col": 36,
    "value": 0.6,
@@ -17570,7 +17516,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2330,
+   "line": 2349,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -17583,7 +17529,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.11,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0006
     },
     "1.1": {
      "new_value": 0.385,
@@ -17599,7 +17545,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2332,
+   "line": 2351,
    "col": 32,
    "end_col": 36,
    "value": 0.25,
@@ -17628,7 +17574,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2334,
+   "line": 2353,
    "col": 32,
    "end_col": 36,
    "value": 0.2,
@@ -17641,7 +17587,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0002
     },
     "1.1": {
      "new_value": 0.22000000000000003,
@@ -17653,11 +17599,11 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.02,
-   "max_rel_delta_headcount": 0.0003
+   "max_rel_delta_headcount": 0.0002
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2338,
+   "line": 2357,
    "col": 36,
    "end_col": 44,
    "value": 84876.0,
@@ -17670,23 +17616,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0008
+     "max_rel_delta_headcount": 0.0007
     },
     "1.1": {
      "new_value": 93363.6,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.07,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.09,
-   "max_rel_delta_headcount": 0.0008
+   "max_rel_delta_headcount": 0.0007
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2339,
+   "line": 2358,
    "col": 25,
    "end_col": 30,
    "value": 320.0,
@@ -17699,23 +17645,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     },
     "1.1": {
      "new_value": 352.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.08,
-   "max_rel_delta_headcount": 0.0007
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2339,
+   "line": 2358,
    "col": 81,
    "end_col": 84,
    "value": 0.5,
@@ -17744,7 +17690,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2364,
+   "line": 2383,
    "col": 23,
    "end_col": 27,
    "value": 0.1,
@@ -17773,7 +17719,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2410,
+   "line": 2429,
    "col": 60,
    "end_col": 64,
    "value": 1000000000000.0,
@@ -17802,7 +17748,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2418,
+   "line": 2437,
    "col": 37,
    "end_col": 41,
    "value": 0.6,
@@ -17873,14 +17819,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0022
+     "max_rel_delta_headcount": 0.0015
     },
     "1.1": {
      "new_value": 0.027500000000000004,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0014
+     "max_rel_delta_headcount": 0.0022
     }
    },
    "n_flips": 0,
@@ -17902,19 +17848,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.07,
-     "max_rel_delta_headcount": 0.0546
+     "max_rel_delta_headcount": 0.0614
     },
     "1.1": {
      "new_value": 1.122,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.0,
-     "max_rel_delta_headcount": 0.0464
+     "max_rel_delta_headcount": 0.0512
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 4.07,
-   "max_rel_delta_headcount": 0.0546
+   "max_rel_delta_headcount": 0.0614
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18102,18 +18048,19 @@
    "effects": {
     "0.9": {
      "new_value": 0.882,
-     "verdict_flips": [
+     "verdict_flips": [],
+     "gate_set_changes": [
       {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
         "G6",
         "G7"
        ]
-      }
-     ],
-     "gate_set_changes": [
+      },
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
@@ -18135,20 +18082,15 @@
     },
     "1.1": {
      "new_value": 1.078,
-     "verdict_flips": [],
-     "gate_set_changes": [
+     "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": "HARD_FAIL",
+       "to": "PASS",
+       "fails": []
       }
      ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 6.06,
      "max_rel_delta_headcount": 0.0754
     }
@@ -18206,7 +18148,18 @@
     "1.1": {
      "new_value": 0.6050000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
@@ -18230,19 +18183,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.23,
-     "max_rel_delta_headcount": 0.0268
+     "max_rel_delta_headcount": 0.0246
     },
     "1.1": {
      "new_value": 1.7050000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.0,
-     "max_rel_delta_headcount": 0.0263
+     "max_rel_delta_headcount": 0.0241
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.23,
-   "max_rel_delta_headcount": 0.0268
+   "max_rel_delta_headcount": 0.0246
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18462,19 +18415,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.91,
-     "max_rel_delta_headcount": 0.0289
+     "max_rel_delta_headcount": 0.0628
     },
     "1.1": {
      "new_value": 9.350000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.9,
-     "max_rel_delta_headcount": 0.0325
+     "max_rel_delta_headcount": 0.0519
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.91,
-   "max_rel_delta_headcount": 0.0325
+   "max_rel_delta_headcount": 0.0628
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18491,19 +18444,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.0,
-     "max_rel_delta_headcount": 0.0221
+     "max_rel_delta_headcount": 0.0298
     },
     "1.1": {
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.91,
-     "max_rel_delta_headcount": 0.0125
+     "max_rel_delta_headcount": 0.0271
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.0,
-   "max_rel_delta_headcount": 0.0221
+   "max_rel_delta_headcount": 0.0298
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18520,19 +18473,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.0,
-     "max_rel_delta_headcount": 0.0221
+     "max_rel_delta_headcount": 0.0298
     },
     "1.1": {
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.91,
-     "max_rel_delta_headcount": 0.0125
+     "max_rel_delta_headcount": 0.0271
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.0,
-   "max_rel_delta_headcount": 0.0221
+   "max_rel_delta_headcount": 0.0298
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18556,12 +18509,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.01
+     "max_rel_delta_headcount": 0.0098
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.01
+   "max_rel_delta_headcount": 0.0098
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18643,12 +18596,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.01
+     "max_rel_delta_headcount": 0.0098
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.01
+   "max_rel_delta_headcount": 0.0098
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18810,14 +18763,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0038
     },
     "1.1": {
      "new_value": 176,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0039
+     "max_rel_delta_headcount": 0.004
     }
    },
    "n_flips": 0,
@@ -19100,7 +19053,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0106
+     "max_rel_delta_headcount": 0.0105
     },
     "1.1": {
      "new_value": 496,
@@ -19112,7 +19065,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0106
+   "max_rel_delta_headcount": 0.0105
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19158,7 +19111,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0106
+     "max_rel_delta_headcount": 0.0105
     },
     "1.1": {
      "new_value": 9900,
@@ -19170,7 +19123,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0106
+   "max_rel_delta_headcount": 0.0105
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19216,7 +19169,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0106
+     "max_rel_delta_headcount": 0.0105
     },
     "1.1": {
      "new_value": 0.05500000000000001,
@@ -19228,7 +19181,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0106
+   "max_rel_delta_headcount": 0.0105
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19562,7 +19515,18 @@
     "0.9": {
      "new_value": 58.5,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -19859,7 +19823,18 @@
     "1.1": {
      "new_value": 3080.0000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
@@ -19970,19 +19945,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.015
+     "max_rel_delta_headcount": 0.0153
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0151
+     "max_rel_delta_headcount": 0.0154
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0151
+   "max_rel_delta_headcount": 0.0154
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19999,19 +19974,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.015
+     "max_rel_delta_headcount": 0.0153
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0151
+     "max_rel_delta_headcount": 0.0154
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0151
+   "max_rel_delta_headcount": 0.0154
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20028,19 +20003,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0167
+     "max_rel_delta_headcount": 0.017
     },
     "1.1": {
      "new_value": 825.0000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0137
+     "max_rel_delta_headcount": 0.0138
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0167
+   "max_rel_delta_headcount": 0.017
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20057,19 +20032,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0167
+     "max_rel_delta_headcount": 0.017
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0137
+     "max_rel_delta_headcount": 0.0138
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0167
+   "max_rel_delta_headcount": 0.017
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20086,19 +20061,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.015
+     "max_rel_delta_headcount": 0.0153
     },
     "1.1": {
      "new_value": 2.4200000000000004,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0151
+     "max_rel_delta_headcount": 0.0154
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0151
+   "max_rel_delta_headcount": 0.0154
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20115,19 +20090,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0048
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 221,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0051
+     "max_rel_delta_headcount": 0.0031
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0051
+   "max_rel_delta_headcount": 0.0031
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20144,14 +20119,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.008
+     "max_rel_delta_headcount": 0.0078
     },
     "1.1": {
      "new_value": 24.200000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0078
+     "max_rel_delta_headcount": 0.008
     }
    },
    "n_flips": 0,
@@ -20260,7 +20235,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.012
+     "max_rel_delta_headcount": 0.0118
     },
     "1.1": {
      "new_value": 0.198,
@@ -20272,7 +20247,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.012
+   "max_rel_delta_headcount": 0.0118
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20289,19 +20264,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0152
+     "max_rel_delta_headcount": 0.0154
     },
     "1.1": {
      "new_value": 3960.0000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0127
+     "max_rel_delta_headcount": 0.0125
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0152
+   "max_rel_delta_headcount": 0.0154
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20376,19 +20351,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0027
+     "max_rel_delta_headcount": 0.0035
     },
     "1.1": {
      "new_value": 0.8800000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0021
+     "max_rel_delta_headcount": 0.0026
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0027
+   "max_rel_delta_headcount": 0.0035
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20405,19 +20380,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.032
+     "max_rel_delta_headcount": 0.0315
     },
     "1.1": {
      "new_value": 1.7600000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0261
+     "max_rel_delta_headcount": 0.0257
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.032
+   "max_rel_delta_headcount": 0.0315
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20434,19 +20409,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0161
+     "max_rel_delta_headcount": 0.0158
     },
     "1.1": {
      "new_value": 0.77,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0161
+     "max_rel_delta_headcount": 0.0158
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0161
+   "max_rel_delta_headcount": 0.0158
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20463,19 +20438,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0179
+     "max_rel_delta_headcount": 0.0176
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0146
+     "max_rel_delta_headcount": 0.0144
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0179
+   "max_rel_delta_headcount": 0.0176
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20492,19 +20467,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0499
+     "max_rel_delta_headcount": 0.049
     },
     "1.1": {
      "new_value": 0.935,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0407
+     "max_rel_delta_headcount": 0.0401
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0499
+   "max_rel_delta_headcount": 0.049
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20521,7 +20496,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0104
     },
     "1.1": {
      "new_value": 0.33,
@@ -20579,19 +20554,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0067
+     "max_rel_delta_headcount": 0.0065
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0055
+     "max_rel_delta_headcount": 0.0053
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0067
+   "max_rel_delta_headcount": 0.0065
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20637,19 +20612,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0022
+     "max_rel_delta_headcount": 0.002
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0017
+     "max_rel_delta_headcount": 0.0018
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0022
+   "max_rel_delta_headcount": 0.002
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20724,19 +20699,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.006
+     "max_rel_delta_headcount": 0.0058
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.006
+     "max_rel_delta_headcount": 0.0058
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.006
+   "max_rel_delta_headcount": 0.0058
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20753,19 +20728,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0067
+     "max_rel_delta_headcount": 0.0065
     },
     "1.1": {
      "new_value": 88.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0055
+     "max_rel_delta_headcount": 0.0053
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0067
+   "max_rel_delta_headcount": 0.0065
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20782,19 +20757,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0206
+     "max_rel_delta_headcount": 0.0199
     },
     "1.1": {
      "new_value": 3,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0206
+     "max_rel_delta_headcount": 0.0199
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0206
+   "max_rel_delta_headcount": 0.0199
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20811,7 +20786,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0027
+     "max_rel_delta_headcount": 0.0026
     },
     "1.1": {
      "new_value": 5,
@@ -20823,7 +20798,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0027
+   "max_rel_delta_headcount": 0.0026
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21014,19 +20989,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0056
+     "max_rel_delta_headcount": 0.0053
     },
     "1.1": {
      "new_value": 0.0044,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0056
+     "max_rel_delta_headcount": 0.0053
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0056
+   "max_rel_delta_headcount": 0.0053
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21159,19 +21134,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0089
+     "max_rel_delta_headcount": 0.0086
     },
     "1.1": {
      "new_value": 0.33,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0073
+     "max_rel_delta_headcount": 0.007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0089
+   "max_rel_delta_headcount": 0.0086
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21453,22 +21428,24 @@
     },
     "1.1": {
      "new_value": 401.50000000000006,
-     "verdict_flips": [
+     "verdict_flips": [],
+     "gate_set_changes": [
       {
-       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
         "G7"
        ]
       }
      ],
-     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -21492,7 +21469,18 @@
     "1.1": {
      "new_value": 0.77,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
@@ -21523,7 +21511,18 @@
        ]
       }
      ],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -22075,14 +22074,6 @@
      "new_value": 0.099,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -22101,17 +22092,23 @@
      ],
      "gate_set_changes": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
        "from": [
-        "G2",
-        "G6",
         "G7"
        ],
        "to": [
-        "G2",
         "G4",
-        "G6",
         "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
        ]
       }
      ],
@@ -22126,7 +22123,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 3,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22335,14 +22332,6 @@
      "new_value": 25,
      "verdict_flips": [
       {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G5"
-       ]
-      },
-      {
        "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -22352,6 +22341,18 @@
       }
      ],
      "gate_set_changes": [
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
       {
        "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
        "from": [
@@ -22391,7 +22392,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22470,14 +22471,6 @@
      "new_value": 0.9680000000000001,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G2"
-       ]
-      },
-      {
        "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -22503,6 +22496,16 @@
       }
      ],
      "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+       "from": [
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
       {
        "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
        "from": [
@@ -22570,7 +22573,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 4,
+   "n_flips": 3,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22617,20 +22620,20 @@
      "new_value": 0.765,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_abs_delta_years": 2.24,
+     "max_rel_delta_headcount": 0.0347
     },
     "1.1": {
      "new_value": 0.935,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_abs_delta_years": 2.27,
+     "max_rel_delta_headcount": 0.0476
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0
+   "max_abs_delta_years": 2.27,
+   "max_rel_delta_headcount": 0.0476
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22729,15 +22732,11 @@
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
        "from": [
-        "G2",
-        "G6",
-        "G7"
+        "G2"
        ],
        "to": [
         "G2",
-        "G4",
-        "G6",
-        "G7"
+        "G4"
        ]
       },
       {
@@ -22780,17 +22779,7 @@
    "effects": {
     "0.9": {
      "new_value": 0.765,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
@@ -22821,19 +22810,26 @@
       }
      ],
      "max_abs_delta_years": 7.41,
-     "max_rel_delta_headcount": 0.0486
+     "max_rel_delta_headcount": 0.0261
     },
     "1.1": {
      "new_value": 0.935,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": "HARD_FAIL",
+       "to": "PASS",
+       "fails": []
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 6.07,
-     "max_rel_delta_headcount": 0.0522
+     "max_rel_delta_headcount": 0.0201
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 7.41,
-   "max_rel_delta_headcount": 0.0522
+   "max_rel_delta_headcount": 0.0261
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22848,32 +22844,32 @@
     "0.9": {
      "new_value": 0.738,
      "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 5.09,
-     "max_rel_delta_headcount": 0.016
-    },
-    "1.1": {
-     "new_value": 0.902,
-     "verdict_flips": [],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
        "from": [
+        "G2"
+       ],
+       "to": [
         "G2",
         "G6",
         "G7"
-       ],
-       "to": [
-        "G2"
        ]
       }
      ],
+     "max_abs_delta_years": 5.08,
+     "max_rel_delta_headcount": 0.0155
+    },
+    "1.1": {
+     "new_value": 0.902,
+     "verdict_flips": [],
+     "gate_set_changes": [],
      "max_abs_delta_years": 4.16,
      "max_rel_delta_headcount": 0.0179
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 5.09,
+   "max_abs_delta_years": 5.08,
    "max_rel_delta_headcount": 0.0179
   },
   {
@@ -22889,32 +22885,32 @@
     "0.9": {
      "new_value": 1.215,
      "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 5.09,
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
+     "max_abs_delta_years": 5.08,
      "max_rel_delta_headcount": 0.0253
     },
     "1.1": {
      "new_value": 1.4850000000000003,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 4.16,
      "max_rel_delta_headcount": 0.0296
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 5.09,
+   "max_abs_delta_years": 5.08,
    "max_rel_delta_headcount": 0.0296
   },
   {
@@ -22929,32 +22925,22 @@
    "effects": {
     "0.9": {
      "new_value": 0.162,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 1.08,
-     "max_rel_delta_headcount": 0.0179
+     "max_abs_delta_years": 0.64,
+     "max_rel_delta_headcount": 0.0033
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.93,
-     "max_rel_delta_headcount": 0.0159
+     "max_abs_delta_years": 0.61,
+     "max_rel_delta_headcount": 0.0046
     }
    },
-   "n_flips": 1,
-   "max_abs_delta_years": 1.08,
-   "max_rel_delta_headcount": 0.0179
+   "n_flips": 0,
+   "max_abs_delta_years": 0.64,
+   "max_rel_delta_headcount": 0.0046
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22968,32 +22954,22 @@
    "effects": {
     "0.9": {
      "new_value": 1080.0,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 9.08,
-     "max_rel_delta_headcount": 0.0011
+     "max_abs_delta_years": 9.09,
+     "max_rel_delta_headcount": 0.0009
     },
     "1.1": {
      "new_value": 1320.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 7.43,
-     "max_rel_delta_headcount": 0.001
+     "max_rel_delta_headcount": 0.0009
     }
    },
-   "n_flips": 1,
-   "max_abs_delta_years": 9.08,
-   "max_rel_delta_headcount": 0.0011
+   "n_flips": 0,
+   "max_abs_delta_years": 9.09,
+   "max_rel_delta_headcount": 0.0009
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23007,32 +22983,22 @@
    "effects": {
     "0.9": {
      "new_value": 540.0,
-     "verdict_flips": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.34,
-     "max_rel_delta_headcount": 0.0005
+     "max_abs_delta_years": 0.33,
+     "max_rel_delta_headcount": 0.0006
     },
     "1.1": {
      "new_value": 660.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.27,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0005
     }
    },
-   "n_flips": 1,
-   "max_abs_delta_years": 0.34,
-   "max_rel_delta_headcount": 0.0005
+   "n_flips": 0,
+   "max_abs_delta_years": 0.33,
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23065,25 +23031,12 @@
       }
      ],
      "max_abs_delta_years": 2.43,
-     "max_rel_delta_headcount": 0.0723
+     "max_rel_delta_headcount": 0.0748
     },
     "1.1": {
      "new_value": 0.6050000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": [
-        "G2",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 1.96,
      "max_rel_delta_headcount": 0.0784
     }
@@ -23104,32 +23057,29 @@
    "effects": {
     "0.9": {
      "new_value": 0.5850000000000001,
-     "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0012
-    },
-    "1.1": {
-     "new_value": 0.7150000000000001,
      "verdict_flips": [
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
+       "from": "HARD_FAIL",
+       "to": "PASS",
+       "fails": []
       }
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0012
+     "max_rel_delta_headcount": 0.0014
+    },
+    "1.1": {
+     "new_value": 0.7150000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0013
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0012
+   "max_rel_delta_headcount": 0.0014
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23146,19 +23096,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.12,
-     "max_rel_delta_headcount": 0.0651
+     "max_rel_delta_headcount": 0.0701
     },
     "1.1": {
      "new_value": 1.1550000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.73,
-     "max_rel_delta_headcount": 0.0544
+     "max_rel_delta_headcount": 0.0706
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.12,
-   "max_rel_delta_headcount": 0.0651
+   "max_rel_delta_headcount": 0.0706
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23175,19 +23125,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.6,
-     "max_rel_delta_headcount": 0.0247
+     "max_rel_delta_headcount": 0.0239
     },
     "1.1": {
      "new_value": 0.6050000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.57,
-     "max_rel_delta_headcount": 0.0247
+     "max_rel_delta_headcount": 0.024
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.6,
-   "max_rel_delta_headcount": 0.0247
+   "max_rel_delta_headcount": 0.024
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23246,6 +23196,136 @@
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0138
+  },
+  {
+   "module": "evidence/engine-constants.yaml",
+   "line": 0,
+   "col": 0,
+   "end_col": 0,
+   "value": 25.0,
+   "code": "ramp_safety_buffer_m",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 22.5,
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": "HARD_FAIL",
+       "to": "PASS",
+       "fails": []
+      }
+     ],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.6,
+     "max_rel_delta_headcount": 0.0321
+    },
+    "1.1": {
+     "new_value": 27.500000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.6,
+     "max_rel_delta_headcount": 0.032
+    }
+   },
+   "n_flips": 1,
+   "max_abs_delta_years": 1.6,
+   "max_rel_delta_headcount": 0.0321
+  },
+  {
+   "module": "evidence/engine-constants.yaml",
+   "line": 0,
+   "col": 0,
+   "end_col": 0,
+   "value": 120.0,
+   "code": "ramp_turn_90_dwell_s",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 108.0,
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": "HARD_FAIL",
+       "to": "PASS",
+       "fails": []
+      }
+     ],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.88,
+     "max_rel_delta_headcount": 0.0261
+    },
+    "1.1": {
+     "new_value": 132.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.88,
+     "max_rel_delta_headcount": 0.0281
+    }
+   },
+   "n_flips": 1,
+   "max_abs_delta_years": 0.88,
+   "max_rel_delta_headcount": 0.0281
+  },
+  {
+   "module": "evidence/engine-constants.yaml",
+   "line": 0,
+   "col": 0,
+   "end_col": 0,
+   "value": 210.0,
+   "code": "ramp_turn_180_dwell_s",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 189.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.32,
+     "max_rel_delta_headcount": 0.0057
+    },
+    "1.1": {
+     "new_value": 231.00000000000003,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.32,
+     "max_rel_delta_headcount": 0.0085
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.32,
+   "max_rel_delta_headcount": 0.0085
+  },
+  {
+   "module": "evidence/engine-constants.yaml",
+   "line": 0,
+   "col": 0,
+   "end_col": 0,
+   "value": 120.0,
+   "code": "internal_tunnel_dwell_s",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 108.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.88,
+     "max_rel_delta_headcount": 0.0042
+    },
+    "1.1": {
+     "new_value": 132.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.88,
+     "max_rel_delta_headcount": 0.0071
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.88,
+   "max_rel_delta_headcount": 0.0071
   }
  ]
 }

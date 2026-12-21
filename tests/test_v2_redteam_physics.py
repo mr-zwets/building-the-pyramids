@@ -846,3 +846,29 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
     assert rep_a3.detailed_verdict == "PASS"
     rob = compute_engine_constant_pass_rate(khufu, prims, a3, supply_mode="coupled", n_draws=50)
     assert 0.10 <= rob <= 0.95
+
+
+def test_v40_commit_c_physics_derived_ramp_headways() -> None:
+    """Lock in v4.0 commit C: ramp headways are derived from grade-dependent hauling speed,
+    rope-train spacing, and corner-turn dwell (pre-registered test S1: 10 deg >= 1.15x 4 deg)."""
+    import math
+
+    khufu = load_site("giza-khufu")
+    prims = load_primitives()
+    p06b = load_plan(repo_root() / "plans/baselines/06b-rosell-roig-steelman.yaml")
+    cfg = SimulatorConfig(supply_mode="infinite_base", run_micro_des=False, stochastic_runs=0)
+
+    def _ier_years(deg: float) -> float:
+        g_tan = math.tan(math.radians(deg))
+        p = p06b.model_copy(
+            update={"lifting_phases": [p06b.lifting_phases[0].model_copy(update={"grade_tan_theta": g_tan})]}
+        )
+        return evaluate_plan(khufu, prims, p, cfg).estimated_years_total
+
+    y4 = _ier_years(4.0)
+    y7 = _ier_years(7.0)
+    y10 = _ier_years(10.0)
+    assert y4 < y7 < y10
+    assert y10 >= 1.15 * y4, (
+        f"Expected S1 grade sensitivity >= 1.15x, got {y10:.2f} / {y4:.2f} = {y10 / y4:.3f}x"
+    )

@@ -31,10 +31,11 @@ def test_steelmanned_baselines_and_geopolymer_fuel_wall() -> None:
     bdir = repo_root() / "plans" / "baselines"
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50)
 
-    # Under Simulator v2 true geotechnics & kinematics, sound ~50 m Houdin, Rosell Roig IER+CW,
-    # geotechnically sound 50 m hybrid, and W3 High-Tech all PASS!
+    # Under v4.0 physics-derived headways, Houdin 2-shift, Rosell Roig IER+CW, and W3 High-Tech PASS;
+    # single-helix 02-hybrid shifts from 26.8 -> 27.5 yr (BUDGET_EXCEEDED, zero physical blockers).
+    rep_02 = evaluate_plan(site, prims, load_plan(bdir / "02-hybrid-external-ramp.yaml"), cfg)
+    assert rep_02.detailed_verdict == "BUDGET_EXCEEDED"
     for fname in (
-        "02-hybrid-external-ramp.yaml",
         "04b-houdin-steelman-2shift.yaml",
         "06b-rosell-roig-steelman.yaml",
         "11-w3-ancient-high-tech-hybrid.yaml",
