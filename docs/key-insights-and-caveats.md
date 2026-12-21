@@ -29,6 +29,14 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
 
 ---
 
+> **Robustness notice (constant-sensitivity audit, 2026-12-21):** PASS verdicts in this document
+> are deterministic results at one set of engine constants, most of which carry no source. Under a
+> joint `±25%` perturbation of the 31 unsourced constants that decide Khufu verdicts, the passing
+> plans pass in only 14–66% of draws (Strict W1a 61%, Houdin 2-shift 27%, Rosell Roig IER 14%),
+> while the `v3.2` casualty wildcards fail in 100%. The `~15.6k` headcount match with Heit el-Ghurab
+> follows a `v3.2` parameter change (`support_ratio 0.16 → 0.28`) and is not independent
+> validation. See [contested-constants.md](contested-constants.md).
+
 ## 1. Core Quantitative Constraint & Sensitivity Findings (Strongest Results First)
 
 ### Finding 1 — Menkaure's Unfinished Granite Bosses Emerge Directly from Dolerite-Pounding Rates (Exp 1)

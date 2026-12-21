@@ -732,3 +732,82 @@ def test_v32_cold_read_audit_physics_closures() -> None:
     rep_s1r = evaluate_plan(khufu, prims, steep_1r, SimulatorConfig(supply_mode="coupled"))
     assert rep_s1r.gates["G4"].status == GateStatus.HARD_FAIL
     assert any("N-1" in v for v in rep_s1r.gates["G4"].violations)
+
+
+def test_v33_lever_inching_and_whistleblower_closures() -> None:
+    """Lock in v3.3: Khafre 400 t strict old_kingdom_attested lever-inching PASSES, Baalbek 800 t
+    still fails G5, honest v3.3 low-trace Khufu PASSES G1-G8, and 4 whistleblower bugs stay closed."""
+    khufu = load_site("giza-khufu")
+    temple = load_site("giza-khafre-temple")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50, seed=42)
+
+    # 1. Wildcard #12: Khafre 400 t pure old_kingdom_attested lever-inching PASSES all 7 gates!
+    lev = load_plan(repo_root() / "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml")
+    rep_lev = evaluate_plan(temple, prims, lev, cfg)
+    assert rep_lev.overall_physics_verdict == "PASS", rep_lev.bottleneck_summary
+    assert rep_lev.estimated_years_total < 3.0
+
+    # 2. Whistleblower closure: contact_type='iron_wheels' blocked without hardened_alloy_mechanical!
+    iron_na = lev.novel_assumptions[0].model_copy(
+        update={
+            "quantitative_params": lev.novel_assumptions[0].quantitative_params.model_copy(
+                update={"contact_type": "iron_wheels", "effective_friction_mu_k": 0.055}
+            )
+        }
+    )
+    rep_iron = evaluate_plan(
+        temple,
+        prims,
+        lev.model_copy(update={"novel_assumptions": [iron_na]}),
+        SimulatorConfig(supply_mode="coupled"),
+    )
+    assert rep_iron.gates["G4"].status == GateStatus.HARD_FAIL
+
+    # 3. Whistleblower closure: negative grade_tan_theta blocked on uphill quarry!
+    neg_lev = lev.model_copy(
+        update={"megalith_plan": lev.megalith_plan.model_copy(update={"grade_tan_theta": -0.05})}
+    )
+    assert (
+        evaluate_plan(temple, prims, neg_lev, SimulatorConfig(supply_mode="coupled")).gates["G5"].status
+        == GateStatus.HARD_FAIL
+    )
+
+    # 4. Whistleblower closure: under-floor flat_sledge mu_k=0.105 cannot erase pessimistic T3 scaling!
+    low_mu_na = lev.novel_assumptions[0].model_copy(
+        update={
+            "quantitative_params": lev.novel_assumptions[0].quantitative_params.model_copy(
+                update={"effective_friction_mu_k": 0.105}
+            )
+        }
+    )
+    rep_pess_cheat = evaluate_plan(
+        temple,
+        prims,
+        lev.model_copy(
+            update={
+                "novel_assumptions": [low_mu_na],
+                "megalith_plan": lev.megalith_plan.model_copy(update={"grade_tan_theta": 0.0}),
+            }
+        ),
+        SimulatorConfig(supply_mode="coupled", primitive_corner="pessimistic", bedrock_corner="low"),
+    )
+    assert rep_pess_cheat.gates["G5"].status == GateStatus.HARD_FAIL
+
+    # 5. Wildcard #13: Honest v3.3 low-trace Khufu champion PASSES G1-G8!
+    st33 = load_plan(repo_root() / "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml")
+    rep_st33 = evaluate_plan(
+        khufu,
+        prims,
+        st33,
+        SimulatorConfig(
+            supply_mode="coupled",
+            run_micro_des=True,
+            stochastic_runs=50,
+            seed=42,
+            include_subterranean_works=True,
+        ),
+    )
+    assert rep_st33.overall_physics_verdict == "PASS", rep_st33.bottleneck_summary
+    assert rep_st33.engine2_report is not None
+    assert rep_st33.engine2_report.ramp_masonry_volume_m3 < 70_000.0

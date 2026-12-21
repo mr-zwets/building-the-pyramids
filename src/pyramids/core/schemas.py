@@ -344,9 +344,9 @@ class NovelAssumptionParams(BaseModel):
     rope_count: int = Field(default=4, ge=1)
     rope_diameter_m: float = Field(default=0.05, gt=0.005)
     timber_beam_section_m2: float = Field(default=0.09, gt=0.001)
-    drive_mode: Literal["direct_haul", "counterweight_funicular", "gantry_crane", "capstan_winch"] = (
-        "direct_haul"
-    )
+    drive_mode: Literal[
+        "direct_haul", "counterweight_funicular", "gantry_crane", "capstan_winch", "lever_inching"
+    ] = "direct_haul"
     ballast_mode: Literal["none", "living_climbers", "carried_ballast", "gravity_water"] = "none"
     contact_type: Literal["flat_sledge", "wood_rollers", "iron_wheels"] = "flat_sledge"
     mechanical_advantage: float = Field(default=1.0, ge=1.0, le=24.0)

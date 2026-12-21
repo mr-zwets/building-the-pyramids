@@ -319,11 +319,21 @@ def evaluate_engine2_supply(
                 water_lock_faces_h[face] = max(water_lock_faces_h.get(face, 0.0), z_top_p)
     water_lock_timber_m3 = sum(450.0 * min(2.2, max(0.7, z_f / 65.0)) for z_f in water_lock_faces_h.values())
 
+    is_meg_lever_inch = (
+        plan.megalith_plan.final_lift_mechanism == EdgeType.NOVEL_EDGE
+        and plan.megalith_plan.novel_assumption_ref is not None
+        and plan.get_novel_assumption(plan.megalith_plan.novel_assumption_ref).quantitative_params.drive_mode
+        == "lever_inching"
+    )
     meg_rig_timber_m3 = (
-        1200.0
-        if site.megaliths
-        and plan.megalith_plan.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
-        else 0.0
+        250.0
+        if site.megaliths and is_meg_lever_inch
+        else (
+            1200.0
+            if site.megaliths
+            and plan.megalith_plan.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
+            else 0.0
+        )
     )
     rig_timber_scale = 0.65 if has_hardened_tech else 1.0
     timber_m3_required = (

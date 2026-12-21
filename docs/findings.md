@@ -570,3 +570,32 @@ PASSED `G1–G7` with zero Micro-DES deadlocks and `67%` true adverse 3×3 T3 su
      at 17× less temporary fill than Strict `W1a`). Also fixed a false-positive `"roller"` substring
      match on `"zero cylindrical rollers"` in `gates.py`.
 - **Verification:** `ruff check`, strict `mypy` (23 source files), and `pytest` (`26/26` passing).
+
+## 2026-12-21 — Engine Constant Sensitivity Audit (Simulator v3.2, `e02a15b`)
+
+- **Question:** Do the Khufu PASS / HARD_FAIL verdicts follow from sourced physics, or from unsourced
+  numeric literals inside `gates.py` and `supply.py`?
+- **Scenario:** all 29 `giza-khufu` plans (baselines, wildcards, agent runs); `supply_mode=coupled`,
+  no Micro-DES, no shocks, `G8` off; clean checkout of `e02a15b` (uncommitted `v3.3` edits excluded).
+- **Parameter vector:** each of 694 literals scaled one at a time by `x0.9 / x1.1` and `x0.75 / x1.25`;
+  then 31 contested groups jointly by independent `U[0.75, 1.25]`, 400 draws, seed `20261221`.
+- **Reproduce:** `uv run python scripts/constant_sensitivity_audit.py` (`--factors 0.9 1.1 --out
+  reports/constant-sensitivity-audit-10pct`; `--joint 400`).
+
+| Result | Value |
+|---|---|
+| Non-identity literals flipping ≥ 1 verdict (`±10%` / `±25%`) | 21 / 56, of which 0 / 4 have a nearby citation |
+| Literals with no effect on any Khufu plan at `±25%` | 459 of 694 |
+| Joint pass fraction, baseline-PASS plans | 14% (Rosell Roig IER, hybrid external ramp) – 66% (W3 high-tech hybrid); Strict W1a 61%, Houdin 2-shift 27% |
+| Joint pass fraction, baseline-FAIL plans | 0% for 16 of 18; 3% and 2% for the other two |
+| Largest single-literal duration effect | `earthwork_rate_loose = 1200 m³/d` (`gates.py:2166`): `27.3 yr` at `x0.75` |
+| Strict W1a headcount, `support_ratio` 0.16 → 0.28 | 14,404 → 15,639 (v3.1: 13,451; v2: 8,889) |
+
+**What this changes:** (1) PASS verdicts are knife-edge outcomes of plans optimized against the
+current constants. They should be reported as pass fractions, and the three classic Khufu families
+cannot be ranked by this simulator until the constants are sourced. (2) The `v3.2` casualty-log
+failures are robust to constant magnitudes (they fail on 4–5 gates at once). (3) The Heit el-Ghurab
+headcount agreement is a calibration outcome, not validation. (4) Finding 2's quarry-bound
+vs. lift-bound switch depends on two unsourced quarry constants (`1.05` quarrymen per metre of face,
+`0.55` per extra bench). Full list, reasoning and recommended fixes:
+[contested-constants.md](contested-constants.md).

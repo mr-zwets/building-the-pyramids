@@ -1,0 +1,247 @@
+# Contested Engine Constants & Verdict Robustness (Simulator v3.2, `e02a15b`)
+
+This document lists the numeric constants hardcoded inside `src/pyramids/engine1/gates.py` and
+`src/pyramids/engine2/supply.py` that decide Khufu verdicts, states why each is contested, and records
+how robust the current PASS / HARD_FAIL verdicts are to them. It applies the AGENTS.md rule
+*"No hidden magic numbers. Every rate, friction coefficient, or strength limit must carry a source or
+explicit `[low, central, high]` range"* to the engine code itself, which `evidence/primitives.yaml`
+(35 sourced primitives) does not cover.
+
+The audit was run on a clean, frozen checkout of commit `e02a15b` (Simulator v3.2). No engine file
+was modified.
+
+## 1. Reproduction
+
+```bash
+uv run python scripts/constant_sensitivity_audit.py                       # one-at-a-time, x0.75 / x1.25
+uv run python scripts/constant_sensitivity_audit.py --factors 0.9 1.1 \
+    --out reports/constant-sensitivity-audit-10pct                         # one-at-a-time, x0.9 / x1.1
+uv run python scripts/constant_sensitivity_audit.py --joint 400            # joint Monte Carlo over CONTESTED
+```
+
+Each run takes `< 10 s` on 24 cores. Outputs:
+[constant-sensitivity-audit.md](../reports/constant-sensitivity-audit.md),
+[constant-sensitivity-audit-10pct.md](../reports/constant-sensitivity-audit-10pct.md),
+[constant-sensitivity-audit-joint.md](../reports/constant-sensitivity-audit-joint.md) (+ `.json`).
+
+## 2. Method
+
+- **Scope:** every `int`/`float` literal in `gates.py` and `supply.py` (`694` literals), except exact
+  `0` and `±1`, `round()` digit arguments, and subscript indices. Primitives in
+  `evidence/primitives.yaml`, plan YAML values, site dossiers, `simulator.py`, `micro_des/`,
+  `subterranean.py` and `closed_form.py` are out of scope.
+- **Plans:** all `29` `giza-khufu` plans in `plans/baselines/`, `plans/wildcards/` and
+  `plans/agent-runs/`. Evaluation is `supply_mode="coupled"`, no Micro-DES, no stochastic shocks,
+  `G8` off, so every difference is caused by the perturbed literal alone.
+- **One-at-a-time:** each literal is scaled by each factor (integers move by at least `1`). The
+  mutated module is compiled in memory and hot-swapped into every module that imported from it.
+  A *flip* is a change between `PASS`/`MARGINAL` and `HARD_FAIL`.
+- **Joint Monte Carlo:** the `31` `CONTESTED` groups in the script (Section 4) are each scaled
+  independently by `U[0.75, 1.25]` per draw, `400` seeded draws (seed `20261221`). One physical
+  parameter written on several lines (for example the shift heat factor in both `gates.py` and
+  `supply.py`) moves as one group.
+- **Identities:** literals that are mathematics or unit conversions (`d / 2` for radius, `** 2`,
+  wedge `1/3`, `4` sides of a square, `3600 s/h`, `1e6 Pa/MPa`) are tagged `identity` in the report.
+  Their flips only show how close a plan sits to a margin.
+- **Why `±25%`:** the project's own sourced primitives carry wider bands than this (for example
+  dolerite pounding `5–25 cm³/h`), so `±25%` on an unsourced engineering judgement is a conservative
+  stand-in for "no source given". It is not a claim that each true value lies in that band.
+
+## 3. Results
+
+### 3.1 Counts
+
+| Quantity | `±10%` | `±25%` |
+|---|---:|---:|
+| Literals audited | 694 | 694 |
+| Literals with no effect on any Khufu plan's verdict, duration or headcount | 485 | 459 |
+| Literals that flip ≥ 1 verdict | 29 | 69 |
+| ... excluding math/unit identities | **21** | **56** |
+| ... of the flippers, with a citation or `primitives.` reference within 3 lines | 0 | 4 |
+
+The `459` inert literals sit in branches that none of the 29 Khufu plans exercise, or they only
+move margins that are not binding. They are untested by this audit, not validated by it. Other sites
+or new plans may activate them.
+
+### 3.2 Verdict robustness under joint uncertainty (`±25%`, 400 draws)
+
+| Plan | Baseline | Pass fraction | Years P10 / P50 / P90 |
+|---|---|---:|---|
+| `11-w3-ancient-high-tech-hybrid` | PASS | 66% | 9.9 / 12.1 / 15.6 |
+| `agent-runs/…mode-b-strict-w1a-hatnub` (`agent3-strict-w1a-v7`) | PASS | 61% | 19.0 / 22.1 / 25.3 |
+| `wildcard-subterranean-g8-khufu-v1` | PASS | 56% | 15.7 / 18.5 / 22.6 |
+| `wildcard-zero-sheave-open-corners-v1` | PASS | 52% | 20.1 / 23.4 / 26.5 |
+| `wildcard-geopolymer-rescue-v1` | PASS | 29% | 16.2 / 18.9 / 23.2 |
+| `wildcard-20yr-1bench-speedrun-v1` | PASS | 28% | 11.3 / 13.1 / 15.9 |
+| `04b-houdin-steelman-2shift` | PASS | 27% | 16.0 / 20.2 / 26.6 |
+| `agent-runs/…mode-a-blind-funicular-hybrid` | PASS | 26% | 15.7 / 19.4 / 24.5 |
+| `wildcard-water-lock-rescue-v1` | PASS | 26% | 17.5 / 20.3 / 23.4 |
+| `06b-rosell-roig-steelman` | PASS | 14% | 16.9 / 21.1 / 27.7 |
+| `02-hybrid-external-ramp` | PASS | 14% | 24.2 / 28.2 / 33.0 |
+| `03b-hatnub-plus-counterweight` | HARD_FAIL | 3% | 25.6 / 31.0 / 39.0 |
+| `agent-runs/…w6-wildcard-hydro-roll-tower` | HARD_FAIL | 2% | 22.7 / 28.6 / 37.0 |
+| 16 other baseline-`HARD_FAIL` plans (incl. all `v3.2` casualty wildcards) | HARD_FAIL | 0% | — |
+
+### 3.3 Interpretation
+
+1. **PASS verdicts are knife-edge; HARD_FAIL verdicts are robust.** Counting only non-identity
+   literals, 10 of the 11 passing plans flip under `±25%` of at least 4 single literals (up to 28 for
+   `02-hybrid-external-ramp`), and 8 of 11 flip under `±10%` of at least one. Every passing plan
+   fails in 34–86% of joint draws. Among the 18 baseline-fail plans, one-at-a-time perturbation
+   rescues none at `±10%` and only `03b-hatnub-plus-counterweight` (2 literals) at `±25%`, and no
+   baseline-fail plan passes in more than 3% of joint draws. This is
+   the expected signature of plans that were iteratively optimized against the simulator until they
+   just passed: they sit on the margins defined by these constants.
+2. **The simulator does not rank the three classic Khufu families.** Strict W1a (61%), Houdin 2-shift
+   (27%) and Rosell Roig IER (14%) overlap heavily, and which constant drives failure differs per
+   family (Section 3.4). Statements of the form "family X survives, family Y is tensioned" depend
+   on constant choices that have no source.
+3. **The casualty log is robust to constant magnitudes, not to rule choice.** The `v3.2` casualties
+   (Stealth, Herodotus-Isler, Desert Minimalist, Wind-Treadwheel) fail in 400/400 draws, usually on
+   4–5 gates at once. This audit perturbs thresholds, not categorical rules. Rules such as "no loose
+   rollers above 10% grade" or "Bronze-Age MA ≤ 2.5" are tested only through their numeric threshold.
+   Whether each rule should exist at all needs a human domain review.
+4. **Several `v3.2` cold-read additions are now the binding constraints.** The summit-cap height
+   fraction and summit step width (`gates.py:636, 649`) are the top failure drivers for Strict W1a,
+   the subterranean and zero-sheave wildcards. The IER check height (`gates.py:582`) is the top
+   driver for the funicular hybrid and the high-tech hybrid. These rules were added in one review
+   pass with no source.
+
+### 3.4 Top failure drivers per passing plan
+
+Mean multiplier in failing draws minus mean multiplier in passing draws (sign: `+` means raising the
+constant causes failure). Full table in
+[constant-sensitivity-audit-joint.md](../reports/constant-sensitivity-audit-joint.md).
+
+| Plan | Top 3 drivers |
+|---|---|
+| Strict W1a | `summit_cap_height_frac` `+0.120`, `hatnub_max_grade` `−0.079`, `rope_diameter_cap_m` `−0.036` |
+| Houdin 2-shift | `two_shift_daily_mult` `−0.083`, `haulers_per_m_lane` `−0.081`, `shift_heat_factor_2shift` `−0.078` |
+| Rosell Roig IER | `haulers_per_m_lane` `−0.116`, `ier_check_height_frac` `+0.115`, `rope_derate_wear` `−0.050` |
+| Blind funicular | `ier_check_height_frac` `+0.153`, `rope_diameter_cap_m` `−0.130`, `extra_bench_face_gain` `+0.043` |
+| 1-bench speedrun | `rope_diameter_cap_m` `−0.183`, `ier_check_height_frac` `+0.136`, `earthwork_m3_day_masonry` `−0.037` |
+| Hybrid external ramp | `shift_heat_factor_1shift` `−0.137`, `haulers_per_m_lane` `−0.094`, `headway_spiral_s` `+0.064` |
+
+## 4. Contested Constants
+
+Columns: flips are verdict flips summed over the 29 plans at `±10%` / `±25%` one-at-a-time; `ΔYears`
+and `ΔHC` are the largest change in coupled duration and peak headcount over all plans at `±25%`.
+Locations are at `e02a15b`. The audit script matches by source line, not line number.
+
+### 4.1 Rigging and rope strength (`G4`)
+
+| Group | Value | Location | Flips ±10/±25 | Why contested | Needed |
+|---|---:|---|---:|---|---|
+| `rope_diameter_cap_m` | `0.11 m` | `gates.py:1266` | 2 / 7 | "Practical handling & bend-radius limit" with no source. Decides which plans may use heavy hawsers. | Archaeological rope finds (Wadi Gawasis, Giza boat pits) and hand-hauling practice `[verify in E2/E3]` |
+| `rope_derate_splice` / `_bend` / `_wear` | `0.80` / `0.78` / `0.84` | `gates.py:130–132` | 0 / 2 each | Multiplied together they remove ~48% of rope strength. Plausible order of magnitude for plant-fibre rope, but each is a separate unsourced judgement. | Move to `primitives.yaml` with `[low, central, high]` from fibre-rope testing literature `[verify in E3]` |
+| `sheave_min_width_m` | `0.18 m` | `gates.py:1317` | 0 / 2 | Floor on sheave width per rope. | Source or derive from rope diameter only |
+| `gallery_sheave_width_frac` | `0.85` | `gates.py:1326` | 0 / 2 | Usable fraction of Grand Gallery width for sheaves. | Geometric derivation |
+
+### 4.2 Geometry and clearance rules (`G2`)
+
+| Group | Value | Location | Flips ±10/±25 | Why contested | Needed |
+|---|---:|---|---:|---|---|
+| `summit_cap_height_frac` | `0.80` | `gates.py:636` | 0 / 6 | Above 80% of height, step-lever phases skip the full tread-width check. A step function added in `v3.2`; top driver for 3 passing plans. | Replace the step with a continuous tread-vs-block-size check, or justify 0.80 |
+| `summit_min_step_w_m` | `0.35 m` | `gates.py:649` | 0 / 6 | Minimum summit step width for lever staging. | Source (lever crew footing) |
+| `ier_check_height_frac` | `0.88` | `gates.py:582` | 3 / 4 | IER width is checked at the course at 88% of height rather than across the whole phase. Already flagged by Agent #1's whistleblower notes and still open. | Check every course in the phase; remove the constant |
+| `ier_min_vert_pitch_m` | `2.5 m` | `gates.py:614` | 0 / 3 | Vertical headroom between IER wraps. | Derive from load height + crew clearance |
+| `hatnub_max_grade` | `0.25` | `gates.py:1494, 1830` | 2 / 8 | Error message calls it "Khufu-attested (14°)". The ramp is attested at the Hatnub travertine quarry and dated to Khufu's reign, not observed at Giza. The threshold should equal the published measured slope, with its uncertainty, and no Hatnub entry exists yet in `evidence/`. | Primary publication of the Hatnub ramp `[verify in E2]` |
+
+### 4.3 Crew packing and traction (`G5`)
+
+| Group | Value | Location | Flips ±10/±25 | Why contested | Needed |
+|---|---:|---|---:|---|---|
+| `haulers_per_m_lane` | `28 /m` | `gates.py:1651` | 2 / 6 | Bulk-block team cap per metre of lane width, independent of rope length. | Derive from rope length × packing density (`workers/m²`), as `docs/physical-model.md` describes |
+| `meg_file_spacing_m` × `meg_haulers_per_file` | `0.85 m` × `38` | `gates.py:1849, 1853` | 0 / 3 each | Megalith teams pack `38 / 0.85 ≈ 44.7` haulers per metre of width, versus `28` for bulk blocks. The same act of hauling uses two packing densities. | One shared packing primitive |
+
+### 4.4 Throughput, shifts and durations (`G6`)
+
+| Group | Value | Location | Flips ±10/±25 | ΔYears | ΔHC | Why contested |
+|---|---:|---|---:|---:|---:|---|
+| `shift_heat_factor_1shift` | `0.85` | `gates.py:1894`, `supply.py:364` | 1 / 3 | 22.2 | 14% | Fraction of a shift that is productive. Changes duration linearly for every plan. |
+| `shift_heat_factor_2shift` / `two_shift_daily_mult` | `0.82` / `1.35` | `gates.py:1894, 1896` | 0 / 1 | 15.3 | 6% | `1.35` replaced `1.55` in `v3.2` with no source. It decides whether 2-shift plans (Houdin steelman, speedrun) pass. |
+| `headway_*_s` (straight 180, spiral 210, IER 280, zigzag 360, internal 420) | s | `gates.py:2028–2036` | 0–1 / 0–2 | up to 7.7 | up to 19% | Fixed per edge type, not derived from speed, path length and corner dwell (unlike `FLANK_TRACK` after `v3.2`). Their ratios partly set the ranking between ramp architectures. Rosell Roig's published 4–6 min IER dispatch headway brackets the IER value only. |
+| `pace_ref_mu` | `0.18` | `gates.py:2072` | 1 / 1 | 3.0 | 5% | Reference friction used to scale headway; should be the plan's own primitive. |
+| `earthwork_m3_day_loose` / `_masonry` | `1200` / `600 m³/d` | `gates.py:2166–2167` | 1 / 1 | **27.3** / 1.0 | 0% | Site-wide temp-works rate that does not scale with crew size. The single largest duration effect found. |
+| `lever_stack_workforce_frac` | `0.55` | `gates.py:2051` | 0 / 1 | 7.5 | 24% | Share of workforce available to lever tiers. |
+| `temp_finish_serial_frac` | `0.65` | `gates.py:2196`, `supply.py:260` | 2 / 2 | 0.0 | 0% | Fraction of temp-works and finishing on the critical path. |
+
+### 4.5 Quarry and supply (`G7`)
+
+| Group | Value | Location | Flips ±10/±25 | ΔYears | ΔHC | Why contested |
+|---|---:|---|---:|---:|---:|---|
+| `quarrymen_per_m_face` | `1.05 /m` | `supply.py:148` | 0 / 4 | 6.4 | 14% | Sets quarry output and therefore the quarry-bound vs. lift-bound switch reported as Finding 2 in `key-insights-and-caveats.md`. |
+| `extra_bench_face_gain` | `0.55` | `supply.py:147` | 0 / 0 | 1.6 | 6% | Face-length gain per extra bench. Also drives the "1-bench vs 2-bench phase flip" in Finding 2. |
+| `camp_support_ratio` | `0.28` | `supply.py:433` | 0 / 0 | 0.0 | 5% | See Section 5. |
+| `quarry_haul_overhead` | `1.7` | `supply.py:365` | 0 / 0 | 0.0 | 3% | Return-walk/rigging overhead on the work-energy hauler bill. |
+
+The labour-regime profiles (`supply.py:46–75`: `power_multiplier`, `availability_multiplier`,
+`breakage_rework_rate`, `guard_overseer_fraction`) are scenario definitions rather than engine
+physics, but their values are also unsourced. The default (fall-through) profile's
+`availability_multiplier = 0.98` (`supply.py:68`) flips
+2 plans at `×0.75` and moves duration by up to `22.2 yr`. The `coerced_slaves` result in Finding 2
+(`0.68×` output) follows directly from these numbers, as that finding already states.
+
+## 5. Headcount Calibration Is Circular
+
+`key-insights-and-caveats.md` reports that the Strict W1a build needs `~15.6k` people, "aligning
+directly with Lehner's `15,000–25,000` Heit el-Ghurab estimate". The same plan's headcount across
+simulator versions:
+
+| Simulator | Strict W1a headcount | Inside 15k–25k? |
+|---|---:|---|
+| `v2` Round 3 (`findings.md`) | 8,889 | no |
+| `v3.1` (`ea80913`) | 13,451 | no |
+| `v3.2` with `support_ratio = 0.16` (only change) | 14,404 | no |
+| `v3.2` (`e02a15b`, `support_ratio = 0.28`) | 15,639 | yes |
+
+The `v3.2` commit raised `support_ratio` from `0.16` to `0.28` as one of the AI cold-read audit
+fixes, and added energy-billed quarry haulers and donkey drovers. That change
+alone moves the result across the 15k lower bound. A target that informed the parameter change
+cannot then serve as validation of it. **Heit el-Ghurab should be treated as held-out validation
+data, and any parameter changed after comparing with it should be flagged as calibrated to it.**
+
+## 6. Site Data Hardcoded in Engine Code
+
+AGENTS.md: *"Site data stays out of the core engine."* These Khufu facts are literals in `gates.py`
+or `supply.py` and belong in `evidence/sites/giza-khufu/site.yaml`:
+
+| Literal | Location | Meaning |
+|---|---|---|
+| `41.5`, `45.0` m | `gates.py:720` | Grand Gallery handover / King's Chamber elevations |
+| `26.2°` | `gates.py:1679, 1712` | Grand Gallery inclination (also reused for non-gallery counterweight tracks) |
+| `84_876.0 m³` | `gates.py:2187` | Khufu casing volume used to scale every site's finishing time |
+| `60_000.0 kg` | `gates.py:2161` | Reference megalith mass (King's Chamber beams) |
+| `60.0 m` | `gates.py:1200` | Giza watershed elevation cap for gravity-fed water locks |
+| `350.0 kt` | `supply.py:473` | Wet-climate fuel ceiling. The arid ceiling is read from the site dossier and the wet one is hardcoded. |
+
+## 7. Recommended Changes (not yet applied)
+
+The engine files currently carry uncommitted `v3.3` edits from another agent, so this audit changes
+no engine code. In order of priority:
+
+1. **Move every `CONTESTED` group into `evidence/primitives.yaml`** with `low / central / high`,
+   `source_id`, `tier`, and `adverse_direction`. Keep the current value as `central` and mark it
+   `[verify in E3]` until a source is found. The existing 3×3 T3 survival and shadow-price machinery
+   then covers these constants automatically.
+2. **Report PASS as a pass fraction** under joint primitive + constant uncertainty, not as a single
+   deterministic verdict, wherever plans are compared or ranked.
+3. **Derive instead of assert:** headways from kinematics (as `v3.2` already did for `FLANK_TRACK`);
+   temp-works rate from crew size × per-worker productivity; hauler packing from one shared
+   `workers/m²` primitive; IER clearance checked at every course.
+4. **Move site literals (Section 6) into the site dossier.**
+5. **Freeze before testing.** Re-run this audit (`< 10 s`) after every engine change and record the
+   commit in the report header (the script does this automatically). Any finding produced before a
+   later engine change is provisional until re-run.
+6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
+   held-out validation targets.** Do not tune engine constants while looking at them.
+
+## 8. Limits of This Audit
+
+- One-at-a-time and independent-uniform joint sampling; no correlation structure between constants.
+- `±25%` is a uniform stand-in, not an elicited range per constant.
+- Only the 29 Khufu plans; other sites exercise other branches.
+- Categorical rules (bans, enum checks, required hardware) are only perturbed through their numeric
+  thresholds.
+- `evidence/primitives.yaml` values are held at their `central`/selected corner; combining this audit
+  with the existing T3 primitive sweeps would widen the spreads in Section 3.2, not narrow them.

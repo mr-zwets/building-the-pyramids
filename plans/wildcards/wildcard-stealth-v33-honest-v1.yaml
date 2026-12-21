@@ -1,0 +1,138 @@
+plan_id: wildcard-stealth-v33-honest-v1
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1b
+description: >-
+  Wildcard #13 (Honest v3.3 Low-Trace / Stealth Comeback Architect): 1-shift arid 2560 BCE
+  Bronze-Age Khufu plan (300 d/yr x 8.5 h x 1 shift, 2 quarry benches, rotating_corvee_plus_pros,
+  800 water-portage donkeys, 0 oxen, 0 elephants, solid_quarried, 0 novel assumptions,
+  all 4 corners exposed, 100% W1b-compliant, zero rolling_wood on slopes, honest G1-G8 closure).
+  Demonstrates the true v3.3 minimum-fill / minimum-masonry floor under real 3D Grand Gallery
+  handover geometry (z >= 41.5 m) and Rankine retaining-wall physics: compact East+West 12%
+  mudbrick basal embankments (Courses 1-3, z=3.81 m, 0 m3 stone masonry) for 6.34 t basal blocks;
+  a 24.0 m wide, 25% Hatnub-envelope dressed-stone South approach ramp terminating directly at
+  Course 48 (z=41.52 m, 166 m run, 63,130 m3 Rankine stone masonry); real Grand Gallery
+  counterweight hoisting (z=41.52 -> 64.5 m, grade=0.30, 21x110 mm flax ropes in 3 staggered
+  tiers inside the 2.09 m gallery, 0 turns); and a 4-channel helical integrated edge ramp
+  (Courses 49-210, 12% wetted tafla, 0 m3 exterior masonry).
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 16000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 800
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+novel_assumptions: []
+lifting_phases:
+  - name: phase-1a-basal-mudbrick-embankments
+    course_start: 1
+    course_end: 3
+    edge_type: straight_ramp
+    novel_assumption_ref: null
+    active_faces: [east, west]
+    grade_tan_theta: 0.12
+    lanes_up: 4
+    lanes_down: 1
+    lane_width_m: 5.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.075
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-1b-south-hatnub25-gg-approach
+    course_start: 4
+    course_end: 48
+    edge_type: hatnub_ramp
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 0.25
+    lanes_up: 4
+    lanes_down: 1
+    lane_width_m: 4.8
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.088
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-2-4channel-helical-ier
+    course_start: 49
+    course_end: 210
+    edge_type: integrated_edge_ramp
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 0.12
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.4
+    corner_turn_pad_m: 4.6
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.070
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 41.52
+  final_lift_mechanism: counterweight
+  grade_tan_theta: 0.30
+  corridor_width_m: 5.2
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: rotating_sheave
+  rope_count: 21
+  rope_diameter_m: 0.110
+  lubricant: wetted_tafla_sleepers
+  haul_unit: counterweight
+  burst_heave_and_chock: false
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress
+subterranean_plan:
+  excavation_method: blind_tunnel
+  ventilation_strategy: natural_draft
+  extra_vent_shafts: 0
+  drifts_per_shaft: 1
+  dewatering_method: rope_hoist_water_bags
+  reuse_leveling_spoil_fraction: 0.40

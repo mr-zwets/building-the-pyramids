@@ -76,15 +76,15 @@ def _effective_mu_k(
     if edge_type == EdgeType.NOVEL_EDGE and novel_ref:
         na_p = plan.get_novel_assumption(novel_ref).quantitative_params
         has_hard = "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
-        # v2.7: Scale NovelAssumption friction proportionally across T3 corners (no frozen pessimistic mu_k!)
+        # v2.7/v3.3: Clamp Bronze-Age flat_sledge floor BEFORE scaling across T3 corners
+        # (prevents under-floor mu_k=0.105 from erasing pessimistic T3 friction uncertainty!)
+        base_mu = na_p.effective_friction_mu_k
+        if not has_hard and na_p.contact_type == "flat_sledge":
+            base_mu = max(base_mu, primitives.sledge_mu_k_tafla_sleepers.low)
         t3_mu_scale = primitives.sledge_mu_k_tafla_sleepers.pick(corner) / max(
             primitives.sledge_mu_k_tafla_sleepers.central, 0.05
         )
-        mu_val = na_p.effective_friction_mu_k * t3_mu_scale
-        # Bronze-Age flat sledges cannot beat experimental wetted-tafla lower bound (0.14, Fall et al. 2014)
-        if not has_hard and na_p.contact_type == "flat_sledge":
-            mu_val = max(mu_val, primitives.sledge_mu_k_tafla_sleepers.low)
-        return mu_val
+        return base_mu * t3_mu_scale
     if edge_type == EdgeType.ROLLING_CRADLE or lubricant == "rolling_wood":
         if corner in ("low", "optimistic"):
             return 0.08
@@ -733,6 +733,19 @@ def evaluate_engine1_gates(
                     f"from handover z={mp.handover_elevation_m:.1f} m) reaches only z={z_center_max:.1f} m "
                     f"at pyramid center (< {meg.elevation_z_m:.1f} m; need grade >= {req_g:.2f})"
                 )
+        # v3.3: Block level (0%) lever-inching vertical elevation teleportation above handover_elevation_m!
+        if (
+            mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
+            and mp.novel_assumption_ref is not None
+            and plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params.drive_mode
+            == "lever_inching"
+            and meg.elevation_z_m > mp.handover_elevation_m + 1.0
+            and mp.grade_tan_theta <= 0.0
+        ):
+            g2_violations.append(
+                f"Megalith '{meg.id}' at z={meg.elevation_z_m:.1f} m cannot be lifted vertically above "
+                f"handover z={mp.handover_elevation_m:.1f} m via grade={mp.grade_tan_theta:.3f} lever-inching"
+            )
         # Check elevation coverage: if a straight/Hatnub megalith ramp stops below an upper monolith,
         # the covering upper phase must be geometrically able to turn/carry that monolith!
         if meg.elevation_z_m > mp.handover_elevation_m + 1.5 and mp.final_lift_mechanism in (
@@ -1256,57 +1269,107 @@ def evaluate_engine1_gates(
             m_slope_len = min(max(meg.elevation_z_m, 10.0) / abs(math.sin(m_theta)), 250.0)
         else:
             m_slope_len = min(local_q_g4.distance_m if local_q_g4 else 150.0, 250.0)
+        # v3.3 Whistleblower fix: iron_wheels require hardened_alloy_mechanical tier!
+        if (
+            not has_hardened_tech
+            and meg_na_params is not None
+            and meg_na_params.contact_type == "iron_wheels"
+        ):
+            g4_min_fos = min(g4_min_fos, 0.5)
+            g4_violations.append(
+                f"Megalith '{meg.id}': contact_type='iron_wheels' requires hardened_alloy_mechanical tier"
+            )
+        is_lever_inching = meg_na_params is not None and meg_na_params.drive_mode == "lever_inching"
         ma_factor = meg_na_params.mechanical_advantage if meg_na_params is not None else 1.0
-        if not has_hardened_tech and ma_factor > 2.5:
-            g4_min_fos = min(g4_min_fos, 2.5 / ma_factor)
-            g4_violations.append(
-                f"Megalith '{meg.id}': compound mechanical advantage MA={ma_factor:.1f}x > 2.5x "
-                f"requires hardened_alloy_mechanical tier (anachronistic multi-fall polyspaston in Bronze Age)"
-            )
-        if not has_hardened_tech and mp.rope_diameter_m > 0.11:
-            g4_min_fos = min(g4_min_fos, 0.11 / mp.rope_diameter_m)
-            g4_violations.append(
-                f"Megalith '{meg.id}': Bronze-Age plant-fiber rope diameter {mp.rope_diameter_m * 1e3:.0f} mm "
-                f"exceeds 110 mm practical handling & bend-radius limit"
-            )
-        meg_d_mass_scale = (mp.rope_diameter_m / 0.055) ** 2
-        meg_rope_work_km_blocks += (
-            meg.count * m_slope_len * mp.rope_count * ma_factor * meg_d_mass_scale
-        ) / 1000.0
+        if is_lever_inching:
+            # v3.3 Short-stroke multi-lever inching (Arnold 1991 / Lehner 1997 Khafre basal lever bosses):
+            # Pure rigid-body class-1/2 cedar pry-beams (MA <= 8.0x, ZERO ropes/sheaves required!),
+            # governed by real cedar beam bending & acacia fulcrum bearing rather than rope tension!
+            if not has_hardened_tech and ma_factor > 8.0:
+                g4_min_fos = min(g4_min_fos, 8.0 / ma_factor)
+                g4_violations.append(
+                    f"Megalith '{meg.id}': timber lever-inching MA={ma_factor:.1f}x exceeds 8.0x "
+                    f"practical rigid cedar pry-beam leverage limit"
+                )
+            n_levers_g4 = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))
+            f_tip_n = m_hf.design_pull_n / n_levers_g4
+            pry_a = min(meg_na_params.timber_beam_section_m2, 0.12) if meg_na_params else 0.09
+            b_pry = math.sqrt(max(pry_a, 0.02))
+            z_pry = (b_pry**3) / 6.0
+            m_pry_nm = f_tip_n * 0.50  # 0.50 m short fulcrum arm on 4.5-5.0 m cedar baulk
+            pry_bend_fos = cedar_struct_pa / max(m_pry_nm / z_pry, 1.0)
+            fulc_stress_pa = (f_tip_n * (1.0 + 1.0 / max(ma_factor, 1.0))) / max(b_pry * 0.25, 0.02)
+            fulc_bear_fos = acacia_perp_pa / max(fulc_stress_pa, 1.0)
+            lever_g4_fos = min(pry_bend_fos, fulc_bear_fos)
+            if lever_g4_fos < g4_min_fos:
+                g4_min_fos = lever_g4_fos
+                g4_worst_z = meg.elevation_z_m
+                g4_worst_course = meg.enclosing_course_min
+            if pry_bend_fos < 1.5:
+                g4_violations.append(
+                    f"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) lever-inching pry-beam bending "
+                    f"FoS={pry_bend_fos:.2f} < 1.50 ({f_tip_n / 1e3:.1f} kN/lever across {n_levers_g4} levers)"
+                )
+            if fulc_bear_fos < 1.2:
+                g4_violations.append(
+                    f"Megalith '{meg.id}' lever-inching fulcrum bearing FoS={fulc_bear_fos:.2f} < 1.20"
+                )
+            m_tension_n = m_hf.design_pull_n
+            if m_tension_n > meg_tension_n:
+                meg_tension_n = m_tension_n
+                meg_hf = m_hf
+        else:
+            if not has_hardened_tech and ma_factor > 2.5:
+                g4_min_fos = min(g4_min_fos, 2.5 / ma_factor)
+                g4_violations.append(
+                    f"Megalith '{meg.id}': compound mechanical advantage MA={ma_factor:.1f}x > 2.5x "
+                    f"requires hardened_alloy_mechanical tier (anachronistic multi-fall polyspaston in Bronze Age)"
+                )
+            if not has_hardened_tech and mp.rope_diameter_m > 0.11:
+                g4_min_fos = min(g4_min_fos, 0.11 / mp.rope_diameter_m)
+                g4_violations.append(
+                    f"Megalith '{meg.id}': Bronze-Age plant-fiber rope diameter {mp.rope_diameter_m * 1e3:.0f} mm "
+                    f"exceeds 110 mm practical handling & bend-radius limit"
+                )
+            meg_d_mass_scale = (mp.rope_diameter_m / 0.055) ** 2
+            meg_rope_work_km_blocks += (
+                meg.count * m_slope_len * mp.rope_count * ma_factor * meg_d_mass_scale
+            ) / 1000.0
 
-        meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)
-        meg_rope_wt_n = meg_rope_area * m_slope_len * 800.0 * g * max(0.0, math.sin(m_theta))
-        eff_meg_redirection = (
-            "fixed_timber_crossbeam"
-            if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT and mp.rope_redirection == "none"
-            else mp.rope_redirection
-        )
-        meg_wrap = (
-            math.pi
-            if mp.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.FLANK_TRACK, EdgeType.NOVEL_EDGE)
-            and eff_meg_redirection != "none"
-            else (math.pi / 2.0 if eff_meg_redirection != "none" else 0.0)
-        )
-        meg_cap = _rope_capstan_multiplier(eff_meg_redirection, primitives, corner, meg_wrap)
-        # Newton's 3rd Law: total parallel rope cross-section carries 100% of F_load regardless of MA!
-        # (Capstan levers/tackles reduce operator force in G5, NEVER dividing total rope tension in G4.)
-        m_tension_n = (m_hf.design_pull_n + meg_rope_wt_n) * meg_cap
-        meg_derate = _rope_derating_factor(mp.rope_count, mp.rope_redirection, has_hardened_tech)
-        m_rope_fos = (rope_ult_pa * meg_derate * meg_rope_area) / max(m_tension_n, 1.0)
-        if m_rope_fos < meg_rope_fos:
-            meg_rope_fos = m_rope_fos
-        if m_tension_n > meg_tension_n:
-            meg_tension_n = m_tension_n
-            meg_hf = m_hf
-        if m_rope_fos < g4_min_fos:
-            g4_min_fos = m_rope_fos
-            g4_worst_z = meg.elevation_z_m
-            g4_worst_course = meg.enclosing_course_min
-        if m_rope_fos < 1.5:
-            g4_violations.append(
-                f"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) derated rope FoS={m_rope_fos:.2f} < 1.50 "
-                f"(tension={m_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)"
+            meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)
+            meg_rope_wt_n = meg_rope_area * m_slope_len * 800.0 * g * max(0.0, math.sin(m_theta))
+            eff_meg_redirection = (
+                "fixed_timber_crossbeam"
+                if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT and mp.rope_redirection == "none"
+                else mp.rope_redirection
             )
+            meg_wrap = (
+                math.pi
+                if mp.final_lift_mechanism
+                in (EdgeType.COUNTERWEIGHT, EdgeType.FLANK_TRACK, EdgeType.NOVEL_EDGE)
+                and eff_meg_redirection != "none"
+                else (math.pi / 2.0 if eff_meg_redirection != "none" else 0.0)
+            )
+            meg_cap = _rope_capstan_multiplier(eff_meg_redirection, primitives, corner, meg_wrap)
+            # Newton's 3rd Law: total parallel rope cross-section carries 100% of F_load regardless of MA!
+            # (Capstan levers/tackles reduce operator force in G5, NEVER dividing total rope tension in G4.)
+            m_tension_n = (m_hf.design_pull_n + meg_rope_wt_n) * meg_cap
+            meg_derate = _rope_derating_factor(mp.rope_count, mp.rope_redirection, has_hardened_tech)
+            m_rope_fos = (rope_ult_pa * meg_derate * meg_rope_area) / max(m_tension_n, 1.0)
+            if m_rope_fos < meg_rope_fos:
+                meg_rope_fos = m_rope_fos
+            if m_tension_n > meg_tension_n:
+                meg_tension_n = m_tension_n
+                meg_hf = m_hf
+            if m_rope_fos < g4_min_fos:
+                g4_min_fos = m_rope_fos
+                g4_worst_z = meg.elevation_z_m
+                g4_worst_course = meg.enclosing_course_min
+            if m_rope_fos < 1.5:
+                g4_violations.append(
+                    f"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) derated rope FoS={m_rope_fos:.2f} < 1.50 "
+                    f"(tension={m_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)"
+                )
 
         # Sheave-bank corridor packing width check (v2.3: enforces REAL 2.09 m Grand Gallery width
         # for internal COUNTERWEIGHT on sites with a Grand Gallery, allowing up to 3 staggered tiers!)
@@ -1667,6 +1730,17 @@ def evaluate_engine1_gates(
     meg_ballast_reset_workers = 0
     peak_meg_crew_workers = 0
     for meg, steady_pull_n, m_grade in meg_hfs:
+        # v3.3 Whistleblower fix: disallow negative (downhill) megalith grade when quarry sits below monolith!
+        if (
+            local_q_g4 is not None
+            and meg.elevation_z_m + local_q_g4.elevation_below_base_m > 0.5
+            and m_grade < 0.0
+        ):
+            g5_min_margin = min(g5_min_margin, m_grade)
+            g5_violations.append(
+                f"Megalith '{meg.id}': negative haul grade ({m_grade:.3f}) contradicts uphill quarry-to-monolith "
+                f"rise (+{meg.elevation_z_m + local_q_g4.elevation_below_base_m:.1f} m)"
+            )
         if mp.lubricant == "rolling_wood" and m_grade > 0.10 and not has_hardened_tech:
             g5_min_margin = min(g5_min_margin, (0.10 - m_grade) / max(m_grade, 0.10))
             g5_violations.append(
@@ -1706,6 +1780,43 @@ def evaluate_engine1_gates(
                 meg_ballast_reset_workers = max(meg_ballast_reset_workers, max(20, int(m_cw_kg / 1500.0)))
             continue
         if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and meg_na_params is not None:
+            if meg_na_params.drive_mode == "lever_inching":
+                # v3.3 Short-stroke multi-lever inching (Arnold 1991 / Lehner 1997 Khafre basal lever bosses):
+                # Physically restricted to low-grade aprons (<= 4%) to prevent uncontrolled slip-back,
+                # requires >= 5 m clear pry-beam swing clearance per side, and packs <= 10 men per 1 m
+                # perimeter lever slot around flanks + rear!
+                if m_grade > 0.04 and not has_hardened_tech:
+                    g5_min_margin = min(g5_min_margin, (0.04 - m_grade) / max(m_grade, 0.04))
+                    g5_worst_z = meg.elevation_z_m
+                    g5_worst_course = meg.enclosing_course_min
+                    g5_violations.append(
+                        f"Megalith '{meg.id}': short-stroke lever-inching unstable on grade {m_grade:.3f} "
+                        f"(exceeds 0.04 level/gentle-apron slip-back limit)"
+                    )
+                if mp.corridor_width_m < meg.width_m + 8.0:
+                    g5_violations.append(
+                        f"Megalith '{meg.id}': lever-inching corridor {mp.corridor_width_m:.1f} m < "
+                        f"{meg.width_m + 8.0:.1f} m needed for 4 m pry-beam swing clearance on both flanks"
+                    )
+                n_levers = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))
+                raw_lma = min(meg_na_params.mechanical_advantage, 8.0)
+                eff_lma = max(1.0, raw_lma * min(meg_na_params.mechanical_efficiency, 0.85))
+                f_hum_pk = primitives.human_peak_pull_n.pick(corner)
+                max_lever_crew = min(plan.disputed_assumptions.peak_workforce, n_levers * 10)
+                req_lever_men = max(8, math.ceil(steady_pull_n / (f_hum_pk * eff_lma)))
+                peak_meg_crew_workers = max(peak_meg_crew_workers, req_lever_men)
+                lev_margin = (max_lever_crew - req_lever_men) / max(req_lever_men, 1)
+                if lev_margin < g5_min_margin:
+                    g5_min_margin = lev_margin
+                    g5_worst_z = meg.elevation_z_m
+                    g5_worst_course = meg.enclosing_course_min
+                if req_lever_men > max_lever_crew:
+                    g5_violations.append(
+                        f"Megalith '{meg.id}' lever-inching requires {req_lever_men} crew "
+                        f"(MA_eff={eff_lma:.1f}x), exceeding perimeter slot capacity ({max_lever_crew} across "
+                        f"{n_levers} levers)"
+                    )
+                continue
             if meg_na_params.drive_mode == "counterweight_funicular":
                 # v2.5 symmetry: check counterweight ballast trolley length & multi-stroke re-rigging!
                 if not has_hardened_tech:
@@ -2152,6 +2263,11 @@ def evaluate_engine1_gates(
         m_kg = _megalith_mass(meg, corner)
         if m_kg < 25_000.0:
             granite_days += meg.count * 0.08 * (1.2 if mp.has_90deg_turns else 1.0)
+        elif meg_na_params is not None and meg_na_params.drive_mode == "lever_inching":
+            # v3.3 Realistic short-stroke lever-inching speed (~35 m/day = ~5 cm/42 s cycle x 8.5 h!)
+            inch_dist_m = local_q.distance_m if local_q else 200.0
+            days_per_blk = max(2.0, inch_dist_m / 35.0) * (1.0 + 10.0 * max(0.0, mp.grade_tan_theta))
+            granite_days += meg.count * days_per_blk
         else:
             base_d = 2.5 if not mp.has_90deg_turns else 5.5
             if mp.burst_heave_and_chock:
