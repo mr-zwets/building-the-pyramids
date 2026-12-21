@@ -1,23 +1,24 @@
-plan_id: agent2-wildcard-hydro-roll-pendulum
+plan_id: agent2-wildcard-hydro-roll-pendulum-v2
 site_id: giza-khufu
 mode: mode_b_worldview
 worldview_id: W6
-description: 'Wildcard W6 zero-ramp 4-stage hybrid: octagonal cedar rolling-drum cradles
-  powered by a Green-Sahara +48 m SW-escarpment gravity aqueduct (Courses 1-50), external
-  climbing timber counterweight hoist-towers on 51.84-deg captive acacia-roller face
-  skidways (Courses 51-165 + all 43 granite beams with oxen-capstan trim & sand-box
-  lowering), and cascaded counterpoised timber shadoof-derricks (Courses 166-210).'
+description: 'Wildcard W6 zero-ramp 3-stage Hard Realism v2: runs natively on ONE
+  daylight shift (10.0 h x 305 d/yr) with 100% human_reset_paid energy (works identically
+  in arid Egypt or Green Sahara): 8-track (S/E/W) 20-deg octagonal cedar rolling-drum
+  funiculars (Courses 1-50, mu_k=0.058), one continuous twin-bay climbing counterweight
+  hoist-tower phase on S+W 51.84-deg captive acacia-roller face skidways (Courses
+  51-180 + all 43 granite beams), and cascaded shadoof-derricks (Courses 181-210).'
 disputed_assumptions:
   epoch_bce: 6500
   climate_regime: green_sahara_wet
   max_duration_years: 25.0
-  peak_workforce: 20000
-  working_days_per_year: 300
-  effective_shift_hours: 9.0
-  shifts_per_day: 2
+  peak_workforce: 14500
+  working_days_per_year: 305
+  effective_shift_hours: 10.0
+  shifts_per_day: 1
   labor_regime: permanent_professionals
   quarry_active_benches: 3
-  nile_access: green_sahara_catchment
+  nile_access: year_round_canal
   stone_form: solid_quarried
   draft_animals:
     donkeys: 60
@@ -30,42 +31,43 @@ disputed_assumptions:
 novel_assumptions:
 - id: octagonal_timber_roll_cradle_hydro_funicular
   category: lifting
-  summary: 2.2 m segmented cedar rolling-drum cradles on 18-deg twin-rail flank tracks
-    pulled by SW-escarpment Green-Sahara gravity water-ballast cars
-  physical_mechanism: Rolling hardwood drums (mu_k=0.035) + +44.5 m header cistern
-    gravity water-ballast (363k m3/yr catchment yield)
+  summary: 2.2 m segmented cedar rolling-drum cradles on 20-deg twin-rail S/E/W flank
+    tracks (8 tracks) driven by human-loaded water/sand ballast cars (mu_k=0.058,
+    human_reset_paid)
+  physical_mechanism: Rolling hardwood drums (dust-floored mu_k=0.058, avail=0.78)
+    + off-track pre-cradling bays + dual-exit 8.5 m receiving aprons (zero rainfall
+    dependency)
   quantitative_params:
     max_payload_kg: 4000.0
-    effective_friction_mu_k: 0.035
-    breakaway_friction_mu_s: 0.065
-    cycle_time_s: 240.0
-    lane_width_m: 4.6
-    turn_pad_min_m: 6.5
-    mechanical_efficiency: 0.76
+    effective_friction_mu_k: 0.058
+    breakaway_friction_mu_s: 0.095
+    cycle_time_s: 219.4
+    lane_width_m: 4.8
+    turn_pad_min_m: 8.5
+    mechanical_efficiency: 0.74
     safety_factor_min: 2.5
     rope_count: 4
     rope_diameter_m: 0.055
     timber_beam_section_m2: 0.09
-    energy_reset_mode: green_sahara_gravity_catchment
+    energy_reset_mode: human_reset_paid
   predicted_traces:
-  - Eroded limestone aqueduct channel cuts & silt-trap basins along SW Gebel Qibli
-    escarpment rim
-  - Twin sleeper-trench sockets & sawtooth arrester postholes within 135 m of S/E/W
+  - Twin sleeper-trench sockets & sawtooth arrester postholes within 120 m of S/E/W
     bases
-  - Curvilinear cedar-clamp wear on Course 1-50 core blocks & hydraulic silt sumps
-    in South quarry
+  - Curvilinear cedar-clamp wear on Course 1-50 core blocks & Nile water-draw sumps
+  - Near-zero (<0.02M m3) mudbrick/rubble ramp spoil in South quarry sink
   reconciliation_notes: []
 - id: modular_pendulum_counterweight_gantry_tower
   category: lifting
-  summary: External climbing timber-cribbed counterweight hoist-towers on 51.84-deg
-    captive acacia-roller face skidways (65 t tunable ballast + 20x85mm hawsers)
-  physical_mechanism: Human-carried ballast reset on shaded stairways + base oxen-capstan
-    trim + dry quartz-sand-box megalith lowering
+  summary: External climbing timber-cribbed twin-bay counterweight hoist-towers (2
+    South + 1 West) on 51.84-deg captive acacia-roller face skidways (65 t ballast,
+    20x85mm hawsers, mu_k=0.058)
+  physical_mechanism: Human-carried ballast reset on shaded stairways (human_reset_paid,
+    avail=0.78) + base oxen-capstan trim + dry quartz-sand-box megalith lowering
   quantitative_params:
     max_payload_kg: 75000.0
-    effective_friction_mu_k: 0.045
-    breakaway_friction_mu_s: 0.08
-    cycle_time_s: 180.0
+    effective_friction_mu_k: 0.058
+    breakaway_friction_mu_s: 0.095
+    cycle_time_s: 213.3
     lane_width_m: 4.8
     turn_pad_min_m: 9.5
     mechanical_efficiency: 0.68
@@ -77,12 +79,12 @@ novel_assumptions:
   predicted_traces:
   - Vertical mid-face alignments of plugged timber corbel-beam sockets every ~8 m
     on South & West backing masonry
-  - Capstan bollard sockets & drop-pit cuts 15-50 m south of base
+  - Capstan bollard sockets & drop-pit cuts 15-40 m south of base
   - Dry quartz-sand residues & plugged bleed ports beneath King's Chamber relieving-beam
     ledges
   reconciliation_notes: []
 lifting_phases:
-- name: phase-1-hydro-roll-lower-bulk
+- name: phase-1-octagonal-roll-funicular
   course_start: 1
   course_end: 50
   edge_type: novel_edge
@@ -91,11 +93,11 @@ lifting_phases:
   - south
   - east
   - west
-  grade_tan_theta: 0.325
-  lanes_up: 2
-  lanes_down: 2
-  lane_width_m: 4.6
-  corner_turn_pad_m: 5.0
+  grade_tan_theta: 0.364
+  lanes_up: 3
+  lanes_down: 3
+  lane_width_m: 4.8
+  corner_turn_pad_m: 8.5
   retaining_wall_type: dressed_stone_retained
   lubricant: rolling_wood
   haul_unit: human_gang
@@ -108,20 +110,20 @@ lifting_phases:
   water_shaft_lined: false
   water_source: nile_manual_lift
   parallel_tracks_per_face: 1
-  availability: 0.9
-- name: phase-2-climbing-counterweight-megalith-zone
+  availability: 0.78
+- name: phase-2-twin-bay-climbing-counterweight
   course_start: 51
-  course_end: 90
+  course_end: 180
   edge_type: novel_edge
   novel_assumption_ref: modular_pendulum_counterweight_gantry_tower
   active_faces:
   - south
   - west
   grade_tan_theta: 1.273
-  lanes_up: 1
-  lanes_down: 1
+  lanes_up: 2
+  lanes_down: 2
   lane_width_m: 4.8
-  corner_turn_pad_m: 5.0
+  corner_turn_pad_m: 9.5
   retaining_wall_type: internal_masonry
   lubricant: wetted_tafla_sleepers
   haul_unit: human_gang
@@ -134,41 +136,16 @@ lifting_phases:
   water_shaft_lined: false
   water_source: nile_manual_lift
   parallel_tracks_per_face: 1
-  availability: 0.9
-- name: phase-3-single-tower-upper-core
-  course_start: 91
-  course_end: 165
-  edge_type: novel_edge
-  novel_assumption_ref: modular_pendulum_counterweight_gantry_tower
-  active_faces:
-  - south
-  grade_tan_theta: 1.273
-  lanes_up: 1
-  lanes_down: 1
-  lane_width_m: 4.8
-  corner_turn_pad_m: 5.0
-  retaining_wall_type: internal_masonry
-  lubricant: wetted_tafla_sleepers
-  haul_unit: human_gang
-  rope_redirection: rotating_sheave
-  rope_count: 20
-  rope_diameter_m: 0.085
-  runaway_arrest: ratchet_timber_posts
-  recycle_into_upper_core_fraction: 0.0
-  spoil_sink: giza_main_quarry_depression
-  water_shaft_lined: false
-  water_source: nile_manual_lift
-  parallel_tracks_per_face: 1
-  availability: 0.9
-- name: phase-4-cascaded-shadoof-summit
-  course_start: 166
+  availability: 0.78
+- name: phase-3-cascaded-shadoof-summit
+  course_start: 181
   course_end: 210
   edge_type: lever_tier
   novel_assumption_ref: null
   active_faces:
   - south
   grade_tan_theta: 1.273
-  lanes_up: 1
+  lanes_up: 2
   lanes_down: 1
   lane_width_m: 3.0
   corner_turn_pad_m: 5.0

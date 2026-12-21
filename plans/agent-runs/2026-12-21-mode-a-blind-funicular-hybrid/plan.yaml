@@ -1,23 +1,25 @@
-plan_id: agent1-blind-balanced-funicular-hybrid
+plan_id: agent1-blind-balanced-funicular-v2b
 site_id: giza-khufu
 mode: mode_a_sandbox
 worldview_id: null
-description: 'Blind first-principles 4-phase hybrid: 43 m dressed-stone South straight
-  ramp (Courses 1-50), Living-Weight Balanced Flank Funiculars over rotating hardwood
-  sheaves (Courses 51-175), twin-beam cedar lever tiers (Courses 176-210), and a recessed
-  straight South core stone megalith spine (17% grade + 45 t ballast) for all 43 granite
-  beams.'
+description: "Blind first-principles 3-phase Hard Realism v2b (copper-paced): 4-up/2-down\
+  \ (20 m wide) 8.5% dressed-stone South straight ramp (Courses 1-50), one continuous\
+  \ ground-fed 3-face (E/W/N, 8-track) Living-Weight Balanced Flank Funicular phase\
+  \ (Courses 51-180, eliminating transition downtime & vertical-extension timber surcharge),\
+  \ 2-face cedar lever tiers (Courses 181-210), and a recessed straight South core\
+  \ megalith spine \u2014 all under strict arid seasonal Nile inundation & 300 d/yr\
+  \ calendar."
 disputed_assumptions:
   epoch_bce: 2560
   climate_regime: late_ahp_arid
-  max_duration_years: 25.0
+  max_duration_years: 26.0
   peak_workforce: 30000
   working_days_per_year: 300
-  effective_shift_hours: 8.0
+  effective_shift_hours: 8.5
   shifts_per_day: 2
   labor_regime: rotating_corvee_plus_pros
   quarry_active_benches: 5
-  nile_access: year_round_canal
+  nile_access: khufu_branch_seasonal
   stone_form: solid_quarried
   draft_animals:
     donkeys: 0
@@ -27,18 +29,19 @@ disputed_assumptions:
   - old_kingdom_attested
   - unpreserved_bronze_age_wood_rope
 novel_assumptions:
-- id: living_weight_counterweight_funicular
+- id: living_weight_counterweight_funicular_v2
   category: lifting
-  summary: Twin lubricated cedar 51.84-deg flank slideways powered by 45-worker descending
-    ballast carriage over rotating hardwood sheave
-  physical_mechanism: Human leg-climbing potential energy converted into straight-line
-    flank hoisting via rotating greased-hardwood sheave & ratchet pawls
+  summary: Ground-fed 3-face (E/W/N, 8-track) tallow-lubricated 51.84-deg cedar flank
+    slideways powered by alternating 48-worker stair-climbing ballast crews over rotating
+    hardwood sheaves
+  physical_mechanism: Human leg-climbing potential energy (human_reset_paid, mu_k=0.08,
+    avail=0.78) converted into straight-line flank hoisting with 0.4 m ratchet pawls
   quantitative_params:
     max_payload_kg: 2500.0
-    effective_friction_mu_k: 0.1
-    breakaway_friction_mu_s: 0.14
-    cycle_time_s: 540.0
-    lane_width_m: 4.5
+    effective_friction_mu_k: 0.08
+    breakaway_friction_mu_s: 0.12
+    cycle_time_s: 511.9
+    lane_width_m: 3.2
     turn_pad_min_m: 5.0
     mechanical_efficiency: 0.9
     safety_factor_min: 2.0
@@ -47,10 +50,10 @@ novel_assumptions:
     timber_beam_section_m2: 0.09
     energy_reset_mode: human_reset_paid
   predicted_traces:
-  - Mid-face stepped timber anchor sockets along Courses 51-175 while all 4 corner
-    arrises stay undisturbed
-  - Near-zero upper external ramp spoil volume (<0.18M m3 net spoil after 45% ramp
-    recycling)
+  - Mid-face stepped timber anchor sockets on E/W/N faces along Courses 51-180 while
+    all 4 corner arrises stay undisturbed
+  - Ground-level E/W/N apron postholes (<=15 m north projection << 70 m North cliff)
+  - Low net ramp spoil (~0.19M m3 after 50% South ramp recycling into upper core)
   reconciliation_notes: []
 - id: recessed_south_core_megalith_spine
   category: lifting
@@ -62,7 +65,7 @@ novel_assumptions:
     max_payload_kg: 75000.0
     effective_friction_mu_k: 0.1
     breakaway_friction_mu_s: 0.14
-    cycle_time_s: 7200.0
+    cycle_time_s: 14400.0
     lane_width_m: 7.0
     turn_pad_min_m: 9.5
     mechanical_efficiency: 0.88
@@ -77,17 +80,17 @@ novel_assumptions:
   - Dry sand-box lowering pockets beneath King's Chamber relieving beam bearings
   reconciliation_notes: []
 lifting_phases:
-- name: phase-1-south-straight-ramp
+- name: phase-1-south-straight-ramp-4lane
   course_start: 1
   course_end: 50
   edge_type: straight_ramp
   novel_assumption_ref: null
   active_faces:
   - south
-  grade_tan_theta: 0.08
-  lanes_up: 3
+  grade_tan_theta: 0.085
+  lanes_up: 4
   lanes_down: 2
-  lane_width_m: 3.2
+  lane_width_m: 3.33
   corner_turn_pad_m: 5.0
   retaining_wall_type: dressed_stone_retained
   lubricant: wetted_tafla_sleepers
@@ -96,26 +99,25 @@ lifting_phases:
   rope_count: 4
   rope_diameter_m: 0.05
   runaway_arrest: bollard_chock_stations
-  recycle_into_upper_core_fraction: 0.45
+  recycle_into_upper_core_fraction: 0.5
   spoil_sink: giza_main_quarry_depression
   water_shaft_lined: false
   water_source: nile_manual_lift
   parallel_tracks_per_face: 1
   availability: 0.9
-- name: phase-2-mid-flank-funiculars
+- name: phase-2-continuous-3face-8track-flank-funiculars
   course_start: 51
-  course_end: 90
+  course_end: 180
   edge_type: novel_edge
-  novel_assumption_ref: living_weight_counterweight_funicular
+  novel_assumption_ref: living_weight_counterweight_funicular_v2
   active_faces:
-  - north
   - east
   - west
-  - south
+  - north
   grade_tan_theta: 1.273
-  lanes_up: 2
-  lanes_down: 2
-  lane_width_m: 4.5
+  lanes_up: 3
+  lanes_down: 3
+  lane_width_m: 3.2
   corner_turn_pad_m: 5.0
   retaining_wall_type: internal_masonry
   lubricant: wetted_tafla_sleepers
@@ -129,44 +131,14 @@ lifting_phases:
   water_shaft_lined: false
   water_source: nile_manual_lift
   parallel_tracks_per_face: 1
-  availability: 0.9
-- name: phase-3-upper-flank-funiculars
-  course_start: 91
-  course_end: 175
-  edge_type: novel_edge
-  novel_assumption_ref: living_weight_counterweight_funicular
-  active_faces:
-  - north
-  - east
-  - south
-  - west
-  grade_tan_theta: 1.273
-  lanes_up: 1
-  lanes_down: 1
-  lane_width_m: 4.5
-  corner_turn_pad_m: 5.0
-  retaining_wall_type: internal_masonry
-  lubricant: wetted_tafla_sleepers
-  haul_unit: human_gang
-  rope_redirection: rotating_sheave
-  rope_count: 4
-  rope_diameter_m: 0.05
-  runaway_arrest: ratchet_timber_posts
-  recycle_into_upper_core_fraction: 0.0
-  spoil_sink: giza_main_quarry_depression
-  water_shaft_lined: false
-  water_source: nile_manual_lift
-  parallel_tracks_per_face: 1
-  availability: 0.9
-- name: phase-4-apex-cedar-lever-tiers
-  course_start: 176
+  availability: 0.78
+- name: phase-3-apex-2face-cedar-lever-tiers
+  course_start: 181
   course_end: 210
   edge_type: lever_tier
   novel_assumption_ref: null
   active_faces:
-  - north
   - east
-  - south
   - west
   grade_tan_theta: 1.273
   lanes_up: 2

@@ -374,3 +374,37 @@ six physically grounded constraints were added to `gates.py`, `supply.py`, `simu
 
 - **Verification:** `ruff format`, `ruff check`, strict `mypy` (22 files), and `pytest` (`18/18`
   tests passing in `1.36 s`, including `test_hard_realism_stress_pack_mechanisms`).
+
+---
+
+## 2026-12-21 — Phase 5 Round 2: Hard Realism Comeback (Blind Agent #1 & Wildcard Agent #2)
+
+**Reproduction commands:**
+```bash
+uv run python scripts/archive_phase5_runs.py
+uv run pyramids phase5
+uv run pytest -v
+```
+
+Given only their deterministic Hard Realism reports and shadow prices (preserving Blind Agent #1's
+information barrier from `docs/theories.md` and `plans/baselines/`), both agents redesigned their
+architectures for Round 2 and converged on a remarkably tight **`13.1–13.8 yr` base / `19.4–21.4 yr`
+P50 / `22.2–24.7 yr` P90** three-way Pareto frontier:
+
+| Agent Run | Round 1 (Hard Realism) | Round 2 Comeback | Temp Fill | Energy | Workers | Key Comeback Breakthrough |
+|---|---|---|---|---|---|---|
+| **Agent #1 (Blind Mode A, `v2b`)** | `20.2 yr` · `P90=31.9` · **`12%`** | `13.2 yr` · `P90=23.2` · **`98%`** | `0.30M m³` | `3.5 TJ` | `13,670` | Merged 4→3 phases (`Courses 51–180` on 3 faces `E/W/N`, eliminating transition stall & timber extension surcharge), switched to strict arid seasonal Nile (`khufu_branch_seasonal`), and paced to `300 d/yr` + `4-up/2-down` ramp after `v2` (`11.6 yr`) ran *too fast* for Sinai copper (`8.9 > 8.5 t/yr`)! |
+| **Agent #2 (Wildcard W6, `v2`)** | `19.9 yr` · `P90=30.4` · **`45%`** | `13.1 yr` · `P90=24.7` · **`90%`** | **`0.01M m³`** | **`2.8 TJ`** | **`5,885`** | Switched to **native single daylight shift** (`shifts_per_day = 1`, `10.0 h × 305 d/yr`), replaced wet-climate aqueduct with `100% human_reset_paid` across all phases (survives `arid + seasonal Nile` at `77%` on-time!), merged Phases 2–3 into one continuous `51–180` climbing counterweight phase (`mu_k = 0.058`, `avail = 0.78`). |
+| **Agent #3 (Strict W1a, `v2`)** | `13.8 yr` · `P90=22.2` · **`100%`** | `13.8 yr` · `P90=22.2` · **`100%`** | `1.51M m³` | `5.8 TJ` | `10,357` | Unchanged champion on T3 survival (`67%`), `ATTESTED` concordance, and `7/7` ratchet survival — at the price of `1.51M m³` temporary ramp fill (5× Agent #1, 150× Agent #2). |
+
+### Notable Emergent Insight: The "Copper Speed Limit"
+In Round 2a, Blind Agent #1's `5-up/3-down` ramp + `8-track` flank funiculars completed Khufu in
+`11.6 yr` base (`100%` on-time, `0` deadlocks, `24.9k m³` timber) — yet **HARD-FAILED Gate G7**
+because burning `103.9 t` of irrecoverable abrasive copper dust in `11.6 yr` demanded **`8.9 t/yr`**,
+exceeding Bronze-Age Sinai smelting capacity (`8.5 t/yr`). Throttling slightly to `4-up/2-down` and
+`300 d/yr` (`v2b`) intentionally paced base duration to `13.2 yr`, clearing the copper speed limit
+while cutting ramp fill to `0.30M m³` and holding **`98%` on-time**.
+
+- **Verification:** `ruff check`, strict `mypy` (22 files), and `pytest` (`18/18` passing in `1.41 s`).
+- **Next up (`Phase 6`):** Cross-Site Validation (Djoser, Meidum, Bent, Red, Khafre, Menkaure, plus
+  Baalbek / Puma Punku / Sacsayhuamán).
