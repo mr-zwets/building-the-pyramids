@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -137,6 +137,16 @@ def compute_primitive_survival(
 ENGINE_INTEGER_FIELDS = frozenset({"bulk_haulers_per_m_lane", "megalith_haulers_per_file"})
 
 
+def engine_band_value(bv: Any, u: float, integer: bool = False) -> float:
+    """Map u in [0, 1] uniformly onto a field's declared [low, high] band (evidence/engine-constants.yaml).
+
+    For an unclipped +/-25% placeholder band this equals central * U[0.75, 1.25]; for clipped
+    placeholders and literature-sourced (T3) bands it samples the declared band itself.
+    """
+    val = bv.low + min(1.0, max(0.0, u)) * (bv.high - bv.low)
+    return float(max(1, int(round(val)))) if integer else float(val)
+
+
 def compute_engine_constant_pass_rate(
     site: SiteDossier,
     primitives: PrimitiveSet,
@@ -146,10 +156,12 @@ def compute_engine_constant_pass_rate(
     spread: float = 0.25,
     seed: int = 20261221,
 ) -> float:
-    """Joint robustness pass rate under independent +/-spread scaling of all EngineConstants fields.
+    """Joint robustness pass rate: every EngineConstants field drawn independently and uniformly
+    from its declared [low, high] band (placeholder +/-25% bands or sourced T3 bands).
 
-    Uses the same placeholder +/-25% band as scripts/constant_sensitivity_audit.py so every PASS
-    verdict can be reported alongside its robustness to uncited engine judgement constants.
+    `spread` is kept for call compatibility; the random stream is the same as the earlier
+    central * U[1 - spread, 1 + spread] sampler, re-mapped onto the declared band.
+    Matches scripts/constant_sensitivity_audit.py --joint.
     """
     import random
 
@@ -164,11 +176,8 @@ def compute_engine_constant_pass_rate(
         for fname in field_names:
             bv = getattr(eng, fname)
             mult = rng.uniform(1.0 - spread, 1.0 + spread)
-            # Clip to the declared [low, high] band (e.g. efficiencies never exceed 1.0); the same rule
-            # is used by scripts/constant_sensitivity_audit.py so both report one pass-rate definition.
-            val = min(bv.high, max(bv.low, bv.central * mult))
-            if fname in int_fields:
-                val = float(max(1, int(round(val))))
+            u = (mult - (1.0 - spread)) / (2.0 * spread)
+            val = engine_band_value(bv, u, integer=fname in int_fields)
             updates[fname] = bv.model_copy(update={"central": val})
         p_draw = primitives.model_copy(update={"engine": eng.model_copy(update=updates)})
         rep = evaluate_plan(site, p_draw, plan, cfg)

@@ -103,7 +103,7 @@ bulk_haulers_per_m_lane:
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Bulk-block hauling team cap per metre of lane width (G5). Integer-valued. Inconsistent with megalith packing (hauler_file_pitch_m x megalith_haulers_per_file ~ 44.7 /m). Placeholder +/-25% band; [verify in E3].
+    Bulk-block hauling team cap per metre of lane width (G5). Integer-valued. Inconsistent with megalith packing (megalith_haulers_per_file / hauler_file_pitch_m = 43 / 0.85 ~ 50.6 /m since the Phase 1 merge; 38 / 0.85 ~ 44.7 /m before). Placeholder +/-25% band; [verify in E3].
 
 hatnub_max_grade:
   low: 0.2275
