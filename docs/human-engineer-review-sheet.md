@@ -1,64 +1,168 @@
 # Human Civil / Geotechnical / Heavy-Rigging Engineer Review Sheet
 
-**Purpose:** This 2-page checklist is for a **real practicing civil, geotechnical, or heavy-rigging
-engineer** (30–60 min cold review). An automated rule-ablation audit
-([reports/rule-ablation-audit.md](../reports/rule-ablation-audit.md)) and constant-sensitivity audit
-([docs/contested-constants.md](contested-constants.md)) showed that our AI-built pyramid simulator
-(`v3.3.1`) added **9 categorical rejection rules in `v3.2`** (accounting for `16/23` blockers on
-unconventional plans vs. `1/14` on attested plans) plus **7 high-leverage unsourced numeric
-constants**. No further AI review can validate whether these rules and numbers are physically sound
-or over-strict — we need a human domain verdict.
+> **Status: DRAFT — pending independent neutrality review before sending out.**
+> **How to use this sheet:** This document is only an index to help a practicing civil,
+> geotechnical, or heavy-rigging engineer focus a 30–60 minute review. Whenever possible, **please
+> read the actual Python code directly** in
+> [src/pyramids/engine1/gates.py](../src/pyramids/engine1/gates.py) and
+> [src/pyramids/engine2/supply.py](../src/pyramids/engine2/supply.py) rather than relying on our
+> summaries.
 
-For each item below, please mark **`Keep`**, **`Relax`**, **`Remove`**, or **`Needs condition`**
-and jot a brief engineering note or realistic `[low, central, high]` range.
+**Why we are asking for a human review:** An automated rule-ablation audit
+([reports/rule-ablation-audit.md](../reports/rule-ablation-audit.md)) and constant-sensitivity audit
+([docs/contested-constants.md](contested-constants.md)) showed that 9 categorical rules added in
+commit `e02a15b` (`v3.2`) account for `16/23` blocking rules on unconventional Khufu plans vs.
+`1/14` on attested plans, and that none of the 9 cite a published engineering source. Because the
+same AI workflow both wrote and audited those rules, we need a real human domain engineer to judge
+whether each rule and constant is physically sound, too strict, or too lenient.
 
 ---
 
-## Part A — The 9 `v3.2` Categorical Rejection Rules (`src/pyramids/engine1/gates.py`)
+## Part A — The 9 `v3.2` Categorical Rules (`src/pyramids/engine1/gates.py`)
 
-| # | Rule ID & Line | Exact Code Rule & Physical Claim | Plans Killed | Your Verdict |
-|---|---|---|---|---|
-| **1** | **R10** (`gates.py:643`) | **Bulk step-lever tread width:** Below `80%` monument height (`z < 117 m` on Khufu), unshored `LEVER_TIER` fails if step tread `h / tan(slope) < max(1.05 m, 0.90 × block_depth)`. On Khufu (`51.84°`), Courses 10–50 have `0.51–0.70 m` treads vs. `1.1–1.4 m` deep `2.5–6.3 t` blocks. | Herodotus levers, Wind-Treadwheel, `w6` hydro-roll | `[ ] Keep  [ ] Relax to ___ m  [ ] Remove` *(Note: what if temporary cantilevered timber staging is built?)* |
-| **2** | **R11** (`gates.py:649`) | **Summit step-lever tread floor:** Above `80%` height (`z >= 117 m`), `LEVER_TIER` fails if `min_step_w < 0.35 m`. *(Note: top failure driver for Strict `W1a` under `±25%` perturbation!)* | Triggers under constant perturbation | `[ ] Keep  [ ] Relax to ___ m  [ ] Remove` |
-| **3** | **R17** (`gates.py:720`) | **Grand Gallery 3D handover height:** On Khufu (`has_grand_gallery`), a `COUNTERWEIGHT` lifting beams to `z > 45 m` fails if `handover_elevation_m < 41.5 m` (because the real Grand Gallery starts north of center at `z=21.3 m`, rises southward at `26.2°`, and ends at `z=42.9 m`, `21.6 m` below Campbell's chevrons). | Stealth #10, Desert Minimalist #7, Geopolymer #12 | `[ ] Keep  [ ] Modify  [ ] Remove` |
-| **4** | **R31** (`gates.py:1039`) | **Steep-incline `N-1` rope snap redundancy:** On inclines `grade > 15%` (non-hardened tech), `(rope_count - 1)` surviving ropes must hold static load (`FoS >= 1.0`) so a single snapped plant-fiber hawser does not trigger immediate runaway. | Blocks `1`-rope steep ramps | `[ ] Keep  [ ] Require N-1 FoS >= ___  [ ] Remove` |
-| **5** | **R32** (`gates.py:1060`) | **Bulk wood-roller Hertzian crushing:** For `rolling_wood` on blocks `> 500 kg`, cylindrical line-contact Hertzian stress (with `2.0×` uneven-sleeper factor, `r = 0.08 m`, `E = 1.5 GPa`) must satisfy `acacia_perp_pa / p0 >= 1.15` (`11.5 MPa` Bronze Age; `15.5 MPa` Roman oak). Kills `3–6.3 t` blocks on plain rollers (`12–17 MPa`) and `800 t` Baalbek on oak rollers (`22.9 MPa`). | Stealth #10, Minimalist #7, Herodotus #5, Wind #9, Baalbek rollers | `[ ] Keep  [ ] Adjust r/E/uneven factor  [ ] Remove` *(Is `E = 1.5 GPa` & `2.0×` uneven load realistic for green/seasoned hardwood logs?)* |
-| **6** | **R59** (`gates.py:1563`) | **Loose wood rollers banned on bulk slopes `> 10%`:** Without captive braked axles (`hardened_alloy_mechanical`), loose cylindrical wooden rollers fail whenever `grade > 0.10` (`sin θ > μ_r cos θ` downhill runaway + rollers skewing/spilling out on `16–52°` slopes). | Stealth #10, Minimalist #7, Herodotus #5, Wind #9, Elephants #09 | `[ ] Keep (cap = ___%)  [ ] Allow with chocks/guides  [ ] Remove` |
-| **7** | **R67** (`gates.py:1665`) | **No un-redirected human hauling on `> 25%` flank tracks:** On `FLANK_TRACK` / `ROLLING_CRADLE` (`51.84°`), human gangs fail if `rope_redirection == "none"` (cannot stand/walk on a `52°` masonry slope to pull directly). | Herodotus #5, Wind #9, Elephants #09 | `[ ] Keep  [ ] Allow stepped flanks  [ ] Remove` |
-| **8** | **R68** (`gates.py:1693`) | **Top-deck hauler crowding for crest-redirected flank hoists:** When pulling over crest sheaves on `51.84°` flanks, all concurrent active-face haulers (`req_team × lanes × faces`) must fit on the 88th-percentile working deck (`<= 0.35 workers/m²`, rope-train length `<= 0.85 × deck_side`). Killed Stealth #10 (`633 > 270` haulers on Course 184's `27.8 m` deck). | Stealth #10 | `[ ] Keep  [ ] Adjust density/check height  [ ] Remove` |
-| **9** | **R71** (`gates.py:1744`) | **Loose wood rollers banned on megalith slopes `> 10%`:** Same static runaway rule as R59 applied to `megalith_plan`. | Megalith steep-roller plans | `[ ] Keep (cap = ___%)  [ ] Remove` |
+For each rule, we give the exact code condition, what it currently blocks, **both** the case that
+it is too strict and the case that it is too lenient, and space for your verdict.
+
+### 1. `R10` — Bulk Step-Lever Tread Width (`gates.py:643`)
+- **Code condition:** Below `80%` monument height (`z < 117 m` on Khufu), `LEVER_TIER` fails if
+  `min_step_w < max(1.05, 0.90 * max_blk_d)` where `min_step_w = course_height / tan(slope_deg)`.
+- **Currently blocks:** `07-herodotus-levers-only`, `wildcard-herodotus-isler-steelman-v1`,
+  `wildcard-wind-treadwheel-v1`, `2026-12-21-w6-wildcard-hydro-roll-tower` (Khufu Courses 10–50 have
+  `0.51–0.70 m` treads vs. `1.1–1.4 m` blocks).
+- **Case it is TOO STRICT:** Builders could omit outer backing blocks temporarily to create wider
+  working ledges (`2–3` courses wide, as Isler 1985 proposed), or build removable cantilevered
+  timber staging/cribbing off the stepped core rather than balancing on a single raw `0.58 m` course
+  tread.
+- **Case it is TOO LENIENT:** Even a `1.05 m` tread leaves almost no room behind a `1.2 m` block for
+  a 14-man lever crew, timber cribbing, and safe footing at `40–100 m` elevation without heavy
+  engineered scaffolding (which isn't billed in timber or time).
+- **Your verdict:** `[ ] Keep   [ ] Relax to ___ m   [ ] Make conditional on scaffolding timber   [ ] Remove`
+
+### 2. `R11` — Summit-Cap Step-Lever Tread Floor (`gates.py:649`)
+- **Code condition:** Above `80%` monument height (`z >= 117 m`), `LEVER_TIER` fails if
+  `min_step_w < 0.35 m`.
+- **Currently decides:** Top failure driver for Strict `W1a` (`agent3-strict-w1a-v7`) under `±25%`
+  constant perturbation (moving `0.80` or `0.35` flips the verdict).
+- **Case it is TOO STRICT:** The `80%` height cutoff and `0.35 m` floor are arbitrary; near the apex
+  (`side <= 27 m`), timber cribbing spans across the entire summit deck rather than relying on a
+  single peripheral step tread.
+- **Case it is TOO LENIENT:** Exempting the entire top `20%` (`~29 m` vertical rise, `~25` courses)
+  from real scaffolding timber, wind-load, and rigging checks lets plans hand-wave the hardest,
+  most exposed summit lift.
+- **Your verdict:** `[ ] Keep   [ ] Replace with summit-deck area check   [ ] Remove`
+
+### 3. `R17` — Grand Gallery 3D Handover Elevation (`gates.py:720`)
+- **Code condition:** If `site.has_grand_gallery` and `meg.elevation_z_m > 45.0` and
+  `mp.handover_elevation_m < 41.5`, `COUNTERWEIGHT` fails.
+- **Currently blocks:** `wildcard-stealth-zero-trace-v1` (`21.3 m`),
+  `wildcard-desert-minimalist-v1` (`22.9 m`), `12-w4-cast-geopolymer-core` (`0.0 m`).
+- **Case it is TOO STRICT:** Hardcodes a Khufu-specific elevation (`41.5 m`) inside the general
+  engine (violating site-independence), and does not model a multi-stage hoist or North-face
+  Ascending Passage feed starting at `z = 21.3 m` to reach `42.9 m` first before a second stage to
+  `64.5 m`.
+- **Case it is TOO LENIENT:** Even at `handover_elevation_m = 43.0 m`, the simulator still allows
+  the Grand Gallery (`z = 21.3–42.9 m`, terminating at the King's Chamber floor) to pull an upper
+  slipway up to `64.5 m` without checking 3D rope routing through the Antechamber / granite
+  portcullises or wall-abrasion clearance at the upper end of the gallery.
+- **Your verdict:** `[ ] Keep (move 41.5 m into site.yaml)   [ ] Allow 2-stage lift   [ ] Tighten 3D routing   [ ] Remove`
+
+### 4. `R31` — Steep-Incline `N-1` Rope Snap Redundancy (`gates.py:1039`)
+- **Code condition:** On non-hardened bulk phases with `grade > 0.15`, `(rope_count - 1)` surviving
+  ropes must hold steady static load (`n_minus_1_fos >= 1.0`).
+- **Currently decides:** Blocks `1`-rope or barely-sized `2`-rope steep ramps (`> 15%`); prevents
+  running `2 × 45 mm` hawsers at zero redundancy on steep grades.
+- **Case it is TOO STRICT:** Static chocking/wedging crews or staggered wooden brake-posts could
+  arrest a slow-moving sledge even if one of two parallel lines parted; ancient work gangs did not
+  necessarily design to modern `N-1` industrial wire-rope safety codes.
+- **Case it is TOO LENIENT:** When one of `N` plant-fiber ropes snaps under load, dynamic shock
+  redistribution onto the remaining `N-1` ropes is `~1.5–2.0×` static tension — so `FoS >= 1.0`
+  static still permits progressive unzipping failure on a steep occupied ramp.
+- **Your verdict:** `[ ] Keep (FoS >= 1.0)   [ ] Tighten to dynamic FoS >= ___   [ ] Remove`
+
+### 5. `R32` — Bulk Wood-Roller Hertzian Crushing (`gates.py:1060`)
+- **Code condition:** On `lubricant == "rolling_wood"` (`max_blk_kg > 500`), line-contact Hertzian
+  stress `p0 = sqrt((2.0 * m*g*cos θ / (n_roll * w)) * 1.5e9 / (pi * 0.08 * (1 - 0.35^2)))` must
+  satisfy `acacia_perp_pa / p0 >= 1.15` (`11.5 MPa` Bronze Age; `15.5 MPa` Roman oak).
+- **Currently blocks:** `wildcard-stealth-zero-trace-v1`, `wildcard-desert-minimalist-v1`,
+  `wildcard-herodotus-isler-steelman-v1`, `wildcard-wind-treadwheel-v1` (and `R47` same equation
+  blocks `800 t` Baalbek oak rollers at `22.9 MPa`).
+- **Case it is TOO STRICT:** Real wood is elastoplastic perpendicular to grain — local fiber
+  crushing widens the contact patch (`a` grows dramatically as surface fibers yield), reducing peak
+  contact stress well below elastic Hertzian cylinder-on-plane theory! Using elastic `E = 1.5 GPa`,
+  a small `r = 0.08 m` roller radius, and a `2.0×` uneven-sleeper multiplier may reject `2.5–6 t`
+  blocks that actually roll fine on seasoned `20–25 cm` hardwood logs over timber trackways.
+- **Case it is TOO LENIENT:** Ignores rolling-induced splitting/delamination across repeated cycles
+  on rough-dressed quarry limestone, and assumes `n_roll = int(L / 0.45)` rollers stay evenly spaced
+  without skewing or point-loading on stone irregularities.
+- **Your verdict:** `[ ] Keep   [ ] Replace elastic Hertz with elastoplastic bearing (allowable = ___ MPa)   [ ] Adjust r / uneven factor   [ ] Remove`
+
+### 6 & 9. `R59` & `R71` — Loose Wood Rollers Banned on Slopes `> 10%` (`gates.py:1563, 1744`)
+- **Code condition:** For non-hardened tech, `lubricant == "rolling_wood"` fails whenever
+  `grade > 0.10` (both bulk phases `R59` and megalith plans `R71`).
+- **Currently blocks:** `wildcard-stealth-zero-trace-v1` (`20%` & `127%`),
+  `wildcard-desert-minimalist-v1` (`16%` & `22%`), `wildcard-herodotus-isler-steelman-v1` (`127%`),
+  `wildcard-wind-treadwheel-v1` (`127%`), `09-green-sahara-elephants` (`127%`).
+- **Case it is TOO STRICT:** While loose rollers clearly cannot sit on a `51.84°` (`127%`) face,
+  what about moderate ramps (`10–16%`) using captive timber cradles/grooved sleepers, wedged
+  chocks, or rope-held rollers? A hard `10%` cliff assumes zero chocking or roller-restraint rigging.
+- **Case it is TOO LENIENT:** Even on `6–10%` grades, `sin θ` already exceeds rolling resistance on
+  hard timber tracks (`μ_r ≈ 0.04–0.08`), creating serious downhill runaway and roller-skew hazards
+  in narrow stone corridors unless positive continuous restraint is engineered.
+- **Your verdict:** `[ ] Keep at 10%   [ ] Change cap to ___%   [ ] Distinguish captive vs loose rollers   [ ] Remove`
+
+### 7. `R67` — No Un-Redirected Human Hauling on `> 25%` Flank Tracks (`gates.py:1665`)
+- **Code condition:** On `FLANK_TRACK` or `ROLLING_CRADLE` with `grade > 0.25`, `human_gang` fails
+  if `rope_redirection == "none"`.
+- **Currently blocks:** `wildcard-herodotus-isler-steelman-v1`, `wildcard-wind-treadwheel-v1`,
+  `09-green-sahara-elephants` (all ran `ROLLING_CRADLE` on the `51.84°` face with `none`).
+- **Case it is TOO STRICT:** Parry's rolling-cradle hypothesis uses stepped timber tracks or
+  flanking staircases (like Hatnub's `>= 20%` stairs) where crews stand on steps rather than the
+  smooth sloped rail, or pull from the upper course without a formal rotating sheave.
+- **Case it is TOO LENIENT:** Even with flanking steps, pulling `2.5–3.8 t` blocks up a `51.84°`
+  slope requires `~20–30 kN` (`~105–160` haulers), which cannot stand along flanking steps without a
+  massive staircase structure (unbilled in earthworks/timber).
+- **Your verdict:** `[ ] Keep   [ ] Allow stepped flanks (with billed stairs)   [ ] Remove`
+
+### 8. `R68` — Top-Deck Hauler Crowding for Crest-Redirected Flank Hoists (`gates.py:1693`)
+- **Code condition:** When `FLANK_TRACK` / `ROLLING_CRADLE` (`grade > 0.25`) uses crest rope
+  redirection, concurrent deck haulers (`req_team × lanes × faces`) at the 88th-percentile course
+  must be `<= 0.35 * deck_area` AND rope-train length `<= 0.85 * deck_side`.
+- **Currently blocks:** `wildcard-stealth-zero-trace-v1` (`633 > 270` deck workers at Course 184).
+- **Case it is TOO STRICT:** Haulers do not have to stand on the top deck at all! They can walk
+  *down* the opposite pyramid face (Franz Löhner's flank-track model) or pull from ground level via
+  a second return deflection beam, completely bypassing top-deck crowding.
+- **Case it is TOO LENIENT:** Checking only the 88th-percentile course (`Course 184`, `27.8 m` side)
+  ignores Courses `185–210`, where deck area shrinks from `773 m²` to `< 100 m²`, and ignores
+  simultaneous stone-setting crews occupying the same top deck.
+- **Your verdict:** `[ ] Keep (top-deck pull only)   [ ] Allow opposite-face / ground return path   [ ] Check higher courses   [ ] Remove`
 
 ---
 
 ## Part B — The 7 Highest-Leverage Unsourced Constants (`docs/contested-constants.md`)
 
-These 7 hardcoded numbers currently decide most `PASS` vs. `HARD_FAIL` flips across Khufu plans:
+Please suggest realistic `[low, central, high]` engineering ranges (or better physical formulas):
 
-| # | Parameter & Location | Current Value | Why It Matters | Suggested Range `[low, central, high]` |
+| # | Parameter & Code Location | Current Value | Case Too Strict vs. Too Lenient | Your Range `[low, central, high]` |
 |---|---|---|---|---|
-| **1** | **Plant-fiber rope derating** (`gates.py:130–132`) | `0.80` (splice) × `0.78` (bend) × `0.84` (wear) = **`0.52×`** (multiplied by `18–38 MPa` papyrus/halfa tensile) | Cuts effective rope capacity nearly in half; top driver of `G4` flips on Grand Gallery & megalith hoists. | Splice: `[__, __, __]` / Bend: `[__, __, __]` / Wear: `[__, __, __]` |
-| **2** | **Bronze-Age rope diameter ceiling** (`gates.py:988, 1266`) | **`110 mm`** max handling/bend-radius diameter (surviving Old Kingdom Tura cave max `~65–80 mm`) | Sets maximum force fitting inside the `2.09 m` Grand Gallery (`21 × 110 mm` across 3 tiers). | Max practical hand-hauled plant rope `d`: `[__, __, __] mm` |
-| **3** | **Hauler lane-packing density** (`gates.py:1710` vs. `1960`) | **Bulk:** `28` haulers / m of lane width (`1.0 m` file × `28` ranks) vs. **Megaliths:** `~45` / m (`0.85 m` file × `38` ranks) | Top `G5` driver for Rosell Roig IER (`14%` pass rate) & Houdin (`27%`); currently inconsistent between bulk and monoliths! | File pitch `m`: `[__, __, __]` / Max effective ranks: `[__, __, __]` |
-| **4** | **Horizontal capstan workyard spacing** (`gates.py:1875`) | **`4.5 m`** lateral circle pitch (`96` operators per `4.5 m` slice across 3 staggered rows) | Changing `1.5 m → 4.5 m` broke Khafre `400 t` wooden capstans (`1,890 > 1,152` ops). | Min spacing per capstan drum (`MA = 2.5×` sweep bars): `[__, __, __] m` |
-| **5** | **Temporary ramp earthworks rate** (`gates.py:2166`) | Flat **`1,200 m³/day`** loose fill & **`600 m³/day`** dressed retaining masonry (independent of crew size!) | **Single largest duration lever** (`±27 yr` at `-25%` on large ramps). Should this scale with `earthworks_workers × m³/worker-day` instead? | `[ ] Replace with crew-scaled m³/worker-day: [__, __, __]` |
-| **6** | **Quarry face density & extra bench factor** (`supply.py:147–148`) | **`1.05`** quarrymen / m of face; **`+0.55×`** per additional stepped bench | Directly controls where Khufu flips from *quarry-bound* (`1` bench) to *lift-bound* (`2+` benches). | Quarrymen/m face: `[__, __, __]` / Multi-bench factor: `[__, __, __]` |
-| **7** | **2-shift twilight/night multiplier & on-site camp support** (`gates.py:1973`, `supply.py:442`) | **`1.35×`** 2-shift daily output (down from `1.55×`); **`0.28`** camp support / direct worker | Drives Houdin 2-shift pass rate (`27%`) and total site headcount (`~15.6k`). | 2-shift mult: `[__, __, __]` / On-site support ratio: `[__, __, __]` |
+| **1** | **Plant-fiber rope derating** (`gates.py:130–132`) | `0.80` (splice) × `0.78` (bend) × `0.84` (wear) = **`0.52×`** | Too strict if fresh braided flax/halfa with large-radius sheaves; too lenient if wet/abrasive limestone dust + unequal sharing across 20+ parallel lines. | Combined factor: `[__, __, __]` |
+| **2** | **Bronze-Age max rope diameter** (`gates.py:988, 1266`) | **`110 mm`** | Too strict: ship hawsers can be braided thicker; too lenient: Tura cave Old Kingdom finds max `~65–80 mm`, and `110 mm` rope has huge minimum bend radius. | Max practical `d`: `[__, __, __] mm` |
+| **3** | **Hauler lane packing** (`gates.py:1710` vs. `1960`) | **Bulk:** `28`/m width (`1.0 m` file × `28` ranks); **Megalith:** `~45`/m (`0.85 m` × `38`) | Inconsistent between bulk & monoliths! Too strict on wide open aprons; too lenient if `> 20` ranks suffer phase-lag efficiency loss on long ropes. | File pitch `m`: `[__, __, __]`; Max effective ranks: `[__, __, __]` |
+| **4** | **Horizontal capstan spacing** (`gates.py:1875`) | **`4.5 m`** lateral pitch (`96` ops per `4.5 m` across 3 rows) | Too strict if multi-tier yards stagger capstans deeper longitudinally (Fontana 1586 arrayed 40 capstans); too lenient if sweep bars + guy ropes require `>= 6–8 m` clear diameter. | Min pitch: `[__, __, __] m`; Max staggered rows: `[__, __, __]` |
+| **5** | **Flat earthworks rate** (`gates.py:2166`) | **`1,200 m³/d`** loose fill; **`600 m³/d`** retaining masonry (ignores crew size!) | Physically broken either way: too strict for a `5,000`-man earthworks push, too lenient for a `50`-man crew. **Single biggest duration lever (`±27 yr` at `-25%`).** | Crew-scaled rate `m³/worker-day` (loose / masonry): `[__, __, __]` |
+| **6** | **Quarry face density & bench factor** (`supply.py:147–148`) | **`1.05`** men/m face; **`+0.55×`** per extra bench | Controls the quarry-bound vs. lift-bound flip (`1` vs. `2` benches); currently unsourced. | Men/m face: `[__, __, __]`; Extra bench mult: `[__, __, __]` |
+| **7** | **2-shift multiplier & camp support** (`gates.py:1973`, `supply.py:442`) | **`1.35×`** 2-shift daily output; **`0.28`** camp support / direct worker | Too strict for long summer daylight (`~14 h` in Giza June) with two `7 h` daylight shifts; too lenient for winter (`10 h` daylight) or true pre-industrial camp overhead (`0.40–0.80`). | 2-shift mult: `[__, __, __]`; On-site support ratio: `[__, __, __]` |
 
 ---
 
 ## Part C — Three Open Physical-Judgment Questions
 
-1. **Ramp headways (`gates.py:2028–2036`):** We plan to replace our 5 hardcoded ramp headways
-   (`straight 180 s`, `spiral 210 s`, `IER 280 s`, `zigzag 360 s`, `internal 420 s`) with a physics
-   formula `headway = spacing / v(grade, mu_k) + t_corner_turn`. For a `2.5 t` limestone block on
-   wetted-tafla sledges, what are realistic loaded hauling speeds `v` at `8%` vs. `12%` vs. `20%`
-   grade, and realistic `90°` / `180°` sledge turning dwell times `t_turn`?
-2. **Short-stroke lever-inching (`gates.py:1271, 1754`):** For Khafre's `200–400 t` limestone
-   monoliths (which show real basal lever bosses), our `v3.3` model assumes `31` cedar pry-beams
-   (`35 × 35 cm`, `MA = 8×`, `10` men/lever, `~5 cm` per `42 s` stroke ≈ `35 m/day`) on wetted-tafla
-   skids up to `4%` grade. Is `MA = 8×` + `31` synchronized levers realistic, or does uneven
-   load-sharing / fulcrum slip on wet clay break it earlier?
-3. **Biggest blind spot we haven't modeled yet:** Looking at a 1D macro + 2D queueing simulator for
-   `2.3M` blocks + `60–400 t` monoliths, what is the **#1 real-world civil/rigging failure mode**
-   missing from `G1–G8`? *(e.g., differential settlement on tall earth ramps, multi-rope load
-   equalization across 20–60 parallel lines, timber skid/sleeper crushing, or something else?)*
+1. **Deriving ramp headways from physics (planned for `v4.0`):** Replacing 5 hardcoded headways
+   (`180 / 210 / 280 / 360 / 420 s`) with `spacing / v(grade, mu_k) + t_turn` — what are realistic
+   loaded sledge speeds `v` (`m/s`) at `8%`, `12%`, and `20%` grade on wet clay sleepers, and
+   realistic `90°` / `180°` turning dwell times `t_turn` (`s`) for a `2.5 t` block?
+2. **Short-stroke lever-inching (`gates.py:1271, 1754`):** For Khafre's `200–400 t` monoliths
+   (attested basal lever bosses), is `31` cedar pry-beams (`35 × 35 cm`, `MA = 8×`, `10` men/lever,
+   `~35 m/day`) physically credible, or do uneven sharing and fulcrum slip on wet clay kill it?
+3. **Biggest unmodeled failure mode:** What is the #1 real civil/geotechnical/rigging failure mode
+   completely missing from our 1D/2D checks (e.g., differential settlement of tall fill ramps,
+   multi-rope load equalization, timber skid crushing, or thermal axle charring)?

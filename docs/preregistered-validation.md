@@ -1,81 +1,74 @@
 # Pre-Registered External Validation Specification (Locked Prior to Simulator `v4.0`)
 
-**Pre-registration baseline:** Commit `6f35f34` (Simulator `v3.3.1`, prior to any `v4.0` engine
-changes — specifically before migrating the 31 contested constants into `evidence/primitives.yaml`,
-splitting `HARD_FAIL`, or deriving ramp headways from grade and hauling speed).
-
-## Anti-Circularity Protocol (Hard Rules)
-
-1. **Freeze first, compare once:** All `v4.0` physics changes (Items #2–#4 in our follow-up plan:
-   verdict split, moving the 31 contested constants to `evidence/primitives.yaml` with sourced
-   ranges, and deriving ramp headways from speed/grade/turns) MUST be finalized and committed
-   **without looking at or tuning against the target numbers below**.
-2. **Zero post-hoc constant edits:** After `v4.0` is frozen, run the comparison script once and
-   record **both matches and misses verbatim**. Any engine constant modified after seeing the `v4.0`
-   comparison output invalidates the affected test as out-of-sample and must be relabeled
-   *calibrated / exploratory*.
-3. **Separate calibrated inputs from independent observables:** Whenever a benchmark directly
-   supplied a simulator parameter (such as Merer's `220 m³/month/phyle` Tura barge rate), that
-   parameter is explicitly disqualified as a validation test.
+**Pre-registration baseline:** Locked on Simulator `v3.3.1` **prior to any `v4.0` engine changes**
+(before constant migration to `evidence/primitives.yaml`, verdict split, or physics-derived ramp
+headways).
 
 ---
 
-## Pre-Registered External Benchmarks & Agreement Thresholds
+## 1. Strict `v4.0` Change & Freeze Protocol
 
-### Benchmark 1 — Rosell Roig (2025/2026) Integrated Edge-Ramp (`arXiv:2511.06112`, *npj Heritage Science*, Figshare `10.6084/m9.figshare.c.8341519`)
-**Why this is a real test for `v4.0`:** In `v3.3`, our IER stacking time is `19.77 yr` at every grade
-from `4°` to `10°` because `headway_s = 280 s` is hardcoded inside Rosell Roig's `4–6 min` range.
-Once `v4.0` derives ramp headways from grade-dependent hauling speed and corner dwell (with zero
-hardcoded `280 s` literal):
+Every `v4.0` engine change follows strict one-change-per-commit discipline:
 
-| Test ID | Observable | External Target | Pre-Registered Agreement / Outcome Rule |
-|---|---|---|---|
-| **RR-1** | Grade sensitivity of IER stacking duration (`4°` vs. `10°`, `infinite_base`) | Strictly positive slope (steeper grades slow sledges) | **PASS** if `duration(10°) >= 1.15 × duration(4°)` (confirms physics-derived headway eliminated the `v3.3` flat-duration bug). |
-| **RR-2** | Un-tuned `E1` stacking duration at `7.0°–7.4°` (`12.3–13.0%`), 4-channel IER | Published on-site range: **`13.8–20.6 yr`** | **AGREE** if `v4.0` central prediction falls in `[12.0, 23.0] yr` (published range `±15%`) without tuning headway; otherwise report exact signed error and trace to speed/dwell primitives. |
-| **RR-3** | Steady haulers per `3 t` sledge at `7.0°–7.4°` | Published: **`~24–25` haulers** | **DIAGNOSED DIVERGENCE EXPECTED:** Under Fall et al. (`mu_k = 0.18`) + `190 N`, our model predicts `~47–48` haulers. Pre-registered check: test whether substituting Rosell Roig's exact Figshare friction/pull parameters reproduces `24–25 ± 3` haulers (isolating parameter difference vs. equation bug). |
-
-### Benchmark 2 — Diary of Merer / Papyrus Jarf (Tallet 2017)
-- **Disqualified (Calibrated Input):** Per-phyle monthly throughput (`~200` blocks/month ≈ `220 m³/month`
-  per 40-man *phyle*) is already an input to `supply.py` and is **NOT** an independent test.
-- **Independent Downstream Checks:**
-
-| Test ID | Observable | External Anchor | Pre-Registered Agreement / Outcome Rule |
-|---|---|---|---|
-| **MR-1** | First-principles round-trip check (`~30` blocks × `2.5 t`, `3–4` day round trip, `3.5`-mo *Akhet*) | `~7–10` trips/mo = `~210–300` blocks/mo (`~220–330 m³/mo`) | **CONSISTENT** if `supply.py`'s primitive range `[low, central, high]` brackets `210–330 m³/mo/phyle`. |
-| **MR-2** | Tura casing fleet size & non-binding critical path across passing Khufu plans | Small dedicated elite boat corps (Merer = 1 *phyle* of ~40 men) | **CONSISTENT** if `v4.0` requires `<= 15` concurrent phyles (`<= 600` Tura boatmen) and `tura_barge_years <= bulk_stacking_years` across `>= 90%` of passing Khufu plans. |
-
-### Benchmark 3 — Heit el-Ghurab Workers' Town (Lehner / AERA)
-- **Explicit Anti-Circularity Rule:** In `v3.2`, raising `support_ratio` from `0.16 → 0.28` pushed
-  Strict `W1a` headcount from `14,404 → 15,639` across Lehner's `15,000` lower bound — that was
-  **circular**. In `v4.0`, `support_ratio` must carry a wide `[low, central, high]` range sourced
-  from pre-industrial construction logistics, NEVER tuned to hit `15,000`.
-
-| Test ID | Observable | External Anchor | Pre-Registered Agreement / Outcome Rule |
-|---|---|---|---|
-| **HG-1** | Joint `P10–P90` peak site headcount interval for 1-shift attested Khufu builds (under sourced `primitives.yaml` ranges) | Lehner / AERA estimate: **`15,000–25,000`** total town population (incl. temple/valley crews & some support families) | **CONSISTENT** if our model's `P10–P90` direct+camp site workforce falls in **`[6,000, 22,000]`** (at or below total town population, since our model excludes concurrent mortuary/valley temple builds and families). Do **NOT** claim a point match to `15,000`. |
-
-### Benchmark 4 — Protzen's Andean Megalith Dragging Trials (Protzen 1993; Protzen & Nair 2013)
-**Truly out-of-sample (non-Egyptian sites, zero Giza tuning):**
-
-| Test ID | Observable | External Target | Pre-Registered Agreement / Outcome Rule |
-|---|---|---|---|
-| **AN-1** | Sacsayhuamán (`120–128 t` limestone) & Puma Punku (`131 t` sandstone) direct human dragging (`0–8.5%` grade, `width >= 16 m`) | Archaeologically attested direct human dragging (`Protzen 1993`) | **PASS** if both sites remain physically viable (`PASS` / non-blocked) on earthen/wetted-clay skidways across `0–8.5%` grade (`width >= 16 m`) under `v4.0` central primitives. |
-| **AN-2** | Bare hardwood rollers on `120–131 t` Andean monoliths | Absent archaeologically; high Hertzian contact stress | **CONSISTENT** if bare wooden rollers remain `PHYSICALLY_BLOCKED` (`G4` wood crushing) on both sites under `v4.0` central primitives. |
-
-### Benchmark 5 — Heavy-Rigging Phase Boundary: Khafre (`400 t`), Baalbek (`800 t`), DAI (`1,650 t`)
-**Anchored to Arnold (1991), Fontana (1586, `327 t` Vatican Obelisk), and Adam (1977, `800 t` Baalbek):**
-
-| Test ID | Observable | External Anchor | Pre-Registered Agreement / Outcome Rule |
-|---|---|---|---|
-| **HR-1** | Direct human dragging (`<= 45 m` lead ropes, `0%` grade) at `400 t` and `800 t` | Unattested above `~200–250 t`; Fontana (1586) needed `40` capstans for `327 t` | **PASS** if direct human dragging is `PHYSICALLY_BLOCKED` at both `400 t` (`giza-khafre-temple`) and `800 t` (`baalbek-trilithon`). |
-| **HR-2** | Bronze-Age short-stroke lever-inching (`old_kingdom_attested`) at `400 t` vs. `800 t` | Khafre `400 t` shows basal lever bosses (`Arnold 1991`); Baalbek `800 t` required Roman capstans (`Adam 1977`) | **PASS** if lever-inching is viable at `400 t` (`giza-khafre-temple`, central) and `PHYSICALLY_BLOCKED` at `800 t` (`baalbek-trilithon`). |
-| **HR-3** | Roman compound *polyspaston* + greased skids at `800 t` vs. `1,650 t` (`DAI 2014`) | `800 t` Trilithon was moved `900 m` & emplaced; `1,650 t` block remained unmoved in quarry | **PASS** if Roman Archetype D is viable at `800 t` and `PHYSICALLY_BLOCKED` at `1,650 t` (`DAI 2014`). |
+1. **Commit A (Constant Migration — zero behavior change):** Move the 31 contested constants from
+   `gates.py` / `supply.py` into `evidence/primitives.yaml` with **each current literal as the
+   `central` value**. Must reproduce every `v3.3.1` verdict identically (`0` flips). Any actual value
+   change (such as reconciling `28` vs. `45` haulers/m or replacing flat `1,200 m³/d` earthworks
+   with crew-scaled earthworks) goes in its own separate commit with a stated physical reason.
+   Re-run both `scripts/constant_sensitivity_audit.py` and `scripts/rule_ablation_audit.py`.
+2. **Commit B (Verdict Split + Pass Rates):** Split `HARD_FAIL` into `PHYSICALLY_BLOCKED`
+   (categorical geometry/mechanics/stability blockers) vs. `BUDGET_EXCEEDED` (physically viable,
+   over duration/headcount/fuel/timber/copper cap), and attach joint robustness pass-rates to every
+   `PASS`. Re-run both audits.
+3. **Commit C (Physics-Derived Ramp Headways):** Replace the 5 hardcoded ramp headways (`180 / 210 /
+   280 / 360 / 420 s`) with grade-dependent speed, spacing, and corner-turn dwell. Re-run both
+   audits.
+4. **Freeze `v4.0`:** Tag/record the frozen commit hash. **Only after `v4.0` is frozen** may anyone
+   download or open the unseen external dataset below.
+5. **Run external comparison ONCE — zero post-hoc adjustments:** Record all passes and failures
+   verbatim. Any engine constant changed after viewing the external output immediately invalidates
+   that test as out-of-sample (must be relabeled *calibrated / exploratory*).
 
 ---
 
-## Reporting Checklist When `v4.0` Freezes
-When `v4.0` is committed, run the pre-registered check once and append a dated results table to
-[docs/external-validation-and-citations.md](external-validation-and-citations.md) listing:
-- Exact `v4.0` commit hash,
-- Raw output for all 10 test IDs (`RR-1..3`, `MR-1..2`, `HG-1`, `AN-1..2`, `HR-1..3`),
-- Explicit count of `PASS / AGREE` vs. `MISS / DIVERGE`, with zero hidden retuning.
+## 2. Contamination Audit: Already-Used vs. Genuinely Unseen Targets
+
+Pre-registration is only valid for data that nobody has inspected or used to tune the simulator.
+Every external reference is therefore explicitly classified below:
+
+| External Dataset / Reference | Status | Why (Exact Contamination Accounting) |
+|---|---|---|
+| **Rosell Roig raw Figshare bundle** (`10.6084/m9.figshare.c.8341519`) | **`GENUINELY UNSEEN`** *(strictly unopened until `v4.0` freeze!)* | Nobody in this project has downloaded, opened, or inspected any file inside the Figshare collection (course-by-course dispatch logs, elevation-band throughput curves, per-stage durations, geometry/FEA tables). **Primary true out-of-sample test.** |
+| **Diary of Merer per-crew rate** (`Tallet 2017`, `~200` blocks/mo per 40-man *phyle*) | **`ALREADY USED (CALIBRATED)`** | `supply.py:170` hardcodes `220 m³/month/phyle` (`40` men/phyle) directly from Merer. Disqualified as an independent validation test; useful only as a consistency check. |
+| **Heit el-Ghurab headcount** (`Lehner / AERA`, `15,000–25,000`) | **`ALREADY USED (CALIBRATED)`** | Commit `e02a15b` raised `support_ratio` from `0.16 → 0.28`, moving Strict `W1a` headcount from `14,404 → 15,639` across Lehner's `15,000` bound. Disqualified as an independent test. |
+| **Rosell Roig published paper summary** (`arXiv:2511.06112`: `13.8–20.6 yr` on-site, `4–6 min` headway, `~24–25` haulers) | **`ALREADY USED (SEEN)`** | `06b-rosell-roig-steelman.yaml` was constructed from his paper, and `gates.py`'s `280 s` IER headway sits inside his `4–6 min` band. Only valid after Commit C removes the hardcoded `280 s` literal, and still classified as *previously seen*. |
+| **Protzen Andean dragging (`120–131 t`), Khafre (`400 t`), Baalbek (`800 t` / `1,650 t`)** | **`ALREADY SEEN (ITERATIVELY TESTED)`** | Evaluated repeatedly across `v2.5–v3.3` while tuning roller crushing, capstan spacing, and lever-inching. Kept solely as regression checks, NOT blind out-of-sample tests. |
+
+---
+
+## 3. Pre-Registered Tests, Agreement Thresholds & Explicit Failure Criteria
+
+### Part A — Primary Genuinely Unseen Out-of-Sample Tests (Rosell Roig Raw Figshare `10.6084/m9.figshare.c.8341519`)
+*(Opened ONLY after `v4.0` is frozen; run by translating the Figshare IER geometry/calendar inputs
+into a standard `ConstructionPlan` without editing any `v4.0` engine code or constants.)*
+
+| Test ID | Unseen Figshare Observable | Agreement Threshold (`PASS`) | Explicit Failure Criterion (`FAIL`) |
+|---|---|---|---|
+| **U1 — Elevation-Profile Shape** | Relative block-placement rate (blocks/day) across lower (`C1–50`), middle (`C51–140`), and upper (`C141–210`) elevation bands | Spearman rank correlation `rho >= 0.85` across course bands AND upper-to-lower throughput ratio within `±30%` of Figshare curve | `rho < 0.85` OR throughput ratio differs by `> 30%` (indicates our 1D taper/headway physics disagrees with full 3D DES geometry) |
+| **U2 — Un-Tuned Stacked Duration** | Total on-site stacking duration (`infinite_base`, physics-derived `v4.0` headways — NO hardcoded `280 s`!) using Figshare's exact grade, lanes, and shift hours | Within **`±20%`** of Figshare's published DES stacking duration under identical calendar/shift inputs | Differs by **`> 20%`** (records systematic speed or corner-dwell bias in `v4.0` derived headways) |
+| **U3 — Parameter-Matched Sledge Force** | Haulers per block when substituting Figshare's exact published friction `mu_k`, block mass, and per-worker pull force directly into our `closed_form.py` equation | Within **`±10%`** (`±3` haulers) of Figshare's hauler count once identical input primitives are supplied | Differs by **`> 10%`** (indicates a mechanical equation discrepancy rather than a friction-parameter choice) |
+| **U4 — Course-by-Course Volume & Mass Closure** | Cumulative masonry volume curve `V(z)` (`m³`) across elevation bands vs. Figshare's course dataset | Mean absolute percentage error **`<= 5%`** across elevation bands (accounting for bedrock-knoll offset) | `MAPE > 5%` (indicates a discrepancy in `evidence/sites/giza-khufu/courses.csv` geometry) |
+
+*(Fallback rule if Figshare does not contain one of U1–U4 as tabular data: mark that specific test
+`NOT_IN_DATASET` verbatim — do NOT substitute an un-registered metric and call it pre-registered.)*
+
+### Part B — Already-Seen Structural Sanity & Regression Checks (Explicitly Labeled Non-Blind)
+These checks verify that `v4.0` fixed known `v3.3` flaws without breaking established physical
+regimes, while **never** being cited as blind validation:
+
+| Test ID | Contamination Status | Observable | Pass Criterion | Explicit Failure Criterion |
+|---|---|---|---|---|
+| **S1 — Grade-Sensitive IER** | Seen (`arXiv:2511.06112`) | `v4.0` `infinite_base` IER duration at `4°` vs. `10°` grade | `duration(10°) >= 1.15 × duration(4°)` | `< 1.15×` (physics-derived headway failed to remove `v3.3` grade invariance) |
+| **S2 — Merer Fleet Consistency** | Calibrated (`220 m³/mo`) | Implied Tura barge phyles & critical-path impact | `<= 15` phyles AND `tura_barge_years <= bulk_years` on `>= 90%` of passing Khufu plans | `> 15` phyles OR barges govern critical path on `> 10%` of plans |
+| **S3 — Heit el-Ghurab Interval** | Calibrated (`v3.2`) | Joint `P10–P90` peak site HC under `v4.0` `primitives.yaml` ranges | Reported honestly as an uncertainty interval (`P10–P90`), never as a point match | Any claim in docs equating a tuned central point to `15,000` |
+| **S4 — Cross-Site Megalith Regimes** | Iteratively seen (`v2.5–v3.3`) | Andean `120–131 t` dragging PASS; `400 t` direct drag BLOCKED & lever-inching PASS; `800 t` Roman skids PASS & `1,650 t` DAI BLOCKED | All 5 regime signs preserved under `v4.0` central primitives | Any regime flip without an explicit, documented physical cause |
