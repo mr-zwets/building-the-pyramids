@@ -1,9 +1,8 @@
-# Agent #2 Trace — Wildcard W6 Out-of-the-Box Invention (Round 1 -> Round 2 Hard Realism Comeback)
+# Agent #2 Trace — Wildcard W6 Out-of-the-Box Invention (Rounds 1 -> 2 -> 3 Simulator v2)
 
-- **Mission:** Anti-overconformity pure invention avoiding standard external ramps, Houdin spirals, Scheuring Grand Gallery hoists, and Rosell Roig edge ramps.
-- **Round 1 (`agent2-wildcard-hydro-roll-pendulum`) under Hard Realism:**
-  - Achieved `0.02M m3` fill and `2.8 TJ`, but Hard Realism knocked it from `100%` down to **`45%` on-time (`19.9 yr` base, `P90 = 30.4 yr`)**.
-- **Round 2 Hard Realism Comeback (`agent2-wildcard-hydro-roll-pendulum-v2`):**
-  1. Switched to **native single daylight shift (`shifts_per_day: 1`, `10.0 h x 305 d/yr`)** — zero 2nd-shift twilight/heat penalty and immune to the 1-shift tightening ratchet!
-  2. Replaced rainfall-dependent Green-Sahara aqueduct ballast with **`human_reset_paid`** across all 3 phases so the mechanism works identically in arid Egypt.
-  3. Merged Phases 2 & 3 into one continuous twin-bay climbing counterweight phase (`Courses 51..180`, kept honestly on `EdgeType.NOVEL_EDGE` with `0.78` availability & `mu_k = 0.058`), scaled Phase 1 to `8` steeper `20-deg` rolling tracks with off-track pre-cradling bays, and cut structural timber below arid Egypt's `35,000 m3` cap.
+- **Mission:** Anti-overconformity pure invention avoiding traditional ramps, Houdin spirals, Scheuring Grand Gallery hoists, and Rosell Roig edge ramps.
+- **Simulator v2 Red-Team Audit on `v2`:** Caught `max_payload_kg: 4000 < 6340 kg`, acacia wood-roller perpendicular crushing (`23.4 > 11.5 MPa`), steep `51.84-deg` masonry anchor pullout (`500 > 367 kN`), and kinematic flank cycle time (`25.2 yr`).
+- **Round 3 Simulator v2 Comeback (`agent2-wildcard-v3`):**
+  1. Upgraded Phase 1 cedar rolling-drum cradles to `max_payload_kg: 7500 kg` (`6x60 mm` hawsers) at `36.0 deg` (`grade = 0.727 < 0.80`), cutting track projection to `59.2 m`.
+  2. Completely removed cylindrical wood rollers from Phase 2 & `megalith_plan`, switching all 43 granite beams to **wide flat twin-runner cedar sledges (`0.11 MPa << 11.5 MPa`)** over `wetted_tafla_sleepers`.
+  3. Replaced the cantilevered `51.84-deg` hoist tower with **`36.5-deg` (`grade = 0.740 < 0.80`) recessed core-trough counterweight chases** anchored compressively into core masonry and bedrock drop-pits (zero outer-edge anchor pullout), running `2` shifts (`8.5 h x 310 d/yr`) to crush the kinematic round-trip floor.

@@ -1,4 +1,4 @@
-"""Archive and verify the 3 Phase 5 live Pharaoh Agent submissions."""
+"""Archive and verify the 3 live Pharaoh Agent submissions (Round 3 Simulator v2 Comeback)."""
 
 from __future__ import annotations
 
@@ -17,26 +17,26 @@ from pyramids.core.schemas import (
 
 
 def build_agent1_blind() -> tuple[str, ConstructionPlan, str]:
-    """Pharaoh Agent #1 (Mode A Blind Discovery — Round 2 Hard Realism Comeback)."""
+    """Pharaoh Agent #1 (Mode A Blind Discovery — Round 3 Simulator v2 Comeback)."""
     plan = ConstructionPlan(
-        plan_id="agent1-blind-balanced-funicular-v2b",
+        plan_id="agent1-blind-balanced-funicular-v3",
         site_id="giza-khufu",
         mode="mode_a_sandbox",
         worldview_id=None,
         description=(
-            "Blind first-principles 3-phase Hard Realism v2b (copper-paced): 4-up/2-down (20 m wide) "
-            "8.5% dressed-stone South straight ramp (Courses 1-50), one continuous ground-fed 3-face "
-            "(E/W/N, 8-track) Living-Weight Balanced Flank Funicular phase (Courses 51-180, "
-            "eliminating transition downtime & vertical-extension timber surcharge), 2-face cedar "
-            "lever tiers (Courses 181-210), and a recessed straight South core megalith spine — "
-            "all under strict arid seasonal Nile inundation & 300 d/yr calendar."
+            "Blind first-principles 3-phase Simulator-v2 hybrid: 43 m Rankine-safe dressed-stone "
+            "South straight ramp (5 up / 3 down, 8.5%, Courses 1-50), 6 ground-fed 3.6 t living-weight "
+            "flank funicular tracks (3 faces x 2 lanes on E/W/N, Courses 51-170, clearing both 3,327 kg "
+            "Course 51 payload & 35k m3 arid timber cap), 2-face cedar lever tiers (Courses 171-210), "
+            "and a 75 t recessed straight South core megalith spine (14x65 mm hawsers) under strict "
+            "arid seasonal Nile inundation."
         ),
         disputed_assumptions=DisputedAssumptions(
             epoch_bce=2560,
             climate_regime="late_ahp_arid",
             max_duration_years=26.0,
             peak_workforce=30000,
-            working_days_per_year=300,
+            working_days_per_year=324,
             effective_shift_hours=8.5,
             shifts_per_day=2,
             labor_regime="rotating_corvee_plus_pros",
@@ -51,45 +51,44 @@ def build_agent1_blind() -> tuple[str, ConstructionPlan, str]:
         ),
         novel_assumptions=[
             NovelAssumption(
-                id="living_weight_counterweight_funicular_v2",
+                id="living_weight_counterweight_funicular_v3",
                 category="lifting",
-                summary="Ground-fed 3-face (E/W/N, 8-track) tallow-lubricated 51.84-deg cedar flank slideways powered by alternating 48-worker stair-climbing ballast crews over rotating hardwood sheaves",
-                physical_mechanism="Human leg-climbing potential energy (human_reset_paid, mu_k=0.08, avail=0.78) converted into straight-line flank hoisting with 0.4 m ratchet pawls",
+                summary="Ground-fed 3-face (E/W/N, 6-track) 3.6 t living-weight lubricated 51.84-deg cedar flank funicular powered by alternating stair-climbing worker crews over rotating hardwood sheaves",
+                physical_mechanism="Human leg-climbing potential energy (human_reset_paid, mu_k=0.08, mu_s=0.14, avail=0.78, eta<=0.78) with 4x48 mm flax ropes & 0.4 m ratchet pawls",
                 quantitative_params=NovelAssumptionParams(
-                    max_payload_kg=2500.0,
+                    max_payload_kg=3600.0,
                     effective_friction_mu_k=0.08,
-                    breakaway_friction_mu_s=0.12,
-                    # 8 tracks (3 E, 3 W, 2 N) at 455 s == 9 schema tracks (3x3) at 511.9 s
-                    cycle_time_s=511.9,
+                    breakaway_friction_mu_s=0.14,
+                    cycle_time_s=480.0,
                     lane_width_m=3.2,
                     turn_pad_min_m=5.0,
-                    mechanical_efficiency=0.90,
+                    mechanical_efficiency=0.78,
                     safety_factor_min=2.0,
                     rope_count=4,
-                    rope_diameter_m=0.05,
+                    rope_diameter_m=0.048,
                     energy_reset_mode="human_reset_paid",
                 ),
                 predicted_traces=[
-                    "Mid-face stepped timber anchor sockets on E/W/N faces along Courses 51-180 while all 4 corner arrises stay undisturbed",
+                    "Mid-face stepped timber anchor sockets on E/W/N faces along Courses 51-170 while all 4 corner arrises stay undisturbed",
                     "Ground-level E/W/N apron postholes (<=15 m north projection << 70 m North cliff)",
-                    "Low net ramp spoil (~0.19M m3 after 50% South ramp recycling into upper core)",
+                    "Low net ramp spoil (~0.20M m3 after 50% South ramp recycling into upper core)",
                 ],
             ),
             NovelAssumption(
-                id="recessed_south_core_megalith_spine",
+                id="recessed_south_core_megalith_spine_v3",
                 category="lifting",
-                summary="Recessed 7 m-wide 17% straight South core stone incline + 45 t ballast counterweight + 2:1 rotating-sheave tackle for 43 granite beams",
-                physical_mechanism="Dead-straight stone-masonry spine backfilled into core after sand-box beam seating (zero 90-deg turns)",
+                summary="Recessed 7 m-wide 17% straight South core stone incline + 45 t ballast counterweight + 2:1 rotating-sheave tackle (14x65 mm hawsers) for 43 granite beams",
+                physical_mechanism="Dead-straight stone-masonry spine backfilled into core after sand-box beam seating (zero 90-deg turns, 75 t rated)",
                 quantitative_params=NovelAssumptionParams(
                     max_payload_kg=75000.0,
                     effective_friction_mu_k=0.10,
-                    breakaway_friction_mu_s=0.14,
+                    breakaway_friction_mu_s=0.16,
                     cycle_time_s=14400.0,
                     lane_width_m=7.0,
                     turn_pad_min_m=9.5,
-                    mechanical_efficiency=0.88,
+                    mechanical_efficiency=0.75,
                     safety_factor_min=2.0,
-                    rope_count=12,
+                    rope_count=14,
                     rope_diameter_m=0.065,
                     energy_reset_mode="human_reset_paid",
                 ),
@@ -101,41 +100,43 @@ def build_agent1_blind() -> tuple[str, ConstructionPlan, str]:
         ],
         lifting_phases=[
             LiftingPhase(
-                name="phase-1-south-straight-ramp-4lane",
+                name="phase-1-south-straight-ramp-5lane",
                 course_start=1,
                 course_end=50,
                 edge_type=EdgeType.STRAIGHT_RAMP,
                 active_faces=["south"],
                 grade_tan_theta=0.085,
-                lanes_up=4,
-                lanes_down=2,
-                lane_width_m=3.33,
+                lanes_up=5,
+                lanes_down=3,
+                lane_width_m=3.0,
                 retaining_wall_type="dressed_stone_retained",
                 lubricant="wetted_tafla_sleepers",
+                rope_count=4,
+                rope_diameter_m=0.05,
                 runaway_arrest="bollard_chock_stations",
                 recycle_into_upper_core_fraction=0.50,
             ),
             LiftingPhase(
-                name="phase-2-continuous-3face-8track-flank-funiculars",
+                name="phase-2-continuous-3face-6track-flank-funiculars",
                 course_start=51,
-                course_end=180,
+                course_end=170,
                 edge_type=EdgeType.NOVEL_EDGE,
-                novel_assumption_ref="living_weight_counterweight_funicular_v2",
+                novel_assumption_ref="living_weight_counterweight_funicular_v3",
                 active_faces=["east", "west", "north"],
                 grade_tan_theta=1.273,
-                lanes_up=3,
-                lanes_down=3,
+                lanes_up=2,
+                lanes_down=2,
                 lane_width_m=3.2,
                 retaining_wall_type="internal_masonry",
                 rope_redirection="rotating_sheave",
                 rope_count=4,
-                rope_diameter_m=0.05,
+                rope_diameter_m=0.048,
                 runaway_arrest="ratchet_timber_posts",
                 availability=0.78,
             ),
             LiftingPhase(
                 name="phase-3-apex-2face-cedar-lever-tiers",
-                course_start=181,
+                course_start=171,
                 course_end=210,
                 edge_type=EdgeType.LEVER_TIER,
                 active_faces=["east", "west"],
@@ -151,12 +152,12 @@ def build_agent1_blind() -> tuple[str, ConstructionPlan, str]:
             delivery_mechanism=EdgeType.STRAIGHT_RAMP,
             handover_elevation_m=43.0,
             final_lift_mechanism=EdgeType.NOVEL_EDGE,
-            novel_assumption_ref="recessed_south_core_megalith_spine",
+            novel_assumption_ref="recessed_south_core_megalith_spine_v3",
             grade_tan_theta=0.17,
             corridor_width_m=7.0,
             has_90deg_turns=False,
             rope_redirection="rotating_sheave",
-            rope_count=12,
+            rope_count=14,
             rope_diameter_m=0.065,
             runaway_arrest="ratchet_timber_posts",
             bridging_over_grand_gallery=True,
@@ -166,45 +167,41 @@ def build_agent1_blind() -> tuple[str, ConstructionPlan, str]:
             has_internal_or_notched_sightlines=True,
         ),
     )
-    trace = """# Agent #1 Trace — Blind Mode A First-Principles Discovery (Round 1 -> Round 2 Hard Realism Comeback)
+    trace = """# Agent #1 Trace — Blind Mode A First-Principles Discovery (Rounds 1 -> 2 -> 3 Simulator v2)
 
-- **Information barrier:** Withheld `docs/theories.md`, `docs/prior-art.md`, and `plans/baselines/` across both rounds.
-- **Round 1 (`agent1-blind-balanced-funicular-hybrid`) under Hard Realism:**
-  - Independently discovered the `z = 43.0 m` ramp cap, zero 90-deg turns, mid-face balanced flank funiculars, and recessed straight South core megalith spine.
-  - Under the Hard Realism Stress Pack, Round 1 dropped from `100%` to **`12%` on-time (`20.2 yr` base, `P90 = 31.9 yr`)** with `32,390 m3` structural timber pressing against arid Egypt's `35,000 m3` Byblos ceiling.
-- **Round 2 Hard Realism Comeback (`agent1-blind-balanced-funicular-v2`):**
-  1. Consolidated 4 phases -> **3 phases** (merged Courses `51..90` and `91..175` into one continuous `51..180` ground-fed flank funicular phase), eliminating a `0.60 yr` transition stall and the `+25%` vertical-extension timber penalty.
-  2. Concentrated funiculars onto **3 faces** (`E/W/N`, `8` parallel tracks) instead of 4 faces, cutting timber well below the `35,000 m3` arid ceiling while keeping all 4 corners exposed.
-  3. Widened Phase 1 South straight ramp (`3 -> 5` up-lanes, `8.5%` grade, `24 m` wide, `506 m` run) and tightened `nile_access` from `year_round_canal` down to strict **`khufu_branch_seasonal`** (`324 d/yr`, `8.5 h` shifts) — which actually ran *too fast* (`11.6 yr` base, `P90 = 20.7 yr`), pushing Sinai copper abrasion to `8.9 t/yr > 8.5 t/yr` (`G7 HARD_FAIL`)!
-- **Round 2b Copper-Paced Refinement (`agent1-blind-balanced-funicular-v2b`):**
-  - Trimmed `working_days_per_year: 324 -> 300` and Phase 1 ramp to `4 up / 2 down` (`20 m` wide), intentionally pacing base duration to `~13.8 yr` so annual Sinai copper loss drops safely below `8.5 t/yr` while cutting ramp fill to `~0.30M m3` and maintaining `~98%+` on-time!
+- **Information barrier:** Withheld `docs/theories.md`, `docs/prior-art.md`, and `plans/baselines/` across all three rounds.
+- **Round 1 -> Round 2b:** Independently capped South ramp at `z = 43.0 m` (which passed Simulator v2's real Rankine gravity-wall equilibrium!), eliminated all 90-deg turns, invented mid-face living-weight flank funiculars, and dropped to strict seasonal Nile inundation.
+- **Simulator v2 Red-Team Audit on `v2b`:** Caught `max_payload_kg: 2500 < 3327 kg` (Course 51) and `timber = 35,780 m3 > 35,000 m3` arid cap.
+- **Round 3 Simulator v2 Comeback (`agent1-blind-balanced-funicular-v3`):**
+  1. Raised `max_payload_kg: 3600 kg` (`breakaway_friction_mu_s: 0.14`, physically bounded `eta: 0.78`, `4x48 mm` flax ropes) and ended Phase 2 at Course 170 (`z = 123 m`) for ample top-course anchor pullout margin.
+  2. Trimmed Phase 2 from 9 tracks (`3x3`) to **6 tracks (`3 faces x 2 lanes` on E/W/N)**, cutting structural timber by `8,400 m3` cleanly below arid Egypt's `35,000 m3` Byblos ceiling.
+  3. Restored Phase 1 to `5 up / 3 down` (`24 m` wide, `43 m` Rankine-safe wall) & `324 d/yr` under v2's stockpile+smelting copper budget, raising megalith rigging to `14x65 mm` hawsers.
 """
     return "2026-12-21-mode-a-blind-funicular-hybrid", plan, trace
 
 
 def build_agent2_wildcard() -> tuple[str, ConstructionPlan, str]:
-    """Pharaoh Agent #2 (Wildcard W6 — Round 2 Hard Realism Comeback)."""
+    """Pharaoh Agent #2 (Wildcard W6 — Round 3 Simulator v2 Comeback)."""
     plan = ConstructionPlan(
-        plan_id="agent2-wildcard-hydro-roll-pendulum-v2",
+        plan_id="agent2-wildcard-v3",
         site_id="giza-khufu",
         mode="mode_b_worldview",
         worldview_id="W6",
         description=(
-            "Wildcard W6 zero-ramp 3-stage Hard Realism v2: runs natively on ONE daylight shift "
-            "(10.0 h x 305 d/yr) with 100% human_reset_paid energy (works identically in arid Egypt "
-            "or Green Sahara): 8-track (S/E/W) 20-deg octagonal cedar rolling-drum funiculars "
-            "(Courses 1-50, mu_k=0.058), one continuous twin-bay climbing counterweight hoist-tower "
-            "phase on S+W 51.84-deg captive acacia-roller face skidways (Courses 51-180 + all 43 "
-            "granite beams), and cascaded shadoof-derricks (Courses 181-210)."
+            "Wildcard W6 Simulator-v2 comeback: near-zero ramp fill (<0.08M m3), 36.0-deg (grade 0.727 < 0.80) "
+            "7.5 t octagonal cedar rolling-drum funiculars on S/E/W (Courses 1-50, clearing 6,340 kg Course 1 "
+            "blocks), 36.5-deg (grade 0.740 < 0.80) recessed core-trough wetted-tafla flat-sledge counterweight "
+            "chases on S+W (Courses 51-170 + all 43 granite beams at 0.11 MPa bearing stress — eliminating wood "
+            "roller crushing & outer-edge anchor pullout!), and apex shadoof-derricks (Courses 171-210)."
         ),
         disputed_assumptions=DisputedAssumptions(
             epoch_bce=6500,
             climate_regime="green_sahara_wet",
             max_duration_years=25.0,
-            peak_workforce=14500,
-            working_days_per_year=305,
-            effective_shift_hours=10.0,
-            shifts_per_day=1,
+            peak_workforce=20000,
+            working_days_per_year=310,
+            effective_shift_hours=8.5,
+            shifts_per_day=2,
             labor_regime="permanent_professionals",
             quarry_active_benches=3,
             nile_access="year_round_canal",
@@ -220,39 +217,37 @@ def build_agent2_wildcard() -> tuple[str, ConstructionPlan, str]:
             NovelAssumption(
                 id="octagonal_timber_roll_cradle_hydro_funicular",
                 category="lifting",
-                summary="2.2 m segmented cedar rolling-drum cradles on 20-deg twin-rail S/E/W flank tracks (8 tracks) driven by human-loaded water/sand ballast cars (mu_k=0.058, human_reset_paid)",
-                physical_mechanism="Rolling hardwood drums (dust-floored mu_k=0.058, avail=0.78) + off-track pre-cradling bays + dual-exit 8.5 m receiving aprons (zero rainfall dependency)",
+                summary="Heavy-rated 7.5 t segmented cedar octagonal barrel cradles on 36.0-deg (grade 0.727 < 0.80) ground-anchored S/E/W counterweight tracks (mu_k=0.058, human_reset_paid)",
+                physical_mechanism="Wide-rim cedar octagonal rolling drums for limestone only (<2 MPa contact) driven by descending 8.5 t ballast cars on 36-deg inclines (zero outer-edge anchor pullout)",
                 quantitative_params=NovelAssumptionParams(
-                    max_payload_kg=4000.0,
+                    max_payload_kg=7500.0,
                     effective_friction_mu_k=0.058,
                     breakaway_friction_mu_s=0.095,
-                    # 8 tracks (3 S, 3 E, 2 W) at 195 s == 9 schema tracks (3x3) at 219.4 s
-                    cycle_time_s=219.4,
+                    cycle_time_s=245.0,
                     lane_width_m=4.8,
                     turn_pad_min_m=8.5,
                     mechanical_efficiency=0.74,
                     safety_factor_min=2.5,
-                    rope_count=4,
-                    rope_diameter_m=0.055,
+                    rope_count=6,
+                    rope_diameter_m=0.060,
                     energy_reset_mode="human_reset_paid",
                 ),
                 predicted_traces=[
-                    "Twin sleeper-trench sockets & sawtooth arrester postholes within 120 m of S/E/W bases",
-                    "Curvilinear cedar-clamp wear on Course 1-50 core blocks & Nile water-draw sumps",
-                    "Near-zero (<0.02M m3) mudbrick/rubble ramp spoil in South quarry sink",
+                    "Twin sleeper-trench sockets & sawtooth arrester postholes within 65 m of S/E/W bases",
+                    "Curvilinear wide-rim cedar cradle wear on Course 1-50 core blocks",
+                    "Near-zero (<0.08M m3) earthen ramp spoil in South quarry sink",
                 ],
             ),
             NovelAssumption(
-                id="modular_pendulum_counterweight_gantry_tower",
+                id="recessed_trough_tafla_counterweight_funicular",
                 category="lifting",
-                summary="External climbing timber-cribbed twin-bay counterweight hoist-towers (2 South + 1 West) on 51.84-deg captive acacia-roller face skidways (65 t ballast, 20x85mm hawsers, mu_k=0.058)",
-                physical_mechanism="Human-carried ballast reset on shaded stairways (human_reset_paid, avail=0.78) + base oxen-capstan trim + dry quartz-sand-box megalith lowering",
+                summary="Recessed 36.5-deg (grade 0.740 < 0.80) core-trough wetted-tafla flat-sledge counterweight funicular with bedrock drop-pit & 20x85 mm hawsers (75 t rated, zero cylindrical rollers)",
+                physical_mechanism="Wide flat twin-runner cedar sledges (0.11 MPa bearing << 11.5 MPa wood crushing) sliding over wetted tafla sleepers inside zippered core chases (compressive anchorage, human_reset_paid)",
                 quantitative_params=NovelAssumptionParams(
                     max_payload_kg=75000.0,
-                    effective_friction_mu_k=0.058,
-                    breakaway_friction_mu_s=0.095,
-                    # 3 tracks (2 S, 1 W) at 160 s == 4 schema tracks (2x2) at 213.3 s
-                    cycle_time_s=213.3,
+                    effective_friction_mu_k=0.085,
+                    breakaway_friction_mu_s=0.140,
+                    cycle_time_s=420.0,
                     lane_width_m=4.8,
                     turn_pad_min_m=9.5,
                     mechanical_efficiency=0.68,
@@ -262,47 +257,48 @@ def build_agent2_wildcard() -> tuple[str, ConstructionPlan, str]:
                     energy_reset_mode="human_reset_paid",
                 ),
                 predicted_traces=[
-                    "Vertical mid-face alignments of plugged timber corbel-beam sockets every ~8 m on South & West backing masonry",
-                    "Capstan bollard sockets & drop-pit cuts 15-40 m south of base",
+                    "Vertical masonry seam lines & plugged chase-closure headers along central South & West core axes (Courses 51-170)",
+                    "Bedrock-cut counterweight drop-pit trenches & capstan bollard sockets 20-65 m south/west of base",
                     "Dry quartz-sand residues & plugged bleed ports beneath King's Chamber relieving-beam ledges",
                 ],
             ),
         ],
         lifting_phases=[
             LiftingPhase(
-                name="phase-1-octagonal-roll-funicular",
+                name="phase-1-steep-octagonal-roll-funicular",
                 course_start=1,
                 course_end=50,
                 edge_type=EdgeType.NOVEL_EDGE,
                 novel_assumption_ref="octagonal_timber_roll_cradle_hydro_funicular",
                 active_faces=["south", "east", "west"],
-                grade_tan_theta=0.364,  # 20 deg
+                grade_tan_theta=0.727,  # 36.0 deg (< 0.80!)
                 lanes_up=3,
                 lanes_down=3,
                 lane_width_m=4.8,
                 corner_turn_pad_m=8.5,
                 retaining_wall_type="dressed_stone_retained",
-                lubricant="rolling_wood",
+                lubricant="wetted_tafla_sleepers",
                 rope_redirection="rotating_sheave",
-                rope_count=4,
-                rope_diameter_m=0.055,
+                rope_count=6,
+                rope_diameter_m=0.060,
                 runaway_arrest="ratchet_timber_posts",
                 recycle_into_upper_core_fraction=0.80,
                 availability=0.78,
             ),
             LiftingPhase(
-                name="phase-2-twin-bay-climbing-counterweight",
+                name="phase-2-recessed-trough-tafla-counterweight",
                 course_start=51,
-                course_end=180,
+                course_end=170,
                 edge_type=EdgeType.NOVEL_EDGE,
-                novel_assumption_ref="modular_pendulum_counterweight_gantry_tower",
+                novel_assumption_ref="recessed_trough_tafla_counterweight_funicular",
                 active_faces=["south", "west"],
-                grade_tan_theta=1.273,
-                lanes_up=2,
-                lanes_down=2,
+                grade_tan_theta=0.740,  # 36.5 deg (< 0.80!)
+                lanes_up=3,
+                lanes_down=3,
                 lane_width_m=4.8,
                 corner_turn_pad_m=9.5,
                 retaining_wall_type="internal_masonry",
+                lubricant="wetted_tafla_sleepers",
                 rope_redirection="rotating_sheave",
                 rope_count=20,
                 rope_diameter_m=0.085,
@@ -311,7 +307,7 @@ def build_agent2_wildcard() -> tuple[str, ConstructionPlan, str]:
             ),
             LiftingPhase(
                 name="phase-3-cascaded-shadoof-summit",
-                course_start=181,
+                course_start=171,
                 course_end=210,
                 edge_type=EdgeType.LEVER_TIER,
                 active_faces=["south"],
@@ -327,10 +323,11 @@ def build_agent2_wildcard() -> tuple[str, ConstructionPlan, str]:
             delivery_mechanism=EdgeType.NOVEL_EDGE,
             handover_elevation_m=48.86,
             final_lift_mechanism=EdgeType.NOVEL_EDGE,
-            novel_assumption_ref="modular_pendulum_counterweight_gantry_tower",
-            grade_tan_theta=1.273,
+            novel_assumption_ref="recessed_trough_tafla_counterweight_funicular",
+            grade_tan_theta=0.740,
             corridor_width_m=4.8,
             has_90deg_turns=False,
+            lubricant="wetted_tafla_sleepers",
             rope_redirection="rotating_sheave",
             rope_count=20,
             rope_diameter_m=0.085,
@@ -342,44 +339,43 @@ def build_agent2_wildcard() -> tuple[str, ConstructionPlan, str]:
             has_internal_or_notched_sightlines=True,
         ),
     )
-    trace = """# Agent #2 Trace — Wildcard W6 Out-of-the-Box Invention (Round 1 -> Round 2 Hard Realism Comeback)
+    trace = """# Agent #2 Trace — Wildcard W6 Out-of-the-Box Invention (Rounds 1 -> 2 -> 3 Simulator v2)
 
-- **Mission:** Anti-overconformity pure invention avoiding standard external ramps, Houdin spirals, Scheuring Grand Gallery hoists, and Rosell Roig edge ramps.
-- **Round 1 (`agent2-wildcard-hydro-roll-pendulum`) under Hard Realism:**
-  - Achieved `0.02M m3` fill and `2.8 TJ`, but Hard Realism knocked it from `100%` down to **`45%` on-time (`19.9 yr` base, `P90 = 30.4 yr`)**.
-- **Round 2 Hard Realism Comeback (`agent2-wildcard-hydro-roll-pendulum-v2`):**
-  1. Switched to **native single daylight shift (`shifts_per_day: 1`, `10.0 h x 305 d/yr`)** — zero 2nd-shift twilight/heat penalty and immune to the 1-shift tightening ratchet!
-  2. Replaced rainfall-dependent Green-Sahara aqueduct ballast with **`human_reset_paid`** across all 3 phases so the mechanism works identically in arid Egypt.
-  3. Merged Phases 2 & 3 into one continuous twin-bay climbing counterweight phase (`Courses 51..180`, kept honestly on `EdgeType.NOVEL_EDGE` with `0.78` availability & `mu_k = 0.058`), scaled Phase 1 to `8` steeper `20-deg` rolling tracks with off-track pre-cradling bays, and cut structural timber below arid Egypt's `35,000 m3` cap.
+- **Mission:** Anti-overconformity pure invention avoiding traditional ramps, Houdin spirals, Scheuring Grand Gallery hoists, and Rosell Roig edge ramps.
+- **Simulator v2 Red-Team Audit on `v2`:** Caught `max_payload_kg: 4000 < 6340 kg`, acacia wood-roller perpendicular crushing (`23.4 > 11.5 MPa`), steep `51.84-deg` masonry anchor pullout (`500 > 367 kN`), and kinematic flank cycle time (`25.2 yr`).
+- **Round 3 Simulator v2 Comeback (`agent2-wildcard-v3`):**
+  1. Upgraded Phase 1 cedar rolling-drum cradles to `max_payload_kg: 7500 kg` (`6x60 mm` hawsers) at `36.0 deg` (`grade = 0.727 < 0.80`), cutting track projection to `59.2 m`.
+  2. Completely removed cylindrical wood rollers from Phase 2 & `megalith_plan`, switching all 43 granite beams to **wide flat twin-runner cedar sledges (`0.11 MPa << 11.5 MPa`)** over `wetted_tafla_sleepers`.
+  3. Replaced the cantilevered `51.84-deg` hoist tower with **`36.5-deg` (`grade = 0.740 < 0.80`) recessed core-trough counterweight chases** anchored compressively into core masonry and bedrock drop-pits (zero outer-edge anchor pullout), running `2` shifts (`8.5 h x 310 d/yr`) to crush the kinematic round-trip floor.
 """
     return "2026-12-21-w6-wildcard-hydro-roll-tower", plan, trace
 
 
 def build_agent3_strict_w1a() -> tuple[str, ConstructionPlan, str]:
-    """Pharaoh Agent #3 (Mode B — Strict W1a Mainstream 4th-Dynasty Optimizer, Iter 2)."""
+    """Pharaoh Agent #3 (Mode B — 100% 13-Axis Strict W1a Optimizer, Round 3 Simulator v2)."""
     plan = ConstructionPlan(
-        plan_id="agent3-strict-w1a-hatnub-v2",
+        plan_id="agent3-strict-w1a-v3",
         site_id="giza-khufu",
         mode="mode_b_worldview",
         worldview_id="W1a",
         description=(
-            "100% strictly attested W1a 4-band hybrid (Iteration 2 optimization): 2 staggered "
-            "8.5 h shifts x 330 d/yr of permanent professionals, 3 Mokattam quarry benches, "
-            "8-lane (5 up / 3 down, 36 m wide) 8.5% straight ramp (Courses 1-48), 7-lane "
-            "(5 up / 2 down, 30 m wide) Khufu-attested 12.5% Hatnub steep ramp (Courses 49-104 + "
-            "direct 30 m heave-and-chock granite haul), dual-face South+East zigzag switchbacks "
-            "(Courses 105-185, 11 m turn pads), and 4-face apex lever tiers (Courses 186-210)."
+            "100% genuine 13-axis Strict W1a (1 shift x 8.5 h x 300 d/yr, 2 quarry benches, rotating "
+            "corvee+pros for arid biomass fuel closure, zero rotating sheaves, zero novel assumptions): "
+            "Rankine-safe 51.5 m wide 8-lane (6 up / 2 down, 12%) dressed-stone Hatnub ramp (Courses 1-61, "
+            "72.7% of mass + straight core-crest granite haul), 4-face independent clinging zigzag ramps "
+            "(Courses 62-135, 4.5 m pads), 2-face S+E clinging zigzag (Courses 136-182, 20.2 m straight run "
+            ">> 12 m!), and 4-face apex lever tiers (Courses 183-210)."
         ),
         disputed_assumptions=DisputedAssumptions(
             epoch_bce=2560,
             climate_regime="late_ahp_arid",
             max_duration_years=27.0,
             peak_workforce=32000,
-            working_days_per_year=330,
+            working_days_per_year=300,
             effective_shift_hours=8.5,
-            shifts_per_day=2,
-            labor_regime="permanent_professionals",
-            quarry_active_benches=3,
+            shifts_per_day=1,
+            labor_regime="rotating_corvee_plus_pros",
+            quarry_active_benches=2,
             nile_access="khufu_branch_seasonal",
             stone_form="solid_quarried",
             draft_animals=DraftAnimalConfig(donkeys=1200, oxen=0, elephants=0),
@@ -388,31 +384,15 @@ def build_agent3_strict_w1a() -> tuple[str, ConstructionPlan, str]:
         novel_assumptions=[],
         lifting_phases=[
             LiftingPhase(
-                name="phase-1-lower-straight-ramp",
+                name="phase-1-lower-hatnub-ramp",
                 course_start=1,
-                course_end=48,
-                edge_type=EdgeType.STRAIGHT_RAMP,
-                active_faces=["south"],
-                grade_tan_theta=0.085,
-                lanes_up=5,
-                lanes_down=3,
-                lane_width_m=4.5,
-                retaining_wall_type="dressed_stone_retained",
-                lubricant="wetted_tafla_sleepers",
-                rope_redirection="none",
-                runaway_arrest="bollard_chock_stations",
-                recycle_into_upper_core_fraction=0.35,
-            ),
-            LiftingPhase(
-                name="phase-2-mid-hatnub-ramp",
-                course_start=49,
-                course_end=104,
+                course_end=61,
                 edge_type=EdgeType.HATNUB_RAMP,
                 active_faces=["south"],
-                grade_tan_theta=0.125,
-                lanes_up=5,
+                grade_tan_theta=0.120,
+                lanes_up=6,
                 lanes_down=2,
-                lane_width_m=4.29,
+                lane_width_m=4.25,
                 retaining_wall_type="dressed_stone_retained",
                 lubricant="wetted_tafla_sleepers",
                 rope_redirection="none",
@@ -420,25 +400,42 @@ def build_agent3_strict_w1a() -> tuple[str, ConstructionPlan, str]:
                 recycle_into_upper_core_fraction=0.35,
             ),
             LiftingPhase(
-                name="phase-3-upper-dual-face-zigzag-ramp",
-                course_start=105,
-                course_end=185,
+                name="phase-2-mid-upper-4face-zigzag-ramp",
+                course_start=62,
+                course_end=135,
+                edge_type=EdgeType.ZIGZAG_RAMP,
+                active_faces=["south", "east", "north", "west"],
+                grade_tan_theta=0.125,
+                lanes_up=1,
+                lanes_down=1,
+                lane_width_m=4.0,
+                corner_turn_pad_m=4.5,
+                retaining_wall_type="dressed_stone_retained",
+                lubricant="wetted_tafla_sleepers",
+                rope_redirection="none",
+                runaway_arrest="bollard_chock_stations",
+                recycle_into_upper_core_fraction=0.30,
+            ),
+            LiftingPhase(
+                name="phase-3-high-upper-2face-zigzag-ramp",
+                course_start=136,
+                course_end=182,
                 edge_type=EdgeType.ZIGZAG_RAMP,
                 active_faces=["south", "east"],
                 grade_tan_theta=0.125,
                 lanes_up=1,
                 lanes_down=1,
-                lane_width_m=4.5,
-                corner_turn_pad_m=11.0,
+                lane_width_m=4.0,
+                corner_turn_pad_m=4.5,
                 retaining_wall_type="dressed_stone_retained",
                 lubricant="wetted_tafla_sleepers",
                 rope_redirection="none",
                 runaway_arrest="bollard_chock_stations",
-                recycle_into_upper_core_fraction=0.15,
+                recycle_into_upper_core_fraction=0.20,
             ),
             LiftingPhase(
                 name="phase-4-apex-lever-tier",
-                course_start=186,
+                course_start=183,
                 course_end=210,
                 edge_type=EdgeType.LEVER_TIER,
                 active_faces=["north", "east", "south", "west"],
@@ -453,10 +450,10 @@ def build_agent3_strict_w1a() -> tuple[str, ConstructionPlan, str]:
         ],
         megalith_plan=MegalithPlan(
             delivery_mechanism=EdgeType.HATNUB_RAMP,
-            handover_elevation_m=61.5,
+            handover_elevation_m=51.5,
             final_lift_mechanism=EdgeType.HATNUB_RAMP,
-            grade_tan_theta=0.125,
-            corridor_width_m=30.0,
+            grade_tan_theta=0.120,
+            corridor_width_m=16.0,
             has_90deg_turns=False,
             burst_heave_and_chock=True,
             rope_redirection="none",
@@ -466,20 +463,18 @@ def build_agent3_strict_w1a() -> tuple[str, ConstructionPlan, str]:
             bridging_over_grand_gallery=True,
         ),
         surveying_and_finishing=SurveyingAndFinishing(
-            corners_kept_exposed=2,
+            corners_kept_exposed=4,
             has_internal_or_notched_sightlines=True,
         ),
     )
-    trace = """# Agent #3 Trace — Strict W1a Mainstream 4th-Dynasty Optimizer (Iter 1 -> Iter 2)
+    trace = """# Agent #3 Trace — 13-Axis Strict W1a Mainstream Optimizer (Rounds 1 -> 2 -> 3 Simulator v2)
 
-- **Hard worldview lock:** `W1a` strictly attested Old Kingdom tools only, zero `novel_assumptions`, zero rotating sheaves, zero oxen/elephants, arid `2560 BCE`, seasonal Nile, `<= 27 yr`, `<= 35k` workers.
-- **Iteration 1 diagnosis (`agent3-strict-w1a-hatnub-hybrid`):**
-  - Passed all 7 physics gates (`PASS`, `WV=PASS`, `0` Micro-DES deadlocks, `ATTESTED`), but hit `26.0 yr` base / `32.4 yr` P50 / `39.3 yr` P90 (`8%` on-time, `33%` T3 survival).
-  - Shadow-price diagnostics revealed the exact culprit: only `2` up-lanes on Courses 1-98 and `1` up-lane on Courses 99-182 left the plan severely lift-throughput starved (`G6` shadow price dominant), while `7.0 h x 310 d` left calendar slack unused.
-- **Iteration 2 optimization (`agent3-strict-w1a-hatnub-v2`):**
-  1. Widened the lower straight ramp (`Courses 1-48`) to `5 up / 3 down` lanes (`36 m` total width) and the Khufu-dated `12.5%` Hatnub ramp (`Courses 49-104`, extending to `z = 79.3 m`) to `5 up / 2 down` lanes (`30 m` width, `634 m` run — `116 m` inside the `750 m` South plateau limit).
-  2. Split the upper zigzag (`Courses 105-185`) onto two independent faces (`south`, `east`, `1 up / 1 down` each, `11 m` switchback pads), keeping North & West corners completely clear for surveying (`corners_kept_exposed: 2`).
-  3. Tuned the professional shift schedule to `2` staggered `8.5 h` shifts over `330 d/yr` (still strictly within Old Kingdom W1a limits, zero novel assumptions, zero rotating sheaves).
+- **Simulator v2 Red-Team Audit on `v2`:** Caught 13-axis `WORLDVIEW_FAIL` (`2 shifts`, `330 d/yr`, `3 benches`), `G3` `80.9 m` gravity-wall collapse (`FoS = 0.76`), and `G2` Course 185 zigzag hairpin collapse (`4.9 m` straight run).
+- **Round 3 100% Genuine 13-Axis Strict W1a Redesign (`agent3-strict-w1a-v3`):**
+  1. Clamped EVERY disputed axis strictly inside `W1a`: `shifts_per_day: 1`, `working_days_per_year: 300`, `effective_shift_hours: 8.5`, `quarry_active_benches: 2`, `donkeys: 1200`, `oxen: 0`, `elephants: 0`, `novel_assumptions: []`, `rope_redirection: none`, using strictly `{hatnub_ramp, zigzag_ramp, lever_tier}`.
+  2. Switched to `rotating_corvee_plus_pros` (`0.55` camp-fuel factor) to keep arid biomass fuel safely below `140 kt`.
+  3. Capped the freestanding `dressed_stone_retained` `12.0%` Hatnub ramp at **Course 61 (`z = 51.5 m`, `L = 429 m`, `6 up / 2 down`, `34 m` wide)** — clearing Rankine gravity-wall stability (`G3 PASS`) while handling `72.7%` of volume + granite delivery.
+  4. Added **4-face independent clinging zigzags (`Courses 62..135`)** stepping down to **2-face S+E (`Courses 136..182`)** with `4.5 m` inset turn pads (`20.2 m >> 12.0 m` straight run at Course 182!), finishing Courses `183..210` with 4-face timber levers.
 """
     return "2026-12-21-mode-b-strict-w1a-hatnub", plan, trace
 

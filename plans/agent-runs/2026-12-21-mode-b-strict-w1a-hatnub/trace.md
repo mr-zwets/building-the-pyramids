@@ -1,10 +1,8 @@
-# Agent #3 Trace — Strict W1a Mainstream 4th-Dynasty Optimizer (Iter 1 -> Iter 2)
+# Agent #3 Trace — 13-Axis Strict W1a Mainstream Optimizer (Rounds 1 -> 2 -> 3 Simulator v2)
 
-- **Hard worldview lock:** `W1a` strictly attested Old Kingdom tools only, zero `novel_assumptions`, zero rotating sheaves, zero oxen/elephants, arid `2560 BCE`, seasonal Nile, `<= 27 yr`, `<= 35k` workers.
-- **Iteration 1 diagnosis (`agent3-strict-w1a-hatnub-hybrid`):**
-  - Passed all 7 physics gates (`PASS`, `WV=PASS`, `0` Micro-DES deadlocks, `ATTESTED`), but hit `26.0 yr` base / `32.4 yr` P50 / `39.3 yr` P90 (`8%` on-time, `33%` T3 survival).
-  - Shadow-price diagnostics revealed the exact culprit: only `2` up-lanes on Courses 1-98 and `1` up-lane on Courses 99-182 left the plan severely lift-throughput starved (`G6` shadow price dominant), while `7.0 h x 310 d` left calendar slack unused.
-- **Iteration 2 optimization (`agent3-strict-w1a-hatnub-v2`):**
-  1. Widened the lower straight ramp (`Courses 1-48`) to `5 up / 3 down` lanes (`36 m` total width) and the Khufu-dated `12.5%` Hatnub ramp (`Courses 49-104`, extending to `z = 79.3 m`) to `5 up / 2 down` lanes (`30 m` width, `634 m` run — `116 m` inside the `750 m` South plateau limit).
-  2. Split the upper zigzag (`Courses 105-185`) onto two independent faces (`south`, `east`, `1 up / 1 down` each, `11 m` switchback pads), keeping North & West corners completely clear for surveying (`corners_kept_exposed: 2`).
-  3. Tuned the professional shift schedule to `2` staggered `8.5 h` shifts over `330 d/yr` (still strictly within Old Kingdom W1a limits, zero novel assumptions, zero rotating sheaves).
+- **Simulator v2 Red-Team Audit on `v2`:** Caught 13-axis `WORLDVIEW_FAIL` (`2 shifts`, `330 d/yr`, `3 benches`), `G3` `80.9 m` gravity-wall collapse (`FoS = 0.76`), and `G2` Course 185 zigzag hairpin collapse (`4.9 m` straight run).
+- **Round 3 100% Genuine 13-Axis Strict W1a Redesign (`agent3-strict-w1a-v3`):**
+  1. Clamped EVERY disputed axis strictly inside `W1a`: `shifts_per_day: 1`, `working_days_per_year: 300`, `effective_shift_hours: 8.5`, `quarry_active_benches: 2`, `donkeys: 1200`, `oxen: 0`, `elephants: 0`, `novel_assumptions: []`, `rope_redirection: none`, using strictly `{hatnub_ramp, zigzag_ramp, lever_tier}`.
+  2. Switched to `rotating_corvee_plus_pros` (`0.55` camp-fuel factor) to keep arid biomass fuel safely below `140 kt`.
+  3. Capped the freestanding `dressed_stone_retained` `12.0%` Hatnub ramp at **Course 61 (`z = 51.5 m`, `L = 429 m`, `6 up / 2 down`, `34 m` wide)** — clearing Rankine gravity-wall stability (`G3 PASS`) while handling `72.7%` of volume + granite delivery.
+  4. Added **4-face independent clinging zigzags (`Courses 62..135`)** stepping down to **2-face S+E (`Courses 136..182`)** with `4.5 m` inset turn pads (`20.2 m >> 12.0 m` straight run at Course 182!), finishing Courses `183..210` with 4-face timber levers.

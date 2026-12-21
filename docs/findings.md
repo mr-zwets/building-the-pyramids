@@ -517,3 +517,50 @@ archetypes (`A_attested_ramp`, `B_houdin_2shift`, `C_rosell_roig_ier`, `D_iron_c
      parallelism across `2.59M m³` of bulk core stone!
 - **Verification:** `ruff check`, strict `mypy` (23 source files), and `pytest` (`26/26` tests
   passing in `2.93 s`, including `tests/test_phase6_cross_site.py`).
+
+---
+
+## 2026-12-21 — Round 3 Pharaoh Agent Comeback on Simulator v2 (All 3 Pass Red-Teamed Physics!)
+
+**Reproduction commands:**
+```bash
+uv run python scripts/archive_phase5_runs.py
+uv run pyramids phase5
+uv run pytest -v
+```
+
+Confronted with Simulator v2's full red-teamed physics (Rankine gravity-wall equilibrium, rope
+derating + self-weight, perpendicular wood bearing, steep masonry anchor pullout, kinematic cycle
+floors, full macro-logistics & camp/forging biomass fuel, true adverse 3×3 T3 polarity, and strict
+13-axis worldview compliance), **all three Pharaoh Agents successfully redesigned their plans and
+PASSED `G1–G7` with zero Micro-DES deadlocks and `67%` true adverse 3×3 T3 survival** (see
+`reports/phase5-agent-leaderboard.md`):
+
+| Agent (Round 3 `v3`) | Mode / WV | W1a Slack # | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | True Energy | True Workers | Concordance |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Agent #3 (Strict W1a `v3`)** | `W1a` (**PASS**) | **`0`** | `22.4 yr` | **`26.5` / `29.3 yr`** | `60%` | `67%` | `0.84M m³` | `10.6 TJ` | **`8,889`** | **`ATTESTED`** |
+| **Agent #1 (Blind Mode A `v3`)** | `open` | `6` | **`16.1 yr`** | `19.4 / 21.6 yr` | **`98%`** | `67%` | `0.46M m³` | **`9.3 TJ`** | `20,018` | **`NOVEL_COMPATIBLE`** |
+| **Agent #2 (Wildcard W6 `v3`)** | `W6` (**PASS**) | `11` | `17.0 yr` | **`19.1 / 21.1 yr`** | **`98%`** | `67%` | **`0.05M m³`** | `13.6 TJ` | `16,204` | **`TENSIONED`** |
+
+### Key Takeaways from the Round 3 Simulator v2 Comeback
+1. **A 100% genuine 13-axis Strict `W1a` design (`Slack # = 0`) STILL closes Khufu — right on the Year 27 edge!**
+   - Using strictly `1` daylight shift (`8.5 h × 300 d/yr`), `2` quarry benches, `rotating_corvee_plus_pros`
+     (slashing camp cooking fuel by `45%` to clear arid Egypt's `140 kt` biomass cap), zero rotating
+     sheaves, and zero novel assumptions, Agent #3 `v3` capped its freestanding dressed-stone `12%`
+     Hatnub ramp at **`z = 51.5 m`** (`Course 61`, Rankine-safe!) and switched to 4-face → 2-face
+     independent clinging zigzags (`4.5 m` inset pads, `20.2 m >> 12 m` straight run at Course 182)
+     + 4-face apex levers.
+   - It halved its ramp fill (`1.51M -> 0.84M m³`), required only **`8,889` workers**, and landed at
+     **`P50 = 26.5 yr`** (`60%` on-time within `27 yr`) — mirroring Khufu's historical Year 27
+     completion while showing there is almost zero margin left for coerced labor or a 1-bench quarry.
+2. **Blind Agent #1 `v3` achieves the lowest mechanical energy (`9.3 TJ`) & `98%` on-time (`NOVEL_COMPATIBLE`):**
+   - Raised `max_payload_kg: 3,600 kg`, ended Phase 2 at Course 170 (`z = 123 m`) for anchor safety,
+     and trimmed Phase 2 to `6` ground-fed E/W/N flank funicular tracks (`~28k m³ << 35k m³` timber),
+     surviving `arid + seasonal Nile`, `300 d/yr × 8.5 h`, and `1 quarry bench` at **`98%` on-time**.
+3. **Wildcard Agent #2 `v3` solves wood-roller crushing & anchor pullout with `0.05M m³` fill (`98%` on-time):**
+   - Replaced narrow wood rollers under `60–72 t` granite with wide flat twin-runner cedar sledges
+     (`0.11 MPa << 11.5 MPa`) and pulled its steep hoists into `36.5°` (`grade = 0.74 < 0.80`)
+     zippered core-trough chases with bedrock counterweight drop-pits (hitting the fastest `P90 = 21.1 yr`
+     at 17× less temporary fill than Strict `W1a`). Also fixed a false-positive `"roller"` substring
+     match on `"zero cylindrical rollers"` in `gates.py`.
+- **Verification:** `ruff check`, strict `mypy` (23 source files), and `pytest` (`26/26` passing).

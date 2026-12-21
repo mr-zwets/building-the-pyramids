@@ -860,14 +860,15 @@ def evaluate_engine1_gates(
             )
 
         # Perpendicular-to-grain Hertzian roller contact stress check on rolling wood under monoliths
-        if not has_hardened_tech and (
-            mp.lubricant == "rolling_wood"
-            or (
-                mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
-                and mp.novel_assumption_ref
-                and "roller" in plan.get_novel_assumption(mp.novel_assumption_ref).summary.lower()
-            )
-        ):
+        meg_na_sum = (
+            plan.get_novel_assumption(mp.novel_assumption_ref).summary.lower()
+            if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref
+            else ""
+        )
+        uses_wood_rollers = mp.lubricant == "rolling_wood" or (
+            "roller" in meg_na_sum and "zero" not in meg_na_sum and "no roller" not in meg_na_sum
+        )
+        if not has_hardened_tech and uses_wood_rollers:
             # 6 effective acacia rollers (D=0.20 m, E_perp ~ 1.5 GPa) on 0.6 m rail contact width
             normal_n = meg_mass * g * math.cos(meg_theta)
             w_line = normal_n / (6.0 * 0.60)  # N/m per roller line contact

@@ -29,8 +29,8 @@ def test_tightening_ratchet_exposes_minimal_assumptions() -> None:
     assert "G5" in by_label["zero oxen/elephants"].failing_gates
 
 
-def test_archived_pharaoh_agent_runs_audited_under_v2_physics() -> None:
-    """Verify all 3 archived Phase 5 agent runs evaluate cleanly & Simulator v2 catches their real flaws."""
+def test_archived_pharaoh_agent_runs_all_pass_simulator_v2() -> None:
+    """Verify all 3 Round 3 archived Pharaoh Agent runs PASS Simulator v2 (G1-G7, 0 deadlocks, WV)."""
     site = load_site("giza-khufu")
     prims = load_primitives()
     wvs = load_worldviews()
@@ -39,28 +39,19 @@ def test_archived_pharaoh_agent_runs_audited_under_v2_physics() -> None:
     assert len(agent_dirs) >= 3
 
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
-    reports = {}
     for rdir in agent_dirs:
         plan = load_plan(rdir / "plan.yaml")
         wv = wvs.get(plan.worldview_id) if plan.worldview_id else None
-        reports[rdir.name] = evaluate_plan(site, prims, plan, cfg, worldview=wv)
-
-    # Agent #1 (Blind v2b): caught on its own max_payload_kg (2500 < 3327 kg)
-    r1 = reports["2026-12-21-mode-a-blind-funicular-hybrid"]
-    assert r1.gates["G4"].status.value == "HARD_FAIL"
-    assert r1.gates["G3"].status.value == "PASS"  # 43 m dressed-stone lower ramp passes real G3!
-
-    # Agent #2 (Wildcard v2): caught on acacia roller crushing, steep anchor pullout & kinematic G6
-    r2 = reports["2026-12-21-w6-wildcard-hydro-roll-tower"]
-    assert r2.gates["G4"].status.value == "HARD_FAIL"
-    assert any("acacia" in v.lower() for v in r2.gates["G4"].violations)
-    assert any("anchor" in v.lower() for v in r2.gates["G4"].violations)
-
-    # Agent #3 (Strict W1a v2): caught by 13-axis WORLDVIEW_FAIL + 80.9 m G3 wall + Course 185 zigzag hairpin!
-    r3 = reports["2026-12-21-mode-b-strict-w1a-hatnub"]
-    assert r3.overall_worldview_verdict == "WORLDVIEW_FAIL"
-    assert r3.gates["G2"].status.value == "HARD_FAIL"
-    assert r3.gates["G3"].status.value == "HARD_FAIL"
+        rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
+        assert rep.overall_physics_verdict == "PASS", (
+            f"{rdir.name} failed v2 physics: {rep.bottleneck_summary}"
+        )
+        assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
+        if plan.worldview_id == "W1a":
+            # Must pass ALL 13 strict W1a axes with ZERO assumption slack!
+            assert rep.overall_worldview_verdict == "PASS"
+            assert compute_assumption_slack(plan)["deviation_count"] == 0
+            assert len(plan.novel_assumptions) == 0
 
 
 def test_hard_realism_stress_pack_mechanisms() -> None:
