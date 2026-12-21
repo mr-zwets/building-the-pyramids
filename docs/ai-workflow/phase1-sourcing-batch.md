@@ -279,3 +279,25 @@ judgement after seeing these proposals.
 
 Independent of merging, one factual correction is already made: the Hatnub ramp slope is ≈ 29%
 (Gourdon et al. 2020), not "≥ 20%" (`docs/external-validation-and-citations.md`).
+
+## 8. M2 adopted and merge decisions (Claude, before any merge or verdict computation)
+
+The user proceeded with the blind mapping step; M2 (§7) is adopted. Two readings fixed now, before
+computing any merge's effect: (1) "placeholder width" = `high − low` of the field's current entry in
+`evidence/engine-constants.yaml`; a merged band narrower than that is re-centred on the merged
+`central` with that width. (2) Values come from the judges' `mapped_si_value_or_range` where both
+judges agree (they agree for every merged source).
+
+Blind mapping (`docs/ai-workflow/phase1-blind-mapping-outputs.json`, 35/37 label agreement) →
+decisions:
+
+| Field | Eligible (both judges DIRECT/CONVERTIBLE) | Decision |
+|---|---|---|
+| `rope_splice_efficiency` | P1-02-01 [0.45, 0.90], P1-02-02 [0.50, 0.95] | **merge** (§5): [0.45, 0.70, 0.95] |
+| `megalith_haulers_per_file` (limit) | P1-06-01: 43 per rope, HIGH | **merge** (M1, one HIGH direct instance): central 43, band re-centred to width 19 → [33.5, 43, 52.5] |
+| `hatnub_max_grade` (limit) | P1-12-01: 0.29 HIGH; P1-12-02: ≥ 0.20 | **merge** (M1): central 0.29; band re-centred to width 0.125 → [0.2275, 0.29, 0.3525] |
+| `quarry_haul_overhead` | P1-19-03 [1.667, 2.0], P1-19-04 [1.571, 2.0] | **merge** (§5): central 1.81; band re-centred to width 0.85 → [1.385, 1.81, 2.235] |
+| `shift_productive_frac_1shift` | P1-13-01 0.40, P1-13-03 [0.508, 0.64] | **hold**: sources measure the productive share of a *scheduled* day; the plan input `effective_shift_hours` is undefined as scheduled vs. net, so multiplying could double-count breaks (flagged in §7 before mapping). Merge after the schema defines it. |
+| `hauler_rank_pitch_m` | P1-08-01 (judges split DIRECT/CONVERTIBLE, same value 1.067) | **hold**: M2 needs ≥ 2 independent sources for a non-limit field |
+| `earthwork_masonry_m3_per_day` | P1-16-01 0.80, P1-16-04 [0.48, 0.95] per worker-day | **hold**: per-worker rate; engine uses a site-wide rate (§5 rule 5) |
+| all other fields | proxies only, or no verified source | placeholder kept |

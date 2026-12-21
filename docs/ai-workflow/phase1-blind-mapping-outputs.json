@@ -1,0 +1,878 @@
+{
+  "base_commit": "10c93b8",
+  "spec": "docs/ai-workflow/phase1-sourcing-batch.md §7",
+  "protocol": "Two independent zero-history tool-disabled subagents (blind-mapper-clean: Judge A and Judge B) evaluated all 37 verified sources from evidence/source-verification-log.md using only stripped §4 field definitions, citations, locators, quotes, reported_value, si_value_or_range, and conditions (no current engine values, no plans, no verdicts, no §7 proposal table, no verification notes, no applicability labels, no sourcer conversions, no domain-specific prompt examples). Both raw outputs preserved unedited.",
+  "judge_A": {
+    "judge_id": "judge_A",
+    "mappings": [
+      {
+        "source_id": "P1-01-03",
+        "item_id": "P1-01",
+        "target_subquantity": "largest_documented_preindustrial_plant_fibre_rope_diameter",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote explicitly measures thickness 'up to nearly 40 mm for the ply', which is a sub-component (individual ply/strand) rather than the overall diameter of the laid rope. Because the number of plies and lay packing geometry are not stated in the quote or conditions, full rope diameter cannot be derived rigorously from the 0.04 m ply measurement."
+      },
+      {
+        "source_id": "P1-01-07",
+        "item_id": "P1-01",
+        "target_subquantity": "practical_upper_limit_diameter_for_hand_handling_rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "This is a modern competitive-sport regulatory/prescriptive rule (TWIF tug-of-war circumference 100–125 mm, i.e., 31.8–39.8 mm diameter) rather than an empirical measurement of the practical upper limit for hand-handling pre-industrial plant-fibre hauling or rigging rope. It standardizes sport equipment rather than establishing where hand-handling of hauling rope becomes impractical."
+      },
+      {
+        "source_id": "P1-01-08",
+        "item_id": "P1-01",
+        "target_subquantity": "practical_upper_limit_diameter_for_hand_handling_rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The experiment measures bare-hand maximal voluntary isometric power-grip force on rigid instrumented cylinders (2.54–7.62 cm), not axial hauling or handling of flexible, compressible plant-fibre rope. It reports peak grip at 3.81 cm and a decline up to 7.62 cm rather than a practical upper diameter limit at which rope hand-handling fails."
+      },
+      {
+        "source_id": "P1-01-09",
+        "item_id": "P1-01",
+        "target_subquantity": "practical_upper_limit_diameter_for_hand_handling_rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The source measures one-handed manual breakaway (pull-out) force on rigid cylindrical handholds (22–51 mm), which is a different object class and loading regime from hand-handling flexible plant-fibre hauling rope. An 8%–13% strength decrease at 51 mm does not establish a practical upper diameter limit for hand-handling rope."
+      },
+      {
+        "source_id": "P1-02-01",
+        "item_id": "P1-02",
+        "target_subquantity": "retained_breaking_strength_fraction_at_splice_or_knot",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.45,
+          0.9
+        ],
+        "conversion_formula": "fraction = percentage / 100 (45% to 90% -> 0.45 to 0.90)",
+        "assumptions": [],
+        "rationale": "The quoted laboratory tensile-test averages directly measure the breaking strength retained at an eye splice over a thimble (90%), short splice (80%), and multiple knots/hitches (45%–65%) relative to full dry 3-strand natural-fibre (manila) rope strength. Only deterministic percentage-to-decimal conversion is required."
+      },
+      {
+        "source_id": "P1-02-02",
+        "item_id": "P1-02",
+        "target_subquantity": "retained_breaking_strength_fraction_at_splice_or_knot",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.5,
+          0.95
+        ],
+        "conversion_formula": "fraction = percentage / 100 (50% to 95% -> 0.50 to 0.95)",
+        "assumptions": [],
+        "rationale": "Table 4 directly specifies the breaking-strength efficiency in percent for eye splice (90%), long splice (90%), short splice (95%), and standard knots/hitches (50%) relative to dry plain natural-fibre rope in good condition. Only deterministic percentage-to-decimal conversion is needed."
+      },
+      {
+        "source_id": "P1-03-01",
+        "item_id": "P1-03",
+        "target_subquantity": "retained_breaking_strength_fraction_over_bend",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "29 CFR 1910.184 Table N-184-16 is a regulatory/prescriptive safe-working-load rating table (incorporating a design safety factor of 5) for eye-and-eye spliced manila slings rather than an empirical measurement of plain-rope breaking strength retained over a bend. A basket-to-vertical rating ratio of 2:1 (1.0 per leg) at D/d >= 8 only indicates no further working-load derating beyond the already-spliced sling rating, and provides no bend-derating curve for D/d < 8."
+      },
+      {
+        "source_id": "P1-05-04",
+        "item_id": "P1-05",
+        "target_subquantity": "retained_breaking_strength_fraction_after_outdoor_use",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The experiment measures tensile strength retention (30% at 7 months, 19% at 9 months) of woven coir geotextiles laid passively on a vegetated earthen embankment undergoing tropical soil microbial decay with no hauling abrasion. Because woven geotextile fabric differs geometrically from laid hauling rope and excludes mechanical abrasion while introducing soil biodegradation, it cannot be rigorously converted to field-used hauling rope strength retention."
+      },
+      {
+        "source_id": "P1-05-06",
+        "item_id": "P1-05",
+        "target_subquantity": "retained_breaking_strength_fraction_after_outdoor_use",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The source reports laboratory accelerated UV/moisture weathering (adapted EN 927-6) on a coir geotextile composite barrier, explicitly excluding mechanical abrasion, sand/grit, and active outdoor hauling use. Translating accelerated lab UV/condensation exposure on a composite barrier to sustained outdoor hauling rope use requires unstated empirical scaling and abrasion parameters."
+      },
+      {
+        "source_id": "P1-06-01",
+        "item_id": "P1-06",
+        "target_subquantity": "people_per_file_on_one_rope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          43,
+          43
+        ],
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quoted account of the Middle Kingdom El-Bersheh tomb depiction directly records 43 men per row/file pulling in 4 parallel rows/ropes (172 men total) to haul a colossal statue on a sledge. The provided value [43, 43] directly matches the per-file count requested by the definition."
+      },
+      {
+        "source_id": "P1-06-02",
+        "item_id": "P1-06",
+        "target_subquantity": "people_per_file_and_parallel_files",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote records only the aggregate total crew (172 men) and estimated statue mass (~60 tons) without stating either the number of parallel ropes/files or the number of people per file. The provided range [172, 172] is a composite total crew count across an unstated number of files and cannot be decomposed into people per file or number of parallel files from this source alone."
+      },
+      {
+        "source_id": "P1-06-03",
+        "item_id": "P1-06",
+        "target_subquantity": "number_of_parallel_files_and_ropes",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          4,
+          4
+        ],
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quoted primary report of the Neo-Assyrian Nineveh bas-reliefs directly documents 4 parallel hauling cables (two attached in front, two behind) pulled by men to haul a colossal stone winged bull on a sledge. The provided value [4, 4] directly matches the parallel-files/ropes count requested in the definition."
+      },
+      {
+        "source_id": "P1-08-01",
+        "item_id": "P1-08",
+        "target_subquantity": "longitudinal_spacing_between_consecutive_pullers",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          1.067,
+          1.067
+        ],
+        "conversion_formula": "s = 3.5 ft * 0.3048 m/ft = 1.0668 m (longitudinal spacing between consecutive pullers in each side-file; linear rope length per puller across both sides of the paired harness is 0.5334 m)",
+        "assumptions": [
+          "Consecutive pullers on the same side of the rope maintain equal taut extension and pull angle on their identical 5-ft leather shoulder loops, so longitudinal body spacing equals the loop-pair attachment pitch (3.5 ft).",
+          "The target quantity refers to longitudinal spacing between consecutive ranks/files along the rope (noting that loops are fastened in pairs with two pullers abreast on opposite sides of the rope)."
+        ],
+        "rationale": "The manual specifies the spacing between consecutive fastened pairs of 5-ft shoulder-harness loops along a hauling rope (3.5 ft) rather than directly measuring inter-body spacing. Under uniform taut harness geometry, the longitudinal spacing between consecutive pullers in each side-file converts directly to 1.067 m."
+      },
+      {
+        "source_id": "P1-09-04",
+        "item_id": "P1-09",
+        "target_subquantity": "adult_male_labourer_body_mass",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Tables 10 and 11 provide stylized 1980s WHO/FAO/UNU reference profiles (58 kg at 1.61 m and 65 kg at 1.72 m) constructed for illustrative factorial energy-requirement calculations, not empirical skeletal estimates of ancient Egyptian labourers or anthropometric measurements of a pre-industrial population."
+      },
+      {
+        "source_id": "P1-10-01",
+        "item_id": "P1-10",
+        "target_subquantity": "wooden_stone_block_sledge_length",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Reisner catalogues CG 4928 (4.21 m long by 0.78–0.80 m wide) as a 'Drag for transporting a ship(?)' excavated beside Dynasty 12 funerary boats (CG 4925–6). Because it is a narrow boat-transport drag rather than a sledge documented as used to move 1–6 t stone blocks, it serves only as a proxy for stone-block sledge length."
+      },
+      {
+        "source_id": "P1-11-04",
+        "item_id": "P1-11",
+        "target_subquantity": "sledge_hauling_travel_speed_level_or_gentle_slope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Nias observation involves hauling a ~6–7.5 t stone on a sledge over wooden rollers up a steep mountain ascent (300 m climb over ~3 km, 10% mean grade, 30°–40° final slope), which matches neither the level/gently sloping prepared-ground regime nor sliding sledge transport. Moreover, 'two days' time' omits active hauling hours per day, so the provided 0.017 m/s (dividing 3,000 m by 48 continuous hours) does not measure active travel speed."
+      },
+      {
+        "source_id": "P1-12-01",
+        "item_id": "P1-12",
+        "target_subquantity": "hatnub_quarry_ramp_slope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.29,
+          0.29
+        ],
+        "conversion_formula": "rise/run = percent_grade / 100 = 29 / 100 = 0.29",
+        "assumptions": [],
+        "rationale": "The quoted archaeological mission report directly records the measured slope of the central rock-cut travertine-hauling ramp with flanking staircases and postholes at Hatnub Quarry P as approximately 29%. Converting percent grade to rise/run yields 0.29 deterministically."
+      },
+      {
+        "source_id": "P1-12-02",
+        "item_id": "P1-12",
+        "target_subquantity": "hatnub_quarry_ramp_slope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.2,
+          null
+        ],
+        "conversion_formula": "rise/run = percent_grade / 100 >= 20 / 100 = 0.20",
+        "assumptions": [],
+        "rationale": "The direct quotation from the Hatnub co-director directly specifies a preliminary lower bound of 20% or more for the slope of the Hatnub Quarry P posthole ramp. Deterministic conversion of percent grade to rise/run yields >= 0.20 ([0.2, null])."
+      },
+      {
+        "source_id": "P1-13-01",
+        "item_id": "P1-13",
+        "target_subquantity": "productive_heavy_manual_work_fraction_of_working_day",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.4,
+          0.4
+        ],
+        "conversion_formula": "f_productive = 1 - f_unplanned_breaks = 1 - 0.60 = 0.40",
+        "assumptions": [
+          "All remaining non-unplanned-break shift time (40%) is productive heavy manual construction work, with no separate unrecorded transit or idle time inside the shift.",
+          "The working-day denominator is the regular on-site shift excluding management-administered planned meal breaks; if planned meal breaks and transit were included in the denominator, 0.40 would serve as an upper bound."
+        ],
+        "rationale": "The field study directly observes outdoor manual construction workers in a hot desert climate (Qatar) and reports ~60% of regular shift time spent on unplanned breaks. Taking the complement (1 - 0.60 = 0.40) yields the productive shift fraction under transparent assumptions regarding non-break task productivity and exclusion of planned meal breaks from the denominator."
+      },
+      {
+        "source_id": "P1-13-03",
+        "item_id": "P1-13",
+        "target_subquantity": "productive_heavy_manual_work_fraction_of_working_day",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.508,
+          0.64
+        ],
+        "conversion_formula": "f_working_period = 0.64; f_full_day = 0.64 * (6.75 h / 8.5 h) = 0.5082",
+        "assumptions": [
+          "Direct Work Time (DWT = 64% of scheduled working periods) corresponds to productive heavy manual work, while Indirect Work Time (IWT = 25%) and Non-Productive Time (NPT = 11%) are excluded.",
+          "The lower bound (0.508) scales DWT across the full 8.5 h workday including scheduled meal/rest periods (6.75 h working periods / 8.5 h day), while the upper bound (0.64) takes scheduled working periods as the denominator."
+        ],
+        "rationale": "The study directly samples outdoor construction rebar workers in a hot summer climate (Hong Kong) and reports DWT of ~64% of scheduled working periods (6.75 h within an 8.5 h day). Scaling by 6.75/8.5 converts the scheduled-period direct work fraction to 0.508 of the full working day, spanning [0.508, 0.64] depending on the denominator convention."
+      },
+      {
+        "source_id": "P1-13-05",
+        "item_id": "P1-13",
+        "target_subquantity": "productive_heavy_manual_work_fraction_of_working_day",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "This source measures irregular break time (12.4% overall; 15.3% summer, 10.0% autumn, excluding lunch) among grape-harvest agricultural workers under moderate Mediterranean temperatures (mean 26.8 °C, WBGT 25.2 °C). Because grape harvesting is a lighter agricultural activity in a milder thermal regime rather than heavy manual construction labour in hot climates, it cannot be rigorously converted to the target quantity."
+      },
+      {
+        "source_id": "P1-13-07",
+        "item_id": "P1-13",
+        "target_subquantity": "productive_heavy_manual_work_fraction_of_working_day",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "NIOSH Table 6-2 is a prescriptive occupational heat-stress guideline specifying recommended hourly work/rest allocations (45/15 to 15/45 min/h) as a function of adjusted temperature, not an empirical measurement of productive work fraction over a full working day. Converting hourly prescriptive limits to a full-day fraction requires unstated diurnal temperature profiles, meal/transit schedules, and compliance assumptions."
+      },
+      {
+        "source_id": "P1-13-08",
+        "item_id": "P1-13",
+        "target_subquantity": "productive_heavy_manual_work_fraction_of_working_day",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The source summarizes prescriptive ISO 7243 and NIOSH occupational safety guidelines specifying hourly rest thresholds (0%, 25%, 50%, 75%, 100% rest per hour) by WBGT level, explicitly excluding meal and transit time. As a per-hour regulatory/prescriptive rule rather than an empirical full-workday measurement, it cannot be rigorously converted without unstated diurnal climate and schedule data."
+      },
+      {
+        "source_id": "P1-16-01",
+        "item_id": "P1-16",
+        "target_subquantity": "rough_rubble_masonry_building_rate_per_worker_day",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.8,
+          0.8
+        ],
+        "conversion_formula": "rate = 1 / (1.25 worker-days/m^3) = 0.80 m^3/(worker-day)",
+        "assumptions": [],
+        "rationale": "The quoted archaeological energetics benchmark directly specifies the building rate for rough dry rubble masonry walls (with stones on site, excluding extraction, off-site transport, and separate dressing) as 1.25 person-days per m^3. Taking the exact deterministic reciprocal yields 0.80 m^3 per worker-day."
+      },
+      {
+        "source_id": "P1-16-04",
+        "item_id": "P1-16",
+        "target_subquantity": "rough_rubble_masonry_building_rate_per_worker_day",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.476,
+          0.952
+        ],
+        "conversion_formula": "rate [m^3/(worker-day)] = H [h/day] / 10.5 [worker-h/m^3], evaluated for H = 5 to 10 h/day",
+        "assumptions": [
+          "Productive working-day duration H is assumed to lie between 5 h/day and 10 h/day, as hours per worker-day are not stated in the quote or conditions.",
+          "Stones are already available on site and the experimental mortarless limestone stone-base rate applies to rough dry-stone masonry wall construction."
+        ],
+        "rationale": "The quote reports an experimental mortarless limestone masonry rate of 10.5 person-hours per m^3, which matches the target object and task but is expressed per hour rather than per day. Converting to m^3 per worker-day requires an explicit working-day length H; assuming H = 5–10 h/day yields 0.476–0.952 m^3/(worker-day)."
+      },
+      {
+        "source_id": "P1-16-06",
+        "item_id": "P1-16",
+        "target_subquantity": "rough_rubble_masonry_building_rate_per_worker_day",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.944,
+          0.944
+        ],
+        "conversion_formula": "rate = (25 ft^3 * 0.0283168 m^3/ft^3) / (0.5 + 0.25 worker-days) = 0.70792 / 0.75 = 0.9439 m^3/(worker-day)",
+        "assumptions": [
+          "Mason labour (0.5 day) and helper labour (0.25 day) are summed as unweighted worker-days (0.75 worker-day total per perch) to represent total wall-building plus on-site handling effort.",
+          "Hand-laid rubble masonry using 1:3 lime mortar has an equivalent volumetric laying rate to rough mud-mortared rubble masonry."
+        ],
+        "rationale": "The estimating manual specifies 1 perch (25 ft^3 = 0.708 m^3) of hand-laid rubble masonry (stone delivered on site) per 0.5 mason-day plus 0.25 helper-day. Summing mason and helper labour and assuming volumetric parity between lime-mortared and mud-mortared rubble laying yields 0.944 m^3 per worker-day."
+      },
+      {
+        "source_id": "P1-18-03",
+        "item_id": "P1-18",
+        "target_subquantity": "support_personnel_to_productive_worker_ratio",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Deir el-Medina ostraca reconstruction (not derived from Giza workers'-town population estimates) measures only one support sub-component (6–10 water-carriers) while omitting food preparation, tool maintenance, transport, and administration. Furthermore, the water-carriers supplied 30–40 entire resident workmen's families rather than exclusively productive workers on site, preventing conversion to total project support ratio."
+      },
+      {
+        "source_id": "P1-19-03",
+        "item_id": "P1-19",
+        "target_subquantity": "round_trip_to_loaded_haul_energy_ratio",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          1.667,
+          2.0
+        ],
+        "conversion_formula": "R_E = (E_loaded + E_empty) / E_loaded = 1 + 1 / (1 + max(0, L/M_b - 0.20)), evaluated over L/M_b in [0, 0.70] -> [1.667, 2.00] (over 0–0.40 explicitly written in quote: [1.833, 2.00])",
+        "assumptions": [
+          "Outbound (loaded) and return (empty) trips cover the same fixed distance on level ground at equal walking speed, so metabolic power ratio equals energy-per-distance ratio.",
+          "Loading, unloading, and turnaround energy costs are negligible compared to walking energy.",
+          "The linear +1% energy increase per +1% body-mass load above 20% extends to the 70% maximum load reported in the study conditions (trained head/forehead-strap carrying)."
+        ],
+        "rationale": "The source does not state the round-trip energy ratio directly, but gives loaded-to-unloaded energy consumption rate as a piece-wise linear function of carried load fraction (0% increase up to 20% body mass, then +10% per +10% load up to 70% body mass). Evaluating (E_loaded + E_empty)/E_loaded over 0–70% body mass at equal speed and level distance yields [1.667, 2.0]."
+      },
+      {
+        "source_id": "P1-19-04",
+        "item_id": "P1-19",
+        "target_subquantity": "round_trip_to_loaded_haul_energy_ratio",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          1.571,
+          2.0
+        ],
+        "conversion_formula": "R_E = (E_loaded + E_empty) / E_loaded = 1 + M_b / (M_b + L) = 1 + 1 / (1 + L/M_b), evaluated over L/M_b in [0, 0.75] -> [1.571, 2.00]",
+        "assumptions": [
+          "Gross metabolic energy cost per unit distance is directly proportional to total mass (M_b + L) at equal outbound and return walking speeds (e.g., the load-independent optimal speed of ~1.3 m/s) on level ground.",
+          "Outbound and return distances are identical, and loading/unloading turnaround energy is negligible.",
+          "The full stated experimental load range of 0%–75% body mass is used (note: the provided upper bound 1.8 implicitly assumed an unstated lower load cutoff of L/M_b = 0.25)."
+        ],
+        "rationale": "The treadmill study shows gross metabolic cost per meter scales directly with total carried mass (M_b + L) with a load-independent optimal speed around 1.3 m/s across 0%–75% body-mass backpack loads. Converting via 1 + 1/(1 + L/M_b) yields [1.571, 2.0] over the full stated 0%–75% load range (whereas the provided upper bound 1.8 corresponds to an unstated 25% minimum load)."
+      },
+      {
+        "source_id": "P1-22-01",
+        "item_id": "P1-22",
+        "target_subquantity": "max_mechanical_advantage_single_timber_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote is an idealized rigid-lever mechanics illustration lifting 500 lb (~0.23 t) with a 50 lb effort, not a documented experimental or historical movement of a 50–400 t stone. Because it assumes a rigid lever at ~0.23 t without accounting for timber bending or fulcrum-crushing limits under 50–400 t loads, it is only a theoretical proxy."
+      },
+      {
+        "source_id": "P1-22-02",
+        "item_id": "P1-22",
+        "target_subquantity": "max_mechanical_advantage_single_timber_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quoted sentence states a conditional back-calculation ('if the relation was 1:10') rather than a directly measured lever-arm ratio, and pertains to vertically lifting a 32 t block onto cribbing, which is below the 50–400 t target mass range and a different operational mode from translational stone moving."
+      },
+      {
+        "source_id": "P1-22-03",
+        "item_id": "P1-22",
+        "target_subquantity": "max_mechanical_advantage_single_timber_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote is an untested theoretical paper calculation ('By using, say, 30 21-foot levers with a mechanical advantage of six to one') for tilting the unfinished 1,189 t Aswan obelisk in its quarry trench. It is neither an empirical/documented stone movement nor within the 50–400 t mass regime."
+      },
+      {
+        "source_id": "P1-22-04",
+        "item_id": "P1-22",
+        "target_subquantity": "max_mechanical_advantage_single_timber_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Although this is an experimental lever-inching measurement (MA ~7 with hand-held poles), the stone plus sled weighed only ~12.7 t (11.8 t block), which is 4 to 34 times lighter than the 50–400 t target regime. Because beam bending strength, lever mass, and fulcrum loads do not scale trivially from 12.7 t single-person poles to 50–400 t monoliths, it is a smaller-scale proxy."
+      },
+      {
+        "source_id": "P1-22-05",
+        "item_id": "P1-22",
+        "target_subquantity": "steepest_ground_slope_for_lever_inching",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The 1:4 (25%) slope test was conducted on a 'scaled-down replica' using a ~12.7 t block-and-sled assembly (11.8 t stone), far below the 50–400 t target mass regime. Achievable lever-inching slope depends on force scaling, rollback chocking, and crew perimeter crowding, which cannot be rigorously extrapolated from 12.7 t to 50–400 t stones."
+      },
+      {
+        "source_id": "P1-22-06",
+        "item_id": "P1-22",
+        "target_subquantity": "people_per_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Bougon experiment documents 20 men per 10 m oak lever during vertical lifting (1 m onto timber cribbing) of a 32 t concrete replica capstone. Because the load (32 t) falls below the 50–400 t target range and the operation is vertical lifting rather than translational moving, it serves as a closely related proxy rather than a direct measurement in the specified regime."
+      },
+      {
+        "source_id": "P1-22-08",
+        "item_id": "P1-22",
+        "target_subquantity": "people_per_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Sisyphus experiment used 1 person per lever (8 people on 8 levers) to inch an 11.8 t marble block (~12.7 t with sled) on level track, which is 4 to 34 times lighter than the 50–400 t target range. Single-person hand-handled poles on a 12.7 t block do not represent the crew size per heavy timber lever needed for 50–400 t stones."
+      },
+      {
+        "source_id": "P1-22-09",
+        "item_id": "P1-22",
+        "target_subquantity": "people_per_lever",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote is an untested theoretical static-equilibrium calculation solving for 42 men per lever to pivot the unmoved 1,189 t Aswan obelisk in its quarry trench. It is neither an empirical/documented movement nor within the 50–400 t mass regime."
+      }
+    ]
+  },
+  "judge_B": {
+    "judge_id": "judge_B",
+    "mappings": [
+      {
+        "source_id": "P1-01-03",
+        "item_id": "P1-01",
+        "target_subquantity": "largest documented diameter of pre-industrial hand-made plant-fibre hauling/rigging rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote specifies an upper thickness of nearly 40 mm explicitly 'for the ply' rather than for the finished overall rope diameter. Because the number of plies, lay geometry, and whether 'ply' denotes a constituent strand or complete rope are unstated in the excerpt and conditions, ply thickness is a sub-component measurement that cannot be rigorously converted to full rope diameter."
+      },
+      {
+        "source_id": "P1-01-07",
+        "item_id": "P1-01",
+        "target_subquantity": "practical upper diameter limit for hand-handling pre-industrial plant-fibre hauling rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The TWIF rule is a modern competitive-sport prescriptive equipment specification capping unknotted tug-of-war rope circumference at 100–125 mm (31.8–39.8 mm diameter). A standardized sports regulation does not empirically measure the practical upper diameter limit for hand-handling pre-industrial plant-fibre hauling or rigging rope."
+      },
+      {
+        "source_id": "P1-01-08",
+        "item_id": "P1-01",
+        "target_subquantity": "practical upper diameter limit for hand-handling pre-industrial plant-fibre hauling rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "This laboratory study measures maximal voluntary radial power-grip force on rigid instrumented cylindrical handles (2.54–7.62 cm diameter) rather than manual hauling on flexible, textured plant-fibre rope. Moreover, a monotonic grip-force decline from 3.81 cm to the largest tested cylinder (7.62 cm) does not define a practical upper diameter limit for hand-handling rope."
+      },
+      {
+        "source_id": "P1-01-09",
+        "item_id": "P1-01",
+        "target_subquantity": "practical upper diameter limit for hand-handling pre-industrial plant-fibre hauling rope",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The experiment measures one-handed breakaway strength on rigid cylindrical handholds (22, 32, and 51 mm) rather than two-handed pulling on compliant natural-fibre rope. An 8%–13% strength reduction at 51 mm simply compares tested handle sizes and does not establish a practical upper handling limit for hauling rope."
+      },
+      {
+        "source_id": "P1-02-01",
+        "item_id": "P1-02",
+        "target_subquantity": "breaking strength fraction retained at eye splice, end splice, or knot in natural-fibre rope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.45,
+          0.9
+        ],
+        "conversion_formula": "retained_fraction = percent / 100",
+        "assumptions": [],
+        "rationale": "The source directly reports tensile breaking-strength retention percentages for dry 3-strand natural-fibre (manila) rope across knots (45%–65%), short/end splice (80%), and eye splice over an iron thimble (90%) relative to 100% plain dry rope. Converting percentages to unitless decimals yields [0.45, 0.90]."
+      },
+      {
+        "source_id": "P1-02-02",
+        "item_id": "P1-02",
+        "target_subquantity": "breaking strength fraction retained at eye splice, end splice, or knot in natural-fibre rope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.5,
+          0.95
+        ],
+        "conversion_formula": "retained_fraction = percent / 100",
+        "assumptions": [],
+        "rationale": "Table 4 directly specifies termination breaking-strength efficiencies relative to 100% dry plain natural-fibre rope in good condition: 50% for listed knots/hitches, 90% for eye splice over a thimble and long splice, and 95% for short splice. Exact deterministic percentage-to-decimal conversion yields [0.50, 0.95]."
+      },
+      {
+        "source_id": "P1-03-01",
+        "item_id": "P1-03",
+        "target_subquantity": "breaking strength fraction retained when natural-fibre rope runs over a fixed beam, post, or pulley as a function of D/d",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "This OSHA regulation prescribes rated safe working loads (design safety factor 5) for eye-and-eye Manila slings rather than empirical breaking-strength retention of plain rope over a bend. The 2:1 basket-to-vertical rating at D/d >= 8 only indicates no extra working-load derating relative to an already eye-spliced vertical sling, while the 0.5 choker factor combines rope-on-rope choking with bend effects and no breaking-strength vs. D/d curve is provided."
+      },
+      {
+        "source_id": "P1-05-04",
+        "item_id": "P1-05",
+        "target_subquantity": "breaking strength fraction of natural-fibre rope remaining after sustained outdoor use with abrasion, grit, sun, and wetting/drying cycles",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The experiment measures tensile degradation of woven coconut-coir geotextile fabric laid on a vegetated tropical earthen embankment, which differs in physical object geometry (thin woven mat vs. thick hauling rope) and degradation regime (continuous soil/microbial biodegradation with zero hauling abrasion). These results cannot be rigorously converted to hauling-rope strength retention."
+      },
+      {
+        "source_id": "P1-05-06",
+        "item_id": "P1-05",
+        "target_subquantity": "breaking strength fraction of natural-fibre rope remaining after sustained outdoor use with abrasion, grit, sun, and wetting/drying cycles",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The source reports laboratory accelerated weathering (UV and moisture/condensation chambers only) on a coir geotextile composite barrier, explicitly excluding mechanical abrasion, sand/grit, and actual sustained outdoor use. Note also that 'strength losses exceeding 70%' implies retained strength below 0.30 rather than a lower bound of 0.30."
+      },
+      {
+        "source_id": "P1-06-01",
+        "item_id": "P1-06",
+        "target_subquantity": "number of people pulling in a single file on one rope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          43,
+          43
+        ],
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The source directly documents the Middle Kingdom El-Bersheh hauling depiction showing 172 men arranged in 4 parallel rows (files) of 43 men each pulling the sledge ropes. Because the definition explicitly includes depictions, this directly gives 43 people per single file (and 4 parallel files)."
+      },
+      {
+        "source_id": "P1-06-02",
+        "item_id": "P1-06",
+        "target_subquantity": "number of people pulling in a single file on one rope or number of parallel files",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote reports only the composite total hauler count (172 men) and estimated statue mass (~60 tons), without stating the number of parallel ropes/files or the number of haulers per single file. Because the aggregate total of 172 cannot be decomposed into single-file count or parallel-file count from this source alone, it is a proxy for the primary target counts."
+      },
+      {
+        "source_id": "P1-06-03",
+        "item_id": "P1-06",
+        "target_subquantity": "number of parallel files (main hauling ropes)",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          4,
+          4
+        ],
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Layard directly records from the Neo-Assyrian Nineveh bas-reliefs that four main cables (two fastened to front pins and two to rear pins) were used to drag the colossal winged-bull sledge. This directly matches the documented number of parallel hauling files/ropes sub-quantity (count = 4)."
+      },
+      {
+        "source_id": "P1-08-01",
+        "item_id": "P1-08",
+        "target_subquantity": "longitudinal spacing between consecutive people pulling on the same rope",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          1.067,
+          1.067
+        ],
+        "conversion_formula": "spacing_m = 3.5 ft * 0.3048 m/ft = 1.0668 m",
+        "assumptions": [
+          "Consecutive pullers walking on each side of the rope maintain similar tautness on the uniform 5-ft shoulder loops so person-to-person longitudinal spacing equals the 3.5-ft knot spacing"
+        ],
+        "rationale": "The U.S. Ordnance Manual directly specifies attaching consecutive pairs of identical 5-ft shoulder loops at 3.5 ft apart along a single hemp hauling rope for two files of pullers walking alongside the rope. Converting 3.5 ft to meters directly gives a longitudinal rank spacing of 1.067 m."
+      },
+      {
+        "source_id": "P1-09-04",
+        "item_id": "P1-09",
+        "target_subquantity": "body mass of adult male labourers in ancient Egypt or comparable pre-industrial populations",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Tables 10 and 11 present illustrative late-20th-century WHO/FAO reference profiles (a 58 kg subsistence farmer and a 65 kg male heavy worker) constructed for factorial energy-requirement examples rather than skeletal estimates of ancient Egyptians or empirical population measurements of pre-industrial labourers. As normative modern model profiles, they serve only as a proxy."
+      },
+      {
+        "source_id": "P1-10-01",
+        "item_id": "P1-10",
+        "target_subquantity": "length of ancient Egyptian wooden sledges used to move 1–6 t stone blocks",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Although CG 4928 is a surviving Dynasty 12 Egyptian wooden sledge measuring 4.21 m long (0.78–0.80 m wide), Reisner catalogues it as a 'Drag for transporting a ship(?)' excavated beside funerary boats (CG 4925–6) with no evidence of use for 1–6 t stone blocks. Because boat-transport sledges represent a different functional load class and geometry with unstated load mass, it is a proxy."
+      },
+      {
+        "source_id": "P1-11-04",
+        "item_id": "P1-11",
+        "target_subquantity": "measured travel speed of a team hauling a 1–60 t sledge-mounted load on level or gently sloping prepared ground",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The ethnographic account reports total calendar days (~3 km in 2 days) without actual hauling hours, so the derived 0.017 m/s is an elapsed 48-hour clock average rather than measured hauling speed. Furthermore, the haul climbed 300 m vertically (10% mean grade, 30°–40° final slope) using wooden rollers beneath the sledge rather than sliding on level or gently sloping prepared ground."
+      },
+      {
+        "source_id": "P1-12-01",
+        "item_id": "P1-12",
+        "target_subquantity": "measured slope of the Hatnub travertine quarry ramp with flanking staircases and post holes",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.29,
+          0.29
+        ],
+        "conversion_formula": "rise_over_run = percent_slope / 100 = 29 / 100 = 0.29",
+        "assumptions": [],
+        "rationale": "The excavation report directly states that the slope of the 4th Dynasty Hatnub Quarry P ramp flanked by staircases and postholes is approximately 29%. Deterministic conversion from percent grade to rise/run yields 0.29."
+      },
+      {
+        "source_id": "P1-12-02",
+        "item_id": "P1-12",
+        "target_subquantity": "measured slope of the Hatnub travertine quarry ramp with flanking staircases and post holes",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.2,
+          null
+        ],
+        "conversion_formula": "rise_over_run = percent_slope / 100 = 20 / 100 = 0.20 (lower bound)",
+        "assumptions": [],
+        "rationale": "The quoted statement by excavation co-director Y. Gourdon directly reports a preliminary lower bound of 20% or more for the exact Hatnub Quarry P sled-hauling ramp with flanking postholes. Deterministic percentage conversion gives a lower bound of 0.20 rise/run ([0.2, null])."
+      },
+      {
+        "source_id": "P1-13-01",
+        "item_id": "P1-13",
+        "target_subquantity": "fraction of a working day that is productive heavy manual work for manual construction labour in hot climates",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.4,
+          0.4
+        ],
+        "conversion_formula": "f_productive = 1 - f_unplanned_breaks = 1 - 0.60 = 0.40",
+        "assumptions": [
+          "All regular-shift time not spent on unplanned breaks is productive manual construction work (neglecting indirect/waiting/transit time within the shift)",
+          "The working-day denominator is taken as the regular on-duty shift excluding separate planned meal breaks (so 0.40 is an upper bound relative to a full elapsed workday including meals and transit)"
+        ],
+        "rationale": "The ILO Qatar study directly observes outdoor manual construction workers in a hot desert summer climate and measures ~60% of regular shift time spent on unplanned breaks. Taking the complement yields 0.40 active shift fraction under the stated assumptions regarding non-break work intensity and excluded planned meal breaks."
+      },
+      {
+        "source_id": "P1-13-03",
+        "item_id": "P1-13",
+        "target_subquantity": "fraction of a working day that is productive heavy manual work for manual construction labour in hot climates",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.51,
+          0.64
+        ],
+        "conversion_formula": "f_full_day = DWT * (T_work_periods / T_total_day) = 0.64 * (6.75 h / 8.5 h) = 0.508 (~0.51); f_work_periods = DWT = 0.64",
+        "assumptions": [
+          "Direct Work Time (DWT = 64% of scheduled working periods) represents productive heavy manual construction work, excluding Indirect Work Time (25%) and Non-Productive Time (11%)",
+          "Lower bound (0.51) defines the working-day denominator as the full 8.5 h workday (8:00–16:30 including scheduled breaks/meals), whereas upper bound (0.64) defines it as the 6.75 h scheduled working periods"
+        ],
+        "rationale": "The work-sampling study directly observes outdoor construction rebar workers in hot summer conditions and isolates Direct Work Time (64% of 6.75 h scheduled working periods within an 8.5 h workday). Scaling by 6.75/8.5 converts DWT to 0.51 of the full workday (up to 0.64 of scheduled working periods)."
+      },
+      {
+        "source_id": "P1-13-05",
+        "item_id": "P1-13",
+        "target_subquantity": "fraction of a working day that is productive heavy manual work for manual construction labour in hot climates",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "This study measures irregular breaks among agricultural grape-harvest workers (lighter work intensity than heavy manual construction) in a mild-to-warm Mediterranean climate (mean 26.8 °C air, WBGT 25.2 °C, including autumn). It also excludes official lunch breaks and does not separate indirect or non-productive tasks from active shift time."
+      },
+      {
+        "source_id": "P1-13-07",
+        "item_id": "P1-13",
+        "target_subquantity": "fraction of a working day that is productive heavy manual work for manual construction labour in hot climates",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "NIOSH Table 6-2 is a prescriptive occupational safety guideline specifying recommended hourly work/rest ratios (45/15 to 15/45 min/h) at fixed adjusted temperatures, rather than an empirical measurement of daily productive work fraction. Converting hourly physiological limits to a full working day requires unstated diurnal weather profiles, meal breaks, transit, and non-heat rest."
+      },
+      {
+        "source_id": "P1-13-08",
+        "item_id": "P1-13",
+        "target_subquantity": "fraction of a working day that is productive heavy manual work for manual construction labour in hot climates",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The cited ISO 7243 and NIOSH tables are prescriptive international heat-stress reference standards defining preventive hourly rest ratios (25%, 50%, 75%) at discrete WBGT levels while excluding meals and transit. They do not empirically measure the productive fraction of a full working day and cannot be converted without unstated daily WBGT and break schedules."
+      },
+      {
+        "source_id": "P1-16-01",
+        "item_id": "P1-16",
+        "target_subquantity": "volume of rough dry-stone or mud-mortared masonry wall built per worker-day",
+        "label": "DIRECT",
+        "mapped_si_value_or_range": [
+          0.8,
+          0.8
+        ],
+        "conversion_formula": "volume_per_worker_day = 1 / (1.25 p-d/m^3) = 0.80 m^3/(worker-day)",
+        "assumptions": [],
+        "rationale": "The source directly specifies a pre-mechanized building rate of 1.25 person-days per m³ for dry rubble masonry walls (excluding extraction, off-site transport, and separate rough dressing). Taking the exact deterministic reciprocal yields 0.80 m³ per worker-day."
+      },
+      {
+        "source_id": "P1-16-04",
+        "item_id": "P1-16",
+        "target_subquantity": "volume of rough dry-stone or mud-mortared masonry wall built per worker-day",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          0.48,
+          0.95
+        ],
+        "conversion_formula": "volume_per_worker_day = H / (10.5 person-h/m^3), yielding 5 / 10.5 = 0.476 (~0.48) m^3/(worker-day) at H = 5 h/day and 10 / 10.5 = 0.952 (~0.95) m^3/(worker-day) at H = 10 h/day",
+        "assumptions": [
+          "Productive working-day duration H is between 5 and 10 hours per worker-day",
+          "The experimental rate of 10.5 person-hours per m^3 for mortarless limestone masonry includes on-site handling and laying of stones"
+        ],
+        "rationale": "Erasmus's replicative experiment directly measures mortarless (dry-stone) limestone masonry construction using simple pre-industrial tools at 10.5 person-hours per m³. Converting from person-hours/m³ to m³/worker-day requires an explicit assumption of workday length H (5–10 h/day), yielding [0.48, 0.95] m³ per worker-day."
+      },
+      {
+        "source_id": "P1-16-06",
+        "item_id": "P1-16",
+        "target_subquantity": "volume of rough dry-stone or mud-mortared masonry wall built per worker-day",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "This early-20th-century U.S. building-trades cost manual specifies labor inputs (0.5 day mason + 0.25 day helper per 25 ft³ perch, implying ~0.94 m³/worker-day) for commercial 1:3 lime-mortared rubble masonry. Because lime mortar and industrial-era skilled trade masonry differ in binder material and operational regime from rough dry-stone or mud-mortared walls, equating their rates requires an unstated empirical factor."
+      },
+      {
+        "source_id": "P1-18-03",
+        "item_id": "P1-18",
+        "target_subquantity": "ratio of total support personnel to directly productive workers on large pre-industrial construction projects",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Deir el-Medina reconstruction (not derived from Giza workers'-town estimates) counts only a single support sub-component (6–10 water-carriers, omitting food preparation, tool maintenance, transport, and administration) supplying 30–40 entire resident workmen's families in a small isolated desert village. It cannot be converted to total support-to-productive ratio on a large construction project without unstated shares of other support roles and family-vs.-worker water use."
+      },
+      {
+        "source_id": "P1-19-03",
+        "item_id": "P1-19",
+        "target_subquantity": "ratio of total round-trip energy to loaded-haul energy for carrying loads over a fixed distance and returning empty",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          1.67,
+          2.0
+        ],
+        "conversion_formula": "R_E = (E_loaded + E_empty) / E_loaded = 1 + P_0 / P_loaded, where P_loaded / P_0 = 1.0 for L/M_b <= 0.20 (giving R_E = 2.00) and P_loaded / P_0 = 0.80 + L/M_b for 0.20 < L/M_b <= 0.70 (giving R_E = 1 + 1/1.50 = 1.67 at 70% load)",
+        "assumptions": [
+          "Outbound loaded walking speed equals return empty walking speed over the same fixed level distance",
+          "Linear metabolic power scaling (+1% per +1% body mass above 20% load) holds up to the stated 70% maximum load",
+          "Loading/unloading energy and terrain slope effects are excluded (level-ground head/forehead-strap carrying)"
+        ],
+        "rationale": "The study directly measures unloaded vs. loaded metabolic power on level ground across loads up to 70% of body mass (no increase up to 20%, +10% per +10% load thereafter). Under equal outbound and return walking speeds, the round-trip-to-loaded energy ratio R_E = 1 + P_0 / P_loaded converts explicitly to [1.67, 2.0]."
+      },
+      {
+        "source_id": "P1-19-04",
+        "item_id": "P1-19",
+        "target_subquantity": "ratio of total round-trip energy to loaded-haul energy for carrying loads over a fixed distance and returning empty",
+        "label": "CONVERTIBLE",
+        "mapped_si_value_or_range": [
+          1.57,
+          2.0
+        ],
+        "conversion_formula": "R_E = (E_loaded + E_empty) / E_loaded = 1 + M_b / (M_b + L) = 1 + 1 / (1 + L/M_b), giving 1 + 1/1.75 = 1.57 at L/M_b = 0.75 up to 2.00 as L/M_b -> 0",
+        "assumptions": [
+          "Outbound loaded and return empty walking occur at the same speed (supported by the load-independent optimal gross-cost speed of ~1.3 m/s)",
+          "Gross metabolic cost per unit distance is strictly proportional to total mass (M_b + L) across the stated load range 0 < L/M_b <= 0.75",
+          "Level-ground backpack carrying with loading/unloading energy excluded"
+        ],
+        "rationale": "Because gross metabolic power is directly proportional to total mass (M_b + L) at any speed and optimal speed (~1.3 m/s) is load-independent, R_E = 1 + 1/(1 + L/M_b) follows directly for equal outbound and return speeds. Over the full stated positive load range up to 75% body mass, R_E spans [1.57, 2.0] (the provided upper bound of 1.8 assumes an unstated 25% minimum load)."
+      },
+      {
+        "source_id": "P1-22-01",
+        "item_id": "P1-22",
+        "target_subquantity": "documented maximum mechanical advantage of a single timber lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Atkinson's footnote presents a purely idealized arithmetic example of a rigid lever (15 ft / 1.5 ft = 10) lifting 500 lb (0.23 t) with 50 lb of effort. It is neither an empirical measurement nor applicable to the timber-strength and fulcrum-bearing regime of moving 50–400 t stones."
+      },
+      {
+        "source_id": "P1-22-02",
+        "item_id": "P1-22",
+        "target_subquantity": "documented maximum mechanical advantage of a single timber lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The quote states the 1:10 ratio only conditionally ('if the relation was 1:10') rather than as a documented measured maximum mechanical advantage. Additionally, the Bougon experiment involved vertical lifting of a 32 t capstone onto cribbing, below the 50–400 t mass range and distinct from lateral or ramp moving."
+      },
+      {
+        "source_id": "P1-22-03",
+        "item_id": "P1-22",
+        "target_subquantity": "documented maximum mechanical advantage of a single timber lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Engelbach's 6:1 figure is an untested theoretical engineering design assumption ('say, 30 21-foot levers with a mechanical advantage of six to one') rather than a documented experimental or historical maximum. It also addresses in-place tilting of a 1,189 t obelisk in a quarry trench, outside both the 50–400 t mass range and lever-inching movement."
+      },
+      {
+        "source_id": "P1-22-04",
+        "item_id": "P1-22",
+        "target_subquantity": "documented maximum mechanical advantage of a single timber lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Although this experiment documented lever-inching with a mechanical advantage of ~7, the moved load was only ~12.7 t (11.8 t stone plus 0.9 t sled), 4×–31× lighter than the target 50–400 t regime. Mechanical advantage achieved with single-person poles at 12.7 t cannot be rigorously extrapolated to 50–400 t stones due to timber bending and fulcrum-load scaling."
+      },
+      {
+        "source_id": "P1-22-05",
+        "item_id": "P1-22",
+        "target_subquantity": "steepest ground slope on which lever-inching of 50–400 t stones has been documented",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Sisyphus Project lever-inched a ~12.7 t block-and-sled assembly up a 1:4 (25%) replica ramp, which is 4×–31× below the specified 50–400 t mass range. Because required uphill force per unit perimeter scales as M^(2/3), climbable slope demonstrated at 12.7 t cannot be extrapolated to 50–400 t stones without unstated timber-strength and crowding limits."
+      },
+      {
+        "source_id": "P1-22-06",
+        "item_id": "P1-22",
+        "target_subquantity": "number of people per wooden lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "The Bougon experiment used 20 men per lever on three 10 m oak levers to lift a 32 t concrete capstone vertically onto cribbing. Both the load mass (32 t, below 50–400 t) and the operational mode (vertical lifting rather than lateral/uphill moving) differ from the target definition."
+      },
+      {
+        "source_id": "P1-22-08",
+        "item_id": "P1-22",
+        "target_subquantity": "number of people per wooden lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Operating 8 levers with 1 person per lever sufficed only for sliding a ~12.7 t block-and-sled assembly on a level timber ladder-track, 4×–31× lighter than the 50–400 t target regime. Single-operator lever crew size at 12.7 t does not scale to 50–400 t stones."
+      },
+      {
+        "source_id": "P1-22-09",
+        "item_id": "P1-22",
+        "target_subquantity": "number of people per wooden lever for moving 50–400 t stones",
+        "label": "PROXY",
+        "mapped_si_value_or_range": null,
+        "conversion_formula": null,
+        "assumptions": [],
+        "rationale": "Engelbach's 42 men per lever is an untested algebraic calculation for in-place tilting of a 1,189 t obelisk (assuming a 7:2 pivot multiplier and 100 lb rope pull per man). It is neither a documented physical crew count nor within the 50–400 t moving/lever-inching regime."
+      }
+    ]
+  }
+}
