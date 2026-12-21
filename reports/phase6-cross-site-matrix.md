@@ -6,7 +6,7 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 
 | Site ID | Height | Gross Vol. | Max Monolith | Gravity Floor | A: Bronze-Age Ramp | B: Houdin 2-Shift | C: Rosell Roig IER | D: Iron Capstan / Crane |
 |---|---:|---:|---:|---:|---|---|---|---|
-| `saqqara-djoser` | 62.5 m | 275k m³ | 0 t | 0.141 TJ | **PASS** (17.7y / 98%) | **PASS** (11.1y / 100%) | FAIL (G2) | **PASS** (13.4y / 98%) |
+| `saqqara-djoser` | 62.5 m | 275k m³ | 0 t | 0.144 TJ | **PASS** (17.7y / 98%) | **PASS** (11.1y / 100%) | FAIL (G2) | **PASS** (13.4y / 98%) |
 | `meidum-sneferu` | 91.7 m | 636k m³ | 0 t | 0.450 TJ | **PASS** (12.5y / 100%) | **PASS** (7.6y / 100%) | FAIL (G2) | **PASS** (6.8y / 100%) |
 | `dashur-bent` | 104.7 m | 1,447k m³ | 0 t | 1.174 TJ | **PASS** (19.6y / 92%) | **PASS** (12.5y / 100%) | **PASS** (16.1y / 98%) | **PASS** (13.6y / 100%) |
 | `dashur-red` | 105.0 m | 1,694k m³ | 0 t | 1.369 TJ | **PASS** (22.2y / 51%) | **PASS** (14.2y / 99%) | **PASS** (19.1y / 94%) | **PASS** (16.1y / 98%) |

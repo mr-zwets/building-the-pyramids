@@ -111,6 +111,7 @@ subterranean_works:
     source_id: reisner_1931_maragioglio_rinaldi
     tier: T1
     lock_status: BOUNDED_ESTIMATE
+    adverse_direction: high
     notes: "Descending passage, unfinished upper passage, and granite-lined lower burial descent."
   tunnel_cross_section_m2: 1.8
   parallel_access_headings: 2
@@ -122,6 +123,7 @@ subterranean_works:
     source_id: reisner_1931_lehner_1997
     tier: T1
     lock_status: BOUNDED_ESTIMATE
+    adverse_direction: high
     notes: "Deep rock-cut antechamber, 6-niche chamber, and lower granite burial vault."
   perimeter_leveling_volume_m3:
     low: 4000.0
@@ -131,9 +133,10 @@ subterranean_works:
     source_id: reisner_1931
     tier: T1
     lock_status: BOUNDED_ESTIMATE
+    adverse_direction: high
     notes: "Menkaure sloped SW plateau terrace leveling & foundation masonry bedding."
   max_cavern_span_m: 3.85
-  crown_pillar_depth_m: 12.0
+  crown_pillar_depth_m: 14.0
   seal_course: null
   source_id: reisner_1931_lehner_1997
   notes: "Deep rock-cut chamber sequence beneath Menkaure."

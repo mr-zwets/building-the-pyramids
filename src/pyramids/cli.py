@@ -150,6 +150,7 @@ def cmd_eval(
     shadow_prices: bool = False,
     include_subterranean_works: bool = False,
     subterranean_volume_scale: float = 1.0,
+    subterranean_depth_override_m: float | None = None,
 ) -> None:
     prims = load_primitives()
     plan = load_plan(plan_path)
@@ -164,6 +165,7 @@ def cmd_eval(
             stochastic_runs=shocks,
             include_subterranean_works=include_subterranean_works,
             subterranean_volume_scale=subterranean_volume_scale,
+            subterranean_depth_override_m=subterranean_depth_override_m,
         ),
     )
     print(f"Plan: {rep.plan_id} ({rep.overall_physics_verdict}) | {rep.estimated_years_total:.2f} yr")
@@ -187,13 +189,12 @@ def cmd_eval(
     if rep.subterranean_audit:
         sa = rep.subterranean_audit
         print(
-            f"Subterranean (G8, scale={sa.volume_scale_applied:.1f}x): "
-            f"excavation={sa.total_subterranean_excavation_m3:,.0f} m3 "
-            f"(tunnels={sa.tunnel_volume_m3:.0f}, cavern={sa.cavern_volume_m3:.0f}, "
-            f"leveling={sa.perimeter_leveling_volume_m3:,.0f}) | "
-            f"sub_time={sa.total_subterranean_years:.2f} yr (vent={sa.ventilation_efficiency:.2f}, "
-            f"delay=+{sa.critical_path_delay_years:.2f} yr) | "
-            f"crown_FoS={sa.crown_pillar_fos:.2f} (@ {sa.crown_overburden_mpa:.2f} MPa)"
+            f"Subterranean (G8 v3.0, {sa.excavation_method}/{sa.ventilation_strategy}, scale={sa.volume_scale_applied:.1f}x, "
+            f"depth={sa.effective_depth_m:.0f}m -> floor {sa.cavern_floor_asl_m:.1f}m vs WT {sa.flood_water_table_asl_m:.1f}m ASL): "
+            f"exc={sa.total_subterranean_excavation_m3:,.0f} m3 | "
+            f"sub_time={sa.total_subterranean_years:.2f} yr (delay=+{sa.critical_path_delay_years:.2f} yr) | "
+            f"O2_lamp={sa.o2_lamp_endurance_hours:.1f}h | seep={sa.karst_seepage_m3_per_day:.0f} m3/d (dw={sa.dewatering_workers}) | "
+            f"crown_FoS={sa.crown_pillar_fos:.2f} | roof_FoS={sa.roof_delamination_fos:.2f} | ug_wk={sa.peak_underground_workers}"
         )
     if shadow_prices:
         sp = compute_shadow_prices(site, prims, plan, supply_mode=supply_mode)
@@ -418,6 +419,12 @@ def main() -> None:
         default=1.0,
         help="Multiplier on mapped subterranean volume/length to test unmapped extent sensitivity",
     )
+    p_eval.add_argument(
+        "--subterranean-depth",
+        type=float,
+        default=None,
+        help="Override subterranean crown depth (m) to test deep karst aquifer flooding (e.g., 45 m)",
+    )
     p_sens = sub.add_parser("sensitivity", help="Run Engine 1 workforce/shift/calendar sensitivity sweeps")
     p_sens.add_argument("plan", type=Path, nargs="?", default=None)
 
@@ -449,6 +456,7 @@ def main() -> None:
             shadow_prices=args.shadow_prices,
             include_subterranean_works=args.subterranean,
             subterranean_volume_scale=args.subterranean_scale,
+            subterranean_depth_override_m=args.subterranean_depth,
         )
     elif args.cmd == "sensitivity":
         cmd_sensitivity(args.plan)

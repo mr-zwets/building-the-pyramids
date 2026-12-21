@@ -110,6 +110,7 @@ subterranean_works:
     source_id: petrie_1883_maragioglio_rinaldi
     tier: T1
     lock_status: BOUNDED_ESTIMATE
+    adverse_direction: high
     notes: "Twin upper & lower descending rock-cut passages plus connecting blind chambers."
   tunnel_cross_section_m2: 2.0
   parallel_access_headings: 2
@@ -121,7 +122,8 @@ subterranean_works:
     source_id: petrie_1883_lehner_1997
     tier: T1
     lock_status: BOUNDED_ESTIMATE
-    notes: "Rock-cut main burial chamber (14.15 x 4.97 x 6.83 m) + lower subsidiary chamber."
+    adverse_direction: high
+    notes: "Open-trench main burial chamber (14.15 x 4.97 x 6.83 m, gabled roof into basal masonry) + rock-cut lower subsidiary chamber."
   perimeter_leveling_volume_m3:
     low: 25000.0
     central: 45000.0
@@ -130,6 +132,7 @@ subterranean_works:
     source_id: lehner_1985_1997
     tier: T1
     lock_status: BOUNDED_ESTIMATE
+    adverse_direction: high
     notes: "Khafre famously cut down a ~10 m bedrock scarp along the NW plateau corner to level the terrace."
   max_cavern_span_m: 4.97
   crown_pillar_depth_m: 10.5

@@ -86,6 +86,12 @@ def evaluate_engine2_supply(
     engine1_peak_stack_workers: int,
     corner: Corner = "central",
     bedrock_corner: Corner = "central",
+    extra_copper_tonnes: float = 0.0,
+    extra_biomass_fuel_kt: float = 0.0,
+    extra_direct_workers: int = 0,
+    reused_leveling_stone_m3: float = 0.0,
+    extra_schedule_delay_years: float = 0.0,
+    extra_timber_m3: float = 0.0,
 ) -> tuple[Engine2Report, GateResult]:
     """Evaluate coupled upstream quarry, barge, consumables, labor, and fauna closure (Gate G7)."""
     da = plan.disputed_assumptions
@@ -111,12 +117,15 @@ def evaluate_engine2_supply(
         if da.stone_form == "full_cast_limestone"
         else 0.0
     )
-    # Dressed-stone ramp retaining walls must also be quarried from the local limestone face!
-    v_core_to_extract = (v_core + engine1_ramp_masonry_volume_m3) * rework_mult
+    # Dressed-stone ramp retaining walls must also be quarried; reused leveling stone offsets local core extraction!
+    v_core_net_quarry = max(0.0, v_core - reused_leveling_stone_m3)
+    v_core_to_extract = (v_core_net_quarry + engine1_ramp_masonry_volume_m3) * rework_mult
     # v2.7 Modeling Dissent fix (Wildcard #5): soft disaggregated marl/rubble for cast geopolymer digs ~2x faster than ashlar!
-    v_core_ashlar_equiv = (
-        v_core * ((1.0 - cast_frac) + 0.50 * cast_frac) + engine1_ramp_masonry_volume_m3
-    ) * rework_mult
+    v_core_ashlar_equiv = max(
+        0.0,
+        (v_core_net_quarry * ((1.0 - cast_frac) + 0.50 * cast_frac) + engine1_ramp_masonry_volume_m3)
+        * rework_mult,
+    )
     v_casing_to_extract = v_casing * rework_mult
     core_waste_m3 = v_core_to_extract * 0.12
     casing_waste_m3 = v_casing_to_extract * 0.12
@@ -124,8 +133,9 @@ def evaluate_engine2_supply(
     check_mass_conservation(
         sourced_kg=(v_core_to_extract + core_waste_m3) * rho_core
         + (v_casing_to_extract + casing_waste_m3) * rho_casing,
-        placed_kg=(v_core + engine1_ramp_masonry_volume_m3) * rho_core + v_casing * rho_casing,
-        waste_kg=(core_waste_m3 + (v_core_to_extract - (v_core + engine1_ramp_masonry_volume_m3))) * rho_core
+        placed_kg=(v_core_net_quarry + engine1_ramp_masonry_volume_m3) * rho_core + v_casing * rho_casing,
+        waste_kg=(core_waste_m3 + (v_core_to_extract - (v_core_net_quarry + engine1_ramp_masonry_volume_m3)))
+        * rho_core
         + (casing_waste_m3 + (v_casing_to_extract - v_casing)) * rho_casing,
         recycled_kg=0.0,
         disposed_kg=0.0,
@@ -242,22 +252,23 @@ def evaluate_engine2_supply(
         granite_prep_years = 0.0
         granite_stall_years = 0.0
 
-    # Consistent unbundled transition_years across G6, G7, simulator & stochastic!
+    # Consistent unbundled transition_years + optional subterranean critical-path delay across G7 & report!
     coupled_total_years = (
         eff_bulk_pre_stall
         + engine1_granite_years
         + granite_stall_years
         + 0.65 * engine1_temp_finish_years
         + engine1_transition_years
+        + extra_schedule_delay_years
     )
 
-    # 5. Copper Budget: Treasury Stockpile + Annual Smelting Inflow (fixes perverse slowdown incentive!)
+    # 5. Copper Budget: Treasury Stockpile + Annual Smelting Inflow (reused leveling stone NOT double-charged!)
     quarried_limestone_m3 = (
-        v_core * (1.0 - cast_frac) + v_casing + engine1_ramp_masonry_volume_m3
+        v_core_net_quarry * (1.0 - cast_frac) + v_casing + engine1_ramp_masonry_volume_m3
     ) * rework_mult
     cu_granite_t = (granite_saw_cm3 * cu_loss_g_cm3) / 1e6
     cu_limestone_t = (quarried_limestone_m3 * 0.025) / 1e3
-    copper_loss_tonnes = cu_granite_t + cu_limestone_t
+    copper_loss_tonnes = cu_granite_t + cu_limestone_t + extra_copper_tonnes
     annual_copper_loss_t = copper_loss_tonnes / max(coupled_total_years, 1.0)
     peak_annual_copper_t = (cu_granite_t / max(granite_prep_years, 1.0) if has_granite else 0.0) + (
         cu_limestone_t / max(eff_bulk_pre_stall, 1.0)
@@ -318,6 +329,7 @@ def evaluate_engine2_supply(
     timber_m3_required = (
         v_masonry * 0.004
         + engine1_total_temp_fill_m3 * 0.005
+        + extra_timber_m3
         + rig_timber_scale
         * (
             sum(unique_rig_tracks.values()) * 2800.0
@@ -341,8 +353,10 @@ def evaluate_engine2_supply(
         if v_casing_to_extract > 1.0
         else 0
     )
-    # Dedicated quarry-to-base overland haulers (~0.00055 worker-days/m3*450m -> ~0.35 workers per m3/day)
-    quarry_haul_workers = int(math.ceil((v_core / max(eff_bulk_pre_stall * work_days_yr, 1.0)) * 0.45))
+    # Dedicated quarry-to-base overland haulers (uses net quarried core so leveling reuse doesn't inflate haulers!)
+    quarry_haul_workers = int(
+        math.ceil((v_core_net_quarry / max(eff_bulk_pre_stall * work_days_yr, 1.0)) * 0.45)
+    )
     # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
     earthworks_worker_days = (
         engine1_ramp_masonry_volume_m3 / 0.80
@@ -360,7 +374,13 @@ def evaluate_engine2_supply(
         + quarry_haul_workers
         + int(active_quarrymen_total * 0.30)
     )
-    direct_workers = quarry_and_dress_total + earthworks_workers + engine1_peak_stack_workers + barge_workers
+    direct_workers = (
+        quarry_and_dress_total
+        + earthworks_workers
+        + engine1_peak_stack_workers
+        + barge_workers
+        + extra_direct_workers
+    )
 
     # Draft animal forage & water (365-day upkeep)
     n_donk = da.draft_animals.donkeys
@@ -428,7 +448,9 @@ def evaluate_engine2_supply(
         na.quantitative_params.energy_reset_mode == "external_fuel_paid" for na in plan.novel_assumptions
     )
     ext_rig_fuel_kt = 25.0 if uses_ext_fuel else 0.0
-    camp_and_forging_fuel_kt = camp_cooking_fuel_kt + copper_forging_fuel_kt + ext_rig_fuel_kt
+    camp_and_forging_fuel_kt = (
+        camp_cooking_fuel_kt + copper_forging_fuel_kt + ext_rig_fuel_kt + extra_biomass_fuel_kt
+    )
     total_biomass_fuel_kt = mortar_kiln_fuel_kt + camp_and_forging_fuel_kt
     fuel_ceiling_kt = site.regional_fuel_ceiling_arid_kt if da.climate_regime == "late_ahp_arid" else 350.0
 

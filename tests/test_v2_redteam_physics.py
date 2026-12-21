@@ -562,3 +562,127 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
         }
     )
     assert evaluate_plan(dai_1650, prims, roman, cfg_fast).gates["G5"].status == GateStatus.HARD_FAIL
+
+
+def test_v31_round5_peer_reviewed_subterranean_g8() -> None:
+    """Lock in v3.1 Round 5 Peer Review closures across Egyptology, Physics, and HN lenses."""
+    from pyramids.analysis.cross_site import build_site_archetype_plans
+    from pyramids.core.schemas import SubterraneanPlan
+
+    khufu = load_site("giza-khufu")
+    djoser = load_site("saqqara-djoser")
+    prims = load_primitives()
+    w1a = load_worldviews()["W1a"]
+    a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+
+    # 1. Khufu's actual standing 8.3 m Subterranean Chamber MUST NOT fail roof delamination at pessimistic T3!
+    r_kh_pess = evaluate_plan(
+        khufu,
+        prims,
+        a3,
+        SimulatorConfig(
+            supply_mode="coupled", primitive_corner="pessimistic", include_subterranean_works=True
+        ),
+    )
+    assert r_kh_pess.subterranean_audit is not None
+    assert r_kh_pess.subterranean_audit.roof_delamination_fos >= 1.05
+
+    # 2. Djoser's 28 m shaft sits bone-dry above the Akhet flood water table (seepage < 5 m3/d, NOT 362 m3/d!)
+    dj_a = dict(build_site_archetype_plans(djoser))["A_attested_ramp"]
+    r_dj = evaluate_plan(
+        djoser, prims, dj_a, SimulatorConfig(supply_mode="coupled", include_subterranean_works=True)
+    )
+    assert r_dj.subterranean_audit is not None
+    assert r_dj.subterranean_audit.karst_seepage_m3_per_day < 5.0
+
+    # 3. 45 m deep speculative Khufu cavern STILL floods honestly in the Nile karst aquifer!
+    r_flood = evaluate_plan(
+        khufu,
+        prims,
+        a3,
+        SimulatorConfig(
+            supply_mode="coupled", include_subterranean_works=True, subterranean_depth_override_m=45.0
+        ),
+    )
+    assert r_flood.gates["G8"].status == GateStatus.HARD_FAIL
+    assert r_flood.subterranean_audit is not None
+    assert r_flood.subterranean_audit.karst_seepage_m3_per_day > 100.0
+
+    # 4. Strict W1a MUST block New Kingdom shaduf, bellows, limestone fire-setting & 32-shaft spam!
+    for bad_sp in (
+        SubterraneanPlan(dewatering_method="shaduf_staged_lift"),
+        SubterraneanPlan(ventilation_strategy="forced_bellows_duct"),
+        SubterraneanPlan(excavation_method="fire_setting_spalling"),
+        SubterraneanPlan(ventilation_strategy="return_vent_shafts", extra_vent_shafts=32),
+    ):
+        bad_p = a3.model_copy(update={"subterranean_plan": bad_sp})
+        rep_bad = evaluate_plan(
+            khufu, prims, bad_p, SimulatorConfig(supply_mode="coupled", include_subterranean_works=True), w1a
+        )
+        assert rep_bad.overall_worldview_verdict == "WORLDVIEW_FAIL"
+
+    # 5. 32 extra shafts in 140 m tunnel MUST fail G8 spacing even outside W1a; fire-setting fails G8 in limestone!
+    p32 = a3.model_copy(
+        update={
+            "subterranean_plan": SubterraneanPlan(
+                ventilation_strategy="return_vent_shafts", extra_vent_shafts=32
+            )
+        }
+    )
+    assert (
+        evaluate_plan(
+            khufu, prims, p32, SimulatorConfig(supply_mode="coupled", include_subterranean_works=True)
+        )
+        .gates["G8"]
+        .status
+        == GateStatus.HARD_FAIL
+    )
+
+    # 6. Iron chisels (hardened_alloy_mechanical) do NOT synthesize oxygen at 10x blind depth!
+    ht = load_plan(repo_root() / "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml")
+    r_ht10 = evaluate_plan(
+        khufu,
+        prims,
+        ht,
+        SimulatorConfig(
+            supply_mode="coupled", include_subterranean_works=True, subterranean_volume_scale=10.0
+        ),
+    )
+    assert r_ht10.subterranean_audit is not None
+    assert r_ht10.subterranean_audit.o2_lamp_endurance_hours < 6.0
+
+    # 7. Leveling spoil reuse reduces copper loss (zero double-count!) & does NOT double-count 2-shift dewatering!
+    p_reuse = a3.model_copy(
+        update={"subterranean_plan": SubterraneanPlan(reuse_leveling_spoil_fraction=0.40)}
+    )
+    r0 = evaluate_plan(
+        khufu, prims, a3, SimulatorConfig(supply_mode="coupled", include_subterranean_works=True)
+    )
+    r1 = evaluate_plan(
+        khufu, prims, p_reuse, SimulatorConfig(supply_mode="coupled", include_subterranean_works=True)
+    )
+    assert r0.engine2_report is not None and r1.engine2_report is not None
+    assert r1.engine2_report.copper_abrasion_loss_tonnes < r0.engine2_report.copper_abrasion_loss_tonnes
+
+    # 8. 2-shift dewatering workers equal 1-shift dewatering workers (no 2x shift double-count!)
+    a3_2s = a3.model_copy(
+        update={"disputed_assumptions": a3.disputed_assumptions.model_copy(update={"shifts_per_day": 2})}
+    )
+    r_f1 = evaluate_plan(
+        khufu,
+        prims,
+        a3,
+        SimulatorConfig(
+            supply_mode="coupled", include_subterranean_works=True, subterranean_depth_override_m=45.0
+        ),
+    )
+    r_f2 = evaluate_plan(
+        khufu,
+        prims,
+        a3_2s,
+        SimulatorConfig(
+            supply_mode="coupled", include_subterranean_works=True, subterranean_depth_override_m=45.0
+        ),
+    )
+    assert r_f1.subterranean_audit is not None and r_f2.subterranean_audit is not None
+    assert r_f1.subterranean_audit.dewatering_workers == r_f2.subterranean_audit.dewatering_workers

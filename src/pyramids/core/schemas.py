@@ -458,6 +458,25 @@ class SurveyingAndFinishing(BaseModel):
     ] = "casing_first_rough_boss_top_down_dress"
 
 
+class SubterraneanPlan(BaseModel):
+    """Optional plan-level underground engineering strategy evaluated when Gate G8 is toggled ON."""
+
+    model_config = ConfigDict(frozen=True)
+
+    excavation_method: Literal["blind_tunnel", "cut_and_cover_trench", "fire_setting_spalling"] = (
+        "blind_tunnel"
+    )
+    ventilation_strategy: Literal["natural_draft", "forced_bellows_duct", "return_vent_shafts"] = (
+        "natural_draft"
+    )
+    extra_vent_shafts: int = Field(default=0, ge=0, le=32)
+    drifts_per_shaft: int = Field(default=1, ge=1, le=3)
+    dewatering_method: Literal["none", "bucket_brigade", "rope_hoist_water_bags", "shaduf_staged_lift"] = (
+        "bucket_brigade"
+    )
+    reuse_leveling_spoil_fraction: float = Field(default=0.0, ge=0.0, le=0.45)
+
+
 class ConstructionPlan(BaseModel):
     """Declarative candidate engineering design evaluated by Engine 1 & Engine 2."""
 
@@ -473,6 +492,7 @@ class ConstructionPlan(BaseModel):
     lifting_phases: list[LiftingPhase] = Field(min_length=1)
     megalith_plan: MegalithPlan = Field(default_factory=MegalithPlan)
     surveying_and_finishing: SurveyingAndFinishing = Field(default_factory=SurveyingAndFinishing)
+    subterranean_plan: SubterraneanPlan = Field(default_factory=SubterraneanPlan)
 
     def get_novel_assumption(self, ref_id: str) -> NovelAssumption:
         for na in self.novel_assumptions:
@@ -505,19 +525,34 @@ class SimulatorConfig(BaseModel):
     seed: int = 42
     include_subterranean_works: bool = False
     subterranean_volume_scale: float = Field(default=1.0, gt=0.1, le=20.0)
+    subterranean_depth_override_m: float | None = Field(default=None, gt=2.0, le=150.0)
 
 
 class SubterraneanAudit(BaseModel):
-    """Optional Gate G8 audit of subterranean rock-cutting, ventilation, leveling & crown-pillar stability."""
+    """Optional Gate G8 v3.0 audit: O2/CO2 gas limits, karst dewatering, roof delamination, muck hoisting & G7 coupling."""
 
     model_config = ConfigDict(frozen=True)
 
+    excavation_method: str
+    ventilation_strategy: str
     tunnel_volume_m3: float
     cavern_volume_m3: float
+    vent_shaft_volume_m3: float
     perimeter_leveling_volume_m3: float
+    reused_leveling_spoil_m3: float
     total_subterranean_excavation_m3: float
     volume_scale_applied: float
+    effective_depth_m: float
+    cavern_floor_asl_m: float
+    flood_water_table_asl_m: float
+    karst_seepage_m3_per_day: float
+    dewatering_workers: int
+    effective_blind_heading_m: float
+    o2_lamp_endurance_hours: float
     ventilation_efficiency: float
+    muck_lift_energy_mj: float
+    dewatering_lift_energy_mj: float
+    subterranean_timber_m3: float
     tunnel_excavation_years: float
     cavern_excavation_years: float
     leveling_prep_years: float
@@ -525,8 +560,11 @@ class SubterraneanAudit(BaseModel):
     critical_path_delay_years: float
     crown_overburden_mpa: float
     crown_pillar_fos: float
+    roof_delamination_mpa: float
+    roof_delamination_fos: float
     subterranean_copper_tonnes: float
-    subterranean_lamp_fuel_kt: float
+    subterranean_lamp_oil_wood_eq_kt: float
+    subterranean_fire_fuel_kt: float
     peak_underground_workers: int
     governing_underground_constraint: str
 

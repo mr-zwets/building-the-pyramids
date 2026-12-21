@@ -111,6 +111,30 @@ def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
             "Mechanized/hardened-alloy tooling sits in tension with Giza's Bronze-Age copper-slag & dolerite workshop assemblage"
         )
 
+    # v3.1 Round 5 Peer Review: classify SubterraneanPlan concordance honestly (no silent New Kingdom anachronisms!)
+    sp = plan.subterranean_plan
+    if sp.dewatering_method == "shaduf_staged_lift" and da.epoch_bce > 1600:
+        tensions.append(
+            "Counterweighted shaduf dewatering is unattested in Old Kingdom Egypt (first appears ~1500 BCE New Kingdom)"
+        )
+    if sp.ventilation_strategy == "forced_bellows_duct" and da.epoch_bce > 1600:
+        tensions.append(
+            "Leather bellows ventilation ducts are unattested in Old Kingdom Egypt (Old Kingdom used reed blowpipes)"
+        )
+    if sp.excavation_method == "fire_setting_spalling":
+        tensions.append(
+            "Fire-setting in sedimentary limestone calcines CaCO3 -> CaO + CO2 (attested only in hard igneous/quartz rock)"
+        )
+    if sp.ventilation_strategy == "return_vent_shafts" and sp.extra_vent_shafts > 0:
+        if sp.extra_vent_shafts > 2:
+            tensions.append(
+                f"{sp.extra_vent_shafts} extra unmapped bedrock ventilation shafts lack T1 archaeological traces"
+            )
+        else:
+            novel.append(
+                f"Temporary backfilled subterranean return ventilation shaft(s) ({sp.extra_vent_shafts})"
+            )
+
     for na in plan.novel_assumptions:
         novel.append(f"NovelAssumption '{na.id}': {na.summary}")
         traces.extend(na.predicted_traces)
@@ -200,6 +224,19 @@ def _check_worldview_compliance(
     ):
         return "WORLDVIEW_FAIL"
 
+    # v3.1 Round 5 Peer Review: enforce Old Kingdom discipline on SubterraneanPlan under strict worldviews!
+    sp = plan.subterranean_plan
+    strict_old_kingdom = (
+        "unpreserved_bronze_age_wood_rope" not in allowed and "hardened_alloy_mechanical" not in allowed
+    )
+    if strict_old_kingdom:
+        if sp.dewatering_method == "shaduf_staged_lift":
+            return "WORLDVIEW_FAIL"
+        if sp.ventilation_strategy in ("forced_bellows_duct", "return_vent_shafts"):
+            return "WORLDVIEW_FAIL"
+        if sp.extra_vent_shafts > 0 or sp.excavation_method == "fire_setting_spalling":
+            return "WORLDVIEW_FAIL"
+
     return "PASS"
 
 
@@ -257,6 +294,8 @@ def evaluate_plan(
     quarry_years_for_stoch = 0.0
     barge_years_for_stoch = 0.0
 
+    # Evaluate Engine 2 (first pass) & optional Gate G8 (then couple G8 consumables/crew into G7 in v3.0!)
+    sub_audit = None
     if cfg.supply_mode == "coupled":
         engine2_rep, gate_g7 = evaluate_engine2_supply(
             site,
@@ -274,6 +313,59 @@ def evaluate_plan(
             corner=cfg.primitive_corner,
             bedrock_corner=cfg.bedrock_corner,
         )
+        effective_bulk_years = max(
+            m.bulk_stacking_years,
+            engine2_rep.quarry_constrained_years,
+            engine2_rep.tura_barge_years,
+        )
+        effective_total_years = (
+            effective_bulk_years
+            + m.granite_campaign_years
+            + engine2_rep.granite_stall_years
+            + 0.65 * m.temp_works_and_finishing_years
+            + m.transition_years
+        )
+        if cfg.include_subterranean_works:
+            sub_res = evaluate_subterranean_works(
+                site,
+                primitives,
+                plan,
+                above_ground_bulk_years=effective_bulk_years,
+                above_ground_total_years=effective_total_years,
+                corner=cfg.primitive_corner,
+                bedrock_corner=cfg.bedrock_corner,
+                volume_scale=cfg.subterranean_volume_scale,
+                depth_override_m=cfg.subterranean_depth_override_m,
+                check_total_schedule_in_g8=False,  # Pass-2 G7 enforces unified total coupled schedule!
+            )
+            if sub_res is not None:
+                sub_audit, gate_g8 = sub_res
+                gates_out["G8"] = gate_g8
+                # Two-way v3.1 coupling: Pass-2 G7 receives subterranean copper, fuel, crew, timber, reused stone & delay!
+                engine2_rep, gate_g7 = evaluate_engine2_supply(
+                    site,
+                    primitives,
+                    plan,
+                    engine1_bulk_years=m.bulk_stacking_years,
+                    engine1_granite_years=m.granite_campaign_years,
+                    engine1_temp_finish_years=m.temp_works_and_finishing_years,
+                    engine1_transition_years=m.transition_years,
+                    engine1_total_temp_fill_m3=m.total_temp_fill_m3,
+                    engine1_ramp_masonry_volume_m3=m.ramp_masonry_volume_m3,
+                    engine1_ramp_surface_area_m2=m.ramp_surface_area_m2,
+                    engine1_rope_work_km_blocks=m.rope_work_km_blocks,
+                    engine1_peak_stack_workers=m.peak_total_stacking_workers,
+                    corner=cfg.primitive_corner,
+                    bedrock_corner=cfg.bedrock_corner,
+                    extra_copper_tonnes=sub_audit.subterranean_copper_tonnes,
+                    extra_biomass_fuel_kt=(
+                        sub_audit.subterranean_lamp_oil_wood_eq_kt + sub_audit.subterranean_fire_fuel_kt
+                    ),
+                    extra_direct_workers=sub_audit.peak_underground_workers,
+                    reused_leveling_stone_m3=sub_audit.reused_leveling_spoil_m3,
+                    extra_schedule_delay_years=sub_audit.critical_path_delay_years,
+                    extra_timber_m3=sub_audit.subterranean_timber_m3,
+                )
         gates_out["G7"] = gate_g7
         quarry_years_for_stoch = engine2_rep.quarry_constrained_years
         barge_years_for_stoch = engine2_rep.tura_barge_years
@@ -282,17 +374,15 @@ def evaluate_plan(
             engine2_rep.quarry_constrained_years,
             engine2_rep.tura_barge_years,
         )
-        # Consistent unbundled transition_years across Engine 1 & Engine 2!
         effective_total_years = (
             effective_bulk_years
             + m.granite_campaign_years
             + engine2_rep.granite_stall_years
             + 0.65 * m.temp_works_and_finishing_years
             + m.transition_years
+            + (sub_audit.critical_path_delay_years if sub_audit else 0.0)
         )
-
-    sub_audit = None
-    if cfg.include_subterranean_works:
+    elif cfg.include_subterranean_works:
         sub_res = evaluate_subterranean_works(
             site,
             primitives,
@@ -302,6 +392,7 @@ def evaluate_plan(
             corner=cfg.primitive_corner,
             bedrock_corner=cfg.bedrock_corner,
             volume_scale=cfg.subterranean_volume_scale,
+            depth_override_m=cfg.subterranean_depth_override_m,
         )
         if sub_res is not None:
             sub_audit, gate_g8 = sub_res
@@ -361,7 +452,15 @@ def evaluate_plan(
         peak_deck_workers=m.peak_deck_workers,
         peak_total_stacking_workers=m.peak_total_stacking_workers,
         total_temp_fill_m3=round(m.total_temp_fill_m3, 1),
-        embodied_mechanical_energy_tj=round(m.embodied_mechanical_energy_tj, 2),
+        embodied_mechanical_energy_tj=round(
+            m.embodied_mechanical_energy_tj
+            + (
+                (sub_audit.muck_lift_energy_mj + sub_audit.dewatering_lift_energy_mj) / 1e6
+                if sub_audit is not None
+                else 0.0
+            ),
+            2,
+        ),
         gravity_floor_monument_tj=round(grav.e_monument_above_base_tj, 2),
         bottleneck_summary=bottlenecks_out,
         concordance=_classify_concordance(plan),

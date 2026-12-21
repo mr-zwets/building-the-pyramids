@@ -226,6 +226,7 @@ subterranean_works:
     source_id: "petrie_1883_dormion_2004"
     tier: "T1"
     lock_status: "BOUNDED_ESTIMATE"
+    adverse_direction: "high"
     notes: "Rock-cut Descending Passage (~67 m in bedrock) + 16 m S dead-end + ~58 m Well Shaft; high bound brackets unmapped fissures/extensions."
   tunnel_cross_section_m2: 1.26
   parallel_access_headings: 1
@@ -237,6 +238,7 @@ subterranean_works:
     source_id: "petrie_1883_lehner_1997"
     tier: "T1"
     lock_status: "BOUNDED_ESTIMATE"
+    adverse_direction: "high"
     notes: "Unfinished Subterranean Chamber (~14.0 x 8.3 x 3.5 m) + pit shaft; high bound allows for disputed/unmapped lower karst cavities."
   perimeter_leveling_volume_m3:
     low: 12000.0
@@ -246,6 +248,7 @@ subterranean_works:
     source_id: "dash_2015_lehner_1997"
     tier: "T1"
     lock_status: "BOUNDED_ESTIMATE"
+    adverse_direction: "high"
     notes: "Trimming uneven Mokattam perimeter terrace to 2.1 cm flatness around the 8-12 m central bedrock knoll."
   max_cavern_span_m: 8.3
   crown_pillar_depth_m: 30.0

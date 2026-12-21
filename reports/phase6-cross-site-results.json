@@ -5,7 +5,7 @@
     "height_m": 62.5,
     "gross_volume_m3": 274563.5,
     "lifted_mass_mt": 0.57,
-    "gravity_floor_tj": 0.141,
+    "gravity_floor_tj": 0.144,
     "max_megalith_t": 0.0,
     "archetypes": {
       "A_attested_ramp": {

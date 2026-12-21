@@ -8,8 +8,10 @@ The repository houses both the full engineering specification (`docs/`) and a de
 3.12 simulation and multi-agent benchmark suite (`src/pyramids/`, `evidence/`, `worldviews/`,
 `plans/`, `reports/`): closed-form bounds, Engine 1 ("Just Stack the Blocks", Gates `G1–G6`),
 2D `SimPy`/`shapely` Micro-DES spot-checker with 100-seed Monte Carlo shocks, Engine 2 coupled
-upstream supply (`G7`), 2,000-point Pareto sweeps with shadow prices, and the Dual-Mode Pharaoh
-Agent Benchmark with Monotonic Tightening Ratchet.
+upstream supply (`G7`), **optional toggleable Gate `G8` Subterranean Hard-Realism** (confined-face
+tunneling, O₂/CO₂ oil-lamp extinction, karst aquifer dewatering, Hoek-Brown crown-pillar + voussoir
+roof-delamination rock mechanics, and two-way `G8 ↔ G7` coupling), 2,000-point Pareto sweeps with
+shadow prices, and the Dual-Mode Pharaoh Agent Benchmark with Monotonic Tightening Ratchet.
 
 ## Overview
 
@@ -48,6 +50,15 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
   and novel agent designs) head-to-head on six fail-fast physics gates plus a 2D discrete-event
   congestion spot-checker. Then bolt on **Engine 2** (quarries, seasonal Nile barges, tool wear,
   mortar fuel, human/animal logistics) across a clean staging-buffer boundary.
+- **Optional Subterranean Engineering Toggle (`Gate G8`, Simulator v3.1).** Because underground
+  extent is partially unmapped and researchers disagree on whether subterranean works belong in the
+  same build scope, Gate `G8` defaults to OFF (`include_subterranean_works=False`) and toggles ON
+  via `--subterranean` (with `--subterranean-scale` and `--subterranean-depth` stress overrides).
+  When enabled, it models confined-face rock-cutting, downward O₂/CO₂ oil-lamp extinction, karst
+  water-table flooding, Hoek-Brown sidewall + voussoir bedded-roof delamination, Old Kingdom
+  underground method discipline (blind tunneling, open cut-and-cover trenching, rope-hoisted water
+  bags), and two-way `G8 ↔ G7` resource & schedule coupling across Khufu, Djoser (`5.7 km`
+  labyrinth), Khafre, and Menkaure.
 - **One site first, extensible by design.** Khufu's Great Pyramid at Giza is Site #1 because it is
   the best-measured and most tightly constrained monument of antiquity. Site data stays cleanly
   isolated from the physics engine so other Egyptian pyramids (Djoser, Meidum, Bent, Red, Khafre,
@@ -58,7 +69,7 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
 
 | Document | Covers |
 |---|---|
-| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship Simulator v2.9 (`3/3 STEADY_STATE_CERTIFIED` + optional Gate `G8` subterranean toggle + Wildcards Waves 1–3) findings, 7 experiments (11 monuments, 22 Khufu variants), 7 caveats, and the full convergence log |
+| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship Simulator v3.1 (`3/3 STEADY_STATE_CERTIFIED` + Round-5 peer-reviewed optional Gate `G8` subterranean Hard-Realism + Wildcards Waves 1–3) findings, 7 experiments (11 monuments, 22 Khufu variants), 7 caveats, and the full convergence log |
 | [docs/methodology.md](docs/methodology.md) | **how we built and audited this**: the 5-stage Adversarial Co-Evolution Loop (Dual-Mode Optimization → Whistleblower Self-Audit → 3-Lens Peer Review → Patch/Freeze → Targeted Wildcard Boundary-Probing) |
 | [docs/findings.md](docs/findings.md) | detailed simulator findings across Phases 0–6, Hard Realism stress tests, and Simulator v2 red-team audit |
 | [reports/README.md](reports/README.md) | index of reproducible JSON and Markdown reports (Phase 4–6 benchmarks, Pharaoh Agent leaderboards, counterfactual experiments) |
@@ -104,6 +115,7 @@ uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybri
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
 uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled --micro-des --shocks 100 --shadow-prices
 uv run pyramids eval plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml --coupled --subterranean --subterranean-scale 1.0
+uv run pyramids eval plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml --coupled --subterranean --subterranean-depth 45.0  # karst aquifer flooding test!
 ```
 
 ## Status
@@ -113,9 +125,9 @@ uv run pyramids eval plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml --co
   Djoser, Meidum, Bent, Red, Khafre, Menkaure, Khafre/Menkaure Mortuary Temples, Baalbek, Puma
   Punku, Sacsayhuamán; `evidence/primitives.yaml` with adverse T3 polarity; `docs/evidence-origins.md`
   including 2024–2026 primary-source updates).
-- **Simulation Phases 0–6 + Simulator v2.9 (`3/3 STEADY_STATE_CERTIFIED` + Optional Gate `G8` Subterranean Toggle + Targeted Wildcard Waves 1–3):** Complete and verified
-  (`ruff`, strict `mypy` across 24 source files, `pytest` 33/33 passing in `~4.6 s`):
-  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.9 findings — **5 surviving arid Bronze-Age Khufu families** [3 classic + AI Family #4 + Herodotus Family #5], separated from **extreme/specialized builds** [`4,428`-worker minimalist, `13.1 yr` 1-bench speedrun, `0 m³`-masonry Stealth Champion, zero-ramp wind-treadwheel, `G1–G8` subterranean] and **boundary probes / fringe rescues** [Khafre `400 t` capstans, Baalbek `1,650 t` Roman wall, water-lock, cast geopolymer, arid oxen])
+- **Simulation Phases 0–6 + Simulator v3.1 (`3/3 STEADY_STATE_CERTIFIED` + Round-5 Peer-Reviewed Gate `G8` Subterranean Hard-Realism + Targeted Wildcard Waves 1–3):** Complete and verified
+  (`ruff`, strict `mypy` across 24 source files, `pytest` 34/34 passing in `~4.5 s`):
+  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v3.1 findings — **5 surviving arid Bronze-Age Khufu families** [3 classic + AI Family #4 + Herodotus Family #5], separated from **extreme/specialized builds** [`4,428`-worker minimalist, `13.1 yr` 1-bench speedrun, `0 m³`-masonry Stealth Champion, zero-ramp wind-treadwheel, `G1–G8` subterranean] and **boundary probes / fringe rescues** [Khafre `400 t` capstans, Baalbek `1,650 t` Roman wall, water-lock, cast geopolymer, arid oxen, `45 m` Giza karst flooding])
   - [docs/methodology.md](docs/methodology.md) (the 5-stage Adversarial Co-Evolution Loop & Two-Sided Agent Feedback Protocol)
   - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
   - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)

@@ -1,12 +1,13 @@
-# Key Engineering Insights & Methodological Caveats (Simulator v2.9)
+# Key Engineering Insights & Methodological Caveats (Simulator v3.1)
 
-This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.9**
-(**3/3 Unanimous `STEADY_STATE_CERTIFIED (0 P0s)`** across our independent Physics, Egyptology, and
-Technical peer-review panel, plus **Optional Toggleable Gate `G8` Subterranean Engineering** and
-**Targeted Wildcard Waves 1–3** two-sided whistleblower & modeling-dissent hardening): Engine 1
-`G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled upstream supply `G7` + optional `G8` +
+This document summarizes the sharpest, reproducible quantitative findings from **Simulator v3.1**
+(**3/3 Unanimous `STEADY_STATE_CERTIFIED (0 P0s)`** on `G1–G7` + **Round 5 3-Lens Peer-Reviewed
+Optional Gate `G8` Subterranean Hard-Realism** + **Targeted Wildcard Waves 1–3** two-sided
+whistleblower & modeling-dissent hardening): Engine 1 `G1–G6` + 2D `SimPy`/`shapely` Micro-DES +
+Engine 2 coupled upstream supply `G7` + optional `G8` (O₂/CO₂ lamp extinction, karst aquifer
+flooding, Hoek-Brown sidewall + voussoir roof delamination, two-way `G8 ↔ G7` coupling) +
 11-monument cross-site validation + **7 counterfactual & Monte Carlo experiments**, followed by
-explicit methodological caveats and our **convergence log (`v2 → v2.9`)**.
+explicit methodological caveats and our **convergence log (`v2 → v3.1`)**.
 See [docs/methodology.md](methodology.md) for the full **5-Stage Adversarial Co-Evolution Loop**.
 
 All numbers below are deterministically reproducible in `< 5 s` via:
@@ -423,3 +424,19 @@ cycles**, culminating in a **unanimous 3/3 `STEADY_STATE_CERTIFIED (0 P0s)`** ve
   face-area tunnel cutter scaling, North-face-aware Course-19 seal friction, non-counterweight
   treadwheel `capstan_winch` efficiency & ballast exemption, volume-scaled apex cribbing, and signed
   `epoch_bce >= -2000` for 1st-century CE classical monuments).
+- **Round 5 3-Lens Peer Review & Gate `G8` Hard-Realism Upgrade (`v2.9 → v3.1`):** Upgraded Gate `G8`
+  with full downward `O₂/CO₂` oil-lamp extinction physics, crawlspace muck-traffic + vertical
+  hoisting energy, Nile karst water-table flooding (`--subterranean-depth`), voussoir bedded-roof
+  delamination, plan-level `SubterraneanPlan` strategies (`blind_tunnel`, `cut_and_cover_trench`,
+  `rope_hoist_water_bags`, `return_vent_shafts`, `reuse_leveling_spoil_fraction <= 0.45`), and full
+  two-way `G8 ↔ G7` resource/schedule/energy coupling. Round 5 Peer Review (Egyptology, Physics, HN)
+  caught and closed **9 additional P0/P1 issues**: corrected peak *Akhet* flood rise above the
+  alluvial floodplain (`+1.8 m` arid / `+4.5 m` wet) & Saqqara terrace elevation (`59 m` ASL,
+  keeping Djoser's bone-dry `28 m` shaft dry while still flooding `45 m` deep Giza shafts); added
+  voussoir clamping + Member II `2.0 m` bed thickness so Khufu's standing `8.3 m` Subterranean
+  Chamber passes pessimistic T3; gated New Kingdom `shaduf_staged_lift`, `forced_bellows_duct`,
+  limestone `fire_setting_spalling` (`CaCO₃ → CaO + CO₂`), and `32`-shaft spam in strict `W1a` /
+  concordance / `40 m` shaft-spacing checks; removed `has_hardened_tech` magic O₂ bypass; fixed
+  `2×` shift dewatering double-count & depth-derated shaft hoisting; unified Pass-2 `G7` schedule,
+  copper, timber, and embodied energy; and tagged `adverse_direction: high` on all 4 subterranean
+  site dossiers.
