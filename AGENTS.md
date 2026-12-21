@@ -99,6 +99,12 @@ uv run pyramids eval <plan.yaml> --coupled --micro-des --shocks 100 --shadow-pri
   cubits ≈ `0.5236 m`, palms, fingers) appear only as secondary annotations.
 - **Deterministic verification.** In Phases 0–5, every physics gate, 2D micro-DES check, and
   conservation ledger runs in pure, deterministic code. An AI agent never grades its own physics.
+- **Mandatory loophole disclosure (Pharaoh Agents as Red-Teamers).** Optimizing agents naturally
+  probe the boundary of every equation in `gates.py`, `supply.py`, and `closed_form.py`. Every
+  Pharaoh Agent submission MUST include a **Simulator Audit & Loophole Disclosure** in `trace.md`
+  flagging any step-function thresholds, uncharged consumables/geometry, under-modeled congestion,
+  or unrealistic shortcuts it noticed or avoided — even if exploiting them would have improved its
+  own score.
 - **Blind-first protocol for discovery runs.** When running blind-constraint discovery agents, strip
   historical theory names from the prompt so we can see what designs emerge purely from geometry and
   mechanics (and compare them against named theories afterward).

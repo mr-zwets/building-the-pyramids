@@ -235,10 +235,16 @@ concordance:
    raising friction, removing novel tech) for up to **10 adaptation calls per step** to trace the
    plan's **Minimal Necessary Assumptions Frontier**.
 
-### Archival Rule
+### Archival Rule & Mandatory Loophole Disclosure
 Every completed agent run (whether it passes or hits an instructive physics wall) is archived under
 `plans/agent-runs/<date>-<mode>-<model>-<slug>/` containing:
 - `plan.yaml` (final submitted plan),
 - `report.yaml` (deterministic `FeasibilityReport`), and
-- `trace.md` (brief log of which gate failures drove each design pivot and what `NovelAssumption`
-  ideas succeeded or failed).
+- `trace.md` containing:
+  1. A brief log of which gate failures drove each design pivot and what `NovelAssumption` ideas
+     succeeded or failed.
+  2. **Mandatory `## Simulator Audit & Loophole Disclosure` section:** Because optimizing Pharaoh
+     Agents read the physics engine closely to find margins, every agent MUST explicitly flag any
+     simulator loopholes, step-function thresholds, uncharged geometry/consumables, or under-modeled
+     physical bottlenecks it encountered or could have exploited — citing exact file paths and line
+     numbers so maintainers can harden the engine before the next benchmark round.
