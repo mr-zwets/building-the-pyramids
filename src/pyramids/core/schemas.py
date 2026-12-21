@@ -429,8 +429,47 @@ class SimulatorConfig(BaseModel):
     supply_mode: Literal["infinite_base", "coupled"] = "infinite_base"
     primitive_corner: Literal["low", "central", "high"] = "central"
     bedrock_corner: Literal["low", "central", "high"] = "central"
+    run_micro_des: bool = False
+    micro_des_courses: list[int] = Field(default=[1, 50, 75, 130, 195])
     stochastic_runs: int = Field(default=0, ge=0)
     seed: int = 42
+
+
+class CourseDesDetail(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    course: int
+    elevation_m: float
+    edge_type: str
+    blocks_placed_2d: int
+    queue_utilization: float
+    mean_wait_to_service_ratio: float
+    corner_clearance_m: float
+    deadlocked: bool
+
+
+class MicroDesAudit(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    courses_checked: list[int]
+    deadlocks_detected: int
+    max_queue_utilization: float
+    worst_course: int
+    mean_wait_to_service_ratio: float
+    congestion_penalty_applied: float
+    min_corner_clearance_m: float
+    course_details: list[CourseDesDetail]
+
+
+class StochasticSummary(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    runs: int
+    seed: int
+    p50_years: float
+    p90_years: float
+    p99_years: float
+    on_time_probability: float
 
 
 class GateResult(BaseModel):
@@ -478,3 +517,5 @@ class FeasibilityReport(BaseModel):
     gravity_floor_monument_tj: float
     bottleneck_summary: list[str]
     concordance: ConcordanceReport
+    micro_des_audit: MicroDesAudit | None = None
+    stochastic_summary: StochasticSummary | None = None

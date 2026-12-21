@@ -895,10 +895,13 @@ def evaluate_engine1_gates(
             # Lock fill + float + unload + drain (~900 s per lock cycle)
             headway_s = 900.0
         elif phase.edge_type == EdgeType.LEVER_TIER:
-            # Parallel perimeter lanes: perimeter shrinks with height!
-            perim_slots = max(1, int((4.0 * c.side_length_m) / 10.0))
-            lanes = min(perim_slots, lanes * 6)
-            headway_s = 600.0
+            # Experimental archaeology (Isler/NOVA/Crozat): ~30 min (1800 s) per course lift,
+            # ~14 workers/tier station (lifting + lateral sliding + crib shifting), ~16 m perimeter slot
+            perim_slots = max(1, int((4.0 * c.side_length_m) / 16.0))
+            avail_stack_workers_tmp = int(plan.disputed_assumptions.peak_workforce * 0.55)
+            max_staffed_lanes = max(1, avail_stack_workers_tmp // max(1, c.course * 14))
+            lanes = min(perim_slots, max_staffed_lanes)
+            headway_s = 1800.0
         else:  # ROLLING_CRADLE
             headway_s = 260.0
 

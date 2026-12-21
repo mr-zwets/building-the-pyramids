@@ -9,6 +9,8 @@ dependencies = [
     "pydantic>=2.10",
     "pyyaml>=6.0",
     "scipy>=1.14",
+    "shapely>=2.0",
+    "simpy>=4.1",
 ]
 
 [dependency-groups]
@@ -48,3 +50,7 @@ strict = true
 warn_unused_configs = true
 mypy_path = "src"
 packages = ["pyramids"]
+
+[[tool.mypy.overrides]]
+module = ["shapely", "shapely.*", "simpy", "simpy.*"]
+ignore_missing_imports = true

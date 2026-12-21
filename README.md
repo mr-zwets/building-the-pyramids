@@ -84,19 +84,21 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
 
 ```bash
 uv sync
-uv run pytest                  # unit, invariant, and Engine 1 gate tests
+uv run pytest                  # unit, invariant, Engine 1 & Phase 2 Micro-DES tests
 uv run pyramids bounds         # Phase 0 closed-form physical bounds
 uv run pyramids benchmark      # Engine 1 ('Just Stack the Blocks') 10-plan benchmark
+uv run pyramids audit          # Phase 2 2D SimPy/shapely Micro-DES + 100-seed Monte Carlo P50/P90
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
-uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml
+uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --micro-des --shocks 100
 ```
 
 ## Status
 
 - **Spec Phase:** Complete (11 pure-markdown specification docs).
 - **Evidence Track E1 + E3 core:** Complete (`evidence/sites/giza-khufu/`, `evidence/primitives.yaml`,
-  `docs/evidence-origins.md`).
-- **Simulation Phase 0 & Phase 1 (Engine 1 MVP):** Complete and verified (`ruff`, strict `mypy`,
-  `pytest`, 10-plan comparative benchmark logged in [docs/findings.md](docs/findings.md)).
-- **Next up:** Phase 2 (2D `SimPy` + `shapely` Micro-DES spot-checker & Monte Carlo P50/P90 shocks)
-  and Phase 3 (Engine 2 coupled quarry, seasonal Nile, consumables & fauna supply network).
+  `docs/evidence-origins.md` including 2024–2026 ScanPyramids/Sahure/Ahramat updates).
+- **Simulation Phase 0, Phase 1 (Engine 1 MVP) & Phase 2 (2D Micro-DES + Monte Carlo Shocks):**
+  Complete and verified (`ruff`, strict `mypy`, `pytest` 8/8 passing; full 10-plan audit runs in
+  `0.48 s`, findings logged in [docs/findings.md](docs/findings.md)).
+- **Next up:** Phase 3 (Engine 2 coupled quarry, seasonal Nile, `labor_regime`, consumables &
+  365-day fauna supply network) and Phase 4 (shadow-price API & full baseline sweeps).

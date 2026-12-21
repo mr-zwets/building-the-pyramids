@@ -49,3 +49,15 @@ any values still pending direct PDF table extraction.
   Aswan red granite density `[2630, 2650, 2670] kg/m³`, flexural MOR `[10, 15.5, 25] MPa`.
 - **Stoneworking (`Stocks 2003`, Table 4.3):** Aswan granite quartz-sand sawing `[3, 9, 18] cm³/hr`,
   copper-to-granite mass wear `1:0.9` to `1:1.8` (`[1.47, 2.20, 2.94] g Cu / cm³ granite`).
+
+## 4. Recent 2024–2026 NDT, Excavation & Retraction Anchors (Cross-Checked with Grokipedia)
+
+| Record | Tier / Status | Primary Citation | Relevance to E1–E5 & Theory Catalog |
+|---|---|---|---|
+| **Khufu North Face Corridor (SP-NFC) multi-modal fusion** | `T1` / `LOCKED` | Schumacher, Pugacheva, Allam et al. (March 2025, *Scientific Reports* 15:9275) | Independently confirms ~9 × 2 m gabled corridor via DWT fusion of 2D GPR, UST & 3D ERT |
+| **Khufu Big Void ongoing acoustic/ultrasonic imaging** | `T1` / `ONGOING` | Cairo Univ. + TU Munich / ScanPyramids (2025–2026) | Active non-destructive test to pin down Big Void boundaries/inclination (decisive for Scheuring/Houdin counterweight models) |
+| **Menkaure Eastern Facade Voids (A1 & A2)** | `T1` / `LOCKED` | Helal, Pugacheva, Schumacher, Grosse et al. (2025, *NDT & E International* 155:103331) | Two air-filled voids (`A1: ~1.5 × 1.0 m @ 1.35 m`, `A2: ~0.9 × 0.7 m @ 1.13 m`) behind Menkaure's eastern granite patch (E5 site dossier) |
+| **Giza Western Cemetery L-shaped subsurface anomaly** | `T1` / `LOCKED` | Sato et al. (May 2024, *Archaeological Prospection*) | ~10 m sand-backfilled L-shaped structure (~2 m deep) over a ~10 × 10 m deep high-resistivity anomaly |
+| **Ahramat 64 km extinct Nile branch** | `T1` / `LOCKED` | Ghoneim et al. (May 2024, *Commun. Earth Environ.*) | Physically maps the 64 km defunct western Nile branch serving 31 pyramids from Lisht to Giza |
+| **Pyramid of Sahure (Abusir) 8 magazines & true burial chamber** | `T1` / `LOCKED` | Khaled et al. (2023–2026, Univ. Würzburg / SCA, *JEA*) | 8 newly mapped storage magazines + true 8.85 × 3.65 m (~32 m²) burial chamber with 4 intact gabled beams & basalt sarcophagus fragments (E5) |
+| **Khafre SAR "deep megastructures" (Biondi & Malanga)** | `T4` / **RETRACTED** | MDPI *Remote Sensing* formal retraction (Aug 10, 2026) of 2022 foundational paper | Explicitly excluded from `T1` evidence due to serious methodological & statistical flaws; X-band SAR cannot penetrate hundreds of meters of solid limestone |

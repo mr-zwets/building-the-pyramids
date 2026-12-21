@@ -20,6 +20,8 @@ from pyramids.core.schemas import (
     WorldviewPreset,
 )
 from pyramids.engine1.gates import evaluate_engine1_gates
+from pyramids.micro_des.spot_checker import run_micro_des_audit
+from pyramids.micro_des.stochastic import run_stochastic_shocks
 
 
 def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
@@ -160,8 +162,41 @@ def evaluate_plan(
         disposed_kg=m.disposed_temp_fill_m3 * rho_fill,
     )
 
-    # Tier-1 Universal Physics Verdict (G1-G5 hard fails, plus G6 timeline check)
+    # Optional Phase 2: 2D SimPy + shapely Micro-DES bottleneck spot-checker
+    micro_audit = (
+        run_micro_des_audit(
+            site,
+            primitives,
+            plan,
+            courses=cfg.micro_des_courses,
+            seed=cfg.seed,
+        )
+        if cfg.run_micro_des
+        else None
+    )
+    congestion_pen = micro_audit.congestion_penalty_applied if micro_audit else 1.0
+
+    # Optional Phase 2: Seeded Monte Carlo operational shock engine (P50/P90/P99)
+    stoch_summary = (
+        run_stochastic_shocks(
+            site,
+            primitives,
+            plan,
+            base_bulk_years=m.bulk_stacking_years,
+            base_granite_years=m.granite_campaign_years,
+            base_temp_finish_years=m.temp_works_and_finishing_years,
+            congestion_penalty=congestion_pen,
+            n_runs=cfg.stochastic_runs,
+            seed=cfg.seed,
+        )
+        if cfg.stochastic_runs > 0
+        else None
+    )
+
+    # Tier-1 Universal Physics Verdict (G1-G6 hard fails + Micro-DES 2D deadlocks)
     any_hard_fail = any(g.status == GateStatus.HARD_FAIL for g in m.gates.values())
+    if micro_audit and micro_audit.deadlocks_detected > 0:
+        any_hard_fail = True
     physics_verdict: Literal["PASS", "HARD_FAIL"] = "HARD_FAIL" if any_hard_fail else "PASS"
     wv_verdict = _check_worldview_compliance(plan, worldview)
 
@@ -184,4 +219,6 @@ def evaluate_plan(
         gravity_floor_monument_tj=round(grav.e_monument_above_base_tj, 2),
         bottleneck_summary=m.bottleneck_summary,
         concordance=_classify_concordance(plan),
+        micro_des_audit=micro_audit,
+        stochastic_summary=stoch_summary,
     )

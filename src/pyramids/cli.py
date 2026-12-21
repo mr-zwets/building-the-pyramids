@@ -68,14 +68,48 @@ def cmd_bounds() -> None:
         )
 
 
-def cmd_benchmark() -> None:
+def cmd_benchmark(run_micro_des: bool = False, shocks: int = 0) -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
-    cfg = SimulatorConfig(supply_mode="infinite_base")
+    cfg = SimulatorConfig(
+        supply_mode="infinite_base",
+        run_micro_des=run_micro_des,
+        stochastic_runs=shocks,
+    )
     baseline_dir = repo_root() / "plans" / "baselines"
     plans = sorted(baseline_dir.glob("*.yaml"))
     if not plans:
         print("No baseline plans found in plans/baselines/")
+        return
+
+    if run_micro_des or shocks > 0:
+        header = (
+            f"{'Plan ID':30s} | {'Phys':9s} | {'Base':5s} | {'P50':5s} {'P90':5s} | "
+            f"{'OnTime':6s} | {'DESPen':6s} | {'Dead':4s} | {'Clr(m)':6s} | {'Concordance':16s}"
+        )
+        print(f"=== Engine 1 + Phase 2 Audit (Micro-DES={run_micro_des}, Shocks={shocks}) ===")
+        print(header)
+        print("-" * len(header))
+        for path in plans:
+            plan = load_plan(path)
+            rep = evaluate_plan(site, prims, plan, cfg)
+            p50 = f"{rep.stochastic_summary.p50_years:5.1f}" if rep.stochastic_summary else "  -  "
+            p90 = f"{rep.stochastic_summary.p90_years:5.1f}" if rep.stochastic_summary else "  -  "
+            otp = (
+                f"{rep.stochastic_summary.on_time_probability * 100:5.0f}%"
+                if rep.stochastic_summary
+                else "   -  "
+            )
+            pen = (
+                f"{rep.micro_des_audit.congestion_penalty_applied:5.2f}x" if rep.micro_des_audit else "   -  "
+            )
+            dl = f"{rep.micro_des_audit.deadlocks_detected:4d}" if rep.micro_des_audit else "  - "
+            clr = f"{rep.micro_des_audit.min_corner_clearance_m:+6.2f}" if rep.micro_des_audit else "   -  "
+            print(
+                f"{rep.plan_id:30s} | {rep.overall_physics_verdict:9s} | "
+                f"{rep.estimated_years_total:5.1f} | {p50} {p90} | {otp} | {pen} | {dl} | "
+                f"{clr} | {rep.concordance.category.value:16s}"
+            )
         return
 
     header = (
@@ -99,11 +133,20 @@ def cmd_benchmark() -> None:
         )
 
 
-def cmd_eval(plan_path: Path) -> None:
+def cmd_eval(plan_path: Path, run_micro_des: bool = False, shocks: int = 0) -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
     plan = load_plan(plan_path)
-    rep = evaluate_plan(site, prims, plan, SimulatorConfig(supply_mode="infinite_base"))
+    rep = evaluate_plan(
+        site,
+        prims,
+        plan,
+        SimulatorConfig(
+            supply_mode="infinite_base",
+            run_micro_des=run_micro_des,
+            stochastic_runs=shocks,
+        ),
+    )
     print(f"Plan: {rep.plan_id} ({rep.overall_physics_verdict}) | {rep.estimated_years_total:.2f} yr")
     for gid, gr in rep.gates.items():
         print(
@@ -111,6 +154,19 @@ def cmd_eval(plan_path: Path) -> None:
         )
         for v in gr.violations:
             print(f"       -> {v}")
+    if rep.micro_des_audit:
+        ma = rep.micro_des_audit
+        print(
+            f"Micro-DES (courses {ma.courses_checked}): deadlocks={ma.deadlocks_detected} | "
+            f"max_util={ma.max_queue_utilization:.2f} (worst C{ma.worst_course}) | "
+            f"penalty={ma.congestion_penalty_applied:.2f}x | min_clearance={ma.min_corner_clearance_m:+.2f}m"
+        )
+    if rep.stochastic_summary:
+        ss = rep.stochastic_summary
+        print(
+            f"Stochastic ({ss.runs} seeds): P50={ss.p50_years:.1f} yr | P90={ss.p90_years:.1f} yr | "
+            f"P99={ss.p99_years:.1f} yr | P(on-time)={ss.on_time_probability * 100:.0f}%"
+        )
     print(f"Concordance: {rep.concordance.category.value}")
 
 
@@ -175,9 +231,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("bounds", help="Run Phase 0 closed-form analytical bounds")
-    sub.add_parser("benchmark", help="Run Engine 1 benchmark across plans/baselines/*.yaml")
+    p_bench = sub.add_parser("benchmark", help="Run Engine 1 benchmark across plans/baselines/*.yaml")
+    p_bench.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
+    p_bench.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
+    sub.add_parser("audit", help="Run full Phase 2 Micro-DES + 100-seed Monte Carlo shock audit")
     p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
     p_eval.add_argument("plan", type=Path)
+    p_eval.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
+    p_eval.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
     p_sens = sub.add_parser("sensitivity", help="Run Engine 1 workforce/shift/calendar sensitivity sweeps")
     p_sens.add_argument("plan", type=Path, nargs="?", default=None)
 
@@ -185,9 +246,11 @@ def main() -> None:
     if args.cmd == "bounds":
         cmd_bounds()
     elif args.cmd == "benchmark":
-        cmd_benchmark()
+        cmd_benchmark(run_micro_des=args.micro_des, shocks=args.shocks)
+    elif args.cmd == "audit":
+        cmd_benchmark(run_micro_des=True, shocks=100)
     elif args.cmd == "eval":
-        cmd_eval(args.plan)
+        cmd_eval(args.plan, run_micro_des=args.micro_des, shocks=args.shocks)
     elif args.cmd == "sensitivity":
         cmd_sensitivity(args.plan)
 

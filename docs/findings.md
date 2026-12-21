@@ -98,16 +98,58 @@ physical mechanisms:
 4. **Multi-shift scheduling (`shifts_per_day`):** Smaller professional crews running staggered shifts
    can outperform giant single-shift crowds on congested corridors.
 
-### 6. Hydrostatic Paradox & Known Engine 1 MVP Caveats
+### 6. Hydrostatic Paradox & Phase 2 Calibration Notes
 - **Hydrostatic & Water-Energy Paradox:** Even at `15 m` water head, a `4 m` thick unreinforced
   limestone shaft wall has horizontal sliding `FoS = 0.74 < 1.0` (`FoS = 0.22` at `50 m` head,
   `p = 0.49 MPa`), and manual makeup-water lifting from the Nile burns **`22.8 TJ`** — *more*
   mechanical energy than dragging blocks up an `18.5M m³` full straight ramp (`22.5 TJ`).
-- **Known MVP simplification to tighten in Phase 2 (`07-herodotus-levers-only`):** The `4.1 yr`
-  bulk stacking time assumes all perimeter lever tiers run simultaneously in a fully staffed
-  vertical pipeline without yet enforcing the full multi-tier crew headcount (`lanes × active_tiers
-  × crew_per_lever`, which quickly exceeds workforce and ledge-packing bounds on upper courses).
-  Phase 2's 2D Micro-DES will enforce explicit per-tier crew occupancy and serial relay buffers.
+
+---
+
+## 2026-12-21 — Phase 2: 2D Micro-DES Spot-Checker (`SimPy` + `shapely`) & 100-Seed Monte Carlo Shocks
+
+**Reproduction command:**
+```bash
+uv run pyramids audit
+```
+
+**Runtime:** **`0.48 s`** wall-clock for all 10 baselines × 5 sampled bottleneck courses (`[1, 50,
+75, 130, 195]`, 50 2-day `SimPy` discrete-event runs with cached `shapely` swept-path polygons) +
+1,000 Monte Carlo breakdown/drought shock trials.
+
+### 1. Phase 2 Audit Results Across All 10 Baselines
+
+| Plan | Physics | Base | P50 | P90 | P(On-Time) | DES Penalty | Deadlocks | Min Clear. | Concordance |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `01-straight-ramp-full` | `HARD_FAIL` | 44.1 yr | 48.9 yr | 52.7 yr | 0% | 1.14× | 0 | +3.50 m | `ATTESTED` |
+| `02-hybrid-external-ramp` | **`PASS`** | 18.8 yr | **27.5 yr** | **31.7 yr** | **37%** | **1.42×** | 0 | +0.48 m | `ATTESTED` |
+| `03-hatnub-steep-ramp` | `HARD_FAIL` | 23.9 yr | 35.6 yr | 41.4 yr | 0% | 1.42× | 0 | +0.48 m | `ATTESTED` |
+| `04-houdin-internal-spiral` | `HARD_FAIL` | 39.2 yr | 47.5 yr | 57.9 yr | 0% | 1.13× | 0 | +0.28 m | `NOVEL_COMPATIBLE` |
+| `05-scheuring-counterweight` | `HARD_FAIL` | 35.1 yr | 45.2 yr | 52.5 yr | 0% | 1.21× | 0 | +2.20 m | `NOVEL_COMPATIBLE` |
+| `06-rosell-roig-edge-ramp` | `HARD_FAIL` | 20.1 yr | 25.1 yr | 29.1 yr | 75% | 1.18× | 0 | +0.63 m | `NOVEL_COMPATIBLE` |
+| `07-herodotus-levers-only` | `HARD_FAIL` | **23.7 yr** | 27.1 yr | 31.6 yr | 48% | 1.07× | 0 | +2.50 m | `ATTESTED` |
+| `08-water-lock-elevator` | `HARD_FAIL` | 60.1 yr | 70.1 yr | 81.5 yr | 0% | 1.10× | 0 | +5.00 m | `TENSIONED` |
+| `09-green-sahara-elephants` | **`PASS`** | 25.8 yr | 30.7 yr | 34.8 yr | **100%** | 1.14× | 0 | +3.00 m | `TENSIONED` |
+| `10-wildcard-novel-cradle` | **`PASS`** | 18.9 yr | **23.7 yr** | **27.3 yr** | **88%** | **1.19×** | 0 | +3.20 m | `NOVEL_COMPATIBLE` |
+
+### 2. Three Sharp Engineering Discoveries from Phase 2
+1. **Serial 90° corner queues separate tied deterministic plans (`37%` vs. `88%` on-time!):**
+   In deterministic Phase 1, `02-hybrid-external-ramp` (`18.8 yr`) and `10-wildcard-novel-cradle`
+   (`18.9 yr`) looked virtually identical. Under real 2D discrete-event queueing and operational
+   shocks, the single serial corner turning pad on `02-hybrid-external-ramp`'s upper spiral ramp
+   adds a **`1.42×` congestion penalty** (pushing P50 to `27.5 yr`, P90 to `31.7 yr` — only
+   **`37%`** on-time within 27 yr). By contrast, `10-wildcard-novel-cradle` runs straight-line
+   external timber tracks above `z = 65 m` with zero 90° turns (`1.19×` penalty → P50 `23.7 yr`,
+   P90 `27.3 yr`, **`88%` on-time**).
+2. **Parallel corner channels genuinely pay off (`06-rosell-roig-edge-ramp`):** Rosell Roig's
+   4-channel helical IER drops corner congestion from `1.42×` down to `1.18×` (`P50 = 25.1 yr`,
+   `75%` on-time) — confirming its bulk-throughput advantage while keeping its G5 heavy-lift gap
+   visible.
+3. **Honest multi-tier lever staffing closes the Phase 1 caveat (`07-herodotus-levers-only`):**
+   Replacing naive 6-worker/10-min lever tiers with experimental archaeology bounds (`14` workers/
+   tier, `30 min`/course-lift, `16 m` perimeter slot spacing) moves pure Herodotus levers from an
+   artificial `4.1 yr` to a realistic **`23.7 yr` base / `27.1 yr` P50 / `31.6 yr` P90** (still
+   `HARD_FAIL` on G4/G5 for 60 t granite beams).
 - **Next major test (`Phase 3 / Engine 2`):** Coupling quarry-face concurrency (testing Dubray &
   Choi's 2026 quarry-bound finding), `labor_regime` + `shifts_per_day`, mortar kiln fuel
   (`~400–500 kt`), copper wear, seasonal Nile barges, and 365-day elephant/oxen upkeep.
