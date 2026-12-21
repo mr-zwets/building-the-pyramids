@@ -113,6 +113,10 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("camp_support_ratio", [(ENGINE, "camp_support_ratio", None)]),
     ("quarry_haul_overhead", [(ENGINE, "quarry_haul_overhead", None)]),
     ("rope_bend_straight", [(ENGINE, "rope_bend_efficiency_straight", None)]),  # added at v4.0 commit A
+    ("hauler_rank_pitch_m", [(ENGINE, "hauler_rank_pitch_m", None)]),  # literals from v4.0 commit C
+    ("hauler_body_mass_kg", [(ENGINE, "hauler_body_mass_kg", None)]),
+    ("sledge_length_m", [(ENGINE, "sledge_length_m", None)]),
+    ("max_haul_speed_m_s", [(ENGINE, "max_haul_speed_m_s", None)]),
 ]
 
 # Worker globals (populated before fork).
@@ -188,6 +192,11 @@ def _engine_prims(updates: dict[str, float]) -> Any:
     new_fields = {}
     for field, v in updates.items():
         bv = getattr(eng, field)
+        # Clip to the declared [low, high] band (efficiencies <= 1.0 etc.), matching
+        # pyramids.analysis.sensitivity.compute_engine_constant_pass_rate.
+        v = min(bv.high, max(bv.low, v))
+        if field in INTEGER_ENGINE_FIELDS:
+            v = float(max(1, round(v)))
         new_fields[field] = bv.model_copy(
             update={"central": float(v), "low": min(bv.low, v), "high": max(bv.high, v)}
         )

@@ -284,6 +284,10 @@ class EngineConstantSet(BaseModel):
     ramp_turn_90_dwell_s: BoundedValue
     ramp_turn_180_dwell_s: BoundedValue
     internal_tunnel_dwell_s: BoundedValue
+    hauler_rank_pitch_m: BoundedValue
+    hauler_body_mass_kg: BoundedValue
+    sledge_length_m: BoundedValue
+    max_haul_speed_m_s: BoundedValue
 
 
 class PrimitiveSet(BaseModel):

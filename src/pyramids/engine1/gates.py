@@ -1699,7 +1699,7 @@ def evaluate_engine1_gates(
                     max_deck_pullers = max(8, int(chk_c.area_m2 * 0.35))
                     # Rope train run length across deck (1.0 m rank pitch across lane_width_m files)
                     files_lane = max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central))
-                    train_len_m = math.ceil(req_flank_team / files_lane) * 1.1
+                    train_len_m = math.ceil(req_flank_team / files_lane) * ec.hauler_rank_pitch_m.central
                     deck_margin = min(
                         (max_deck_pullers - concurrent_deck_haulers) / max(concurrent_deck_haulers, 1),
                         (chk_c.side_length_m * 0.85 - train_len_m) / max(train_len_m, 1.0),
@@ -2181,12 +2181,15 @@ def evaluate_engine1_gates(
             f_drag_c = c.typical_block_mass_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
             n_crew_c = max(4, math.ceil(f_drag_c / max(f_hum_sus, 50.0)))
             f_per_worker = f_drag_c / n_crew_c
-            v_haul_ms = min(0.55, p_hum_w / max(f_per_worker + 70.0 * g * math.sin(theta), 60.0))
+            v_haul_ms = min(
+                ec.max_haul_speed_m_s.central,
+                p_hum_w / max(f_per_worker + ec.hauler_body_mass_kg.central * g * math.sin(theta), 60.0),
+            )
             if has_hardened_tech:
                 v_haul_ms = max(v_haul_ms, 0.65)
             files_c = max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central))
-            train_len_c = math.ceil(n_crew_c / files_c) * 1.1
-            spacing_m = 3.0 + train_len_c + ec.ramp_safety_buffer_m.central
+            train_len_c = math.ceil(n_crew_c / files_c) * ec.hauler_rank_pitch_m.central
+            spacing_m = ec.sledge_length_m.central + train_len_c + ec.ramp_safety_buffer_m.central
             t_turn_s = 0.0
             if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
                 t_turn_s = ec.ramp_turn_90_dwell_s.central

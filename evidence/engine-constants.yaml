@@ -380,3 +380,51 @@ internal_tunnel_dwell_s:
   adverse_direction: "high"
   notes: >-
     Additional confined-corridor clearance and lighting dwell on INTERNAL_RAMP (G6, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
+
+hauler_rank_pitch_m:
+  low: 0.825
+  central: 1.1
+  high: 1.375
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Longitudinal spacing between hauler ranks along a rope (flank-deck train length G5; ramp rope-train length in derived headway G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3].
+
+hauler_body_mass_kg:
+  low: 52.5
+  central: 70.0
+  high: 87.5
+  unit: "kg"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Body mass a hauler lifts while climbing the ramp, in the derived ramp hauling speed (G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3].
+
+sledge_length_m:
+  low: 2.25
+  central: 3.0
+  high: 3.75
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Loaded sledge length added to rope-train length in derived ramp spacing (G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3].
+
+max_haul_speed_m_s:
+  low: 0.4125
+  central: 0.55
+  high: 0.6875
+  unit: "m/s"
+  source_id: "unsourced_engine_judgement_v4"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Upper cap on loaded-sledge hauling speed on ramps without hardened tech (G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3].
