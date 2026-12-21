@@ -8,9 +8,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | 16.8 yr | 20.4 / 22.6 yr | 98% | 100% | 0.61M m³ | 10.2 TJ | 20,568 | 5 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.5 / 26.0 yr | 94% | 67% | 0.75M m³ | 10.5 TJ | 13,451 | 0 | — | `ATTESTED` |
-| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | 24.4 yr | 28.9 / 32.0 yr | 24% | 78% | 0.64M m³ | 9.6 TJ | 19,099 | 6 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | 18.6 yr | 22.6 / 24.9 yr | 98% | 67% | 0.61M m³ | 10.2 TJ | 22,910 | 5 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.5 / 26.0 yr | 94% | 67% | 0.75M m³ | 10.5 TJ | 15,639 | 0 | — | `ATTESTED` |
+| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **HARD_FAIL** (PASS) | 27.4 yr | 31.7 / 35.9 yr | 3% | 0% | 0.64M m³ | 9.6 TJ | 21,228 | 6 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -18,7 +18,7 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Description:** Simulator v2.4 hardened blind first-principles 3-phase hybrid for arid 2560 BCE Giza: a 43 m Rankine-safe dressed-stone South straight ramp (5 up / 1 down x 5.7 m, 9.4%, Courses 1-50), 8 living-weight flank funicular tracks on South+East (4 perched on the 43 m South ramp + 4 ground-fed on East, Courses 51-90, z=71.1 m, timber ~32.5k <= 35k m3, 18 MPa rope FoS=2.15, crest anchor FoS>=2.75, cross-beam FoS=3.78), a 4-face 10.5% integrated edge ramp (Courses 91-210, Course-184 vertical pitch 2.91 m >= 2.50 m), and a 75 t 14% South core counterweight spine (22x100 mm hawsers, paired 0.40 m2 cedar cross-beams, 18 MPa FoS=1.93, beam FoS=2.54) within W1a workforce (25k) and 300 d/yr.
 - **Assumption Deviations from strict W1a (5):** shifts_per_day=2, quarry_benches=4 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:living_weight_counterweight_funicular_v6, novel:recessed_south_core_megalith_spine_v6
 - **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (98%), calendar_and_shift→`300 d/yr x 8.5 h` (98%), quarry_benches→`1 bench (Dubray)` (97%), climate_and_nile→`arid + seasonal Nile` (98%), draft_animals→`zero oxen/elephants` (98%)
-- **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (slow), shifts_per_day→`1 shift` (slow), labor_regime→`coerced_slaves` (G7)
+- **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (slow), shifts_per_day→`1 shift` (slow), labor_regime→`coerced_slaves` (G6,G7)
 
 ### `2026-12-21-mode-b-strict-w1a-hatnub` (`agent3-strict-w1a-v7`)
 - **Description:** 100% 0-slack 13-axis Strict W1a for Simulator v2.5 (1 shift x 8.5 h x 300 d/yr, 2 quarry benches, rotating corvee+pros, zero rotating sheaves, zero novel assumptions): barefoot-safe 12.0% dressed-stone-retained south straight ramp (Courses 1-50, z=43.0 m, 358 m run, 7 up / 2 down x 4.6 m lanes handling 6.34 t basal blocks), a continuous 4-face single-helix tapering 12.0% spiral ramp (Phase 2a Courses 51-140 at 4 up / 1 down x 3.0 m = 15 m dressed-stone-retained with matching 15.0 m multi-lane corner terraces; Phase 2b Courses 141-190 at 1 up / 1 down x 3.0 m = 6 m mudbrick-cellular, 4.5 m pads, 0% recycling), 4-face apex lever tiers (Courses 191-210), and a Khufu-attested 20.0% stepped Hatnub ramp (19.0 m wide, 323 m run, burst-heave-and-chock, 28 x 85 mm ropes, rope_redirection: none) clearing all 43 granite beams and 24 Campbell chevrons up to z=65.0 m.
@@ -31,4 +31,4 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 
 - **Assumption Deviations from strict W1a (6):** working_days=320 (>300), shift_hours=9.0 (>8.5), shifts_per_day=2, quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:living_ballast_modular_funicular
 - **Tightening Ratchet — Survives (≥50% on-time):** None
-- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (slow), duration_cap→`<=27.0 yr (27 yr)` (slow), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (slow), climate_and_nile→`arid + seasonal Nile` (slow), draft_animals→`zero oxen/elephants` (slow), labor_regime→`coerced_slaves` (G6,G7)
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G2,G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G2,G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G2,G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G2,G6,G7), shifts_per_day→`1 shift` (G2,G6,G7), quarry_benches→`1 bench (Dubray)` (G2,G6,G7), climate_and_nile→`arid + seasonal Nile` (G2,G6,G7), draft_animals→`zero oxen/elephants` (G2,G6,G7), labor_regime→`coerced_slaves` (G2,G6,G7)

@@ -317,11 +317,14 @@ def test_v26_targeted_wildcards_and_untested_branches() -> None:
     wvs = load_worldviews()
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50, seed=42)
 
-    # 1. Family #5 (Herodotus-Isler + Parry Rolling Cradles + Zero-Sheave Hatnub granite lift) PASSES!
+    # 1. Family #5 (Herodotus-Isler + Parry Rolling Cradles): v3.2 cold-read physics audit catches
+    # 0.51 m step-tread impossibility (G2), loose rolling_wood on 51.84 deg (G5), and real hoist kinematics (G6)!
     hero = load_plan(repo_root() / "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml")
     rep_hero = evaluate_plan(khufu, prims, hero, cfg, worldview=wvs["W1b"])
-    assert rep_hero.overall_physics_verdict == "PASS", rep_hero.bottleneck_summary
-    assert rep_hero.overall_worldview_verdict == "PASS"
+    assert rep_hero.overall_physics_verdict == "HARD_FAIL"
+    assert rep_hero.gates["G2"].status == GateStatus.HARD_FAIL
+    assert rep_hero.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_hero.gates["G6"].status == GateStatus.HARD_FAIL
 
     # 2. Zero-Sheave 4-Open-Corner 0-Slack Strict W1a PASSES!
     open_w1a = load_plan(repo_root() / "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml")
@@ -345,23 +348,12 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50, seed=42)
     cfg_fast = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
 
-    # 1. Wildcard #4: Khafre 400 t Bronze-Age wooden capstan solver PASSES central & scaled pessimistic!
+    # 1. Wildcard #4: Khafre 400 t Bronze-Age wooden capstan solver — v3.2 realistic 4.5 m capstan
+    # sweep-bar circle spacing now blocks 1,890 operators in 54 m yard (matching real Khafre lever-boss evidence!)
     kh400 = load_plan(repo_root() / "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml")
     rep_kh = evaluate_plan(temple, prims, kh400, cfg)
-    rep_kh_pess = evaluate_plan(
-        temple,
-        prims,
-        kh400,
-        SimulatorConfig(
-            supply_mode="coupled",
-            primitive_corner="pessimistic",
-            bedrock_corner="low",
-            run_micro_des=False,
-            stochastic_runs=0,
-        ),
-    )
-    assert rep_kh.overall_physics_verdict == "PASS", rep_kh.bottleneck_summary
-    assert rep_kh_pess.overall_physics_verdict == "PASS", rep_kh_pess.bottleneck_summary
+    assert rep_kh.gates["G5"].status == GateStatus.HARD_FAIL
+    assert any("capstan/gantry" in v for v in rep_kh.gates["G5"].violations)
     # Whistleblower closure: starving peak_workforce below req_capstan_men MUST fail G5!
     starved = kh400.model_copy(
         update={
@@ -403,14 +395,15 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     assert rep_spd.overall_physics_verdict == "PASS", rep_spd.bottleneck_summary
     assert rep_spd.estimated_years_total < 15.0
 
-    # 5. Wildcard #7: Ultra-Lean Desert Minimalist hits <5k HC, <50 kt fuel, <10k m3 timber & Dissent fix removes dry-roller evap!
+    # 5. Wildcard #7: Ultra-Lean Desert Minimalist — v3.2 cold-read audit catches Grand Gallery 22.9 m
+    # geometry bug (G2), loose rolling_wood on 16-22% grade (G4/G5), and 4x quarry-hauler under-billing (G7 > 5,100)!
     lean = load_plan(repo_root() / "plans/wildcards/wildcard-desert-minimalist-v1.yaml")
     rep_lean = evaluate_plan(khufu, prims, lean, cfg)
-    assert rep_lean.overall_physics_verdict == "PASS", rep_lean.bottleneck_summary
+    assert rep_lean.overall_physics_verdict == "HARD_FAIL"
+    assert rep_lean.gates["G2"].status == GateStatus.HARD_FAIL
+    assert rep_lean.gates["G5"].status == GateStatus.HARD_FAIL
     assert rep_lean.engine2_report is not None
-    assert rep_lean.engine2_report.peak_total_headcount_required < 4600
-    assert rep_lean.engine2_report.total_biomass_fuel_kt < 50.0
-    assert rep_lean.engine2_report.timber_m3_required < 10_000.0
+    assert rep_lean.engine2_report.peak_total_headcount_required > 5200
 
 
 def test_v28_optional_subterranean_toggle_and_scale_sensitivity() -> None:
@@ -508,10 +501,12 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
     # Whistleblower fix: realistic Hoek-Brown/Kirsch crown FoS (no longer inflated 9.93!)
     assert 1.5 <= rep_sub_cen.subterranean_audit.crown_pillar_fos <= 4.0
 
-    # 2. Wildcard #9: Wind-Sail & Treadwheel Zero-Bulk-Ramp Zero-CW PASSES & bulk MA > 2.5x is blocked!
+    # 2. Wildcard #9: Wind-Sail & Treadwheel — v3.2 cold-read audit catches loose rolling_wood on 51.84 deg,
+    # unshored step-levers & real hoist kinematics; bulk MA > 2.5x still blocked!
     wind = load_plan(repo_root() / "plans/wildcards/wildcard-wind-treadwheel-v1.yaml")
     rep_wind = evaluate_plan(khufu, prims, wind, cfg)
-    assert rep_wind.overall_physics_verdict == "PASS", rep_wind.bottleneck_summary
+    assert rep_wind.overall_physics_verdict == "HARD_FAIL"
+    assert rep_wind.gates["G5"].status == GateStatus.HARD_FAIL
     bad_na = wind.novel_assumptions[0].model_copy(
         update={
             "quantitative_params": wind.novel_assumptions[0].quantitative_params.model_copy(
@@ -522,7 +517,9 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
     bad_wind = wind.model_copy(update={"novel_assumptions": [bad_na, wind.novel_assumptions[1]]})
     assert evaluate_plan(khufu, prims, bad_wind, cfg_fast).gates["G4"].status == GateStatus.HARD_FAIL
 
-    # 3. Wildcard #10: Zero-Evidence Stealth Architect hits 0 m3 ramp masonry, <35k m3 fill, 4 open corners, G1-G8 PASS!
+    # 3. Wildcard #10: Zero-Evidence Stealth Architect — v3.2 cold-read audit exposes all 4 physical artifacts:
+    # Grand Gallery 21.3 m < 41.5 m geography (G2), wood-roller crushing/runaway (G4/G5), 633>270 top-deck
+    # crowding (G5), and real FLANK_TRACK hoist kinematics (>45 yr, G6)!
     stealth = load_plan(repo_root() / "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml")
     rep_st = evaluate_plan(
         khufu,
@@ -536,15 +533,21 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
             include_subterranean_works=True,
         ),
     )
-    assert rep_st.overall_physics_verdict == "PASS", rep_st.bottleneck_summary
-    assert rep_st.engine2_report is not None
-    assert rep_st.engine2_report.ramp_masonry_volume_m3 == 0.0
-    assert rep_st.total_temp_fill_m3 < 35_000.0
+    assert rep_st.overall_physics_verdict == "HARD_FAIL"
+    assert rep_st.gates["G2"].status == GateStatus.HARD_FAIL
+    assert rep_st.gates["G4"].status == GateStatus.HARD_FAIL
+    assert rep_st.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_st.gates["G6"].status == GateStatus.HARD_FAIL
+    assert rep_st.estimated_years_total > 40.0
 
-    # 4. Wildcard #11: Baalbek 1st-c. CE Roman capstan PASSES with signed CE epoch (-30) & FAILS 1,650 t DAI block!
+    # 4. Wildcard #11: Baalbek 1st-c. CE Roman capstan on plain oak rollers now rightly crushes rollers
+    # in v3.2 (22.9 MPa > 15.5 MPa, G4), proving Adam (1977) greased oak skids are required for 800 t,
+    # while signed CE epoch (-30) stays supported & 1,650 t DAI block still FAILS!
     roman = load_plan(repo_root() / "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml")
     assert roman.disputed_assumptions.epoch_bce == -30
-    assert evaluate_plan(baalbek, prims, roman, cfg).overall_physics_verdict == "PASS"
+    rep_rom = evaluate_plan(baalbek, prims, roman, cfg)
+    assert rep_rom.gates["G4"].status == GateStatus.HARD_FAIL
+    assert any("crushes hardwood" in v for v in rep_rom.gates["G4"].violations)
     dai_1650 = baalbek.model_copy(
         update={
             "megaliths": [
@@ -686,3 +689,46 @@ def test_v31_round5_peer_reviewed_subterranean_g8() -> None:
     )
     assert r_f1.subterranean_audit is not None and r_f2.subterranean_audit is not None
     assert r_f1.subterranean_audit.dewatering_workers == r_f2.subterranean_audit.dewatering_workers
+
+
+def test_v32_cold_read_audit_physics_closures() -> None:
+    """Lock in v3.2 cold-read audit closures: cracked-base toe bearing, loose roller slope ban,
+    energy-consistent quarry haulers, donkey drovers, and N-1 steep-incline rope redundancy."""
+    from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
+    from pyramids.core.schemas import EdgeType
+
+    khufu = load_site("giza-khufu")
+    prims = load_primitives()
+
+    # 1. Cracked-base toe bearing (e > B/6) increases toe pressure vs uncracked formula (mudbrick crushes at 25 m)
+    gw25 = compute_gravity_wall_equilibrium(
+        25.0, "tafla_mudbrick_cellular", 1900.0, 1800.0, 0.56, 0.65, 9.793
+    )
+    assert gw25.min_fos < 1.25
+
+    # 2. Energy-consistent quarry haulers + realistic camp support raise strict W1a site HC into Heit el-Ghurab band
+    a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    rep_a3 = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
+    assert rep_a3.overall_physics_verdict == "PASS"
+    assert rep_a3.engine2_report is not None
+    assert rep_a3.engine2_report.peak_total_headcount_required >= 14_000
+
+    # 3. Single-line (N-1) snap redundancy blocks 1-rope steep Hatnub incline (>15% grade)
+    steep_1r = a3.model_copy(
+        update={
+            "lifting_phases": [
+                a3.lifting_phases[0].model_copy(
+                    update={
+                        "edge_type": EdgeType.HATNUB_RAMP,
+                        "grade_tan_theta": 0.20,
+                        "rope_count": 1,
+                        "rope_diameter_m": 0.11,
+                    }
+                ),
+                *a3.lifting_phases[1:],
+            ]
+        }
+    )
+    rep_s1r = evaluate_plan(khufu, prims, steep_1r, SimulatorConfig(supply_mode="coupled"))
+    assert rep_s1r.gates["G4"].status == GateStatus.HARD_FAIL
+    assert any("N-1" in v for v in rep_s1r.gates["G4"].violations)

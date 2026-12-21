@@ -302,7 +302,9 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
                     rope_diameter_m=0.09,
                     drive_mode="capstan_winch",
                     ballast_mode="none",
-                    contact_type="wood_rollers",
+                    # v3.2: 800 t Baalbek crushes bare wood rollers (~23 MPa > 15.5 MPa oak perp bearing);
+                    # Adam (1977) used greased heavy oak sledges/skids (flat_sledge) on timber rails!
+                    contact_type="flat_sledge",
                     mechanical_advantage=6.0,
                     energy_reset_mode="human_reset_paid",
                 ),
@@ -336,7 +338,8 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
             final_lift_mechanism=EdgeType.NOVEL_EDGE,
             novel_assumption_ref="roman_iron_capstan_gantry",
             grade_tan_theta=meg_grade_d,
-            corridor_width_m=max(8.0, max_meg_w + 4.0),
+            # v3.2: Realistic multi-row Roman capstan workyard width (>=24 m, Fontana 1586 / Adam 1977)
+            corridor_width_m=max(24.0, max_meg_w * 5.0),
             has_90deg_turns=False,
             rope_redirection="rotating_sheave",
             rope_count=32,

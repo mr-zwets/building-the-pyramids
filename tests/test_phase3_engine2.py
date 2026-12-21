@@ -80,8 +80,8 @@ def test_engine2_labor_regime_pros_vs_slaves_and_two_shifts() -> None:
     # Coerced slaves require higher guard/overseer overhead and take longer than professionals
     assert r_slaves.engine2_report.support_and_guard_workers > r_pros.engine2_report.support_and_guard_workers
     assert r_slaves.estimated_years_total > r_pros.estimated_years_total
-    # 2 staggered shifts significantly accelerate completion without raising ramp crowding
-    assert r_pros_2s.estimated_years_total < r_pros.estimated_years_total * 0.75
+    # 2 staggered shifts significantly accelerate completion (v3.2 twilight/night-shift overhead: 1.35x)
+    assert r_pros_2s.estimated_years_total < r_pros.estimated_years_total * 0.85
 
 
 def test_engine2_365day_elephant_forage_trap_arid_vs_green_sahara() -> None:

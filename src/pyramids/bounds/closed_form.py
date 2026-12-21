@@ -343,10 +343,14 @@ def compute_gravity_wall_equilibrium(
     w_wall = 0.625 * eff_gamma_w * actual_b * h
     fos_slide = (mu_joint * w_wall) / max(p_a, 1.0)
     fos_ot = (w_wall * 0.44 * actual_b) / max(m_o, 1.0)
-    # Eccentric toe bearing pressure (MPa): q_max = (W/B)*(1 + 6*e/B)
-    x_res = (w_wall * 0.44 * actual_b - m_o) / max(w_wall, 1.0)
+    # Eccentric toe bearing pressure (MPa): uncracked trapezoidal for e <= B/6,
+    # cracked-base triangular distribution q_max = 2*W / (3*x_res) for unreinforced masonry when e > B/6 (v3.2!)
+    x_res = max(0.05, (w_wall * 0.44 * actual_b - m_o) / max(w_wall, 1.0))
     ecc = max(0.0, 0.5 * actual_b - x_res)
-    toe_pa = (w_wall / max(actual_b, 0.5)) * (1.0 + 6.0 * min(ecc / max(actual_b, 0.5), 0.5))
+    if ecc <= actual_b / 6.0:
+        toe_pa = (w_wall / max(actual_b, 0.5)) * (1.0 + 6.0 * (ecc / max(actual_b, 0.5)))
+    else:
+        toe_pa = (2.0 * w_wall) / max(3.0 * x_res, 0.25)
     toe_mpa = toe_pa / 1e6
     fos_crush = wall_crush_limit_mpa / max(toe_mpa, 0.001)
     return GravityWallResult(

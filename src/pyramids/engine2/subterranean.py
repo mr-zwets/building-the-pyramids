@@ -1,5 +1,5 @@
 """Optional Gate G8 (v3.1 Peer-Reviewed Hard Realism): Subterranean Rock-Cutting, O2/CO2 Gas Trap,
-Karst Water-Table Dewatering, Voussoir Bedded-Roof Delamination, Muck Hoisting & G7 Resource Coupling.
+Karst Water-Table Dewatering, Clamped Bedded-Slab Flexure, Muck Hoisting & G7 Resource Coupling.
 
 Enabled via `SimulatorConfig(include_subterranean_works=True)` (or CLI `--subterranean`).
 Explicitly propagates `[low, central, high]` BoundedValue uncertainty bands (plus optional
@@ -263,14 +263,14 @@ def evaluate_subterranean_works(
 
     critical_path_delay = leveling_delay + max(excess_over_build, seal_friction)
 
-    # 7. Dual Rock Mechanics: (A) Hoek-Brown Sidewall Crushing + (B) Voussoir Bedded-Roof Delamination (v3.1!)
+    # 7. Dual Rock Mechanics: (A) Simplified Rock-Mass Bearing Ratio + (B) Clamped Bedded-Slab Flexural Check (v3.2!)
     sigma_v_mpa = (rho_core * g * (0.60 * site.original_height_m + eff_depth_m)) / 1e6
     arch_ratio = eff_depth_m / max(sw.max_cavern_span_m, 1.0)
     rock_mass_mpa = (primitives.limestone_bearing_mpa.pick(corner) * 0.22) * min(1.0, arch_ratio / 2.2)
     crown_fos = 5.0 if is_cut_cover else (rock_mass_mpa / max(1.8 * sigma_v_mpa, 0.05))
 
     # Bedded limestone roof slab with Mokattam Member II massive bed thickness (min(depth, 2.0 m)) +
-    # partial horizontal voussoir pre-compression when depth/span >= 1.5 (fixes Khufu pessimistic false-fail!)
+    # horizontal rock-mass clamping when depth/span >= 1.5
     t_bed_m = min(eff_depth_m, 2.0)
     if is_cut_cover:
         roof_bend_mpa = 0.15
@@ -279,7 +279,7 @@ def evaluate_subterranean_works(
         shallow_surcharge = 1.4 + (0.6 * max(0.0, 1.5 - arch_ratio))
         w_n_m2 = rho_core * g * t_bed_m * shallow_surcharge
         raw_bend_mpa = ((w_n_m2 * (sw.max_cavern_span_m**2)) / (2.0 * (t_bed_m**2))) / 1e6
-        # Deep rock-mass horizontal clamping reduces net flexural tension via voussoir arching
+        # Deep rock-mass horizontal clamping reduces net flexural tension
         sigma_h_clamp = min(0.45, 0.18 * sigma_v_mpa) if arch_ratio >= 1.5 else 0.0
         roof_bend_mpa = max(0.05, raw_bend_mpa - sigma_h_clamp)
         bed_tens_mpa = (

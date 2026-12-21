@@ -184,8 +184,9 @@ def _phase_temp_volume_and_masonry(
                 vol_sum += rv.retained_volume_m3 + wall_vol
                 masonry_sum += wall_vol
             else:
-                # Cellular mudbrick/tafla walls
-                vol_sum += rv.retained_volume_m3 + 0.28 * (rv.unretained_volume_m3 - rv.retained_volume_m3)
+                # Cellular mudbrick/tafla walls coupled to Rankine base width gw.actual_wall_base_m (v3.2!)
+                mb_wall_vol = 2.0 * (1.0 / 3.0) * 0.625 * gw.actual_wall_base_m * z_top * rv.run_length_m
+                vol_sum += rv.retained_volume_m3 + mb_wall_vol
         return vol_sum, masonry_sum, area_sum, max_run, fits_all
 
     if phase.edge_type == EdgeType.SPIRAL_RAMP:
@@ -623,17 +624,32 @@ def evaluate_engine1_gates(
                         f"({check_c.side_length_m:.1f} m)"
                     )
 
-        # Ledge depth check for step-by-step levers
+        # Ledge depth check for step-by-step levers (v3.2: enforce real step-tread width vs block depth
+        # + crew footing below the top 20% summit cap; short summit caps allow temporary apex cribbing!)
         if phase.edge_type == EdgeType.LEVER_TIER:
             tan_pyr = math.tan(math.radians(min(site.slope_deg, 80.0)))
             min_step_w = min(
                 site.courses[c - 1].height_m / tan_pyr
                 for c in range(phase.course_start, phase.course_end + 1)
             )
-            if min_step_w < 0.35:
+            c_bot_z = site.courses[phase.course_start - 1].z_bottom_m
+            is_summit_cap = c_bot_z >= 0.80 * site.original_height_m
+            if not is_summit_cap:
+                max_blk_d = max(
+                    (site.courses[c - 1].typical_block_mass_kg / rho_core) ** (1.0 / 3.0)
+                    for c in range(phase.course_start, phase.course_end + 1)
+                )
+                req_ledge_m = max(1.05, max_blk_d * 0.90)
+                if min_step_w < req_ledge_m:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': bulk step-lever tread width {min_step_w:.2f} m "
+                        f"< {req_ledge_m:.2f} m required for {max_blk_d:.2f} m block + lever crew footing "
+                        f"(unshored step-levering requires wide-stepped faces, not {site.slope_deg:.1f} deg slope)"
+                    )
+            elif min_step_w < 0.35:
                 g2_violations.append(
                     f"Phase '{phase.name}': upper course step width {min_step_w:.2f} m too narrow "
-                    f"for unshored step-lever staging"
+                    f"for summit lever staging"
                 )
 
     # Megalith swept-path corner, corridor & elevation-coverage checks across ALL site.megaliths
@@ -696,6 +712,18 @@ def evaluate_engine1_gates(
             and meg.elevation_z_m > mp.handover_elevation_m + 1.0
             and mp.grade_tan_theta > 0.0
         ):
+            # v3.2 3D Grand Gallery orientation & termination check (Cold-Read Egyptologist & Engineer fix!):
+            # Khufu's Grand Gallery starts north of center at z ~ 21.3 m (fed from the North face), rises
+            # southward at 26.2 deg, and TERMINATES at z = 42.9 m (King's Chamber floor). A South external
+            # ramp handing over below z = 41.5 m cannot run straight up through the Grand Gallery to z = 64.5 m
+            # without colliding with the counterweight corridor or leaving a 21.6 m gap above its termination!
+            if site.has_grand_gallery and meg.elevation_z_m > 45.0 and mp.handover_elevation_m < 41.5:
+                g2_violations.append(
+                    f"Megalith '{meg.id}' Grand Gallery counterweight handover z={mp.handover_elevation_m:.1f} m "
+                    f"< 41.5 m: real Grand Gallery begins north of center (z=21.3 m), rises southward at 26.2 deg, "
+                    f"and terminates at z=42.9 m (21.6 m below Campbell's chevrons); cannot couple a low South "
+                    f"ramp straight through the gallery without spatial collision or internal core tunneling"
+                )
             half_deck_h = 0.5 * site.deck_side_m(mp.handover_elevation_m)
             z_center_max = mp.handover_elevation_m + half_deck_h * mp.grade_tan_theta
             if z_center_max < meg.elevation_z_m - 0.5:
@@ -984,6 +1012,44 @@ def evaluate_engine1_gates(
                 f"(tension={total_rope_tension_n / 1e3:.1f} kN incl. {rope_self_weight_n / 1e3:.1f} kN "
                 f"rope weight, derate={derate:.2f}x)"
             )
+        # v3.2 Single-rope failure redundancy on steep inclines (> 15%): N-1 ropes must hold static load!
+        if (
+            not has_hardened_tech
+            and grade > 0.15
+            and phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
+            and phase.rope_count >= 1
+        ):
+            surviving_area = max(0, phase.rope_count - 1) * (math.pi * (phase.rope_diameter_m / 2.0) ** 2)
+            n_minus_1_fos = (rope_ult_pa * derate * surviving_area) / max(
+                (hf.steady_pull_n + rope_self_weight_n) * cap_mult, 1.0
+            )
+            if n_minus_1_fos < 1.0:
+                g4_min_fos = min(g4_min_fos, n_minus_1_fos)
+                g4_violations.append(
+                    f"Phase '{phase.name}': steep incline ({grade:.2f}) with {phase.rope_count} ropes lacks "
+                    f"N-1 single-line snap redundancy (surviving static FoS={n_minus_1_fos:.2f} < 1.00)"
+                )
+
+        # v3.2 Bulk-course wood-roller Hertzian contact check (previously megalith-only!)
+        if phase.lubricant == "rolling_wood" and max_blk_kg > 500.0:
+            blk_d_b = (max_blk_kg / rho_core) ** (1.0 / 3.0)
+            n_roll_b = max(3, int(blk_d_b / 0.45))
+            contact_w_b = max(0.50, blk_d_b * 0.70)
+            # 2.0x uneven-sleeper load-sharing factor on rough stone
+            w_line_b = (2.0 * max_blk_kg * g * math.cos(theta_p)) / (n_roll_b * contact_w_b)
+            p0_b_pa = math.sqrt((w_line_b * 1.5e9) / (math.pi * 0.08 * (1.0 - 0.35**2)))
+            wood_allow_b = acacia_perp_pa * (1.35 if has_hardened_tech else 1.0)
+            roll_fos_b = wood_allow_b / max(p0_b_pa, 1.0)
+            if roll_fos_b < g4_min_fos:
+                g4_min_fos = roll_fos_b
+                g4_worst_z = c_start.z_bottom_m
+                g4_worst_course = c_start.course
+            if roll_fos_b < 1.15:
+                g4_violations.append(
+                    f"Phase '{phase.name}': bulk wood-roller Hertzian stress ({p0_b_pa / 1e6:.1f} MPa on "
+                    f"{max_blk_kg / 1e3:.1f} t block) crushes hardwood rollers ({wood_allow_b / 1e6:.1f} MPa, "
+                    f"FoS={roll_fos_b:.2f})"
+                )
 
         if not has_hardened_tech and phase.rope_diameter_m > 0.11:
             g4_min_fos = min(g4_min_fos, 0.11 / phase.rope_diameter_m)
@@ -1073,7 +1139,8 @@ def evaluate_engine1_gates(
                 b_side = math.sqrt(max(beam_a, 0.01))
                 z_beam = (b_side**3) / 6.0
                 leg_m = 2.0 if wrap_rad >= 3.0 else 1.0
-                span_m = min(phase.lane_width_m, 2.5)
+                # v3.2: Remove bogus 2.5 m cap on wide-lane crest beams (trestle-braced span <= 4.5 m)
+                span_m = min(phase.lane_width_m, 4.5)
                 m_beam = (leg_m * total_rope_tension_n / 2.0) * span_m / 4.0
                 beam_fos = cedar_struct_pa / max(m_beam / z_beam, 1.0)
                 if beam_fos < g4_min_fos:
@@ -1285,16 +1352,19 @@ def evaluate_engine1_gates(
                     )
 
         # Typed roller contact check (ZERO prose substring matching!) scaled to monolith dimensions
+        # v3.2: Roman oak rollers STILL have finite perpendicular bearing strength (1.35x acacia) —
+        # hardened_alloy_mechanical no longer grants infinite wood strength on 800-1650 t monoliths!
         uses_wood_rollers = mp.lubricant == "rolling_wood" or (
             meg_na_params is not None and meg_na_params.contact_type == "wood_rollers"
         )
-        if not has_hardened_tech and uses_wood_rollers:
+        if uses_wood_rollers:
             n_rollers = max(4, int(meg.length_m / 0.80))
             contact_w = max(0.60, meg.width_m * 0.70)
             normal_n = meg_mass * g * math.cos(m_theta)
             w_line = normal_n / (n_rollers * contact_w)
             p0_pa = math.sqrt((w_line * 1.5e9) / (math.pi * 0.12 * (1.0 - 0.35**2)))
-            roller_fos = acacia_perp_pa / max(p0_pa, 1.0)
+            wood_allow_pa = acacia_perp_pa * (1.35 if has_hardened_tech else 1.0)
+            roller_fos = wood_allow_pa / max(p0_pa, 1.0)
             if roller_fos < g4_min_fos:
                 g4_min_fos = roller_fos
                 g4_worst_z = meg.elevation_z_m
@@ -1302,7 +1372,7 @@ def evaluate_engine1_gates(
             if roller_fos < 1.2:
                 g4_violations.append(
                     f"Megalith '{meg.id}' wood-roller Hertzian contact ({p0_pa / 1e6:.1f} MPa across "
-                    f"{n_rollers} rollers) crushes acacia perp to grain ({acacia_perp_pa / 1e6:.1f} MPa, "
+                    f"{n_rollers} rollers) crushes hardwood perp to grain ({wood_allow_pa / 1e6:.1f} MPa, "
                     f"FoS={roller_fos:.2f})"
                 )
 
@@ -1425,6 +1495,16 @@ def evaluate_engine1_gates(
             g5_violations.append(
                 f"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds Khufu-attested 0.25 (14 deg) limit"
             )
+        # v3.2: Loose cylindrical wooden rollers are statically unstable (sin(theta) > mu_r*cos(theta))
+        # and cannot stay seated under stones on inclines > 10% (let alone 51.84 deg flanks!)
+        if phase.lubricant == "rolling_wood" and grade > 0.10 and not has_hardened_tech:
+            g5_min_margin = min(g5_min_margin, (0.10 - grade) / max(grade, 0.10))
+            g5_worst_z = c_end.z_top_m
+            g5_worst_course = c_end.course
+            g5_violations.append(
+                f"Phase '{phase.name}': loose rolling_wood rollers are statically unstable on grade {grade:.2f} "
+                f"(> 0.10 rolling-resistance threshold; downhill runaway without captive braked axles)"
+            )
         hf = compute_haul_force_bound(blk_kg, grade, mu_k, primitives, corner)
 
         if phase.haul_unit == "oxen_team":
@@ -1515,6 +1595,44 @@ def evaluate_engine1_gates(
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
+            # v3.2: Steep exterior FLANK_TRACK / ROLLING_CRADLE hauler footing & top-deck packing check!
+            # Humans cannot walk/pull directly on a 51.84 deg cliff without crest redirection; with crest
+            # redirection, ALL concurrent active-face hauling gangs must physically fit on the working deck!
+            if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE) and grade > 0.25:
+                if phase.rope_redirection == "none":
+                    g5_min_margin = min(g5_min_margin, -0.5)
+                    g5_violations.append(
+                        f"Phase '{phase.name}': human gang cannot walk/haul directly on {grade:.2f} "
+                        f"({math.degrees(math.atan(grade)):.1f} deg) face without crest rope redirection"
+                    )
+                else:
+                    req_flank_team = max(4, math.ceil(hf.steady_pull_n / f_hum_sus))
+                    chk_idx = min(phase.course_end - 1, max(0, int(len(site.courses) * 0.88) - 1))
+                    chk_c = site.courses[chk_idx]
+                    concurrent_deck_haulers = (
+                        req_flank_team
+                        * phase.lanes_up
+                        * phase.parallel_tracks_per_face
+                        * len(phase.active_faces)
+                    )
+                    max_deck_pullers = max(8, int(chk_c.area_m2 * 0.35))
+                    # Rope train run length across deck (1.0 m rank pitch across lane_width_m files)
+                    files_lane = max(1, int(phase.lane_width_m / 0.85))
+                    train_len_m = math.ceil(req_flank_team / files_lane) * 1.1
+                    deck_margin = min(
+                        (max_deck_pullers - concurrent_deck_haulers) / max(concurrent_deck_haulers, 1),
+                        (chk_c.side_length_m * 0.85 - train_len_m) / max(train_len_m, 1.0),
+                    )
+                    if deck_margin < g5_min_margin:
+                        g5_min_margin = deck_margin
+                        g5_worst_z = chk_c.z_top_m
+                        g5_worst_course = chk_c.course
+                    if concurrent_deck_haulers > max_deck_pullers or train_len_m > chk_c.side_length_m * 0.85:
+                        g5_violations.append(
+                            f"Phase '{phase.name}': crest-redirected hauling requires {concurrent_deck_haulers} "
+                            f"concurrent deck haulers ({train_len_m:.1f} m rope train) exceeding Course "
+                            f"{chk_c.course} deck capacity ({max_deck_pullers} workers, {chk_c.side_length_m:.1f} m side)"
+                        )
             # Wet-tafla barefoot traction degrades on unstepped straight, spiral, zigzag & IER ramps > 12% grade!
             foot_mult = (
                 max(0.45, 1.0 - 3.5 * (grade - 0.12))
@@ -1549,17 +1667,24 @@ def evaluate_engine1_gates(
     meg_ballast_reset_workers = 0
     peak_meg_crew_workers = 0
     for meg, steady_pull_n, m_grade in meg_hfs:
+        if mp.lubricant == "rolling_wood" and m_grade > 0.10 and not has_hardened_tech:
+            g5_min_margin = min(g5_min_margin, (0.10 - m_grade) / max(m_grade, 0.10))
+            g5_violations.append(
+                f"Megalith '{meg.id}': loose rolling_wood rollers are statically unstable on grade {m_grade:.2f} (> 0.10)"
+            )
         if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT:
-            # Grand Gallery counterweight ballast mass & 46.7 m stroke clearance check (v2.4/v2.5!)
+            # Grand Gallery counterweight ballast mass & 46.7 m stroke clearance check (v2.4/v2.5/v3.2!)
+            # v3.2: Couple counterweight sled friction to T3 corner (no hardcoded 0.14 at pessimistic T3!)
             if site.has_grand_gallery and not has_hardened_tech:
                 gg_th = math.radians(26.2)
+                cw_mu = max(0.12, primitives.sledge_mu_k_tafla_sleepers.pick(corner) * 0.85)
                 eta_sh = (
                     primitives.rope_sheave_efficiency.pick(corner)
                     if mp.rope_redirection == "rotating_sheave"
                     else 0.65
                 )
                 m_cw_kg = (steady_pull_n * 1.15 / max(eta_sh, 0.35)) / (
-                    g * max(math.sin(gg_th) - 0.14 * math.cos(gg_th), 0.05)
+                    g * max(math.sin(gg_th) - cw_mu * math.cos(gg_th), 0.05)
                 )
                 # Bench-riding ballast trolley (3.8 m^2 cross-section, 2400 kg/m^3 stone/sand)
                 trolley_len_m = m_cw_kg / (2400.0 * 3.8)
@@ -1585,13 +1710,14 @@ def evaluate_engine1_gates(
                 # v2.5 symmetry: check counterweight ballast trolley length & multi-stroke re-rigging!
                 if not has_hardened_tech:
                     cw_th = max(math.atan(max(m_grade, 0.10)), math.radians(26.2))
+                    cw_mu_n = max(0.12, primitives.sledge_mu_k_tafla_sleepers.pick(corner) * 0.85)
                     eta_sh = (
                         primitives.rope_sheave_efficiency.pick(corner)
                         if mp.rope_redirection == "rotating_sheave"
                         else 0.65
                     )
                     m_cw_kg = (steady_pull_n * 1.15 / max(eta_sh, 0.35)) / (
-                        g * max(math.sin(cw_th) - 0.14 * math.cos(cw_th), 0.05)
+                        g * max(math.sin(cw_th) - cw_mu_n * math.cos(cw_th), 0.05)
                     )
                     # Wide core-spine ballast track (up to 4.0 m x 2.0 m = 8.0 m^2 cross-section)
                     trolley_cs = (
@@ -1635,11 +1761,19 @@ def evaluate_engine1_gates(
             eff_ma = max(1.0, raw_ma * eff_cap_eta)
             req_capstan_men = max(8, math.ceil(steady_pull_n / (f_hum_sus * eff_ma)))
             peak_meg_crew_workers = max(peak_meg_crew_workers, req_capstan_men)
-            # Each capstan drum needs ~3.5 m spacing along haulage yard (~32 men per capstan pair)
-            max_capstan_men = min(
-                plan.disputed_assumptions.peak_workforce,
-                max(64, int(mp.corridor_width_m / 1.5) * 96),
-            )
+            # v3.2: Realistic 4.5 m horizontal sweep-bar circle spacing for ground capstans (~96 men across
+            # 3 staggered longitudinal rows per 4.5 m lane slice); overhead gantry_crane rigs stack vertically
+            # and longitudinally without 4.5 m ground-circle sweep interference.
+            if meg_na_params.drive_mode == "gantry_crane":
+                max_capstan_men = min(
+                    plan.disputed_assumptions.peak_workforce,
+                    max(256, int(mp.corridor_width_m / 3.0) * 160),
+                )
+            else:
+                max_capstan_men = min(
+                    plan.disputed_assumptions.peak_workforce,
+                    max(64, int(mp.corridor_width_m / 4.5) * 96),
+                )
             cap_margin = (max_capstan_men - req_capstan_men) / max(req_capstan_men, 1)
             if cap_margin < g5_min_margin:
                 g5_min_margin = cap_margin
@@ -1758,7 +1892,8 @@ def evaluate_engine1_gates(
     shift_hrs = plan.disputed_assumptions.effective_shift_hours
     shifts_day = plan.disputed_assumptions.shifts_per_day
     shift_heat_factor = 0.85 if shifts_day == 1 else 0.82
-    daily_shift_mult = 1.0 if shifts_day == 1 else 1.55
+    # v3.2: 2-shift operation in 2560 BCE incurs real twilight/night-hauling efficiency penalty (1.35x vs 1.55x)
+    daily_shift_mult = 1.0 if shifts_day == 1 else 1.35
     single_shift_net_s = shift_hrs * 3600.0 * shift_heat_factor
     net_daily_s = single_shift_net_s * daily_shift_mult
 
@@ -1902,7 +2037,13 @@ def evaluate_engine1_gates(
         elif phase.edge_type == EdgeType.COUNTERWEIGHT:
             headway_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
         elif phase.edge_type == EdgeType.FLANK_TRACK:
-            headway_s = 240.0
+            # v3.2: Enforce kinematic round-trip hoist floor (fixes 1.73 m/s Stealth Wildcard artifact!)
+            v_flank_ms = (
+                1.5
+                if has_hardened_tech
+                else min(0.45, 0.18 / max(math.sin(theta), 0.15)) * labor_prof.power_multiplier
+            )
+            headway_s = max(240.0, 90.0 + (2.0 * path_len) / max(v_flank_ms, 0.08))
         elif phase.edge_type == EdgeType.WATER_LOCK:
             headway_s = 900.0
         elif phase.edge_type == EdgeType.LEVER_TIER:
@@ -1912,7 +2053,13 @@ def evaluate_engine1_gates(
             lanes = min(perim_slots, max_staffed_lanes)
             headway_s = 1800.0
         else:  # ROLLING_CRADLE
-            headway_s = 260.0
+            # v3.2: Enforce kinematic round-trip hoist floor on ROLLING_CRADLE!
+            v_cradle_ms = (
+                1.5
+                if has_hardened_tech
+                else min(0.45, 0.18 / max(math.sin(theta), 0.15)) * labor_prof.power_multiplier
+            )
+            headway_s = max(260.0, 90.0 + (2.0 * path_len) / max(v_cradle_ms, 0.08))
 
         # Weakly couple headway_s to T3 friction & effective human power (incl. labor_prof.power_multiplier!)
         # Normalized to 1.00 identically at central primitives + rotating_corvee_plus_pros (power_mult=1.0).

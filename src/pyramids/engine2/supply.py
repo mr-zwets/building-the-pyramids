@@ -353,10 +353,17 @@ def evaluate_engine2_supply(
         if v_casing_to_extract > 1.0
         else 0
     )
-    # Dedicated quarry-to-base overland haulers (uses net quarried core so leveling reuse doesn't inflate haulers!)
-    quarry_haul_workers = int(
-        math.ceil((v_core_net_quarry / max(eff_bulk_pre_stall * work_days_yr, 1.0)) * 0.45)
-    )
+    # Dedicated quarry-to-base overland haulers (v3.2: billed by actual work-energy conservation with
+    # 1.7x return-walk/rigging overhead — closes 4x under-billing artifact in Desert Minimalist!)
+    daily_q_vol = v_core_net_quarry / max(eff_bulk_pre_stall * work_days_yr, 1.0)
+    local_q_s = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    q_dist_m = local_q_s.distance_m if local_q_s else 450.0
+    q_rise_m = max(0.0, local_q_s.elevation_below_base_m if local_q_s else 15.0)
+    daily_q_work_j = daily_q_vol * rho_core * 9.81 * (q_rise_m + 0.18 * q_dist_m)
+    p_hum_q_w = primitives.human_sustained_power_w.pick(corner) * profile.power_multiplier
+    shift_net_s_q = da.effective_shift_hours * 3600.0 * (0.85 if da.shifts_per_day == 1 else 0.82)
+    energy_q_haulers = int(math.ceil((1.7 * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5)))
+    quarry_haul_workers = max(int(math.ceil(daily_q_vol * 0.45)), energy_q_haulers)
     # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
     earthworks_worker_days = (
         engine1_ramp_masonry_volume_m3 / 0.80
@@ -397,7 +404,10 @@ def evaluate_engine2_supply(
         + n_el * primitives.elephant_water_l_per_day.pick(corner)
     ) / 1000.0
     annual_forage_kt = (daily_forage_t * 365.0) / 1000.0
-    animal_support_workers = int(math.ceil((daily_forage_t * 1000.0) / 80.0)) + n_el * 2 + n_ox // 4
+    # v3.2: Include pack-donkey drovers (1 drover per 5 donkeys; closes 28-people-for-550-donkeys bug!)
+    animal_support_workers = (
+        int(math.ceil((daily_forage_t * 1000.0) / 80.0)) + n_el * 2 + n_ox // 4 + math.ceil(n_donk / 5.0)
+    )
 
     # Mortar decoupled from bedrock_corner void uncertainty (fixed 6% of v_core!)
     mortar_m3 = v_core * 0.06
@@ -418,7 +428,9 @@ def evaluate_engine2_supply(
     human_water_m3_to_carry = max(0.0, daily_total_water_m3 - n_donk * 0.12)
     water_carrier_workers = int(math.ceil(human_water_m3_to_carry / 0.30))
 
-    support_ratio = 0.16 + profile.guard_overseer_fraction
+    # v3.2: Realistic on-site camp & auxiliary trades support (0.28 covers bakers, brewers, mortar-mixers/
+    # porters, track/sledge carpenters, tool-runners & camp logistics — still excludes agricultural hinterland!)
+    support_ratio = 0.28 + profile.guard_overseer_fraction
     support_and_guards = int(math.ceil(direct_workers * support_ratio))
     total_support = support_and_guards + animal_support_workers + water_carrier_workers + rope_maker_workers
     peak_headcount_required = direct_workers + total_support
@@ -438,8 +450,14 @@ def evaluate_engine2_supply(
         mortar_kiln_fuel_kt += cast_mass_kt * 0.05 * 1.10
 
     # Camp cooking/baking/brewing (~0.70 kg dry wood/dung/reeds per camp-worker-day, using year_round_camp_fraction!)
+    # v3.2: 2-shift twilight/night illumination bills torch/lamp fuel (~0.18 kg wood-eq per worker-day on 2nd shift)
+    night_torch_kg = 0.18 if da.shifts_per_day == 2 else 0.0
     camp_cooking_fuel_kt = (
-        peak_headcount_required * profile.year_round_camp_fraction * 365.0 * coupled_total_years * 0.70
+        peak_headcount_required
+        * profile.year_round_camp_fraction
+        * 365.0
+        * coupled_total_years
+        * (0.70 + night_torch_kg)
     ) / 1e6
     # Chisel annealing braziers & smelting charcoal (~0.20 kt dry wood-eq per tonne copper worn)
     copper_forging_fuel_kt = copper_loss_tonnes * 0.20

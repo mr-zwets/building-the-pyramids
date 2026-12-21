@@ -7,7 +7,7 @@ from pyramids.benchmark.harness import (
     run_tightening_ratchet,
 )
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
-from pyramids.core.schemas import SimulatorConfig
+from pyramids.core.schemas import GateStatus, SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
 
 
@@ -46,8 +46,13 @@ def test_archived_pharaoh_agent_runs_all_pass_simulator_v2() -> None:
         plan = load_plan(rdir / "plan.yaml")
         wv = wvs.get(plan.worldview_id) if plan.worldview_id else None
         rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
+        if rdir.name == "2026-12-21-w6-wildcard-hydro-roll-tower":
+            # v3.2 cold-read audit fix: unshored step-levering from Course 145 (0.43 m tread) + 2-shift fuel
+            # now rightly triggers HARD_FAIL on the archived Round 3 w6 plan!
+            assert rep.gates["G2"].status == GateStatus.HARD_FAIL
+            continue
         assert rep.overall_physics_verdict == "PASS", (
-            f"{rdir.name} failed v2 physics: {rep.bottleneck_summary}"
+            f"{rdir.name} failed v3.2 physics: {rep.bottleneck_summary}"
         )
         assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
         if plan.worldview_id == "W1a":
