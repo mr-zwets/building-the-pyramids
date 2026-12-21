@@ -106,16 +106,16 @@ bulk_haulers_per_m_lane:
     Bulk-block hauling team cap per metre of lane width (G5). Integer-valued. Inconsistent with megalith packing (hauler_file_pitch_m x megalith_haulers_per_file ~ 44.7 /m). Placeholder +/-25% band; [verify in E3].
 
 hatnub_max_grade:
-  low: 0.1875
-  central: 0.25
-  high: 0.3125
+  low: 0.2275
+  central: 0.29
+  high: 0.3525
   unit: "dimensionless"
-  source_id: "unsourced_engine_judgement_v3"
-  tier: "T4"
+  source_id: "gourdon_et_al_2020_baefe_hatnoub; jarus_2018_livescience_gourdon"
+  tier: "T3"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Grade cap for HATNUB_RAMP bulk phases and megalith lifts without hardened tech (G5). Published Hatnub ramp slope is reported as >= 20% (docs/external-validation-and-citations.md); 0.25 is not that number. Placeholder +/-25% band; [verify in E3].
+    Grade cap for HATNUB_RAMP bulk phases and megalith lifts without hardened tech (G5). Phase 1 merge (amendment M1, limit field): Gourdon et al. (2020, BAEFE, Hatnoub 2019 report) give the Hatnub quarry ramp slope as ~29% (HIGH DIRECT); the 2018 preliminary report gave >= 20%. central = largest documented instance; band re-centred with the previous width (M2). The ramp is attested at the Hatnub travertine quarry (Khufu era), not at Giza. evidence/source-verification-log.md P1-12-01 (agent-relayed quote), P1-12-02.
 
 upper_check_height_frac:
   low: 0.66

@@ -125,14 +125,14 @@
   },
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.6375,
+   "pass_fraction": 0.7025,
    "years_p10": 19.43,
    "years_p50": 22.2,
    "years_p90": 25.49,
    "fail_gate_counts": {
     "G2": 92,
     "G4": 17,
-    "G5": 51,
+    "G5": 13,
     "G6": 3,
     "G7": 9
    }
@@ -200,7 +200,7 @@
    "fail_gate_counts": {
     "G2": 175,
     "G4": 216,
-    "G5": 189,
+    "G5": 170,
     "G6": 354,
     "G7": 355
    }
@@ -405,14 +405,14 @@
   },
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.2725,
+   "pass_fraction": 0.3625,
    "years_p10": 19.03,
    "years_p50": 22.74,
    "years_p90": 27.98,
    "fail_gate_counts": {
     "G2": 120,
     "G4": 94,
-    "G5": 177,
+    "G5": 74,
     "G6": 58,
     "G7": 58
    }
@@ -433,14 +433,14 @@
   },
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.08,
+   "pass_fraction": 0.12,
    "years_p10": 16.38,
    "years_p50": 19.23,
    "years_p90": 22.35,
    "fail_gate_counts": {
     "G2": 182,
     "G4": 288,
-    "G5": 204,
+    "G5": 103,
     "G6": 1,
     "G7": 1
    }
@@ -461,27 +461,27 @@
   },
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.6075,
+   "pass_fraction": 0.6725,
    "years_p10": 15.66,
    "years_p50": 18.06,
    "years_p90": 21.82,
    "fail_gate_counts": {
     "G2": 103,
     "G4": 17,
-    "G5": 51,
+    "G5": 13,
     "G7": 9
    }
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.3025,
+   "pass_fraction": 0.4025,
    "years_p10": 17.53,
    "years_p50": 19.86,
    "years_p90": 23.3,
    "fail_gate_counts": {
     "G2": 147,
     "G4": 94,
-    "G5": 177
+    "G5": 74
    }
   },
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
@@ -500,14 +500,14 @@
   },
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.575,
+   "pass_fraction": 0.635,
    "years_p10": 20.06,
    "years_p50": 22.75,
    "years_p90": 26.14,
    "fail_gate_counts": {
     "G2": 103,
     "G4": 17,
-    "G5": 51,
+    "G5": 13,
     "G6": 4,
     "G7": 38
    }
@@ -517,23 +517,23 @@
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": [
    [
     "summit_cap_height_frac",
-    0.1396
-   ],
-   [
-    "hatnub_max_grade",
-    -0.0886
+    0.1747
    ],
    [
     "rope_diameter_cap_m",
-    -0.0425
+    -0.0365
    ],
    [
     "haulers_per_m_lane",
-    -0.0357
+    -0.0342
    ],
    [
-    "shift_heat_factor_2shift",
-    0.0321
+    "rope_bend_straight",
+    -0.0309
+   ],
+   [
+    "hatnub_max_grade",
+    -0.028
    ]
   ],
   "plans/baselines/04b-houdin-steelman-2shift.yaml": [
@@ -626,112 +626,112 @@
   ],
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": [
    [
-    "hatnub_max_grade",
-    -0.1499
+    "summit_cap_height_frac",
+    0.1152
    ],
    [
-    "summit_cap_height_frac",
-    0.0958
+    "hatnub_max_grade",
+    -0.0915
    ],
    [
     "rope_diameter_cap_m",
-    -0.0901
+    -0.0841
    ],
    [
     "shift_heat_factor_1shift",
-    -0.0324
+    -0.0382
    ],
    [
-    "max_haul_speed_m_s",
-    -0.0268
+    "shift_heat_factor_2shift",
+    0.0335
    ]
   ],
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": [
    [
-    "gallery_sheave_width_frac",
-    -0.1538
-   ],
-   [
-    "hatnub_max_grade",
-    -0.1445
-   ],
-   [
     "rope_diameter_cap_m",
-    -0.1404
+    -0.1475
+   ],
+   [
+    "gallery_sheave_width_frac",
+    -0.1415
    ],
    [
     "ier_check_height_frac",
-    0.1119
+    0.1179
    ],
    [
-    "lever_stack_workforce_frac",
-    -0.0749
+    "hatnub_max_grade",
+    -0.0797
+   ],
+   [
+    "meg_file_spacing_m",
+    0.0561
    ]
   ],
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": [
    [
     "summit_cap_height_frac",
-    0.1441
-   ],
-   [
-    "hatnub_max_grade",
-    -0.0752
-   ],
-   [
-    "rope_diameter_cap_m",
-    -0.0347
+    0.1754
    ],
    [
     "shift_heat_factor_2shift",
-    0.0335
+    0.0288
    ],
    [
-    "hauler_rank_pitch_m",
-    -0.0316
+    "rope_derate_splice",
+    0.0281
+   ],
+   [
+    "rope_diameter_cap_m",
+    -0.0276
+   ],
+   [
+    "two_shift_daily_mult",
+    0.0267
    ]
   ],
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": [
    [
-    "hatnub_max_grade",
-    -0.1484
+    "rope_diameter_cap_m",
+    -0.0987
    ],
    [
-    "rope_diameter_cap_m",
-    -0.0936
+    "hatnub_max_grade",
+    -0.0909
    ],
    [
     "summit_cap_height_frac",
-    0.0911
-   ],
-   [
-    "ier_check_height_frac",
-    0.0633
+    0.0906
    ],
    [
     "ier_min_vert_pitch_m",
-    0.054
+    0.065
+   ],
+   [
+    "ier_check_height_frac",
+    0.0587
    ]
   ],
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": [
    [
     "summit_cap_height_frac",
-    0.1369
-   ],
-   [
-    "hatnub_max_grade",
-    -0.0755
+    0.1615
    ],
    [
     "rope_diameter_cap_m",
-    -0.0355
-   ],
-   [
-    "hauler_rank_pitch_m",
-    -0.0286
+    -0.0296
    ],
    [
     "shift_heat_factor_2shift",
-    0.0285
+    0.026
+   ],
+   [
+    "hauler_body_mass_kg",
+    0.0256
+   ],
+   [
+    "earthwork_m3_day_loose",
+    0.0232
    ]
   ]
  }
