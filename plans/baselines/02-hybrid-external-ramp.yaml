@@ -2,26 +2,26 @@ plan_id: "02-hybrid-external-ramp"
 site_id: "giza-khufu"
 mode: "mode_b_worldview"
 worldview_id: "W1a"
-description: "Combined lower straight south ramp to z~65 m (bulk + granite beams) + upper clinging spiral wrap-around ramp (Lehner/Stadelmann/Smith)."
+description: "Combined lower straight south ramp to z~49.6 m (Course 58, geotechnically sound dressed-stone gravity walls) + upper clinging spiral wrap-around ramp (Lehner/Stadelmann/Smith)."
 disputed_assumptions:
   max_duration_years: 27.0
   peak_workforce: 35000
 lifting_phases:
   - name: "lower_straight_ramp"
     course_start: 1
-    course_end: 90
+    course_end: 58
     edge_type: "straight_ramp"
     active_faces: ["south"]
-    grade_tan_theta: 0.095
+    grade_tan_theta: 0.085
     lanes_up: 3
     lanes_down: 2
     lane_width_m: 3.2
     retaining_wall_type: "dressed_stone_retained"
     lubricant: "wetted_tafla_sleepers"
     runaway_arrest: "bollard_chock_stations"
-    recycle_into_upper_core_fraction: 0.30
+    recycle_into_upper_core_fraction: 0.35
   - name: "upper_spiral_wrap"
-    course_start: 91
+    course_start: 59
     course_end: 210
     edge_type: "spiral_ramp"
     active_faces: ["south", "west", "north", "east"]
@@ -36,9 +36,9 @@ lifting_phases:
     recycle_into_upper_core_fraction: 0.15
 megalith_plan:
   delivery_mechanism: "straight_ramp"
-  handover_elevation_m: 64.0
+  handover_elevation_m: 49.6
   final_lift_mechanism: "straight_ramp"
-  grade_tan_theta: 0.095
+  grade_tan_theta: 0.085
   corridor_width_m: 12.0
   has_90deg_turns: false
   burst_heave_and_chock: true

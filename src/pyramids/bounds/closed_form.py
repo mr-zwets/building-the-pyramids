@@ -11,9 +11,9 @@ from dataclasses import dataclass
 from typing import Literal
 
 from pyramids.core.invariants import check_volume_identity
-from pyramids.core.schemas import PrimitiveSet, SiteDossier
+from pyramids.core.schemas import CornerLiteral, PrimitiveSet, SiteDossier
 
-Corner = Literal["low", "central", "high"]
+Corner = CornerLiteral
 
 
 @dataclass(frozen=True)
@@ -83,9 +83,10 @@ def compute_gravity_floor(
     v_masonry = v_gross - v_bedrock - v_voids
     check_volume_identity(v_gross, v_bedrock, v_masonry, v_voids)
 
-    # Bedrock knoll occupies lower courses up to ~12 m; allocate bedrock reduction
-    # proportionally across courses with z_top <= 14 m so upper courses keep full stone mass.
-    low_band_vol = sum(c.core_volume_m3 for c in site.courses if c.z_top_m <= 14.0)
+    # Bedrock knoll occupies lower courses up to bedrock_knoll_max_z_m; allocate bedrock reduction
+    # proportionally across courses within that band so upper courses keep full stone mass.
+    knoll_z = site.bedrock_knoll_max_z_m
+    low_band_vol = sum(c.core_volume_m3 for c in site.courses if c.z_top_m <= knoll_z)
     bedrock_frac_in_low = min(0.85, v_bedrock / max(low_band_vol, 1.0))
 
     total_core_mass_kg = 0.0
@@ -95,7 +96,7 @@ def compute_gravity_floor(
     for c in site.courses:
         z_mid = 0.5 * (c.z_bottom_m + c.z_top_m)
         core_v = c.core_volume_m3 * (1.0 - f_void)
-        if c.z_top_m <= 14.0:
+        if c.z_top_m <= knoll_z:
             core_v *= 1.0 - bedrock_frac_in_low
         casing_v = c.casing_volume_m3
 
@@ -111,9 +112,9 @@ def compute_gravity_floor(
         if "granite" in meg.lithology.lower():
             m_tot = meg.count * (
                 meg.unit_mass_low_kg
-                if primitive_corner == "low"
+                if primitive_corner in ("low", "optimistic")
                 else meg.unit_mass_high_kg
-                if primitive_corner == "high"
+                if primitive_corner in ("high", "pessimistic")
                 else meg.unit_mass_central_kg
             )
             total_granite_mass_kg += m_tot
@@ -196,11 +197,16 @@ def compute_haul_force_bound(
     mu_k: float,
     primitives: PrimitiveSet,
     primitive_corner: Corner = "central",
+    mu_s_override: float | None = None,
 ) -> HaulForceBound:
     """Static breakaway, steady kinetic, and dynamic design hauling force on slope."""
     g = primitives.gravity_m_s2.pick(primitive_corner)
     theta = math.atan(grade_tan_theta)
-    mu_s = mu_k * primitives.static_breakaway_ratio.pick(primitive_corner)
+    mu_s = (
+        max(mu_k, mu_s_override)
+        if mu_s_override is not None
+        else mu_k * primitives.static_breakaway_ratio.pick(primitive_corner)
+    )
     k_dyn = primitives.dynamic_surge_factor.pick(primitive_corner)
 
     steady_n = mass_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
@@ -262,4 +268,83 @@ def compute_hydrostatic_bound(
         outward_force_per_m_width_mn=thrust_n_per_m / 1e6,
         unreinforced_masonry_sliding_fos=fos,
         water_lift_energy_mj_per_1000m3=e_lift_mj,
+    )
+
+
+@dataclass(frozen=True)
+class GravityWallResult:
+    height_m: float
+    lateral_thrust_mn_per_m: float
+    overturning_moment_mnm_per_m: float
+    required_wall_base_m: float
+    actual_wall_base_m: float
+    sliding_fos: float
+    overturning_fos: float
+    toe_bearing_mpa: float
+    min_fos: float
+
+
+def compute_gravity_wall_equilibrium(
+    height_m: float,
+    wall_type: str,
+    fill_density_kg_m3: float,
+    wall_density_kg_m3: float,
+    phi_rad: float,
+    mu_joint: float,
+    g: float = 9.793,
+    q_surcharge_pa: float = 15000.0,
+) -> GravityWallResult:
+    """Real Rankine gravity-wall sliding, overturning & toe-bearing equilibrium (per m run).
+
+    For a trapezoidal gravity wall (base B, top 0.25*B, average thickness 0.625*B):
+      Weight W = 0.625 * gamma_wall * B * H
+      Centroid from toe x_cg ~ 0.44 * B
+      Lateral active thrust P_a = 0.5 * K_a * gamma_fill * H^2 + K_a * q * H
+      Overturning moment M_o = (1/6) * K_a * gamma_fill * H^3 + 0.5 * K_a * q * H^2
+    """
+    h = max(height_m, 0.5)
+    k_a = (1.0 - math.sin(phi_rad)) / (1.0 + math.sin(phi_rad))
+    gamma_f = fill_density_kg_m3 * g
+    gamma_w = wall_density_kg_m3 * g
+
+    p_a = 0.5 * k_a * gamma_f * h * h + k_a * q_surcharge_pa * h
+    m_o = (1.0 / 6.0) * k_a * gamma_f * (h**3) + 0.5 * k_a * q_surcharge_pa * (h**2)
+
+    # Required base width B to satisfy FoS_slide >= 1.50 and FoS_OT >= 2.00
+    b_slide = (1.50 * p_a) / max(0.625 * gamma_w * h * mu_joint, 1.0)
+    b_ot = math.sqrt((2.00 * m_o) / max(0.625 * 0.44 * gamma_w * h, 1.0))
+    req_b = max(b_slide, b_ot)
+
+    # Physical wall proportion provided by each construction typology:
+    # - dressed_stone_retained: cyclopean battered limestone gravity walls (B ~ 0.48*H up to 26 m;
+    #   sound up to ~55 m, fails sliding/overturning above ~60 m due to dry-masonry settlement & scale!)
+    # - tafla_mudbrick_cellular: cellular mudbrick/tafla walls (B ~ 0.44*H up to 14 m;
+    #   sound up to ~32 m, fails above ~38-45 m without stone buttressing)
+    if wall_type == "dressed_stone_retained":
+        eff_gamma_w = gamma_w
+        actual_b = max(2.5, min(0.48 * h, 26.0))
+    elif wall_type == "tafla_mudbrick_cellular":
+        eff_gamma_w = 1750.0 * g
+        actual_b = max(2.0, min(0.44 * h, 14.0))
+    else:
+        eff_gamma_w = gamma_w
+        actual_b = max(1.5, 0.36 * h)
+
+    w_wall = 0.625 * eff_gamma_w * actual_b * h
+    fos_slide = (mu_joint * w_wall) / max(p_a, 1.0)
+    fos_ot = (w_wall * 0.44 * actual_b) / max(m_o, 1.0)
+    # Eccentric toe bearing pressure (MPa): q_max = (W/B)*(1 + 6*e/B)
+    x_res = (w_wall * 0.44 * actual_b - m_o) / max(w_wall, 1.0)
+    ecc = max(0.0, 0.5 * actual_b - x_res)
+    toe_pa = (w_wall / max(actual_b, 0.5)) * (1.0 + 6.0 * min(ecc / max(actual_b, 0.5), 0.5))
+    return GravityWallResult(
+        height_m=h,
+        lateral_thrust_mn_per_m=p_a / 1e6,
+        overturning_moment_mnm_per_m=m_o / 1e6,
+        required_wall_base_m=req_b,
+        actual_wall_base_m=actual_b,
+        sliding_fos=fos_slide,
+        overturning_fos=fos_ot,
+        toe_bearing_mpa=toe_pa / 1e6,
+        min_fos=min(fos_slide, fos_ot),
     )

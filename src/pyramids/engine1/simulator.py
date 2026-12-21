@@ -1,4 +1,4 @@
-"""Engine 1 end-to-end plan evaluator and 2x3 concordance classifier."""
+"""Engine 1 + Engine 2 end-to-end plan evaluator, strict 13-axis worldview compliance & 2x3 concordance."""
 
 from __future__ import annotations
 
@@ -23,6 +23,21 @@ from pyramids.engine1.gates import evaluate_engine1_gates
 from pyramids.engine2.supply import evaluate_engine2_supply
 from pyramids.micro_des.spot_checker import run_micro_des_audit
 from pyramids.micro_des.stochastic import run_stochastic_shocks
+
+# Minimum required tech tier per EdgeType (enforces worldview tech discipline!)
+_EDGE_REQUIRED_TIER: dict[EdgeType, str] = {
+    EdgeType.STRAIGHT_RAMP: "old_kingdom_attested",
+    EdgeType.SPIRAL_RAMP: "old_kingdom_attested",
+    EdgeType.ZIGZAG_RAMP: "old_kingdom_attested",
+    EdgeType.HATNUB_RAMP: "old_kingdom_attested",
+    EdgeType.LEVER_TIER: "old_kingdom_attested",
+    EdgeType.INTERNAL_RAMP: "unpreserved_bronze_age_wood_rope",
+    EdgeType.INTEGRATED_EDGE_RAMP: "unpreserved_bronze_age_wood_rope",
+    EdgeType.COUNTERWEIGHT: "unpreserved_bronze_age_wood_rope",
+    EdgeType.FLANK_TRACK: "unpreserved_bronze_age_wood_rope",
+    EdgeType.ROLLING_CRADLE: "unpreserved_bronze_age_wood_rope",
+    EdgeType.WATER_LOCK: "hydraulic_internal",
+}
 
 
 def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
@@ -118,20 +133,64 @@ def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
 def _check_worldview_compliance(
     plan: ConstructionPlan, worldview: WorldviewPreset | None
 ) -> Literal["PASS", "WORLDVIEW_FAIL", "N/A"]:
+    """Enforce ALL 13 disputed-assumption axes + EdgeType tech-tier discipline."""
     if worldview is None or plan.mode == "mode_a_sandbox":
         return "N/A"
-    if worldview.allow_novel_assumptions:
-        return "PASS"
-    if plan.novel_assumptions:
-        return "WORLDVIEW_FAIL"
     da = plan.disputed_assumptions
     wv = worldview.disputed_assumptions
+
+    # Even Wildcard W6 must obey its own declared duration & workforce ceilings!
     if da.max_duration_years > wv.max_duration_years + 1e-6:
         return "WORLDVIEW_FAIL"
     if da.peak_workforce > wv.peak_workforce:
         return "WORLDVIEW_FAIL"
-    if not set(da.allowed_tech_tiers).issubset(set(wv.allowed_tech_tiers)):
+
+    if worldview.allow_novel_assumptions:
+        return "PASS"
+
+    # Strict Mode B worldviews: enforce every axis!
+    if plan.novel_assumptions:
         return "WORLDVIEW_FAIL"
+    if abs(da.epoch_bce - wv.epoch_bce) > 600:
+        return "WORLDVIEW_FAIL"
+    if da.climate_regime != wv.climate_regime:
+        return "WORLDVIEW_FAIL"
+    if da.nile_access != wv.nile_access:
+        return "WORLDVIEW_FAIL"
+    if da.stone_form != wv.stone_form:
+        return "WORLDVIEW_FAIL"
+    if da.working_days_per_year > wv.working_days_per_year:
+        return "WORLDVIEW_FAIL"
+    if da.effective_shift_hours > wv.effective_shift_hours + 1e-6:
+        return "WORLDVIEW_FAIL"
+    if da.shifts_per_day > wv.shifts_per_day:
+        return "WORLDVIEW_FAIL"
+    if da.quarry_active_benches > wv.quarry_active_benches:
+        return "WORLDVIEW_FAIL"
+    if da.draft_animals.donkeys > wv.draft_animals.donkeys:
+        return "WORLDVIEW_FAIL"
+    if da.draft_animals.oxen > wv.draft_animals.oxen:
+        return "WORLDVIEW_FAIL"
+    if da.draft_animals.elephants > wv.draft_animals.elephants:
+        return "WORLDVIEW_FAIL"
+
+    allowed = set(wv.allowed_tech_tiers)
+    if not set(da.allowed_tech_tiers).issubset(allowed):
+        return "WORLDVIEW_FAIL"
+
+    # Enforce EdgeType and rotating_sheave compliance against worldview allowed_tech_tiers
+    for p in plan.lifting_phases:
+        req_tier = _EDGE_REQUIRED_TIER.get(p.edge_type)
+        if req_tier and req_tier not in allowed:
+            return "WORLDVIEW_FAIL"
+        if p.rope_redirection == "rotating_sheave" and "unpreserved_bronze_age_wood_rope" not in allowed:
+            return "WORLDVIEW_FAIL"
+    if (
+        plan.megalith_plan.rope_redirection == "rotating_sheave"
+        and "unpreserved_bronze_age_wood_rope" not in allowed
+    ):
+        return "WORLDVIEW_FAIL"
+
     return "PASS"
 
 
@@ -142,7 +201,7 @@ def evaluate_plan(
     config: SimulatorConfig | None = None,
     worldview: WorldviewPreset | None = None,
 ) -> FeasibilityReport:
-    """Deterministically evaluate a ConstructionPlan through Engine 1 (Gates G1-G6)."""
+    """Deterministically evaluate a ConstructionPlan through Engine 1 & Engine 2 (Simulator v2)."""
     cfg = config or SimulatorConfig()
     check_precedence(site, plan)
 
@@ -160,7 +219,6 @@ def evaluate_plan(
         bedrock_corner=cfg.bedrock_corner,
     )
 
-    # Runtime mass-conservation invariant on temporary fill
     rho_fill = primitives.ramp_fill_density_kg_m3.pick(cfg.primitive_corner)
     check_mass_conservation(
         sourced_kg=m.total_temp_fill_m3 * rho_fill,
@@ -170,7 +228,6 @@ def evaluate_plan(
         disposed_kg=m.disposed_temp_fill_m3 * rho_fill,
     )
 
-    # Optional Phase 2: 2D SimPy + shapely Micro-DES bottleneck spot-checker
     micro_audit = (
         run_micro_des_audit(
             site,
@@ -184,12 +241,12 @@ def evaluate_plan(
     )
     congestion_pen = micro_audit.congestion_penalty_applied if micro_audit else 1.0
 
-    # Optional Phase 3: Engine 2 coupled upstream supply, consumables, labor regime & fauna
     gates_out = dict(m.gates)
     engine2_rep = None
     effective_bulk_years = m.bulk_stacking_years
     effective_total_years = m.total_years
-    bottlenecks_out = list(m.bottleneck_summary)
+    quarry_years_for_stoch = 0.0
+    barge_years_for_stoch = 0.0
 
     if cfg.supply_mode == "coupled":
         engine2_rep, gate_g7 = evaluate_engine2_supply(
@@ -199,37 +256,55 @@ def evaluate_plan(
             engine1_bulk_years=m.bulk_stacking_years,
             engine1_granite_years=m.granite_campaign_years,
             engine1_temp_finish_years=m.temp_works_and_finishing_years,
+            engine1_transition_years=m.transition_years,
             engine1_total_temp_fill_m3=m.total_temp_fill_m3,
+            engine1_ramp_masonry_volume_m3=m.ramp_masonry_volume_m3,
+            engine1_ramp_surface_area_m2=m.ramp_surface_area_m2,
+            engine1_rope_work_km_blocks=m.rope_work_km_blocks,
             engine1_peak_stack_workers=m.peak_total_stacking_workers,
             corner=cfg.primitive_corner,
             bedrock_corner=cfg.bedrock_corner,
         )
         gates_out["G7"] = gate_g7
-        # Coupled schedule cannot outrun quarry extraction, Tura seasonal barges, or Aswan granite prep!
+        quarry_years_for_stoch = engine2_rep.quarry_constrained_years
+        barge_years_for_stoch = engine2_rep.tura_barge_years
         effective_bulk_years = max(
             m.bulk_stacking_years,
             engine2_rep.quarry_constrained_years,
             engine2_rep.tura_barge_years,
         )
+        # Consistent unbundled transition_years across Engine 1 & Engine 2!
         effective_total_years = (
             effective_bulk_years
             + m.granite_campaign_years
             + engine2_rep.granite_stall_years
             + 0.65 * m.temp_works_and_finishing_years
+            + m.transition_years
         )
-        if gate_g7.status == GateStatus.HARD_FAIL and gate_g7.violations:
-            bottlenecks_out.insert(0, f"G7 (HARD_FAIL): {gate_g7.violations[0]}")
 
-    # Optional Phase 2: Seeded Monte Carlo operational shock engine (P50/P90/P99)
+    # Re-rank bottleneck summary across ALL gates G1-G7 (never hides MARGINAL G7!)
+    ranked_all = sorted(
+        gates_out.values(),
+        key=lambda r: (0 if r.status == GateStatus.HARD_FAIL else 1, r.min_margin),
+    )
+    bottlenecks_out = [
+        f"{r.gate_id} ({r.status.value}, margin={r.min_margin:+.2f} at z={r.worst_elevation_m:.0f} m): "
+        + (r.violations[0] if r.violations else r.name)
+        for r in ranked_all[:4]
+    ]
+
     granite_stall_yr = engine2_rep.granite_stall_years if engine2_rep else 0.0
     stoch_summary = (
         run_stochastic_shocks(
             site,
             primitives,
             plan,
-            base_bulk_years=effective_bulk_years,
+            base_stack_years=m.bulk_stacking_years,
+            base_quarry_years=quarry_years_for_stoch,
+            base_barge_years=barge_years_for_stoch,
             base_granite_years=m.granite_campaign_years + granite_stall_yr,
             base_temp_finish_years=m.temp_works_and_finishing_years,
+            base_transition_years=m.transition_years,
             congestion_penalty=congestion_pen,
             n_runs=cfg.stochastic_runs,
             seed=cfg.seed,
@@ -238,7 +313,6 @@ def evaluate_plan(
         else None
     )
 
-    # Tier-1 Universal Physics Verdict (G1-G7 hard fails + Micro-DES 2D deadlocks)
     any_hard_fail = any(g.status == GateStatus.HARD_FAIL for g in gates_out.values())
     if micro_audit and micro_audit.deadlocks_detected > 0:
         any_hard_fail = True
@@ -262,7 +336,7 @@ def evaluate_plan(
         total_temp_fill_m3=round(m.total_temp_fill_m3, 1),
         embodied_mechanical_energy_tj=round(m.embodied_mechanical_energy_tj, 2),
         gravity_floor_monument_tj=round(grav.e_monument_above_base_tj, 2),
-        bottleneck_summary=bottlenecks_out[:4],
+        bottleneck_summary=bottlenecks_out,
         concordance=_classify_concordance(plan),
         micro_des_audit=micro_audit,
         stochastic_summary=stoch_summary,

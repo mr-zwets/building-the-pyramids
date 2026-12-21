@@ -48,6 +48,9 @@ class EdgeType(StrEnum):
     NOVEL_EDGE = "novel_edge"
 
 
+CornerLiteral = Literal["low", "central", "high", "optimistic", "pessimistic"]
+
+
 class BoundedValue(BaseModel):
     """Physical or experimental quantity with explicit [low, central, high] bounds."""
 
@@ -60,6 +63,7 @@ class BoundedValue(BaseModel):
     source_id: str
     tier: SourceTier
     lock_status: LockStatus = LockStatus.BOUNDED_ESTIMATE
+    adverse_direction: Literal["low", "high", "neutral"] = "neutral"
     notes: str = ""
 
     @model_validator(mode="after")
@@ -70,11 +74,23 @@ class BoundedValue(BaseModel):
             )
         return self
 
-    def pick(self, corner: Literal["low", "central", "high"] = "central") -> float:
+    def pick(self, corner: CornerLiteral = "central") -> float:
         if corner == "low":
             return self.low
         if corner == "high":
             return self.high
+        if corner == "pessimistic":
+            if self.adverse_direction == "high":
+                return self.high
+            if self.adverse_direction == "low":
+                return self.low
+            return self.central
+        if corner == "optimistic":
+            if self.adverse_direction == "high":
+                return self.low
+            if self.adverse_direction == "low":
+                return self.high
+            return self.central
         return self.central
 
 
@@ -93,6 +109,9 @@ class CourseSpec(BaseModel):
     casing_volume_m3: float = Field(ge=0)
     core_volume_m3: float = Field(ge=0)
     typical_block_mass_kg: float = Field(gt=0)
+    typical_block_length_m: float = Field(default=2.2, gt=0)
+    typical_block_width_m: float = Field(default=1.3, gt=0)
+    course_slope_deg: float | None = Field(default=None, gt=0, le=90)
 
 
 class MegalithElement(BaseModel):
@@ -167,11 +186,17 @@ class SiteDossier(BaseModel):
     plateau: PlateauBoundary
     grand_gallery_z_range_m: tuple[float, float] = (21.0, 43.0)
     grand_gallery_length_m: float = 46.7
+    has_grand_gallery: bool = True
+    bedrock_knoll_max_z_m: float = 14.0
+    regional_copper_annual_ceiling_t: float = 8.5
+    regional_copper_stockpile_t: float = 35.0
+    regional_timber_ceiling_arid_m3: float = 35000.0
+    regional_fuel_ceiling_arid_kt: float = 140.0
 
     def net_masonry_volume_m3(
         self,
-        bedrock_corner: Literal["low", "central", "high"] = "central",
-        void_corner: Literal["low", "central", "high"] = "central",
+        bedrock_corner: CornerLiteral = "central",
+        void_corner: CornerLiteral = "central",
     ) -> float:
         f_bed = self.bedrock_volume_fraction.pick(bedrock_corner)
         f_void = self.internal_void_and_porosity_fraction.pick(void_corner)
@@ -217,7 +242,9 @@ class PrimitiveSet(BaseModel):
     rope_capstan_mu_fixed_wood: BoundedValue
     rope_sheave_efficiency: BoundedValue
     cedar_bending_mpa: BoundedValue
+    cedar_perp_bearing_mpa: BoundedValue
     acacia_bearing_mpa: BoundedValue
+    acacia_perp_bearing_mpa: BoundedValue
     limestone_bearing_mpa: BoundedValue
     masonry_joint_mu: BoundedValue
     granite_flexural_tensile_mpa: BoundedValue
@@ -432,10 +459,10 @@ class SimulatorConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     supply_mode: Literal["infinite_base", "coupled"] = "infinite_base"
-    primitive_corner: Literal["low", "central", "high"] = "central"
-    bedrock_corner: Literal["low", "central", "high"] = "central"
+    primitive_corner: CornerLiteral = "central"
+    bedrock_corner: CornerLiteral = "central"
     run_micro_des: bool = False
-    micro_des_courses: list[int] = Field(default=[1, 50, 75, 130, 195])
+    micro_des_courses: list[int] | None = None
     stochastic_runs: int = Field(default=0, ge=0)
     seed: int = 42
 
@@ -492,9 +519,18 @@ class Engine2Report(BaseModel):
     granite_stall_years: float = 0.0
     mortar_total_kt: float
     mortar_kiln_fuel_kt: float
+    camp_and_forging_fuel_kt: float = 0.0
+    total_biomass_fuel_kt: float = 0.0
     copper_abrasion_loss_tonnes: float
     annual_copper_loss_tonnes: float = 0.0
+    peak_annual_copper_loss_tonnes: float = 0.0
+    copper_budget_limit_tonnes: float = 0.0
     timber_m3_required: float = 0.0
+    rope_wear_tonnes: float = 0.0
+    ramp_masonry_volume_m3: float = 0.0
+    earthworks_workers: int = 0
+    daily_total_water_m3: float = 0.0
+    harbor_phyle_equivalents: float = 0.0
     peak_total_headcount_required: int
     quarry_and_dressing_workers: int
     stacking_workers: int

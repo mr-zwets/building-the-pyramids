@@ -6,13 +6,15 @@ from typing import Literal
 
 from pyramids.core.schemas import (
     ConstructionPlan,
+    CornerLiteral,
     PrimitiveSet,
     SimulatorConfig,
     SiteDossier,
 )
 from pyramids.engine1.simulator import evaluate_plan
 
-Corner = Literal["low", "central", "high"]
+BedrockCorner = Literal["low", "central", "high"]
+AdverseCorner = Literal["optimistic", "central", "pessimistic"]
 
 
 def compute_shadow_prices(
@@ -95,14 +97,14 @@ def compute_shadow_prices(
         evaluate_plan(site, primitives, p_lane, cfg).estimated_years_total - base_y, 3
     )
 
-    # 6. Pessimistic vs central T3 primitive corner
-    p_high = evaluate_plan(
+    # 6. True pessimistic vs central T3 primitive corner (worst loads + worst material resistances!)
+    p_pess = evaluate_plan(
         site,
         primitives,
         plan,
-        SimulatorConfig(supply_mode=supply_mode, primitive_corner="high", bedrock_corner="low"),
+        SimulatorConfig(supply_mode=supply_mode, primitive_corner="pessimistic", bedrock_corner="low"),
     )
-    prices["pessimistic_t3_corner"] = round(p_high.estimated_years_total - base_y, 3)
+    prices["pessimistic_t3_corner"] = round(p_pess.estimated_years_total - base_y, 3)
 
     return prices
 
@@ -113,12 +115,13 @@ def compute_primitive_survival(
     plan: ConstructionPlan,
     supply_mode: Literal["infinite_base", "coupled"] = "coupled",
 ) -> float:
-    """Fraction of the 3x3 (primitive_corner x bedrock_corner) T3 uncertainty box that passes."""
-    corners: tuple[Corner, ...] = ("low", "central", "high")
+    """Fraction of the 3x3 (adverse primitive_corner x bedrock_corner) T3 uncertainty box that passes."""
+    p_corners: tuple[CornerLiteral, ...] = ("optimistic", "central", "pessimistic")
+    b_corners: tuple[BedrockCorner, ...] = ("low", "central", "high")
     passed = 0
     total = 0
-    for pc in corners:
-        for bc in corners:
+    for pc in p_corners:
+        for bc in b_corners:
             total += 1
             rep = evaluate_plan(
                 site,

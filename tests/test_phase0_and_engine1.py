@@ -131,17 +131,17 @@ def test_engine1_catches_physical_failures_and_passes_viable_hybrids() -> None:
     assert rep_levers.overall_physics_verdict == "HARD_FAIL"
     assert rep_levers.gates["G4"].status == GateStatus.HARD_FAIL
 
-    # Hybrid external ramp & Wildcard novel cradle should PASS Engine 1 deterministically
+    # Geotechnically sound hybrid external ramp & steelmanned Rosell Roig edge-ramp PASS Engine 1
     rep_hybrid = evaluate_plan(site, prims, load_plan(bdir / "02-hybrid-external-ramp.yaml"))
     assert rep_hybrid.overall_physics_verdict == "PASS"
 
-    rep_novel = evaluate_plan(site, prims, load_plan(bdir / "10-wildcard-novel-cradle.yaml"))
-    assert rep_novel.overall_physics_verdict == "PASS"
-    assert rep_novel.concordance.category.value == "NOVEL_COMPATIBLE"
+    rep_ier = evaluate_plan(site, prims, load_plan(bdir / "06b-rosell-roig-steelman.yaml"))
+    assert rep_ier.overall_physics_verdict == "PASS"
+    assert rep_ier.concordance.category.value == "NOVEL_COMPATIBLE"
 
     # Byte-identical determinism check
-    rep_novel_2 = evaluate_plan(site, prims, load_plan(bdir / "10-wildcard-novel-cradle.yaml"))
-    assert rep_novel.model_dump_json() == rep_novel_2.model_dump_json()
+    rep_ier_2 = evaluate_plan(site, prims, load_plan(bdir / "06b-rosell-roig-steelman.yaml"))
+    assert rep_ier.model_dump_json() == rep_ier_2.model_dump_json()
 
 
 def test_worldviews_and_granite_corner_collision_check() -> None:

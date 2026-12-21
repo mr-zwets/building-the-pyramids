@@ -10,7 +10,7 @@ from pyramids.engine1.simulator import evaluate_plan
 def test_engine2_quarry_bound_vs_multi_bench_switching() -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
-    base = load_plan(repo_root() / "plans" / "baselines" / "10-wildcard-novel-cradle.yaml")
+    base = load_plan(repo_root() / "plans" / "baselines" / "06b-rosell-roig-steelman.yaml")
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
 
     # Single-bench quarry (~900 m face -> ~330 m3/d, testing Dubray & Choi 2026) is quarry-bound
@@ -22,7 +22,7 @@ def test_engine2_quarry_bound_vs_multi_bench_switching() -> None:
     r1 = evaluate_plan(site, prims, p_1bench, cfg)
     assert r1.engine2_report is not None
     assert r1.engine2_report.is_quarry_bound
-    assert r1.engine2_report.quarry_constrained_years > 15.0
+    assert r1.engine2_report.quarry_constrained_years > 18.0
 
     # 3 stepped benches expand working face and shift bottleneck back toward lifting
     p_3bench = base.model_copy(
@@ -119,7 +119,8 @@ def test_engine2_consumables_copper_and_mortar_fuel_nonzero_and_realistic() -> N
     plan = load_plan(repo_root() / "plans" / "baselines" / "02-hybrid-external-ramp.yaml")
     r = evaluate_plan(site, prims, plan, SimulatorConfig(supply_mode="coupled"))
     assert r.engine2_report is not None
-    # ~300-500 kt mortar, ~20-40 kt kiln fuel, ~80-150 tonnes copper abrasion loss
-    assert 250.0 < r.engine2_report.mortar_total_kt < 550.0
-    assert 15.0 < r.engine2_report.mortar_kiln_fuel_kt < 50.0
+    # ~200-350 kt gypsum mortar, ~14-35 kt kiln fuel, >50 kt total biomass (incl. camp/forging), >80 t copper
+    assert 200.0 < r.engine2_report.mortar_total_kt < 350.0
+    assert 14.0 < r.engine2_report.mortar_kiln_fuel_kt < 35.0
+    assert r.engine2_report.total_biomass_fuel_kt > r.engine2_report.mortar_kiln_fuel_kt * 2.5
     assert 50.0 < r.engine2_report.copper_abrasion_loss_tonnes < 200.0

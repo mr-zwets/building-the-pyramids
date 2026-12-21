@@ -1,7 +1,11 @@
-"""Seeded Monte Carlo operational shock engine (M_Stochastic_Shocks, Phase 2).
+"""Seeded Monte Carlo operational shock engine (M_Stochastic_Shocks, Simulator v2).
 
-Perturbs friction, lane/equipment availability, seasonal low-Nile droughts,
-and granite campaign delays across N seeds to compute P50 / P90 / P99 makespan.
+Upgrades from red-team audit:
+- Correlated Nile-flood latent factor perturbing barge window, drought delay & labor together
+- Separate subsystem draws (stacking vs quarry vs barges) so ramp friction never distorts
+  quarry-bound or barge-bound schedules
+- Discrete monolith-drop / hoist-accident cliff (p = 0.08 -> +1.2-2.2 yr replacement jump)
+- Unbundled transition_years added at 1.0x (never discounted by 0.65).
 """
 
 from __future__ import annotations
@@ -20,50 +24,77 @@ def run_stochastic_shocks(
     site: SiteDossier,
     primitives: PrimitiveSet,
     plan: ConstructionPlan,
-    base_bulk_years: float,
+    base_stack_years: float,
+    base_quarry_years: float,
+    base_barge_years: float,
     base_granite_years: float,
     base_temp_finish_years: float,
+    base_transition_years: float = 0.0,
     congestion_penalty: float = 1.0,
     n_runs: int = 100,
     seed: int = 42,
 ) -> StochasticSummary:
-    """Compute P50 / P90 / P99 completion years under breakdown and Nile-drought shocks."""
-    del site, primitives
+    """Compute P50 / P90 / P99 completion years under correlated operational & climate shocks."""
+    del primitives
     rng = np.random.default_rng(seed)
 
-    # Single-lane designs suffer sharper variance when a rope snaps or sledge jams
     min_lanes = min(p.lanes_up * len(p.active_faces) for p in plan.lifting_phases)
     has_single_lane_bidir = any(p.lanes_down == 0 for p in plan.lifting_phases)
     brittleness = 1.35 if (min_lanes == 1 or has_single_lane_bidir) else 1.0
 
-    # Friction & breakdown shock multiplier on bulk stacking
+    is_arid = plan.disputed_assumptions.climate_regime == "late_ahp_arid"
+
+    # Shared correlated Nile-flood / climate stress factor (>1.0 = bad low-Nile/famine years)
+    nile_stress = np.clip(rng.normal(1.0, 0.14 if is_arid else 0.06, size=n_runs), 0.78, 1.48)
+
+    # Stacking shocks: friction, breakdowns, khamsin sandstorms + correlated labor dip on bad Nile
     friction_shock = np.clip(rng.normal(1.03, 0.08 * brittleness, size=n_runs), 0.85, 1.45)
     breakdown_shock = np.clip(rng.lognormal(0.04 * brittleness, 0.09 * brittleness, size=n_runs), 0.90, 1.65)
+    khamsin_drag = rng.uniform(1.03, 1.09, size=n_runs) if is_arid else rng.uniform(1.00, 1.03, size=n_runs)
+    stack_sim = (
+        base_stack_years
+        * congestion_penalty
+        * friction_shock
+        * breakdown_shock
+        * khamsin_drag
+        * (0.75 + 0.25 * nile_stress)
+    )
 
-    # Multi-year low-Nile drought shocks (stronger in seasonal Khufu branch than Green Sahara/canal)
-    is_arid = plan.disputed_assumptions.climate_regime == "late_ahp_arid"
+    # Quarry & barge subsystem draws (correlated with Nile flood, NOT ramp friction!)
+    quarry_sim = (
+        base_quarry_years
+        * np.clip(rng.normal(1.02, 0.08, size=n_runs), 0.85, 1.35)
+        * (0.80 + 0.20 * nile_stress)
+    )
+    barge_sim = base_barge_years * np.clip(nile_stress**1.35, 0.85, 1.75)
+
+    eff_bulk_sim = np.maximum(stack_sim, np.maximum(quarry_sim, barge_sim))
+
+    # Multi-year low-Nile drought & rare national famine/redesign crisis
     drought_prob = 0.28 if plan.disputed_assumptions.nile_access == "khufu_branch_seasonal" else 0.08
     drought_events = rng.binomial(n=4, p=drought_prob, size=n_runs)
-    drought_years = drought_events * rng.uniform(0.30, 0.65, size=n_runs)
+    drought_years = drought_events * rng.uniform(0.25, 0.55, size=n_runs)
 
-    # Hard realism: Khamsin desert sandstorms & extreme summer heatwaves drag bulk hauling
-    khamsin_drag = rng.uniform(1.03, 1.09, size=n_runs) if is_arid else rng.uniform(1.00, 1.03, size=n_runs)
-
-    # Hard realism: Rare multi-year national crisis (severe Nile failure / famine / structural redesign)
     crisis_prob = 0.18 if is_arid else 0.08
-    crisis_hit = rng.random(size=n_runs) < crisis_prob
-    crisis_years = np.where(crisis_hit, rng.uniform(1.5, 3.5, size=n_runs), 0.0)
+    crisis_hit = (rng.random(size=n_runs) < crisis_prob) | (nile_stress > 1.32)
+    crisis_years = np.where(crisis_hit, rng.uniform(1.4, 3.2, size=n_runs), 0.0)
 
-    # Granite monolith fracture/rigging contingency multiplier
+    # Granite monolith shock + discrete beam-drop / hoist-collapse replacement cliff
     granite_shock = np.clip(rng.lognormal(0.08, 0.18, size=n_runs), 0.85, 2.0)
+    beam_drop_years = (
+        np.where(rng.random(size=n_runs) < 0.08, rng.uniform(1.2, 2.2, size=n_runs), 0.0)
+        if site.megaliths
+        else np.zeros(n_runs)
+    )
 
-    # Earthwork & finishing weather/rework variance
     temp_shock = np.clip(rng.normal(1.05, 0.07, size=n_runs), 0.90, 1.30)
 
     total_years = (
-        base_bulk_years * congestion_penalty * friction_shock * breakdown_shock * khamsin_drag
+        eff_bulk_sim
         + base_granite_years * granite_shock
+        + beam_drop_years
         + 0.65 * base_temp_finish_years * temp_shock
+        + base_transition_years
         + drought_years
         + crisis_years
     )

@@ -45,8 +45,16 @@ def compute_assumption_slack(plan: ConstructionPlan) -> dict[str, Any]:
         deviations.append(f"duration_cap={da.max_duration_years:.0f} yr (>27 yr)")
     if da.peak_workforce > 35000:
         deviations.append(f"workforce_cap={da.peak_workforce:,} (>35k)")
+    if da.working_days_per_year > 300:
+        deviations.append(f"working_days={da.working_days_per_year} (>300)")
+    if da.effective_shift_hours > 8.5 + 1e-6:
+        deviations.append(f"shift_hours={da.effective_shift_hours:.1f} (>8.5)")
     if da.shifts_per_day > 1:
         deviations.append(f"shifts_per_day={da.shifts_per_day}")
+    if da.labor_regime != "rotating_corvee_plus_pros":
+        deviations.append(f"labor_regime={da.labor_regime}")
+    if da.quarry_active_benches > 2:
+        deviations.append(f"quarry_benches={da.quarry_active_benches} (>2)")
     if da.nile_access != "khufu_branch_seasonal":
         deviations.append(f"nile_access={da.nile_access}")
     if da.draft_animals.oxen > 0 or da.draft_animals.elephants > 0:
@@ -83,16 +91,38 @@ def run_tightening_ratchet(
         ("baseline", "as_submitted", plan),
         (
             "duration_cap",
-            "27.0 yr",
+            f"<=27.0 yr ({min(da.max_duration_years, 27.0):.0f} yr)",
             plan.model_copy(
-                update={"disputed_assumptions": da.model_copy(update={"max_duration_years": 27.0})}
+                update={
+                    "disputed_assumptions": da.model_copy(
+                        update={"max_duration_years": min(da.max_duration_years, 27.0)}
+                    )
+                }
             ),
         ),
         (
             "duration_cap",
-            "20.0 yr",
+            f"<=20.0 yr ({min(da.max_duration_years, 20.0):.0f} yr)",
             plan.model_copy(
-                update={"disputed_assumptions": da.model_copy(update={"max_duration_years": 20.0})}
+                update={
+                    "disputed_assumptions": da.model_copy(
+                        update={"max_duration_years": min(da.max_duration_years, 20.0)}
+                    )
+                }
+            ),
+        ),
+        (
+            "calendar_and_shift",
+            "300 d/yr x 8.5 h",
+            plan.model_copy(
+                update={
+                    "disputed_assumptions": da.model_copy(
+                        update={
+                            "working_days_per_year": min(da.working_days_per_year, 300),
+                            "effective_shift_hours": min(da.effective_shift_hours, 8.5),
+                        }
+                    )
+                }
             ),
         ),
         (
@@ -207,7 +237,6 @@ def archive_agent_run(
 def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
     """Compile unified Phase 5 leaderboard comparing archived Pharaoh Agent runs against top baselines."""
     root = base_dir or repo_root()
-    site = load_site("giza-khufu", root)
     prims = load_primitives(root)
     wvs = load_worldviews(root)
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
@@ -224,6 +253,7 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
 
     for rdir in agent_dirs:
         plan = load_plan(rdir / "plan.yaml")
+        site = load_site(plan.site_id, root)
         wv = wvs.get(plan.worldview_id) if plan.worldview_id else None
         rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
         surv = compute_primitive_survival(site, prims, plan, supply_mode="coupled")

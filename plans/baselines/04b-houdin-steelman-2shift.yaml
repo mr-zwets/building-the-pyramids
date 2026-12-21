@@ -19,7 +19,7 @@ lifting_phases:
     lanes_up: 3
     lanes_down: 2
     lane_width_m: 3.5
-    retaining_wall_type: "tafla_mudbrick_cellular"
+    retaining_wall_type: "dressed_stone_retained"
     lubricant: "wetted_tafla_sleepers"
     runaway_arrest: "bollard_chock_stations"
     recycle_into_upper_core_fraction: 0.65

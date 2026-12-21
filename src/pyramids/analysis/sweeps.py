@@ -115,9 +115,10 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
 
     for path in plans:
         plan = load_plan(path)
-        rep = evaluate_plan(site, prims, plan, cfg)
-        sp = compute_shadow_prices(site, prims, plan, supply_mode="coupled")
-        surv = compute_primitive_survival(site, prims, plan, supply_mode="coupled")
+        plan_site = load_site(plan.site_id, root)
+        rep = evaluate_plan(plan_site, prims, plan, cfg)
+        sp = compute_shadow_prices(plan_site, prims, plan, supply_mode="coupled")
+        surv = compute_primitive_survival(plan_site, prims, plan, supply_mode="coupled")
         e2 = rep.engine2_report
         ss = rep.stochastic_summary
         ma = rep.micro_des_audit
@@ -154,8 +155,8 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
             }
         )
 
-    # Run 2,000-point phase-diagram sweep on our best general baseline (10-wildcard-novel-cradle)
-    sweep_plan = load_plan(root / "plans" / "baselines" / "10-wildcard-novel-cradle.yaml")
+    # Run 2,000-point phase-diagram sweep on our surviving Houdin steelman baseline
+    sweep_plan = load_plan(root / "plans" / "baselines" / "04b-houdin-steelman-2shift.yaml")
     sweep = run_pareto_sweep(site, sweep_plan, n_points=2000)
 
     reports_dir = root / "reports"
@@ -174,7 +175,7 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|",
         *rows_md,
         "",
-        "## 2. 2,000-Point Coupled Phase-Diagram Sweep (`10-wildcard-novel-cradle`)",
+        f"## 2. 2,000-Point Coupled Phase-Diagram Sweep (`{sweep_plan.plan_id}`)",
         "",
         f"- **Points evaluated:** `{sweep.n_points:,}` (`workforce × shift_hours × working_days × quarry_benches`)",
         f"- **Wall-clock time:** **`{sweep.elapsed_s:.2f} s`** ({sweep.elapsed_s / max(sweep.n_points, 1) * 1000:.2f} ms/point single-threaded)",

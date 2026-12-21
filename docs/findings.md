@@ -408,3 +408,61 @@ while cutting ramp fill to `0.30M m³` and holding **`98%` on-time**.
 - **Verification:** `ruff check`, strict `mypy` (22 files), and `pytest` (`18/18` passing in `1.41 s`).
 - **Next up (`Phase 6`):** Cross-Site Validation (Djoser, Meidum, Bent, Red, Khafre, Menkaure, plus
   Baalbek / Puma Punku / Sacsayhuamán).
+
+---
+
+## 2026-12-21 — Simulator v2 Overhaul (3-Agent Red-Team Audit & Loophole Closure)
+
+**Reproduction commands:**
+```bash
+uv run pyramids phase4
+uv run python scripts/archive_phase5_runs.py
+uv run pyramids phase5
+uv run pytest -v
+```
+
+Before Phase 6, three independent adversarial reviewer subagents (**Structural & Materials**,
+**Logistics & Operations**, and **Benchmark & Loophole Auditor**) audited the simulator line by
+line and uncovered major structural/materials gaps, missing logistics work, and live-verified code
+bugs. Every P0/P1 finding was fixed in **Simulator v2**:
+
+1. **Real geotechnical gravity-wall equilibrium (`G3`, `closed_form.py`, `gates.py`):** Replaced
+   `wall_cap_pa / p_a` with sliding + overturning + fractured rock-mass toe-bearing equilibrium
+   (`~8.25 MPa`). Dressed-stone gravity walls (`B ≈ 0.48 H` up to `26 m`) now pass up to `z ≈ 55 m`
+   (while charging their quarried masonry volume to `Engine 2`) and **collapse above ~60 m** (killing
+   71–81 m skyscraper embankments). Added `ZIGZAG_RAMP` hairpin room (`side - 2*turn_pad >= 12 m`)
+   and multi-face `G1`/`G2` cliff checks.
+2. **Real rigging, perpendicular wood bearing & masonry anchor pullout (`G4`, `primitives.yaml`):**
+   Added plant-fiber rope derating (splice/bend/wear/uneven load sharing) + rope self-weight,
+   `acacia_perp_bearing_mpa` (`11.5 MPa`) Hertzian roller-contact checks, steep headframe anchor
+   pullout checks, granite flexural checks, and wired all previously dead `NovelAssumptionParams`
+   (`max_payload_kg`, `breakaway_friction_mu_s`, `energy_reset_mode`, kinematic `cycle_time_s`
+   floor, physics-bounded `mechanical_efficiency`).
+3. **Full logistics & consumables closure (`G6`, `G7`, `supply.py`):** Included quarry-to-base drag
+   (`+4.5 TJ`), horizontal deck dragging, ramp retaining-wall masonry & earthworks labor, Little's
+   Law stair-climbing ballast crews, true 2-shift stacking headcount, camp baking/cooking + copper
+   re-forging charcoal fuel, uphill tafla wetting water + water carriers, plant-fiber rope wear,
+   and simultaneous *Akhet* harbor cargo. Replaced `copper_loss / years <= 8.5` with a stockpile +
+   annual smelting budget (`35 t + 8.5 t/yr × (T + 2 yr)`) to remove the perverse slowdown incentive.
+4. **Epistemic, Micro-DES & Phase 6 bug fixes (`schemas.py`, `sensitivity.py`, `spot_checker.py`,
+   `simulator.py`, `stochastic.py`, `harness.py`):**
+   - Added `adverse_direction` to every `BoundedValue` so `"pessimistic"` tests true worst-case loads
+     and worst-case resistances simultaneously (fixing the T3 polarity inversion bug).
+   - Fixed `LEVER_TIER` in `G5`, unbundled `transition_years` from `0.65 * temp_fin_years`, fixed
+     Micro-DES supercritical arrival rate ($\rho > 1$), added correlated Nile-flood & monolith-drop
+     shocks, and enforced **all 13 axes + EdgeType tech tiers** in `_check_worldview_compliance()`.
+   - De-hardcoded Khufu assumptions (empty `site.megaliths` safe, granite volume/deadline & casing
+     dressing & Micro-DES quantiles derived from `SiteDossier`).
+
+### Simulator v2 Shakeout Results
+- **Surviving baselines (4 of 16, see `reports/phase4-baseline-matrix.md`):**
+  - `02-hybrid-external-ramp` (`ATTESTED`, `49.6 m` dressed-stone lower ramp + spiral): `21.8 yr` base, `44%` on-time (`67%` T3 survival).
+  - `04b-houdin-steelman-2shift` (`NOVEL_COMPATIBLE`, `49.6 m` dressed-stone lower ramp + internal spiral): **`16.8 yr` base, `P90 = 25.6 yr`, `95%` on-time** (`67%` T3 survival, `13,217` workers).
+  - `06b-rosell-roig-steelman` (`NOVEL_COMPATIBLE`, 4-channel integrated edge-ramp + Grand Gallery CW): **`21.0 yr` base, `P90 = 28.4 yr`, `75%` on-time** (`0.01M m³` fill, `6,869` workers, `67%` T3 survival).
+  - `11-w3-ancient-high-tech-hybrid` (`TENSIONED`): `10.1 yr` base, `99%` on-time (`67%` T3 survival).
+- **All 3 archived Phase 5 Pharaoh Agents exposed (`reports/phase5-agent-leaderboard.md`):**
+  - **Agent #1 (`v2b`):** `G3` passed (`43 m` wall sound!), `98%` on-time (`14.8 yr`), but caught on its own `max_payload_kg` (`2,500 < 3,327 kg`) and `35,780 m³ > 35,000 m³` timber (`18,916` true workers, `9.3 TJ`).
+  - **Agent #2 (`v2`):** Caught on `max_payload_kg` (`4,000 < 6,340 kg`), acacia roller perpendicular crushing (`23.4 > 11.5 MPa`), steep masonry anchor pullout (`500 > 367 kN`), and kinematic flank cycle time (`25.2 yr`, `18%` on-time, `13.4 TJ` true energy).
+  - **Agent #3 (`v2`):** Caught on 13-axis `WORLDVIEW_FAIL` (snuck `2 shifts`, `330 d/yr`, `3 benches`, `permanent_professionals` into `W1a`), `G2` Course 185 zigzag hairpin collapse (`4.9 m` straight run), and `G3` `80.9 m` retaining wall collapse (`FoS = 0.76`).
+- **Verification:** `ruff check`, strict `mypy` (22 files), and `pytest` (`22/22` tests passing in
+  `1.41 s`, including `tests/test_v2_redteam_physics.py`).

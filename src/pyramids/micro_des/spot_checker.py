@@ -1,12 +1,16 @@
-"""2D SimPy Discrete-Event Spot-Checker on sampled bottleneck courses (Phase 2).
+"""2D SimPy Discrete-Event Spot-Checker on sampled bottleneck courses (Simulator v2).
 
-Compiles 3-5 critical courses into a 2-day discrete-event simulation tracking
-individual sledges, bidirectional lane contention, serial corner turning pads,
-summit placement deck queues, and seeded rope/sledge breakdowns.
+Upgrades from red-team audit:
+- Fixes supercritical arrival bug (scales nom_lane_rate by eff_avail and uses true
+  (1-A)/A renewal breakdown probability instead of uncalibrated 2*(1-A))
+- Applies shifts_per_day, labor_regime, kinematic NOVEL_EDGE floor & 0.78 availability cap
+- Cross-site relative quantile course sampling + guards empty site.megaliths
+- Multi-switchback zigzag corner dwell proportional to course height band.
 """
 
 from __future__ import annotations
 
+import math
 from collections.abc import Generator
 from typing import Any
 
@@ -22,6 +26,7 @@ from pyramids.core.schemas import (
     PrimitiveSet,
     SiteDossier,
 )
+from pyramids.engine2.supply import labor_regime_factors
 from pyramids.micro_des.geometry import check_corner_swept_path
 
 
@@ -41,8 +46,13 @@ def _simulate_single_course_des(
     c = site.courses[course_num - 1]
     phase = _phase_for_course(plan, course_num)
     rng = np.random.default_rng(seed + course_num * 97)
+    labor_prof = labor_regime_factors(plan.disputed_assumptions.labor_regime)
+    has_hardened_tech = (
+        "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
+        or "novel_stone_manipulation" in plan.disputed_assumptions.allowed_tech_tiers
+    )
 
-    # 1. Cached 2D shapely swept-path corner clearance check
+    # 1. Cached 2D shapely swept-path corner clearance check (using site block dimensions!)
     has_corners = phase.edge_type in (
         EdgeType.SPIRAL_RAMP,
         EdgeType.ZIGZAG_RAMP,
@@ -52,8 +62,8 @@ def _simulate_single_course_des(
     if has_corners:
         turn_deg = 180 if phase.edge_type == EdgeType.ZIGZAG_RAMP else 90
         sp = check_corner_swept_path(
-            block_length_m=2.2,
-            block_width_m=1.3,
+            block_length_m=c.typical_block_length_m,
+            block_width_m=c.typical_block_width_m,
             corridor_width_m=phase.lane_width_m,
             turn_pad_m=phase.corner_turn_pad_m,
             turn_deg=turn_deg,
@@ -64,51 +74,59 @@ def _simulate_single_course_des(
         corner_clearance = phase.lane_width_m
         deadlocked = False
 
-    # 2. SimPy 2-day (2 x net shift) discrete-event traffic & congestion simulation
-    shift_s = plan.disputed_assumptions.effective_shift_hours * 3600.0 * 0.85
-    sim_horizon_s = 2.0 * shift_s
+    # 2. SimPy 2-day discrete-event simulation (consistent shifts_per_day & heat derating!)
+    shifts = plan.disputed_assumptions.shifts_per_day
+    heat_f = 0.85 if shifts == 1 else 0.82
+    shift_mult = 1.0 if shifts == 1 else 1.55
+    daily_s = plan.disputed_assumptions.effective_shift_hours * 3600.0 * heat_f * shift_mult
+    sim_horizon_s = 2.0 * daily_s
 
     n_faces = len(phase.active_faces)
     raw_lanes = max(1, phase.lanes_up * n_faces * phase.parallel_tracks_per_face)
 
-    # For lever_tier, enforce realistic multi-tier simultaneous crew staffing!
     if phase.edge_type == EdgeType.LEVER_TIER:
         avail_stack_workers = int(plan.disputed_assumptions.peak_workforce * 0.55)
-        workers_per_tier_lane = 14
-        max_staffed_lanes = max(1, avail_stack_workers // max(1, course_num * workers_per_tier_lane))
+        max_staffed_lanes = max(1, avail_stack_workers // max(1, course_num * 14))
         perim_lanes = max(1, int((4.0 * c.side_length_m) / 16.0))
         lanes_cap = max(1, min(perim_lanes, max_staffed_lanes))
     else:
         lanes_cap = raw_lanes
 
-    # Base transit headway & corner pivot dwell
+    z_mid = 0.5 * (c.z_bottom_m + c.z_top_m)
+    theta = math.atan(
+        math.tan(math.radians(min(site.slope_deg, 80.0)))
+        if phase.edge_type == EdgeType.FLANK_TRACK
+        else phase.grade_tan_theta
+    )
+    path_len = max(z_mid / max(math.sin(theta), 0.05), 10.0)
+
+    # Unified headway constants matching Engine 1 G6
     if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
-        base_service_s = plan.get_novel_assumption(
-            phase.novel_assumption_ref
-        ).quantitative_params.cycle_time_s
+        na_cyc = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.cycle_time_s
+        v_max = 1.5 if has_hardened_tech else 0.45
+        base_service_s = max(na_cyc, 90.0 + (2.0 * path_len) / v_max)
     elif phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
         base_service_s = 180.0
     elif phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
-        base_service_s = 220.0
+        base_service_s = 280.0
     elif phase.edge_type == EdgeType.INTERNAL_RAMP:
-        base_service_s = 320.0
-    elif phase.edge_type == EdgeType.ZIGZAG_RAMP:
-        base_service_s = 260.0
-    elif phase.edge_type == EdgeType.COUNTERWEIGHT:
         base_service_s = 420.0
+    elif phase.edge_type == EdgeType.ZIGZAG_RAMP:
+        base_service_s = 360.0
+    elif phase.edge_type == EdgeType.COUNTERWEIGHT:
+        base_service_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
     elif phase.edge_type == EdgeType.WATER_LOCK:
         base_service_s = 900.0
     elif phase.edge_type == EdgeType.LEVER_TIER:
         base_service_s = 1800.0
     else:
-        base_service_s = 250.0
+        base_service_s = 260.0
 
-    # Single-lane bidirectional convoy penalty (uphill + empty return share one lane)
     if phase.lanes_down == 0 and phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER):
-        base_service_s *= 2.25
+        base_service_s *= 2.38
 
     corner_dwell_s = (
-        160.0
+        280.0  # multi-switchback hairpin pivot dwell
         if phase.edge_type == EdgeType.ZIGZAG_RAMP
         else 140.0
         if phase.edge_type == EdgeType.INTERNAL_RAMP
@@ -117,13 +135,13 @@ def _simulate_single_course_des(
         else 0.0
     )
 
-    deck_crews_cap = max(1, int(c.area_m2 / 45.0))
-    setting_dwell_s = 1200.0  # 20 min placement & mortar bedding dwell
+    deck_crews_cap = max(1, min(int(c.area_m2 / 45.0), int(plan.disputed_assumptions.peak_workforce * 0.08)))
+    setting_dwell_s = 1500.0  # 25 min horizontal drag + placement & mortar bedding dwell
 
     if deadlocked:
         return CourseDesDetail(
             course=course_num,
-            elevation_m=round(0.5 * (c.z_bottom_m + c.z_top_m), 2),
+            elevation_m=round(z_mid, 2),
             edge_type=phase.edge_type.value,
             blocks_placed_2d=0,
             queue_utilization=1.0,
@@ -134,7 +152,6 @@ def _simulate_single_course_des(
 
     env = simpy.Environment()
     lane_res = simpy.Resource(env, capacity=lanes_cap)
-    # Serial corner/switchback pad capacity per independent active face/channel
     corner_cap = max(
         1,
         n_faces if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP) else 1,
@@ -147,15 +164,18 @@ def _simulate_single_course_des(
     total_service = 0.0
     busy_lane_time = 0.0
 
-    # Scheduled platoon arrival rate (~86% of nominal bottleneck; Erlang-4 rather than chaotic Poisson)
-    nom_lane_rate = lanes_cap / base_service_s
+    # Honest availability & subcritical renewal breakdown calibration (fixes rho > 1.0 bug!)
+    eff_avail = min(1.0, phase.availability * labor_prof.availability_multiplier)
+    if phase.edge_type == EdgeType.NOVEL_EDGE and not has_hardened_tech:
+        eff_avail = min(eff_avail, 0.78)
+    mttr_s = 1500.0
+    fail_prob = max(0.0, min(0.25, ((1.0 - eff_avail) / max(eff_avail, 0.15)) * (base_service_s / mttr_s)))
+    eff_mean_service_s = base_service_s + fail_prob * mttr_s * 1.05
+
+    nom_lane_rate = lanes_cap / eff_mean_service_s
     nom_deck_rate = deck_crews_cap / setting_dwell_s
     target_rate = min(nom_lane_rate, nom_deck_rate) * 0.86
     mean_interarrival = max(5.0, 1.0 / max(target_rate, 1e-6))
-
-    # Breakdown probability per block derived from availability A = MTBF/(MTBF+MTTR)
-    mttr_s = 1500.0  # 25 min to clear snapped rope / re-seat sledge
-    fail_prob = max(0.0, min(0.25, (1.0 - phase.availability) * (base_service_s / mttr_s) * 2.0))
 
     def move_block() -> Generator[simpy.Event, Any, None]:
         nonlocal placed, total_wait, total_service, busy_lane_time
@@ -194,7 +214,6 @@ def _simulate_single_course_des(
     def block_generator() -> Generator[simpy.Event, Any, None]:
         while env.now < sim_horizon_s:
             env.process(move_block())
-            # Erlang-4 scheduled platoon cadence (CV = 0.5 vs. chaotic Poisson CV = 1.0)
             dt = float(rng.gamma(4.0, mean_interarrival / 4.0))
             yield env.timeout(max(2.0, dt))
 
@@ -203,13 +222,12 @@ def _simulate_single_course_des(
 
     util = min(1.0, busy_lane_time / max(lanes_cap * sim_horizon_s, 1.0))
     wait_ratio = total_wait / max(total_service, 1.0)
-    # Detect severe queue runaway/starvation (zero placed or extreme wait blowup)
-    if placed == 0 or wait_ratio > 8.0:
+    if placed == 0 or wait_ratio > 6.0:
         deadlocked = True
 
     return CourseDesDetail(
         course=course_num,
-        elevation_m=round(0.5 * (c.z_bottom_m + c.z_top_m), 2),
+        elevation_m=round(z_mid, 2),
         edge_type=phase.edge_type.value,
         blocks_placed_2d=placed,
         queue_utilization=round(util, 3),
@@ -227,20 +245,24 @@ def run_micro_des_audit(
     seed: int = 42,
 ) -> MicroDesAudit:
     """Run the 2D SimPy + shapely spot-checker across critical courses."""
-    del primitives  # reserved for phase-3 material wear coupling
+    del primitives
     n_courses = len(site.courses)
-    sample = courses or [1, 50, 75, 130, 195]
-    valid_courses = sorted({max(1, min(n_courses, c)) for c in sample})
+    if courses is not None:
+        sample = courses
+    else:
+        # Relative quantiles work cleanly on Khufu (210 courses), Djoser (60), or Baalbek (10)!
+        quantiles = [0.0, 0.24, 0.36, 0.62, 0.93]
+        sample = [max(1, min(n_courses, int(round(1 + q * (n_courses - 1))))) for q in quantiles]
+    valid_courses = sorted(set(sample))
 
     details = [_simulate_single_course_des(site, plan, c, seed) for c in valid_courses]
 
-    # Also run cached 2D shapely check on the 60-70 t granite beam if megalith_plan has 90-deg turns
     mp = plan.megalith_plan
-    heaviest = max(site.megaliths, key=lambda m: m.unit_mass_central_kg)
     deadlocks = sum(1 for d in details if d.deadlocked)
     min_clearance = min(d.corner_clearance_m for d in details)
 
-    if mp.has_90deg_turns:
+    if site.megaliths and mp.has_90deg_turns:
+        heaviest = max(site.megaliths, key=lambda m: m.unit_mass_central_kg)
         sp_meg = check_corner_swept_path(
             block_length_m=heaviest.length_m,
             block_width_m=heaviest.width_m,
@@ -257,9 +279,7 @@ def run_micro_des_audit(
         details, key=lambda d: (1 if d.deadlocked else 0, d.mean_wait_to_service_ratio, d.queue_utilization)
     )
     mean_wait = sum(d.mean_wait_to_service_ratio for d in details) / max(len(details), 1)
-    # Calibrated congestion penalty: clean multi-lane ramps stay ~1.03-1.15x;
-    # congested single-lane / serial-corner plans climb toward 1.35-1.60x
-    congestion_penalty = round(1.0 + min(0.60, max(0.0, mean_wait - 0.10) * 0.25), 3)
+    congestion_penalty = round(1.0 + min(0.75, max(0.0, mean_wait - 0.10) * 0.25), 3)
 
     return MicroDesAudit(
         courses_checked=valid_courses,

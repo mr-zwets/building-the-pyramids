@@ -14,6 +14,7 @@ ramp_angle_of_repose_deg:
   unit: "deg"
   source_id: "geotech_limestone_tafla"
   tier: "T3"
+  adverse_direction: "low"
   notes: "Compacted limestone rubble & tafla embankment fill."
 
 ramp_fill_density_kg_m3:
@@ -23,6 +24,7 @@ ramp_fill_density_kg_m3:
   unit: "kg/m3"
   source_id: "geotech_limestone_tafla"
   tier: "T3"
+  adverse_direction: "high"
 
 sledge_mu_k_dry_sand:
   low: 0.50
@@ -31,6 +33,7 @@ sledge_mu_k_dry_sand:
   unit: "dimensionless"
   source_id: "fall_et_al_2014_prl"
   tier: "T3"
+  adverse_direction: "high"
 
 sledge_mu_k_wet_sand:
   low: 0.28
@@ -39,6 +42,7 @@ sledge_mu_k_wet_sand:
   unit: "dimensionless"
   source_id: "fall_et_al_2014_prl"
   tier: "T3"
+  adverse_direction: "high"
   notes: "Optimally wetted sand (~2-5% water) cuts friction ~50% via capillary bridges."
 
 sledge_mu_k_tafla_sleepers:
@@ -48,6 +52,7 @@ sledge_mu_k_tafla_sleepers:
   unit: "dimensionless"
   source_id: "arnold_1991_lehner_1997"
   tier: "T3"
+  adverse_direction: "high"
   notes: "Lubricated clay/tafla + transverse timber sleepers."
 
 static_breakaway_ratio:
@@ -57,6 +62,7 @@ static_breakaway_ratio:
   unit: "dimensionless"
   source_id: "tribology_static_kinetic"
   tier: "T3"
+  adverse_direction: "high"
   notes: "Ratio mu_s / mu_k at start-up breakaway."
 
 dynamic_surge_factor:
@@ -66,6 +72,7 @@ dynamic_surge_factor:
   unit: "dimensionless"
   source_id: "rigging_dynamic_factor"
   tier: "T3"
+  adverse_direction: "high"
 
 human_sustained_pull_n:
   low: 150.0
@@ -74,6 +81,7 @@ human_sustained_pull_n:
   unit: "N"
   source_id: "ergonomics_continuous_haul"
   tier: "T3"
+  adverse_direction: "low"
   notes: "Sustained multi-hour hauling force per adult worker in warm climate."
 
 human_peak_pull_n:
@@ -83,6 +91,7 @@ human_peak_pull_n:
   unit: "N"
   source_id: "ergonomics_peak_pull"
   tier: "T3"
+  adverse_direction: "low"
 
 human_sustained_power_w:
   low: 65.0
@@ -91,6 +100,7 @@ human_sustained_power_w:
   unit: "W"
   source_id: "wier_1996_ergonomics"
   tier: "T3"
+  adverse_direction: "low"
 
 human_kcal_per_day:
   low: 3200.0
@@ -99,6 +109,7 @@ human_kcal_per_day:
   unit: "kcal/day"
   source_id: "aera_redding_nutrition"
   tier: "T3"
+  adverse_direction: "high"
 
 human_water_l_per_day:
   low: 6.0
@@ -107,6 +118,7 @@ human_water_l_per_day:
   unit: "L/day"
   source_id: "heat_stress_hydration"
   tier: "T3"
+  adverse_direction: "high"
 
 ox_sustained_pull_n:
   low: 500.0
@@ -115,6 +127,7 @@ ox_sustained_pull_n:
   unit: "N"
   source_id: "fao_draft_oxen"
   tier: "T3"
+  adverse_direction: "low"
 
 ox_fodder_kg_per_day:
   low: 10.0
@@ -123,6 +136,7 @@ ox_fodder_kg_per_day:
   unit: "kg/day"
   source_id: "fao_draft_oxen"
   tier: "T3"
+  adverse_direction: "high"
 
 ox_water_l_per_day:
   low: 40.0
@@ -131,6 +145,7 @@ ox_water_l_per_day:
   unit: "L/day"
   source_id: "fao_draft_oxen"
   tier: "T3"
+  adverse_direction: "high"
 
 elephant_sustained_pull_n:
   low: 2000.0
@@ -139,6 +154,7 @@ elephant_sustained_pull_n:
   unit: "N"
   source_id: "draft_elephant_biomechanics"
   tier: "T3"
+  adverse_direction: "low"
 
 elephant_forage_kg_per_day:
   low: 150.0
@@ -147,6 +163,7 @@ elephant_forage_kg_per_day:
   unit: "kg/day"
   source_id: "draft_elephant_biomechanics"
   tier: "T3"
+  adverse_direction: "high"
 
 elephant_water_l_per_day:
   low: 100.0
@@ -155,6 +172,7 @@ elephant_water_l_per_day:
   unit: "L/day"
   source_id: "draft_elephant_biomechanics"
   tier: "T3"
+  adverse_direction: "high"
 
 rope_tensile_mpa:
   low: 18.0
@@ -163,6 +181,7 @@ rope_tensile_mpa:
   unit: "MPa"
   source_id: "tura_cave_papyrus_parry_2004"
   tier: "T3"
+  adverse_direction: "low"
   notes: "Aged 8cm papyrus ~18 MPa gross (~88-90 kN); fresh halfa/palm 3.2-3.8cm ~45-70 MPa (~49-83 kN)."
 
 rope_capstan_mu_fixed_wood:
@@ -172,6 +191,7 @@ rope_capstan_mu_fixed_wood:
   unit: "dimensionless"
   source_id: "capstan_plant_rope_wood"
   tier: "T3"
+  adverse_direction: "high"
   notes: "Euler-Eytelwein friction over stationary wooden bollard/log."
 
 rope_sheave_efficiency:
@@ -181,6 +201,7 @@ rope_sheave_efficiency:
   unit: "dimensionless"
   source_id: "wooden_sheave_mechanics"
   tier: "T3"
+  adverse_direction: "low"
 
 cedar_bending_mpa:
   low: 76.0
@@ -189,7 +210,18 @@ cedar_bending_mpa:
   unit: "MPa"
   source_id: "wood_database_cedrus_libani"
   tier: "T3"
-  notes: "Lebanese cedar (Cedrus libani) MOR at 12% MC; density 520 kg/m3."
+  adverse_direction: "low"
+  notes: "Lebanese cedar (Cedrus libani) clear-wood MOR at 12% MC; derate by ~0.40x for structural grading/duration."
+
+cedar_perp_bearing_mpa:
+  low: 4.5
+  central: 5.5
+  high: 6.8
+  unit: "MPa"
+  source_id: "wood_database_cedrus_libani_perp"
+  tier: "T3"
+  adverse_direction: "low"
+  notes: "Cedrus libani compression perpendicular to grain (sleepers, hubs, lever fulcrums)."
 
 acacia_bearing_mpa:
   low: 44.0
@@ -198,7 +230,18 @@ acacia_bearing_mpa:
   unit: "MPa"
   source_id: "prota_cirad_acacia_nilotica"
   tier: "T3"
+  adverse_direction: "low"
   notes: "Acacia nilotica compression parallel to grain."
+
+acacia_perp_bearing_mpa:
+  low: 9.5
+  central: 11.5
+  high: 14.0
+  unit: "MPa"
+  source_id: "prota_cirad_acacia_nilotica_perp"
+  tier: "T3"
+  adverse_direction: "low"
+  notes: "Acacia nilotica compression perpendicular to grain (~22% of parallel; rollers & sheave bores)."
 
 limestone_bearing_mpa:
   low: 40.0
@@ -207,6 +250,7 @@ limestone_bearing_mpa:
   unit: "MPa"
   source_id: "mokattam_ucs_geotech"
   tier: "T3"
+  adverse_direction: "low"
 
 masonry_joint_mu:
   low: 0.50
@@ -215,6 +259,7 @@ masonry_joint_mu:
   unit: "dimensionless"
   source_id: "dry_gypsum_masonry_shear"
   tier: "T3"
+  adverse_direction: "low"
 
 granite_flexural_tensile_mpa:
   low: 10.0
@@ -223,6 +268,7 @@ granite_flexural_tensile_mpa:
   unit: "MPa"
   source_id: "aswan_granite_astm_c880"
   tier: "T3"
+  adverse_direction: "low"
 
 water_density_kg_m3:
   low: 998.0
@@ -231,6 +277,7 @@ water_density_kg_m3:
   unit: "kg/m3"
   source_id: "fluid_mechanics_water"
   tier: "T3"
+  adverse_direction: "neutral"
 
 karst_seepage_m3_per_m2_day:
   low: 0.2
@@ -239,6 +286,7 @@ karst_seepage_m3_per_m2_day:
   unit: "m3/(m2*day)"
   source_id: "karstic_mokattam_permeability"
   tier: "T3"
+  adverse_direction: "high"
 
 copper_saw_granite_cm3_per_hr:
   low: 3.0
@@ -247,6 +295,7 @@ copper_saw_granite_cm3_per_hr:
   unit: "cm3/hr"
   source_id: "stocks_2003_table_4_3"
   tier: "T3"
+  adverse_direction: "low"
   notes: "Weighted 2-person quartz-sand abrasive saw on Aswan granite."
 
 copper_loss_g_per_cm3_granite:
@@ -256,6 +305,7 @@ copper_loss_g_per_cm3_granite:
   unit: "g/cm3"
   source_id: "stocks_2003_table_4_3"
   tier: "T3"
+  adverse_direction: "high"
   notes: "Stocks (2003) Cu:granite mass loss 1:0.9 to 1:1.8 (granite density 2.65 g/cm3)."
 
 dolerite_pound_granite_cm3_per_hr:
@@ -265,6 +315,7 @@ dolerite_pound_granite_cm3_per_hr:
   unit: "cm3/hr"
   source_id: "stocks_2003_lehner_1997"
   tier: "T3"
+  adverse_direction: "low"
 
 limestone_quarry_m3_per_worker_day:
   low: 0.20
@@ -273,3 +324,4 @@ limestone_quarry_m3_per_worker_day:
   unit: "m3/(worker*day)"
   source_id: "lehner_nova_1997_dubray_2026"
   tier: "T3"
+  adverse_direction: "low"
