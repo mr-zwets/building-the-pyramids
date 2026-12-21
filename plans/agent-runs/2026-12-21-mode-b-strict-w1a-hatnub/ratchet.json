@@ -1,0 +1,82 @@
+{
+  "assumption_slack": {
+    "deviation_count": 1,
+    "deviations": [
+      "shifts_per_day=2"
+    ]
+  },
+  "ratchet": [
+    {
+      "axis": "baseline",
+      "tightened_to": "as_submitted",
+      "physics_verdict": "PASS",
+      "years_base": 10.9,
+      "p90_years": 15.98,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "duration_cap",
+      "tightened_to": "27.0 yr",
+      "physics_verdict": "PASS",
+      "years_base": 10.9,
+      "p90_years": 15.98,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "duration_cap",
+      "tightened_to": "20.0 yr",
+      "physics_verdict": "PASS",
+      "years_base": 10.9,
+      "p90_years": 15.98,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "shifts_per_day",
+      "tightened_to": "1 shift",
+      "physics_verdict": "PASS",
+      "years_base": 17.79,
+      "p90_years": 27.12,
+      "on_time_probability": 0.89,
+      "failing_gates": []
+    },
+    {
+      "axis": "quarry_benches",
+      "tightened_to": "1 bench (Dubray)",
+      "physics_verdict": "PASS",
+      "years_base": 12.58,
+      "p90_years": 18.74,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "climate_and_nile",
+      "tightened_to": "arid + seasonal Nile",
+      "physics_verdict": "PASS",
+      "years_base": 10.9,
+      "p90_years": 15.98,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "draft_animals",
+      "tightened_to": "zero oxen/elephants",
+      "physics_verdict": "PASS",
+      "years_base": 10.9,
+      "p90_years": 15.98,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "labor_regime",
+      "tightened_to": "coerced_slaves",
+      "physics_verdict": "PASS",
+      "years_base": 13.44,
+      "p90_years": 20.18,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    }
+  ]
+}

@@ -134,8 +134,11 @@ def _simulate_single_course_des(
 
     env = simpy.Environment()
     lane_res = simpy.Resource(env, capacity=lanes_cap)
-    # Serial corner pad capacity per active face/channel
-    corner_cap = max(1, n_faces if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP else 1)
+    # Serial corner/switchback pad capacity per independent active face/channel
+    corner_cap = max(
+        1,
+        n_faces if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP) else 1,
+    )
     corner_res = simpy.Resource(env, capacity=corner_cap)
     deck_res = simpy.Resource(env, capacity=deck_crews_cap)
 

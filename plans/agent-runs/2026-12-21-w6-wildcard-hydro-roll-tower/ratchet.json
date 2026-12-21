@@ -1,0 +1,89 @@
+{
+  "assumption_slack": {
+    "deviation_count": 8,
+    "deviations": [
+      "epoch=6500 BCE (older than 4th Dyn)",
+      "climate=green_sahara_wet",
+      "shifts_per_day=2",
+      "nile_access=green_sahara_catchment",
+      "animals=oxen:120,elephants:0",
+      "extra_tech=unpreserved_bronze_age_wood_rope,hydraulic_internal",
+      "novel:octagonal_timber_roll_cradle_hydro_funicular",
+      "novel:modular_pendulum_counterweight_gantry_tower"
+    ]
+  },
+  "ratchet": [
+    {
+      "axis": "baseline",
+      "tightened_to": "as_submitted",
+      "physics_verdict": "PASS",
+      "years_base": 13.1,
+      "p90_years": 19.83,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "duration_cap",
+      "tightened_to": "27.0 yr",
+      "physics_verdict": "PASS",
+      "years_base": 13.1,
+      "p90_years": 19.83,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "duration_cap",
+      "tightened_to": "20.0 yr",
+      "physics_verdict": "PASS",
+      "years_base": 13.1,
+      "p90_years": 19.83,
+      "on_time_probability": 0.91,
+      "failing_gates": []
+    },
+    {
+      "axis": "shifts_per_day",
+      "tightened_to": "1 shift",
+      "physics_verdict": "PASS",
+      "years_base": 23.8,
+      "p90_years": 36.31,
+      "on_time_probability": 0.08,
+      "failing_gates": []
+    },
+    {
+      "axis": "quarry_benches",
+      "tightened_to": "1 bench (Dubray)",
+      "physics_verdict": "PASS",
+      "years_base": 13.1,
+      "p90_years": 19.83,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "climate_and_nile",
+      "tightened_to": "arid + seasonal Nile",
+      "physics_verdict": "PASS",
+      "years_base": 13.1,
+      "p90_years": 20.23,
+      "on_time_probability": 0.99,
+      "failing_gates": []
+    },
+    {
+      "axis": "draft_animals",
+      "tightened_to": "zero oxen/elephants",
+      "physics_verdict": "PASS",
+      "years_base": 13.1,
+      "p90_years": 19.83,
+      "on_time_probability": 1.0,
+      "failing_gates": []
+    },
+    {
+      "axis": "labor_regime",
+      "tightened_to": "coerced_slaves",
+      "physics_verdict": "PASS",
+      "years_base": 17.05,
+      "p90_years": 25.89,
+      "on_time_probability": 0.85,
+      "failing_gates": []
+    }
+  ]
+}

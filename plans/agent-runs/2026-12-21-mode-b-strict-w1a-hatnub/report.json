@@ -1,0 +1,253 @@
+{
+  "plan_id": "agent3-strict-w1a-hatnub-v2",
+  "site_id": "giza-khufu",
+  "supply_mode": "coupled",
+  "input_hash": "sha256:1ca2ea4afc1c223d",
+  "overall_physics_verdict": "PASS",
+  "overall_worldview_verdict": "PASS",
+  "gates": {
+    "G1": {
+      "gate_id": "G1",
+      "name": "Mass, Volume & Spoil-Sink Closure",
+      "status": "PASS",
+      "min_margin": 0.4193,
+      "governing_equation": "V_disposed = V_temp * (1 - f_recycle) <= V_spoil_sink",
+      "worst_elevation_m": 80.88,
+      "worst_course": 104,
+      "details": {
+        "net_masonry_volume_m3": 2126292.0,
+        "total_temp_fill_m3": 1514706.0,
+        "recycled_temp_fill_m3": 523960.5,
+        "disposed_temp_fill_m3": 990745.5,
+        "temp_to_masonry_ratio": 0.712
+      },
+      "violations": []
+    },
+    "G2": {
+      "gate_id": "G2",
+      "name": "3D Geometric Clearance, Taper Crunch & Sightlines",
+      "status": "PASS",
+      "min_margin": 0.1373,
+      "governing_equation": "L_run <= L_plateau; W_pad >= sqrt(L^2 + W^2) + 2*c; sightlines_ok",
+      "worst_elevation_m": 80.88,
+      "worst_course": 104,
+      "details": {
+        "heaviest_megalith_length_m": 7.5,
+        "megalith_has_turns": false,
+        "corners_exposed": 2
+      },
+      "violations": []
+    },
+    "G3": {
+      "gate_id": "G3",
+      "name": "Geotechnical & Earthworks Stability",
+      "status": "PASS",
+      "min_margin": 0.6714,
+      "governing_equation": "FoS_wall >= 1.20 against K_a*(rho*g*H + q); runner_p <= 1.5 MPa",
+      "worst_elevation_m": 129.78,
+      "worst_course": 185,
+      "details": {
+        "min_fos": 1.871,
+        "rankine_ka": 0.271,
+        "granite_runner_stress_mpa": 0.157
+      },
+      "violations": []
+    },
+    "G4": {
+      "gate_id": "G4",
+      "name": "Structural, Masonry, Rigging & Hydraulic Integrity",
+      "status": "PASS",
+      "min_margin": 3.5,
+      "governing_equation": "FoS_rope/timber/masonry >= 1.50; T2 = T1*exp(mu*theta); p = rho*g*h",
+      "worst_elevation_m": 0.0,
+      "worst_course": 1,
+      "details": {
+        "min_fos": 5.0,
+        "megalith_rope_fos": 16.553,
+        "megalith_design_tension_kn": 255.1
+      },
+      "violations": []
+    },
+    "G5": {
+      "gate_id": "G5",
+      "name": "Traction, Crew/Animal Density & Runaway Safety",
+      "status": "PASS",
+      "min_margin": 0.1831,
+      "governing_equation": "F_pull = k_dyn*m*g*(sin(theta)+mu*cos(theta)) <= F_lane_capacity",
+      "worst_elevation_m": 146.59,
+      "worst_course": 210,
+      "details": {
+        "peak_deck_workers": 209,
+        "megalith_steady_pull_kn": 177.8
+      },
+      "violations": []
+    },
+    "G6": {
+      "gate_id": "G6",
+      "name": "Discrete-Event Throughput & 80-Tonne Granite Gauntlet",
+      "status": "PASS",
+      "min_margin": 0.5963,
+      "governing_equation": "T_total = T_bulk + T_granite + 0.65*T_temp_finish <= T_max",
+      "worst_elevation_m": 0.74,
+      "worst_course": 1,
+      "details": {
+        "bulk_stacking_years": 7.79,
+        "granite_campaign_years": 0.82,
+        "temp_works_and_finishing_years": 3.51,
+        "total_years": 10.9
+      },
+      "violations": []
+    },
+    "G7": {
+      "gate_id": "G7",
+      "name": "Coupled Upstream Supply, Consumables & Fauna Closure",
+      "status": "PASS",
+      "min_margin": 0.6484,
+      "governing_equation": "max(T_quarry, T_barge) <= T_max; N_total <= N_cap; F_forage & F_fuel <= ceilings",
+      "worst_elevation_m": 0.0,
+      "worst_course": 1,
+      "details": {
+        "quarry_m3_per_day": 1405.5,
+        "quarry_years": 4.51,
+        "is_quarry_bound": false,
+        "tura_barge_years": 7.53,
+        "peak_headcount_required": 10139,
+        "copper_loss_tonnes": 102.9,
+        "mortar_kiln_fuel_kt": 22.9,
+        "annual_animal_forage_kt": 1.75
+      },
+      "violations": []
+    }
+  },
+  "estimated_years_total": 10.9,
+  "estimated_years_bulk_stacking": 7.79,
+  "estimated_years_granite_campaign": 0.82,
+  "estimated_years_temp_works_and_finishing": 3.51,
+  "peak_deck_workers": 209,
+  "peak_total_stacking_workers": 1268,
+  "total_temp_fill_m3": 1514706.0,
+  "embodied_mechanical_energy_tj": 5.8,
+  "gravity_floor_monument_tj": 1.95,
+  "bottleneck_summary": [
+    "G2 (PASS, margin=+0.14 at z=81 m): 3D Geometric Clearance, Taper Crunch & Sightlines",
+    "G5 (PASS, margin=+0.18 at z=147 m): Traction, Crew/Animal Density & Runaway Safety",
+    "G1 (PASS, margin=+0.42 at z=81 m): Mass, Volume & Spoil-Sink Closure"
+  ],
+  "concordance": {
+    "category": "ATTESTED",
+    "attested_matches": [
+      "External earthen/tafla ramp methods match Old Kingdom ramp archaeology (Lisht/Meidum/Giza)",
+      "Steep ramp + bollard haulage directly attested at Khufu-dated Hatnub quarry (Gourdon/Enmarch 2018)"
+    ],
+    "novel_unattested": [],
+    "t1_t2_tensions": [],
+    "predicted_testable_traces": []
+  },
+  "micro_des_audit": {
+    "courses_checked": [
+      1,
+      50,
+      75,
+      130,
+      195
+    ],
+    "deadlocks_detected": 0,
+    "max_queue_utilization": 0.996,
+    "worst_course": 130,
+    "mean_wait_to_service_ratio": 1.3,
+    "congestion_penalty_applied": 1.3,
+    "min_corner_clearance_m": 3.0,
+    "course_details": [
+      {
+        "course": 1,
+        "elevation_m": 0.74,
+        "edge_type": "straight_ramp",
+        "blocks_placed_2d": 1185,
+        "queue_utilization": 0.972,
+        "mean_wait_to_service_ratio": 0.652,
+        "corner_clearance_m": 4.5,
+        "deadlocked": false
+      },
+      {
+        "course": 50,
+        "elevation_m": 42.63,
+        "edge_type": "hatnub_ramp",
+        "blocks_placed_2d": 1092,
+        "queue_utilization": 0.994,
+        "mean_wait_to_service_ratio": 1.589,
+        "corner_clearance_m": 4.29,
+        "deadlocked": false
+      },
+      {
+        "course": 75,
+        "elevation_m": 61.12,
+        "edge_type": "hatnub_ramp",
+        "blocks_placed_2d": 1137,
+        "queue_utilization": 0.982,
+        "mean_wait_to_service_ratio": 1.24,
+        "corner_clearance_m": 4.29,
+        "deadlocked": false
+      },
+      {
+        "course": 130,
+        "elevation_m": 97.07,
+        "edge_type": "zigzag_ramp",
+        "blocks_placed_2d": 301,
+        "queue_utilization": 0.996,
+        "mean_wait_to_service_ratio": 2.229,
+        "corner_clearance_m": 3.878,
+        "deadlocked": false
+      },
+      {
+        "course": 195,
+        "elevation_m": 135.03,
+        "edge_type": "lever_tier",
+        "blocks_placed_2d": 85,
+        "queue_utilization": 0.948,
+        "mean_wait_to_service_ratio": 0.792,
+        "corner_clearance_m": 3.0,
+        "deadlocked": false
+      }
+    ]
+  },
+  "stochastic_summary": {
+    "runs": 100,
+    "seed": 42,
+    "p50_years": 14.35,
+    "p90_years": 15.98,
+    "p99_years": 17.05,
+    "on_time_probability": 1.0
+  },
+  "engine2_report": {
+    "quarry_core_m3_per_day": 1405.5,
+    "quarry_constrained_years": 4.51,
+    "is_quarry_bound": false,
+    "tura_barge_crews_required": 15,
+    "tura_barge_years": 7.53,
+    "granite_cutting_worker_years": 3037.5,
+    "mortar_total_kt": 317.4,
+    "mortar_kiln_fuel_kt": 22.9,
+    "copper_abrasion_loss_tonnes": 102.9,
+    "peak_total_headcount_required": 10139,
+    "quarry_and_dressing_workers": 6100,
+    "stacking_workers": 1268,
+    "support_and_guard_workers": 2011,
+    "daily_human_food_mkcal": 38.53,
+    "daily_human_water_m3": 81.1,
+    "daily_animal_forage_tonnes": 4.8,
+    "daily_animal_water_m3": 18.0,
+    "annual_animal_forage_kt": 1.75,
+    "labor_regime": "permanent_professionals",
+    "shifts_per_day": 2,
+    "governing_upstream_bottleneck": "mortar_kiln_fuel_supply"
+  },
+  "shadow_prices_years_per_plus10pct": {
+    "shift_hours_plus10pct": -0.71,
+    "working_days_plus10pct": -0.99,
+    "peak_workforce_plus10pct": -0.18,
+    "quarry_benches_plus1": 0.0,
+    "phase0_lanes_up_plus1": -0.31,
+    "pessimistic_t3_corner": 0.83
+  },
+  "primitive_survival_fraction": 0.667
+}

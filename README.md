@@ -4,11 +4,12 @@ A constraint-based physical, logistical, and multi-agent engineering testbed for
 the Great Pyramid of Giza (Khufu) could have been built — and a reusable framework for testing
 construction hypotheses across other monumental and megalithic sites.
 
-No simulation code is implemented yet. Phase 1 is the complete markdown specification: the physical
-model and hard engineering gates, the evidence and epistemology rules, the disputed-fact axes and
-experimental modes, a neutral catalog of published and fringe construction theories, the Great
-Pyramid site dossier, and the vertical-slice architecture and build order for the simulation and
-agent benchmark that follow.
+The repository houses both the full engineering specification (`docs/`) and a deterministic Python
+3.12 simulation and multi-agent benchmark suite (`src/pyramids/`, `evidence/`, `worldviews/`,
+`plans/`, `reports/`): closed-form bounds, Engine 1 ("Just Stack the Blocks", Gates `G1–G6`),
+2D `SimPy`/`shapely` Micro-DES spot-checker with 100-seed Monte Carlo shocks, Engine 2 coupled
+upstream supply (`G7`), 2,000-point Pareto sweeps with shadow prices, and the Dual-Mode Pharaoh
+Agent Benchmark with Monotonic Tightening Ratchet.
 
 ## Overview
 
@@ -91,6 +92,8 @@ uv run pyramids audit          # Phase 2 2D SimPy/shapely Micro-DES + 100-seed M
 uv run pyramids coupled        # Phase 3 full Engine 1 + Engine 2 coupled supply audit (G1-G7)
 uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry
 uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
+uv run pyramids phase5         # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet report
+uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
 uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100 --shadow-prices
 ```
@@ -100,10 +103,10 @@ uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --m
 - **Spec Phase:** Complete (11 pure-markdown specification docs).
 - **Evidence Track E1 + E3 core:** Complete (`evidence/sites/giza-khufu/`, `evidence/primitives.yaml`,
   `docs/evidence-origins.md` including 2024–2026 ScanPyramids/Sahure/Ahramat updates).
-- **Simulation Phases 0–4 (Bounds, Engine 1, 2D Micro-DES + Shocks, Engine 2 Coupled Supply,
-  Shadow Prices & 2,000-pt Pareto Sweeps):** Complete and verified (`ruff`, strict `mypy` across 20
-  files, `pytest` 15/15 passing; 2,000-point coupled sweep completes in `1.11 s`; 16-plan matrix
-  committed in [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md)).
-- **Next up:** Phase 5 (Dual-Mode Pharaoh Agent Benchmark: Mode A Creative Sandbox + Tightening
-  Ratchet & Mode B Fixed Worldviews + Wildcard W6) and Phase 6 (cross-site validation on Djoser,
-  Sneferu, Khafre, Menkaure, and non-Egyptian megalithic sites).
+- **Simulation Phases 0–5 (Bounds, Engine 1, 2D Micro-DES + Shocks, Engine 2 Coupled Supply,
+  Shadow Prices & 2,000-pt Pareto Sweeps, Dual-Mode Pharaoh Agent Benchmark + Tightening Ratchet):**
+  Complete and verified (`ruff`, strict `mypy` across 22 source files, `pytest` 17/17 passing;
+  16-plan baseline matrix in [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md);
+  3-agent Pareto leaderboard in [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md)).
+- **Next up:** Phase 6 (cross-site validation on Djoser, Meidum, Bent, Red, Khafre, Menkaure, and
+  non-Egyptian megalithic sites such as Baalbek, Puma Punku, and Sacsayhuamán).

@@ -8,6 +8,11 @@ from typing import Literal
 
 from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
 from pyramids.analysis.sweeps import write_phase4_report
+from pyramids.benchmark.harness import (
+    compute_assumption_slack,
+    run_tightening_ratchet,
+    write_phase5_leaderboard,
+)
 from pyramids.bounds.closed_form import (
     compute_gravity_floor,
     compute_haul_force_bound,
@@ -331,6 +336,33 @@ def cmd_phase4() -> None:
     )
 
 
+def cmd_ratchet(plan_path: Path) -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+    plan = load_plan(plan_path)
+    slack = compute_assumption_slack(plan)
+    steps = run_tightening_ratchet(site, prims, plan, seed=42)
+    print(f"=== Mode A Monotonic Tightening Ratchet ({plan.plan_id}) ===")
+    print(
+        f"Deviations from strict W1a ({slack['deviation_count']}): {', '.join(slack['deviations']) or 'None'}"
+    )
+    print(
+        f"{'Axis':18s} | {'Tightened To':22s} | {'Phys':9s} | {'Base':5s} | {'P90':5s} | {'OnTime':6s} | Failing"
+    )
+    print("-" * 96)
+    for st in steps:
+        fails = ", ".join(st.failing_gates) if st.failing_gates else "-"
+        print(
+            f"{st.axis:18s} | {st.tightened_to:22s} | {st.physics_verdict:9s} | "
+            f"{st.years_base:5.1f} | {st.p90_years:5.1f} | {st.on_time_probability * 100:5.0f}% | {fails}"
+        )
+
+
+def cmd_phase5() -> None:
+    out = write_phase5_leaderboard()
+    print(f"Wrote Phase 5 agent leaderboard: {out}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -342,6 +374,9 @@ def main() -> None:
     sub.add_parser("coupled", help="Run Phase 3 Engine 1 + Engine 2 coupled supply audit")
     sub.add_parser("labor-compare", help="Compare slaves vs. corvee vs. professionals & 1 vs. 2 shifts")
     sub.add_parser("phase4", help="Generate Phase 4 full baseline matrix, shadow prices & 2,000-pt sweep")
+    p_ratch = sub.add_parser("ratchet", help="Run Mode A monotonic tightening ratchet on a plan")
+    p_ratch.add_argument("plan", type=Path)
+    sub.add_parser("phase5", help="Compile Phase 5 Dual-Mode Pharaoh Agent Leaderboard")
     p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
     p_eval.add_argument("plan", type=Path)
     p_eval.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
@@ -366,6 +401,10 @@ def main() -> None:
         cmd_labor_compare()
     elif args.cmd == "phase4":
         cmd_phase4()
+    elif args.cmd == "ratchet":
+        cmd_ratchet(args.plan)
+    elif args.cmd == "phase5":
+        cmd_phase5()
     elif args.cmd == "eval":
         cmd_eval(
             args.plan,

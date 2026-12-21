@@ -243,3 +243,85 @@ Full committed matrix and JSON frontiers live in
     on CaO lime-calcination kiln fuel (`> 65 kt` arid ceiling)** alongside petrographic tensions.
 - **Next up (`Phase 5`):** Dual-Mode Pharaoh Agent Benchmark (Mode A blind discovery +
   `NovelAssumption` + Tightening Ratchet, and Mode B Fixed Worldviews + Wildcard W6).
+
+---
+
+## 2026-12-21 — Phase 5: Dual-Mode Pharaoh Agent Benchmark & Tightening Ratchet
+
+**Reproduction commands:**
+```bash
+uv run python scripts/archive_phase5_runs.py
+uv run pyramids phase5
+uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
+uv run pyramids ratchet plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml
+uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml
+uv run pytest -v
+```
+
+Three independent Pharaoh agents were run under distinct information barriers and worldview locks,
+and every submission was archived under `plans/agent-runs/` and verified deterministically through
+Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`shapely` Micro-DES, 100-seed Monte Carlo shocks,
+3×3 T3 primitive survival, and the Mode A Monotonic Tightening Ratchet (see full leaderboard in
+`reports/phase5-agent-leaderboard.md`).
+
+### 1. Three-Way Pareto Frontier Across Live Pharaoh Agents
+
+| Agent Run | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Peak Workers | Ratchet Survival | Concordance |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| **Agent #1 (Blind Mode A)** `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | `14.2 yr` | `18.4 / 21.1 yr` | `100%` | `67%` | `0.28M m³` | `3.6 TJ` | `12,342` | 6/7 (breaks only on `1 shift`) | `NOVEL_COMPATIBLE` |
+| **Agent #2 (Wildcard W6)** `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | `13.1 yr` | `16.4 / 19.8 yr` | `100%` | `67%` | **`0.02M m³`** | **`2.8 TJ`** | **`8,390`** | 6/7 (survives losing wet climate & oxen; slow on `1 shift`) | `TENSIONED` |
+| **Agent #3 (Strict W1a, Iter 2)** `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | **`10.9 yr`** | **`14.3 / 16.0 yr`** | `100%` | `67%` | `1.51M m³` | `5.8 TJ` | `10,139` | **7/7 bulletproof** (`1 shift` = `89%`, `1 bench` = `100%`, `slaves` = `100%`) | `ATTESTED` |
+
+### 2. Key Engineering & Epistemic Discoveries
+
+1. **Blind discovery converges on universal physical walls (Agent #1):**
+   - With `docs/theories.md`, `docs/prior-art.md`, and `plans/baselines/` withheld, Blind Agent #1
+     independently derived from pure geometry and mechanics: (a) capping the external South ramp at
+     `z = 43.0 m` (`Course 50`, `64.7%` of volume, `537.5 m` run) to respect the `750 m` South
+     plateau limit and wall-height stability, (b) eliminating all 90-degree turns for the 43
+     granite beams via a recessed straight South core stone spine (`17%` grade + `45 t` ballast +
+     sand-box lowering), (c) hoisting Courses 51–175 via mid-face **Living-Weight Balanced Flank
+     Funiculars** (45 workers climbing stairs to ballast descending carriages over rotating hardwood
+     sheaves, keeping all 4 corners exposed), and (d) restricting cedar lever tiers to the top
+     `0.26%` apex (`Courses 176–210`).
+   - Result: `100%` on-time (`P90 = 21.1 yr`), `0.28M m³` fill, `3.6 TJ`, `NOVEL_COMPATIBLE`,
+     surviving arid/seasonal Nile (`99%`) and a 1-bench quarry (`100%`), requiring only rotating
+     sheaves and 2 shifts.
+2. **Closed-loop shadow-price optimization rescues strict mainstream `W1a` — at a steep earthworks price (Agent #3 Iter 1 → Iter 2):**
+   - In **Iteration 1**, Agent #3's strict `W1a` plan (`2` up-lanes on Courses 1–98, `1` up-lane on
+     single-face South zigzag) passed all 7 gates (`ATTESTED`, `WV=PASS`) but ran too slowly
+     (`26.0 yr` base, `39.3 yr` P90, `8%` on-time, `33%` T3 survival).
+   - Guided by the deterministic shadow-price report, **Iteration 2** widened the lower `8.5%`
+     straight ramp to `5 up / 3 down` (`36 m` wide), extended the Khufu-dated `12.5%` Hatnub ramp
+     to `Course 104` (`z = 80.9 m`, `5 up / 2 down`, `30 m` wide, `634 m` run — `116 m` inside the
+     South plateau limit), split the upper zigzag (`Courses 105–185`) onto two independent faces
+     (`south`, `east`, `11 m` turn pads, keeping North & West corners open for surveying), and
+     tuned `2` staggered `8.5 h` shifts × `330 d/yr`.
+   - Result: jumped from `8%` to **`100%` on-time** (`10.9 yr` base, `16.0 yr` P90) and survived
+     **every** tightening-ratchet probe (`89%` on-time even on a single shift; `100%` under a
+     1-bench quarry or coerced labor) with zero unattested tools. **However**, it buys that speed
+     with **`1.51M m³` of temporary ramp fill** (`71%` of net pyramid masonry; `0.99M m³` net spoil
+     after `35%` recycling — `58%` of Giza's `1.7M m³` spoil sink) and **`5.8 TJ`** of mechanical
+     work.
+3. **Tightening Ratchet separates load-bearing physics from cosmetic assumptions (Agent #2 Wildcard W6):**
+   - Agent #2 combined a `6500 BCE` Green-Sahara `+48 m` escarpment gravity aqueduct powering
+     octagonal cedar rolling-drum cradles (`Courses 1–50`) with external climbing counterweight
+     hoist-towers on `51.84°` captive acacia-roller face skidways (`Courses 51–165` + all 43
+     granite beams) and summit shadoof-derricks (`Courses 166–210`).
+   - It reached the lowest physical footprint of any tested plan: **`0.02M m³` temporary fill**
+     (75× smaller than Strict W1a), **`2.8 TJ` mechanical energy** (just `2%` above the `2.74 TJ`
+     datum-split gravity floor), and **`8,390` peak workers** (`100%` on-time, `P90 = 19.8 yr`).
+   - Crucially, the **Tightening Ratchet** revealed that stripping away its Green Sahara climate,
+     gravity aqueduct, and 120 oxen (`arid + seasonal Nile`, `zero oxen`) leaves the plan at
+     **`99–100%` on-time**! The load-bearing physics wasn't the `TENSIONED` wet-epoch dating; it
+     was low-friction rolling cradles plus external counterweight hoisting.
+4. **Independent multi-face switchback capacity fix in `spot_checker.py`:**
+   - Updated `src/pyramids/micro_des/spot_checker.py` so `EdgeType.ZIGZAG_RAMP` scales switchback
+     pad capacity by `n_faces` (matching `EdgeType.INTEGRATED_EDGE_RAMP`), since independent
+     single-face switchback ramps on separate faces (`south` and `east`) do not share a serial
+     wrap-around corner pad.
+5. **Verification:** `ruff format`, `ruff check`, strict `mypy` (22 source files), and `pytest`
+   (17/17 tests across Phases 0–5, `1.28 s`) all pass cleanly.
+- **Next up (`Phase 6`):** Cross-Site Validation — plug in Djoser, Meidum, Bent, Red, Khafre,
+  Menkaure, and non-Egyptian megalithic stress-test sites (Baalbek, Puma Punku, Sacsayhuamán)
+  without modifying the core physics engine.
