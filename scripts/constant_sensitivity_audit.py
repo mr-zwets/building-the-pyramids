@@ -196,8 +196,8 @@ def _engine_prims(updates: dict[str, float]) -> Any:
     new_fields = {}
     for field, v in updates.items():
         bv = getattr(eng, field)
-        # Clip to the declared [low, high] band (efficiencies <= 1.0 etc.), matching
-        # pyramids.analysis.sensitivity.compute_engine_constant_pass_rate.
+        # Values arriving here are already inside [low, high] (joint draws come from engine_band_value);
+        # the clip only guards one-at-a-time x factor perturbations against leaving the declared band.
         v = min(bv.high, max(bv.low, v))
         if field in INTEGER_ENGINE_FIELDS:
             v = float(max(1, round(v)))
@@ -376,9 +376,16 @@ def main() -> None:
     ap.add_argument(
         "--joint", type=int, default=0, help="run N joint Monte Carlo draws over CONTESTED instead"
     )
-    ap.add_argument("--spread", type=float, default=0.25)
+    ap.add_argument(
+        "--spread",
+        type=float,
+        default=0.25,
+        help="only affects remaining hardcoded literals; engine-constants.yaml fields always span [low, high]",
+    )
     ap.add_argument("--seed", type=int, default=20261221)
     args = ap.parse_args()
+    if not 0.0 < args.spread < 1.0:
+        raise SystemExit("--spread must be in (0, 1)")
 
     global _PRIMS
     _PRIMS = load_primitives()
@@ -530,7 +537,9 @@ def _joint(args: argparse.Namespace, baseline: dict[str, Any]) -> None:
         "",
         "## Top drivers of failure for baseline-PASS plans",
         "",
-        "Mean multiplier in failing draws minus mean multiplier in passing draws (positive: raising the "
+        "Mean draw position in failing draws minus mean draw position in passing draws, on the "
+        "[1 - spread, 1 + spread] scale that each engine field maps linearly onto its [low, high] band "
+        "(positive: raising the "
         "constant causes failure).",
         "",
         "| Plan | Drivers |",

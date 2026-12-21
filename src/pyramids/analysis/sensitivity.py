@@ -165,6 +165,8 @@ def compute_engine_constant_pass_rate(
     """
     import random
 
+    if not 0.0 < spread < 1.0:
+        raise ValueError("spread must be in (0, 1)")
     rng = random.Random(seed)
     eng = primitives.engine
     field_names = list(type(eng).model_fields.keys())

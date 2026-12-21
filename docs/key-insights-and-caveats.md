@@ -115,13 +115,13 @@ megalithic sites maps a clean mechanical phase boundary:
   `2e9373b` (history: `8/56` v3.2, `4/56` v3.3 – v4.0 with 38 per file) — only on aprons
   `>= 20 m` wide and at most `+2%` uphill; steeper grades exceed `45 m`-lead direct human dragging.
 - **Giza Khafre Mortuary Temple — `400 t` peak monolith:** **`0/56` PASS** on direct human pulling
-  (`G5` margin `-0.45` at `0%`). Under `v3.2`'s realistic `4.5 m` capstan sweep-bar circle spacing,
+  (`G5` margin `-0.37` at `0%` at `2e9373b`; `-0.45` before the `43`-per-rope merge). Under `v3.2`'s realistic `4.5 m` capstan sweep-bar circle spacing,
   even Bronze-Age wooden capstans (`wildcard-khafre-400t-bronze-age-v1`) **now fail `G5`** (`1,890 >
   1,152` operators in a `54 m` forecourt) — consistent with archaeology, which finds **no
   capstan sockets** on the cleared Khafre bedrock and instead observes **basal lever bosses**
   indicative of short-stroke lever-inching over `< 250 m` (not yet modeled as a dedicated edge type).
 - **Baalbek Temple of Jupiter (`800 t` Trilithon → `1,050 t` → `1,650 t` DAI 2014):** **`0/56` PASS**
-  on direct human hauling (`G5 -0.73`), and under `v3.2` even Roman oak rollers **crush** (`22.9 MPa
+  on direct human hauling (`G5 -0.70` at `2e9373b`; `-0.73` before the `43`-per-rope merge), and under `v3.2` even Roman oak rollers **crush** (`22.9 MPa
   > 15.5 MPa` perp bearing, `FoS = 0.68`). Switching to **Adam (1977)'s greased oak skids
   (`flat_sledge`) + multi-row Roman capstan workyard (`>= 24 m` wide, iron-axled *polyspaston*,
   `MA = 6×`)** passes `800 t` cleanly (`~1.1 yr`, `G5 +0.09`). Pushing further, Vitruvian wooden
