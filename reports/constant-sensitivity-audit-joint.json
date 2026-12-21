@@ -5,58 +5,55 @@
  "seed": 20261221,
  "groups": {
   "rope_diameter_cap_m": [
-   "if not has_hardened_tech and mp.rope_diameter_m > 0.11:"
+   "rope_diameter_cap_m"
   ],
   "rope_derate_splice": [
-   "k_splice = 0.80"
+   "rope_splice_efficiency"
   ],
   "rope_derate_bend": [
-   "k_bend = 0.78 if redirection != \"none\" else 0.95"
+   "rope_bend_efficiency_redirected"
   ],
   "rope_derate_wear": [
-   "k_wear = 0.84"
+   "rope_wear_efficiency"
   ],
   "summit_cap_height_frac": [
-   "is_summit_cap = c_bot_z >= 0.80 * site.original_height_m"
+   "summit_cap_height_frac"
   ],
   "summit_min_step_w_m": [
-   "elif min_step_w < 0.35:"
+   "summit_min_step_width_m"
   ],
   "haulers_per_m_lane": [
-   "max_team_in_lane = max(8, int((phase.lane_width_m / 1.0) * 28))"
+   "bulk_haulers_per_m_lane"
   ],
   "hatnub_max_grade": [
-   "if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP and m_grade > 0.25 and not has_hardened_tech:",
-   "if phase.edge_type == EdgeType.HATNUB_RAMP and grade > 0.25 and not has_hardened_tech:"
+   "hatnub_max_grade"
   ],
   "ier_check_height_frac": [
-   "else min(phase.course_end - 1, max(0, int(len(site.courses) * 0.88) - 1))"
+   "upper_check_height_frac"
   ],
   "ier_min_vert_pitch_m": [
-   "if vert_pitch < 2.5:"
+   "ier_min_vertical_pitch_m"
   ],
   "meg_file_spacing_m": [
-   "int(mp.corridor_width_m / 0.85),"
+   "hauler_file_pitch_m"
   ],
   "meg_haulers_per_file": [
-   "max_meg_haulers = min(plan.disputed_assumptions.peak_workforce, max(10, n_files * 38))"
+   "megalith_haulers_per_file"
   ],
   "sheave_min_width_m": [
-   "else max(2.2 * mp.rope_diameter_m, 0.18)"
+   "sheave_min_pitch_m"
   ],
   "gallery_sheave_width_frac": [
-   "avail_sheave_w = eff_corridor_w * 0.85"
+   "gallery_sheave_width_frac"
   ],
   "shift_heat_factor_1shift": [
-   "shift_heat_factor = 0.85 if shifts_day == 1 else 0.82",
-   "shift_net_s_q = da.effective_shift_hours * 3600.0 * (0.85 if da.shifts_per_day == 1 else 0.82)"
+   "shift_productive_frac_1shift"
   ],
   "shift_heat_factor_2shift": [
-   "shift_heat_factor = 0.85 if shifts_day == 1 else 0.82",
-   "shift_net_s_q = da.effective_shift_hours * 3600.0 * (0.85 if da.shifts_per_day == 1 else 0.82)"
+   "shift_productive_frac_2shift"
   ],
   "two_shift_daily_mult": [
-   "daily_shift_mult = 1.0 if shifts_day == 1 else 1.35"
+   "two_shift_daily_multiplier"
   ],
   "headway_straight_s": [
    "headway_s = 180.0"
@@ -74,32 +71,34 @@
    "headway_s = 420.0"
   ],
   "pace_ref_mu": [
-   "ref_drag = math.sin(theta) + 0.18 * math.cos(theta)"
+   "pace_reference_mu_k"
   ],
   "earthwork_m3_day_loose": [
-   "earthwork_rate_loose = 1200.0 * labor_prof.power_multiplier"
+   "earthwork_loose_m3_per_day"
   ],
   "earthwork_m3_day_masonry": [
-   "earthwork_rate_masonry = 600.0 * labor_prof.power_multiplier"
+   "earthwork_masonry_m3_per_day"
   ],
   "lever_stack_workforce_frac": [
-   "avail_stack_tmp = max(20, int(plan.disputed_assumptions.peak_workforce * 0.55) // shifts_day)"
+   "stack_workforce_frac"
   ],
   "temp_finish_serial_frac": [
-   "total_years = bulk_years + granite_years + 0.65 * temp_fin_years + transition_years",
-   "+ 0.65 * engine1_temp_finish_years"
+   "temp_finish_serial_frac"
   ],
   "quarrymen_per_m_face": [
-   "max_face_quarrymen_per_shift = int(eff_face_m * 1.05)"
+   "quarrymen_per_m_face"
   ],
   "extra_bench_face_gain": [
-   "eff_face_m = base_face_m * (1.0 + 0.55 * (da.quarry_active_benches - 1))"
+   "extra_bench_face_gain"
   ],
   "camp_support_ratio": [
-   "support_ratio = 0.28 + profile.guard_overseer_fraction"
+   "camp_support_ratio"
   ],
   "quarry_haul_overhead": [
-   "energy_q_haulers = int(math.ceil((1.7 * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5)))"
+   "quarry_haul_overhead"
+  ],
+  "rope_bend_straight": [
+   "rope_bend_efficiency_straight"
   ]
  },
  "plans": {
@@ -350,7 +349,7 @@
    "years_p90": 32.36,
    "fail_gate_counts": {
     "G2": 400,
-    "G4": 210,
+    "G4": 215,
     "G6": 190,
     "G7": 400
    }

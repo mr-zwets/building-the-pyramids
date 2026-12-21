@@ -427,7 +427,7 @@
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
         "phase0_lanes_up_plus1": -8.15,
-        "pessimistic_t3_corner": 3.9
+        "pessimistic_t3_corner": 4.4
       },
       "concordance": "TENSIONED"
     }
@@ -435,7 +435,7 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 2.065,
+    "elapsed_s": 1.985,
     "pass_count": 769,
     "pass_fraction": 0.385,
     "min_years_passing": 13.57,

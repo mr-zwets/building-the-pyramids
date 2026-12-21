@@ -255,7 +255,7 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 131.0,
       "total_grid_cells": 56,
-      "passing_cells": 44,
+      "passing_cells": 38,
       "min_passing_width_m": 16.0,
       "max_passing_grade_pct": 8.5,
       "fastest_years": 0.46,
@@ -277,8 +277,8 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 120.0,
       "total_grid_cells": 56,
-      "passing_cells": 47,
-      "min_passing_width_m": 12.0,
+      "passing_cells": 40,
+      "min_passing_width_m": 16.0,
       "max_passing_grade_pct": 8.5,
       "fastest_years": 1.45,
       "sample_level_30m_failure": ""
@@ -299,7 +299,7 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 200.0,
       "total_grid_cells": 56,
-      "passing_cells": 8,
+      "passing_cells": 4,
       "min_passing_width_m": 24.0,
       "max_passing_grade_pct": 0.0,
       "fastest_years": 2.27,
@@ -1300,5 +1300,5 @@
       }
     ]
   },
-  "runtime_seconds": 3.4
+  "runtime_seconds": 3.46
 }

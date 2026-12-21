@@ -102,11 +102,13 @@ megalithic sites maps a clean mechanical phase boundary:
   inside an `8 m` corridor (`~340` max). Every viable Khufu plan must use either (1) synchronized
   burst heave-and-chock (`380 N`) on a `12–19 m` straight or stepped Hatnub ramp, or (2) a
   core-anchored internal counterweight (Grand Gallery or recessed South spine).
-- **Sacsayhuamán (`120–128 t` limestone) & Puma Punku (`131 t` sandstone):** **`47/56`** and
-  **`44/56` PASS** on earthen/tafla skidways (`width >= 12–16 m`, up to `8.5%` uphill — matching
+- **Sacsayhuamán (`120–128 t` limestone) & Puma Punku (`131 t` sandstone):** **`40/56`** and
+  **`38/56` PASS** on earthen/tafla skidways (`width >= 16 m`, up to `8.5%` uphill; `47/56` and
+  `44/56` with `width >= 12–16 m` before the v3.3 engine changes, refreshed at `c0bdb29` — consistent with
   Protzen 1993 and Protzen & Nair 2013); **`0/56` PASS** on bare wooden rollers (Hertzian crushing
   `> 11.5 MPa`).
-- **Giza Khafre & Menkaure Mortuary Temples — `200 t` wall monoliths:** **`8/56` PASS — ONLY on
+- **Giza Khafre & Menkaure Mortuary Temples — `200 t` wall monoliths:** **`4/56` PASS (`8/56` before
+  v3.3) — ONLY on
   wide (`>= 24 m`) level or downhill (`<= 0%`) aprons**; even `+0.5%` uphill exceeds `45 m`-lead
   direct human dragging.
 - **Giza Khafre Mortuary Temple — `400 t` peak monolith:** **`0/56` PASS** on direct human pulling
