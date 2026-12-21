@@ -1,0 +1,214 @@
+plan_id: wildcard-wind-treadwheel-v1
+site_id: giza-khufu
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-3 Wildcard #9 (Wind-Sail & Treadwheel Crane Architect): 2-shift arid 2560 BCE
+  Bronze-Age plan (320 d/yr, 9.0 h/d, 2 quarry benches, rotating_corvee_plus_pros,
+  0 oxen, 0 elephants, solid_quarried, all 4 corners exposed, ZERO bulk ramps of any
+  kind, ZERO counterweights, strictly old_kingdom_attested + unpreserved_bronze_age_wood_rope,
+  ZERO hardened_alloy_mechanical). Lifts 55.85% of Khufu bulk volume (Courses 1-40,
+  z=0-35.0 m, including all 3.0-6.34 t basal blocks) using 4-face Wind-Sail Assisted
+  Wooden Treadwheel Capstans (MA=2.5x, wooden-bearing eta=0.72, honest human_reset_paid
+  and rotating_sheave anchorage on 51.84-deg flank slideways), 43.26% (Courses 41-162,
+  z=35.0-116.2 m) using 3-face Wooden Rolling Cradles on the pyramid flank, and 0.89%
+  apex (Courses 163-210, z=116.2-146.6 m) using 4-face step-by-step cedar levers.
+  All 43 Aswan granite beams (42-72 t) and 24 Campbell chevrons (32-48 t) are hauled
+  by a Bronze-Age Multi-Treadwheel Capstan Array (MA=2.5x, eta=0.72, 24 x 110 mm flax
+  hawsers via 2 staggered hardwood turning-sheave banks on paired 0.45 m2 cedar
+  cross-beams) up a recessed 25% South core spine (exiting at z=44.5 m with full
+  uncapped Rankine dressed-stone walls billed).
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 22000
+  working_days_per_year: 320
+  effective_shift_hours: 9.0
+  shifts_per_day: 2
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+novel_assumptions:
+  - id: treadwheel_wind_capstan_bulk
+    category: lifting
+    summary: >-
+      Bronze-Age wooden treadwheel & Etesian linen-sail assisted capstan hoist on
+      51.84-deg flank slideway (MA=2.5x, eta=0.72, zero iron axles)
+    physical_mechanism: >-
+      Paired 3.6-4.0 m diameter acacia/cedar wooden treadwheel capstans (walking radius
+      1.8 m, drum radius 0.72 m, MA=2.5x, wooden-journal bearing eta=0.72, zero iron
+      axles or toothed gears) socketed into stepped core courses and coaxially assisted
+      during afternoon northerly Etesian winds (4-6 m/s) by Old Kingdom linen Nile boat
+      sail-wheels (D=10-12 m, Cp=0.22, ~1.8-2.5 kW/wheel auxiliary power). Hoists
+      2.5-6.34 t limestone blocks up 51.84-deg timber-roller flank slideways via
+      hardwood turning sheaves on 0.20 m2 Lebanese cedar cross-beams. Because direct
+      wind-sail torque (5.3-6.8 kN/rotor at 5 m/s) cannot overcome 20-53 kN flank
+      breakaway forces or calm days (~30% of hours < 3.5 m/s), human treadwheel crews
+      supply 100% of rated breakaway and calm-day lifting energy (energy_reset_mode:
+      human_reset_paid).
+    quantitative_params:
+      max_payload_kg: 7000.0
+      effective_friction_mu_k: 0.11
+      breakaway_friction_mu_s: 0.15
+      cycle_time_s: 180.0
+      lane_width_m: 4.5
+      turn_pad_min_m: 5.0
+      mechanical_efficiency: 0.72
+      safety_factor_min: 1.5
+      rope_count: 4
+      rope_diameter_m: 0.088
+      timber_beam_section_m2: 0.20
+      drive_mode: capstan_winch
+      ballast_mode: none
+      contact_type: wood_rollers
+      mechanical_advantage: 2.5
+      energy_reset_mode: human_reset_paid
+    predicted_traces:
+      - "Socketed timber anchor pits and circumferential capstan/treadwheel wear tracks on stepped core masonry (Courses 1-40)"
+      - "Transverse hardwood-sleeper track scars and rope-sheave guide grooves along flank backing stones"
+      - "Flax hawser fiber wear debris and linen sailcloth rigging workshops along the windward plateau rim"
+    reconciliation_notes:
+      - "Strictly Bronze-Age wood/rope physics: MA=2.5x <= 2.5x limit, eta=0.72, rope diameter 88 mm <= 110 mm, zero iron axles or compound gearboxes."
+      - "Honest rope_redirection=rotating_sheave triggers all G4 crest anchor pullout, sheave-bank width, and cedar cross-beam bending checks."
+      - "Honest energy_reset_mode=human_reset_paid pays full human crew calories and workforce without claiming free wind or unbilled pumped-water energy."
+  - id: treadwheel_capstan_megalith
+    category: lifting
+    summary: >-
+      Bronze-Age multi-treadwheel wooden capstan array (MA=2.5x, eta=0.72) on recessed
+      25% South core spine for 42-72 t granite beams and 32-48 t chevrons
+    physical_mechanism: >-
+      Workyard array of 20-30 masonry-socketed wooden treadwheel capstans (MA=2.5x,
+      eta=0.72, zero iron axles) across an 18 m recessed South core-spine deck winding
+      24 parallel 110 mm flax hawsers through 2 staggered hardwood turning-sheave banks
+      on paired 0.45 m2 Lebanese cedar cross-beams. Hauls 42-72 t Aswan granite beams
+      and 32-48 t Campbell chevrons on flat wetted-tafla timber sledges (mu_k=0.14,
+      mu_s=0.196) up a recessed 25% Hatnub-envelope core spine (exiting South face at
+      z=44.5 m with full uncapped Rankine dressed-stone retaining walls), eliminating
+      Grand Gallery counterweights entirely.
+    quantitative_params:
+      max_payload_kg: 75000.0
+      effective_friction_mu_k: 0.14
+      breakaway_friction_mu_s: 0.196
+      cycle_time_s: 600.0
+      lane_width_m: 8.0
+      turn_pad_min_m: 10.0
+      mechanical_efficiency: 0.72
+      safety_factor_min: 1.5
+      rope_count: 24
+      rope_diameter_m: 0.11
+      timber_beam_section_m2: 0.45
+      drive_mode: capstan_winch
+      ballast_mode: none
+      contact_type: flat_sledge
+      mechanical_advantage: 2.5
+      energy_reset_mode: human_reset_paid
+    predicted_traces:
+      - "Masonry-socketed capstan anchor arrays along the South core approach to the King Chamber relieving tiers (z=48.9-64.5 m)"
+      - "Recessed South core-spine seam exiting near z=44.5 m and demolished Rankine stone abutment traces on the South plateau"
+      - "Compacted tafla and transverse sleeper impressions along the South megalith causeway"
+    reconciliation_notes:
+      - "Replaces Grand Gallery counterweights with pure Bronze-Age wooden treadwheel capstans (MA=2.5x, eta=0.72, d=110 mm, flat_sledge mu_k=0.14)."
+      - "Direct 51.84-deg flank hoisting of 60-72 t granite fails G4 crest anchor pullout; the recessed 25% spine anchors capstans deep inside the 128 m interior masonry deck."
+lifting_phases:
+  - name: phase-1-wind-treadwheel-flank-capstans
+    course_start: 1
+    course_end: 40
+    edge_type: novel_edge
+    novel_assumption_ref: treadwheel_wind_capstan_bulk
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 4.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: rotating_sheave
+    rope_count: 4
+    rope_diameter_m: 0.088
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-2-mid-wooden-rolling-cradles
+    course_start: 41
+    course_end: 162
+    edge_type: rolling_cradle
+    novel_assumption_ref: null
+    active_faces: [east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 9.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.068
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-3-apex-step-levers
+    course_start: 163
+    course_end: 210
+    edge_type: lever_tier
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 4
+    lanes_down: 1
+    lane_width_m: 2.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.060
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+megalith_plan:
+  delivery_mechanism: novel_edge
+  handover_elevation_m: 0.0
+  final_lift_mechanism: novel_edge
+  grade_tan_theta: 0.25
+  corridor_width_m: 18.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: rotating_sheave
+  rope_count: 24
+  rope_diameter_m: 0.110
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: false
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: treadwheel_capstan_megalith
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

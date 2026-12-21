@@ -1,0 +1,134 @@
+plan_id: wildcard-stealth-zero-trace-v1
+site_id: giza-khufu
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-3 Wildcard #10 (Zero-Evidence Stealth Pyramid Architect): 2560 BCE arid
+  Bronze-Age Khufu construction plan (2 shifts x 8.5 h x 300 d/yr, 1 quarry bench,
+  rotating_corvee_plus_pros, 0 oxen, 0 elephants, 0 donkeys, solid_quarried, 0 novel
+  assumptions, all 4 corners exposed, 0 m3 permanent ramp masonry, 0 internal or
+  integrated-edge core seams) minimizing all 5 permanent archaeological trace axes
+  simultaneously. Uses a compact 21.33 m South cellular-mudbrick approach ramp
+  (Courses 1-23, 20% Hatnub-envelope grade, 106.7 m run, 18,401 m3 mudbrick/tafla,
+  50% recycled into core backing, 0 m3 stone retaining walls) feeding straight onto
+  the real Grand Gallery entrance floor (z=21.0 m) for zero-turn counterweight
+  hoisting of all 43 Aswan granite beams and 24 Campbell chevrons (grade=0.45,
+  21x110 mm ropes in 3 staggered tiers inside the real 2.09 m gallery); 3-face
+  perishable wooden 51.84-deg exterior flank tracks with rotating hardwood sheaves
+  across Courses 24-184 (passing real 180-deg 2x-wrap crest headframe anchor pullout
+  and cedar cross-beam bending); and a 1-face South step-lever apex handoff across
+  Courses 185-210 (top 17.38 m = 0.17% of volume).
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 10500
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 2
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 1
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 0
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+novel_assumptions: []
+lifting_phases:
+  - name: phase-1-south-mudbrick-approach
+    course_start: 1
+    course_end: 23
+    edge_type: straight_ramp
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 0.20
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 4.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-2-3face-exterior-flank-tracks
+    course_start: 24
+    course_end: 184
+    edge_type: flank_track
+    novel_assumption_ref: null
+    active_faces: [east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 10.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: rotating_sheave
+    rope_count: 4
+    rope_diameter_m: 0.068
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-3-south-apex-step-levers
+    course_start: 185
+    course_end: 210
+    edge_type: lever_tier
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 2.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 21.33
+  final_lift_mechanism: counterweight
+  grade_tan_theta: 0.45
+  corridor_width_m: 5.2
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: rotating_sheave
+  rope_count: 21
+  rope_diameter_m: 0.110
+  lubricant: wetted_tafla_sleepers
+  haul_unit: counterweight
+  burst_heave_and_chock: false
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

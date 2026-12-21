@@ -9,7 +9,7 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | 16.8 yr | 20.4 / 22.6 yr | 98% | 100% | 0.61M m³ | 10.2 TJ | 20,568 | 5 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.6 / 26.1 yr | 94% | 67% | 0.77M m³ | 10.5 TJ | 13,454 | 0 | — | `ATTESTED` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.5 / 26.0 yr | 94% | 67% | 0.75M m³ | 10.5 TJ | 13,451 | 0 | — | `ATTESTED` |
 | `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | 24.4 yr | 28.9 / 32.0 yr | 24% | 78% | 0.64M m³ | 9.6 TJ | 19,099 | 6 | — | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)

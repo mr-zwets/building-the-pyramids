@@ -34,24 +34,24 @@
     {
       "plan_id": "02-hybrid-external-ramp",
       "verdict": "PASS",
-      "years_base": 26.84,
-      "p50_years": 31.4,
-      "p90_years": 34.79,
+      "years_base": 26.77,
+      "p50_years": 31.34,
+      "p90_years": 34.72,
       "on_time_probability": 0.03,
       "primitive_survival_fraction": 0.556,
-      "temp_fill_m3": 1054853.8,
-      "embodied_energy_tj": 11.3,
-      "headcount_required": 13246,
+      "temp_fill_m3": 1036853.8,
+      "embodied_energy_tj": 11.28,
+      "headcount_required": 13242,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.84,
-        "working_days_plus10pct": -2.36,
+        "shift_hours_plus10pct": -1.83,
+        "working_days_plus10pct": -2.35,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -0.78,
-        "pessimistic_t3_corner": 16.07
+        "phase0_lanes_up_plus1": -0.77,
+        "pessimistic_t3_corner": 16.08
       },
       "concordance": "ATTESTED"
     },
@@ -431,7 +431,7 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 1.984,
+    "elapsed_s": 1.939,
     "pass_count": 1275,
     "pass_fraction": 0.637,
     "min_years_passing": 12.24,

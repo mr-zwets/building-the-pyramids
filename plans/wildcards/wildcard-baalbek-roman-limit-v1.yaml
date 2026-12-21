@@ -1,0 +1,108 @@
+plan_id: wildcard-baalbek-roman-limit-v1
+site_id: baalbek-trilithon
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-3 Wildcard #11 (Baalbek 800t-1650t Roman Limit Breaker): Authentic 1st-century CE
+  Roman horizontal compound capstan + iron-axled/strapped wooden polyspaston (Adam 1977 /
+  Vitruvius De Architectura X.2, MA=6x, Vitruvian cumulative sheave efficiency eta=0.744)
+  on an engineered 14 m stone causeway with iron-banded hardwood rollers (0% quarry-to-podium
+  grade). Passes central, pessimistic, and optimistic T3 corners on the 800 t Trilithon;
+  mapping the exact 1,050 t Hajar al-Hibla and 1,650 t DAI 2014 Roman mechanical wall.
+disputed_assumptions:
+  epoch_bce: -30
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 12000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: permanent_professionals
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 0
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+    - hardened_alloy_mechanical
+novel_assumptions:
+  - id: roman_compound_capstan_polyspaston
+    category: lifting
+    summary: >-
+      1st-century CE Roman wooden capstans (ergatae) + 6-fall iron-axled wooden polyspasta
+      (Vitruvius De Architectura X.2, Adam 1977)
+    physical_mechanism: >-
+      Engineered 14 m Beqaa stone causeway carrying heavy iron-banded oak rollers/skids
+      (mu_k=0.05, mu_s=0.08), hauled by staggered pairs of 32-man vertical capstans through
+      6-fall iron-axled wooden polyspaston blocks (MA=6x, per-sheave eta_s=0.88 -> cumulative
+      eta=0.744, MA_eff=4.46x) with 48 x 120 mm Mediterranean hemp hawsers.
+    quantitative_params:
+      max_payload_kg: 1000000.0
+      effective_friction_mu_k: 0.05
+      breakaway_friction_mu_s: 0.08
+      cycle_time_s: 240.0
+      lane_width_m: 5.7
+      turn_pad_min_m: 8.4
+      mechanical_efficiency: 0.744
+      safety_factor_min: 2.0
+      rope_count: 24
+      rope_diameter_m: 0.09
+      timber_beam_section_m2: 0.30
+      drive_mode: capstan_winch
+      ballast_mode: none
+      contact_type: wood_rollers
+      mechanical_advantage: 6.0
+      energy_reset_mode: human_reset_paid
+    predicted_traces:
+      - "Lewis holes and wrought-iron clamp/dowel sockets on Baalbek podium and Trilithon courses"
+      - "Compacted stone causeway bedding and capstan anchor-post sockets along 900 m Hajar al-Hibla route"
+      - "Unfinished 1,050 t Hajar al-Hibla and 1,650 t DAI monoliths left in quarry near/beyond Roman mechanical wall"
+    reconciliation_notes:
+      - "epoch_bce = -30 represents ~30 CE Roman Temple of Jupiter construction (enabled by v2.9 signed epoch fix)."
+      - "Uses authentic Vitruvian cumulative sheave efficiency (eta=0.744 at MA=6x) and hemp hawser diameter <= 120 mm."
+lifting_phases:
+  - name: podium_capstan_gantry
+    course_start: 1
+    course_end: 9
+    edge_type: novel_edge
+    novel_assumption_ref: roman_compound_capstan_polyspaston
+    active_faces: [south, west, east]
+    grade_tan_theta: 1.0
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 5.5
+    corner_turn_pad_m: 8.4
+    retaining_wall_type: internal_masonry
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: rotating_sheave
+    rope_count: 24
+    rope_diameter_m: 0.09
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: beqaa_valley_fill
+    availability: 0.90
+megalith_plan:
+  delivery_mechanism: novel_edge
+  handover_elevation_m: 7.0
+  final_lift_mechanism: novel_edge
+  novel_assumption_ref: roman_compound_capstan_polyspaston
+  grade_tan_theta: 0.0
+  corridor_width_m: 14.0
+  has_90deg_turns: false
+  turn_pad_width_m: 20.0
+  rope_redirection: rotating_sheave
+  rope_count: 48
+  rope_diameter_m: 0.12
+  lubricant: rolling_wood
+  haul_unit: human_gang
+  burst_heave_and_chock: false
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: false
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true

@@ -46,9 +46,13 @@ def evaluate_subterranean_works(
     has_hardened_tech = "hardened_alloy_mechanical" in da.allowed_tech_tiers
     tech_speed_mult = 3.5 if has_hardened_tech else 1.0
 
-    # Pick bounded subterranean volumes using bedrock_corner (inverted so pessimistic/low -> larger scope)
+    # Pick bounded subterranean volumes using bedrock_corner (inverted so low/pessimistic -> larger scope)
     vol_corner: Corner = (
-        "high" if bedrock_corner == "low" else "low" if bedrock_corner == "high" else "central"
+        "high"
+        if bedrock_corner in ("low", "pessimistic")
+        else "low"
+        if bedrock_corner in ("high", "optimistic")
+        else "central"
     )
     tunnel_len_m = sw.mapped_tunnel_length_m.pick(vol_corner) * volume_scale
     tunnel_vol_m3 = tunnel_len_m * sw.tunnel_cross_section_m2
@@ -57,9 +61,10 @@ def evaluate_subterranean_works(
     total_exc_m3 = tunnel_vol_m3 + cavern_vol_m3 + leveling_vol_m3
 
     # 1. Confined-face tunnel heading rate & ventilation/oil-lamp CO2 degradation
+    # v2.9 Modeling Dissent fix (Wildcard #8): smooth face-area cutter scaling eliminates 1.26 vs 1.30 m^2 step cliff!
     m3_per_worker_day = primitives.limestone_quarry_m3_per_worker_day.pick(corner)
     shift_scale = (da.effective_shift_hours / 8.5) * (0.50 + 0.50 * profile.power_multiplier)
-    cutters_per_heading = max(1, min(2, int(sw.tunnel_cross_section_m2 / 0.65)))
+    cutters_per_heading = min(2.2, max(1.0, (sw.tunnel_cross_section_m2 / 0.70) ** 0.75))
     mean_heading_len_m = tunnel_len_m / max(1, sw.parallel_access_headings)
     # Beyond ~20 m without cross-ventilation, lamp smoke/CO2 & uphill crawlspace mucking degrade pace
     vent_eff = 1.0 if has_hardened_tech else max(0.42, 1.0 - 0.0045 * max(0.0, mean_heading_len_m - 20.0))
@@ -118,20 +123,25 @@ def evaluate_subterranean_works(
         seal_frac = min(0.90, max(0.10, vol_upto_seal / max(site.gross_volume_m3, 1.0)))
         seal_window_yr = leveling_delay + seal_frac * above_ground_bulk_years
         if total_sub_years > seal_window_yr:
-            # Keeping descending tunnel mouth open/bridged past seal course adds modest coordination drag
-            seal_friction = 0.25 * (total_sub_years - seal_window_yr)
+            # v2.9 Modeling Dissent fix (Wildcard #8): full bridging drag applies if a North ramp crosses seal_course!
+            north_covers_seal = any(
+                "north" in p.active_faces and p.course_start <= sw.seal_course <= p.course_end
+                for p in plan.lifting_phases
+            )
+            seal_coeff = 0.25 if north_covers_seal else 0.08
+            seal_friction = seal_coeff * (total_sub_years - seal_window_yr)
 
     critical_path_delay = leveling_delay + max(excess_over_build, seal_friction)
 
-    # 5. Rock-mechanics crown-pillar & voussoir roof-arching check under full monument weight
+    # 5. Rock-mechanics crown-pillar & Hoek-Brown jointed sidewall check under full monument weight (v2.9!)
     g = primitives.gravity_m_s2.pick(corner)
     rho_core = site.core_density_kg_m3.pick(corner)
-    # Pyramid triangular load distribution (~0.55x peak center height) + intact rock crown cover
-    sigma_v_mpa = (rho_core * g * (0.55 * site.original_height_m + sw.crown_pillar_depth_m)) / 1e6
+    # Pyramid center overburden (~0.60x peak height) + crown cover, with 1.8x Kirsch cavern sidewall concentration
+    sigma_v_mpa = (rho_core * g * (0.60 * site.original_height_m + sw.crown_pillar_depth_m)) / 1e6
     arch_ratio = sw.crown_pillar_depth_m / max(sw.max_cavern_span_m, 1.0)
-    # Fractured Mokattam/Saqqara rock-mass strength (~0.45x intact bearing, derated when depth/span < 2.2)
-    rock_mass_mpa = (primitives.limestone_bearing_mpa.pick(corner) * 0.45) * min(1.0, arch_ratio / 2.2)
-    crown_fos = rock_mass_mpa / max(sigma_v_mpa, 0.05)
+    # Hoek-Brown fractured limestone rock-mass strength (GSI ~ 50 -> ~0.22x intact bearing, derated if depth/span < 2.2)
+    rock_mass_mpa = (primitives.limestone_bearing_mpa.pick(corner) * 0.22) * min(1.0, arch_ratio / 2.2)
+    crown_fos = rock_mass_mpa / max(1.8 * sigma_v_mpa, 0.05)
 
     # 6. Subterranean consumables & crew (confined chiseling wears copper ~1.8x faster than open quarry)
     cu_scale = 0.10 if has_hardened_tech else 1.0

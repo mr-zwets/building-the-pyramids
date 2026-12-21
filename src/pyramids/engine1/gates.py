@@ -247,8 +247,12 @@ def _phase_temp_volume_and_masonry(
             )
         return 5000.0 * n_faces, 0.0, tafla_area, 0.0, True
 
-    # Levers, cradles, counterweights, flank tracks: minimal earthen cribbing
-    return 5000.0 * n_faces, 0.0, 0.0, 0.0, True
+    # Levers, cradles, counterweights, flank tracks: earthen cribbing scaled to phase volume (v2.9 Dissent fix!)
+    phase_gross_v = sum(
+        site.courses[c - 1].gross_volume_m3 for c in range(phase.course_start, phase.course_end + 1)
+    )
+    crib_per_face = min(5000.0, max(500.0, phase_gross_v * 0.08))
+    return crib_per_face * n_faces, 0.0, 0.0, 0.0, True
 
 
 def _phase_for_course(plan: ConstructionPlan, course_num: int) -> LiftingPhase:
@@ -987,6 +991,21 @@ def evaluate_engine1_gates(
                 f"Phase '{phase.name}': Bronze-Age plant-fiber rope diameter {phase.rope_diameter_m * 1e3:.0f} mm "
                 f"exceeds 110 mm practical handling & bend-radius limit"
             )
+        # v2.9 Whistleblower fix (Wildcard #9): enforce Bronze-Age MA <= 2.5x on bulk NOVEL_EDGE phases too!
+        if (
+            not has_hardened_tech
+            and phase.edge_type == EdgeType.NOVEL_EDGE
+            and phase.novel_assumption_ref is not None
+        ):
+            bulk_ma = plan.get_novel_assumption(
+                phase.novel_assumption_ref
+            ).quantitative_params.mechanical_advantage
+            if bulk_ma > 2.5:
+                g4_min_fos = min(g4_min_fos, 2.5 / bulk_ma)
+                g4_violations.append(
+                    f"Phase '{phase.name}': Bronze-Age mechanical advantage MA={bulk_ma:.1f}x > 2.5x "
+                    f"requires hardened_alloy_mechanical tier"
+                )
         # Continuous external crest-headframe anchor pullout check (v2.3: 180-deg wrap carries 2*T*cos(theta)
         # across ascending+descending funicular legs, AND multi-track lanes share finite top-rim blocks!)
         if (
@@ -1812,16 +1831,24 @@ def evaluate_engine1_gates(
             if has_hardened_tech:
                 eta_phys_max = min(na.mechanical_efficiency, 0.85)
             elif na.energy_reset_mode == "human_reset_paid":
-                # Typed ballast_mode check (ZERO prose substring matching!)
-                is_living_weight = na.ballast_mode == "living_climbers"
-                cw_ratio = (math.sin(theta) + mu_k * math.cos(theta)) / max(
-                    eta_sheave * max(math.sin(theta) - mu_k * math.cos(theta), 0.05), 0.05
-                )
-                eta_hoist = min(0.76, 1.0 / max(cw_ratio, 1.15))
-                eta_phys_max = eta_hoist if is_living_weight else eta_hoist * 0.34
+                # v2.9 Modeling Dissent fix (Wildcard #9): continuous capstan/treadwheel crews (ballast_mode=none)
+                # walk inside drums without hauling stone ballast up stairs!
+                if na.drive_mode in ("capstan_winch", "gantry_crane") and na.ballast_mode == "none":
+                    eta_phys_max = min(na.mechanical_efficiency, 0.72)
+                else:
+                    # Typed ballast_mode check (ZERO prose substring matching!)
+                    is_living_weight = na.ballast_mode == "living_climbers"
+                    cw_ratio = (math.sin(theta) + mu_k * math.cos(theta)) / max(
+                        eta_sheave * max(math.sin(theta) - mu_k * math.cos(theta), 0.05), 0.05
+                    )
+                    eta_hoist = min(0.76, 1.0 / max(cw_ratio, 1.15))
+                    eta_phys_max = eta_hoist if is_living_weight else eta_hoist * 0.34
             elif na.energy_reset_mode == "rubble_gravity_recycled":
                 # Rubble ballast still requires quarrying/staging & friction losses (no free perpetual energy!)
                 eta_phys_max = min(na.mechanical_efficiency, 0.55)
+            elif na.energy_reset_mode == "water_pumped_paid":
+                # v2.9 Whistleblower fix (Wildcard #9): manual pumping losses prevent free 0.78 efficiency!
+                eta_phys_max = min(na.mechanical_efficiency, 0.35)
             else:
                 eta_phys_max = min(na.mechanical_efficiency, 0.78)
             eff_eta = min(na.mechanical_efficiency, max(0.18, eta_phys_max))
@@ -1948,20 +1975,17 @@ def evaluate_engine1_gates(
         peak_stack_workers = max(peak_stack_workers, total_course_workers)
 
         # Little's Law stair-climbing ballast-reset crew for human_reset_paid counterweights
-        if (
-            phase.edge_type in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
-            and not has_hardened_tech
-            and (
-                phase.edge_type == EdgeType.COUNTERWEIGHT
-                or (
-                    phase.novel_assumption_ref
-                    and plan.get_novel_assumption(
-                        phase.novel_assumption_ref
-                    ).quantitative_params.energy_reset_mode
-                    == "human_reset_paid"
-                )
-            )
-        ):
+        # (v2.9 Dissent fix: skip when drive_mode is direct capstan_winch/gantry_crane with ballast_mode=none!)
+        needs_ballast_reset = False
+        if phase.edge_type == EdgeType.COUNTERWEIGHT:
+            needs_ballast_reset = True
+        elif phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
+            na_b = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
+            if na_b.energy_reset_mode == "human_reset_paid" and not (
+                na_b.drive_mode in ("capstan_winch", "gantry_crane") and na_b.ballast_mode == "none"
+            ):
+                needs_ballast_reset = True
+        if needs_ballast_reset and not has_hardened_tech:
             # Each climber outputs p_hum_w on vertical ascent; 1.8x round-trip/loading cycle overhead
             ballast_per_shift = int(
                 ((eff_blocks_day * (slope_work_j / n_blocks)) / max(p_hum_w * net_daily_s, 1.0)) * 1.80

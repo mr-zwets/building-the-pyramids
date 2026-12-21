@@ -299,7 +299,9 @@ class DisputedAssumptions(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    epoch_bce: int = Field(default=2560, ge=1500, le=15000)
+    epoch_bce: int = Field(
+        default=2560, ge=-2000, le=15000
+    )  # Negative values represent CE (e.g., -30 = 30 CE)
     climate_regime: Literal["late_ahp_arid", "green_sahara_wet"] = "late_ahp_arid"
     max_duration_years: float = Field(default=27.0, gt=0, le=500.0)
     peak_workforce: int = Field(default=25000, ge=100, le=500000)

@@ -320,6 +320,7 @@ def evaluate_plan(
     ]
 
     granite_stall_yr = engine2_rep.granite_stall_years if engine2_rep else 0.0
+    sub_delay_yr = sub_audit.critical_path_delay_years if sub_audit else 0.0
     stoch_summary = (
         run_stochastic_shocks(
             site,
@@ -330,7 +331,7 @@ def evaluate_plan(
             base_barge_years=barge_years_for_stoch,
             base_granite_years=m.granite_campaign_years + granite_stall_yr,
             base_temp_finish_years=m.temp_works_and_finishing_years,
-            base_transition_years=m.transition_years,
+            base_transition_years=m.transition_years + sub_delay_yr,
             congestion_penalty=congestion_pen,
             n_runs=cfg.stochastic_runs,
             seed=cfg.seed,

@@ -10,14 +10,14 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "PASS",
-        "years_base": 17.77,
-        "p90_years": 24.24,
+        "years_base": 17.71,
+        "p90_years": 24.17,
         "on_time_probability": 0.98,
-        "headcount": 5678,
+        "headcount": 5674,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 495460.9,
-        "energy_tj": 0.82,
+        "temp_fill_m3": 477460.9,
+        "energy_tj": 0.81,
         "failing_gates": [],
         "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
       },
@@ -75,14 +75,14 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "PASS",
-        "years_base": 12.57,
-        "p90_years": 17.57,
+        "years_base": 12.5,
+        "p90_years": 17.5,
         "on_time_probability": 1.0,
-        "headcount": 8065,
+        "headcount": 8056,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 515789.6,
-        "energy_tj": 2.26,
+        "temp_fill_m3": 497789.6,
+        "energy_tj": 2.25,
         "failing_gates": [],
         "top_bottleneck": "G2 (PASS, margin=+0.25 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
       },
@@ -140,14 +140,14 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "PASS",
-        "years_base": 19.65,
-        "p90_years": 26.81,
-        "on_time_probability": 0.91,
-        "headcount": 11817,
+        "years_base": 19.58,
+        "p90_years": 26.75,
+        "on_time_probability": 0.92,
+        "headcount": 11814,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 524476.6,
-        "energy_tj": 6.02,
+        "temp_fill_m3": 506931.3,
+        "energy_tj": 6.01,
         "failing_gates": [],
         "top_bottleneck": "G6 (PASS, margin=+0.27 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
       },
@@ -203,14 +203,14 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "PASS",
-        "years_base": 22.26,
-        "p90_years": 30.15,
+        "years_base": 22.2,
+        "p90_years": 30.09,
         "on_time_probability": 0.51,
-        "headcount": 12134,
+        "headcount": 12131,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 516918.1,
-        "energy_tj": 6.7,
+        "temp_fill_m3": 499376.2,
+        "energy_tj": 6.69,
         "failing_gates": [],
         "top_bottleneck": "G6 (PASS, margin=+0.18 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
       },
@@ -266,14 +266,14 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 30.04,
-        "p90_years": 40.68,
+        "years_base": 29.98,
+        "p90_years": 40.61,
         "on_time_probability": 0.01,
-        "headcount": 15641,
+        "headcount": 15638,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 1073650.6,
-        "energy_tj": 11.38,
+        "temp_fill_m3": 1056566.6,
+        "energy_tj": 11.37,
         "failing_gates": [
           "G2",
           "G6",
@@ -337,14 +337,14 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "PASS",
-        "years_base": 24.25,
-        "p90_years": 33.12,
-        "on_time_probability": 0.21,
-        "headcount": 16340,
+        "years_base": 24.19,
+        "p90_years": 33.05,
+        "on_time_probability": 0.23,
+        "headcount": 16337,
         "granite_prep_years": 3.28,
         "granite_stall_years": 0.28,
-        "temp_fill_m3": 545728.5,
-        "energy_tj": 8.62,
+        "temp_fill_m3": 528722.3,
+        "energy_tj": 8.61,
         "failing_gates": [],
         "top_bottleneck": "G7 (MARGINAL, margin=+0.10 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       },
@@ -400,13 +400,13 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "PASS",
-        "years_base": 21.84,
-        "p90_years": 28.71,
+        "years_base": 21.77,
+        "p90_years": 28.64,
         "on_time_probability": 0.76,
-        "headcount": 5964,
+        "headcount": 5948,
         "granite_prep_years": 17.06,
         "granite_stall_years": 11.85,
-        "temp_fill_m3": 505932.7,
+        "temp_fill_m3": 487932.7,
         "energy_tj": 0.71,
         "failing_gates": [],
         "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"

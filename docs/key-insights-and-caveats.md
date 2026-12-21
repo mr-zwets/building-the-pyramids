@@ -1,11 +1,12 @@
-# Key Engineering Insights & Methodological Caveats (Simulator v2.7)
+# Key Engineering Insights & Methodological Caveats (Simulator v2.9)
 
-This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.7**
+This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.9**
 (**3/3 Unanimous `STEADY_STATE_CERTIFIED (0 P0s)`** across our independent Physics, Egyptology, and
-Technical peer-review panel, plus **Targeted Wildcard Waves 1 & 2** two-sided whistleblower &
-modeling-dissent hardening): Engine 1 `G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled
-upstream supply `G7` + 11-monument cross-site validation + **7 counterfactual & Monte Carlo
-experiments**, followed by explicit methodological caveats and our **convergence log (`v2 → v2.7`)**.
+Technical peer-review panel, plus **Optional Toggleable Gate `G8` Subterranean Engineering** and
+**Targeted Wildcard Waves 1–3** two-sided whistleblower & modeling-dissent hardening): Engine 1
+`G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled upstream supply `G7` + optional `G8` +
+11-monument cross-site validation + **7 counterfactual & Monte Carlo experiments**, followed by
+explicit methodological caveats and our **convergence log (`v2 → v2.9`)**.
 See [docs/methodology.md](methodology.md) for the full **5-Stage Adversarial Co-Evolution Loop**.
 
 All numbers below are deterministically reproducible in `< 5 s` via:
@@ -256,18 +257,22 @@ Rather than inflating the core 5-family Khufu count, we separate the remaining T
 (`plans/wildcards/`) cleanly into **extreme corners of existing families** vs. **cross-site and
 relaxed-world boundary probes**:
 
-#### 10A. Physical Extremes of Existing Arid `2560 BCE` Family #3 (Speedrun & Minimalist Bounds)
-| Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.7 Verdict & Key Numbers | Physical Boundary Discovered |
+#### 10A. Extreme Optimizations & Specialized Arid `2560 BCE` Khufu Builds (Speedrun, Minimalist, Stealth, Wind-Treadwheel, Subterranean `G1–G8`)
+| Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.9 Verdict & Key Numbers | Physical Boundary Discovered |
 |---|---|---|---|
 | **#6: `20 yr × 1 Bench` Speedrun** (`wildcard-20yr-1bench-speedrun-v1.yaml`) | Can arid `2560 BCE` beat `<= 20 yr` on Dubray's `1` quarry bench? | **`1` shift: WALL** (`35%` max OT); **`2` shifts: `PASS`** (`13.08 yr`, **`100%` OT**, `P90 17.2 y`) | **`1 shift × 1 bench × <= 20 yr` IS a hard stochastic wall**, but **`2` staggered shifts** on Family #3's tapering 4-face IER (`0 m³` bulk walls) + recessed `25%` South core spine shatters `20 yr` (`13.08 yr` base, `7/9` exact T3 ceiling; `87%` OT even at `300 d × 8.5 h`!). |
 | **#7: Ultra-Lean Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | Minimum possible workforce, firewood & timber for arid Khufu? | **`PASS`** (`20.89 yr`, **`95%` OT**, `0` DES, **`4,428` HC**, **`49.5 kt` fuel**, **`9,910 m³` timber**) | **Minimum physically viable Old Kingdom state is `~4,400–4,500` total people** (vs. Herodotus's `100,000` legend and Lehner's `15–25k` town): 1-bench 1-shift quarry + `22.9 m` mudbrick ramp + wooden-roller Family #3 IER + `550` water-portage donkeys + right-sized `2×45/52 mm` ropes (`-75%` rope wear)! |
+| **#8: Subterranean `G1–G8` Architect** (`wildcard-subterranean-g8-khufu-v1.yaml`) | Do real `T1` underground tunnels (`G8`) break Khufu or Djoser? | **`PASS` (`G1–G8`, `ATTESTED`)** (`16.40 yr`, **`99%` OT**, `0` DES, `15.5k` HC) | Khufu's `1.05 × 1.20 m` single-heading tunnel misses the Course-20 seal window across central/high-volume bands (physically explaining the unfinished Subterranean Chamber!), while Djoser's **`5.7 km`** labyrinth takes **`1.78×` longer** than its Step Pyramid unless shafts branch into `24+` drifts or run `2` shifts. |
+| **#9: Wind-Sail & Treadwheel Crane** (`wildcard-wind-treadwheel-v1.yaml`) | Can Egyptian linen sails or wooden treadwheels build Khufu with `0` bulk ramps & `0` counterweights? | **`PASS` (`G1–G8`)** (`19.72 yr`, **`93%` OT**, **`200/200` Exp-5**, `13.2k` HC, `33.4k m³` timber) | **Wind-sail torque wall:** Giza's `4–6 m/s` Etesian winds carry ample energy (`<300 m³` timber for 20 sail-wheels), **but** without Bronze-Age impossible gears (`MA <= 2.5×`) max out at `5.3–6.8 kN` (`3–4×` short of `2.3 t` blocks + `30%` calm hours). Pairing wind-assisted **wooden treadwheel capstans (`Courses 1–40` + granite spine)** with rolling cradles & apex levers achieves a clean zero-bulk-ramp, zero-counterweight `PASS`! |
+| **#10: Zero-Evidence Stealth Architect** (`wildcard-stealth-zero-trace-v1.yaml`) | Can Khufu be built leaving almost ZERO permanent archaeological ruins? | **`PASS` (`G1–G8`)** (`18.65 yr`, **`94%` OT**, **`200/200` Exp-5**, **`0 m³` ramp masonry**, **`33.9k m³` fill**, **`0` internal seams**, `4` open corners) | **Dissolves the "missing massive ramp" paradox:** needs ONLY a compact `21.3 m × 106.7 m` sun-dried mudbrick approach (`18.4k m³`, half recycled) into the real `z = 21 m` Grand Gallery + perishable exterior cedar flank rails! Proves the 8 irreducible traces (quarry, mortar, copper slag, harbor, Grand Gallery, cedar, leveled bedrock) match what archaeologists actually find at Giza. |
 
 #### 10B. Boundary Probes & Fringe Rescues (Cross-Site or Out-of-Epoch — Explicitly NOT Arid `2560 BCE` Khufu Families)
-| Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.7 Verdict & Key Numbers | Physical Boundary Discovered |
+| Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.9 Verdict & Key Numbers | Physical Boundary Discovered |
 |---|---|---|---|
 | **#4: Khafre `400 t` Bronze-Age Solver** (`wildcard-khafre-400t-bronze-age-v1.yaml`, Site #11) | Can `2520 BCE` wood/rope move `400 t` Khafre monoliths without iron? | **`PASS`** (`1.77 yr`, **`100%` OT**, **`9/9` T3**, `0` DES, `4,926` HC) | Direct human pull hits a `~200–250 t` wall (`0/56` at `400 t`), but **bedrock-socketed wooden capstans (`MA = 2.5×`)** close `400 t` cleanly (matching Fontana's 1586 `327 t` obelisk move). |
-| **#5A: Water-Lock Rescue** (`wildcard-water-lock-rescue-v1.yaml`, `TENSIONED`) | Minimal relaxations to rescue hydraulic lifts? | **`PASS`** (`19.47 yr`, **`98%` OT**, `0` DES, `13.0k` HC, `12.0k m³` timber) | `12–15 m` locks STILL burst `4 m` walls (`FoS = 0.74–0.92`); true hydrostatic ceiling is **`<= 6.13 m` head** (pess) AND Giza has no catchment above `z = 60 m` -> only a **Green-Sahara lower-band (`z <= 51 m`, 9 lined locks) + dry IER/Hatnub hybrid** closes physics. |
-| **#5B: Cast Geopolymer Rescue** (`wildcard-geopolymer-rescue-v1.yaml`, `TENSIONED`) | Can cast geopolymer pass arid `2560 BCE`? Minimal wet rescue? | **Arid: IMPOSSIBLE** (`183.7 kt > 140 kt` kiln floor); **Wet: `PASS`** (`18.96 yr`, **`93%` OT**) | At `65%` cast core (`900 °C` CaO), kiln fuel alone breaks arid `140 kt` before feeding 1 worker; switching to `green_sahara_wet` (`350 kt`) rescues it with strictly **`old_kingdom_attested`** tools (`237.5 kt` fuel, `10.7k m³` timber, ZERO `novel_stone_manipulation`). |
+| **#11: Baalbek `800 t → 1,650 t` Roman Limit Breaker** (`wildcard-baalbek-roman-limit-v1.yaml`, Site #8) | Where does 1st-century CE Roman capstan technology itself break? | **`800 t`: PASS** (`1.08 yr`, `100%` OT, `9/9` T3); **`1,050 t`: Edge** (`2.12 MPa` sag); **`1,650 t` DAI: `HARD_FAIL` (`G5`)** | Authentic Vitruvian wooden-sheave *polyspasta* saturate at `MA_eff <= 8.33×` (`η_s = 0.88`): **`800 t` Trilithon** passes easily (`15` capstans), **`1,050 t` *Hajar al-Hibla*** hits peak self-flexural bending (`2.12 MPa`, matching its real quarry fissures), and **`1,650 t` DAI 2014** hits a genuine coupled Roman wall (`G5 -0.09` level, `BeamFoS = 0.77`, exploding to `42–72` capstans on a `+2%` quarry exit)! |
+| **#5A: Water-Lock Rescue** (`wildcard-water-lock-rescue-v1.yaml`, `TENSIONED`) | Minimal relaxations to rescue hydraulic lifts? | **`PASS`** (`19.40 yr`, **`98%` OT**, `0` DES, `13.0k` HC, `11.9k m³` timber) | `12–15 m` locks STILL burst `4 m` walls (`FoS = 0.74–0.92`); true hydrostatic ceiling is **`<= 6.13 m` head** (pess) AND Giza has no catchment above `z = 60 m` -> only a **Green-Sahara lower-band (`z <= 51 m`, 9 lined locks) + dry IER/Hatnub hybrid** closes physics. |
+| **#5B: Cast Geopolymer Rescue** (`wildcard-geopolymer-rescue-v1.yaml`, `TENSIONED`) | Can cast geopolymer pass arid `2560 BCE`? Minimal wet rescue? | **Arid: IMPOSSIBLE** (`183.7 kt > 140 kt` kiln floor); **Wet: `PASS`** (`18.89 yr`, **`93%` OT**) | At `65%` cast core (`900 °C` CaO), kiln fuel alone breaks arid `140 kt` before feeding 1 worker; switching to `green_sahara_wet` (`350 kt`) rescues it with strictly **`old_kingdom_attested`** tools (`237.4 kt` fuel, `10.6k m³` timber, ZERO `novel_stone_manipulation`). |
 | **#3: Arid `2560 BCE` Oxen Diagnostic** (`wildcard-arid-oxen-v1.yaml`, Wave 1) | Do desert oxen fail on arid forage or ramp physics? | **`HARD_FAIL` (`G5`)** (`G7` forage passes at `3.58 / 15.0 kt/yr`) | Arid Giza can feed `~2,400–2,900` oxen; oxen fail Khufu ramps on **multi-yoke harnessing (`28 > 24` & `302 > 32` linked oxen) + steep wet-clay hoof slip**, matching Old Kingdom flat-causeway reliefs. |
 
 ---
@@ -403,3 +408,18 @@ cycles**, culminating in a **unanimous 3/3 `STEADY_STATE_CERTIFIED (0 P0s)`** ve
   wet-tafla traction) **AND fixed 2 valid agent modeling-dissent items** (removing phantom wet-tafla
   evaporation water from dry `rolling_wood` tracks, and giving soft cast-geopolymer marl digging
   `2×` quarry speed vs. dressed ashlar).
+- **Optional Toggleable Gate `G8` Subterranean Engineering & Targeted Wildcard Wave 3 (`v2.7 → v2.9`):**
+  Added optional `--subterranean` / `--subterranean-scale` Gate `G8` (`src/pyramids/engine2/subterranean.py`)
+  with explicit `[low, central, high]` `BoundedValue` ranges for Khufu, Djoser (`5.7 km`), Khafre
+  (`45k m³` NW scarp), and Menkaure, then unleashed **Wave-3 Wildcards #8–#11** with our full
+  **Two-Sided Agent Feedback Protocol**: discovered Khufu's Course-20 seal bottleneck & Djoser's
+  `1.78×` underground critical path, proved the Giza Etesian wind-sail torque wall + zero-ramp/zero-CW
+  wooden treadwheel `PASS` (`19.72 yr`, `200/200` Exp-5), solved the "missing massive ramp" paradox
+  with a `0 m³` ramp-masonry / `0`-seam / `33.9k m³`-fill Stealth Champion (`18.65 yr`, `200/200` Exp-5),
+  and mapped the exact **`800 t → 1,050 t → 1,650 t`** Baalbek Roman engineering wall. Folded in
+  **5 Whistleblower fixes** (`G8` delay propagation into stochastic shocks, `bedrock_corner="pessimistic"`
+  volume mapping, realistic Hoek-Brown/Kirsch crown-pillar `FoS`, bulk `NOVEL_EDGE` `MA <= 2.5×`
+  cap, and `water_pumped_paid` `0.35` efficiency cap) **AND 5 valid Modeling Dissent fixes** (smooth
+  face-area tunnel cutter scaling, North-face-aware Course-19 seal friction, non-counterweight
+  treadwheel `capstan_winch` efficiency & ballast exemption, volume-scaled apex cribbing, and signed
+  `epoch_bce >= -2000` for 1st-century CE classical monuments).

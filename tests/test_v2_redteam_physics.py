@@ -464,3 +464,101 @@ def test_v28_optional_subterranean_toggle_and_scale_sensitivity() -> None:
     assert rep_dj.subterranean_audit is not None
     assert rep_dj.subterranean_audit.tunnel_volume_m3 > 12_000.0
     assert rep_dj.subterranean_audit.total_subterranean_years > 4.0
+
+
+def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
+    """Lock in v2.9: Wave-3 Wildcards #8-#11 PASS + G8 stochastic/pessimistic fixes + bulk MA & signed epoch."""
+    khufu = load_site("giza-khufu")
+    baalbek = load_site("baalbek-trilithon")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50, seed=42)
+    cfg_fast = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+
+    # 1. Wildcard #8: ATTESTED G1-G8 Khufu champion PASSES even at bedrock_corner="pessimistic" & propagates G8 delay!
+    sub_plan = load_plan(repo_root() / "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml")
+    rep_sub_cen = evaluate_plan(
+        khufu,
+        prims,
+        sub_plan,
+        SimulatorConfig(
+            supply_mode="coupled",
+            run_micro_des=False,
+            stochastic_runs=50,
+            seed=42,
+            include_subterranean_works=True,
+        ),
+    )
+    rep_sub_pess = evaluate_plan(
+        khufu,
+        prims,
+        sub_plan,
+        SimulatorConfig(
+            supply_mode="coupled",
+            bedrock_corner="pessimistic",
+            run_micro_des=False,
+            stochastic_runs=0,
+            include_subterranean_works=True,
+        ),
+    )
+    assert rep_sub_cen.overall_physics_verdict == "PASS", rep_sub_cen.bottleneck_summary
+    assert rep_sub_pess.overall_physics_verdict == "PASS", rep_sub_pess.bottleneck_summary
+    assert rep_sub_cen.subterranean_audit is not None and rep_sub_pess.subterranean_audit is not None
+    # Whistleblower fix: bedrock_corner="pessimistic" now maps to high subterranean volume (not central)!
+    assert rep_sub_pess.subterranean_audit.tunnel_volume_m3 > rep_sub_cen.subterranean_audit.tunnel_volume_m3
+    # Whistleblower fix: realistic Hoek-Brown/Kirsch crown FoS (no longer inflated 9.93!)
+    assert 1.5 <= rep_sub_cen.subterranean_audit.crown_pillar_fos <= 4.0
+
+    # 2. Wildcard #9: Wind-Sail & Treadwheel Zero-Bulk-Ramp Zero-CW PASSES & bulk MA > 2.5x is blocked!
+    wind = load_plan(repo_root() / "plans/wildcards/wildcard-wind-treadwheel-v1.yaml")
+    rep_wind = evaluate_plan(khufu, prims, wind, cfg)
+    assert rep_wind.overall_physics_verdict == "PASS", rep_wind.bottleneck_summary
+    bad_na = wind.novel_assumptions[0].model_copy(
+        update={
+            "quantitative_params": wind.novel_assumptions[0].quantitative_params.model_copy(
+                update={"mechanical_advantage": 12.0}
+            )
+        }
+    )
+    bad_wind = wind.model_copy(update={"novel_assumptions": [bad_na, wind.novel_assumptions[1]]})
+    assert evaluate_plan(khufu, prims, bad_wind, cfg_fast).gates["G4"].status == GateStatus.HARD_FAIL
+
+    # 3. Wildcard #10: Zero-Evidence Stealth Architect hits 0 m3 ramp masonry, <35k m3 fill, 4 open corners, G1-G8 PASS!
+    stealth = load_plan(repo_root() / "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml")
+    rep_st = evaluate_plan(
+        khufu,
+        prims,
+        stealth,
+        SimulatorConfig(
+            supply_mode="coupled",
+            run_micro_des=True,
+            stochastic_runs=50,
+            seed=42,
+            include_subterranean_works=True,
+        ),
+    )
+    assert rep_st.overall_physics_verdict == "PASS", rep_st.bottleneck_summary
+    assert rep_st.engine2_report is not None
+    assert rep_st.engine2_report.ramp_masonry_volume_m3 == 0.0
+    assert rep_st.total_temp_fill_m3 < 35_000.0
+
+    # 4. Wildcard #11: Baalbek 1st-c. CE Roman capstan PASSES with signed CE epoch (-30) & FAILS 1,650 t DAI block!
+    roman = load_plan(repo_root() / "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml")
+    assert roman.disputed_assumptions.epoch_bce == -30
+    assert evaluate_plan(baalbek, prims, roman, cfg).overall_physics_verdict == "PASS"
+    dai_1650 = baalbek.model_copy(
+        update={
+            "megaliths": [
+                baalbek.megaliths[0].model_copy(
+                    update={
+                        "unit_mass_low_kg": 1550000.0,
+                        "unit_mass_central_kg": 1650000.0,
+                        "unit_mass_high_kg": 1750000.0,
+                        "length_m": 19.6,
+                        "width_m": 6.0,
+                        "height_m": 5.5,
+                    }
+                )
+            ]
+        }
+    )
+    assert evaluate_plan(dai_1650, prims, roman, cfg_fast).gates["G5"].status == GateStatus.HARD_FAIL

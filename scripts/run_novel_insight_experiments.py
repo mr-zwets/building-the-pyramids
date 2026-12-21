@@ -506,6 +506,21 @@ def exp6_viable_family_census() -> list[dict[str, Any]]:
             "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
             "Bronze-Age Minimalist 4.4k HC (W1b)",
         ),
+        (
+            "F02c_subterranean_g8_attested_2shift",
+            "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+            "Bronze-Age G1-G8 ATTESTED (W1b)",
+        ),
+        (
+            "F14_wind_treadwheel_zero_ramp_zero_cw",
+            "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+            "Bronze-Age 0-Ramp 0-CW Capstan (W1b)",
+        ),
+        (
+            "F15_stealth_zero_masonry_zero_seam",
+            "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+            "Bronze-Age Stealth 0-Masonry 0-Seam",
+        ),
         ("F10_green_sahara_elephants", "plans/baselines/09-green-sahara-elephants.yaml", "Out-of-Epoch (W2)"),
         (
             "F11_ancient_high_tech_gantry",
@@ -630,7 +645,7 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.7 (wave2-wildcards-and-two-sided-feedback-hardening)",
+        "simulator_version": "v2.9 (subterranean-g8-wave3-wildcards-and-two-sided-feedback)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
@@ -644,7 +659,7 @@ def main() -> None:
 
     out_path = repo_root() / "reports" / "novel-insights-experiments.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Ran all 7 v2.7 experiments in {elapsed:.2f} s -> {out_path}")
+    print(f"Ran all 7 v2.9 experiments in {elapsed:.2f} s -> {out_path}")
 
     print("\n=== EXP 1: Menkaure Granite Counterfactual (real 3,500 blocks, 22 yr reign cap) ===")
     for k, v in payload["exp1_menkaure_granite"].items():
@@ -690,7 +705,7 @@ def main() -> None:
             f"fails={v['fail_gate_counts']}"
         )
 
-    print("\n=== EXP 6: Viable Architecture Family Census (19 Khufu Variants, Simulator v2.7) ===")
+    print("\n=== EXP 6: Viable Architecture Family Census (22 Khufu Variants, Simulator v2.9) ===")
     for row in payload["exp6_viable_family_census"]:
         print(
             f"  {row['family_id']:44s} | {row['verdict']:9s} | {row['concordance']:16s} | "

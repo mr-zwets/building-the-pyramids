@@ -58,7 +58,7 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
 
 | Document | Covers |
 |---|---|
-| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship Simulator v2.7 (`3/3 STEADY_STATE_CERTIFIED` + Wildcards Waves 1 & 2) findings, 7 counterfactual & Monte Carlo experiments (11 monuments, 19 Khufu variants), 7 caveats, and the full convergence log |
+| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship Simulator v2.9 (`3/3 STEADY_STATE_CERTIFIED` + optional Gate `G8` subterranean toggle + Wildcards Waves 1–3) findings, 7 experiments (11 monuments, 22 Khufu variants), 7 caveats, and the full convergence log |
 | [docs/methodology.md](docs/methodology.md) | **how we built and audited this**: the 5-stage Adversarial Co-Evolution Loop (Dual-Mode Optimization → Whistleblower Self-Audit → 3-Lens Peer Review → Patch/Freeze → Targeted Wildcard Boundary-Probing) |
 | [docs/findings.md](docs/findings.md) | detailed simulator findings across Phases 0–6, Hard Realism stress tests, and Simulator v2 red-team audit |
 | [reports/README.md](reports/README.md) | index of reproducible JSON and Markdown reports (Phase 4–6 benchmarks, Pharaoh Agent leaderboards, counterfactual experiments) |
@@ -103,6 +103,7 @@ uv run python scripts/run_novel_insight_experiments.py  # 7 peer-reviewed counte
 uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
 uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled --micro-des --shocks 100 --shadow-prices
+uv run pyramids eval plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml --coupled --subterranean --subterranean-scale 1.0
 ```
 
 ## Status
@@ -112,9 +113,9 @@ uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled -
   Djoser, Meidum, Bent, Red, Khafre, Menkaure, Khafre/Menkaure Mortuary Temples, Baalbek, Puma
   Punku, Sacsayhuamán; `evidence/primitives.yaml` with adverse T3 polarity; `docs/evidence-origins.md`
   including 2024–2026 primary-source updates).
-- **Simulation Phases 0–6 + Simulator v2.7 (`3/3 STEADY_STATE_CERTIFIED` + Targeted Wildcard Waves 1 & 2 + Two-Sided Feedback Hardening):** Complete and verified
-  (`ruff`, strict `mypy` across 23 source files, `pytest` 31/31 passing in `~4.0 s`):
-  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.7 findings — **5 surviving arid Bronze-Age Khufu families** [3 classic + AI Family #4 + Herodotus Family #5], separated from **extreme builds** [`4,428`-worker minimalist, `13.1 yr` 1-bench speedrun] and **boundary probes / fringe rescues** [Khafre `400 t` capstans, water-lock, cast geopolymer, arid oxen])
+- **Simulation Phases 0–6 + Simulator v2.9 (`3/3 STEADY_STATE_CERTIFIED` + Optional Gate `G8` Subterranean Toggle + Targeted Wildcard Waves 1–3):** Complete and verified
+  (`ruff`, strict `mypy` across 24 source files, `pytest` 33/33 passing in `~4.6 s`):
+  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.9 findings — **5 surviving arid Bronze-Age Khufu families** [3 classic + AI Family #4 + Herodotus Family #5], separated from **extreme/specialized builds** [`4,428`-worker minimalist, `13.1 yr` 1-bench speedrun, `0 m³`-masonry Stealth Champion, zero-ramp wind-treadwheel, `G1–G8` subterranean] and **boundary probes / fringe rescues** [Khafre `400 t` capstans, Baalbek `1,650 t` Roman wall, water-lock, cast geopolymer, arid oxen])
   - [docs/methodology.md](docs/methodology.md) (the 5-stage Adversarial Co-Evolution Loop & Two-Sided Agent Feedback Protocol)
   - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
   - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)
