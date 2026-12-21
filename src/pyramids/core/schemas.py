@@ -553,3 +553,5 @@ class FeasibilityReport(BaseModel):
     micro_des_audit: MicroDesAudit | None = None
     stochastic_summary: StochasticSummary | None = None
     engine2_report: Engine2Report | None = None
+    shadow_prices_years_per_plus10pct: dict[str, float] = Field(default_factory=dict)
+    primitive_survival_fraction: float | None = None

@@ -6,6 +6,8 @@ import argparse
 from pathlib import Path
 from typing import Literal
 
+from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
+from pyramids.analysis.sweeps import write_phase4_report
 from pyramids.bounds.closed_form import (
     compute_gravity_floor,
     compute_haul_force_bound,
@@ -139,6 +141,7 @@ def cmd_eval(
     run_micro_des: bool = False,
     shocks: int = 0,
     supply_mode: Literal["infinite_base", "coupled"] = "infinite_base",
+    shadow_prices: bool = False,
 ) -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
@@ -171,6 +174,13 @@ def cmd_eval(
             f"mortar_fuel={e2.mortar_kiln_fuel_kt:.1f} kt | Cu_loss={e2.copper_abrasion_loss_tonnes:.1f} t | "
             f"forage={e2.annual_animal_forage_kt:.1f} kt/yr"
         )
+    if shadow_prices:
+        sp = compute_shadow_prices(site, prims, plan, supply_mode=supply_mode)
+        surv = compute_primitive_survival(site, prims, plan, supply_mode=supply_mode)
+        print(f"T3 3x3 Primitive Survival: {surv * 100:.0f}%")
+        print("Shadow prices (delta years):")
+        for lever, delta in sp.items():
+            print(f"  {lever:28s}: {delta:+.3f} yr")
     if rep.micro_des_audit:
         ma = rep.micro_des_audit
         print(
@@ -311,6 +321,16 @@ def cmd_labor_compare() -> None:
         )
 
 
+def cmd_phase4() -> None:
+    md_path, json_path, sweep = write_phase4_report()
+    print(f"Wrote Phase 4 reports:\n  - {md_path}\n  - {json_path}")
+    print(
+        f"2,000-point Pareto sweep completed in {sweep.elapsed_s:.2f} s | "
+        f"{sweep.pass_count:,}/{sweep.n_points:,} feasible ({sweep.pass_fraction * 100:.1f}%) | "
+        f"fastest={sweep.min_years_passing} yr"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -321,11 +341,15 @@ def main() -> None:
     sub.add_parser("audit", help="Run full Phase 2 Micro-DES + 100-seed Monte Carlo shock audit")
     sub.add_parser("coupled", help="Run Phase 3 Engine 1 + Engine 2 coupled supply audit")
     sub.add_parser("labor-compare", help="Compare slaves vs. corvee vs. professionals & 1 vs. 2 shifts")
+    sub.add_parser("phase4", help="Generate Phase 4 full baseline matrix, shadow prices & 2,000-pt sweep")
     p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
     p_eval.add_argument("plan", type=Path)
     p_eval.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
     p_eval.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
     p_eval.add_argument("--coupled", action="store_true", help="Enable Engine 2 coupled supply (Gate G7)")
+    p_eval.add_argument(
+        "--shadow-prices", action="store_true", help="Compute finite-difference shadow prices"
+    )
     p_sens = sub.add_parser("sensitivity", help="Run Engine 1 workforce/shift/calendar sensitivity sweeps")
     p_sens.add_argument("plan", type=Path, nargs="?", default=None)
 
@@ -340,12 +364,15 @@ def main() -> None:
         cmd_coupled()
     elif args.cmd == "labor-compare":
         cmd_labor_compare()
+    elif args.cmd == "phase4":
+        cmd_phase4()
     elif args.cmd == "eval":
         cmd_eval(
             args.plan,
             run_micro_des=args.micro_des,
             shocks=args.shocks,
             supply_mode="coupled" if args.coupled else "infinite_base",
+            shadow_prices=args.shadow_prices,
         )
     elif args.cmd == "sensitivity":
         cmd_sensitivity(args.plan)

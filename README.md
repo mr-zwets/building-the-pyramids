@@ -90,8 +90,9 @@ uv run pyramids benchmark      # Engine 1 ('Just Stack the Blocks') 10-plan benc
 uv run pyramids audit          # Phase 2 2D SimPy/shapely Micro-DES + 100-seed Monte Carlo P50/P90
 uv run pyramids coupled        # Phase 3 full Engine 1 + Engine 2 coupled supply audit (G1-G7)
 uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry
+uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
-uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100
+uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100 --shadow-prices
 ```
 
 ## Status
@@ -99,10 +100,10 @@ uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --m
 - **Spec Phase:** Complete (11 pure-markdown specification docs).
 - **Evidence Track E1 + E3 core:** Complete (`evidence/sites/giza-khufu/`, `evidence/primitives.yaml`,
   `docs/evidence-origins.md` including 2024–2026 ScanPyramids/Sahure/Ahramat updates).
-- **Simulation Phases 0–3 (Bounds, Engine 1 MVP, 2D Micro-DES + Shocks, Engine 2 Coupled Supply):**
-  Complete and verified (`ruff`, strict `mypy` across 17 files, `pytest` 12/12 passing; full
-  10-plan coupled + Micro-DES + 100-seed audit runs in `0.49 s`, logged in
-  [docs/findings.md](docs/findings.md)).
-- **Next up:** Phase 4 (finite-difference `shadow_prices` API, `% weeks binding` attribution,
-  steelmanned theory upgrades & 2,000-point phase diagrams) and Phase 5 (Dual-Mode Pharaoh Agent
-  Benchmark: Mode A Creative Sandbox + Tightening Ratchet & Mode B Fixed Worldviews + Wildcard W6).
+- **Simulation Phases 0–4 (Bounds, Engine 1, 2D Micro-DES + Shocks, Engine 2 Coupled Supply,
+  Shadow Prices & 2,000-pt Pareto Sweeps):** Complete and verified (`ruff`, strict `mypy` across 20
+  files, `pytest` 15/15 passing; 2,000-point coupled sweep completes in `1.11 s`; 16-plan matrix
+  committed in [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md)).
+- **Next up:** Phase 5 (Dual-Mode Pharaoh Agent Benchmark: Mode A Creative Sandbox + Tightening
+  Ratchet & Mode B Fixed Worldviews + Wildcard W6) and Phase 6 (cross-site validation on Djoser,
+  Sneferu, Khafre, Menkaure, and non-Egyptian megalithic sites).

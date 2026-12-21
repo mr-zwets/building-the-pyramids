@@ -87,6 +87,13 @@ def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
         tensions.append(
             "Cast limestone hypothesis sits in tension with horizontally bedded nummulite petrography & Giza quarry cuts"
         )
+    if (
+        "hardened_alloy_mechanical" in da.allowed_tech_tiers
+        or "novel_stone_manipulation" in da.allowed_tech_tiers
+    ):
+        tensions.append(
+            "Mechanized/hardened-alloy tooling sits in tension with Giza's Bronze-Age copper-slag & dolerite workshop assemblage"
+        )
 
     for na in plan.novel_assumptions:
         novel.append(f"NovelAssumption '{na.id}': {na.summary}")

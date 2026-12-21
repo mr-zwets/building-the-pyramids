@@ -1,0 +1,38 @@
+plan_id: "06b-rosell-roig-steelman"
+site_id: "giza-khufu"
+mode: "mode_b_worldview"
+worldview_id: "W1b"
+description: "Steelmanned Rosell Roig (2025/2026) IER: 4-channel helical edge-integrated ramp for bulk masonry + Grand Gallery counterweight handover for 60 t granite beams."
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 30000
+  allowed_tech_tiers: ["old_kingdom_attested", "unpreserved_bronze_age_wood_rope"]
+lifting_phases:
+  - name: "ier_4channel_helical"
+    course_start: 1
+    course_end: 210
+    edge_type: "integrated_edge_ramp"
+    active_faces: ["north", "east", "south", "west"]
+    grade_tan_theta: 0.125
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.2
+    corner_turn_pad_m: 4.5
+    retaining_wall_type: "internal_masonry"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+megalith_plan:
+  delivery_mechanism: "integrated_edge_ramp"
+  handover_elevation_m: 43.0
+  final_lift_mechanism: "counterweight"
+  grade_tan_theta: 0.49
+  corridor_width_m: 5.2
+  has_90deg_turns: false
+  rope_redirection: "rotating_sheave"
+  rope_count: 24
+  rope_diameter_m: 0.075
+  runaway_arrest: "ratchet_timber_posts"
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true

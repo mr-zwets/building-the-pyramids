@@ -199,3 +199,47 @@ Khufu's Main Quarry (`~900 m` horseshoe perimeter):
 - **Takeaway 4 (Hidden Consumables):** Closing Engine 2 accounts for **`~318 kt`** of gypsum-lime
   mortar requiring **`22.9 kt`** of kiln fuel, plus **`~100+ tonnes`** of copper lost to granite
   and limestone abrasion — matching the copper contamination spikes measured in Giza harbor cores.
+
+---
+
+## 2026-12-21 — Phase 4: Steelmanned 16-Plan Matrix, Shadow Prices & 2,000-Point Pareto Sweep
+
+**Reproduction commands:**
+```bash
+uv run pyramids phase4
+uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100 --shadow-prices
+```
+
+Full committed matrix and JSON frontiers live in
+[reports/phase4-baseline-matrix.md](../reports/phase4-baseline-matrix.md) and
+[reports/phase4-pareto-frontiers.json](../reports/phase4-pareto-frontiers.json).
+
+### 1. Compute Benchmark Check
+- **2,000-point coupled 4D Pareto sweep** (`workforce × shift_hours × working_days × quarry_benches`
+  on `10-wildcard-novel-cradle`): completed in **`1.11 s`** single-threaded (`0.56 ms/point`),
+  confirming **1,133 / 2,000 (`56.7%`)** feasible points with fastest build **`13.0 yr`**.
+
+### 2. What Steelmanning Revealed Across 16 Baselines
+- **Steelmanned Counterweight & Internal Spiral Top the Bronze-Age Physics Leaderboard:**
+  - `05b-scheuring-steelman-4track` (4 parallel sliding counterweight tracks + rotating wooden
+    sheaves + 2 staggered professional shifts): **`13.5 yr` base / `19.1 yr` P90 (`100%` on-time,
+    `100%` 3×3 T3 survival, `0.01M m³` fill, `2.7 TJ`)** — `NOVEL_COMPATIBLE`.
+  - `04b-houdin-steelman-2shift` (43 m external ramp + 2-lane bypass internal spiral + 2 shifts +
+    Grand Gallery counterweight): rescues Houdin from `41.7 yr` (`0%`) to **`12.6 yr` base /
+    `24.1 yr` P90 (`99%` on-time, `0.37M m³` fill)** — `NOVEL_COMPATIBLE`.
+  - `06b-rosell-roig-steelman` (4-channel IER + Grand Gallery granite counterweight): rescues IER
+    from G5 failure to **`20.7 yr` base / `30.1 yr` P90 (`65%` on-time, `0.00M m³` fill)** —
+    `NOVEL_COMPATIBLE`.
+  - `03b-hatnub-plus-counterweight` (20% Hatnub steep bollard ramp + counterweight): cuts lower
+    ramp fill in half vs. `02-hybrid-external-ramp` (`0.35M m³` vs. `0.75M m³`), and our 2D
+    Micro-DES immediately caught a serial corner deadlock when 2 spiral lanes fed 1 corner pad.
+- **Worldview W3 & W4 Boundary Insights:**
+  - `11-w3-ancient-high-tech-hybrid` (80 t mechanized gantry cranes on 4 faces) passes all physics
+    gates at **`7.7 yr` base / `11.0 yr` P90 (`100%` on-time, `2.3 TJ`)**, yet its top shadow-price
+    lever is **`quarry_benches_plus1 (-1.38 yr)`** — proving mechanized lifting still hits quarry
+    extraction walls unless quarrying is also accelerated (`TENSIONED` against Bronze-Age workshop
+    traces).
+  - `12-w4-cast-geopolymer-core` hits a fast `14.8 yr` stacking cadence, yet **HARD-FAILS Gate G7
+    on CaO lime-calcination kiln fuel (`> 65 kt` arid ceiling)** alongside petrographic tensions.
+- **Next up (`Phase 5`):** Dual-Mode Pharaoh Agent Benchmark (Mode A blind discovery +
+  `NovelAssumption` + Tightening Ratchet, and Mode B Fixed Worldviews + Wildcard W6).

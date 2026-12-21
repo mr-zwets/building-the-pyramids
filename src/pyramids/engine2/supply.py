@@ -170,12 +170,17 @@ def evaluate_engine2_supply(
     cu_limestone_t = ((v_core + v_casing) * 0.025) / 1e3
     copper_loss_tonnes = cu_granite_t + cu_limestone_t
 
-    # 5. Hidden Consumables Iceberg: Gypsum-Lime Mortar & Kiln Fuel
-    # Mortar fills ~5-8% of gross core volume (~400-500 kt for Khufu)
+    # 5. Hidden Consumables Iceberg: Gypsum-Lime Mortar & Kiln Fuel (plus CaO lime fuel if cast geopolymer!)
+    # Mortar fills ~5-8% of gross core volume (~300-500 kt for Khufu)
     mortar_m3 = v_gross * (f_void * 0.85)
-    mortar_kt = (mortar_m3 * 1800.0) / 1e6  # ~1.8 t/m3 cured gypsum-sand mortar (~350-550 kt)
-    # ~45% binder is calcined gypsum requiring ~0.16 kg dry wood/brush fuel per kg binder
+    mortar_kt = (mortar_m3 * 1800.0) / 1e6  # ~1.8 t/m3 cured gypsum-sand mortar
+    # ~45% binder is calcined gypsum (~150 C) requiring ~0.16 kg dry wood/brush fuel per kg binder
     mortar_kiln_fuel_kt = mortar_kt * 0.45 * 0.16
+    if da.stone_form in ("partial_cast_core", "full_cast_limestone"):
+        # Casting limestone slurry requires ~5% CaO lime calcined at ~900 C (~0.35 kg fuel/kg CaO)
+        cast_frac = 0.65 if da.stone_form == "partial_cast_core" else 1.0
+        cast_mass_kt = (v_core * rho_core * cast_frac) / 1e6
+        mortar_kiln_fuel_kt += cast_mass_kt * 0.05 * 0.35
     # Arid Old Kingdom kiln fuel ceiling ~45-65 kt over 20-27 yr (~2-3 kt/yr brush/wood/dung);
     # wetter Green Sahara has abundant timber (~200+ kt)
     fuel_ceiling_kt = 65.0 if da.climate_regime == "late_ahp_arid" else 250.0
