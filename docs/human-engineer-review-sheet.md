@@ -1,6 +1,8 @@
 # Human Civil / Geotechnical / Heavy-Rigging Engineer Review Sheet
 
-> **Status: DRAFT — pending independent neutrality review before sending out.**
+> **Status: reviewed for neutrality (Claude, 2026-12-21; changes listed at the end).** Numbers inside
+> the "too strict / too lenient" cases were written by AI agents and mostly carry no source; they are
+> prompts for your judgement, not facts. Items marked `[unsourced]` especially.
 > **How to use this sheet:** This document is only an index to help a practicing civil,
 > geotechnical, or heavy-rigging engineer focus a 30–60 minute review. Whenever possible, **please
 > read the actual Python code directly** in
@@ -88,7 +90,7 @@ it is too strict and the case that it is too lenient, and space for your verdict
   blocks `800 t` Baalbek oak rollers at `22.9 MPa`).
 - **Case it is TOO STRICT:** Real wood is elastoplastic perpendicular to grain — local fiber
   crushing widens the contact patch (`a` grows dramatically as surface fibers yield), reducing peak
-  contact stress well below elastic Hertzian cylinder-on-plane theory! Using elastic `E = 1.5 GPa`,
+  contact stress well below elastic Hertzian cylinder-on-plane theory. Using elastic `E = 1.5 GPa`,
   a small `r = 0.08 m` roller radius, and a `2.0×` uneven-sleeper multiplier may reject `2.5–6 t`
   blocks that actually roll fine on seasoned `20–25 cm` hardwood logs over timber trackways.
 - **Case it is TOO LENIENT:** Ignores rolling-induced splitting/delamination across repeated cycles
@@ -96,9 +98,9 @@ it is too strict and the case that it is too lenient, and space for your verdict
   without skewing or point-loading on stone irregularities.
 - **Your verdict:** `[ ] Keep   [ ] Replace elastic Hertz with elastoplastic bearing (allowable = ___ MPa)   [ ] Adjust r / uneven factor   [ ] Remove`
 
-### 6 & 9. `R59` & `R71` — Loose Wood Rollers Banned on Slopes `> 10%` (`gates.py:1563, 1744`)
+### 6 & 9. `R59` & `R72` — Loose Wood Rollers Banned on Slopes `> 10%` (`gates.py:1563, 1744`)
 - **Code condition:** For non-hardened tech, `lubricant == "rolling_wood"` fails whenever
-  `grade > 0.10` (both bulk phases `R59` and megalith plans `R71`).
+  `grade > 0.10` (both bulk phases `R59` and megalith plans `R72`).
 - **Currently blocks:** `wildcard-stealth-zero-trace-v1` (`20%` & `127%`),
   `wildcard-desert-minimalist-v1` (`16%` & `22%`), `wildcard-herodotus-isler-steelman-v1` (`127%`),
   `wildcard-wind-treadwheel-v1` (`127%`), `09-green-sahara-elephants` (`127%`).
@@ -128,9 +130,10 @@ it is too strict and the case that it is too lenient, and space for your verdict
   redirection, concurrent deck haulers (`req_team × lanes × faces`) at the 88th-percentile course
   must be `<= 0.35 * deck_area` AND rope-train length `<= 0.85 * deck_side`.
 - **Currently blocks:** `wildcard-stealth-zero-trace-v1` (`633 > 270` deck workers at Course 184).
-- **Case it is TOO STRICT:** Haulers do not have to stand on the top deck at all! They can walk
-  *down* the opposite pyramid face (Franz Löhner's flank-track model) or pull from ground level via
-  a second return deflection beam, completely bypassing top-deck crowding.
+- **Case it is TOO STRICT:** Haulers do not have to stand on the top deck. In Franz Löhner's
+  face-track model they walk *down* parallel tracks on the same face over a fixed turning block
+  (`docs/theories.md` §4.3), or they could pull from ground level via a return deflection beam,
+  bypassing top-deck crowding.
 - **Case it is TOO LENIENT:** Checking only the 88th-percentile course (`Course 184`, `27.8 m` side)
   ignores Courses `185–210`, where deck area shrinks from `773 m²` to `< 100 m²`, and ignores
   simultaneous stone-setting crews occupying the same top deck.
@@ -145,12 +148,12 @@ Please suggest realistic `[low, central, high]` engineering ranges (or better ph
 | # | Parameter & Code Location | Current Value | Case Too Strict vs. Too Lenient | Your Range `[low, central, high]` |
 |---|---|---|---|---|
 | **1** | **Plant-fiber rope derating** (`gates.py:130–132`) | `0.80` (splice) × `0.78` (bend) × `0.84` (wear) = **`0.52×`** | Too strict if fresh braided flax/halfa with large-radius sheaves; too lenient if wet/abrasive limestone dust + unequal sharing across 20+ parallel lines. | Combined factor: `[__, __, __]` |
-| **2** | **Bronze-Age max rope diameter** (`gates.py:988, 1266`) | **`110 mm`** | Too strict: ship hawsers can be braided thicker; too lenient: Tura cave Old Kingdom finds max `~65–80 mm`, and `110 mm` rope has huge minimum bend radius. | Max practical `d`: `[__, __, __] mm` |
+| **2** | **Bronze-Age max rope diameter** (`gates.py:988, 1266`) | **`110 mm`** | Too strict: ship hawsers can be braided thicker; too lenient: surviving Old Kingdom ropes may be thinner (`~65–80 mm` `[unsourced]`), and `110 mm` rope has a large minimum bend radius. | Max practical `d`: `[__, __, __] mm` |
 | **3** | **Hauler lane packing** (`gates.py:1710` vs. `1960`) | **Bulk:** `28`/m width (`1.0 m` file × `28` ranks); **Megalith:** `~45`/m (`0.85 m` × `38`) | Inconsistent between bulk & monoliths! Too strict on wide open aprons; too lenient if `> 20` ranks suffer phase-lag efficiency loss on long ropes. | File pitch `m`: `[__, __, __]`; Max effective ranks: `[__, __, __]` |
 | **4** | **Horizontal capstan spacing** (`gates.py:1875`) | **`4.5 m`** lateral pitch (`96` ops per `4.5 m` across 3 rows) | Too strict if multi-tier yards stagger capstans deeper longitudinally (Fontana 1586 arrayed 40 capstans); too lenient if sweep bars + guy ropes require `>= 6–8 m` clear diameter. | Min pitch: `[__, __, __] m`; Max staggered rows: `[__, __, __]` |
 | **5** | **Flat earthworks rate** (`gates.py:2166`) | **`1,200 m³/d`** loose fill; **`600 m³/d`** retaining masonry (ignores crew size!) | Physically broken either way: too strict for a `5,000`-man earthworks push, too lenient for a `50`-man crew. **Single biggest duration lever (`±27 yr` at `-25%`).** | Crew-scaled rate `m³/worker-day` (loose / masonry): `[__, __, __]` |
 | **6** | **Quarry face density & bench factor** (`supply.py:147–148`) | **`1.05`** men/m face; **`+0.55×`** per extra bench | Controls the quarry-bound vs. lift-bound flip (`1` vs. `2` benches); currently unsourced. | Men/m face: `[__, __, __]`; Extra bench mult: `[__, __, __]` |
-| **7** | **2-shift multiplier & camp support** (`gates.py:1973`, `supply.py:442`) | **`1.35×`** 2-shift daily output; **`0.28`** camp support / direct worker | Too strict for long summer daylight (`~14 h` in Giza June) with two `7 h` daylight shifts; too lenient for winter (`10 h` daylight) or true pre-industrial camp overhead (`0.40–0.80`). | 2-shift mult: `[__, __, __]`; On-site support ratio: `[__, __, __]` |
+| **7** | **2-shift multiplier & camp support** (`gates.py:1973`, `supply.py:442`) | **`1.35×`** 2-shift daily output; **`0.28`** camp support / direct worker | Too strict for long summer daylight (`~14 h` in Giza June) with two `7 h` daylight shifts; too lenient for winter (`10 h` daylight) or if pre-industrial camp overhead is higher (`0.40–0.80` `[unsourced]`). | 2-shift mult: `[__, __, __]`; On-site support ratio: `[__, __, __]` |
 
 ---
 
@@ -166,3 +169,15 @@ Please suggest realistic `[low, central, high]` engineering ranges (or better ph
 3. **Biggest unmodeled failure mode:** What is the #1 real civil/geotechnical/rigging failure mode
    completely missing from our 1D/2D checks (e.g., differential settlement of tall fill ramps,
    multi-rope load equalization, timber skid crushing, or thermal axle charring)?
+
+---
+
+### Neutrality review log (Claude, 2026-12-21)
+
+- Rule IDs checked against `reports/rule-ablation-audit.json` (`cadedb2`): the 9 `v3.2` categorical
+  rules are `R10, R11, R17, R31, R32, R59, R67, R68, R72`; `R71` corrected to `R72`.
+- Löhner's model corrected to match `docs/theories.md` §4.3 (same-face descending teams).
+- Two AI-supplied numbers without a source tagged `[unsourced]` (Old Kingdom rope diameters, camp
+  overhead range); one exclamation removed from an argument.
+- Balance check: every rule has both a too-strict and a too-lenient case of similar length, and the
+  sheet points the reviewer to the code first. No other changes.
