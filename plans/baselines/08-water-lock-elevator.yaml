@@ -1,0 +1,37 @@
+plan_id: "08-water-lock-elevator"
+site_id: "giza-khufu"
+mode: "mode_a_sandbox"
+description: "Water-filled buoyancy shafts & stepped canal locks (Massey/Landreau Giza extrapolation) — tests hydrostatic wall burst, karst seepage & water-lift energy."
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  allowed_tech_tiers: ["old_kingdom_attested", "hydraulic_internal"]
+lifting_phases:
+  - name: "buoyancy_lock_shafts"
+    course_start: 1
+    course_end: 210
+    edge_type: "water_lock"
+    active_faces: ["north", "south"]
+    grade_tan_theta: 1.0
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 5.0
+    retaining_wall_type: "internal_masonry"
+    haul_unit: "buoyancy"
+    water_shaft_lined: false
+    water_source: "nile_manual_lift"
+    runaway_arrest: "bollard_chock_stations"
+megalith_plan:
+  delivery_mechanism: "water_lock"
+  handover_elevation_m: 64.0
+  final_lift_mechanism: "water_lock"
+  grade_tan_theta: 1.0
+  corridor_width_m: 6.0
+  has_90deg_turns: false
+  rope_count: 16
+  rope_diameter_m: 0.07
+  runaway_arrest: "bollard_chock_stations"
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true

@@ -29,8 +29,16 @@ The specification is eight documents in `docs/`, plus `README.md`. Read them bef
 - `docs/sites/giza-khufu.md`: Site #1 dossier for Khufu's Great Pyramid and the template contract
   for adding future sites.
 
-Right now the repository is in **Phase 1 (markdown specification only)**. Do not add simulation
-code, package manifests, or unverified data files until Phase 1 is closed and Phase 0 / E1 begins.
+## Commands
+
+```bash
+uv run ruff check src tests scripts   # lint
+uv run mypy                           # strict typecheck
+uv run pytest                         # unit, invariant & Engine 1 tests (passes before calling done)
+uv run pyramids bounds                # Phase 0 closed-form physical bounds
+uv run pyramids benchmark             # Engine 1 comparative benchmark across plans/baselines/
+uv run pyramids eval <plan.yaml>      # inspect gate-by-gate physics & concordance for one plan
+```
 
 ## Rules
 

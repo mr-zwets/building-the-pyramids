@@ -1,0 +1,35 @@
+plan_id: "01-straight-ramp-full"
+site_id: "giza-khufu"
+mode: "mode_b_worldview"
+worldview_id: "W1a"
+description: "Full-height straight south external ramp (Petrie/Edwards archetype) at 8.5% grade to apex."
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 35000
+lifting_phases:
+  - name: "full_south_straight_ramp"
+    course_start: 1
+    course_end: 210
+    edge_type: "straight_ramp"
+    active_faces: ["south"]
+    grade_tan_theta: 0.085
+    lanes_up: 3
+    lanes_down: 2
+    lane_width_m: 3.5
+    retaining_wall_type: "none_unretained"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.10
+megalith_plan:
+  delivery_mechanism: "straight_ramp"
+  handover_elevation_m: 64.0
+  final_lift_mechanism: "straight_ramp"
+  grade_tan_theta: 0.085
+  corridor_width_m: 10.0
+  has_90deg_turns: false
+  rope_count: 16
+  rope_diameter_m: 0.07
+  runaway_arrest: "bollard_chock_stations"
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 3

@@ -1,0 +1,60 @@
+plan_id: "09-green-sahara-elephants"
+site_id: "giza-khufu"
+mode: "mode_b_worldview"
+worldview_id: "W2"
+description: "W2 Green Sahara (~8500 BCE): Atlas elephants on wide lower straight south ramp + Parry rolling cradles on upper steep ramp, 80-year multi-generational build."
+disputed_assumptions:
+  epoch_bce: 8500
+  climate_regime: "green_sahara_wet"
+  max_duration_years: 80.0
+  peak_workforce: 12000
+  nile_access: "green_sahara_catchment"
+  draft_animals:
+    donkeys: 400
+    oxen: 200
+    elephants: 120
+  allowed_tech_tiers: ["old_kingdom_attested", "unpreserved_bronze_age_wood_rope"]
+lifting_phases:
+  - name: "lower_elephant_straight_ramp"
+    course_start: 1
+    course_end: 90
+    edge_type: "straight_ramp"
+    active_faces: ["south"]
+    grade_tan_theta: 0.095
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 4.5
+    corner_turn_pad_m: 8.0
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    haul_unit: "elephant_team"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.30
+  - name: "upper_rolling_cradles"
+    course_start: 91
+    course_end: 210
+    edge_type: "rolling_cradle"
+    active_faces: ["south", "west"]
+    grade_tan_theta: 0.22
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "rolling_wood"
+    haul_unit: "human_gang"
+    runaway_arrest: "ratchet_timber_posts"
+megalith_plan:
+  delivery_mechanism: "straight_ramp"
+  handover_elevation_m: 64.0
+  final_lift_mechanism: "straight_ramp"
+  grade_tan_theta: 0.095
+  corridor_width_m: 10.0
+  has_90deg_turns: false
+  haul_unit: "elephant_team"
+  rope_count: 16
+  rope_diameter_m: 0.07
+  runaway_arrest: "bollard_chock_stations"
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 3
+  has_internal_or_notched_sightlines: true

@@ -80,6 +80,22 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
    baselines & shadow-price API (Phase 4) → Mode A & Mode B multi-agent Pharaoh benchmark (Phase 5)
    → cross-site expansion (Phase 6).
 
+## Quick Start
+
+```bash
+uv sync
+uv run pytest                  # unit, invariant, and Engine 1 gate tests
+uv run pyramids bounds         # Phase 0 closed-form physical bounds
+uv run pyramids benchmark      # Engine 1 ('Just Stack the Blocks') 10-plan benchmark
+uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml
+```
+
 ## Status
 
-Phase 1 specification complete and ready to kick off Evidence Track E1 and Simulation Phase 0.
+- **Spec Phase:** Complete (11 pure-markdown specification docs).
+- **Evidence Track E1 + E3 core:** Complete (`evidence/sites/giza-khufu/`, `evidence/primitives.yaml`,
+  `docs/evidence-origins.md`).
+- **Simulation Phase 0 & Phase 1 (Engine 1 MVP):** Complete and verified (`ruff`, strict `mypy`,
+  `pytest`, 10-plan comparative benchmark logged in [docs/findings.md](docs/findings.md)).
+- **Next up:** Phase 2 (2D `SimPy` + `shapely` Micro-DES spot-checker & Monte Carlo P50/P90 shocks)
+  and Phase 3 (Engine 2 coupled quarry, seasonal Nile, consumables & fauna supply network).

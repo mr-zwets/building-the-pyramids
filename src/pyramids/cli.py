@@ -1,0 +1,135 @@
+"""Command-line interface for closed-form bounds and Engine 1 benchmarks."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from pyramids.bounds.closed_form import (
+    compute_gravity_floor,
+    compute_haul_force_bound,
+    compute_hydrostatic_bound,
+    compute_straight_ramp_volume,
+    min_corner_turn_pad_m,
+)
+from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
+from pyramids.core.schemas import SimulatorConfig
+from pyramids.engine1.simulator import evaluate_plan
+
+
+def cmd_bounds() -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+
+    print("=== 1. Datum-Split Gravity Energy Floor (Khufu) ===")
+    for corner in ("low", "central", "high"):
+        g = compute_gravity_floor(site, prims, bedrock_corner=corner, primitive_corner=corner)
+        print(
+            f"  [{corner:7s}] V_masonry={g.v_masonry_m3 / 1e6:.2f}M m3 | "
+            f"Lifted={g.lifted_masonry_mass_mt:.2f} Mt | "
+            f"E_monument={g.e_monument_above_base_tj:.2f} TJ | "
+            f"E_quarry={g.e_quarry_to_base_tj:.2f} TJ | "
+            f"E_harbor={g.e_harbor_to_plateau_tj:.2f} TJ | "
+            f"Total={g.e_total_stone_gravity_tj:.2f} TJ"
+        )
+
+    print("\n=== 2. Straight External South Ramp Volume vs. Slope (w=12 m) ===")
+    for h_target in (43.0, 65.0, 146.59):
+        for grade in (0.07, 0.085, 0.10, 0.20):
+            rv = compute_straight_ramp_volume(site, prims, h_target, grade, 12.0, "south")
+            fit = "OK" if rv.fits_face_run_limit else "OVERFLOW"
+            print(
+                f"  H={h_target:6.1f}m grade={grade * 100:4.1f}% | "
+                f"run={rv.run_length_m:6.0f}m ({fit:8s}) | "
+                f"V_unret={rv.unretained_volume_m3 / 1e6:5.2f}M m3 ({rv.ratio_unretained_to_pyramid:4.2f}x pyr) | "
+                f"V_ret={rv.retained_volume_m3 / 1e6:5.2f}M m3"
+            )
+
+    print("\n=== 3. Hauling Force & Corner Turning Bounds (grade=8.5%) ===")
+    for label, mass_kg, length_m, width_m in (
+        ("Core block (2.5 t)", 2500.0, 2.2, 1.3),
+        ("Granite beam (60 t)", 60000.0, 7.5, 1.4),
+    ):
+        pad = min_corner_turn_pad_m(length_m, width_m)
+        hf = compute_haul_force_bound(mass_kg, 0.085, prims.sledge_mu_k_tafla_sleepers.central, prims)
+        print(
+            f"  {label:20s} | steady={hf.steady_pull_n / 1e3:6.1f} kN | "
+            f"design={hf.design_pull_n / 1e3:6.1f} kN | "
+            f"haulers={hf.human_haulers_steady:3d} | min 90-deg turn pad={pad:.2f} m"
+        )
+
+    print("\n=== 4. Hydrostatic Wall Burst & Water-Lift Floor ===")
+    for head in (15.0, 35.0, 50.0):
+        hb = compute_hydrostatic_bound(head, wall_thickness_m=4.0, site=site, primitives=prims)
+        print(
+            f"  Head={head:4.0f}m | p={hb.pressure_mpa:.2f} MPa | "
+            f"4m-wall sliding FoS={hb.unreinforced_masonry_sliding_fos:.2f} | "
+            f"Lift energy={hb.water_lift_energy_mj_per_1000m3:.0f} MJ / 1000 m3"
+        )
+
+
+def cmd_benchmark() -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="infinite_base")
+    baseline_dir = repo_root() / "plans" / "baselines"
+    plans = sorted(baseline_dir.glob("*.yaml"))
+    if not plans:
+        print("No baseline plans found in plans/baselines/")
+        return
+
+    header = (
+        f"{'Plan ID':34s} | {'Phys':9s} | {'Years':5s} | {'TempFill':8s} | "
+        f"{'Energy':7s} | {'G1':4s} {'G2':4s} {'G3':4s} {'G4':4s} {'G5':4s} {'G6':4s} | "
+        f"{'Concordance':16s}"
+    )
+    print("=== Engine 1 ('Just Stack the Blocks') Comparative Benchmark ===")
+    print(header)
+    print("-" * len(header))
+
+    short = {"PASS": "OK", "MARGINAL": "MARG", "HARD_FAIL": "FAIL"}
+    for path in plans:
+        plan = load_plan(path)
+        rep = evaluate_plan(site, prims, plan, cfg)
+        gs = " ".join(f"{short[rep.gates[k].status.value]:4s}" for k in ("G1", "G2", "G3", "G4", "G5", "G6"))
+        print(
+            f"{rep.plan_id:34s} | {rep.overall_physics_verdict:9s} | "
+            f"{rep.estimated_years_total:5.1f} | {rep.total_temp_fill_m3 / 1e6:6.2f}M | "
+            f"{rep.embodied_mechanical_energy_tj:5.1f}TJ | {gs} | {rep.concordance.category.value:16s}"
+        )
+
+
+def cmd_eval(plan_path: Path) -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+    plan = load_plan(plan_path)
+    rep = evaluate_plan(site, prims, plan, SimulatorConfig(supply_mode="infinite_base"))
+    print(f"Plan: {rep.plan_id} ({rep.overall_physics_verdict}) | {rep.estimated_years_total:.2f} yr")
+    for gid, gr in rep.gates.items():
+        print(
+            f"  {gid} [{gr.status.value:9s}] margin={gr.min_margin:+.3f} @ z={gr.worst_elevation_m:.1f}m | {gr.name}"
+        )
+        for v in gr.violations:
+            print(f"       -> {v}")
+    print(f"Concordance: {rep.concordance.category.value}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("bounds", help="Run Phase 0 closed-form analytical bounds")
+    sub.add_parser("benchmark", help="Run Engine 1 benchmark across plans/baselines/*.yaml")
+    p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
+    p_eval.add_argument("plan", type=Path)
+
+    args = parser.parse_args()
+    if args.cmd == "bounds":
+        cmd_bounds()
+    elif args.cmd == "benchmark":
+        cmd_benchmark()
+    elif args.cmd == "eval":
+        cmd_eval(args.plan)
+
+
+if __name__ == "__main__":
+    main()

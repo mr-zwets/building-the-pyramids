@@ -1,0 +1,54 @@
+plan_id: "03-hatnub-steep-ramp"
+site_id: "giza-khufu"
+mode: "mode_b_worldview"
+worldview_id: "W1a"
+description: "Hatnub-style 20% steep ramp with dressed-stone-anchored bollards up to z~65 m + upper spiral wrap."
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 35000
+lifting_phases:
+  - name: "hatnub_lower_steep"
+    course_start: 1
+    course_end: 90
+    edge_type: "hatnub_ramp"
+    active_faces: ["south"]
+    grade_tan_theta: 0.20
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.5
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    rope_redirection: "fixed_wood_bollard"
+    rope_count: 6
+    rope_diameter_m: 0.055
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.25
+  - name: "upper_spiral_wrap"
+    course_start: 91
+    course_end: 210
+    edge_type: "spiral_ramp"
+    active_faces: ["south", "west", "north", "east"]
+    grade_tan_theta: 0.10
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 4.2
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.10
+megalith_plan:
+  delivery_mechanism: "hatnub_ramp"
+  handover_elevation_m: 64.0
+  final_lift_mechanism: "hatnub_ramp"
+  grade_tan_theta: 0.20
+  corridor_width_m: 8.0
+  has_90deg_turns: false
+  rope_redirection: "fixed_wood_bollard"
+  rope_count: 24
+  rope_diameter_m: 0.075
+  runaway_arrest: "bollard_chock_stations"
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 3
+  has_internal_or_notched_sightlines: true

@@ -1,0 +1,75 @@
+plan_id: "10-wildcard-novel-cradle"
+site_id: "giza-khufu"
+mode: "mode_a_sandbox"
+worldview_id: "W6"
+description: "Wildcard W6 / Mode A NovelAssumption: broad lower ramp to z~65 m (bulk + granite), switching to dual-ballast recycled-rubble counterweighted timber tracks on 2 faces above z~65 m."
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 28000
+  allowed_tech_tiers: ["old_kingdom_attested", "unpreserved_bronze_age_wood_rope"]
+novel_assumptions:
+  - id: "dual_ballast_timber_cradle"
+    category: "lifting"
+    summary: "External stepped timber track with rolling-sheave rubble-ballast counterweight recycled into core fill"
+    physical_mechanism: "Balanced inclined timber rails with 1:1 hardwood roller-sheave redirect and pawl-ratchet arrest"
+    quantitative_params:
+      max_payload_kg: 3500.0
+      effective_friction_mu_k: 0.14
+      breakaway_friction_mu_s: 0.20
+      cycle_time_s: 300.0
+      lane_width_m: 3.2
+      turn_pad_min_m: 4.5
+      mechanical_efficiency: 0.80
+      safety_factor_min: 2.0
+      rope_count: 6
+      rope_diameter_m: 0.055
+      energy_reset_mode: "rubble_gravity_recycled"
+    predicted_traces:
+      - "Periodic timber-track seating notches on upper backing courses above z=65 m"
+      - "No colossal upper-pyramid earthen ramp spoil deposit"
+    reconciliation_notes:
+      - "Perishable hardwood sheaves and rails would be dismantled and reused after completion"
+lifting_phases:
+  - name: "lower_straight_ramp_to_granite"
+    course_start: 1
+    course_end: 90
+    edge_type: "straight_ramp"
+    active_faces: ["south"]
+    grade_tan_theta: 0.095
+    lanes_up: 3
+    lanes_down: 2
+    lane_width_m: 3.2
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.35
+  - name: "upper_novel_dual_cradle"
+    course_start: 91
+    course_end: 210
+    edge_type: "novel_edge"
+    novel_assumption_ref: "dual_ballast_timber_cradle"
+    active_faces: ["south", "west"]
+    grade_tan_theta: 0.55
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.2
+    retaining_wall_type: "dressed_stone_retained"
+    rope_redirection: "rotating_sheave"
+    rope_count: 6
+    rope_diameter_m: 0.055
+    runaway_arrest: "ratchet_timber_posts"
+megalith_plan:
+  delivery_mechanism: "straight_ramp"
+  handover_elevation_m: 43.0
+  final_lift_mechanism: "counterweight"
+  grade_tan_theta: 0.49
+  corridor_width_m: 5.2
+  has_90deg_turns: false
+  rope_redirection: "rotating_sheave"
+  rope_count: 24
+  rope_diameter_m: 0.075
+  runaway_arrest: "ratchet_timber_posts"
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 3
+  has_internal_or_notched_sightlines: true
