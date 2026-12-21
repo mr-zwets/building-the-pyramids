@@ -211,6 +211,85 @@ def _introduced(paths: list[str], needle: str, rev: str) -> dict[str, str] | Non
     return {"commit": sha, "version": label, "summary": summary[:90]}
 
 
+ENABLER_FIELDS = (
+    "edge_type",
+    "drive_mode",
+    "ballast_mode",
+    "contact_type",
+    "energy_reset_mode",
+    "lubricant",
+    "haul_unit",
+    "rope_redirection",
+    "runaway_arrest",
+    "stone_form",
+)
+EDGE_KEYS = ("edge_type", "final_lift_mechanism", "delivery_mechanism")
+
+
+def _schema_options(schema_src: str) -> list[tuple[str, str]]:
+    """(field, option) for every Literal option of ENABLER_FIELDS plus every EdgeType value."""
+    tree = ast.parse(schema_src)
+    opts: set[tuple[str, str]] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef) and node.name == "EdgeType":
+            for st in node.body:
+                if isinstance(st, ast.Assign) and isinstance(st.value, ast.Constant):
+                    opts.add(("edge_type", str(st.value.value)))
+        if (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id in ENABLER_FIELDS
+        ):
+            for c in ast.walk(node.annotation):
+                if isinstance(c, ast.Constant) and isinstance(c.value, str):
+                    opts.add((node.target.id, c.value))
+    return sorted(opts)
+
+
+def _plan_uses(obj: Any, field: str, option: str) -> bool:
+    keys = EDGE_KEYS if field == "edge_type" else (field,)
+    if isinstance(obj, dict):
+        return any((k in keys and v == option) or _plan_uses(v, field, option) for k, v in obj.items())
+    if isinstance(obj, list):
+        return any(_plan_uses(v, field, option) for v in obj)
+    return False
+
+
+def _enabler_ledger(rev: str, prims: Any) -> list[dict[str, Any]]:
+    """Plan options (mechanisms, materials, exemptions) with their introducing commit and the verdicts
+    of every plan, at any site, that uses them. Mirrors the rule table: rules can only fail plans,
+    options are how plans pass."""
+    import yaml
+
+    schema_path = "src/pyramids/core/schemas.py"
+    options = _schema_options((ROOT / schema_path).read_text())
+    plan_files = sorted(glob.glob(str(ROOT / "plans/**/*.yaml"), recursive=True))
+    raw = {p: yaml.safe_load(Path(p).read_text()) for p in plan_files}
+    verdicts: dict[str, str] = {}
+    for p in plan_files:
+        plan = load_plan(Path(p))
+        rep = evaluate_plan(load_site(plan.site_id), prims, plan, SimulatorConfig(supply_mode="coupled"))
+        verdicts[p] = str(rep.detailed_verdict)
+    ledger = []
+    for field, option in options:
+        intro = _introduced([schema_path], f'"{option}"', rev) or {
+            "commit": "?",
+            "version": "?",
+            "summary": "",
+        }
+        users = [p for p in plan_files if _plan_uses(raw[p], field, option)]
+        ledger.append(
+            {
+                "field": field,
+                "option": option,
+                "version": intro["version"],
+                "commit": intro["commit"],
+                "plans": {str(Path(p).relative_to(ROOT)): verdicts[p] for p in users},
+            }
+        )
+    return ledger
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--site", default="giza-khufu")
@@ -320,6 +399,7 @@ def main() -> None:
             "rescued_if_budgets_lifted": flips_nb,
         }
 
+    ledger = _enabler_ledger(args.rev, prims)
     rev = csa._git_rev()
     out = ROOT / args.out
     out.with_suffix(".json").write_text(
@@ -330,11 +410,12 @@ def main() -> None:
                 "rules": sites,
                 "plans": results,
                 "version_counterfactual": counterfactual,
+                "enabler_ledger": ledger,
             },
             indent=1,
         )
     )
-    _markdown(out.with_suffix(".md"), args, rev, sites, results, fire_counter, counterfactual)
+    _markdown(out.with_suffix(".md"), args, rev, sites, results, fire_counter, counterfactual, ledger)
     print(f"wrote {out.with_suffix('.json')} and {out.with_suffix('.md')}")
 
 
@@ -350,6 +431,7 @@ def _markdown(
     results: dict[str, Any],
     fire_counter: Counter[int],
     counterfactual: dict[str, Any],
+    ledger: list[dict[str, Any]],
 ) -> None:
     n_budget = sum(1 for s in sites if s["kind"] == "budget")
 
@@ -439,6 +521,22 @@ def _markdown(
             f"{', '.join(f'`{_name(p)}`' for p in cf['rescued_with_budgets']) or 'none'} | "
             f"{', '.join(f'`{_name(p)}`' for p in cf['rescued_if_budgets_lifted']) or 'none'} |"
         )
+    L += [
+        "",
+        "## Enabling-options ledger (all sites)",
+        "",
+        "Rules can only fail plans; plan options (edge types, drive modes, contact types, lubricants, "
+        "reset modes, ...) are how plans pass. Each option is dated by the first commit that added its "
+        "string to `schemas.py`, with the `detailed_verdict` of every plan in `plans/` that uses it. Read "
+        "it next to the rule tables above: a version that adds bans for some readings and new options for "
+        "others shows up in both.",
+        "",
+        "| Introduced | Field | Option | Plans using it (verdict) |",
+        "|---|---|---|---|",
+    ]
+    for e in sorted(ledger, key=lambda e: (e["version"], e["field"], e["option"])):
+        uses = ", ".join(f"`{_name(p)}` {v}" for p, v in sorted(e["plans"].items())) or "none"
+        L.append(f"| {e['version']} (`{e['commit']}`) | `{e['field']}` | `{e['option']}` | {uses} |")
     path.write_text("\n".join(L) + "\n")
 
 
