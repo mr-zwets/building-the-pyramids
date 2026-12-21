@@ -1,0 +1,3076 @@
+{
+ "base_commit": "3303198",
+ "method": "Phase 1 \u00a75: curl + pdftotext + 6-word-shingle quote matching; OpenAlex abstracts / OA copies; archive.org search-inside; manual window inspection for partial matches; registry title check. source_index is 1-based within the brief's sources list.",
+ "labels": [
+  {
+   "source_key": "T01-D1-01",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Lee, T.-H. (2018). Foot placement strategy in pushing and pulling. Work, 59(2), 243\u2013247.",
+   "doi_or_url": "https://doi.org/10.3233/WOR-172671",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T01-D1-02",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Marciniak, S., et al. (2022). An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farme",
+   "doi_or_url": "https://doi.org/10.1073/pnas.2106743119",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T01-D1-03",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "International Organization for Standardization (2016). ISO 14122-2:2016 \u2014 Safety of machinery \u2014 Permanent means of access to machinery \u2014 Part 2: Working platfor",
+   "doi_or_url": "https://www.iso.org/standard/63787.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-D1-04",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "British Standards Institution / European Committee for Standardization (2003). BS EN 12811-1:2003 \u2014 Temporary works equipment \u2014 Part 1: Scaffolds \u2014 Performance ",
+   "doi_or_url": "https://doi.org/10.3403/BSEN12811",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-D1-05",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "British Standards Institution / European Committee for Standardization (2003). BS EN 12811-1:2003 \u2014 Temporary works equipment \u2014 Part 1: Scaffolds \u2014 Performance ",
+   "doi_or_url": "https://doi.org/10.3403/BSEN12811",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-D1-06",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. 29 CFR 1926.451 \u2014 General requirements (Scaffolds).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T01-D1-07",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Simeonov, P., & Hsiao, H. (2001). Height, surface firmness, and visual reference effects on balance control. Injury Prevention, 7(Suppl 1), i50\u2013i53.",
+   "doi_or_url": "https://doi.org/10.1136/ip.7.suppl_1.i50",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T01-D1-08",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Hsiao, H., & Simeonov, P. (2001). Preventing falls from roofs: a critical review. Ergonomics, 44(5), 537\u2013561.",
+   "doi_or_url": "https://doi.org/10.1080/00140130110034480",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T01-D1-09",
+   "item_id": "T01",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "U.S. Army Corps of Engineers (USACE) (2005). EM 1110-2-2100: Engineering and Design \u2014 Stability Analysis of Concrete Structures (1 December 2005).",
+   "doi_or_url": "https://www.publications.usace.army.mil/USACE-Publications/Engineer-Manuals/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-D2-01",
+   "item_id": "T01",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. 29 CFR 1926.451 \u2014 General requirements (Scaffolds).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T01-D2-02",
+   "item_id": "T01",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. 29 CFR 1926.451 \u2014 General requirements (Scaffolds).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T01-D2-03",
+   "item_id": "T01",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. 29 CFR 1910.25 \u2014 Stairways.",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T01-D2-04",
+   "item_id": "T01",
+   "brief": "defence_rebuttal",
+   "source_index": 4,
+   "citation": "ASTM International, ASTM C568/C568M: Standard Specification for Limestone Dimension Stone.",
+   "doi_or_url": "https://doi.org/10.1520/C568",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-P1-01",
+   "item_id": "T01",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "U.S. Army Corps of Engineers (USACE), Stability Analysis of Concrete Structures, Engineer Manual EM 1110-2-2100 (December 1, 2005).",
+   "doi_or_url": "https://www.publications.usace.army.mil/USACE-Publications/Engineer-Manuals/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-P1-02",
+   "item_id": "T01",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "ASTM International, ASTM C568/C568M: Standard Specification for Limestone Dimension Stone.",
+   "doi_or_url": "https://doi.org/10.1520/C568",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-P1-03",
+   "item_id": "T01",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR \u00a7 1926.451 \u2014 General requirements (Safety and Health Regulations for Construction, Subpart L \u2014",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/part-1926/section-1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.896 in fetched text."
+  },
+  {
+   "source_key": "T01-P1-04",
+   "item_id": "T01",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR \u00a7 1910.25 \u2014 Stairways (Occupational Safety and Health Standards, Subpart D \u2014 Walking-Working S",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T01-P1-05",
+   "item_id": "T01",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Federal Emergency Management Agency (FEMA) US&R Structures Sub-group & U.S. Army Corps of Engineers (USACE) US&R Program Office, Shoring Operations Guide (4th e",
+   "doi_or_url": "http://disasterengineer.org",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-P2-01",
+   "item_id": "T01",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "International Organization for Standardization (2016). ISO 14122-2:2016 \u2014 Safety of machinery \u2014 Permanent means of access to machinery \u2014 Part 2: Working platfor",
+   "doi_or_url": "https://www.iso.org/standard/63787.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-P2-02",
+   "item_id": "T01",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "British Standards Institution / European Committee for Standardization (2003). BS EN 12811-1:2003 \u2014 Temporary works equipment \u2014 Part 1: Scaffolds \u2014 Performance ",
+   "doi_or_url": "https://doi.org/10.3403/BSEN12811",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T01-P2-03",
+   "item_id": "T01",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Simeonov, P., & Hsiao, H. (2001). Height, surface firmness, and visual reference effects on balance control. Injury Prevention, 7(Suppl 1), i50\u2013i53.",
+   "doi_or_url": "https://doi.org/10.1136/ip.7.suppl_1.i50",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.833 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T02-D1-01",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451, General requirements for scaffolds (Subpart L).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T02-D1-02",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451, General requirements for scaffolds (Subpart L).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T02-D1-03",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451, General requirements for scaffolds (Subpart L).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T02-D1-04",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1910.25, Stairways (Subpart D).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T02-D1-05",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "International Code Council (ICC), 2021 International Building Code (IBC), Chapter 10: Means of Egress.",
+   "doi_or_url": "https://codes.iccsafe.org/content/IBC2021P2/chapter-10-means-of-egress",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D1-06",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "European Committee for Standardization (CEN), EN 12811-1:2003, Temporary works equipment \u2014 Part 1: Scaffolds \u2014 Performance requirements and general design.",
+   "doi_or_url": "https://www.en-standard.eu",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D1-07",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "U.S. Army Corps of Engineers (USACE) & FEMA Urban Search and Rescue (US&R) Structures Sub-group, US&R Shoring Operations Guide (SOG).",
+   "doi_or_url": "https://www.catf-4.org",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D1-08",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "U.S. Department of Homeland Security (DHS), Science and Technology Directorate (October 2011), BIPS 08: Field Guide for Building Stabilization and Shoring Techn",
+   "doi_or_url": "https://www.dhs.gov/science-and-technology",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D1-09",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "European Committee for Standardization (CEN), EN 1996-1-1:2005, Eurocode 6: Design of masonry structures \u2014 Part 1-1: General rules for reinforced and unreinforc",
+   "doi_or_url": "https://eurocodes.jrc.ec.europa.eu/en/eurocode-6-design-masonry-structures",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D1-10",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 10,
+   "citation": "USDA Forest Products Laboratory (2021), Wood Handbook: Wood as an Engineering Material, General Technical Report FPL-GTR-282, Madison, WI: U.S. Department of Ag",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D1-11",
+   "item_id": "T02",
+   "brief": "defence_brief",
+   "source_index": 11,
+   "citation": "Kroemer, K. H. E. (1974), Horizontal push and pull forces: exertable when standing in working positions on various surfaces, Applied Ergonomics, 5(2), 94-102.",
+   "doi_or_url": "https://doi.org/10.1016/0003-6870(74)90085-4",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-D2-01",
+   "item_id": "T02",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "Coulton, J. J. (1974). \"Lifting in Early Greek Architecture.\" The Journal of Hellenic Studies, 94, 1\u201319.",
+   "doi_or_url": "https://doi.org/10.2307/630416",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.886 in fetched text."
+  },
+  {
+   "source_key": "T02-D2-02",
+   "item_id": "T02",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Army Corps of Engineers (USACE) & FEMA US&R Structures Sub-group, US&R Shoring Operations Guide (SOG) / U.S. Department of Homeland Security (2011), BIPS 0",
+   "doi_or_url": "https://www.wbdg.org/ffc/dhs/bips-08",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-P1-01",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1910.25(c)(3), Stairways (General Industry).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T02-P1-02",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "International Code Council (ICC), 2021 International Building Code (IBC), Section 1011.5.2 (Riser height and tread depth).",
+   "doi_or_url": "https://codes.iccsafe.org/content/IBC2021P1/chapter-10-means-of-egress",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-P1-03",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451(b)(2) and (b)(2)(i), General requirements for scaffolds (Construction).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.898 in fetched text."
+  },
+  {
+   "source_key": "T02-P1-04",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451(b)(2)(ii), General requirements for scaffolds (Construction).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T02-P1-05",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "U.S. Department of Homeland Security (DHS), Science and Technology Directorate (2011), Field Guide for Building Stabilization and Shoring Techniques (BIPS 08), ",
+   "doi_or_url": "https://www.wbdg.org/ffc/dhs/bips-08",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-P1-06",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-P1-07",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Vitruvius, De Architectura (The Ten Books on Architecture), Book X, Chapter 3, Section 2, trans. Joseph Gwilt (1826).",
+   "doi_or_url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/10*.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T02-P1-08",
+   "item_id": "T02",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "Coulton, J. J. (1974). \"Lifting in Early Greek Architecture.\" The Journal of Hellenic Studies, 94, 1\u201319.",
+   "doi_or_url": "https://doi.org/10.2307/630416",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T02-P2-01",
+   "item_id": "T02",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "ASTM International (2022). Standard Specification for Limestone Dimension Stone, ASTM C568/C568M-22. West Conshohocken, PA: ASTM International.",
+   "doi_or_url": "https://doi.org/10.1520/C0568_C0568M-22",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T02-P2-02",
+   "item_id": "T02",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "European Committee for Standardization (CEN), EN 1996-1-1:2005, Eurocode 6: Design of masonry structures \u2014 Part 1-1: General rules for reinforced and unreinforc",
+   "doi_or_url": "https://eurocodes.jrc.ec.europa.eu/en/eurocode-6-design-masonry-structures",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-D1-01",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "USDA Forest Products Laboratory, Wood Handbook\u2014Wood as an Engineering Material, General Technical Report FPL-GTR-190 (Madison, WI: U.S. Department of Agricultur",
+   "doi_or_url": "https://research.fs.usda.gov/download/treesearch/37440.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-D1-02",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army and U.S. Marine Corps, FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications (1995).",
+   "doi_or_url": "https://www.marines.mil/portals/1/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-D1-03",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "J. Moore et al., Mechanics Map: Digital Textbook for Engineering Mechanics (Engineering LibreTexts).",
+   "doi_or_url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/06%3A_Friction_and_Friction_Applications/6.07%3A_Belt_Friction",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.613 in fetched text."
+  },
+  {
+   "source_key": "T03-D1-04",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "S. J. Ling, J. Sanny, and W. Moebs, University Physics Volume 1 (Houston, TX: OpenStax, 2016).",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/8-chapter-summary",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-D1-05",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "P. P. Urone and R. Hinrichs, College Physics 2e (Houston, TX: OpenStax, 2022).",
+   "doi_or_url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T03-D1-06",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "U.S. Mine Safety and Health Administration (MSHA), Title 30 Code of Federal Regulations, Section 57.19036: Headframe height.",
+   "doi_or_url": "https://www.law.cornell.edu/cfr/text/30/57.19036",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T03-D1-07",
+   "item_id": "T03",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "European Committee for Standardization (CEN), EN 1990:2002 \u2014 Eurocode: Basis of structural design (Brussels: CEN, 2002).",
+   "doi_or_url": "https://eurocodes.jrc.ec.europa.eu/design-guidance/en-1990-basis-structural-design",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-D2-01",
+   "item_id": "T03",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "J. J. Coulton, 'Lifting in Early Greek Architecture,' The Journal of Hellenic Studies, Vol. 94 (1974), pp. 1-19.",
+   "doi_or_url": "https://doi.org/10.2307/630416",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T03-D2-02",
+   "item_id": "T03",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army and U.S. Marine Corps, FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications (1995).",
+   "doi_or_url": "https://www.marines.mil/portals/1/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-D2-03",
+   "item_id": "T03",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "U.S. Department of the Army and U.S. Marine Corps, FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications (1995).",
+   "doi_or_url": "https://www.marines.mil/portals/1/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P1-01",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "American Society of Mechanical Engineers. (2006). ASME V&V 10-2006: Guide for Verification and Validation in Computational Solid Mechanics. New York: ASME.",
+   "doi_or_url": "https://www.asme.org/codes-standards/find-codes-standards/v-v-10-standard-verification-validation-computational-solid-mechanics",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P1-02",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "National Aeronautics and Space Administration. (2024). NASA-STD-7009B: Standard for Models and Simulations. Washington, DC: NASA.",
+   "doi_or_url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T03-P1-03",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Oberkampf, W. L., & Roy, C. J. (2010). Verification and Validation in Scientific Computing. Cambridge University Press.",
+   "doi_or_url": "https://doi.org/10.1017/CBO9780511760396",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T03-P1-04",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Urone, P. P., Hinrichs, R., et al. (2022). College Physics 2e. OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T03-P1-05",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Urone, P. P., Hinrichs, R., et al. (2022). College Physics 2e. OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T03-P1-06",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Headquarters, Department of the Army & U.S. Marine Corps. (1995, with Change 1, 2001). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P1-07",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Headquarters, Department of the Army & U.S. Marine Corps. (1995, with Change 1, 2001). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P1-08",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "Moore, J., et al. Mechanics Map: Open Textbook for Engineering Mechanics. Pennsylvania State University.",
+   "doi_or_url": "http://mechanicsmap.psu.edu/websites/6_friction/belt_friction/beltfriction.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P1-09",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 9,
+   "citation": "Naval Education and Training Professional Development and Technology Center. Steelworker, Volume 1 (NAVEDTRA 14250A). U.S. Navy.",
+   "doi_or_url": "https://archive.org/details/USNavyCourseAviationMaintenanceRatingsNAVEDTRA14022/US%20Navy%20course%20-%20Steelworker%2C%20Volume%201%20NAVEDTRA%2014250/",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T03-P1-10",
+   "item_id": "T03",
+   "brief": "prosecution_brief",
+   "source_index": 10,
+   "citation": "Moebs, W., Ling, S. J., & Sanny, J. (2016). University Physics Volume 1. OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.636 in fetched text."
+  },
+  {
+   "source_key": "T03-P2-01",
+   "item_id": "T03",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Oberg, E., Jones, F. D., Horton, H. L., Ryffel, H. H., & McCauley, C. J. (2020). Machinery's Handbook (31st ed.). Industrial Press, Inc. ISBN 978-0-8311-3731-1.",
+   "doi_or_url": "https://books.industrialpress.com/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P2-02",
+   "item_id": "T03",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Engineering Library. Coefficient of Friction Reference Table.",
+   "doi_or_url": "https://engineeringlibrary.org/reference/coefficient-of-friction",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T03-P2-03",
+   "item_id": "T03",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "U.S. Mine Safety and Health Administration (MSHA). Title 30 Code of Federal Regulations, Section 57.19000: Application (Subpart R\u2014Personnel Hoisting).",
+   "doi_or_url": "https://www.law.cornell.edu/cfr/text/30/57.19000",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T03-P2-04",
+   "item_id": "T03",
+   "brief": "prosecution_rebuttal",
+   "source_index": 4,
+   "citation": "Headquarters, Department of the Army & U.S. Marine Corps. (1995, with Change 1, 2001). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-D1-01",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Pradhan, S., Hansen, A., & Chakrabarti, B. K. (2010). Failure processes in elastic fiber bundles. Reviews of Modern Physics, 82(1), 499\u2013555.",
+   "doi_or_url": "https://doi.org/10.1103/RevModPhys.82.499",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T04-D1-02",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Ruiz-Teran, A. M., & Aparicio, A. C. (2009). Dynamic amplification factors in cable-stayed structures. Engineering Structures, 31(8), 1777\u20131788.",
+   "doi_or_url": "https://doi.org/10.1016/j.engstruct.2009.02.027",
+   "label": "UNVERIFIABLE",
+   "note": "Cited title differs from the paper the DOI resolves to (same authors/year); text not reachable."
+  },
+  {
+   "source_key": "T04-D1-03",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "McKenna, H. A., Hearle, J. W. S., & O'Hear, N. (2004). Handbook of Fibre Rope Technology. Woodhead Publishing, Cambridge, UK.",
+   "doi_or_url": "https://doi.org/10.1533/9781855739932",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-D1-04",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). Rigging Techniques, Procedures, and Applications (FM 5-125 / MCRP 3-17.7J). Headquarters, Department of ",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-D1-05",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. Slings \u2014 Natural and synthetic fiber-rope slings, 29 CFR 1910.184(h).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.184",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T04-D1-06",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Gahgah, M., Belaadi, A., Boumaaza, M., et al. (2023). Effect of Number of Tests on the Mechanical Characteristics of Agave sisalana Yarns for Composites Structu",
+   "doi_or_url": "https://doi.org/10.3390/polym15132885",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T04-D1-07",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Newman, S. B., & Curtiss, J. H. (1947). A statistical analysis of some mechanical properties of manila rope. Journal of Research of the National Bureau of Stand",
+   "doi_or_url": "https://doi.org/10.6028/jres.039.039",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T04-D1-08",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Blau, P. J. (2008). Friction Science and Technology: From Concepts to Applications (2nd ed.). CRC Press, Boca Raton, FL.",
+   "doi_or_url": "https://doi.org/10.1201/9781420054101",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T04-D1-09",
+   "item_id": "T04",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Oberg, E., Jones, F. D., Horton, H. L., Ryffel, H. H., & McCauley, C. J. (2020). Machinery's Handbook (31st ed.). Industrial Press, Inc., New York.",
+   "doi_or_url": "ISBN: 978-0-8311-3731-1",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-D2-01",
+   "item_id": "T04",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Nuclear Regulatory Commission (1979). Single-Failure-Proof Cranes for Nuclear Power Plants (NUREG-0554; ADAMS Accession No. ML110450636). Office of Nuclear",
+   "doi_or_url": "https://babel.hathitrust.org/cgi/pt?id=mdp.39015095082729",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-D2-02",
+   "item_id": "T04",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Department of Energy (2004). Hoisting and Rigging (DOE-STD-1090-2004). U.S. Department of Energy Technical Standards Program, Washington, DC.",
+   "doi_or_url": "https://www.standards.doe.gov",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P1-01",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Moebs, W., Ling, S. J., & Sanny, J. (2016). University Physics Volume 1. OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T04-P1-02",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "IMO / ILO / UNECE (2014). Code of Practice for Packing of Cargo Transport Units (CTU Code). United Nations Economic Commission for Europe.",
+   "doi_or_url": "https://unece.org/trans/wp24/guidelinespackingctus/intro.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P1-03",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "U.S. Department of the Army (1995/2001). Field Manual FM 5-125: Rigging Techniques, Procedures, and Applications (MCRP 3-17.7J).",
+   "doi_or_url": "https://archive.org/details/RiggingTechniquesProceduresAndApplicationsFM51252001",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P1-04",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "The Art of Making in Antiquity: Stoneworking in the Roman World (King's College London / Peter Rockwell Photographic Archive). Penteli Quarries, Record PR103_01",
+   "doi_or_url": "https://artofmaking.ac.uk/explore/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P1-05",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Harris, B. (2018). Roll Me a Great Stone: A Brief Historiography of Megalithic Construction and the Genesis of the Roller Hypothesis. Oxford Journal of Archaeol",
+   "doi_or_url": "https://doi.org/10.1111/ojoa.12142",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://discovery.ucl.ac.uk/id/e."
+  },
+  {
+   "source_key": "T04-P1-06",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "U.S. Army Corps of Engineers (USACE). EM 385-1-1: Safety and Health Requirements Manual.",
+   "doi_or_url": "https://www.publications.usace.army.mil/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P1-07",
+   "item_id": "T04",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Hoang, V., Kiyomiya, O., & An, T. (2018). Experimental and numerical study of lateral cable rupture in cable-stayed bridges: Case study. Journal of Bridge Engin",
+   "doi_or_url": "https://doi.org/10.1061/(ASCE)BE.1943-5592.0001227",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P2-01",
+   "item_id": "T04",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Lubarda, V. A. (2014). The Mechanics of Belt Friction Revisited. International Journal of Mechanical Engineering Education, 42(2), 97-112.",
+   "doi_or_url": "https://doi.org/10.7227/IJMEE.0002",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T04-P2-02",
+   "item_id": "T04",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Gordelier, T., Parish, D., Thies, P. R., & Johanning, L. (2015). A Novel Mooring Tether for Highly-Dynamic Offshore Applications; Mitigating Peak and Fatigue Lo",
+   "doi_or_url": "https://doi.org/10.3390/jmse3041287",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T05-D1-01",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Johnson, K. L. (1985). Contact Mechanics. Cambridge: Cambridge University Press.",
+   "doi_or_url": "https://doi.org/10.1017/CBO9781139171731",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T05-D1-02",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-03",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-04",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-05",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-06",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Ehrhart, T., & Brandner, R. (2018). Rolling shear: Test configurations and properties of some European soft- and hardwood species. Engineering Structures, 172, ",
+   "doi_or_url": "https://doi.org/10.1016/j.engstruct.2018.05.118",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-07",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "European Committee for Standardization (CEN) (2004). EN 1995-1-1:2004 \u2014 Eurocode 5: Design of timber structures \u2014 Part 1-1: General \u2014 Common rules and rules for",
+   "doi_or_url": "https://eurocodes.jrc.ec.europa.eu/en-eurocodes/eurocode-5-design-timber-structures",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-08",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "European Committee for Standardization (CEN) (2016). EN 338:2016 \u2014 Structural timber \u2014 Strength classes. Brussels: CEN.",
+   "doi_or_url": "https://www.cencenelec.eu",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-09",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "American Wood Council (AWC) (2024). National Design Specification (NDS) Supplement: Design Values for Wood Construction. Leesburg, VA: AWC.",
+   "doi_or_url": "https://awc.org/standard/2024-nds-supplement/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D1-10",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 10,
+   "citation": "Basta, C. T., Gupta, R., Leichti, R. J., & Sinha, A. (2011). Characterizing perpendicular-to-grain compression (C_perp) behavior in wood construction. Holzforsc",
+   "doi_or_url": "https://doi.org/10.1515/HF.2011.104",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.763 via openalex-abstract."
+  },
+  {
+   "source_key": "T05-D1-11",
+   "item_id": "T05",
+   "brief": "defence_brief",
+   "source_index": 11,
+   "citation": "Harris, B. (2018). Roll Me a Great Stone: A Brief Historiography of Megalithic Construction and the Genesis of the Roller Hypothesis. Oxford Journal of Archaeol",
+   "doi_or_url": "https://doi.org/10.1111/ojoa.12142",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://discovery.ucl.ac.uk/id/e."
+  },
+  {
+   "source_key": "T05-D2-01",
+   "item_id": "T05",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army / U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D2-02",
+   "item_id": "T05",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "Gibson, L. J., Ashby, M. F., Zhang, J., & Triantafillou, T. C. (1989). Failure surfaces for cellular materials under multiaxial loads\u2014I. Modelling. Internationa",
+   "doi_or_url": "https://doi.org/10.1016/S0020-7403(89)80001-3",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-D2-03",
+   "item_id": "T05",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "ASTM International (2022). ASTM D143: Standard Test Methods for Small Clear Specimens of Timber.",
+   "doi_or_url": "https://www.astm.org/d0143_d0143m.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P1-01",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Senalik, C. A., & Farber, B. (2021). Chapter 5: Mechanical Properties of Wood. In Wood Handbook: Wood as an Engineering Material (General Technical Report FPL-G",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P1-02",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Senalik, C. A., & Farber, B. (2021). Chapter 5: Mechanical Properties of Wood. In Wood Handbook: Wood as an Engineering Material (General Technical Report FPL-G",
+   "doi_or_url": "https://research.fs.usda.gov/treesearch/pubs/62200",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P1-03",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Senalik, C. A., & Farber, B. (2021). Chapter 5: Mechanical Properties of Wood. In Wood Handbook: Wood as an Engineering Material (General Technical Report FPL-G",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P1-04",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Reiterer, A., & Stanzl-Tschegg, S. E. (2001). Compressive behaviour of softwood under uniaxial loading at different orientations to the grain. Mechanics of Mate",
+   "doi_or_url": "https://doi.org/10.1016/S0167-6636(01)00086-2",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P1-05",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Johnson, K. L. (1985). Contact Mechanics. Cambridge University Press.",
+   "doi_or_url": "https://doi.org/10.1017/CBO9781139171731",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T05-P1-06",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Eldredge, K. R., & Tabor, D. (1955). The mechanism of rolling friction. I. The plastic range. Proceedings of the Royal Society of London. Series A, 229(1177), 1",
+   "doi_or_url": "https://doi.org/10.1098/rspa.1955.0081",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T05-P1-07",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "ASTM International. ASTM D3967: Standard Test Method for Splitting Tensile Strength of Intact Rock Core Specimens.",
+   "doi_or_url": "https://doi.org/10.1520/D3967",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.905 in fetched text."
+  },
+  {
+   "source_key": "T05-P1-08",
+   "item_id": "T05",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "U.S. Department of the Army / U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P2-01",
+   "item_id": "T05",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Johnson, K. L. (1985). Contact Mechanics. Cambridge University Press.",
+   "doi_or_url": "https://doi.org/10.1017/CBO9781139171731",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T05-P2-02",
+   "item_id": "T05",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Eldredge, K. R., & Tabor, D. (1955). The mechanism of rolling friction. I. The plastic range. Proceedings of the Royal Society of London. Series A, 229(1177), 1",
+   "doi_or_url": "https://doi.org/10.1098/rspa.1955.0081",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T05-P2-03",
+   "item_id": "T05",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "European Committee for Standardization (CEN) (2004). EN 1995-1-1:2004 \u2014 Eurocode 5: Design of timber structures \u2014 Part 1-1: General \u2014 Common rules and rules for",
+   "doi_or_url": "https://eurocodes.jrc.ec.europa.eu/en-eurocodes/eurocode-5-design-timber-structures",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T05-P2-04",
+   "item_id": "T05",
+   "brief": "prosecution_rebuttal",
+   "source_index": 4,
+   "citation": "Senalik, C. A., & Farber, B. (2021). Chapter 5: Mechanical Properties of Wood. In Wood Handbook: Wood as an Engineering Material (General Technical Report FPL-G",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-01",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Oberg, E., Jones, F. D., Horton, H. L., Ryffel, H. H., & McCauley, C. J. (2020). Machinery's Handbook (31st ed.). New York: Industrial Press.",
+   "doi_or_url": "ISBN 978-0-8311-3731-1",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-02",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Infrastructure Health and Safety Association (IHSA). Hoisting and Rigging Safety Manual (M035). Etobicoke, ON: IHSA.",
+   "doi_or_url": "https://www.ihsa.ca/products/m035",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-03",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Infrastructure Health and Safety Association (IHSA). Hoisting and Rigging Safety Manual (M035). Etobicoke, ON: IHSA.",
+   "doi_or_url": "https://www.ihsa.ca/products/m035",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-04",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "U.S. Department of the Army / U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC: Headquarters,",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-05",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "U.S. Department of the Army / U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC: Headquarters,",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-06",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Hilman, Inc. Hilman Roller Operation and Installation Instructions Manual. Marlboro, NJ: Hilman Rollers.",
+   "doi_or_url": "https://www.scribd.com/document/378974896/Hilman-Roller-Operation-Manual",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-07",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material (General Technical Report FPL-GTR-282). Madison, WI: U.S. Department of Agricul",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-08",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Norden, B. N. (1973). On the Compression of a Cylinder in Contact with a Plane Surface (NBSIR 73-243). Washington, DC: National Bureau of Standards.",
+   "doi_or_url": "https://doi.org/10.6028/NBS.IR.73-243",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T06-D1-09",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Turner, D. R. (2020). Grave Reminders: Comparing Mycenaean Tomb Building with Labour and Memory. Leiden: Sidestone Press (citing Cotterell, B. & Kamminga, J. 19",
+   "doi_or_url": "https://www.sidestone.com/books/grave-reminders",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D1-10",
+   "item_id": "T06",
+   "brief": "defence_brief",
+   "source_index": 10,
+   "citation": "Harris, B. (2018). Roll Me a Great Stone: A Brief Historiography of Megalithic Construction and the Genesis of the Roller Hypothesis. Oxford Journal of Archaeol",
+   "doi_or_url": "https://doi.org/10.1111/ojoa.12142",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://discovery.ucl.ac.uk/id/e."
+  },
+  {
+   "source_key": "T06-D2-01",
+   "item_id": "T06",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army / U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC: Headquarters,",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D2-02",
+   "item_id": "T06",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army / U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC: Headquarters,",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D2-03",
+   "item_id": "T06",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "Encyclopaedia Britannica. Abaca (Musa textilis).",
+   "doi_or_url": "https://www.britannica.com/plant/abaca",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-D2-04",
+   "item_id": "T06",
+   "brief": "defence_rebuttal",
+   "source_index": 4,
+   "citation": "Infrastructure Health and Safety Association (IHSA). Hoisting and Rigging Safety Manual (M035). Etobicoke, ON: IHSA.",
+   "doi_or_url": "https://www.ihsa.ca/products/m035",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-P1-01",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Hudson, R. G. (1917). The Engineers' Manual (1st ed.). New York: John Wiley & Sons.",
+   "doi_or_url": "https://archive.org/details/engineersmanual00hudsuoft",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T06-P1-02",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Hudson, R. G. (1917). The Engineers' Manual (1st ed.). New York: John Wiley & Sons.",
+   "doi_or_url": "https://archive.org/details/engineersmanual00hudsuoft",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.825 in fetched text."
+  },
+  {
+   "source_key": "T06-P1-03",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Hudson, R. G. (1917). The Engineers' Manual (1st ed.). New York: John Wiley & Sons.",
+   "doi_or_url": "https://archive.org/details/engineersmanual00hudsuoft",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T06-P1-04",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook: Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricul",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-P1-05",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook: Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricul",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-P1-06",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC.",
+   "doi_or_url": "https://archive.org/details/FM-5-125",
+   "label": "UNVERIFIABLE",
+   "note": "archive.org identifier in citation does not exist."
+  },
+  {
+   "source_key": "T06-P1-07",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC.",
+   "doi_or_url": "https://archive.org/details/FM-5-125",
+   "label": "UNVERIFIABLE",
+   "note": "archive.org identifier in citation does not exist."
+  },
+  {
+   "source_key": "T06-P1-08",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, DC.",
+   "doi_or_url": "https://archive.org/details/FM-5-125",
+   "label": "UNVERIFIABLE",
+   "note": "archive.org identifier in citation does not exist."
+  },
+  {
+   "source_key": "T06-P1-09",
+   "item_id": "T06",
+   "brief": "prosecution_brief",
+   "source_index": 9,
+   "citation": "Harris, B. (2018). Roll Me a Great Stone: A Brief Historiography of Megalithic Construction and the Genesis of the Roller Hypothesis. Oxford Journal of Archaeol",
+   "doi_or_url": "https://doi.org/10.1111/ojoa.12142",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-P2-01",
+   "item_id": "T06",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Ross, R. J. (Ed.) (2015). Nondestructive Evaluation of Wood: Second Edition. General Technical Report FPL-GTR-238. Madison, WI: U.S. Department of Agriculture, ",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-238",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T06-P2-02",
+   "item_id": "T06",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Layard, A. H. (1853). Discoveries in the Ruins of Nineveh and Babylon; with Travels in Armenia, Kurdistan and the Desert. London: John Murray.",
+   "doi_or_url": "https://archive.org/details/discoveriesinrui00laya",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.884 in fetched text."
+  },
+  {
+   "source_key": "T06-P2-03",
+   "item_id": "T06",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Hilman, Inc. Hilman Rollers Product Documentation. Marlboro, NJ: Hilman Rollers.",
+   "doi_or_url": "https://www.hilmanrollers.com",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-D1-01",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451 \u2014 General requirements (Scaffolds), Access: Ramps and walkways.",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-L/section-1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-D1-02",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1926.451 \u2014 General requirements (Scaffolds), Access: Ramps and walkways.",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-L/section-1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-D1-03",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Grieve, D. W. (1983). Slipping due to manual exertion. Ergonomics, 26(1), 61-72.",
+   "doi_or_url": "https://doi.org/10.1080/00140138308963313",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T07-D1-04",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "U.S. Department of Defense (1999). MIL-STD-1472F: Department of Defense Design Criteria Standard \u2014 Human Engineering.",
+   "doi_or_url": "https://www.everyspec.com/MIL-STD/MIL-STD-1400-1499/MIL-STD-1472F_3419/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-D1-05",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Li, K. W., Hsu, Y. W., Chang, W. R., & Lin, C. H. (2007). Friction measurements on three commonly used floors on a college campus under dry, wet, and sand-cover",
+   "doi_or_url": "https://doi.org/10.1016/j.ssci.2006.08.030",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-D1-06",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Pinupong, C., Jalayondeja, W., Mekhora, K., Bhuanantanondh, P., & Jalayondeja, C. (2020). The Effects of Ramp Gradients and Pushing-Pulling Techniques on Lumbar",
+   "doi_or_url": "https://doi.org/10.1016/j.shaw.2020.05.001",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T07-D1-07",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Hanson, J. P., Redfern, M. S., & Mazumdar, M. (1999). Predicting slips and falls considering required and available friction. Ergonomics, 42(12), 1619-1633.",
+   "doi_or_url": "https://doi.org/10.1080/001401399184712",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.703 via openalex-abstract."
+  },
+  {
+   "source_key": "T07-D1-08",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Cham, R., & Redfern, M. S. (2002). Changes in gait when anticipating slippery floors. Gait & Posture, 15(2), 159-171.",
+   "doi_or_url": "https://doi.org/10.1016/S0966-6362(01)00150-3",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-D1-09",
+   "item_id": "T07",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Minetti, A. E., Moia, C., Roi, G. S., Susta, D., & Ferretti, G. (2002). Energy cost of walking and running at extreme uphill and downhill slopes. Journal of App",
+   "doi_or_url": "https://doi.org/10.1152/japplphysiol.01177.2001",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://archive-ouverte.unige.ch."
+  },
+  {
+   "source_key": "T07-D2-01",
+   "item_id": "T07",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995/2001). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications.",
+   "doi_or_url": "https://archive.org/details/RiggingTechniquesProceduresAndApplicationsFM51252001",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-D2-02",
+   "item_id": "T07",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR 1910.25 \u2014 Stairways, Subpart D.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-P1-01",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR 1926.451 \u2014 General requirements (Scaffolds), Subpart L.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-P1-02",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR 1926.451 \u2014 General requirements (Scaffolds), Subpart L.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-P1-03",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR 1910.25 \u2014 Stairways, Subpart D.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-P1-04",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Minetti, A. E., Moia, C., Roi, G. S., Susta, D., & Ferretti, G. (2002). Energy cost of walking and running at extreme uphill and downhill slopes. Journal of App",
+   "doi_or_url": "https://doi.org/10.1152/japplphysiol.01177.2001",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.761 via openalex-abstract+https://archive-ouverte.unige.ch."
+  },
+  {
+   "source_key": "T07-P1-05",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Wannop, J. W., Worobets, J. T., Ruiz, R., & Stefanyshyn, D. J. (2014). Footwear traction and three-dimensional kinematics of level, downhill, uphill and cross-s",
+   "doi_or_url": "https://doi.org/10.1016/j.gaitpost.2014.03.004",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-P1-06",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Kroemer, K. H. E. (1974). Horizontal push and pull forces: exertable when standing in working positions on various surfaces. Applied Ergonomics, 5(2), 94-102.",
+   "doi_or_url": "https://doi.org/10.1016/0003-6870(74)90085-4",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-P1-07",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Coskun, G., Sariisik, G., & Sariisik, A. (2019). Slip safety risk analysis of surface properties using the coefficients of friction of rocks. International Jour",
+   "doi_or_url": "https://doi.org/10.1080/10803548.2017.1395594",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.868 via openalex-abstract."
+  },
+  {
+   "source_key": "T07-P1-08",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "Garg, A., Waters, T., Kapellusch, J., & Karwowski, W. (2014). Psychophysical basis for maximum pushing and pulling forces: A review and recommendations. Interna",
+   "doi_or_url": "https://doi.org/10.1016/j.ergon.2012.09.005",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via https://pmc.ncbi.nlm.nih.gov/articles/PMC4672999/."
+  },
+  {
+   "source_key": "T07-P1-09",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 9,
+   "citation": "Grandgeorge, P., Sano, T. G., & Reis, P. M. (2022). An elastic rod in frictional contact with a rigid cylinder. Journal of the Mechanics and Physics of Solids, ",
+   "doi_or_url": "https://doi.org/10.1016/j.jmps.2022.104885",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-P1-10",
+   "item_id": "T07",
+   "brief": "prosecution_brief",
+   "source_index": 10,
+   "citation": "The Engineering ToolBox. Friction - Coefficients for Common Materials and Surfaces.",
+   "doi_or_url": "https://www.engineeringtoolbox.com/friction-coefficients-d_778.html",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T07-P2-01",
+   "item_id": "T07",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Department of Defense (1999). MIL-STD-1472F: Department of Defense Design Criteria Standard \u2014 Human Engineering.",
+   "doi_or_url": "https://www.everyspec.com/MIL-STD/MIL-STD-1400-1499/MIL-STD-1472F_3419/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T07-P2-02",
+   "item_id": "T07",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Pinupong, C., Jalayondeja, W., Mekhora, K., Bhuanantanondh, P., & Jalayondeja, C. (2020). The Effects of Ramp Gradients and Pushing-Pulling Techniques on Lumbar",
+   "doi_or_url": "https://doi.org/10.1016/j.shaw.2020.05.001",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T08-D1-01",
+   "item_id": "T08",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR \u00a7 1926.502 \u2014 Fall protection systems criteria and practices (Warning line systems).",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T08-D1-02",
+   "item_id": "T08",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Health and Safety Executive (HSE) (2013). Workplace health, safety and welfare. Workplace (Health, Safety and Welfare) Regulations 1992. Approved Code of Practi",
+   "doi_or_url": "https://www.hse.gov.uk/pubns/books/l24.htm",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-D1-03",
+   "item_id": "T08",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Transportation Research Board (TRB) (2000). Highway Capacity Manual (HCM 2000). Washington, DC: National Research Council. ISBN 0-309-06681-6.",
+   "doi_or_url": "https://trid.trb.org/View/475202",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-D1-04",
+   "item_id": "T08",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "Chow, D. H. K., Holmes, A. D., & Tse, A. T. K. (2002). Sudden release during a pulling task: the effect of release load on stance perturbation and recovery. Gai",
+   "doi_or_url": "https://doi.org/10.1016/s0966-6362(01)00196-5",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-D1-05",
+   "item_id": "T08",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Thomas, H. R., Riley, D. R. II, & Sinha, S. K. (2006). Fundamental Principles for Avoiding Congested Work Areas\u2014A Case Study. Practice Periodical on Structural ",
+   "doi_or_url": "https://doi.org/10.1061/(ASCE)1084-0680(2006)11:4(197)",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-D2-01",
+   "item_id": "T08",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "Helbing, D., Johansson, A., & Al-Abideen, H. Z. (2007). Dynamics of crowd disasters: An empirical study. Physical Review E, 75(4), 046109.",
+   "doi_or_url": "https://doi.org/10.1103/PhysRevE.75.046109",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T08-D2-02",
+   "item_id": "T08",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-D2-03",
+   "item_id": "T08",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "Coulton, J. J. (1974). Lifting in Early Greek Architecture. The Journal of Hellenic Studies, 94, 1\u201319.",
+   "doi_or_url": "https://doi.org/10.2307/630416",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T08-P1-01",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "American Association of State Highway and Transportation Officials (AASHTO) (2021). Guide for the Planning, Design, and Operation of Pedestrian Facilities, 2nd ",
+   "doi_or_url": "https://store.transportation.org/",
+   "label": "UNVERIFIABLE",
+   "note": "Fetched page is a landing/partial page; quote not located."
+  },
+  {
+   "source_key": "T08-P1-02",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Seyfried, A., Steffen, B., Klingsch, W., & Boltes, M. (2005). The fundamental diagram of pedestrian movement revisited. Journal of Statistical Mechanics: Theory",
+   "doi_or_url": "https://doi.org/10.1088/1742-5468/2005/10/P10002",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://arxiv.org/pdf/physics/05."
+  },
+  {
+   "source_key": "T08-P1-03",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Tug of War International Federation (TWIF). TWIF Rules for International Competition.",
+   "doi_or_url": "https://tugofwar-twif.org/rules/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-P1-04",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Tug of War International Federation (TWIF). TWIF Rules for International Competition.",
+   "doi_or_url": "https://tugofwar-twif.org/rules/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-P1-05",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Tug of War International Federation (TWIF). TWIF Rules for International Competition.",
+   "doi_or_url": "https://tugofwar-twif.org/rules/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-P1-06",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Helbing, D., Johansson, A., & Al-Abideen, H. Z. (2007). Dynamics of crowd disasters: An empirical study. Physical Review E, 75(4), 046109.",
+   "doi_or_url": "https://doi.org/10.1103/PhysRevE.75.046109",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.619 via openalex-abstract+https://arxiv.org/pdf/physics/07."
+  },
+  {
+   "source_key": "T08-P1-07",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-P1-08",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. 29 CFR 1926.502: Fall protection systems criteria and practices.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T08-P1-09",
+   "item_id": "T08",
+   "brief": "prosecution_brief",
+   "source_index": 9,
+   "citation": "Ingham, A. G., Levinger, G., Graves, J., & Peckham, V. (1974). The Ringelmann effect: Studies of group size and group performance. Journal of Experimental Socia",
+   "doi_or_url": "https://doi.org/10.1016/0022-1031(74)90033-X",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T08-P2-01",
+   "item_id": "T08",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "United Kingdom Parliament (1992). The Workplace (Health, Safety and Welfare) Regulations 1992 (SI 1992/3004).",
+   "doi_or_url": "https://www.legislation.gov.uk/uksi/1992/3004/regulation/10",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T08-P2-02",
+   "item_id": "T08",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "United Kingdom Parliament (1992). The Workplace (Health, Safety and Welfare) Regulations 1992 (SI 1992/3004).",
+   "doi_or_url": "https://www.legislation.gov.uk/uksi/1992/3004/regulation/3",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.867 in fetched text."
+  },
+  {
+   "source_key": "T08-P2-03",
+   "item_id": "T08",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Transportation Research Board (TRB) (2000). Highway Capacity Manual (HCM 2000). Washington, DC: National Research Council. ISBN 0-309-06681-6.",
+   "doi_or_url": "https://trid.trb.org/View/475202",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-01",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282, U.S. Department of Agriculture, Forest S",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-02",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282, U.S. Department of Agriculture, Forest S",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-03",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282, U.S. Department of Agriculture, Forest S",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-04",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "Oberg, E., Jones, F. D., Horton, H. L., Ryffel, H. H., & McCauley, C. J. (2020). Machinery's Handbook (31st ed.). Industrial Press, New York. ISBN 978-083113131",
+   "doi_or_url": "ISBN:978-0831131319",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-05",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Atkinson, R. J. C. (1961). Neolithic Engineering. Antiquity, 35(140), 292-299.",
+   "doi_or_url": "https://doi.org/10.1017/S0003598X0003636X",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T09-D1-06",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Kravitz, D. A., & Martin, B. (1986). Ringelmann rediscovered: The original article. Journal of Personality and Social Psychology, 50(5), 936-941.",
+   "doi_or_url": "https://doi.org/10.1037/0022-3514.50.5.936",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-07",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Gordon, C. C., Blackwell, C. L., Bradtmiller, B., Parham, J. L., Barrientos, P., Paquette, S. P., Corner, B. D., Carson, J. M., Venezia, J. C., Rockwell, B. M.,",
+   "doi_or_url": "https://apps.dtic.mil/sti/citations/ADA611869",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D1-08",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Lozano Rodriguez, J. A., Garcia Sanjuan, L., Jimenez-Espejo, F. J., Alvarez-Valero, A. M., Arrieta, J. M., Fraile-Nuez, E., Garcia-Alix, A., Montero Artus, R., ",
+   "doi_or_url": "https://doi.org/10.1126/sciadv.adp1295",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://www.ncbi.nlm.nih.gov/pmc."
+  },
+  {
+   "source_key": "T09-D1-09",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Harris, B. (2018). Roll me a great stone: A brief historiography of megalithic construction and the genesis of the roller hypothesis. Oxford Journal of Archaeol",
+   "doi_or_url": "https://doi.org/10.1111/ojoa.12142",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://discovery.ucl.ac.uk/id/e."
+  },
+  {
+   "source_key": "T09-D1-10",
+   "item_id": "T09",
+   "brief": "defence_brief",
+   "source_index": 10,
+   "citation": "Potvin, J. R., Ciriello, V. M., Snook, S. H., Maynard, W. S., & Brogmus, G. E. (2021). The Liberty Mutual manual materials handling (LM-MMH) equations. Ergonomi",
+   "doi_or_url": "https://doi.org/10.1080/00140139.2021.1891297",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T09-D2-01",
+   "item_id": "T09",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "International Code Council (2024). 2024 International Building Code (IBC). Washington, DC: International Code Council.",
+   "doi_or_url": "https://codes.iccsafe.org/content/IBC2024P1/chapter-18-soils-and-foundations",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-D2-02",
+   "item_id": "T09",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "Layard, A. H. (1853). Discoveries among the Ruins of Nineveh and Babylon. London: John Murray (Project Gutenberg eBook #39897).",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/39897",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T09-D2-03",
+   "item_id": "T09",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "Layard, A. H. (1853). Discoveries among the Ruins of Nineveh and Babylon. London: John Murray (Project Gutenberg eBook #39897).",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/39897",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.737 in fetched text."
+  },
+  {
+   "source_key": "T09-D2-04",
+   "item_id": "T09",
+   "brief": "defence_rebuttal",
+   "source_index": 4,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P1-01",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P1-02",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Layard, A. H. (1853). Discoveries among the Ruins of Nineveh and Babylon. London: John Murray (Project Gutenberg eBook #39897).",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/39897",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T09-P1-03",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Layard, A. H. (1853). Discoveries among the Ruins of Nineveh and Babylon. London: John Murray (Project Gutenberg eBook #39897).",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/39897",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T09-P1-04",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Urone, P. P., & Hinrichs, R. (2022). College Physics 2e. Houston, TX: OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/college-physics-2e/pages/9-6-simple-machines",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P1-05",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Moebs, W., Ling, S. J., & Sanny, J. (2016). University Physics Volume 1. Houston, TX: OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P1-06",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "NASA (2022). NASA Space Flight Human-System Standard, Volume 2: Human Factors, Habitability, and Environmental Health (NASA-STD-3001, Vol. 2, Rev. C). Washingto",
+   "doi_or_url": "https://www.nasa.gov/reference/nasa-std-3001-volume-2/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P1-07",
+   "item_id": "T09",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Snook, S. H., & Ciriello, V. M. (1991). The design of manual handling tasks: revised tables of maximum acceptable weights and forces. Ergonomics, 34(9), 1197-12",
+   "doi_or_url": "https://doi.org/10.1080/00140139108964855",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.957 via openalex-abstract."
+  },
+  {
+   "source_key": "T09-P2-01",
+   "item_id": "T09",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Forest Products Laboratory (2021). Wood Handbook\u2014Wood as an Engineering Material. General Technical Report FPL-GTR-282. Madison, WI: U.S. Department of Agricult",
+   "doi_or_url": "https://doi.org/10.2737/FPL-GTR-282",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P2-02",
+   "item_id": "T09",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Barrett, R. T. (1990). Fastener Design Manual. NASA Reference Publication 1228 (NTRS Document ID 19900009424). Cleveland, OH: NASA Lewis Research Center.",
+   "doi_or_url": "https://ntrs.nasa.gov/citations/19900009424",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T09-P2-03",
+   "item_id": "T09",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Layard, A. H. (1853). Discoveries among the Ruins of Nineveh and Babylon. London: John Murray (Project Gutenberg eBook #39897).",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/39897",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T10-D1-01",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army and U.S. Marine Corps (1995), Rigging Techniques, Procedures, and Applications, FM 5-125 / MCRP 3-17.7J",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D1-02",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1910.184: Slings \u2014 Natural and synthetic fiber-rope slings",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.184",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.861 in fetched text."
+  },
+  {
+   "source_key": "T10-D1-03",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "International Organization for Standardization (2019), ISO 9554:2019 \u2014 Fibre ropes \u2014 General specifications",
+   "doi_or_url": "https://www.iso.org/standard/72077.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D1-04",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "International Organization for Standardization (2019), ISO 9554:2019 \u2014 Fibre ropes \u2014 General specifications",
+   "doi_or_url": "https://www.iso.org/standard/72077.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D1-05",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "International Organization for Standardization (2019), ISO 2307:2019 \u2014 Fibre ropes \u2014 Determination of certain physical and mechanical properties",
+   "doi_or_url": "https://www.iso.org/standard/71676.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D1-06",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Dana, H. J., and Pearl, W. A. (1922), The Use of Ropes and Tackle, Engineering Bulletin No. 8, Engineering Experiment Station, State College of Washington",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/67451",
+   "label": "CORRECTED",
+   "note": "Quote matches Dana & Pearl (1922) at https://www.gutenberg.org/ebooks/56585 (6-gram match 1.0); cited URL #67451 is a different book."
+  },
+  {
+   "source_key": "T10-D1-07",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Stang, A. H., and Strickenberg, L. R. (1921), Results of Some Tests of Manila Rope, Technologic Papers of the Bureau of Standards, No. 198, U.S. National Bureau",
+   "doi_or_url": "https://nvlpubs.nist.gov/nistpubs/nbstechnologicpapers/nbstp198.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D1-08",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Pieranski, P., Kasas, S., Dietler, G., Dubochet, J., and Stasiak, A. (2001), Localization of breakage points in knotted strings, New Journal of Physics, 3, 10.1",
+   "doi_or_url": "https://doi.org/10.1088/1367-2630/3/1/310",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T10-D1-09",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Davies, P., Francois, M., Lacotte, N., Vu, T. D., and Durville, D. (2015), An empirical model to predict the lifetime of braided HMPE handling ropes under cycli",
+   "doi_or_url": "https://doi.org/10.1016/j.oceaneng.2015.01.003",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via https://archimer.ifremer.fr/doc/00251/36215/34775.."
+  },
+  {
+   "source_key": "T10-D1-10",
+   "item_id": "T10",
+   "brief": "defence_brief",
+   "source_index": 10,
+   "citation": "Simon, J., Dekys, V., and Palcek, P. (2020), Revision of Commonly Used Loop Knots Efficiencies, Acta Physica Polonica A, 138(3), 404\u2013420",
+   "doi_or_url": "https://doi.org/10.12693/APhysPolA.138.404",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T10-D2-01",
+   "item_id": "T10",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Occupational Safety and Health Administration (OSHA), 29 CFR 1910.184: Slings \u2014 Safe operating practices",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-N/section-1910.184",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T10-D2-02",
+   "item_id": "T10",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army and U.S. Marine Corps (1995), Rigging Techniques, Procedures, and Applications, FM 5-125 / MCRP 3-17.7J",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D2-03",
+   "item_id": "T10",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "U.S. Department of the Army and U.S. Marine Corps (1995), Rigging Techniques, Procedures, and Applications, FM 5-125 / MCRP 3-17.7J",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-D2-04",
+   "item_id": "T10",
+   "brief": "defence_rebuttal",
+   "source_index": 4,
+   "citation": "International Marine Contractors Association (IMCA), Guidance on the Manufacture and Safe Use of Cable-Laid Slings and Grommets (IMCA M 179 / LR 008)",
+   "doi_or_url": "https://www.imca-int.com/code-of-practice-on-the-manufacture-and-safe-use-of-cable-laid-slings-and-grommets/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P1-01",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Dana, H. J., & Pearl, W. A. (1921). The Use of Ropes and Tackle. Engineering Bulletin No. 8, Engineering Experiment Station, State College of Washington.",
+   "doi_or_url": "https://www.gutenberg.org/ebooks/56585",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T10-P1-02",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995/2001). Rigging Techniques, Procedures, and Applications (FM 5-125 / MCRP 3-17.7J).",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P1-03",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR 1926.251: Rigging equipment for material handling.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.251",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.861 in fetched text."
+  },
+  {
+   "source_key": "T10-P1-04",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Pieranski, P., Kasas, S., Dietler, G., Dubochet, J., & Stasiak, A. (2001). Localization of breakage points in knotted strings. New Journal of Physics, 3, 10.1\u20131",
+   "doi_or_url": "https://doi.org/10.1088/1367-2630/3/1/310",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T10-P1-05",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Samson Rope Technologies (reproduced by Lift-It Manufacturing). Samson Rope Information Sheet.",
+   "doi_or_url": "https://www.lift-it.com/samson-rope-information-sheet",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P1-06",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "International Marine Contractors Association (IMCA). Code of Practice on the Manufacture and Safe Use of Cable-Laid Slings and Grommets (IMCA M 179 / LR 008).",
+   "doi_or_url": "https://www.imca-int.com/code-of-practice-on-the-manufacture-and-safe-use-of-cable-laid-slings-and-grommets/",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P1-07",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Moore, J., et al. Mechanics Map: Digital Textbook for Engineering Mechanics. Section 7.8: Belt Friction. LibreTexts Engineering.",
+   "doi_or_url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore)/07%3A_Friction_and_Friction_Applications/7.08%3A_Belt_Friction",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P1-08",
+   "item_id": "T10",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "The Engineering ToolBox. Friction - Friction Coefficients and Calculator.",
+   "doi_or_url": "https://www.engineeringtoolbox.com/friction-coefficients-d_683.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P2-01",
+   "item_id": "T10",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "International Organization for Standardization (2019), ISO 2307:2019 \u2014 Fibre ropes \u2014 Determination of certain physical and mechanical properties",
+   "doi_or_url": "https://www.iso.org/standard/71676.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P2-02",
+   "item_id": "T10",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "International Organization for Standardization (2019), ISO 2307:2019 \u2014 Fibre ropes \u2014 Determination of certain physical and mechanical properties",
+   "doi_or_url": "https://www.iso.org/standard/71676.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T10-P2-03",
+   "item_id": "T10",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Stang, A. H., & Strickenberg, L. R. (1921), Results of Some Tests of Manila Rope, Technologic Papers of the Bureau of Standards, No. 198, U.S. National Bureau o",
+   "doi_or_url": "https://nvlpubs.nist.gov/nistpubs/nbstechnologicpapers/nbstp198.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-D1-01",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Yi, W., & Chan, A. P. C. (2017). Effects of Heat Stress on Construction Labor Productivity in Hong Kong: A Case Study of Rebar Workers. International Journal of",
+   "doi_or_url": "https://doi.org/10.3390/ijerph14091055",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T11-D1-02",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Yi, W., & Chan, A. P. C. (2017). Effects of Heat Stress on Construction Labor Productivity in Hong Kong: A Case Study of Rebar Workers. International Journal of",
+   "doi_or_url": "https://doi.org/10.3390/ijerph14091055",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T11-D1-03",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Olomolaiye, P. O., Wahab, K. A., & Price, A. D. F. (1987). Problems influencing craftsmen's productivity in Nigeria. Building and Environment, 22(4), 317\u2013323.",
+   "doi_or_url": "https://doi.org/10.1016/0360-1323(87)90024-2",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-D1-04",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "Alinaitwe, H. M. (2008). Improvement of Labour Performance and Productivity in Uganda's Building Industry (Doctoral dissertation, Lund University, Sweden; synth",
+   "doi_or_url": "https://lup.lub.lu.se/search/publication/606994",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-D1-05",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Gong, J., Borcherding, J. D., & Caldas, C. H. (2010). Assessment of Direct Work Utilization at the Workface in the U.S. Construction Industry (1972\u20132008). In Co",
+   "doi_or_url": "https://doi.org/10.1061/41109(373)96",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T11-D1-06",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Jacklitsch, B., Williams, W. J., Musolin, K., Coca, A., Kim, J.-H., & Turner, N. (2016). NIOSH Criteria for a Recommended Standard: Occupational Exposure to Hea",
+   "doi_or_url": "https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-D1-07",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Kjellstrom, T., Holm\u00e9r, I., & Lemke, B. (2009). Workplace heat stress, health and productivity \u2013 an increasing challenge for low and middle-income countries dur",
+   "doi_or_url": "https://doi.org/10.3402/gha.v2i0.2047",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T11-D1-08",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Ioannou, L. G., Tsoutsoubi, L., Samoutis, G., Bogataj, L. K., Kenny, G. P., Nybo, L., Kjellstrom, T., & Flouris, A. D. (2017). Time-motion analysis as a novel a",
+   "doi_or_url": "https://doi.org/10.1080/23328940.2017.1338210",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T11-D1-09",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Flouris, A. D., Dinas, P. C., Ioannou, L. G., Nybo, L., Havenith, G., Kenny, G. P., & Kjellstrom, T. (2018). Workers' health and productivity under occupational",
+   "doi_or_url": "https://doi.org/10.1016/S2542-5196(18)30237-7",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+http://hdl.handle.net/11615/7163."
+  },
+  {
+   "source_key": "T11-D1-10",
+   "item_id": "T11",
+   "brief": "defence_brief",
+   "source_index": 10,
+   "citation": "Wu, H.-C., & Wang, M.-J. J. (2002). Relationship between maximum acceptable work time and physical workload. Ergonomics, 45(4), 280\u2013289.",
+   "doi_or_url": "https://doi.org/10.1080/00140130210123499",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.778 via openalex-abstract."
+  },
+  {
+   "source_key": "T11-D2-01",
+   "item_id": "T11",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "Neve, H. H., Wandahl, S., Lindhard, S., Teizer, J., & Lerche, J. (2020). Determining the Relationship between Direct Work and Construction Labor Productivity in",
+   "doi_or_url": "https://doi.org/10.1061/(ASCE)CO.1943-7862.0001887",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T11-D2-02",
+   "item_id": "T11",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "Foster, J., Smallcombe, J. W., Hodder, S., Jay, O., Flouris, A. D., Nybo, L., & Havenith, G. (2021). An advanced empirical model for quantifying the impact of h",
+   "doi_or_url": "https://doi.org/10.1007/s00484-021-02105-0",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T11-D2-03",
+   "item_id": "T11",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "Waters, T. R., Putz-Anderson, V., Garg, A., & Fine, L. J. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. Ergonomics, 36(7",
+   "doi_or_url": "https://doi.org/10.1080/00140139308967940",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P1-01",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Yi, W., & Chan, A. P. C. (2017). Effects of Heat Stress on Construction Labor Productivity in Hong Kong: A Case Study of Rebar Workers. International Journal of",
+   "doi_or_url": "https://doi.org/10.3390/ijerph14091055",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T11-P1-02",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Yi, W., & Chan, A. P. C. (2017). Effects of Heat Stress on Construction Labor Productivity in Hong Kong: A Case Study of Rebar Workers. International Journal of",
+   "doi_or_url": "https://doi.org/10.3390/ijerph14091055",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T11-P1-03",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Yi, W., & Chan, A. P. C. (2017). Effects of Heat Stress on Construction Labor Productivity in Hong Kong: A Case Study of Rebar Workers. International Journal of",
+   "doi_or_url": "https://doi.org/10.3390/ijerph14091055",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T11-P1-04",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Gouett, M. C., Haas, C. T., Goodrum, P. M., & Caldas, C. H. (2011). Activity Analysis for Direct-Work Rate Improvement in Construction. Journal of Construction ",
+   "doi_or_url": "https://doi.org/10.1061/(ASCE)CO.1943-7862.0000375",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T11-P1-05",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Gong, J., Borcherding, J. D., & Caldas, C. H. (2011). Effectiveness of craft time utilization in construction projects. Construction Management and Economics, 2",
+   "doi_or_url": "https://doi.org/10.1080/01446193.2011.595013",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P1-06",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Thomas, H. R. (1991). Labor Productivity and Work Sampling: The Bottom Line. Journal of Construction Engineering and Management, 117(3), 423\u2013444.",
+   "doi_or_url": "https://doi.org/10.1061/(ASCE)0733-9364(1991)117:3(423)",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P1-07",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Jacklitsch, B., Williams, W. J., Musolin, K., Coca, A., Kim, J.-H., & Turner, N. (2016). NIOSH Criteria for a Recommended Standard: Occupational Exposure to Hea",
+   "doi_or_url": "https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P1-08",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "Kjellstrom, T., Holm\u00e9r, I., & Lemke, B. (2009). Workplace heat stress, health and productivity \u2013 an increasing challenge for low and middle-income countries dur",
+   "doi_or_url": "https://doi.org/10.3402/gha.v2i0.2047",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T11-P1-09",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 9,
+   "citation": "Waters, T. R., Putz-Anderson, V., Garg, A., & Fine, L. J. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. Ergonomics, 36(7",
+   "doi_or_url": "https://doi.org/10.1080/00140139308967940",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P1-10",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 10,
+   "citation": "Wu, H.-C., & Wang, M.-J. J. (2002). Relationship between maximum acceptable work time and physical workload. Ergonomics, 45(4), 280\u2013289.",
+   "doi_or_url": "https://doi.org/10.1080/00140130210123499",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P1-11",
+   "item_id": "T11",
+   "brief": "prosecution_brief",
+   "source_index": 11,
+   "citation": "Wu, H.-C., & Wang, M.-J. J. (2002). Relationship between maximum acceptable work time and physical workload. Ergonomics, 45(4), 280\u2013289.",
+   "doi_or_url": "https://doi.org/10.1080/00140130210123499",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T11-P2-01",
+   "item_id": "T11",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Alinaitwe, H. M., Mwakali, J. A., & Hansson, B. (2007). Factors Affecting the Productivity of Building Craftsmen \u2013 Studies of Uganda. Journal of Civil Engineeri",
+   "doi_or_url": "https://doi.org/10.3846/13923730.2007.9636434",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T11-P2-02",
+   "item_id": "T11",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Olomolaiye, P. O., Wahab, K. A., & Price, A. D. F. (1987). Problems influencing craftsmen's productivity in Nigeria. Building and Environment, 22(4), 317\u2013323.",
+   "doi_or_url": "https://doi.org/10.1016/0360-1323(87)90024-2",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P2-03",
+   "item_id": "T11",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Jacklitsch, B., Williams, W. J., Musolin, K., Coca, A., Kim, J.-H., & Turner, N. (2016). NIOSH Criteria for a Recommended Standard: Occupational Exposure to Hea",
+   "doi_or_url": "https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T11-P2-04",
+   "item_id": "T11",
+   "brief": "prosecution_rebuttal",
+   "source_index": 4,
+   "citation": "Ioannou, L. G., Tsoutsoubi, L., Samoutis, G., Bogataj, L. K., Kenny, G. P., Nybo, L., Kjellstrom, T., & Flouris, A. D. (2017). Time-motion analysis as a novel a",
+   "doi_or_url": "https://doi.org/10.1080/23328940.2017.1338210",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T12-D1-01",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Gourdon, Y., Enmarch, R., Lavigne, O., Fage, J., Farout, D., Michel, S., Cr\u00e9py, M., Sagory, T., & Touchard, B. (2020). Hatnoub (2019). Bulletin arch\u00e9ologique de",
+   "doi_or_url": "https://doi.org/10.4000/baefe.1028",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-02",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "International Code Council (2021). 2021 International Building Code (IBC). Chapter 18: Soils and Foundations.",
+   "doi_or_url": "https://codes.iccsafe.org/content/IBC2021P2/chapter-18-soils-and-foundations",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-03",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Fall, A., Weber, B., Pakpour, M., Lenoir, N., Shahidzadeh, N., Fiscina, J., Wagner, C., & Bonn, D. (2014). Sliding Friction on Wet and Dry Sand. Physical Review",
+   "doi_or_url": "https://doi.org/10.1103/PhysRevLett.112.175502",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-04",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "Lubarda, V. A. (2014). The mechanics of belt friction revisited. International Journal of Mechanical Engineering Education, 42(2), 97\u2013112.",
+   "doi_or_url": "https://doi.org/10.7227/IJMEE.0002",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-05",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "U.S. Department of the Army (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/Publications/MCRP%203-17.7J%20%20FM%205-125.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-06",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "International Organization for Standardization (2016). ISO 14122-1:2016 \u2014 Safety of machinery \u2014 Permanent means of access to machinery \u2014 Part 1: Choice of fixed",
+   "doi_or_url": "https://www.iso.org/standard/61279.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-07",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Hanson, J. P., Redfern, M. S., & Mazumdar, M. (1999). Predicting slips and falls considering required and available friction. Ergonomics, 42(12), 1619\u20131633.",
+   "doi_or_url": "https://doi.org/10.1080/001401399184712",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T12-D1-08",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 8,
+   "citation": "Kroemer, K. H. E. (1974). Horizontal push and pull forces: exertable when standing in working positions on various surfaces. Applied Ergonomics, 5(2), 94\u2013102.",
+   "doi_or_url": "https://doi.org/10.1016/0003-6870(74)90085-4",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D1-09",
+   "item_id": "T12",
+   "brief": "defence_brief",
+   "source_index": 9,
+   "citation": "Kaufman, W. W., & Ault, J. C. (1977). Design of Surface Mine Haulage Roads\u2014A Manual. U.S. Bureau of Mines Information Circular 8758.",
+   "doi_or_url": "https://stacks.cdc.gov/view/cdc/8915",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D2-01",
+   "item_id": "T12",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "Minetti, A. E., Moia, C., Roi, G. S., Susta, D., & Ferretti, G. (2002). Energy cost of walking and running at extreme uphill and downhill slopes. Journal of App",
+   "doi_or_url": "https://doi.org/10.1152/japplphysiol.01177.2001",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.905 via openalex-abstract+https://archive-ouverte.unige.ch."
+  },
+  {
+   "source_key": "T12-D2-02",
+   "item_id": "T12",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "U.S. Army Corps of Engineers (2003). Slope Stability (Engineer Manual EM 1110-2-1902). Washington, DC: USACE.",
+   "doi_or_url": "https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-1902.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-D2-03",
+   "item_id": "T12",
+   "brief": "defence_rebuttal",
+   "source_index": 3,
+   "citation": "Juvinall, R. C., & Marshek, K. M. (2020). Fundamentals of Machine Component Design (7th ed.; also 5th ed. ISBN 978-0-471-66177-1). Hoboken, NJ: John Wiley & Son",
+   "doi_or_url": "https://www.wiley.com/en-us/Fundamentals+of+Machine+Component+Design%2C+7th+Edition-p-9781119475682",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-P1-01",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "Gourdon, Y., Enmarch, R., Lavigne, O., Fage, J., Farout, D., Michel, S., Cr\u00e9py, M., Sagory, T., & Touchard, B. (2020). Hatnoub (2019) [notice arch\u00e9ologique]. Bu",
+   "doi_or_url": "https://doi.org/10.4000/baefe.1028",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-P1-02",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "Cooke, P. (1979). Statistical inference for bounds of random variables. Biometrika, 66(2), 367\u2013374.",
+   "doi_or_url": "https://doi.org/10.1093/biomet/66.2.367",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T12-P1-03",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Goodman, L. A. (1954). Some Practical Techniques in Serial Number Analysis. Journal of the American Statistical Association, 49(265), 97\u2013112.",
+   "doi_or_url": "https://doi.org/10.1080/01621459.1954.10501218",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T12-P1-04",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "Ling, S. J., Sanny, J., & Moebs, W. (2016). University Physics: Volume 1. Houston, TX: OpenStax.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+   "label": "VERIFIED",
+   "note": "Manual: passage located in fetched text (OCR/ellipsis variation)."
+  },
+  {
+   "source_key": "T12-P1-05",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "Singh, H. (2022). Planar Equilibria of an Elastic Rod Wrapped Around a Circular Capstan. Journal of Elasticity, 151, 321\u2013346.",
+   "doi_or_url": "https://doi.org/10.1007/s10659-022-09939-8",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.677 via openalex-abstract+https://pmc.ncbi.nlm.nih.gov/art."
+  },
+  {
+   "source_key": "T12-P1-06",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Baker, D. W., & Haynes, W. Engineering Statics: Open and Interactive.",
+   "doi_or_url": "https://engineeringstatics.org/slipping-vs-tipping.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-P1-07",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Occupational Safety and Health Administration (OSHA), U.S. Department of Labor. 29 CFR \u00a7 1910.25 \u2014 Stairways.",
+   "doi_or_url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.25",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.773 in fetched text."
+  },
+  {
+   "source_key": "T12-P1-08",
+   "item_id": "T12",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "U.S. Army Corps of Engineers (2003). Slope Stability (Engineer Manual EM 1110-2-1902). Washington, DC: USACE.",
+   "doi_or_url": "https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-1902.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-P2-01",
+   "item_id": "T12",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "Fall, A., Weber, B., Pakpour, M., Lenoir, N., Shahidzadeh, N., Fiscina, J., Wagner, C., & Bonn, D. (2014). Sliding Friction on Wet and Dry Sand. Physical Review",
+   "doi_or_url": "https://doi.org/10.1103/PhysRevLett.112.175502",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-P2-02",
+   "item_id": "T12",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "International Organization for Standardization (2016). ISO 14122-1:2016 \u2014 Safety of machinery \u2014 Permanent means of access to machinery \u2014 Part 1: Choice of fixed",
+   "doi_or_url": "https://www.iso.org/standard/61279.html",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T12-P2-03",
+   "item_id": "T12",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Kaufman, W. W., & Ault, J. C. (1977). Design of Surface Mine Haulage Roads\u2014A Manual. U.S. Bureau of Mines Information Circular 8758.",
+   "doi_or_url": "https://stacks.cdc.gov/view/cdc/8915",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-D1-01",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 1,
+   "citation": "Waters, T. R., Putz-Anderson, V., Garg, A., & Fine, L. J. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. Ergonomics, 36(7",
+   "doi_or_url": "https://doi.org/10.1080/00140139308967940",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-D1-02",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 2,
+   "citation": "Occupational Safety and Health Administration (OSHA). 29 CFR \u00a7 1926.251 - Rigging equipment for material handling.",
+   "doi_or_url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-H/section-1926.251",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-D1-03",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 3,
+   "citation": "Mine Safety and Health Administration (MSHA). 30 CFR \u00a7 56.3130 - Wall, bank, and slope stability.",
+   "doi_or_url": "https://www.ecfr.gov/current/title-30/chapter-I/subchapter-K/part-56/subpart-B/section-56.3130",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-D1-04",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 4,
+   "citation": "Mine Safety and Health Administration (MSHA). 30 CFR \u00a7 56.3131 - Pit or quarry wall perimeter.",
+   "doi_or_url": "https://www.ecfr.gov/current/title-30/chapter-I/subchapter-K/part-56/subpart-B/section-56.3131",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-D1-05",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 5,
+   "citation": "Moebs, W., Ling, S. J., & Sanny, J. (2016). University Physics Volume 1. OpenStax, Rice University.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-D1-06",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 6,
+   "citation": "Miao, W., & Zhao, X. (2024). Traffic Congestion Scheduling for Underground Mine Ramps Based on an Improved Genetic Scheduling Algorithm. Applied Sciences, 14(21",
+   "doi_or_url": "https://doi.org/10.3390/app14219862",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-D1-07",
+   "item_id": "T13",
+   "brief": "defence_brief",
+   "source_index": 7,
+   "citation": "Miao, W., & Zhao, X. (2024). Traffic Congestion Scheduling for Underground Mine Ramps Based on an Improved Genetic Scheduling Algorithm. Applied Sciences, 14(21",
+   "doi_or_url": "https://doi.org/10.3390/app14219862",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-D2-01",
+   "item_id": "T13",
+   "brief": "defence_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995). FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications. Washington, D.C.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-D2-02",
+   "item_id": "T13",
+   "brief": "defence_rebuttal",
+   "source_index": 2,
+   "citation": "Brioso, X., & Calderon-Hernandez, C. (2023). Framework for Integrating Productive, Contributory, and Noncontributory Work with Safe and Unsafe Acts and Conditio",
+   "doi_or_url": "https://doi.org/10.3390/ijerph20043412",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-P1-01",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995), FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications, Washington, D.C.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J.%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P1-02",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 2,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995), FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications, Washington, D.C.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J.%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P1-03",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 3,
+   "citation": "Burt, C. N., & Caccetta, L. (2007), Match factor for heterogeneous truck and loader fleets, International Journal of Mining, Reclamation and Environment, 21(4),",
+   "doi_or_url": "https://doi.org/10.1080/17480930701388606",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.968 via openalex-abstract."
+  },
+  {
+   "source_key": "T13-P1-04",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 4,
+   "citation": "U.S. Government Accountability Office (2015), GAO Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G), Washington, D.C.",
+   "doi_or_url": "https://www.gao.gov/products/gao-16-89g",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P1-05",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 5,
+   "citation": "U.S. Government Accountability Office (2015), GAO Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G), Washington, D.C.",
+   "doi_or_url": "https://www.gao.gov/products/gao-16-89g",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P1-06",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 6,
+   "citation": "Bourgeois, J., Warren, S., & Armstrong, J. (2023), Utilization of Statistical Analysis to Identify Influential Slope Parameters Associated with Rockfall at Open",
+   "doi_or_url": "https://doi.org/10.1007/s42461-023-00776-4",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via https://www.ncbi.nlm.nih.gov/pmc/articles/11261587."
+  },
+  {
+   "source_key": "T13-P1-07",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 7,
+   "citation": "Moebs, W., Ling, S. J., & Sanny, J. (2016), University Physics Volume 1, OpenStax, Rice University, Houston, TX.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 1.0 in fetched text."
+  },
+  {
+   "source_key": "T13-P1-08",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 8,
+   "citation": "Moebs, W., Ling, S. J., & Sanny, J. (2016), University Physics Volume 1, OpenStax, Rice University, Houston, TX.",
+   "doi_or_url": "https://openstax.org/books/university-physics-volume-1/pages/7-4-power",
+   "label": "VERIFIED",
+   "note": "Mechanical: 6-gram match 0.895 in fetched text."
+  },
+  {
+   "source_key": "T13-P1-09",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 9,
+   "citation": "Wilkie, D. R. (1960), Man as a Source of Mechanical Power, Ergonomics, 3(1), 1-8.",
+   "doi_or_url": "https://doi.org/10.1080/00140136008930462",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 0.88 via openalex-abstract."
+  },
+  {
+   "source_key": "T13-P1-10",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 10,
+   "citation": "Snook, S. H., & Ciriello, V. M. (1991), The design of manual handling tasks: revised tables of maximum acceptable weights and forces, Ergonomics, 34(9), 1197-12",
+   "doi_or_url": "https://doi.org/10.1080/00140139108964855",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T13-P1-11",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 11,
+   "citation": "Khanna, S. K., Justo, C. E. G., & Veeraragavan, A., Highway Engineering, LibreTexts Civil Engineering.",
+   "doi_or_url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Highway_Engineering_(Khanna_et_al.)/07%3A_Sight_Distance/7.01%3A_Sight_Distance",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P1-12",
+   "item_id": "T13",
+   "brief": "prosecution_brief",
+   "source_index": 12,
+   "citation": "Little, J. D. C. (1961), A Proof for the Queuing Formula: L = \u03bbW, Operations Research, 9(3), 383-387.",
+   "doi_or_url": "https://doi.org/10.1287/opre.9.3.383",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  },
+  {
+   "source_key": "T13-P2-01",
+   "item_id": "T13",
+   "brief": "prosecution_rebuttal",
+   "source_index": 1,
+   "citation": "U.S. Department of the Army & U.S. Marine Corps (1995), FM 5-125 / MCRP 3-17.7J: Rigging Techniques, Procedures, and Applications, Washington, D.C.",
+   "doi_or_url": "https://www.marines.mil/Portals/1/MCRP%203-17.7J.%20With%20Ch.%201%20z.pdf",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P2-02",
+   "item_id": "T13",
+   "brief": "prosecution_rebuttal",
+   "source_index": 2,
+   "citation": "Waters, T. R., Putz-Anderson, V., & Garg, A. (1994), Applications Manual for the Revised NIOSH Lifting Equation, DHHS (NIOSH) Publication No. 94-110, U.S. Depar",
+   "doi_or_url": "https://stacks.cdc.gov/view/cdc/110725",
+   "label": "UNVERIFIABLE",
+   "note": "Not reachable (paywall, bot check, landing page, lending-only) or quote not located in partial text."
+  },
+  {
+   "source_key": "T13-P2-03",
+   "item_id": "T13",
+   "brief": "prosecution_rebuttal",
+   "source_index": 3,
+   "citation": "Ammar, M. A. (2013), LOB and CPM Integrated Method for Scheduling Repetitive Projects, Journal of Construction Engineering and Management, 139(1), 44-50.",
+   "doi_or_url": "https://doi.org/10.1061/(ASCE)CO.1943-7862.0000569",
+   "label": "VERIFIED",
+   "note": "Mechanical pass 2: match 1.0 via openalex-abstract."
+  }
+ ]
+}

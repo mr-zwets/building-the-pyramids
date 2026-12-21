@@ -153,6 +153,20 @@ path; (f) +0.55 effective quarry-face length per additional quarry bench; (g) a 
 0.18 used to scale haul pace; (h) 25 m safety gap between consecutive hauling teams on a ramp;
 (i) 120 s extra dwell per load in internal tunnels.
 
+### Errata to §5 (Claude, after rounds 1–2, before verification and judging)
+
+Item blocks were checked against the code after both advocates on T09 reported a sign error.
+Judges must receive these errata with the item block; the advocates did not have them.
+
+- **T09 pace (description error, not a code error).** §5 said "advance ≈ 35 m per day × (1 + 10 ×
+  grade)". The code is `days_per_block = max(2, distance / 35 m) × (1 + 10 × grade)`, i.e. the
+  advance rate is `35 m/day ÷ (1 + 10 × grade)`: uphill moves are *slower*. Arguments in the T09
+  briefs that rest on a sign inversion address the description, not the checker. Arguments that
+  35 m/day itself is too fast for 200–400 t stones are unaffected.
+- **T05 omission.** The roller contact length per roller is `max(0.50 m, 0.70 × block plan size)`;
+  §5 did not state it. All other T05 inputs were stated correctly.
+- All other item blocks (T01–T04, T06–T08, T10–T13) match the code at `3303198`.
+
 ## 6. Decisions
 
 (Filled per item after judgement, before any effect is computed.)
