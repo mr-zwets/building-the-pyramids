@@ -430,7 +430,7 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 1.833,
+    "elapsed_s": 1.863,
     "pass_count": 1275,
     "pass_fraction": 0.637,
     "min_years_passing": 12.24,

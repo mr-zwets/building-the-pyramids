@@ -49,15 +49,15 @@ lifting_phases:
     retaining_wall_type: "internal_masonry"
     runaway_arrest: "bollard_chock_stations"
 megalith_plan:
-  delivery_mechanism: "straight_ramp"
-  handover_elevation_m: 43.0
+  delivery_mechanism: "counterweight"
+  handover_elevation_m: 0.0
   final_lift_mechanism: "counterweight"
-  grade_tan_theta: 0.49
+  grade_tan_theta: 0.56
   corridor_width_m: 5.2
   has_90deg_turns: false
   rope_redirection: "rotating_sheave"
-  rope_count: 24
-  rope_diameter_m: 0.075
+  rope_count: 27
+  rope_diameter_m: 0.085
   runaway_arrest: "ratchet_timber_posts"
   bridging_over_grand_gallery: true
 surveying_and_finishing:

@@ -1,20 +1,13 @@
-"""Five clean, peer-reviewed v2.1 counterfactual & Monte Carlo experiments (<3 s total).
+"""Seven clean, peer-reviewed Simulator v2.5 counterfactual & Monte Carlo experiments (<5 s total).
 
-Every artifact caught in the 3-agent adversarial peer review has been removed:
-1. Menkaure granite counterfactual: uses real ~3,500 blocks (~10,500 m3), course-span deadline
-   (Courses 1-22), explicit dressed_face_fraction & saw_fraction (dolerite pounding + anathyrosis),
-   450 vs 900 specialist sensitivity, and reports exact PASS/HARD_FAIL verdicts transparently.
-2. Uncapped Rankine retaining-wall sweep (H=20..100 m): zero artificial width caps; shows true
-   cubic wall-masonry explosion (V ~ H^3/grade) + 750 m South plateau run overflow + physical
-   mudbrick crushing above ~28-35 m.
-3. Bent Pyramid geometric & mean-load summary: exact frustum volume, remaining upper masonry above
-   z=47.04 m (-32.5%), and mean foundation stress (W/A) vs Red Pyramid (no bogus 1D rho*g*H claim).
-4. Corrected Andean vs Baalbek human-hauling phase diagram: decouples megalith grade from bulk
-   podium, includes level/downhill grades (-1% to +8.5%), widths 12-50 m, 48x90 mm ropes, and
-   scaled wood rollers alongside Adam (1977) horizontal compound capstans.
-5. 200-draw Monte Carlo across all 34 varying T3 primitives + monolith mass [45-72 t]: runs BOTH
-   as-submitted plans AND rope-equalized controls (respecting 5.2 m Grand Gallery sheave packing)
-   to separate rope-sizing margins from intrinsic physical constraints.
+1. Menkaure granite counterfactual (~3,500 blocks, Courses 1-22, 95% dolerite + 5% selective sawing).
+2. Uncapped Rankine retaining-wall cubic volume explosion (H=20..100 m) + mudbrick crushing (~28-30 m).
+3. Bent vs Red Pyramid geometric & mean-load summary (frustum volume & W/A).
+4. Cross-site megalith phase diagram (120 t -> 131 t -> 200 t -> 400 t -> 800 t) on tafla vs rollers.
+5. 200-draw T3 + mass Monte Carlo (as-submitted vs 27x85 mm real 2.09 m Grand Gallery rope control).
+6. Viable Architecture Family Census across all 11 Khufu construction families + historical tie-breakers.
+7. Disputed-Assumptions Global Sensitivity Matrix (Nile height/seasonality, epoch/climate, quarry
+   benches, labor regime, shifts, working days, workforce cap, draft animals).
 """
 
 from __future__ import annotations
@@ -31,6 +24,7 @@ from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_ro
 from pyramids.core.schemas import (
     BoundedValue,
     ConstructionPlan,
+    DraftAnimalConfig,
     EdgeType,
     MegalithPlan,
     PrimitiveSet,
@@ -360,7 +354,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
             load_plan(root / "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml"),
         ),
         (
-            "agent3-strict-w1a-v6-as-submitted",
+            "agent3-strict-w1a-v7-as-submitted",
             load_plan(root / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml"),
         ),
     ]
@@ -419,22 +413,175 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
     return summary
 
 
+def exp6_viable_family_census() -> list[dict[str, Any]]:
+    """Evaluate all 11 distinct Khufu construction families under Simulator v2.5 (coupled + Micro-DES + 100 shocks)
+    with explicit historical concordance & surviving-family classification.
+    """
+    root = repo_root()
+    khufu = load_site("giza-khufu", root)
+    prims = load_primitives(root)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+
+    families: list[tuple[str, str, str]] = [
+        ("F01_full_straight_ramp", "plans/baselines/01-straight-ramp-full.yaml", "Bronze-Age (ATTESTED)"),
+        (
+            "F02_lower_ramp_plus_spiral_hatnub_levers",
+            "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+            "Bronze-Age 0-Slack (ATTESTED)",
+        ),
+        ("F03_hatnub_steep_plus_cw", "plans/baselines/03b-hatnub-plus-counterweight.yaml", "Bronze-Age"),
+        (
+            "F04_houdin_internal_spiral_plus_gg_cw",
+            "plans/baselines/04b-houdin-steelman-2shift.yaml",
+            "Bronze-Age (NOVEL_COMPATIBLE)",
+        ),
+        ("F05_pure_flank_counterweight", "plans/baselines/05b-scheuring-steelman-4track.yaml", "Bronze-Age"),
+        (
+            "F06_rosell_roig_4ch_ier_plus_gg_cw",
+            "plans/baselines/06b-rosell-roig-steelman.yaml",
+            "Bronze-Age (NOVEL_COMPATIBLE)",
+        ),
+        ("F07_herodotus_levers_only", "plans/baselines/07-herodotus-levers-only.yaml", "Bronze-Age"),
+        ("F08_water_lock_elevator", "plans/baselines/08-water-lock-elevator.yaml", "Fringe Hydraulic"),
+        (
+            "F09_lower_ramp_plus_living_funicular_hybrid",
+            "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+            "Bronze-Age AI-Discovered (NOVEL_COMPATIBLE)",
+        ),
+        ("F10_green_sahara_elephants", "plans/baselines/09-green-sahara-elephants.yaml", "Out-of-Epoch (W2)"),
+        (
+            "F11_ancient_high_tech_gantry",
+            "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml",
+            "Out-of-Tech (W3)",
+        ),
+        (
+            "F12_cast_geopolymer_core",
+            "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+            "Alternative Stone (W4)",
+        ),
+    ]
+
+    rows: list[dict[str, Any]] = []
+    for fam_id, rel_path, era_tag in families:
+        plan = load_plan(root / rel_path)
+        rep = evaluate_plan(khufu, prims, plan, cfg)
+        fails = [k for k, v in rep.gates.items() if v.status.value == "HARD_FAIL"]
+        st = rep.stochastic_summary
+        rows.append(
+            {
+                "family_id": fam_id,
+                "plan_id": plan.plan_id,
+                "era_class": era_tag,
+                "verdict": rep.overall_physics_verdict,
+                "concordance": rep.concordance.category.value,
+                "base_years": round(rep.estimated_years_total, 2),
+                "p50_years": round(st.p50_years, 2) if st else round(rep.estimated_years_total, 2),
+                "p90_years": round(st.p90_years, 2) if st else round(rep.estimated_years_total, 2),
+                "on_time_pct": round(100.0 * st.on_time_probability, 1) if st else 0.0,
+                "temp_fill_m3": round(rep.total_temp_fill_m3, 0),
+                "peak_workers": rep.engine2_report.peak_total_headcount_required if rep.engine2_report else 0,
+                "failing_gates": fails,
+            }
+        )
+    return rows
+
+
+def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
+    """One-at-a-time disputed-assumption sensitivity sweep across the 3 top surviving Khufu families:
+    quantifies exactly which disputed variables move completion time or flip PASS/HARD_FAIL.
+    """
+    root = repo_root()
+    khufu = load_site("giza-khufu", root)
+    prims = load_primitives(root)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=100, seed=42)
+
+    targets = {
+        "strict_w1a_v7": load_plan(root / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml"),
+        "houdin_04b": load_plan(root / "plans/baselines/04b-houdin-steelman-2shift.yaml"),
+        "blind_funicular_v6": load_plan(
+            root / "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml"
+        ),
+    }
+
+    sweeps: list[tuple[str, dict[str, Any]]] = [
+        ("baseline", {}),
+        ("nile_year_round_canal", {"nile_access": "year_round_canal"}),
+        ("nile_green_sahara_catchment", {"nile_access": "green_sahara_catchment"}),
+        (
+            "epoch_6500bce_green_sahara_wet",
+            {
+                "epoch_bce": 6500,
+                "climate_regime": "green_sahara_wet",
+                "nile_access": "green_sahara_catchment",
+            },
+        ),
+        ("quarry_1_bench", {"quarry_active_benches": 1}),
+        ("quarry_2_benches", {"quarry_active_benches": 2}),
+        ("quarry_4_benches", {"quarry_active_benches": 4}),
+        ("shifts_1", {"shifts_per_day": 1}),
+        ("shifts_2", {"shifts_per_day": 2}),
+        ("labor_coerced_slaves", {"labor_regime": "coerced_slaves"}),
+        ("labor_permanent_pros", {"labor_regime": "permanent_professionals"}),
+        ("workdays_240_yr", {"working_days_per_year": 240}),
+        ("workdays_340_yr", {"working_days_per_year": 340}),
+        ("workforce_cap_12000", {"peak_workforce": 12000}),
+        ("workforce_cap_50000", {"peak_workforce": 50000}),
+        (
+            "animals_250_elephants_arid",
+            {"draft_animals": DraftAnimalConfig(donkeys=400, oxen=0, elephants=250)},
+        ),
+        (
+            "animals_120_elephants_wet",
+            {
+                "epoch_bce": 6500,
+                "climate_regime": "green_sahara_wet",
+                "draft_animals": DraftAnimalConfig(donkeys=400, oxen=0, elephants=120),
+            },
+        ),
+    ]
+
+    out: dict[str, list[dict[str, Any]]] = {}
+    for pname, plan in targets.items():
+        plist: list[dict[str, Any]] = []
+        for sname, upd in sweeps:
+            p2 = plan.model_copy(
+                update={"disputed_assumptions": plan.disputed_assumptions.model_copy(update=upd)}
+            )
+            rep = evaluate_plan(khufu, prims, p2, cfg)
+            fails = [k for k, v in rep.gates.items() if v.status.value == "HARD_FAIL"]
+            st = rep.stochastic_summary
+            plist.append(
+                {
+                    "perturbation": sname,
+                    "verdict": rep.overall_physics_verdict,
+                    "base_years": round(rep.estimated_years_total, 2),
+                    "p50_years": round(st.p50_years, 2) if st else round(rep.estimated_years_total, 2),
+                    "on_time_pct": round(100.0 * st.on_time_probability, 1) if st else 0.0,
+                    "failing_gates": fails,
+                }
+            )
+        out[pname] = plist
+    return out
+
+
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.5 (final-whistleblower-closure-and-giza-temples)",
+        "simulator_version": "v2.5 (steady-state-certified)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
         "exp4_megalith_causeway_phase_diagram": exp4_corrected_megalith_causeway_phase_diagram(),
         "exp5_200draw_t3_mc_with_rope_control": exp5_200draw_t3_mc_with_rope_control(200, 2027),
+        "exp6_viable_family_census": exp6_viable_family_census(),
+        "exp7_disputed_assumptions_sensitivity": exp7_disputed_assumptions_sensitivity(),
     }
     elapsed = time.perf_counter() - t0
     payload["runtime_seconds"] = round(elapsed, 2)
 
     out_path = repo_root() / "reports" / "novel-insights-experiments.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Ran all 5 v2.5 experiments in {elapsed:.2f} s -> {out_path}")
+    print(f"Ran all 7 v2.5 experiments in {elapsed:.2f} s -> {out_path}")
 
     print("\n=== EXP 1: Menkaure Granite Counterfactual (real 3,500 blocks, 22 yr reign cap) ===")
     for k, v in payload["exp1_menkaure_granite"].items():
@@ -478,6 +625,20 @@ def main() -> None:
             f"  {k:36s} | surv={v['survival_pct']:5.1f}% ({v['pass_count']:3d}/200) | "
             f"P10/P50/P90={v['p10_t3_years']:5.2f}/{v['p50_t3_years']:5.2f}/{v['p90_t3_years']:5.2f}y | "
             f"fails={v['fail_gate_counts']}"
+        )
+
+    print("\n=== EXP 6: Viable Architecture Family Census (12 Khufu Families, Simulator v2.5) ===")
+    for row in payload["exp6_viable_family_census"]:
+        print(
+            f"  {row['family_id']:44s} | {row['verdict']:9s} | {row['concordance']:16s} | "
+            f"base={row['base_years']:5.1f}y p90={row['p90_years']:5.1f}y ({row['on_time_pct']:5.1f}%) | fails={row['failing_gates']}"
+        )
+
+    print("\n=== EXP 7: Disputed-Assumptions Global Sensitivity (strict_w1a_v7 highlights) ===")
+    for row in payload["exp7_disputed_assumptions_sensitivity"]["strict_w1a_v7"]:
+        print(
+            f"  {row['perturbation']:32s} | {row['verdict']:9s} | base={row['base_years']:5.1f}y "
+            f"p50={row['p50_years']:5.1f}y ({row['on_time_pct']:5.1f}%) | fails={row['failing_gates']}"
         )
 
 

@@ -657,8 +657,27 @@ def evaluate_engine1_gates(
                     f"Megalith '{meg.id}' incline run ({meg_run_m:.0f} m at z={meg.elevation_z_m:.1f} m) "
                     f"overflows south plateau boundary ({south_cap:.0f} m)"
                 )
-        # Internal counterweight slipway geometry check (v2.4 P0 fix): a straight internal slipway
-        # starting at handover_elevation_m on the pyramid face can rise at most half_deck * grade to center!
+        # Internal counterweight slipway geometry check (v2.4/v2.5):
+        # 1) Handover elevation cannot float above the delivering straight/Hatnub ramp!
+        # 2) A straight internal slipway from handover_elevation_m can rise at most half_deck * grade to center!
+        if (
+            mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT
+            and mp.delivery_mechanism in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+            and mp.handover_elevation_m > 1.0
+        ):
+            deliv_max_z = max(
+                (
+                    site.courses[p.course_end - 1].z_top_m
+                    for p in plan.lifting_phases
+                    if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+                ),
+                default=0.0,
+            )
+            if mp.handover_elevation_m > deliv_max_z + 1.0:
+                g2_violations.append(
+                    f"Megalith '{meg.id}' counterweight handover z={mp.handover_elevation_m:.1f} m "
+                    f"exceeds delivering straight/Hatnub ramp top (z={deliv_max_z:.1f} m)"
+                )
         if (
             mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT
             and meg.elevation_z_m > mp.handover_elevation_m + 1.0

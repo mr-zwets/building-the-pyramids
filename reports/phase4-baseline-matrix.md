@@ -26,6 +26,6 @@ Generated deterministically via `uv run pyramids phase4`.
 ## 2. 2,000-Point Coupled Phase-Diagram Sweep (`04b-houdin-steelman-2shift`)
 
 - **Points evaluated:** `2,000` (`workforce × shift_hours × working_days × quarry_benches`)
-- **Wall-clock time:** **`1.83 s`** (0.92 ms/point single-threaded)
+- **Wall-clock time:** **`1.86 s`** (0.93 ms/point single-threaded)
 - **Feasible region:** `1,275 / 2,000` points pass (`63.7%`)
 - **Fastest passing build in sweep:** `12.24` yr

@@ -58,7 +58,7 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
 
 | Document | Covers |
 |---|---|
-| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship Simulator v2.5 findings, 5 counterfactual & 200-draw Monte Carlo experiments (11 monuments), 7 explicit caveats, and the 3-round peer-review + whistleblower convergence log |
+| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship Simulator v2.5 (`3/3 STEADY_STATE_CERTIFIED`) findings, 7 counterfactual & Monte Carlo experiments (11 monuments), 7 caveats, and the 4-round peer-review + whistleblower convergence log |
 | [docs/findings.md](docs/findings.md) | detailed simulator findings across Phases 0–6, Hard Realism stress tests, and Simulator v2 red-team audit |
 | [reports/README.md](reports/README.md) | index of reproducible JSON and Markdown reports (Phase 4–6 benchmarks, Pharaoh Agent leaderboards, counterfactual experiments) |
 | [AGENTS.md](AGENTS.md) | working rules for humans and AI agents: anti-overconformity charter, epistemic lock tags, `NovelAssumption` rules, SI units, and writing style |
@@ -77,13 +77,13 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
    catalog, Khufu site dossier, and vertical-slice simulation plan.
 2. **Evidence Track (E1 + E3 core complete).** Primary-source compilation into structured, cited
    datasets under `evidence/` (`11` monumental sites + `35` T3 physical primitives).
-3. **Simulation Track (Phases 0–6 + Simulator v2.5 complete).** Core schemas and closed-form bounds
+3. **Simulation Track (Phases 0–6 + Simulator v2.5 Steady-State Certified).** Core schemas and closed-form bounds
    (Phase 0) → Engine 1 "Just Stack the Blocks" (Phase 1) → 2D Micro-DES spot-checker & stochastic
    shocks (Phase 2) → Engine 2 coupled upstream supply chain (Phase 3) → canonical theory baselines
    & shadow-price API (Phase 4) → Mode A & Mode B multi-agent Pharaoh benchmark (Phase 5) →
-   11-monument cross-site validation (Phase 6) → 3-agent red-team (`v2`), **3 rounds of independent
-   adversarial peer review**, and **mandatory Pharaoh Agent whistleblower self-audits** (`v2.1 →
-   v2.2 → v2.3 → v2.4 → v2.5`).
+   11-monument cross-site validation (Phase 6) → 3-agent red-team (`v2`), **4 rounds of independent
+   adversarial peer review (`3/3 STEADY_STATE_CERTIFIED, 0 P0s`)**, and **mandatory Pharaoh Agent
+   whistleblower self-audits** (`v2.1 → v2.5`).
 
 ## Quick Start
 
@@ -98,7 +98,7 @@ uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 
 uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
 uv run pyramids phase5         # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet report
 uv run pyramids phase6         # Phase 6 Cross-Site Validation across 11 monuments (Simulator v2.5)
-uv run python scripts/run_novel_insight_experiments.py  # 5 peer-reviewed counterfactual & 200-draw MC experiments (<2s)
+uv run python scripts/run_novel_insight_experiments.py  # 7 peer-reviewed counterfactual, census, sensitivity & 200-draw MC experiments (<3s)
 uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
 uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled --micro-des --shocks 100 --shadow-prices
@@ -111,9 +111,9 @@ uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled -
   Djoser, Meidum, Bent, Red, Khafre, Menkaure, Khafre/Menkaure Mortuary Temples, Baalbek, Puma
   Punku, Sacsayhuamán; `evidence/primitives.yaml` with adverse T3 polarity; `docs/evidence-origins.md`
   including 2024–2026 primary-source updates).
-- **Simulation Phases 0–6 + Simulator v2.5 Three-Round Peer-Reviewed & Whistleblower-Hardened Physics:** Complete and verified
+- **Simulation Phases 0–6 + Simulator v2.5 (`3/3 STEADY_STATE_CERTIFIED, 0 P0s`):** Complete and verified
   (`ruff`, strict `mypy` across 23 source files, `pytest` 29/29 passing in `~3.5 s`):
-  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.5 findings, 5 counterfactuals, 7 caveats & 3-round peer-review + whistleblower convergence log)
+  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.5 findings, 7 experiments, 7 caveats & 4-round peer-review + whistleblower convergence log)
   - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
   - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)
   - [reports/phase6-cross-site-matrix.md](reports/phase6-cross-site-matrix.md) (11-monument cross-site validation matrix)
