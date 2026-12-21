@@ -55,18 +55,22 @@ has_grand_gallery: false
 bedrock_knoll_max_z_m: 10.0
 megaliths:
 - id: khafre_granite_base_casing
-  name: Course 1-2 Aswan Pink Granite Casing Megaliths
+  name: Course 1 Aswan Pink Granite Base Casing (~861 m perimeter, 270 blocks)
   lithology: aswan_granite
-  elevation_z_m: 2.0
-  count: 160
-  unit_mass_low_kg: 15000.0
-  unit_mass_central_kg: 22000.0
-  unit_mass_high_kg: 30000.0
-  length_m: 3.5
+  elevation_z_m: 1.5
+  count: 270
+  unit_mass_low_kg: 14000.0
+  unit_mass_central_kg: 20000.0
+  unit_mass_high_kg: 28000.0
+  length_m: 3.2
   width_m: 1.6
   height_m: 1.5
   clear_span_m: 0.0
-  enclosing_course_min: 2
+  enclosing_course_min: 1
+  enclosing_course_max: 2
+  dressed_face_fraction: 0.4
+  saw_fraction: 0.05
+  dressing_depth_cm: 1.5
   source_id: petrie_1883_lehner_1997
 quarries:
 - id: khafre_giza_quarry

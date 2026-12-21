@@ -36,9 +36,9 @@ lifting_phases:
     recycle_into_upper_core_fraction: 0.15
 megalith_plan:
   delivery_mechanism: "straight_ramp"
-  handover_elevation_m: 49.6
+  handover_elevation_m: 65.0
   final_lift_mechanism: "straight_ramp"
-  grade_tan_theta: 0.085
+  grade_tan_theta: 0.10
   corridor_width_m: 12.0
   has_90deg_turns: false
   burst_heave_and_chock: true

@@ -23,6 +23,9 @@ novel_assumptions:
       safety_factor_min: 2.0
       rope_count: 6
       rope_diameter_m: 0.055
+      drive_mode: "counterweight_funicular"
+      ballast_mode: "carried_ballast"
+      contact_type: "flat_sledge"
       energy_reset_mode: "rubble_gravity_recycled"
     predicted_traces:
       - "Periodic timber-track seating notches on upper backing courses above z=65 m"

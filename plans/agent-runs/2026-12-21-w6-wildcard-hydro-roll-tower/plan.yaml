@@ -1,14 +1,13 @@
-plan_id: agent2-wildcard-v3
+plan_id: agent2-wildcard-v4
 site_id: giza-khufu
 mode: mode_b_worldview
 worldview_id: W6
-description: "Wildcard W6 Simulator-v2 comeback: near-zero ramp fill (<0.08M m3),\
-  \ 36.0-deg (grade 0.727 < 0.80) 7.5 t octagonal cedar rolling-drum funiculars on\
-  \ S/E/W (Courses 1-50, clearing 6,340 kg Course 1 blocks), 36.5-deg (grade 0.740\
-  \ < 0.80) recessed core-trough wetted-tafla flat-sledge counterweight chases on\
-  \ S+W (Courses 51-170 + all 43 granite beams at 0.11 MPa bearing stress \u2014 eliminating\
-  \ wood roller crushing & outer-edge anchor pullout!), and apex shadoof-derricks\
-  \ (Courses 171-210)."
+description: 'Wildcard W6 Simulator-v2.1 comeback: near-zero ramp fill (<0.08M m3),
+  36.0-deg 7.5 t octagonal cedar rolling-drum funiculars on S/E/W (Courses 1-50),
+  36.5-deg recessed core-trough wetted-tafla flat-sledge counterweight chases on
+  S+W (Courses 51-170), internal core-anchored Grand Gallery counterweight (24x85 mm
+  hawsers, zero exterior edge anchor pullout!) for all 43 granite beams, and apex
+  shadoof-derricks (Courses 171-210).'
 disputed_assumptions:
   epoch_bce: 6500
   climate_regime: green_sahara_wet
@@ -49,6 +48,9 @@ novel_assumptions:
     rope_count: 6
     rope_diameter_m: 0.06
     timber_beam_section_m2: 0.09
+    drive_mode: counterweight_funicular
+    ballast_mode: carried_ballast
+    contact_type: flat_sledge
     energy_reset_mode: human_reset_paid
   predicted_traces:
   - Twin sleeper-trench sockets & sawtooth arrester postholes within 65 m of S/E/W
@@ -76,6 +78,9 @@ novel_assumptions:
     rope_count: 20
     rope_diameter_m: 0.085
     timber_beam_section_m2: 0.09
+    drive_mode: counterweight_funicular
+    ballast_mode: carried_ballast
+    contact_type: flat_sledge
     energy_reset_mode: human_reset_paid
   predicted_traces:
   - Vertical masonry seam lines & plugged chase-closure headers along central South
@@ -166,17 +171,17 @@ lifting_phases:
   availability: 0.9
 megalith_plan:
   delivery_mechanism: novel_edge
-  handover_elevation_m: 48.86
-  final_lift_mechanism: novel_edge
-  grade_tan_theta: 0.74
-  corridor_width_m: 4.8
+  handover_elevation_m: 43.0
+  final_lift_mechanism: counterweight
+  grade_tan_theta: 0.49
+  corridor_width_m: 5.2
   has_90deg_turns: false
   turn_pad_width_m: 10.0
   rope_redirection: rotating_sheave
-  rope_count: 20
+  rope_count: 24
   rope_diameter_m: 0.085
   lubricant: wetted_tafla_sleepers
-  haul_unit: human_gang
+  haul_unit: counterweight
   burst_heave_and_chock: false
   runaway_arrest: ratchet_timber_posts
   bridging_over_grand_gallery: true

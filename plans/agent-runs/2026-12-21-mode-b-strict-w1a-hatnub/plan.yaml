@@ -1,11 +1,12 @@
-plan_id: agent3-strict-w1a-v3
+plan_id: agent3-strict-w1a-v4
 site_id: giza-khufu
 mode: mode_b_worldview
 worldview_id: W1a
 description: '100% genuine 13-axis Strict W1a (1 shift x 8.5 h x 300 d/yr, 2 quarry
   benches, rotating corvee+pros for arid biomass fuel closure, zero rotating sheaves,
-  zero novel assumptions): Rankine-safe 51.5 m wide 8-lane (6 up / 2 down, 12%) dressed-stone
-  Hatnub ramp (Courses 1-61, 72.7% of mass + straight core-crest granite haul), 4-face
+  zero novel assumptions): Rankine-safe 51.5 m tall, 34 m wide 8-lane (6 up / 2 down, 12%) dressed-stone
+  straight ramp (Courses 1-61, 72.7% of mass) + dedicated 16 m straight core-spine extension to z=65.0 m
+  for all 43 granite beams & Campbell chevrons (run=542 m <= 750 m), 4-face
   independent clinging zigzag ramps (Courses 62-135, 4.5 m pads), 2-face S+E clinging
   zigzag (Courses 136-182, 20.2 m straight run >> 12 m!), and 4-face apex lever tiers
   (Courses 183-210).'
@@ -29,10 +30,10 @@ disputed_assumptions:
   - old_kingdom_attested
 novel_assumptions: []
 lifting_phases:
-- name: phase-1-lower-hatnub-ramp
+- name: phase-1-lower-straight-ramp
   course_start: 1
   course_end: 61
-  edge_type: hatnub_ramp
+  edge_type: straight_ramp
   novel_assumption_ref: null
   active_faces:
   - south
@@ -137,9 +138,9 @@ lifting_phases:
   parallel_tracks_per_face: 1
   availability: 0.9
 megalith_plan:
-  delivery_mechanism: hatnub_ramp
-  handover_elevation_m: 51.5
-  final_lift_mechanism: hatnub_ramp
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: straight_ramp
   grade_tan_theta: 0.12
   corridor_width_m: 16.0
   has_90deg_turns: false

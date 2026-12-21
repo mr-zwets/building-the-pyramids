@@ -29,6 +29,10 @@ novel_assumptions:
       safety_factor_min: 2.5
       rope_count: 8
       rope_diameter_m: 0.06
+      drive_mode: "gantry_crane"
+      ballast_mode: "none"
+      contact_type: "iron_wheels"
+      mechanical_advantage: 10.0
       energy_reset_mode: "external_fuel_paid"
     predicted_traces:
       - "Should leave trace alloy wear particles, anchor-bolt sockets, or thermal/fuel residues absent from current Giza workshop excavations"

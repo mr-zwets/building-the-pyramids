@@ -47,6 +47,9 @@ novel_assumptions:
     rope_count: 4
     rope_diameter_m: 0.048
     timber_beam_section_m2: 0.09
+    drive_mode: counterweight_funicular
+    ballast_mode: living_climbers
+    contact_type: flat_sledge
     energy_reset_mode: human_reset_paid
   predicted_traces:
   - Mid-face stepped timber anchor sockets on E/W/N faces along Courses 51-170 while
@@ -72,6 +75,9 @@ novel_assumptions:
     rope_count: 14
     rope_diameter_m: 0.065
     timber_beam_section_m2: 0.09
+    drive_mode: counterweight_funicular
+    ballast_mode: living_climbers
+    contact_type: flat_sledge
     energy_reset_mode: human_reset_paid
   predicted_traces:
   - Subtle vertical masonry discontinuity/backfill seam along South midline below

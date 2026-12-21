@@ -132,6 +132,11 @@ class MegalithElement(BaseModel):
     height_m: float = Field(gt=0)
     clear_span_m: float = Field(ge=0)
     enclosing_course_min: int = Field(ge=1)
+    enclosing_course_max: int | None = Field(default=None, ge=1)
+    dressed_face_fraction: float = Field(default=1.0, gt=0.0, le=1.0)
+    saw_fraction: float = Field(default=0.35, ge=0.0, le=1.0)
+    dressing_depth_cm: float = Field(default=3.0, gt=0.0, le=20.0)
+    dressed_top_down_after_placement: bool = False
     source_id: str
 
 
@@ -192,6 +197,7 @@ class SiteDossier(BaseModel):
     regional_copper_stockpile_t: float = 35.0
     regional_timber_ceiling_arid_m3: float = 35000.0
     regional_fuel_ceiling_arid_kt: float = 140.0
+    regional_forage_ceiling_kt: float = 15.0
 
     def net_masonry_volume_m3(
         self,
@@ -202,16 +208,21 @@ class SiteDossier(BaseModel):
         f_void = self.internal_void_and_porosity_fraction.pick(void_corner)
         return self.gross_volume_m3 * (1.0 - f_bed - f_void)
 
-    def deck_area_m2(self, z_m: float) -> float:
-        if z_m >= self.original_height_m:
-            return 0.0
-        ratio = max(0.0, 1.0 - z_m / self.original_height_m)
-        return (self.base_side_m * ratio) ** 2
-
     def deck_side_m(self, z_m: float) -> float:
         if z_m >= self.original_height_m:
             return 0.0
+        if self.courses:
+            for c in self.courses:
+                if c.z_bottom_m <= z_m <= c.z_top_m + 1e-6:
+                    return c.side_length_m
+            if z_m <= self.courses[0].z_bottom_m:
+                return self.courses[0].side_length_m
+            return self.courses[-1].side_length_m
         return self.base_side_m * max(0.0, 1.0 - z_m / self.original_height_m)
+
+    def deck_area_m2(self, z_m: float) -> float:
+        s = self.deck_side_m(z_m)
+        return s * s
 
 
 class PrimitiveSet(BaseModel):
@@ -312,6 +323,12 @@ class NovelAssumptionParams(BaseModel):
     rope_count: int = Field(default=4, ge=1)
     rope_diameter_m: float = Field(default=0.05, gt=0.005)
     timber_beam_section_m2: float = Field(default=0.09, gt=0.001)
+    drive_mode: Literal["direct_haul", "counterweight_funicular", "gantry_crane", "capstan_winch"] = (
+        "direct_haul"
+    )
+    ballast_mode: Literal["none", "living_climbers", "carried_ballast", "gravity_water"] = "none"
+    contact_type: Literal["flat_sledge", "wood_rollers", "iron_wheels"] = "flat_sledge"
+    mechanical_advantage: float = Field(default=1.0, ge=1.0, le=24.0)
     energy_reset_mode: Literal[
         "human_reset_paid",
         "rubble_gravity_recycled",
@@ -391,7 +408,7 @@ class MegalithPlan(BaseModel):
     delivery_mechanism: EdgeType = EdgeType.STRAIGHT_RAMP
     handover_elevation_m: float = Field(default=49.0, ge=0.0)
     final_lift_mechanism: EdgeType = EdgeType.STRAIGHT_RAMP
-    grade_tan_theta: float = Field(default=0.08, gt=0.0, le=1.5)
+    grade_tan_theta: float = Field(default=0.08, ge=-0.15, le=1.5)
     corridor_width_m: float = Field(default=6.0, gt=1.0)
     has_90deg_turns: bool = False
     turn_pad_width_m: float = Field(default=10.0, gt=1.0)

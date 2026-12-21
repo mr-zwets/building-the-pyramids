@@ -232,12 +232,17 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
         ),
     )
 
-    # Archetype D: Roman / Mechanized Iron-Pulley Capstan & Heavy Gantry Rig (W3 / Roman Baalbek!)
+    # Archetype D: Roman / Mechanized Compound Capstan & Iron-Pulley Tackle (Adam 1977 / W3!)
+    local_q_d = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    is_level_or_downhill_meg = (
+        local_q_d is not None and local_q_d.elevation_below_base_m <= 0.0 and site.original_height_m <= 15.0
+    )
+    meg_grade_d = 0.0 if is_level_or_downhill_meg else 0.08
     plan_d = ConstructionPlan(
         plan_id=f"{site.site_id}--D-iron-capstan-rig",
         site_id=site.site_id,
         mode="mode_a_sandbox",
-        description="Hardened-alloy Roman/mechanized capstan & iron-pulley heavy gantry rig (1,000 t rated)",
+        description="Hardened-alloy Roman compound capstan & iron-pulley tackle (Adam 1977, MA=6x, 1,000 t rated)",
         disputed_assumptions=DisputedAssumptions(
             max_duration_years=27.0,
             peak_workforce=25000,
@@ -255,8 +260,8 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
             NovelAssumption(
                 id="roman_iron_capstan_gantry",
                 category="lifting",
-                summary="Heavy iron-sheave compound capstan & mechanized gantry hoist (1,000 t rated)",
-                physical_mechanism="Multi-capstan iron pulley tackle on stone-paved trackways (mu_k=0.05)",
+                summary="Roman compound wooden capstans + iron-sheave polyspaston tackle (Adam 1977, MA=6x)",
+                physical_mechanism="Multi-capstan compound pulley tackle on paved/roller trackways (mu_k=0.05)",
                 quantitative_params=NovelAssumptionParams(
                     max_payload_kg=max(1_000_000.0, max_meg_kg * 1.1),
                     effective_friction_mu_k=0.05,
@@ -264,11 +269,15 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
                     cycle_time_s=180.0,
                     lane_width_m=max(4.5, max_meg_w + 1.5),
                     turn_pad_min_m=max(6.0, max_meg_w * 2.0),
-                    mechanical_efficiency=0.82,
+                    mechanical_efficiency=0.78,
                     safety_factor_min=2.0,
-                    rope_count=32,
-                    rope_diameter_m=0.10,
-                    energy_reset_mode="external_fuel_paid",
+                    rope_count=24,
+                    rope_diameter_m=0.09,
+                    drive_mode="capstan_winch",
+                    ballast_mode="none",
+                    contact_type="wood_rollers",
+                    mechanical_advantage=6.0,
+                    energy_reset_mode="human_reset_paid",
                 ),
                 predicted_traces=[
                     "Lewis holes, iron dowel/clamp sockets, and capstan anchor pits along stone causeway"
@@ -282,15 +291,15 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
                 course_end=n_c,
                 edge_type=EdgeType.NOVEL_EDGE,
                 novel_assumption_ref="roman_iron_capstan_gantry",
-                active_faces=["south", "west"],
+                active_faces=["south", "west", "east"],
                 grade_tan_theta=1.0,
                 lanes_up=1,
                 lanes_down=1,
-                lane_width_m=max(4.5, lane_w),
+                lane_width_m=max(5.0, lane_w),
                 retaining_wall_type="internal_masonry",
                 rope_redirection="rotating_sheave",
-                rope_count=32,
-                rope_diameter_m=0.10,
+                rope_count=24,
+                rope_diameter_m=0.09,
                 runaway_arrest="ratchet_timber_posts",
             )
         ],
@@ -299,12 +308,12 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
             handover_elevation_m=max_meg_z,
             final_lift_mechanism=EdgeType.NOVEL_EDGE,
             novel_assumption_ref="roman_iron_capstan_gantry",
-            grade_tan_theta=0.08,
-            corridor_width_m=max(6.0, max_meg_w + 2.0),
+            grade_tan_theta=meg_grade_d,
+            corridor_width_m=max(8.0, max_meg_w + 4.0),
             has_90deg_turns=False,
             rope_redirection="rotating_sheave",
-            rope_count=48,
-            rope_diameter_m=0.11,
+            rope_count=32,
+            rope_diameter_m=0.10,
             runaway_arrest="ratchet_timber_posts",
             bridging_over_grand_gallery=site.has_grand_gallery,
         ),

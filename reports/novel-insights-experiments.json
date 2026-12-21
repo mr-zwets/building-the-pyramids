@@ -1,238 +1,437 @@
 {
-  "exp1_menkaure_granite_counterfactual": {
-    "16_courses_full_dressed": {
-      "verdict": "HARD_FAIL",
-      "total_years": 45.16,
-      "granite_prep_years": 37.3,
-      "granite_stall_years": 35.03,
-      "copper_loss_t": 262.0
+  "simulator_version": "v2.1 (post-3-agent-peer-review)",
+  "exp1_menkaure_granite": {
+    "A_observed_16c_rough_boss_anathyrosis": {
+      "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
+      "reign_cap_yr": 22.0,
+      "blocks": 3500,
+      "dressed_face_fraction": 0.38,
+      "saw_fraction": 0.05,
+      "granite_prep_years_450_spec": 17.06,
+      "granite_prep_years_900_spec_est": 8.53,
+      "granite_stall_years": 11.85,
+      "coupled_total_years": 20.62,
+      "copper_loss_tonnes": 36.8,
+      "verdict_at_22yr": "PASS"
     },
-    "16_courses_rough_outer_bosses_observed": {
-      "verdict": "HARD_FAIL",
-      "total_years": 29.03,
-      "granite_prep_years": 21.18,
-      "granite_stall_years": 18.9,
-      "copper_loss_t": 154.0
+    "B_observed_16c_smoothed_outer_bosses": {
+      "label": "Observed 16 courses + smoothing 7,000 m2 outer bosses top-down (+2.5 cm boss removal)",
+      "reign_cap_yr": 22.0,
+      "blocks": 3500,
+      "dressed_face_fraction": 0.54,
+      "saw_fraction": 0.05,
+      "granite_prep_years_450_spec": 33.33,
+      "granite_prep_years_900_spec_est": 16.66,
+      "granite_stall_years": 28.12,
+      "coupled_total_years": 36.89,
+      "copper_loss_tonnes": 59.6,
+      "verdict_at_22yr": "HARD_FAIL"
     },
-    "counterfactual_all_96_courses_granite": {
-      "verdict": "HARD_FAIL",
-      "total_years": 117.27,
-      "granite_prep_years": 104.45,
-      "granite_stall_years": 102.18,
-      "copper_loss_t": 711.7
+    "C_observed_16c_full_6face_optical": {
+      "label": "Observed 16 courses, hypothetical full 6-face optical dressing (15% Cu saw, 2.0 cm)",
+      "reign_cap_yr": 22.0,
+      "blocks": 3500,
+      "dressed_face_fraction": 1.0,
+      "saw_fraction": 0.15,
+      "granite_prep_years_450_spec": 86.32,
+      "granite_prep_years_900_spec_est": 43.16,
+      "granite_stall_years": 81.11,
+      "coupled_total_years": 89.88,
+      "copper_loss_tonnes": 326.8,
+      "verdict_at_22yr": "HARD_FAIL"
+    },
+    "D_hypothetical_all_96c_rough_boss": {
+      "label": "Hypothetical ALL 96 courses in granite (3.23x casing volume = 11,300 blocks), rough bosses",
+      "reign_cap_yr": 22.0,
+      "blocks": 11305,
+      "dressed_face_fraction": 0.38,
+      "saw_fraction": 0.05,
+      "granite_prep_years_450_spec": 55.1,
+      "granite_prep_years_900_spec_est": 27.55,
+      "granite_stall_years": 47.47,
+      "coupled_total_years": 58.32,
+      "copper_loss_tonnes": 90.0,
+      "verdict_at_22yr": "HARD_FAIL"
+    },
+    "E_hypothetical_all_96c_smoothed_outer": {
+      "label": "Hypothetical ALL 96 courses in granite, smoothed outer faces",
+      "reign_cap_yr": 22.0,
+      "blocks": 11305,
+      "dressed_face_fraction": 0.54,
+      "saw_fraction": 0.05,
+      "granite_prep_years_450_spec": 107.66,
+      "granite_prep_years_900_spec_est": 53.83,
+      "granite_stall_years": 100.03,
+      "coupled_total_years": 110.88,
+      "copper_loss_tonnes": 163.5,
+      "verdict_at_22yr": "HARD_FAIL"
     }
   },
-  "exp2_ramp_height_cliff": [
+  "exp2_uncapped_ramp_cubic_volume": [
     {
       "height_m": 20.0,
-      "mudbrick_fos": 0.99,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.53,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 9.6,
-      "dressed_wall_vol_pct_khufu": 0.7
+      "run_m_at_8_5pct": 235.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 10.9,
+      "stone_min_fos": 1.73,
+      "stone_toe_mpa": 0.75,
+      "stone_wall_vol_m3": 21372.0,
+      "stone_wall_pct_of_khufu": 0.8,
+      "total_ramp_vol_pct_of_khufu": 2.1,
+      "mudbrick_min_fos": 1.53,
+      "mudbrick_toe_mpa": 0.59,
+      "mudbrick_passes_1_2": true
+    },
+    {
+      "height_m": 25.0,
+      "run_m_at_8_5pct": 294.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 13.5,
+      "stone_min_fos": 1.74,
+      "stone_toe_mpa": 0.94,
+      "stone_wall_vol_m3": 41279.0,
+      "stone_wall_pct_of_khufu": 1.6,
+      "total_ramp_vol_pct_of_khufu": 3.6,
+      "mudbrick_min_fos": 1.29,
+      "mudbrick_toe_mpa": 0.74,
+      "mudbrick_passes_1_2": true
     },
     {
       "height_m": 30.0,
-      "mudbrick_fos": 1.03,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.57,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 14.4,
-      "dressed_wall_vol_pct_khufu": 2.4
-    },
-    {
-      "height_m": 35.0,
-      "mudbrick_fos": 0.86,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.58,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 16.8,
-      "dressed_wall_vol_pct_khufu": 3.9
+      "run_m_at_8_5pct": 353.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 16.0,
+      "stone_min_fos": 1.74,
+      "stone_toe_mpa": 1.13,
+      "stone_wall_vol_m3": 70791.0,
+      "stone_wall_pct_of_khufu": 2.7,
+      "total_ramp_vol_pct_of_khufu": 5.6,
+      "mudbrick_min_fos": 1.07,
+      "mudbrick_toe_mpa": 0.89,
+      "mudbrick_passes_1_2": false
     },
     {
       "height_m": 40.0,
-      "mudbrick_fos": 0.66,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.59,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 19.2,
-      "dressed_wall_vol_pct_khufu": 5.8
+      "run_m_at_8_5pct": 471.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 21.2,
+      "stone_min_fos": 1.75,
+      "stone_toe_mpa": 1.51,
+      "stone_wall_vol_m3": 166189.0,
+      "stone_wall_pct_of_khufu": 6.4,
+      "total_ramp_vol_pct_of_khufu": 11.5,
+      "mudbrick_min_fos": 0.8,
+      "mudbrick_toe_mpa": 1.18,
+      "mudbrick_passes_1_2": false
     },
     {
-      "height_m": 45.0,
-      "mudbrick_fos": 0.53,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.59,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 21.6,
-      "dressed_wall_vol_pct_khufu": 8.3
+      "height_m": 43.0,
+      "run_m_at_8_5pct": 506.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 22.7,
+      "stone_min_fos": 1.75,
+      "stone_toe_mpa": 1.62,
+      "stone_wall_vol_m3": 206035.0,
+      "stone_wall_pct_of_khufu": 7.9,
+      "total_ramp_vol_pct_of_khufu": 13.8,
+      "mudbrick_min_fos": 0.75,
+      "mudbrick_toe_mpa": 1.27,
+      "mudbrick_passes_1_2": false
     },
     {
       "height_m": 50.0,
-      "mudbrick_fos": 0.43,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.6,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 24.0,
-      "dressed_wall_vol_pct_khufu": 11.3
+      "run_m_at_8_5pct": 588.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 26.3,
+      "stone_min_fos": 1.75,
+      "stone_toe_mpa": 1.89,
+      "stone_wall_vol_m3": 322685.0,
+      "stone_wall_pct_of_khufu": 12.4,
+      "total_ramp_vol_pct_of_khufu": 20.4,
+      "mudbrick_min_fos": 0.64,
+      "mudbrick_toe_mpa": 1.48,
+      "mudbrick_passes_1_2": false
     },
     {
       "height_m": 55.0,
-      "mudbrick_fos": 0.36,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.58,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 26.0,
-      "dressed_wall_vol_pct_khufu": 14.9
+      "run_m_at_8_5pct": 647.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 28.9,
+      "stone_min_fos": 1.76,
+      "stone_toe_mpa": 2.08,
+      "stone_wall_vol_m3": 428569.0,
+      "stone_wall_pct_of_khufu": 16.5,
+      "total_ramp_vol_pct_of_khufu": 26.1,
+      "mudbrick_min_fos": 0.59,
+      "mudbrick_toe_mpa": 1.62,
+      "mudbrick_passes_1_2": false
     },
     {
       "height_m": 60.0,
-      "mudbrick_fos": 0.3,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.36,
-      "dressed_stone_ok": true,
-      "dressed_wall_base_each_m": 26.0,
-      "dressed_wall_vol_pct_khufu": 17.7
+      "run_m_at_8_5pct": 706.0,
+      "fits_south_plateau_750m": true,
+      "stone_req_base_m": 31.5,
+      "stone_min_fos": 1.76,
+      "stone_toe_mpa": 2.26,
+      "stone_wall_vol_m3": 555397.0,
+      "stone_wall_pct_of_khufu": 21.4,
+      "total_ramp_vol_pct_of_khufu": 32.9,
+      "mudbrick_min_fos": 0.54,
+      "mudbrick_toe_mpa": 1.77,
+      "mudbrick_passes_1_2": false
+    },
+    {
+      "height_m": 65.0,
+      "run_m_at_8_5pct": 765.0,
+      "fits_south_plateau_750m": false,
+      "stone_req_base_m": 34.0,
+      "stone_min_fos": 1.76,
+      "stone_toe_mpa": 2.45,
+      "stone_wall_vol_m3": 705058.0,
+      "stone_wall_pct_of_khufu": 27.2,
+      "total_ramp_vol_pct_of_khufu": 40.6,
+      "mudbrick_min_fos": 0.5,
+      "mudbrick_toe_mpa": 1.92,
+      "mudbrick_passes_1_2": false
     },
     {
       "height_m": 70.0,
-      "mudbrick_fos": 0.22,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 1.01,
-      "dressed_stone_ok": false,
-      "dressed_wall_base_each_m": 26.0,
-      "dressed_wall_vol_pct_khufu": 24.1
+      "run_m_at_8_5pct": 824.0,
+      "fits_south_plateau_750m": false,
+      "stone_req_base_m": 36.6,
+      "stone_min_fos": 1.76,
+      "stone_toe_mpa": 2.64,
+      "stone_wall_vol_m3": 879442.0,
+      "stone_wall_pct_of_khufu": 33.9,
+      "total_ramp_vol_pct_of_khufu": 49.5,
+      "mudbrick_min_fos": 0.46,
+      "mudbrick_toe_mpa": 2.07,
+      "mudbrick_passes_1_2": false
     },
     {
       "height_m": 80.9,
-      "mudbrick_fos": 0.17,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 0.76,
-      "dressed_stone_ok": false,
-      "dressed_wall_base_each_m": 26.0,
-      "dressed_wall_vol_pct_khufu": 32.2
+      "run_m_at_8_5pct": 952.0,
+      "fits_south_plateau_750m": false,
+      "stone_req_base_m": 42.2,
+      "stone_min_fos": 1.76,
+      "stone_toe_mpa": 3.05,
+      "stone_wall_vol_m3": 1354421.0,
+      "stone_wall_pct_of_khufu": 52.2,
+      "total_ramp_vol_pct_of_khufu": 73.0,
+      "mudbrick_min_fos": 0.4,
+      "mudbrick_toe_mpa": 2.39,
+      "mudbrick_passes_1_2": false
     },
     {
-      "height_m": 90.0,
-      "mudbrick_fos": 0.14,
-      "mudbrick_ok": false,
-      "dressed_stone_fos": 0.61,
-      "dressed_stone_ok": false,
-      "dressed_wall_base_each_m": 26.0,
-      "dressed_wall_vol_pct_khufu": 39.8
+      "height_m": 100.0,
+      "run_m_at_8_5pct": 1176.0,
+      "fits_south_plateau_750m": false,
+      "stone_req_base_m": 52.0,
+      "stone_min_fos": 1.76,
+      "stone_toe_mpa": 3.77,
+      "stone_wall_vol_m3": 2550758.0,
+      "stone_wall_pct_of_khufu": 98.4,
+      "total_ramp_vol_pct_of_khufu": 130.1,
+      "mudbrick_min_fos": 0.32,
+      "mudbrick_toe_mpa": 2.95,
+      "mudbrick_passes_1_2": false
     }
   ],
-  "exp3_bent_pyramid_counterfactual": {
-    "actual_bent_height_m": 104.71,
-    "unbent_54deg_height_m": 132.5,
-    "actual_bent_volume_m3": 1447060.0,
-    "unbent_54deg_volume_m3": 1585352.0,
-    "volume_saved_pct": 8.7,
-    "actual_base_center_stress_mpa": 2.31,
-    "unbent_base_center_stress_mpa": 2.92,
-    "stress_reduction_pct": 21.0
+  "exp3_bent_vs_red_pyramid": {
+    "unbent_height_m": 132.54,
+    "bent_height_m": 104.71,
+    "height_reduction_pct": 21.0,
+    "unbent_volume_m3": 1585352.0,
+    "bent_volume_m3": 1447060.0,
+    "total_volume_saved_pct": 8.7,
+    "remaining_upper_volume_above_47m_saved_pct": 32.5,
+    "mean_base_stress_unbent_mpa": 0.97,
+    "mean_base_stress_bent_mpa": 0.89,
+    "mean_base_stress_red_pyramid_mpa": 0.77
   },
-  "exp4_andean_vs_baalbek_causeway_diagram": {
-    "tiwanaku-puma-punku": {
-      "human_bronze_age_passing_count": 15,
+  "exp4_megalith_causeway_phase_diagram": {
+    "tiwanaku-puma-punku__wetted_tafla_sleepers": {
+      "site_id": "tiwanaku-puma-punku",
+      "lubricant": "wetted_tafla_sleepers",
+      "max_monolith_t": 131.0,
+      "total_grid_cells": 56,
+      "passing_cells": 44,
       "min_passing_width_m": 16.0,
       "max_passing_grade_pct": 8.5,
-      "sample_passing": [
-        {
-          "grade_pct": 2.0,
-          "width_m": 16.0,
-          "years": 0.9
-        },
-        {
-          "grade_pct": 2.0,
-          "width_m": 20.0,
-          "years": 0.91
-        },
-        {
-          "grade_pct": 2.0,
-          "width_m": 24.0,
-          "years": 0.92
-        }
-      ],
-      "representative_failure_if_none": null
+      "fastest_years": 0.45,
+      "sample_level_30m_failure": ""
     },
-    "cusco-sacsayhuaman": {
-      "human_bronze_age_passing_count": 10,
-      "min_passing_width_m": 20.0,
-      "max_passing_grade_pct": 8.5,
-      "sample_passing": [
-        {
-          "grade_pct": 3.0,
-          "width_m": 20.0,
-          "years": 2.17
-        },
-        {
-          "grade_pct": 3.0,
-          "width_m": 24.0,
-          "years": 2.25
-        },
-        {
-          "grade_pct": 3.0,
-          "width_m": 30.0,
-          "years": 2.37
-        }
-      ],
-      "representative_failure_if_none": null
-    },
-    "baalbek-trilithon": {
-      "human_bronze_age_passing_count": 0,
+    "tiwanaku-puma-punku__rolling_wood": {
+      "site_id": "tiwanaku-puma-punku",
+      "lubricant": "rolling_wood",
+      "max_monolith_t": 131.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
       "min_passing_width_m": null,
       "max_passing_grade_pct": null,
-      "sample_passing": [],
-      "representative_failure_if_none": "G5 (HARD_FAIL, margin=-0.87 at z=7 m): Phase 'lower_straight_ramp': requires 186 haulers per block, exceeding approach lane packing capacity (126)"
+      "fastest_years": null,
+      "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-0.64 at z=3 m): Megalith 'puma_punku_sandstone_slabs' wood-roller Hertzian contact (13.3 MPa across 9 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.86)"
+    },
+    "cusco-sacsayhuaman__wetted_tafla_sleepers": {
+      "site_id": "cusco-sacsayhuaman",
+      "lubricant": "wetted_tafla_sleepers",
+      "max_monolith_t": 120.0,
+      "total_grid_cells": 56,
+      "passing_cells": 47,
+      "min_passing_width_m": 12.0,
+      "max_passing_grade_pct": 8.5,
+      "fastest_years": 1.36,
+      "sample_level_30m_failure": ""
+    },
+    "cusco-sacsayhuaman__rolling_wood": {
+      "site_id": "cusco-sacsayhuaman",
+      "lubricant": "rolling_wood",
+      "max_monolith_t": 120.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "fastest_years": null,
+      "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-0.65 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' wood-roller Hertzian contact (13.5 MPa across 10 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.85)"
+    },
+    "baalbek-trilithon__wetted_tafla_sleepers": {
+      "site_id": "baalbek-trilithon",
+      "lubricant": "wetted_tafla_sleepers",
+      "max_monolith_t": 800.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "fastest_years": null,
+      "sample_level_30m_failure": "G5 (HARD_FAIL, margin=-0.64 at z=7 m): Megalith 'baalbek_trilithon' lift requires 3712 haulers on grade 0.000, exceeding 30.0 m corridor capacity (1330)"
+    },
+    "baalbek-trilithon__rolling_wood": {
+      "site_id": "baalbek-trilithon",
+      "lubricant": "rolling_wood",
+      "max_monolith_t": 800.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "fastest_years": null,
+      "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-1.00 at z=7 m): Megalith 'baalbek_trilithon' wood-roller Hertzian contact (22.9 MPa across 23 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.50)"
+    },
+    "baalbek-trilithon__roman_capstan_D": {
+      "verdict": "PASS",
+      "years": 1.1,
+      "g5_margin": 0.0884,
+      "g4_min_fos": 5.0,
+      "rope_wear_tonnes": 2.9,
+      "timber_m3": 5729.0
     }
   },
-  "exp5_200draw_independent_t3_montecarlo": {
-    "04b-houdin-steelman-2shift": {
-      "draws": 200,
-      "independent_t3_survival_pct": 71.0,
-      "p50_t3_years": 16.84,
-      "p90_t3_years": 16.84,
-      "gate_failure_counts": {
-        "G4": 58
+  "exp5_200draw_t3_mc_with_rope_control": {
+    "04b-houdin-as-submitted": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 140,
+      "survival_pct": 70.0,
+      "p10_t3_years": 15.98,
+      "p50_t3_years": 16.65,
+      "p90_t3_years": 17.33,
+      "fail_gate_counts": {
+        "G4": 60
       }
     },
-    "06b-rosell-roig-steelman": {
-      "draws": 200,
-      "independent_t3_survival_pct": 71.0,
-      "p50_t3_years": 20.97,
-      "p90_t3_years": 20.97,
-      "gate_failure_counts": {
-        "G4": 58
+    "06b-rosell-as-submitted": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 140,
+      "survival_pct": 70.0,
+      "p10_t3_years": 19.74,
+      "p50_t3_years": 20.58,
+      "p90_t3_years": 21.42,
+      "fail_gate_counts": {
+        "G4": 60
       }
     },
-    "agent1-blind-v3": {
-      "draws": 200,
-      "independent_t3_survival_pct": 80.5,
-      "p50_t3_years": 16.09,
-      "p90_t3_years": 16.09,
-      "gate_failure_counts": {
-        "G4": 39
+    "agent1-blind-as-submitted": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 164,
+      "survival_pct": 82.0,
+      "p10_t3_years": 15.28,
+      "p50_t3_years": 15.62,
+      "p90_t3_years": 15.95,
+      "fail_gate_counts": {
+        "G4": 36
       }
     },
-    "agent2-wildcard-v3": {
-      "draws": 200,
-      "independent_t3_survival_pct": 77.5,
-      "p50_t3_years": 16.99,
-      "p90_t3_years": 16.99,
-      "gate_failure_counts": {
-        "G4": 45
+    "agent2-wildcard-v4-as-submitted": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 185,
+      "survival_pct": 92.5,
+      "p10_t3_years": 15.75,
+      "p50_t3_years": 16.11,
+      "p90_t3_years": 16.46,
+      "fail_gate_counts": {
+        "G4": 15
       }
     },
-    "agent3-strict-w1a-v3": {
-      "draws": 200,
-      "independent_t3_survival_pct": 97.5,
-      "p50_t3_years": 22.4,
-      "p90_t3_years": 25.15,
-      "gate_failure_counts": {
-        "G7": 5
+    "agent3-strict-w1a-v4-as-submitted": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 187,
+      "survival_pct": 93.5,
+      "p10_t3_years": 21.84,
+      "p50_t3_years": 22.57,
+      "p90_t3_years": 25.55,
+      "fail_gate_counts": {
+        "G7": 13
+      }
+    },
+    "04b-houdin-rope-equalized": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 199,
+      "survival_pct": 99.5,
+      "p10_t3_years": 15.98,
+      "p50_t3_years": 16.65,
+      "p90_t3_years": 17.33,
+      "fail_gate_counts": {
+        "G4": 1
+      }
+    },
+    "06b-rosell-rope-equalized": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 199,
+      "survival_pct": 99.5,
+      "p10_t3_years": 19.74,
+      "p50_t3_years": 20.58,
+      "p90_t3_years": 21.42,
+      "fail_gate_counts": {
+        "G4": 1
+      }
+    },
+    "agent1-blind-rope-equalized": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 200,
+      "survival_pct": 100.0,
+      "p10_t3_years": 15.28,
+      "p50_t3_years": 15.62,
+      "p90_t3_years": 15.95,
+      "fail_gate_counts": {}
+    },
+    "agent2-wildcard-v4-rope-equalized": {
+      "n_draws": 200,
+      "varying_primitives": 34,
+      "pass_count": 199,
+      "survival_pct": 99.5,
+      "p10_t3_years": 15.75,
+      "p50_t3_years": 16.11,
+      "p90_t3_years": 16.46,
+      "fail_gate_counts": {
+        "G4": 1
       }
     }
-  }
+  },
+  "runtime_seconds": 1.83
 }

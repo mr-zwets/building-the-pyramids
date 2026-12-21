@@ -209,8 +209,12 @@ def compute_haul_force_bound(
     )
     k_dyn = primitives.dynamic_surge_factor.pick(primitive_corner)
 
-    steady_n = mass_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
-    breakaway_n = mass_kg * g * (math.sin(theta) + mu_s * math.cos(theta))
+    steady_raw = mass_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
+    breakaway_raw = mass_kg * g * (math.sin(theta) + mu_s * math.cos(theta))
+    # On gentle downhill grades where |sin(theta)| < mu*cos(theta), hauling force stays positive;
+    # if downhill gravity exceeds friction, abs() governs braking/runaway tension.
+    steady_n = abs(steady_raw)
+    breakaway_n = abs(breakaway_raw)
     design_n = k_dyn * max(steady_n, breakaway_n)
 
     f_hum_sus = primitives.human_sustained_pull_n.pick(primitive_corner)
@@ -315,20 +319,26 @@ def compute_gravity_wall_equilibrium(
     b_ot = math.sqrt((2.00 * m_o) / max(0.625 * 0.44 * gamma_w * h, 1.0))
     req_b = max(b_slide, b_ot)
 
-    # Physical wall proportion provided by each construction typology:
-    # - dressed_stone_retained: cyclopean battered limestone gravity walls (B ~ 0.48*H up to 26 m;
-    #   sound up to ~55 m, fails sliding/overturning above ~60 m due to dry-masonry settlement & scale!)
-    # - tafla_mudbrick_cellular: cellular mudbrick/tafla walls (B ~ 0.44*H up to 14 m;
-    #   sound up to ~32 m, fails above ~38-45 m without stone buttressing)
+    # Uncapped Rankine gravity-wall sizing (Simulator v2.1: zero artificial width caps!).
+    # Walls are proportioned to satisfy Rankine sliding/overturning equilibrium, so tall
+    # dressed-stone ramps remain structurally stable while their masonry volume explodes as H^3 / grade.
+    # For cellular mudbrick/tafla walls (reed-mat reinforced, Arnold 1991), allowable internal
+    # mudbrick compressive stress (~0.70 MPa) governs physical crushing above ~35-40 m height.
     if wall_type == "dressed_stone_retained":
         eff_gamma_w = gamma_w
-        actual_b = max(2.5, min(0.48 * h, 26.0))
+        actual_b = max(2.5, req_b)
+        wall_crush_limit_mpa = 8.25
     elif wall_type == "tafla_mudbrick_cellular":
-        eff_gamma_w = 1750.0 * g
-        actual_b = max(2.0, min(0.44 * h, 14.0))
+        eff_gamma_w = 1800.0 * g
+        b_slide_mb = (1.50 * p_a) / max(0.625 * eff_gamma_w * h * mu_joint, 1.0)
+        b_ot_mb = math.sqrt((2.00 * m_o) / max(0.625 * 0.44 * eff_gamma_w * h, 1.0))
+        req_b = max(b_slide_mb, b_ot_mb)
+        actual_b = max(2.0, req_b)
+        wall_crush_limit_mpa = 0.95
     else:
         eff_gamma_w = gamma_w
-        actual_b = max(1.5, 0.36 * h)
+        actual_b = max(1.5, req_b)
+        wall_crush_limit_mpa = 8.25
 
     w_wall = 0.625 * eff_gamma_w * actual_b * h
     fos_slide = (mu_joint * w_wall) / max(p_a, 1.0)
@@ -337,6 +347,8 @@ def compute_gravity_wall_equilibrium(
     x_res = (w_wall * 0.44 * actual_b - m_o) / max(w_wall, 1.0)
     ecc = max(0.0, 0.5 * actual_b - x_res)
     toe_pa = (w_wall / max(actual_b, 0.5)) * (1.0 + 6.0 * min(ecc / max(actual_b, 0.5), 0.5))
+    toe_mpa = toe_pa / 1e6
+    fos_crush = wall_crush_limit_mpa / max(toe_mpa, 0.001)
     return GravityWallResult(
         height_m=h,
         lateral_thrust_mn_per_m=p_a / 1e6,
@@ -345,6 +357,6 @@ def compute_gravity_wall_equilibrium(
         actual_wall_base_m=actual_b,
         sliding_fos=fos_slide,
         overturning_fos=fos_ot,
-        toe_bearing_mpa=toe_pa / 1e6,
-        min_fos=min(fos_slide, fos_ot),
+        toe_bearing_mpa=toe_mpa,
+        min_fos=min(fos_slide, fos_ot, fos_crush),
     )

@@ -1,5 +1,11 @@
 # Findings Log
 
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v2` as
+> each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
+> v2 red-team physics, and v2.1 peer-review fixes). **For current, reconciled Simulator v2.1
+> numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
+> and the live generated tables in [reports/](../reports/README.md).**
+
 Dated findings from closed-form bounds and simulation runs that refine what we believe about
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 

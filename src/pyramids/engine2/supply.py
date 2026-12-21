@@ -165,17 +165,11 @@ def evaluate_engine2_supply(
     has_granite = len(granite_megs) > 0
     barge_workers = deployed_phyles * 40 + (160 if has_granite else 0)
 
-    # 4. Cross-Site Granite Cutting/Dressing & Critical-Path Deadline (derived from site.megaliths!)
-    granite_surface_m2 = sum(
-        m.count * 2.0 * (m.length_m * m.width_m + m.length_m * m.height_m + m.width_m * m.height_m)
-        for m in granite_megs
-    )
-    # ~3.0 cm kerf/dressing removal across precision granite faces (matches Khufu ~6.3e7 cm3!)
-    granite_worked_cm3 = granite_surface_m2 * 3.0e4 * rework_mult
+    # 4. Cross-Site Granite Cutting/Dressing & Course-Span Critical-Path Deadline (v2.1!)
+    # Uses explicit per-element dressed_face_fraction, saw_fraction, dressing_depth_cm & course span
+    # [enclosing_course_min, enclosing_course_max] so casing bands aren't serialized before Course 2.
     saw_rate = primitives.copper_saw_granite_cm3_per_hr.pick(corner) * profile.power_multiplier
     pound_rate = primitives.dolerite_pound_granite_cm3_per_hr.pick(corner) * profile.power_multiplier
-    granite_saw_cm3 = granite_worked_cm3 * 0.35
-    granite_pound_cm3 = granite_worked_cm3 * 0.65
     if has_hardened_tech:
         saw_rate *= 10.0
         pound_rate *= 5.0
@@ -183,29 +177,59 @@ def evaluate_engine2_supply(
     else:
         cu_loss_g_cm3 = primitives.copper_loss_g_per_cm3_granite.pick(corner)
 
-    granite_worker_hrs = (
-        (granite_saw_cm3 / max(saw_rate, 0.1)) * 2.0 + (granite_pound_cm3 / max(pound_rate, 0.1))
-        if granite_worked_cm3 > 0.0
-        else 0.0
-    )
-    granite_worker_years = granite_worker_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
+    granite_saw_cm3 = 0.0
+    granite_pound_cm3 = 0.0
+    granite_pre_items: list[tuple[int, float]] = []  # (target_course, worker_hrs)
+    granite_post_place_hrs = 0.0
+    for m in granite_megs:
+        sa_m2 = (
+            m.count
+            * 2.0
+            * (m.length_m * m.width_m + m.length_m * m.height_m + m.width_m * m.height_m)
+            * m.dressed_face_fraction
+        )
+        worked_cm3 = sa_m2 * (m.dressing_depth_cm * 1.0e4) * rework_mult
+        m_saw = worked_cm3 * m.saw_fraction
+        m_pound = worked_cm3 * (1.0 - m.saw_fraction)
+        granite_saw_cm3 += m_saw
+        granite_pound_cm3 += m_pound
+        m_hrs = (m_saw / max(saw_rate, 0.1)) * 2.0 + (m_pound / max(pound_rate, 0.1))
+        if m.dressed_top_down_after_placement:
+            granite_post_place_hrs += m_hrs
+        else:
+            target_c = (
+                m.enclosing_course_max if m.enclosing_course_max is not None else m.enclosing_course_min
+            )
+            granite_pre_items.append((target_c, m_hrs))
 
+    granite_pre_place_hrs = sum(h for _, h in granite_pre_items)
+    granite_worker_hrs = granite_pre_place_hrs + granite_post_place_hrs
+    granite_worker_years = granite_worker_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
+    granite_post_worker_years = granite_post_place_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
+
+    eff_bulk_pre_stall = max(engine1_bulk_years, quarry_years, tura_barge_years)
     if has_granite:
         max_granite_specialists = 1200 if has_hardened_tech else 450
         granite_specialists = min(max_granite_specialists, max(80, int(da.peak_workforce * 0.05)))
         granite_prep_years = granite_worker_years / max(granite_specialists, 1)
-        # Derive exact cumulative volume fraction up to first granite enclosing course!
-        first_g_course = min(m.enclosing_course_min for m in granite_megs)
-        vol_before_g = sum(c.gross_volume_m3 for c in site.courses if c.course < first_g_course)
-        vol_frac_g = min(0.95, max(0.05, vol_before_g / max(site.gross_volume_m3, 1.0)))
-        eff_bulk_pre_stall = max(engine1_bulk_years, quarry_years, tura_barge_years)
-        granite_deadline_years = 2.0 + vol_frac_g * eff_bulk_pre_stall
-        granite_stall_years = max(0.0, granite_prep_years - granite_deadline_years)
+        post_dress_years = granite_post_worker_years / max(granite_specialists, 1)
+        # Evaluate cumulative granite schedule at each enclosing-course milestone!
+        # (Khufu Course 50 King's Chamber beams enforce their Course-50 deadline;
+        # Menkaure Courses 1-22 granite casing spans up to Course 22 instead of stalling at Course 2!)
+        worst_pre_stall = 0.0
+        cum_hrs = 0.0
+        for target_c, m_hrs in sorted(granite_pre_items, key=lambda item: item[0]):
+            cum_hrs += m_hrs
+            cum_yrs = cum_hrs / max(work_days_yr * da.effective_shift_hours * granite_specialists, 1.0)
+            vol_upto_g = sum(c.gross_volume_m3 for c in site.courses if c.course <= target_c)
+            vol_frac_g = min(0.95, max(0.05, vol_upto_g / max(site.gross_volume_m3, 1.0)))
+            deadline_yrs = 2.0 + vol_frac_g * eff_bulk_pre_stall
+            worst_pre_stall = max(worst_pre_stall, cum_yrs - deadline_yrs)
+        granite_stall_years = worst_pre_stall + post_dress_years
     else:
         granite_specialists = 0
         granite_prep_years = 0.0
         granite_stall_years = 0.0
-        eff_bulk_pre_stall = max(engine1_bulk_years, quarry_years, tura_barge_years)
 
     # Consistent unbundled transition_years across G6, G7, simulator & stochastic!
     coupled_total_years = (
@@ -253,20 +277,19 @@ def evaluate_engine2_supply(
                     else:
                         unique_rig_tracks.add(key)
 
+    rig_timber_scale = 0.65 if has_hardened_tech else 1.0
     timber_m3_required = (
         v_masonry * 0.004
         + engine1_total_temp_fill_m3 * 0.005
-        + (0.0 if has_hardened_tech else len(unique_rig_tracks) * 2800.0 + rig_phase_extensions * 700.0)
+        + rig_timber_scale * (len(unique_rig_tracks) * 2800.0 + rig_phase_extensions * 700.0)
     )
     timber_ceiling_m3 = (
         120000.0 if da.climate_regime == "green_sahara_wet" else site.regional_timber_ceiling_arid_m3
     )
 
-    # 7. Rope Wear & Replacement Tonnage (plant-fiber fatigue over ~750 lift cycles/set)
-    # rope_work_km_blocks counts block-km-ropes; ~2.0 kg/m avg 55 mm rope / 750 cycles
-    rope_wear_tonnes = (
-        0.0 if has_hardened_tech else (engine1_rope_work_km_blocks * 1000.0 * 2.0) / (750.0 * 1000.0)
-    )
+    # 7. Rope Wear & Replacement Tonnage (plant-fiber fatigue; Roman rigs still wear hemp hawsers at 0.5x!)
+    rope_wear_scale = 0.50 if has_hardened_tech else 1.0
+    rope_wear_tonnes = rope_wear_scale * (engine1_rope_work_km_blocks * 1000.0 * 2.0) / (750.0 * 1000.0)
     rope_maker_workers = int(math.ceil((rope_wear_tonnes / max(coupled_total_years, 1.0)) * 2.2))
 
     # 8. Workforce Closure: Quarry + Dressing + Granite + Earthworks + Quarry-Haul + Stacking + Barges + Support
@@ -416,7 +439,7 @@ def evaluate_engine2_supply(
             f"{total_support:,} support/water/guards) exceeds peak_workforce cap ({da.peak_workforce:,})"
         )
 
-    forage_ceiling_kt = 6.0 if da.climate_regime == "late_ahp_arid" else 40.0
+    forage_ceiling_kt = 40.0 if da.climate_regime == "green_sahara_wet" else site.regional_forage_ceiling_kt
     if annual_forage_kt > 0.1:
         f_margin = (forage_ceiling_kt - annual_forage_kt) / forage_ceiling_kt
         margins.append((f_margin, "365day_animal_forage_supply"))

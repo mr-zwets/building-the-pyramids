@@ -7,14 +7,15 @@ orientation_error_arcmin: 30.0
 base_leveling_spread_m: 0.04
 gross_volume_m3: 45000.0
 bedrock_volume_fraction:
-  low: 0.2
-  central: 0.3
-  high: 0.4
+  low: 0.55
+  central: 0.65
+  high: 0.75
   unit: fraction
   source_id: vranich_2006
   tier: T1
   lock_status: BOUNDED_ESTIMATE
-  notes: ''
+  notes: Compacted earthen terraced mound comprises ~65% of volume; stone revetments
+    & slabs ~35%.
 internal_void_and_porosity_fraction:
   low: 0.03
   central: 0.05
@@ -57,6 +58,7 @@ regional_copper_annual_ceiling_t: 10.0
 regional_copper_stockpile_t: 40.0
 regional_timber_ceiling_arid_m3: 15000.0
 regional_fuel_ceiling_arid_kt: 120.0
+regional_forage_ceiling_kt: 20.0
 megaliths:
 - id: puma_punku_sandstone_slabs
   name: Red Sandstone Megalithic Platform Slabs (~131 t)
@@ -71,20 +73,22 @@ megaliths:
   height_m: 1.1
   clear_span_m: 0.0
   enclosing_course_min: 3
+  saw_fraction: 0.0
   source_id: protzen_nair_2013
 - id: puma_punku_andesite_hblocks
-  name: Precision-Cut Andesite Gate & H-Block Megaliths (~25 t)
-  lithology: andesite_granite_hard
+  name: Precision-Cut Andesite H-Blocks (~0.6 t) & Monolithic Gateways (~10 t)
+  lithology: tiwanaku_andesite
   elevation_z_m: 4.0
-  count: 20
-  unit_mass_low_kg: 15000.0
-  unit_mass_central_kg: 25000.0
-  unit_mass_high_kg: 35000.0
-  length_m: 3.2
-  width_m: 2.0
-  height_m: 1.5
+  count: 40
+  unit_mass_low_kg: 500.0
+  unit_mass_central_kg: 800.0
+  unit_mass_high_kg: 10000.0
+  length_m: 1.0
+  width_m: 0.99
+  height_m: 0.55
   clear_span_m: 0.0
   enclosing_course_min: 4
+  saw_fraction: 0.0
   source_id: protzen_nair_2013
 quarries:
 - id: kimsachata_sandstone_quarry
@@ -95,6 +99,14 @@ quarries:
   transport_mode: overland
   max_working_face_m: 300.0
   source_id: vranich_2006_protzen_2013
+- id: cerro_ccapia_andesite_quarry
+  name: Cerro Ccapia / Copacabana Andesite Quarry (~90 km across Lake Titicaca)
+  lithology: tiwanaku_andesite
+  distance_m: 90000.0
+  elevation_below_base_m: 38.0
+  transport_mode: river_plus_escarpment
+  max_working_face_m: 200.0
+  source_id: protzen_nair_2013
 plateau:
   base_elevation_asl_m: 3850.0
   nile_floodplain_asl_m: 3812.0

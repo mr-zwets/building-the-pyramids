@@ -305,22 +305,48 @@ def evaluate_engine1_gates(
                 )
 
     # Dedicated megalith ramp fill if corridor_width_m exceeds underlying bulk phase width
-    if heaviest_meg is not None and mp.final_lift_mechanism in (
-        EdgeType.STRAIGHT_RAMP,
-        EdgeType.HATNUB_RAMP,
+    # OR if megalith straight ramp rises higher than the underlying straight ramp phase!
+    if (
+        heaviest_meg is not None
+        and mp.final_lift_mechanism in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+        and mp.grade_tan_theta > 0.0
     ):
+        max_meg_z_g1 = max(m.elevation_z_m for m in site.megaliths)
         meg_phase = _phase_for_course(plan, heaviest_meg.enclosing_course_min)
         bulk_w = (
             max(1, meg_phase.lanes_up + meg_phase.lanes_down)
             * meg_phase.lane_width_m
             * meg_phase.parallel_tracks_per_face
         )
-        if mp.corridor_width_m > bulk_w + 1.0:
+        straight_max_z = max(
+            (
+                site.courses[p.course_end - 1].z_top_m
+                for p in plan.lifting_phases
+                if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+            ),
+            default=0.0,
+        )
+        if max_meg_z_g1 > straight_max_z + 1.0:
+            rv_hi = compute_straight_ramp_volume(
+                site, primitives, max_meg_z_g1, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
+            )
+            rv_lo = (
+                compute_straight_ramp_volume(
+                    site, primitives, straight_max_z, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
+                )
+                if straight_max_z > 0.5
+                else None
+            )
+            extra_v = max(0.0, rv_hi.retained_volume_m3 - (rv_lo.retained_volume_m3 if rv_lo else 0.0))
+            total_temp_vol += extra_v
+            recycled_vol += extra_v * 0.30
+            disposed_vol += extra_v * 0.70
+        elif mp.corridor_width_m > bulk_w + 1.0:
             extra_w = mp.corridor_width_m - bulk_w
             rv_extra = compute_straight_ramp_volume(
                 site,
                 primitives,
-                heaviest_meg.elevation_z_m,
+                max_meg_z_g1,
                 mp.grade_tan_theta,
                 extra_w,
                 "south",
@@ -474,32 +500,52 @@ def evaluate_engine1_gates(
                     f"for unshored step-lever staging"
                 )
 
-    # Megalith swept-path corner & corridor checks (guarded for zero-megalith sites like Djoser/Red!)
-    if heaviest_meg is not None:
+    # Megalith swept-path corner, corridor & elevation-coverage checks across ALL site.megaliths
+    for meg in site.megaliths:
         if mp.has_90deg_turns:
-            req_meg_pad = min_corner_turn_pad_m(heaviest_meg.length_m, heaviest_meg.width_m, 0.75)
+            req_meg_pad = min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.75)
             meg_pad_margin = (mp.turn_pad_width_m - req_meg_pad) / req_meg_pad
             if meg_pad_margin < g2_min_margin:
                 g2_min_margin = meg_pad_margin
-                g2_worst_z = heaviest_meg.elevation_z_m
-                g2_worst_course = heaviest_meg.enclosing_course_min
+                g2_worst_z = meg.elevation_z_m
+                g2_worst_course = meg.enclosing_course_min
             if mp.turn_pad_width_m < req_meg_pad:
                 g2_violations.append(
-                    f"Megalith 90-deg turn pad {mp.turn_pad_width_m:.2f} m < required "
-                    f"{req_meg_pad:.2f} m for {heaviest_meg.length_m:.1f} m monolith"
+                    f"Megalith '{meg.id}' 90-deg turn pad {mp.turn_pad_width_m:.2f} m < required "
+                    f"{req_meg_pad:.2f} m for {meg.length_m:.1f} m monolith"
                 )
-        if mp.corridor_width_m < heaviest_meg.width_m + 1.0:
+        if mp.corridor_width_m < meg.width_m + 1.0:
             g2_violations.append(
-                f"Megalith corridor width {mp.corridor_width_m:.2f} m too tight for "
-                f"{heaviest_meg.width_m:.2f} m wide monolith + clearance"
+                f"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.2f} m too tight for "
+                f"{meg.width_m:.2f} m wide monolith + clearance"
             )
-        # Prevent infinite corridor_width_m exploit
-        meg_face_w = site.deck_side_m(heaviest_meg.elevation_z_m)
+        meg_face_w = site.deck_side_m(meg.elevation_z_m)
         if meg_face_w > 0.0 and mp.corridor_width_m > meg_face_w * 0.85:
             g2_violations.append(
-                f"Megalith corridor width {mp.corridor_width_m:.1f} m exceeds usable face width "
-                f"{meg_face_w * 0.85:.1f} m at z={heaviest_meg.elevation_z_m:.1f} m"
+                f"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.1f} m exceeds usable face "
+                f"width {meg_face_w * 0.85:.1f} m at z={meg.elevation_z_m:.1f} m"
             )
+        # Check elevation coverage: if a straight/Hatnub megalith ramp stops below an upper monolith,
+        # the covering upper phase must be geometrically able to turn/carry that monolith!
+        if meg.elevation_z_m > mp.handover_elevation_m + 1.5 and mp.final_lift_mechanism in (
+            EdgeType.STRAIGHT_RAMP,
+            EdgeType.HATNUB_RAMP,
+        ):
+            cov_phase = _phase_for_course(plan, meg.enclosing_course_min)
+            if cov_phase.edge_type in (
+                EdgeType.ZIGZAG_RAMP,
+                EdgeType.SPIRAL_RAMP,
+                EdgeType.INTERNAL_RAMP,
+                EdgeType.INTEGRATED_EDGE_RAMP,
+            ):
+                req_cov_pad = min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.75)
+                if cov_phase.corner_turn_pad_m < req_cov_pad:
+                    g2_violations.append(
+                        f"Upper monolith '{meg.id}' at z={meg.elevation_z_m:.1f} m sits above "
+                        f"megalith handover ({mp.handover_elevation_m:.1f} m) and cannot navigate "
+                        f"phase '{cov_phase.name}' turn pad ({cov_phase.corner_turn_pad_m:.2f} m < "
+                        f"{req_cov_pad:.2f} m required)"
+                    )
 
     # Bridging over Grand Gallery trench (only on sites that have one!)
     if site.has_grand_gallery and not mp.bridging_over_grand_gallery:
@@ -610,24 +656,23 @@ def evaluate_engine1_gates(
                     f"fractured rock-mass limit {rockmass_allow_mpa:.1f} MPa (FoS={fos_bear:.2f})"
                 )
 
-    # Non-uniform contact concentration (3.0x on uneven sleepers) for heaviest megalith runner
+    # Non-uniform contact concentration (3.0x on uneven sleepers) across ALL site.megaliths
     runner_stress_mpa = 0.0
-    if heaviest_meg is not None:
-        meg_mass_g3 = _megalith_mass(heaviest_meg, corner)
-        # Scale runner count with monolith width so wide Baalbek-class sledges use realistic cribbing
-        n_runners = max(2, int(math.ceil(heaviest_meg.width_m / 1.0)))
-        runner_area_m2 = n_runners * heaviest_meg.length_m * 0.25
-        runner_stress_mpa = (3.0 * meg_mass_g3 * g) / (runner_area_m2 * 1e6)
-        # Stone-paved / acacia sleeper limit ~2.5 MPa vs damp tafla ~1.2 MPa
+    for meg in site.megaliths:
+        meg_mass_g3 = _megalith_mass(meg, corner)
+        n_runners = max(2, int(math.ceil(meg.width_m / 1.0)))
+        runner_area_m2 = n_runners * meg.length_m * 0.25
+        m_runner_mpa = (3.0 * meg_mass_g3 * g) / (runner_area_m2 * 1e6)
+        runner_stress_mpa = max(runner_stress_mpa, m_runner_mpa)
         allow_runner_mpa = 2.5 if has_hardened_tech else 1.5
-        fos_runner = allow_runner_mpa / max(runner_stress_mpa, 0.01)
+        fos_runner = allow_runner_mpa / max(m_runner_mpa, 0.01)
         if fos_runner < g3_min_fos:
             g3_min_fos = fos_runner
-            g3_worst_z = heaviest_meg.elevation_z_m
-            g3_worst_course = heaviest_meg.enclosing_course_min
+            g3_worst_z = meg.elevation_z_m
+            g3_worst_course = meg.enclosing_course_min
         if fos_runner < 1.2:
             g3_violations.append(
-                f"Heaviest monolith non-uniform runner contact stress {runner_stress_mpa:.2f} MPa "
+                f"Monolith '{meg.id}' non-uniform runner contact stress {m_runner_mpa:.2f} MPa "
                 f"exceeds sleeper/tafla track limit {allow_runner_mpa:.1f} MPa (FoS={fos_runner:.2f})"
             )
 
@@ -680,18 +725,23 @@ def evaluate_engine1_gates(
         if not has_hardened_tech and mu_k < 0.055:
             mu_k = 0.055
 
-        # Wire NovelAssumptionParams checks (closes dead-field loophole!)
+        # Wire NovelAssumptionParams checks (closes dead-field loophole; handles cast-slurry batches!)
         mu_s_override: float | None = None
         if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
             na = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
             mu_s_override = max(mu_k, na.breakaway_friction_mu_s)
-            if na.max_payload_kg < max_blk_kg:
-                g4_min_fos = min(g4_min_fos, na.max_payload_kg / max_blk_kg)
+            eff_payload_req_kg = (
+                300.0
+                if plan.disputed_assumptions.stone_form in ("partial_cast_core", "full_cast_limestone")
+                else max_blk_kg
+            )
+            if na.max_payload_kg < eff_payload_req_kg:
+                g4_min_fos = min(g4_min_fos, na.max_payload_kg / eff_payload_req_kg)
                 g4_worst_z = c_start.z_bottom_m
                 g4_worst_course = c_start.course
                 g4_violations.append(
                     f"Phase '{phase.name}': NovelAssumption max_payload_kg ({na.max_payload_kg:.0f} kg) "
-                    f"< heaviest course block ({max_blk_kg:.0f} kg)"
+                    f"< heaviest course payload ({eff_payload_req_kg:.0f} kg)"
                 )
             if (
                 na.energy_reset_mode == "green_sahara_gravity_catchment"
@@ -736,17 +786,30 @@ def evaluate_engine1_gates(
                 f"rope weight, derate={derate:.2f}x)"
             )
 
-        # Masonry headframe / anchor pullout check on steep flank hoists (grade >= 0.8)
+        # Continuous external crest-headframe anchor pullout check (NO grade >= 0.80 step cliff!)
+        # Internal COUNTERWEIGHT shafts anchor against deep interior core masonry; external FLANK_TRACK
+        # or external NOVEL_EDGE crest-redirected hoists pull outward against unmortared edge courses.
+        phase_na_drive = (
+            plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.drive_mode
+            if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref
+            else None
+        )
         if (
-            phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
-            and grade >= 0.8
+            (
+                phase.edge_type == EdgeType.FLANK_TRACK
+                or (
+                    phase.edge_type == EdgeType.NOVEL_EDGE
+                    and phase_na_drive != "capstan_winch"
+                    and phase.rope_redirection != "none"
+                )
+            )
+            and grade > 0.25
             and not has_hardened_tech
         ):
             # Outward horizontal tension component pulling against top-course edge masonry
+            # At the course where max_blk_kg is lifted, backing blocks on that deck also weigh max_blk_kg
             f_horiz_n = total_rope_tension_n * math.cos(theta_p)
-            # An embedded timber deadman frame across ~16 interlocked top-course blocks resists sliding
-            top_blk_kg = c_end.typical_block_mass_kg
-            anchor_res_n = 16.0 * mu_joint * top_blk_kg * g
+            anchor_res_n = 16.0 * mu_joint * max_blk_kg * g
             anchor_fos = anchor_res_n / max(f_horiz_n, 1.0)
             if anchor_fos < g4_min_fos:
                 g4_min_fos = anchor_fos
@@ -754,9 +817,25 @@ def evaluate_engine1_gates(
                 g4_worst_course = c_end.course
             if anchor_fos < 1.5:
                 g4_violations.append(
-                    f"Phase '{phase.name}': steep headframe outward pull ({f_horiz_n / 1e3:.0f} kN) "
+                    f"Phase '{phase.name}': external crest headframe outward pull ({f_horiz_n / 1e3:.0f} kN) "
                     f"exceeds top-course masonry anchor resistance ({anchor_res_n / 1e3:.0f} kN, "
                     f"FoS={anchor_fos:.2f} < 1.50)"
+                )
+
+        # Sheave-packing width check for rotating sheaves on bulk phases
+        if phase.rope_redirection == "rotating_sheave":
+            pitch_m = (
+                max(1.6 * phase.rope_diameter_m, 0.14)
+                if has_hardened_tech
+                else max(2.2 * phase.rope_diameter_m, 0.18)
+            )
+            req_sheave_w = math.ceil(phase.rope_count / 2.0) * pitch_m
+            avail_sheave_w = phase.lane_width_m * 0.85
+            if req_sheave_w > avail_sheave_w:
+                g4_min_fos = min(g4_min_fos, avail_sheave_w / max(req_sheave_w, 0.01))
+                g4_violations.append(
+                    f"Phase '{phase.name}': {phase.rope_count} x {phase.rope_diameter_m * 1e3:.0f} mm "
+                    f"sheaves need {req_sheave_w:.2f} m bank width > lane clearance {avail_sheave_w:.2f} m"
                 )
 
         # Timber bending stress check for levers, rolling cradles & timber novel frames
@@ -806,39 +885,53 @@ def evaluate_engine1_gates(
                 water_m3 = n_blks * 5.0
                 water_lift_extra_j += (water_m3 / 1000.0) * hb.water_lift_energy_mj_per_1000m3 * 1e6 / 0.40
 
-    # Megalith rigging, perpendicular-to-grain roller crushing, anchor pullout & flexural check
+    # Megalith rigging, sheave-packing, scaled roller Hertzian contact, continuous anchor pullout & flexure
+    # Checked across ALL site.megaliths (closes upper-course unchecked-monolith loophole!)
     meg_rope_fos = 5.0
     meg_tension_n = 0.0
     meg_hf = None
-    meg_grade = mp.grade_tan_theta
-    if heaviest_meg is not None:
-        meg_mass = _megalith_mass(heaviest_meg, corner)
+    meg_hfs: list[tuple[MegalithElement, float, float]] = []  # (meg, steady_pull_n, grade)
+    meg_rope_work_km_blocks = 0.0
+    meg_na_params = (
+        plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params
+        if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref
+        else None
+    )
+    local_q_g4 = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+
+    for meg in site.megaliths:
+        meg_mass = _megalith_mass(meg, corner)
         meg_mu = _effective_mu_k(
             mp.lubricant, mp.final_lift_mechanism, plan, mp.novel_assumption_ref, primitives, corner
         )
         if not has_hardened_tech and meg_mu < 0.055:
             meg_mu = 0.055
         meg_mu_s_override: float | None = None
-        if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref:
-            na_meg = plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params
-            meg_mu_s_override = max(meg_mu, na_meg.breakaway_friction_mu_s)
-            if na_meg.max_payload_kg < meg_mass:
-                g4_min_fos = min(g4_min_fos, na_meg.max_payload_kg / meg_mass)
+        if meg_na_params is not None:
+            meg_mu_s_override = max(meg_mu, meg_na_params.breakaway_friction_mu_s)
+            if meg_na_params.max_payload_kg < meg_mass:
+                g4_min_fos = min(g4_min_fos, meg_na_params.max_payload_kg / meg_mass)
                 g4_violations.append(
-                    f"Megalith NovelAssumption max_payload_kg ({na_meg.max_payload_kg:.0f} kg) "
-                    f"< heaviest monolith ({meg_mass:.0f} kg)"
+                    f"Megalith '{meg.id}' NovelAssumption max_payload_kg "
+                    f"({meg_na_params.max_payload_kg:.0f} kg) < monolith ({meg_mass:.0f} kg)"
                 )
 
-        meg_grade = (
+        m_grade = (
             math.tan(math.radians(min(site.slope_deg, 80.0)))
             if mp.final_lift_mechanism == EdgeType.FLANK_TRACK
             else mp.grade_tan_theta
         )
-        meg_theta = math.atan(meg_grade)
-        meg_hf = compute_haul_force_bound(meg_mass, meg_grade, meg_mu, primitives, corner, meg_mu_s_override)
-        meg_slope_len = min(heaviest_meg.elevation_z_m / max(math.sin(meg_theta), 0.08), 250.0)
+        m_theta = math.atan(m_grade)
+        m_hf = compute_haul_force_bound(meg_mass, m_grade, meg_mu, primitives, corner, meg_mu_s_override)
+        meg_hfs.append((meg, m_hf.steady_pull_n, m_grade))
+        if abs(math.sin(m_theta)) >= 0.05:
+            m_slope_len = min(max(meg.elevation_z_m, 10.0) / abs(math.sin(m_theta)), 250.0)
+        else:
+            m_slope_len = min(local_q_g4.distance_m if local_q_g4 else 150.0, 250.0)
+        meg_rope_work_km_blocks += (meg.count * m_slope_len * mp.rope_count) / 1000.0
+
         meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)
-        meg_rope_wt_n = meg_rope_area * meg_slope_len * 800.0 * g * math.sin(meg_theta)
+        meg_rope_wt_n = meg_rope_area * m_slope_len * 800.0 * g * max(0.0, math.sin(m_theta))
         meg_wrap = (
             math.pi
             if mp.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.FLANK_TRACK, EdgeType.NOVEL_EDGE)
@@ -846,83 +939,112 @@ def evaluate_engine1_gates(
             else (math.pi / 2.0 if mp.rope_redirection != "none" else 0.0)
         )
         meg_cap = _rope_capstan_multiplier(mp.rope_redirection, primitives, corner, meg_wrap)
-        meg_tension_n = (meg_hf.design_pull_n + meg_rope_wt_n) * meg_cap
+        # Mechanical advantage (e.g., compound pulley/capstan tackle) reduces single-line tension on haul lead
+        ma_div = (
+            max(1.0, meg_na_params.mechanical_advantage * meg_na_params.mechanical_efficiency)
+            if meg_na_params is not None and meg_na_params.drive_mode == "capstan_winch"
+            else 1.0
+        )
+        m_tension_n = ((m_hf.design_pull_n / ma_div) + meg_rope_wt_n) * meg_cap
         meg_derate = _rope_derating_factor(mp.rope_count, mp.rope_redirection, has_hardened_tech)
-        meg_rope_fos = (rope_ult_pa * meg_derate * meg_rope_area) / max(meg_tension_n, 1.0)
-        if meg_rope_fos < g4_min_fos:
-            g4_min_fos = meg_rope_fos
-            g4_worst_z = heaviest_meg.elevation_z_m
-            g4_worst_course = heaviest_meg.enclosing_course_min
-        if meg_rope_fos < 1.5:
+        m_rope_fos = (rope_ult_pa * meg_derate * meg_rope_area) / max(m_tension_n, 1.0)
+        if m_rope_fos < meg_rope_fos:
+            meg_rope_fos = m_rope_fos
+        if m_tension_n > meg_tension_n:
+            meg_tension_n = m_tension_n
+            meg_hf = m_hf
+        if m_rope_fos < g4_min_fos:
+            g4_min_fos = m_rope_fos
+            g4_worst_z = meg.elevation_z_m
+            g4_worst_course = meg.enclosing_course_min
+        if m_rope_fos < 1.5:
             g4_violations.append(
-                f"Megalith ({meg_mass / 1e3:.0f} t) derated rope FoS={meg_rope_fos:.2f} < 1.50 "
-                f"(tension={meg_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)"
+                f"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) derated rope FoS={m_rope_fos:.2f} < 1.50 "
+                f"(tension={m_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)"
             )
 
-        # Perpendicular-to-grain Hertzian roller contact stress check on rolling wood under monoliths
-        meg_na_sum = (
-            plan.get_novel_assumption(mp.novel_assumption_ref).summary.lower()
-            if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref
-            else ""
-        )
+        # Sheave-bank corridor packing width check (closes infinite parallel-rope loophole!)
+        if mp.rope_redirection == "rotating_sheave":
+            pitch_m = (
+                max(1.6 * mp.rope_diameter_m, 0.14)
+                if has_hardened_tech
+                else max(2.2 * mp.rope_diameter_m, 0.18)
+            )
+            req_sheave_w = math.ceil(mp.rope_count / 2.0) * pitch_m
+            avail_sheave_w = mp.corridor_width_m * 0.85
+            if req_sheave_w > avail_sheave_w:
+                g4_min_fos = min(g4_min_fos, avail_sheave_w / max(req_sheave_w, 0.01))
+                g4_violations.append(
+                    f"Megalith '{meg.id}': {mp.rope_count} x {mp.rope_diameter_m * 1e3:.0f} mm sheaves "
+                    f"need {req_sheave_w:.2f} m width > corridor clearance {avail_sheave_w:.2f} m"
+                )
+
+        # Typed roller contact check (ZERO prose substring matching!) scaled to monolith dimensions
         uses_wood_rollers = mp.lubricant == "rolling_wood" or (
-            "roller" in meg_na_sum and "zero" not in meg_na_sum and "no roller" not in meg_na_sum
+            meg_na_params is not None and meg_na_params.contact_type == "wood_rollers"
         )
         if not has_hardened_tech and uses_wood_rollers:
-            # 6 effective acacia rollers (D=0.20 m, E_perp ~ 1.5 GPa) on 0.6 m rail contact width
-            normal_n = meg_mass * g * math.cos(meg_theta)
-            w_line = normal_n / (6.0 * 0.60)  # N/m per roller line contact
-            p0_pa = math.sqrt((w_line * 1.5e9) / (math.pi * 0.10 * (1.0 - 0.35**2)))
+            n_rollers = max(4, int(meg.length_m / 0.80))
+            contact_w = max(0.60, meg.width_m * 0.70)
+            normal_n = meg_mass * g * math.cos(m_theta)
+            w_line = normal_n / (n_rollers * contact_w)
+            p0_pa = math.sqrt((w_line * 1.5e9) / (math.pi * 0.12 * (1.0 - 0.35**2)))
             roller_fos = acacia_perp_pa / max(p0_pa, 1.0)
             if roller_fos < g4_min_fos:
                 g4_min_fos = roller_fos
-                g4_worst_z = heaviest_meg.elevation_z_m
-                g4_worst_course = heaviest_meg.enclosing_course_min
+                g4_worst_z = meg.elevation_z_m
+                g4_worst_course = meg.enclosing_course_min
             if roller_fos < 1.2:
                 g4_violations.append(
-                    f"Megalith wood-roller Hertzian contact ({p0_pa / 1e6:.1f} MPa) crushes acacia "
-                    f"perpendicular to grain ({acacia_perp_pa / 1e6:.1f} MPa, FoS={roller_fos:.2f})"
+                    f"Megalith '{meg.id}' wood-roller Hertzian contact ({p0_pa / 1e6:.1f} MPa across "
+                    f"{n_rollers} rollers) crushes acacia perp to grain ({acacia_perp_pa / 1e6:.1f} MPa, "
+                    f"FoS={roller_fos:.2f})"
                 )
 
-        # Steep cantilevered megalith hoist anchor pullout check (grade >= 0.8 without hardened tech)
+        # Continuous external crest anchor pullout (NO grade >= 0.80 cliff!)
         if (
-            mp.final_lift_mechanism in (EdgeType.FLANK_TRACK, EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
-            and meg_grade >= 0.8
+            (
+                mp.final_lift_mechanism == EdgeType.FLANK_TRACK
+                or (
+                    mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
+                    and (meg_na_params is None or meg_na_params.drive_mode != "capstan_winch")
+                    and mp.rope_redirection != "none"
+                )
+            )
+            and m_grade > 0.25
             and not has_hardened_tech
         ):
-            meg_f_horiz = meg_tension_n * math.cos(meg_theta)
-            # Even a massive timber deadman grid anchoring ~25 backing blocks (~2.5 t each) holds ~367 kN
+            meg_f_horiz = m_tension_n * math.cos(m_theta)
             meg_anchor_res = 25.0 * mu_joint * 2500.0 * g
             meg_anchor_fos = meg_anchor_res / max(meg_f_horiz, 1.0)
             if meg_anchor_fos < g4_min_fos:
                 g4_min_fos = meg_anchor_fos
-                g4_worst_z = heaviest_meg.elevation_z_m
-                g4_worst_course = heaviest_meg.enclosing_course_min
+                g4_worst_z = meg.elevation_z_m
+                g4_worst_course = meg.enclosing_course_min
             if meg_anchor_fos < 1.5:
                 g4_violations.append(
-                    f"Steep megalith hoist outward pull ({meg_f_horiz / 1e3:.0f} kN) exceeds "
-                    f"unmortared backing-course anchor limit ({meg_anchor_res / 1e3:.0f} kN, "
+                    f"External megalith hoist '{meg.id}' outward pull ({meg_f_horiz / 1e3:.0f} kN) "
+                    f"exceeds unmortared backing-course anchor limit ({meg_anchor_res / 1e3:.0f} kN, "
                     f"FoS={meg_anchor_fos:.2f} < 1.50)"
                 )
 
-        # Granite flexural tensile stress check across clear span (wires granite_flexural_tensile_mpa!)
-        if heaviest_meg.clear_span_m > 0.0 and "granite" in heaviest_meg.lithology.lower():
+        # Granite flexural tensile stress check across clear span
+        if meg.clear_span_m > 0.0 and "granite" in meg.lithology.lower():
             gran_flex_pa = primitives.granite_flexural_tensile_mpa.pick(corner) * 1e6
-            # Simply supported beam self-weight bending moment M = w * L^2 / 8, Z = b*h^2/6
-            m_span = meg_mass * g * heaviest_meg.clear_span_m / 8.0
-            z_sec = heaviest_meg.width_m * (heaviest_meg.height_m**2) / 6.0
+            m_span = meg_mass * g * meg.clear_span_m / 8.0
+            z_sec = meg.width_m * (meg.height_m**2) / 6.0
             sig_flex = m_span / max(z_sec, 1e-3)
             flex_fos = gran_flex_pa / max(sig_flex, 1.0)
             g4_min_fos = min(g4_min_fos, flex_fos)
 
         if mp.final_lift_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE):
             g4_violations.append(
-                f"Megalith lift uses {mp.final_lift_mechanism.value}: cedar levers/cradles fail "
+                f"Megalith '{meg.id}' uses {mp.final_lift_mechanism.value}: cedar levers/cradles fail "
                 f"in bending/crushing under {meg_mass / 1e3:.0f} t monoliths"
             )
         if mp.final_lift_mechanism == EdgeType.WATER_LOCK:
             g4_violations.append(
-                f"Megalith lift uses water_lock: {meg_mass / 1e3:.0f} t monolith requires "
+                f"Megalith '{meg.id}' uses water_lock: {meg_mass / 1e3:.0f} t monolith requires "
                 f">{meg_mass / 1000.0:.0f} m3 submerged pontoon displacement in sealed high-head lock"
             )
 
@@ -1023,17 +1145,12 @@ def evaluate_engine1_gates(
         effective_deck_crew = min(active_on_deck, deck_spatial_cap)
         peak_deck_workers = max(peak_deck_workers, effective_deck_crew)
 
-        # Check rope-hauler approach lane packing (properly excludes LEVER_TIER, COUNTERWEIGHT, WATER_LOCK)
+        # Typed drive_mode check (ZERO prose substring matching!)
         is_counterweight_novel = (
             phase.edge_type == EdgeType.NOVEL_EDGE
             and phase.novel_assumption_ref is not None
-            and (
-                "counterweight" in plan.get_novel_assumption(phase.novel_assumption_ref).summary.lower()
-                or "funicular" in plan.get_novel_assumption(phase.novel_assumption_ref).summary.lower()
-                or "ballast" in plan.get_novel_assumption(phase.novel_assumption_ref).summary.lower()
-                or "gantry" in plan.get_novel_assumption(phase.novel_assumption_ref).summary.lower()
-                or "crane" in plan.get_novel_assumption(phase.novel_assumption_ref).summary.lower()
-            )
+            and plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.drive_mode
+            in ("counterweight_funicular", "gantry_crane", "capstan_winch")
         )
         if (
             phase.haul_unit == "human_gang"
@@ -1056,50 +1173,67 @@ def evaluate_engine1_gates(
     if heaviest_meg is not None and mp.runaway_arrest == "none":
         g5_violations.append("Megalith heavy-lift lacks physical runaway-arrest hardware")
 
-    if (
-        heaviest_meg is not None
-        and meg_hf is not None
-        and mp.final_lift_mechanism not in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
-    ):
+    for meg, steady_pull_n, m_grade in meg_hfs:
+        if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT:
+            continue
+        if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and meg_na_params is not None:
+            if meg_na_params.drive_mode == "counterweight_funicular":
+                continue
+            # Real capstan/polyspaston traction check (closes D_iron_capstan G5 skip!)
+            eff_ma = max(1.0, meg_na_params.mechanical_advantage * meg_na_params.mechanical_efficiency)
+            req_capstan_men = max(8, math.ceil(steady_pull_n / (f_hum_sus * eff_ma)))
+            # Each capstan drum needs ~3.5 m spacing along haulage yard (~32 men per capstan pair)
+            max_capstan_men = max(64, int(mp.corridor_width_m / 1.5) * 96)
+            cap_margin = (max_capstan_men - req_capstan_men) / max(req_capstan_men, 1)
+            if cap_margin < g5_min_margin:
+                g5_min_margin = cap_margin
+                g5_worst_z = meg.elevation_z_m
+                g5_worst_course = meg.enclosing_course_min
+            if req_capstan_men > max_capstan_men:
+                g5_violations.append(
+                    f"Megalith '{meg.id}' capstan/gantry requires {req_capstan_men} operators "
+                    f"(MA={eff_ma:.1f}x), exceeding workyard capacity ({max_capstan_men})"
+                )
+            continue
+
         if mp.haul_unit == "elephant_team":
-            req_el = max(1, math.ceil(meg_hf.steady_pull_n / f_el))
+            req_el = max(1, math.ceil(steady_pull_n / f_el))
             avail_el = plan.disputed_assumptions.draft_animals.elephants
             meg_trac_margin = (avail_el - req_el) / max(req_el, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
-                g5_worst_z = heaviest_meg.elevation_z_m
-                g5_worst_course = heaviest_meg.enclosing_course_min
+                g5_worst_z = meg.elevation_z_m
+                g5_worst_course = meg.enclosing_course_min
             if req_el > avail_el:
                 g5_violations.append(
-                    f"Megalith elephant lift requires {req_el} elephants, exceeding allocated {avail_el}"
+                    f"Megalith '{meg.id}' elephant lift requires {req_el} elephants, exceeding {avail_el}"
                 )
         elif mp.haul_unit == "oxen_team":
-            req_ox = max(1, math.ceil(meg_hf.steady_pull_n / f_ox))
+            req_ox = max(1, math.ceil(steady_pull_n / f_ox))
             avail_ox = plan.disputed_assumptions.draft_animals.oxen
             meg_trac_margin = (avail_ox - req_ox) / max(req_ox, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
-                g5_worst_z = heaviest_meg.elevation_z_m
-                g5_worst_course = heaviest_meg.enclosing_course_min
+                g5_worst_z = meg.elevation_z_m
+                g5_worst_course = meg.enclosing_course_min
             if req_ox > avail_ox:
                 g5_violations.append(
-                    f"Megalith oxen lift requires {req_ox} oxen, exceeding allocated {avail_ox}"
+                    f"Megalith '{meg.id}' oxen lift requires {req_ox} oxen, exceeding {avail_ox}"
                 )
         else:
             f_per_hauler = (
                 primitives.human_peak_pull_n.pick(corner) if mp.burst_heave_and_chock else f_hum_sus
             )
-            req_meg_haulers = max(1, math.ceil(meg_hf.steady_pull_n / f_per_hauler))
-            # Corridor width allows floor(W / 0.85) parallel rope files x ~45 m lead (~38 ranks)
+            req_meg_haulers = max(1, math.ceil(steady_pull_n / f_per_hauler))
             max_meg_haulers = max(10, int(mp.corridor_width_m / 0.85) * 38)
             meg_trac_margin = (max_meg_haulers - req_meg_haulers) / max(req_meg_haulers, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
-                g5_worst_z = heaviest_meg.elevation_z_m
-                g5_worst_course = heaviest_meg.enclosing_course_min
+                g5_worst_z = meg.elevation_z_m
+                g5_worst_course = meg.enclosing_course_min
             if req_meg_haulers > max_meg_haulers:
                 g5_violations.append(
-                    f"Megalith lift requires {req_meg_haulers} haulers on grade {meg_grade:.2f}, "
+                    f"Megalith '{meg.id}' lift requires {req_meg_haulers} haulers on grade {m_grade:.3f}, "
                     f"exceeding {mp.corridor_width_m:.1f} m corridor capacity ({max_meg_haulers})"
                 )
 
@@ -1144,7 +1278,7 @@ def evaluate_engine1_gates(
 
     total_bulk_days = 0.0
     total_mech_energy_j = temp_lift_energy_j + water_lift_extra_j
-    rope_work_km_blocks = 0.0
+    rope_work_km_blocks = meg_rope_work_km_blocks
     peak_stack_workers = 0
     peak_ballast_reset_workers = 0
     worst_course_util = 0.0
@@ -1203,8 +1337,8 @@ def evaluate_engine1_gates(
             if has_hardened_tech:
                 eta_phys_max = min(na.mechanical_efficiency, 0.85)
             elif na.energy_reset_mode == "human_reset_paid":
-                # Living-weight riders vs carried water/sand ballast (74% body-weight climb overhead!)
-                is_living_weight = "living" in na_obj.summary.lower() or "worker" in na_obj.summary.lower()
+                # Typed ballast_mode check (ZERO prose substring matching!)
+                is_living_weight = na.ballast_mode == "living_climbers"
                 cw_ratio = (math.sin(theta) + mu_k * math.cos(theta)) / max(
                     eta_sheave * max(math.sin(theta) - mu_k * math.cos(theta), 0.05), 0.05
                 )
@@ -1251,6 +1385,16 @@ def evaluate_engine1_gates(
         else:  # ROLLING_CRADLE
             headway_s = 260.0
 
+        # Weakly couple headway_s to T3 friction & human power so Monte Carlo T3 draws propagate
+        # realistically into lane-bound schedule P50/P90 (normalized to 1.00 at central primitives!)
+        p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
+        if phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER) and not has_hardened_tech:
+            ref_drag = math.sin(theta) + 0.18 * math.cos(theta)
+            act_drag = math.sin(theta) + mu_k * math.cos(theta)
+            p_ratio = (75.0 * labor_prof.power_multiplier) / max(p_hum_w, 20.0)
+            t3_pace_mult = min(1.35, max(0.80, 0.65 + 0.35 * (act_drag / max(ref_drag, 0.05)) * p_ratio))
+            headway_s *= t3_pace_mult
+
         # Deck placement cap (realistic 25 min avg dwell incl. horizontal drag & mortar bedding)
         max_deck_crews = max(
             1, min(int(c.area_m2 / 45.0), int(plan.disputed_assumptions.peak_workforce * 0.08))
@@ -1266,7 +1410,6 @@ def evaluate_engine1_gates(
         # Workforce energy/hauling cap (properly distinguishes single-shift vs 2-shift headcount!)
         avail_stack_workers_total = int(plan.disputed_assumptions.peak_workforce * 0.55)
         avail_per_shift = max(20, avail_stack_workers_total // shifts_day)
-        p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
         animal_w = (
             plan.disputed_assumptions.draft_animals.oxen * 450.0
             + plan.disputed_assumptions.draft_animals.elephants * 1800.0
@@ -1315,15 +1458,19 @@ def evaluate_engine1_gates(
             g6_worst_z = z_mid
             g6_worst_course = c.course
 
-    # Megalith campaign duration (scales with monolith mass for cross-site Baalbek realism!)
+    # Megalith campaign duration: heavy monoliths (>=25 t) move serially; smaller granite casing
+    # blocks (<25 t, e.g. Menkaure's ~3,500 7 t blocks) place concurrently along the perimeter!
     granite_days = 0.0
     for meg in site.megaliths:
         m_kg = _megalith_mass(meg, corner)
-        base_d = 2.5 if not mp.has_90deg_turns else 5.5
-        if mp.burst_heave_and_chock:
-            base_d *= 1.6
-        mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
-        granite_days += meg.count * base_d * mass_scale
+        if m_kg < 25_000.0:
+            granite_days += meg.count * 0.08 * (1.2 if mp.has_90deg_turns else 1.0)
+        else:
+            base_d = 2.5 if not mp.has_90deg_turns else 5.5
+            if mp.burst_heave_and_chock:
+                base_d *= 1.6
+            mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
+            granite_days += meg.count * base_d * mass_scale
 
     # Parasitic temp-works build+teardown (using explicit crew rate, NOT phantom peak_workforce*0.08!)
     # Assume dedicated earthworks division = ~1,200 m3/day (scaled by labor regime)

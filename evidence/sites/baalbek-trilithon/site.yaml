@@ -57,6 +57,7 @@ regional_copper_annual_ceiling_t: 50.0
 regional_copper_stockpile_t: 200.0
 regional_timber_ceiling_arid_m3: 120000.0
 regional_fuel_ceiling_arid_kt: 250.0
+regional_forage_ceiling_kt: 40.0
 megaliths:
 - id: baalbek_trilithon
   name: Trilithon Limestone Monoliths (3 x ~800 t at z = 7 m)
@@ -88,13 +89,13 @@ megaliths:
   source_id: adam_1977_dai_baalbek
 quarries:
 - id: baalbek_hajar_al_hibla_quarry
-  name: Baalbek SW Quarry (Stone of the Pregnant Woman)
+  name: Baalbek SW Quarry (Hajar al-Hibla, slightly uphill/level with podium)
   lithology: beqaa_limestone
   distance_m: 900.0
-  elevation_below_base_m: 5.0
+  elevation_below_base_m: -2.0
   transport_mode: overland
   max_working_face_m: 400.0
-  source_id: adam_1977_dai_baalbek
+  source_id: adam_1977_ruprechtsberger_1999
 plateau:
   base_elevation_asl_m: 1170.0
   nile_floodplain_asl_m: 1170.0

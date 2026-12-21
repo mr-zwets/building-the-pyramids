@@ -27,6 +27,9 @@ novel_assumptions:
       safety_factor_min: 2.0
       rope_count: 4
       rope_diameter_m: 0.05
+      drive_mode: "direct_haul"
+      ballast_mode: "none"
+      contact_type: "flat_sledge"
       energy_reset_mode: "human_reset_paid"
     predicted_traces:
       - "Should show disordered fossil nummulite orientation, high lime-kiln slag heaps, and minimal Giza core quarry cuts"
@@ -39,7 +42,7 @@ lifting_phases:
     edge_type: "novel_edge"
     novel_assumption_ref: "in_situ_geopolymer_slurry_buckets"
     active_faces: ["north", "east", "south", "west"]
-    grade_tan_theta: 0.40
+    grade_tan_theta: 0.85
     lanes_up: 2
     lanes_down: 2
     lane_width_m: 2.5

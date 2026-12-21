@@ -17,11 +17,50 @@ from pyramids.core.schemas import (
 from pyramids.engine1.simulator import evaluate_plan
 
 
-def test_gravity_wall_passes_43m_and_collapses_81m() -> None:
+def test_gravity_wall_uncapped_cubic_scaling_and_mudbrick_crushing() -> None:
+    """v2.1: zero artificial width caps; dressed stone scales cubically while mudbrick crushes >35-40 m."""
     gw43 = compute_gravity_wall_equilibrium(43.0, "dressed_stone_retained", 1850.0, 2250.0, 0.6109, 0.60)
-    assert gw43.min_fos >= 1.50
     gw81 = compute_gravity_wall_equilibrium(80.9, "dressed_stone_retained", 1850.0, 2250.0, 0.6109, 0.60)
-    assert gw81.min_fos < 1.00  # 81 m freestanding dry-stone gravity wall collapses!
+    assert gw43.min_fos >= 1.50
+    assert gw81.min_fos >= 1.50  # Uncapped Rankine equilibrium holds!
+    assert gw81.actual_wall_base_m > 38.0  # Base width scales proportionally (~0.48*H -> cubic V explosion)
+
+    # Attested cellular mudbrick ramps pass at 20 m and physically crush above ~40 m
+    mb20 = compute_gravity_wall_equilibrium(20.0, "tafla_mudbrick_cellular", 1850.0, 2250.0, 0.6109, 0.60)
+    mb45 = compute_gravity_wall_equilibrium(45.0, "tafla_mudbrick_cellular", 1850.0, 2250.0, 0.6109, 0.60)
+    assert mb20.min_fos >= 1.20
+    assert mb45.min_fos < 1.20
+
+
+def test_v21_peer_review_loophole_closures() -> None:
+    """Lock in v2.1 peer-review fixes: podium deck_side_m, upper-beam G2, sheave packing, anchor continuity."""
+    # 1. Vertical podium deck_side_m interpolates from courses.csv (not pyramid taper)
+    baalbek = load_site("baalbek-trilithon")
+    assert baalbek.deck_side_m(7.0) > 60.0  # Was falsely 31.3 m under pyramid taper!
+
+    # 2. Stopping a straight megalith ramp below z=56 m while upper phase has 4.5 m pads MUST fail G2
+    khufu = load_site("giza-khufu")
+    prims = load_primitives()
+    base = load_plan(repo_root() / "plans" / "baselines" / "02-hybrid-external-ramp.yaml")
+    short_meg = base.model_copy(
+        update={"megalith_plan": base.megalith_plan.model_copy(update={"handover_elevation_m": 49.0})}
+    )
+    rep_short = evaluate_plan(khufu, prims, short_meg)
+    assert rep_short.gates["G2"].status == GateStatus.HARD_FAIL
+    assert any("wellington_ceiling" in v for v in rep_short.gates["G2"].violations)
+
+    # 3. Packing 60 x 95 mm sheaves into a 5.2 m Grand Gallery MUST fail G4 corridor clearance
+    houdin = load_plan(repo_root() / "plans" / "baselines" / "04b-houdin-steelman-2shift.yaml")
+    packed = houdin.model_copy(
+        update={
+            "megalith_plan": houdin.megalith_plan.model_copy(
+                update={"rope_count": 60, "rope_diameter_m": 0.095}
+            )
+        }
+    )
+    rep_pack = evaluate_plan(khufu, prims, packed)
+    assert rep_pack.gates["G4"].status == GateStatus.HARD_FAIL
+    assert any("sheaves need" in v for v in rep_pack.gates["G4"].violations)
 
 
 def test_multi_face_north_cliff_exploit_is_blocked() -> None:

@@ -454,7 +454,7 @@ def main() -> None:
         c_rd,
     )
 
-    # 5. Pyramid of Khafre (~2530 BCE, Giza — steeper 53.13 deg + Course 1-2 Aswan granite casing)
+    # 5. Pyramid of Khafre (~2530 BCE, Giza — steeper 53.13 deg + Course 1 Aswan granite casing)
     c_kf, v_kf = _build_pyramid_courses(
         base_side_m=215.25,
         height_m=143.5,
@@ -465,6 +465,9 @@ def main() -> None:
         blk_len_m=2.2,
         blk_wid_m=1.3,
     )
+    # Course 1 is Aswan granite (not Tura limestone) — avoid double-counting casing volume
+    c_kf[0]["core_volume_m3"] = round(c_kf[0]["gross_volume_m3"], 2)
+    c_kf[0]["casing_volume_m3"] = 0.0
     _write_site(
         "giza-khafre",
         {
@@ -486,18 +489,22 @@ def main() -> None:
             "megaliths": [
                 {
                     "id": "khafre_granite_base_casing",
-                    "name": "Course 1-2 Aswan Pink Granite Casing Megaliths",
+                    "name": "Course 1 Aswan Pink Granite Base Casing (~861 m perimeter, 270 blocks)",
                     "lithology": "aswan_granite",
-                    "elevation_z_m": 2.0,
-                    "count": 160,
-                    "unit_mass_low_kg": 15000.0,
-                    "unit_mass_central_kg": 22000.0,
-                    "unit_mass_high_kg": 30000.0,
-                    "length_m": 3.5,
+                    "elevation_z_m": 1.5,
+                    "count": 270,
+                    "unit_mass_low_kg": 14000.0,
+                    "unit_mass_central_kg": 20000.0,
+                    "unit_mass_high_kg": 28000.0,
+                    "length_m": 3.2,
                     "width_m": 1.6,
                     "height_m": 1.5,
                     "clear_span_m": 0.0,
-                    "enclosing_course_min": 2,
+                    "enclosing_course_min": 1,
+                    "enclosing_course_max": 2,
+                    "dressed_face_fraction": 0.40,
+                    "saw_fraction": 0.05,
+                    "dressing_depth_cm": 1.5,
                     "source_id": "petrie_1883_lehner_1997",
                 }
             ],
@@ -534,7 +541,7 @@ def main() -> None:
         c_kf,
     )
 
-    # 6. Pyramid of Menkaure (~2500 BCE, Giza — 16 lower courses of massive Aswan granite casing!)
+    # 6. Pyramid of Menkaure (~2500 BCE, Giza — 16 lower courses of Aswan granite casing to z~15.5 m!)
     c_mk, v_mk = _build_pyramid_courses(
         base_side_m=103.4,
         height_m=65.5,
@@ -545,6 +552,12 @@ def main() -> None:
         blk_len_m=2.0,
         blk_wid_m=1.2,
     )
+    # Bottom ~15.5 m (courses 1-22 in 0.68 m discretization = 16 actual ~0.97 m granite courses)
+    # is Aswan granite casing, NOT Tura limestone — zero out Tura casing_volume_m3 to avoid double-count!
+    for row in c_mk:
+        if row["z_top_m"] <= 15.5:
+            row["core_volume_m3"] = round(row["gross_volume_m3"], 2)
+            row["casing_volume_m3"] = 0.0
     _write_site(
         "giza-menkaure",
         {
@@ -566,19 +579,23 @@ def main() -> None:
             "megaliths": [
                 {
                     "id": "menkaure_16course_granite_casing",
-                    "name": "16 Lower Courses of Aswan Pink Granite Casing (~12,000 m3)",
+                    "name": "16 Lower Courses of Aswan Pink Granite Casing (~10,500 m3, ~3,500 blocks, rough outer bosses)",
                     "lithology": "aswan_granite",
-                    "elevation_z_m": 15.0,
-                    "count": 480,
-                    "unit_mass_low_kg": 10000.0,
-                    "unit_mass_central_kg": 18000.0,
-                    "unit_mass_high_kg": 28000.0,
-                    "length_m": 3.0,
-                    "width_m": 1.6,
-                    "height_m": 1.3,
+                    "elevation_z_m": 15.5,
+                    "count": 3500,
+                    "unit_mass_low_kg": 4000.0,
+                    "unit_mass_central_kg": 7200.0,
+                    "unit_mass_high_kg": 14000.0,
+                    "length_m": 2.0,
+                    "width_m": 1.5,
+                    "height_m": 1.0,
                     "clear_span_m": 0.0,
-                    "enclosing_course_min": 2,
-                    "source_id": "petrie_1883_lehner_1997",
+                    "enclosing_course_min": 1,
+                    "enclosing_course_max": 22,
+                    "dressed_face_fraction": 0.38,
+                    "saw_fraction": 0.05,
+                    "dressing_depth_cm": 1.2,
+                    "source_id": "petrie_1883_lehner_1997_arnold_1991",
                 }
             ],
             "quarries": [
@@ -649,6 +666,7 @@ def main() -> None:
             "regional_copper_stockpile_t": 200.0,
             "regional_timber_ceiling_arid_m3": 120000.0,
             "regional_fuel_ceiling_arid_kt": 250.0,
+            "regional_forage_ceiling_kt": 40.0,
             "megaliths": [
                 {
                     "id": "baalbek_trilithon",
@@ -686,13 +704,13 @@ def main() -> None:
             "quarries": [
                 {
                     "id": "baalbek_hajar_al_hibla_quarry",
-                    "name": "Baalbek SW Quarry (Stone of the Pregnant Woman)",
+                    "name": "Baalbek SW Quarry (Hajar al-Hibla, slightly uphill/level with podium)",
                     "lithology": "beqaa_limestone",
                     "distance_m": 900.0,
-                    "elevation_below_base_m": 5.0,
+                    "elevation_below_base_m": -2.0,
                     "transport_mode": "overland",
                     "max_working_face_m": 400.0,
-                    "source_id": "adam_1977_dai_baalbek",
+                    "source_id": "adam_1977_ruprechtsberger_1999",
                 }
             ],
             "plateau": {
@@ -728,7 +746,14 @@ def main() -> None:
             "orientation_error_arcmin": 30.0,
             "base_leveling_spread_m": 0.04,
             "gross_volume_m3": v_pp,
-            "bedrock_volume_fraction": _bounded(0.20, 0.30, 0.40, "fraction", "vranich_2006"),
+            "bedrock_volume_fraction": _bounded(
+                0.55,
+                0.65,
+                0.75,
+                "fraction",
+                "vranich_2006",
+                notes="Compacted earthen terraced mound comprises ~65% of volume; stone revetments & slabs ~35%.",
+            ),
             "internal_void_and_porosity_fraction": _bounded(
                 0.03, 0.05, 0.08, "fraction", "protzen_nair_2013"
             ),
@@ -741,6 +766,7 @@ def main() -> None:
             "regional_copper_stockpile_t": 40.0,
             "regional_timber_ceiling_arid_m3": 15000.0,
             "regional_fuel_ceiling_arid_kt": 120.0,
+            "regional_forage_ceiling_kt": 20.0,
             "megaliths": [
                 {
                     "id": "puma_punku_sandstone_slabs",
@@ -756,22 +782,24 @@ def main() -> None:
                     "height_m": 1.1,
                     "clear_span_m": 0.0,
                     "enclosing_course_min": 3,
+                    "saw_fraction": 0.0,
                     "source_id": "protzen_nair_2013",
                 },
                 {
                     "id": "puma_punku_andesite_hblocks",
-                    "name": "Precision-Cut Andesite Gate & H-Block Megaliths (~25 t)",
-                    "lithology": "andesite_granite_hard",
+                    "name": "Precision-Cut Andesite H-Blocks (~0.6 t) & Monolithic Gateways (~10 t)",
+                    "lithology": "tiwanaku_andesite",
                     "elevation_z_m": 4.0,
-                    "count": 20,
-                    "unit_mass_low_kg": 15000.0,
-                    "unit_mass_central_kg": 25000.0,
-                    "unit_mass_high_kg": 35000.0,
-                    "length_m": 3.2,
-                    "width_m": 2.0,
-                    "height_m": 1.5,
+                    "count": 40,
+                    "unit_mass_low_kg": 500.0,
+                    "unit_mass_central_kg": 800.0,
+                    "unit_mass_high_kg": 10000.0,
+                    "length_m": 1.0,
+                    "width_m": 0.99,
+                    "height_m": 0.55,
                     "clear_span_m": 0.0,
                     "enclosing_course_min": 4,
+                    "saw_fraction": 0.0,
                     "source_id": "protzen_nair_2013",
                 },
             ],
@@ -785,7 +813,17 @@ def main() -> None:
                     "transport_mode": "overland",
                     "max_working_face_m": 300.0,
                     "source_id": "vranich_2006_protzen_2013",
-                }
+                },
+                {
+                    "id": "cerro_ccapia_andesite_quarry",
+                    "name": "Cerro Ccapia / Copacabana Andesite Quarry (~90 km across Lake Titicaca)",
+                    "lithology": "tiwanaku_andesite",
+                    "distance_m": 90000.0,
+                    "elevation_below_base_m": 38.0,
+                    "transport_mode": "river_plus_escarpment",
+                    "max_working_face_m": 200.0,
+                    "source_id": "protzen_nair_2013",
+                },
             ],
             "plateau": {
                 "base_elevation_asl_m": 3850.0,
@@ -798,29 +836,29 @@ def main() -> None:
         c_pp,
     )
 
-    # 9. Sacsayhuaman Cyclopean Walls (Cusco, Peru, ~1450 CE — 125-200 t polygonal limestone!)
+    # 9. Sacsayhuaman Cyclopean Walls (Cusco, Peru, ~1450 CE — 3 stepped zigzag tiers, ~120-128 t max!)
     c_sh, v_sh = _build_terrace_courses(
         base_side_m=120.0,
-        height_m=18.0,
-        n_courses=12,
+        height_m=12.0,
+        n_courses=9,
         slope_deg=75.0,
-        target_volume_m3=68000.0,
-        blk_mass_kg=12000.0,
-        blk_len_m=3.2,
-        blk_wid_m=2.0,
+        target_volume_m3=52000.0,
+        blk_mass_kg=10000.0,
+        blk_len_m=3.0,
+        blk_wid_m=1.8,
     )
     _write_site(
         "cusco-sacsayhuaman",
         {
             "site_id": "cusco-sacsayhuaman",
-            "name": "Sacsayhuaman Cyclopean Fortress Walls (Cusco, 125-200 t, ~1450 CE)",
+            "name": "Sacsayhuaman Cyclopean Terrace Walls (Cusco, ~125 t max, ~1450 CE)",
             "base_side_m": 120.0,
-            "original_height_m": 18.0,
+            "original_height_m": 12.0,
             "slope_deg": 75.0,
             "orientation_error_arcmin": 90.0,
             "base_leveling_spread_m": 0.10,
             "gross_volume_m3": v_sh,
-            "bedrock_volume_fraction": _bounded(0.10, 0.18, 0.25, "fraction", "protzen_1993"),
+            "bedrock_volume_fraction": _bounded(0.20, 0.30, 0.40, "fraction", "protzen_1993"),
             "internal_void_and_porosity_fraction": _bounded(0.02, 0.04, 0.07, "fraction", "protzen_1993"),
             "core_density_kg_m3": _bounded(2500.0, 2620.0, 2700.0, "kg/m3", "protzen_1993_yucay_limestone"),
             "casing_density_kg_m3": _bounded(2500.0, 2620.0, 2700.0, "kg/m3", "protzen_1993_yucay_limestone"),
@@ -831,31 +869,33 @@ def main() -> None:
             "regional_copper_stockpile_t": 45.0,
             "regional_timber_ceiling_arid_m3": 30000.0,
             "regional_fuel_ceiling_arid_kt": 150.0,
+            "regional_forage_ceiling_kt": 25.0,
             "megaliths": [
                 {
                     "id": "sacsayhuaman_cyclopean_monoliths",
-                    "name": "Cyclopean Polygonal Limestone Bastion Monoliths (125-200 t)",
+                    "name": "Tier-1 Cyclopean Polygonal Limestone Bastion Monoliths (~90-128 t)",
                     "lithology": "yucay_limestone",
-                    "elevation_z_m": 4.5,
+                    "elevation_z_m": 2.5,
                     "count": 18,
-                    "unit_mass_low_kg": 90000.0,
-                    "unit_mass_central_kg": 125000.0,
-                    "unit_mass_high_kg": 200000.0,
+                    "unit_mass_low_kg": 85000.0,
+                    "unit_mass_central_kg": 120000.0,
+                    "unit_mass_high_kg": 128000.0,
                     "length_m": 8.5,
                     "width_m": 4.2,
                     "height_m": 3.5,
                     "clear_span_m": 0.0,
-                    "enclosing_course_min": 3,
+                    "enclosing_course_min": 2,
+                    "saw_fraction": 0.0,
                     "source_id": "protzen_1993",
                 }
             ],
             "quarries": [
                 {
                     "id": "sacsayhuaman_local_outcrop",
-                    "name": "Sacsayhuaman & Muyucmarca Limestone Quarries (3 km)",
+                    "name": "Rodadero / Suchuna & Muyucmarca Limestone Outcrops (0.5-3 km)",
                     "lithology": "yucay_limestone",
-                    "distance_m": 3000.0,
-                    "elevation_below_base_m": 10.0,
+                    "distance_m": 1500.0,
+                    "elevation_below_base_m": 0.0,
                     "transport_mode": "overland",
                     "max_working_face_m": 450.0,
                     "source_id": "protzen_1993",

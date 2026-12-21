@@ -1,15 +1,15 @@
 site_id: cusco-sacsayhuaman
-name: Sacsayhuaman Cyclopean Fortress Walls (Cusco, 125-200 t, ~1450 CE)
+name: Sacsayhuaman Cyclopean Terrace Walls (Cusco, ~125 t max, ~1450 CE)
 base_side_m: 120.0
-original_height_m: 18.0
+original_height_m: 12.0
 slope_deg: 75.0
 orientation_error_arcmin: 90.0
 base_leveling_spread_m: 0.1
-gross_volume_m3: 68000.0
+gross_volume_m3: 52000.0
 bedrock_volume_fraction:
-  low: 0.1
-  central: 0.18
-  high: 0.25
+  low: 0.2
+  central: 0.3
+  high: 0.4
   unit: fraction
   source_id: protzen_1993
   tier: T1
@@ -57,27 +57,29 @@ regional_copper_annual_ceiling_t: 12.0
 regional_copper_stockpile_t: 45.0
 regional_timber_ceiling_arid_m3: 30000.0
 regional_fuel_ceiling_arid_kt: 150.0
+regional_forage_ceiling_kt: 25.0
 megaliths:
 - id: sacsayhuaman_cyclopean_monoliths
-  name: Cyclopean Polygonal Limestone Bastion Monoliths (125-200 t)
+  name: Tier-1 Cyclopean Polygonal Limestone Bastion Monoliths (~90-128 t)
   lithology: yucay_limestone
-  elevation_z_m: 4.5
+  elevation_z_m: 2.5
   count: 18
-  unit_mass_low_kg: 90000.0
-  unit_mass_central_kg: 125000.0
-  unit_mass_high_kg: 200000.0
+  unit_mass_low_kg: 85000.0
+  unit_mass_central_kg: 120000.0
+  unit_mass_high_kg: 128000.0
   length_m: 8.5
   width_m: 4.2
   height_m: 3.5
   clear_span_m: 0.0
-  enclosing_course_min: 3
+  enclosing_course_min: 2
+  saw_fraction: 0.0
   source_id: protzen_1993
 quarries:
 - id: sacsayhuaman_local_outcrop
-  name: Sacsayhuaman & Muyucmarca Limestone Quarries (3 km)
+  name: Rodadero / Suchuna & Muyucmarca Limestone Outcrops (0.5-3 km)
   lithology: yucay_limestone
-  distance_m: 3000.0
-  elevation_below_base_m: 10.0
+  distance_m: 1500.0
+  elevation_below_base_m: 0.0
   transport_mode: overland
   max_working_face_m: 450.0
   source_id: protzen_1993

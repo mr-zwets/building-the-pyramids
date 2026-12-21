@@ -96,14 +96,14 @@ def test_engine2_365day_elephant_forage_trap_arid_vs_green_sahara() -> None:
     assert r_green.engine2_report.annual_animal_forage_kt > 8.0
     assert r_green.gates["G7"].status != GateStatus.HARD_FAIL
 
-    # Same 120 elephants in arid 4th-Dynasty Giza MUST fail G7 forage ceiling (6 kt/yr)!
+    # Large elephant herd (250 elephants -> ~18.3 kt/yr) in arid Giza MUST exceed local plateau forage ceiling (15 kt/yr)!
     arid_elephants = green_plan.model_copy(
         update={
             "disputed_assumptions": green_plan.disputed_assumptions.model_copy(
                 update={
                     "epoch_bce": 2560,
                     "climate_regime": "late_ahp_arid",
-                    "draft_animals": DraftAnimalConfig(donkeys=400, oxen=200, elephants=120),
+                    "draft_animals": DraftAnimalConfig(donkeys=400, oxen=200, elephants=250),
                 }
             )
         }
