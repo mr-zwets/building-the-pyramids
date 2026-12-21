@@ -1,26 +1,26 @@
-plan_id: agent2-wildcard-v6
+plan_id: agent2-wildcard-v7
 site_id: giza-khufu
 mode: mode_b_worldview
 worldview_id: W6
 description: >
-  Wildcard W6 Simulator-v2.4 arid Bronze-Age hybrid (2560 BCE, late_ahp_arid, seasonal Nile,
-  NOVEL_COMPATIBLE, <=35,000 m3 true ground-fed timber): dressed-stone-retained South lower
-  ramp to Course 65 (z=54.09 m, 74.9% of pyramid, G3 FoS=1.50, 80% recycled into 612k m3
-  upper core), 6-track S+W 51.84-deg living-ballast modular funicular (Courses 66-118,
-  3 South atop the 54.09 m ramp + 3 West ground-fed, 2x-wrap anchor FoS=2.69, 50<=72 riders),
-  3.5 m internal core-spine slipway (grade 0.145 reaching z=64.66 m >= 64.5 m Campbell
-  chevrons) driven by the real 2.09 m Grand Gallery 3-tier counterweight (21x110 mm hawsers,
-  all-6-pessimistic 18 MPa/72 t FoS=1.52, trolley 15.2 m <= 30.36 m), and perimeter
-  shadoof-derricks (Courses 119-210).
+  Wildcard W6 Simulator-v2.6 arid Bronze-Age hybrid (2560 BCE, late_ahp_arid, seasonal Nile,
+  rotating_corvee_plus_pros, NOVEL_COMPATIBLE, <=35,000 m3 true ground-fed timber, <=140 kt
+  biomass fuel): dressed-stone-retained South lower ramp to Course 65 (z=54.09 m, 74.9% of
+  pyramid, G3 FoS=1.50, 80% recycled into 612k m3 upper core), 6-track S+W 51.84-deg
+  living-ballast modular funicular (Courses 66-144, 3 South atop 54.09 m ramp + 3 West
+  ground-fed, 2x-wrap anchor FoS=1.80, 50<=72 riders), 3.5 m internal core-spine slipway
+  (grade 0.145 reaching z=64.66 m >= 64.5 m Campbell chevrons) driven by the real 2.09 m
+  Grand Gallery 3-tier counterweight (21x110 mm hawsers, all-6-pessimistic 18 MPa/72 t
+  FoS=1.52, trolley 15.2 m <= 30.36 m), and 4-face perimeter shadoof-derricks (Courses 145-210).
 disputed_assumptions:
   epoch_bce: 2560
   climate_regime: late_ahp_arid
   max_duration_years: 27.0
-  peak_workforce: 26000
+  peak_workforce: 30000
   working_days_per_year: 320
   effective_shift_hours: 9.0
   shifts_per_day: 2
-  labor_regime: permanent_professionals
+  labor_regime: rotating_corvee_plus_pros
   quarry_active_benches: 3
   nile_access: khufu_branch_seasonal
   stone_form: solid_quarried
@@ -36,7 +36,7 @@ novel_assumptions:
     category: lifting
     summary: >
       6-track S+W 51.84-deg (grade 1.273) living-ballast modular timber funicular for
-      Courses 66-118 (<=2.80 t blocks, <=50 riders on 3.6 m sled, wetted tafla mu_k=0.14)
+      Courses 66-144 (<=2.80 t blocks, <=50 riders on 3.6 m sled, wetted tafla mu_k=0.14)
     physical_mechanism: >
       Above Course 65 (once heaviest blocks drop to <=2.80 t), 3 South tracks perched atop the
       54.09 m South ramp platform and 3 West ground-fed tracks use unburdened climber crews
@@ -61,7 +61,7 @@ novel_assumptions:
       mechanical_advantage: 1.0
       energy_reset_mode: human_reset_paid
     predicted_traces:
-      - Twin-parallel sleeper-tie sockets and side stairway postholes along central South and West backing courses (Courses 66-118)
+      - Twin-parallel sleeper-tie sockets and side stairway postholes along central South and West backing courses (Courses 66-144)
       - Plugged mid-face crown-sheave socket pockets beneath stripped Tura casing with all four corner arrises untouched
       - Dressed-stone-retained South approach ramp footprint confined to 471 m south of the base (~0.114M m3 net disposed spoil)
     reconciliation_notes:
@@ -94,7 +94,7 @@ lifting_phases:
     availability: 0.9
   - name: phase-2-mid-living-ballast-funicular
     course_start: 66
-    course_end: 118
+    course_end: 144
     edge_type: novel_edge
     novel_assumption_ref: living_ballast_modular_funicular
     active_faces:
@@ -119,12 +119,15 @@ lifting_phases:
     parallel_tracks_per_face: 1
     availability: 0.78
   - name: phase-3-upper-shadoof-derricks
-    course_start: 119
+    course_start: 145
     course_end: 210
     edge_type: lever_tier
     novel_assumption_ref: null
     active_faces:
+      - north
+      - east
       - south
+      - west
     grade_tan_theta: 1.273
     lanes_up: 2
     lanes_down: 1

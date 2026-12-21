@@ -1,0 +1,128 @@
+plan_id: wildcard-herodotus-isler-steelman-v1
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1b
+description: >-
+  Targeted Wildcard #1 (Herodotus II.125 / Isler 1985, 2001 + Parry Rolling-Cradle Steelman):
+  1-shift Bronze-Age W1b plan (8.5 h/d, 300 d/yr, rotating_corvee_plus_pros, 2 quarry benches,
+  35,000 workforce cap, 0 oxen, 0 elephants, 0 rotating sheaves, 0 novel assumptions, all 4 corners
+  exposed) lifting 100% of Khufu bulk limestone with zero bulk ramps: 4-face step-by-step cedar
+  levers on Courses 1-50 (z=0-43.0 m, 64.7% of pyramid volume) and Courses 163-210 (z=116.2-146.6 m,
+  apex 30.4 m, 0.9% of volume), 4-face wooden rolling cradles on the exact 51.84-deg pyramid face
+  slope (tan=1.273) across Courses 51-162 (z=43.0-116.2 m, 34.4% of volume), paired with a
+  dedicated Khufu-attested zero-sheave 25% stepped South Hatnub ramp ONLY for the 43 Aswan
+  granite beams and 24 Campbell chevrons (z=0-65.0 m, full uncapped Rankine stone walls billed).
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+novel_assumptions: []
+lifting_phases:
+  - name: phase-1-lower-step-levers
+    course_start: 1
+    course_end: 50
+    edge_type: lever_tier
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 4
+    lanes_down: 1
+    lane_width_m: 2.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.075
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-2-mid-rolling-cradles
+    course_start: 51
+    course_end: 162
+    edge_type: rolling_cradle
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 7.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.070
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-3-apex-step-levers
+    course_start: 163
+    course_end: 210
+    edge_type: lever_tier
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 2.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.060
+    runaway_arrest: ratchet_timber_posts
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.25
+  corridor_width_m: 19.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 32
+  rope_diameter_m: 0.090
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

@@ -350,7 +350,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
             load_plan(root / "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml"),
         ),
         (
-            "agent2-wildcard-v6-as-submitted",
+            "agent2-wildcard-v7-as-submitted",
             load_plan(root / "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml"),
         ),
         (
@@ -374,7 +374,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
         _equalize_ropes(raw_plans[0][1], "04b-houdin-rope-equalized"),
         _equalize_ropes(raw_plans[1][1], "06b-rosell-rope-equalized"),
         _equalize_ropes(raw_plans[2][1], "agent1-blind-v6-rope-equalized"),
-        _equalize_ropes(raw_plans[3][1], "agent2-wildcard-v6-rope-equalized"),
+        _equalize_ropes(raw_plans[3][1], "agent2-wildcard-v7-rope-equalized"),
     ]
 
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
@@ -442,6 +442,21 @@ def exp6_viable_family_census() -> list[dict[str, Any]]:
             "Bronze-Age (NOVEL_COMPATIBLE)",
         ),
         ("F07_herodotus_levers_only", "plans/baselines/07-herodotus-levers-only.yaml", "Bronze-Age"),
+        (
+            "F07b_herodotus_isler_cradle_steelman",
+            "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+            "Bronze-Age Wildcard (FAMILY #5)",
+        ),
+        (
+            "F02b_zero_sheave_open_corners_w1a",
+            "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
+            "Bronze-Age 0-Slack 4-Corner (ATTESTED)",
+        ),
+        (
+            "F13_arid_oxen_ramp_diagnostic",
+            "plans/wildcards/wildcard-arid-oxen-v1.yaml",
+            "Bronze-Age Oxen Test (W1b)",
+        ),
         ("F08_water_lock_elevator", "plans/baselines/08-water-lock-elevator.yaml", "Fringe Hydraulic"),
         (
             "F09_lower_ramp_plus_living_funicular_hybrid",
@@ -567,7 +582,7 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.5 (steady-state-certified)",
+        "simulator_version": "v2.6 (targeted-wildcards-and-untested-branch-hardening)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),

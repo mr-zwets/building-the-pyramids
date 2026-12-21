@@ -41,7 +41,7 @@
       "primitive_survival_fraction": 0.556,
       "temp_fill_m3": 1054853.8,
       "embodied_energy_tj": 11.3,
-      "headcount_required": 9255,
+      "headcount_required": 13246,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [],
@@ -277,7 +277,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.43,
-      "headcount_required": 5507,
+      "headcount_required": 15346,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -290,7 +290,7 @@
         "peak_workforce_plus10pct": -1.96,
         "quarry_benches_plus1": 0.0,
         "phase0_lanes_up_plus1": 0.0,
-        "pessimistic_t3_corner": 2.29
+        "pessimistic_t3_corner": 3.16
       },
       "concordance": "ATTESTED"
     },
@@ -326,24 +326,24 @@
     {
       "plan_id": "09-green-sahara-elephants",
       "verdict": "PASS",
-      "years_base": 30.53,
-      "p50_years": 36.28,
-      "p90_years": 40.37,
+      "years_base": 31.7,
+      "p50_years": 37.71,
+      "p90_years": 41.96,
       "on_time_probability": 1.0,
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 1165759.9,
-      "embodied_energy_tj": 10.75,
-      "headcount_required": 6808,
+      "embodied_energy_tj": 11.01,
+      "headcount_required": 6119,
       "quarry_bound": false,
       "des_penalty": 1.096,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.14,
-        "working_days_plus10pct": -2.75,
+        "shift_hours_plus10pct": -2.25,
+        "working_days_plus10pct": -2.85,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -3.62,
-        "pessimistic_t3_corner": 16.45
+        "phase0_lanes_up_plus1": -4.79,
+        "pessimistic_t3_corner": 15.28
       },
       "concordance": "TENSIONED"
     },
@@ -430,7 +430,7 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 1.863,
+    "elapsed_s": 1.933,
     "pass_count": 1275,
     "pass_fraction": 0.637,
     "min_years_passing": 12.24,

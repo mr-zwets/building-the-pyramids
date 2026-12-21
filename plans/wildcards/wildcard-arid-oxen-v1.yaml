@@ -1,0 +1,148 @@
+plan_id: wildcard-arid-oxen-v1
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1b
+description: >-
+  Targeted Wildcard #3 (Arid 2560 BCE Oxen Diagnostic): tests attested 4th-Dynasty oxen teams
+  (400 oxen, 3.58 kt/yr << 15.0 kt/yr arid Giza forage ceiling) on Phase 1 bulk lower courses
+  and the 60 t King's Chamber granite beams — demonstrating why arid forage does NOT block oxen,
+  but multi-yoke harness coordination (>24-32 linked cattle on inclined wet clay) makes oxen
+  physically unsuitable for steep pyramid ramps and 60 t granite lifts (matching Old Kingdom
+  reliefs showing oxen on flat overland quarry causeways!).
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 400
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+novel_assumptions: []
+lifting_phases:
+  - name: phase-1-lower-oxen-straight-ramp
+    course_start: 1
+    course_end: 50
+    edge_type: straight_ramp
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 0.12
+    lanes_up: 7
+    lanes_down: 2
+    lane_width_m: 3.8
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: oxen_team
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase-2a-mid-spiral-ramp
+    course_start: 51
+    course_end: 140
+    edge_type: spiral_ramp
+    novel_assumption_ref: null
+    active_faces: [south, west, north, east]
+    grade_tan_theta: 0.12
+    lanes_up: 4
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 15.0
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.3
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase-2b-upper-spiral-ramp
+    course_start: 141
+    course_end: 190
+    edge_type: spiral_ramp
+    novel_assumption_ref: null
+    active_faces: [south, west, north, east]
+    grade_tan_theta: 0.12
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 4.5
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase-3-apex-lever-tier
+    course_start: 191
+    course_end: 210
+    edge_type: lever_tier
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: straight_ramp
+  grade_tan_theta: 0.17
+  corridor_width_m: 14.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 28
+  rope_diameter_m: 0.085
+  lubricant: wetted_tafla_sleepers
+  haul_unit: oxen_team
+  burst_heave_and_chock: false
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

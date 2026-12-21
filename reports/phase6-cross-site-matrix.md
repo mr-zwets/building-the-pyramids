@@ -22,19 +22,19 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 
 | Site ID | Archetype | Verdict | Base | P90 | Headcount | Granite Prep (Stall) | Governing Bottleneck / Failure |
 |---|---|---|---:|---:|---:|---|---|
-| `saqqara-djoser` | `A_attested_ramp` | **PASS** | 17.8 yr | 24.2 yr | 3,004 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `saqqara-djoser` | `A_attested_ramp` | **PASS** | 17.8 yr | 24.2 yr | 5,678 | 0.0 yr (stall 0.0) | All G1–G7 pass |
 | `saqqara-djoser` | `D_iron_capstan` | **PASS** | 13.4 yr | 21.3 yr | 2,786 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `meidum-sneferu` | `A_attested_ramp` | **PASS** | 12.6 yr | 17.6 yr | 4,635 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `meidum-sneferu` | `A_attested_ramp` | **PASS** | 12.6 yr | 17.6 yr | 8,065 | 0.0 yr (stall 0.0) | All G1–G7 pass |
 | `meidum-sneferu` | `D_iron_capstan` | **PASS** | 6.8 yr | 11.1 yr | 4,325 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `dashur-bent` | `A_attested_ramp` | **PASS** | 19.6 yr | 26.8 yr | 5,378 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `dashur-bent` | `A_attested_ramp` | **PASS** | 19.6 yr | 26.8 yr | 11,817 | 0.0 yr (stall 0.0) | All G1–G7 pass |
 | `dashur-bent` | `D_iron_capstan` | **PASS** | 13.6 yr | 19.1 yr | 4,934 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `dashur-red` | `A_attested_ramp` | **PASS** | 22.3 yr | 30.1 yr | 5,405 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `dashur-red` | `A_attested_ramp` | **PASS** | 22.3 yr | 30.1 yr | 12,134 | 0.0 yr (stall 0.0) | All G1–G7 pass |
 | `dashur-red` | `D_iron_capstan` | **PASS** | 16.1 yr | 22.4 yr | 4,949 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `giza-khufu` | `A_attested_ramp` | **HARD_FAIL** | 30.0 yr | 40.7 yr | 7,573 | 7.1 yr (stall 0.0) | G6 (HARD_FAIL, margin=-0.11 at z=1 m): Total stacking + monolith + temp-works + transition duration (30.0 yr) exceeds plan limit (27.0 yr) |
+| `giza-khufu` | `A_attested_ramp` | **HARD_FAIL** | 30.0 yr | 40.7 yr | 15,641 | 7.1 yr (stall 0.0) | G6 (HARD_FAIL, margin=-0.11 at z=1 m): Total stacking + monolith + temp-works + transition duration (30.0 yr) exceeds plan limit (27.0 yr) |
 | `giza-khufu` | `D_iron_capstan` | **HARD_FAIL** | 22.4 yr | 30.5 yr | 6,773 | 0.9 yr (stall 0.0) | G2 (HARD_FAIL, margin=+1.50 at z=129 m): Megalith 'arbuthnot_ceiling' incline run (769 m at z=61.5 m) overflows south plateau boundary (750 m) |
-| `giza-khafre` | `A_attested_ramp` | **PASS** | 24.2 yr | 33.1 yr | 7,200 | 3.3 yr (stall 0.3) | All G1–G7 pass |
+| `giza-khafre` | `A_attested_ramp` | **PASS** | 24.2 yr | 33.1 yr | 16,340 | 3.3 yr (stall 0.3) | All G1–G7 pass |
 | `giza-khafre` | `D_iron_capstan` | **PASS** | 16.9 yr | 23.5 yr | 6,727 | 0.6 yr (stall 0.0) | All G1–G7 pass |
-| `giza-menkaure` | `A_attested_ramp` | **PASS** | 21.8 yr | 28.7 yr | 4,459 | 17.1 yr (stall 11.8) | All G1–G7 pass |
+| `giza-menkaure` | `A_attested_ramp` | **PASS** | 21.8 yr | 28.7 yr | 5,964 | 17.1 yr (stall 11.8) | All G1–G7 pass |
 | `giza-menkaure` | `D_iron_capstan` | **PASS** | 5.2 yr | 8.9 yr | 3,724 | 2.9 yr (stall 0.0) | All G1–G7 pass |
 | `giza-khafre-temple` | `A_attested_ramp` | **HARD_FAIL** | 2.1 yr | 5.5 yr | 4,872 | 0.6 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.80 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92) |
 | `giza-khafre-temple` | `D_iron_capstan` | **PASS** | 1.4 yr | 4.7 yr | 3,430 | 0.1 yr (stall 0.0) | All G1–G7 pass |

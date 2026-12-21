@@ -175,19 +175,27 @@ def _check_worldview_compliance(
         return "WORLDVIEW_FAIL"
 
     allowed = set(wv.allowed_tech_tiers)
-    if not set(da.allowed_tech_tiers).issubset(allowed):
+    plan_tiers = set(da.allowed_tech_tiers)
+    if not plan_tiers.issubset(allowed):
         return "WORLDVIEW_FAIL"
 
-    # Enforce EdgeType and rotating_sheave compliance against worldview allowed_tech_tiers
+    # Enforce EdgeType and rotating_sheave compliance against BOTH worldview & declared plan tech tiers
     for p in plan.lifting_phases:
         req_tier = _EDGE_REQUIRED_TIER.get(p.edge_type)
-        if req_tier and req_tier not in allowed:
+        if req_tier and (req_tier not in allowed or req_tier not in plan_tiers):
             return "WORLDVIEW_FAIL"
-        if p.rope_redirection == "rotating_sheave" and "unpreserved_bronze_age_wood_rope" not in allowed:
+        if p.rope_redirection == "rotating_sheave" and (
+            "unpreserved_bronze_age_wood_rope" not in allowed
+            or "unpreserved_bronze_age_wood_rope" not in plan_tiers
+        ):
             return "WORLDVIEW_FAIL"
-    if (
-        plan.megalith_plan.rope_redirection == "rotating_sheave"
-        and "unpreserved_bronze_age_wood_rope" not in allowed
+    for meg_mech in (plan.megalith_plan.delivery_mechanism, plan.megalith_plan.final_lift_mechanism):
+        req_m_tier = _EDGE_REQUIRED_TIER.get(meg_mech)
+        if req_m_tier and (req_m_tier not in allowed or req_m_tier not in plan_tiers):
+            return "WORLDVIEW_FAIL"
+    if plan.megalith_plan.rope_redirection == "rotating_sheave" and (
+        "unpreserved_bronze_age_wood_rope" not in allowed
+        or "unpreserved_bronze_age_wood_rope" not in plan_tiers
     ):
         return "WORLDVIEW_FAIL"
 

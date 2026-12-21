@@ -9,8 +9,8 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | 16.8 yr | 20.4 / 22.6 yr | 98% | 100% | 0.61M m³ | 10.2 TJ | 20,568 | 5 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.6 / 26.1 yr | 94% | 67% | 0.77M m³ | 10.5 TJ | 10,200 | 0 | — | `ATTESTED` |
-| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | 20.6 yr | 24.3 / 27.0 yr | 89% | 100% | 0.63M m³ | 9.5 TJ | 15,029 | 7 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.6 / 26.1 yr | 94% | 67% | 0.77M m³ | 10.5 TJ | 13,454 | 0 | — | `ATTESTED` |
+| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | 24.4 yr | 28.9 / 32.0 yr | 24% | 78% | 0.64M m³ | 9.6 TJ | 19,099 | 6 | — | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -26,9 +26,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (94%), calendar_and_shift→`300 d/yr x 8.5 h` (94%), shifts_per_day→`1 shift` (94%), climate_and_nile→`arid + seasonal Nile` (94%), draft_animals→`zero oxen/elephants` (94%)
 - **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (G7), quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (G7)
 
-### `2026-12-21-w6-wildcard-hydro-roll-tower` (`agent2-wildcard-v6`)
-- **Description:** Wildcard W6 Simulator-v2.4 arid Bronze-Age hybrid (2560 BCE, late_ahp_arid, seasonal Nile, NOVEL_COMPATIBLE, <=35,000 m3 true ground-fed timber): dressed-stone-retained South lower ramp to Course 65 (z=54.09 m, 74.9% of pyramid, G3 FoS=1.50, 80% recycled into 612k m3 upper core), 6-track S+W 51.84-deg living-ballast modular funicular (Courses 66-118, 3 South atop the 54.09 m ramp + 3 West ground-fed, 2x-wrap anchor FoS=2.69, 50<=72 riders), 3.5 m internal core-spine slipway (grade 0.145 reaching z=64.66 m >= 64.5 m Campbell chevrons) driven by the real 2.09 m Grand Gallery 3-tier counterweight (21x110 mm hawsers, all-6-pessimistic 18 MPa/72 t FoS=1.52, trolley 15.2 m <= 30.36 m), and perimeter shadoof-derricks (Courses 119-210).
+### `2026-12-21-w6-wildcard-hydro-roll-tower` (`agent2-wildcard-v7`)
+- **Description:** Wildcard W6 Simulator-v2.6 arid Bronze-Age hybrid (2560 BCE, late_ahp_arid, seasonal Nile, rotating_corvee_plus_pros, NOVEL_COMPATIBLE, <=35,000 m3 true ground-fed timber, <=140 kt biomass fuel): dressed-stone-retained South lower ramp to Course 65 (z=54.09 m, 74.9% of pyramid, G3 FoS=1.50, 80% recycled into 612k m3 upper core), 6-track S+W 51.84-deg living-ballast modular funicular (Courses 66-144, 3 South atop 54.09 m ramp + 3 West ground-fed, 2x-wrap anchor FoS=1.80, 50<=72 riders), 3.5 m internal core-spine slipway (grade 0.145 reaching z=64.66 m >= 64.5 m Campbell chevrons) driven by the real 2.09 m Grand Gallery 3-tier counterweight (21x110 mm hawsers, all-6-pessimistic 18 MPa/72 t FoS=1.52, trolley 15.2 m <= 30.36 m), and 4-face perimeter shadoof-derricks (Courses 145-210).
 
-- **Assumption Deviations from strict W1a (7):** working_days=320 (>300), shift_hours=9.0 (>8.5), shifts_per_day=2, labor_regime=permanent_professionals, quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:living_ballast_modular_funicular
-- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (89%), calendar_and_shift→`300 d/yr x 8.5 h` (52%), quarry_benches→`1 bench (Dubray)` (89%), climate_and_nile→`arid + seasonal Nile` (89%), draft_animals→`zero oxen/elephants` (89%)
-- **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (G6,G7), shifts_per_day→`1 shift` (G6,G7), labor_regime→`coerced_slaves` (G6,G7)
+- **Assumption Deviations from strict W1a (6):** working_days=320 (>300), shift_hours=9.0 (>8.5), shifts_per_day=2, quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:living_ballast_modular_funicular
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (slow), duration_cap→`<=27.0 yr (27 yr)` (slow), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (slow), climate_and_nile→`arid + seasonal Nile` (slow), draft_animals→`zero oxen/elephants` (slow), labor_regime→`coerced_slaves` (G6,G7)

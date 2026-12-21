@@ -1,11 +1,11 @@
-# Key Engineering Insights & Methodological Caveats (Simulator v2.5)
+# Key Engineering Insights & Methodological Caveats (Simulator v2.6)
 
-This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.5**
+This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.6**
 (**3/3 Unanimous `STEADY_STATE_CERTIFIED (0 P0s)`** across our independent Physics, Egyptology, and
-Technical peer-review panel): Engine 1 `G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled
-upstream supply `G7` + 11-monument cross-site validation + **7 counterfactual & Monte Carlo
-experiments**, followed by explicit methodological caveats and our **four-round peer-review &
-whistleblower convergence log (`v2 → v2.5`)**.
+Technical peer-review panel, plus **Targeted Wildcard Wave 1** untested-branch hardening): Engine 1
+`G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled upstream supply `G7` + 11-monument
+cross-site validation + **7 counterfactual & Monte Carlo experiments**, followed by explicit
+methodological caveats and our **peer-review & whistleblower convergence log (`v2 → v2.6`)**.
 
 All numbers below are deterministically reproducible in `< 5 s` via:
 ```bash
@@ -214,18 +214,27 @@ pinches** hidden in earlier approximations:
   - **W3 mechanized gantry (`11`):** **Physically `PASS`es** (`10.2 yr`, `98%` on-time, `TENSIONED`
     on T1/T2 archaeology — zero alloy wear residues or mechanical foundations at Giza).
 
-### Finding 8 — Viable Architecture Census (Exp 6): 3 Literature-Standard Families + 1 Genuinely Novel AI-Discovered Synthesis
-Across **12 distinct construction families** tested for Khufu under Simulator v2.5 (`exp6_viable_family_census`),
-**6 fail Bronze-Age physics** (`full straight ramp`, `Hatnub+CW`, `pure flank CW`, `pure levers`,
-`water locks`, `arid cast geopolymer`), **2 pass only outside 2560 BCE Bronze-Age Egypt** (`Green
-Sahara elephants` & `W3 iron/alloy gantry`), and **exactly 4 Bronze-Age families survive all 7 gates**:
+### Finding 8 — Viable Architecture Census (Exp 6): 3 Literature-Standard Families + 2 Wildcard Breakthroughs (Family #4 & Family #5 Herodotus!)
+Across **15 distinct construction plans / families** tested for Khufu under Simulator v2.6
+(`exp6_viable_family_census`), **7 fail Bronze-Age physics** (including arid oxen ramps, pure
+levers, pure flank counterweights, water locks, and arid cast geopolymers), **2 pass only outside
+2560 BCE Bronze-Age Egypt** (`Green Sahara elephants` & `W3 iron/alloy gantry`), and **exactly 5
+distinct Bronze-Age families survive all 7 gates**:
 
-| Surviving Khufu Family (`Simulator v2.5`) | Lineage | Best Exemplar | Base / P90 (On-Time) | Exp 5 (`200` Draws) | Historical Tie-Breaker (Positive Traces vs. Missing Traces) |
+| Surviving Khufu Family (`Simulator v2.6`) | Lineage | Best Exemplar | Base / P90 (On-Time) | Exp 5 (`200` Draws) | Historical Tie-Breaker (Positive Traces vs. Missing Traces) |
 |---|---|---|---|---:|---|
-| **1. Lower Straight Ramp + 4-Face Tapering Spiral + Stepped Hatnub Monolith Ramp + Apex Levers** | Classic / Standard (`ATTESTED`) | `agent3-strict-w1a-v7` | `21.1 / 26.1 yr` (`94%`) | `94%` | Uses 100% attested Old Kingdom tools & zero rotating sheaves; tensioned by Main Quarry crossing, missing `23–34 m` retaining walls, `19 m` Hatnub extrapolation & covered corners. |
+| **1. Lower Straight Ramp + 4-Face Tapering Spiral (or Open-Corner Zigzags) + Stepped Hatnub Monolith Ramp + Apex Levers** | Classic / Standard (`ATTESTED`, 0-slack `W1a`) | `agent3-strict-w1a-v7` / `wildcard-zero-sheave-open-corners-v1` | `21.1 / 26.1 yr` (`94%`) / `21.9 / 27.2 yr` (`89%`, 4 open corners) | `94%` / `93%` | Uses 100% attested Old Kingdom tools & zero rotating sheaves; Wildcard #2 proved `corners_kept_exposed: 4` works at 0-slack `W1a`, AND proved a hard **`412k m³` physical minimum floor** for any `20%` zero-sheave plan (Rankine walls alone = `293k m³`). |
 | **2. Lower Straight Ramp (`43 m`) + Internal Spiral Tunnel + Grand Gallery Counterweight** | Classic / Standard (`Houdin 2007`) | `04b-houdin-steelman-2shift` | `17.4 / 27.5 yr` (`83%`) | `61%` (`81.5%` eq.) | Explains Grand Gallery sockets & keeps all 4 corners open; tensioned by absence of *ScanPyramids* spiral tunnel, unattested 4th-Dynasty sheaves, & zero wall rope-grooves. |
 | **3. 4-Channel Recessed Edge-Integrated Ramp (IER) + Grand Gallery Counterweight** | Classic / Standard (`Rosell Roig 2025/26`) | `06b-rosell-roig-steelman` | `21.1 / 28.8 yr` (`71%`) | `38.5%` (`49.5%` eq.) | Near-zero ramp spoil (`0.01M m³`) & open corners; tensioned by missing 4-channel core seams, tight Course-1 `6.34 t` traction (`96/200` G5 fails), & Grand Gallery sheaves. |
-| **4. Lower Dressed-Stone Ramp (`43–54 m`) + Perched Living-Ballast Funiculars + `54.1 m → 8.25°` Grand Gallery / Spine** | **Novel AI-Discovered Synthesis** (`NOVEL_COMPATIBLE`) | `agent1-v6` / `agent2-v6` | `16.8 / 22.6 yr` (`98%`) / `20.6 / 27.0 yr` (`89%`) | **`100%` (`200/200`)** | **Most physically robust family** — independently invented by Blind Mode A & Wildcard W6 (perching tracks atop the South ramp halves timber `<= 32k m³`; `54.1 m` handover + `8.25°` slipway is the only geometry achieving `200/200` inside Petrie's `2.09 m` Grand Gallery). Uses unattested wooden sheaves/funiculars; predicts mid-face anchor sockets under stripped casing. |
+| **4. Lower Dressed-Stone Ramp (`43–54 m`) + Perched Living-Ballast Funiculars + `54.1 m → 8.25°` Grand Gallery / Spine** | **Novel AI-Discovered Synthesis** (`NOVEL_COMPATIBLE`) | `agent1-v6` / `agent2-v7` | `16.8 / 22.6 yr` (`98%`) / `24.5 / 26.9 yr` (`89%`) | **`100%` (`200/200`)** | **Most physically robust family** — independently invented by Blind Mode A & Wildcard W6 (perching tracks atop the South ramp halves timber `<= 33k m³`; `54.1 m` handover + `8.25°` slipway is the only geometry achieving `200/200` inside Petrie's `2.09 m` Grand Gallery). Uses unattested wooden sheaves/funiculars; predicts mid-face anchor sockets under stripped casing. |
+| **5. Herodotus / Isler Step-Levers + Parry Rolling Cradles + Zero-Sheave Granite Hatnub Ramp** | **Resurrected Classic Wildcard** (`W1b`, 1 shift, 0 sheaves, 4 open corners) | `wildcard-herodotus-isler-steelman-v1` | **`20.1 / 26.8 yr` (`92%`)** | **`96%` (`192/200`)** | **ZERO bulk ramps (`0.42M m³` fill is ONLY for the 60 t granite beams!), lowest energy (`7.31 TJ`), 0 rotating sheaves, 4 open corners, 1 shift (`15.7k` workers, `30.6k m³` timber)!** Resurrects Herodotus (~450 BCE) once paired with a dedicated granite lift; requires unattested large-scale wooden rolling cradles on Courses `51–162`. |
+
+- **Why Arid `2560 BCE` Oxen Lose to Humans on Pyramid Ramps (Wildcard #3 `wildcard-arid-oxen-v1`):**
+  Arid Giza's `15 kt/yr` 365-day forage ceiling does **not** kill oxen (it can feed `~2,400–2,900`
+  oxen; `400` oxen use only `3.58 kt/yr` = `24%`). What kills oxen on Khufu's ramps is **multi-yoke
+  harnessing (`28 > 24` linked oxen on `12%` Course-1 blocks; `302 > 32` linked oxen on `17%` `60 t`
+  granite beams) + cloven-hoof slip on steep wet clay** — quantitatively matching Old Kingdom tomb
+  reliefs showing oxen hauling sledges on **flat overland causeways**, never steep pyramid ramps!
 
 ### Finding 9 — Which Disputed Assumptions Actually Matter? (Exp 7 Global Sensitivity Matrix)
 Perturbing every disputed assumption one-at-a-time across our top 3 surviving Khufu architectures
@@ -354,3 +363,11 @@ cycles**, culminating in a **unanimous 3/3 `STEADY_STATE_CERTIFIED (0 P0s)`** ve
   historical bugs remaining**; folded in the final `P2` counterweight handover-elevation guard
   (`gates.py`) plus **Exp 6 (12-Family Viability Census)** and **Exp 7 (Disputed-Assumptions Global
   Sensitivity Matrix)**.
+- **Targeted Wildcard Wave 1 & Untested-Branch Hardening (`v2.5 → v2.6`):** Unleashing 3 targeted
+  Wildcard agents (`plans/wildcards/`) into previously untested branches discovered **Family #5
+  (Herodotus-Isler + Parry Rolling Cradles, `20.1 yr / 92%` OT, zero bulk ramps)**, proved the
+  **`412k m³` zero-sheave ramp floor**, proved **oxen fail on multi-yoke coordination rather than
+  arid forage**, and hardened 10 untested code paths (`LEVER_TIER` 2-shift staffing, `active_faces`,
+  `t3_pace_mult`, & step-relay headcount billing; `ROLLING_CRADLE` face-slope lock; `oxen_team`
+  concurrent herd, multi-yoke cap, steep hoof-slip, megalith `+0.04` churn & `animal_w` credit;
+  `HATNUB_RAMP <= 0.25`; `ZIGZAG_RAMP > 12%` traction; and `megalith_plan` tier compliance).

@@ -111,9 +111,9 @@ uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled -
   Djoser, Meidum, Bent, Red, Khafre, Menkaure, Khafre/Menkaure Mortuary Temples, Baalbek, Puma
   Punku, Sacsayhuamán; `evidence/primitives.yaml` with adverse T3 polarity; `docs/evidence-origins.md`
   including 2024–2026 primary-source updates).
-- **Simulation Phases 0–6 + Simulator v2.5 (`3/3 STEADY_STATE_CERTIFIED, 0 P0s`):** Complete and verified
-  (`ruff`, strict `mypy` across 23 source files, `pytest` 29/29 passing in `~3.5 s`):
-  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.5 findings, 7 experiments, 7 caveats & 4-round peer-review + whistleblower convergence log)
+- **Simulation Phases 0–6 + Simulator v2.6 (`3/3 STEADY_STATE_CERTIFIED` + Targeted Wildcard Wave 1):** Complete and verified
+  (`ruff`, strict `mypy` across 23 source files, `pytest` 30/30 passing in `~3.8 s`):
+  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.6 findings — 5 surviving Bronze-Age families incl. Herodotus & AI-discovered Family #4, 7 experiments, 7 caveats & full audit log)
   - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
   - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)
   - [reports/phase6-cross-site-matrix.md](reports/phase6-cross-site-matrix.md) (11-monument cross-site validation matrix)

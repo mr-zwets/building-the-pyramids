@@ -942,7 +942,7 @@ def evaluate_engine1_gates(
         # Rope stress + capstan loss + self-weight + Bronze-Age derating
         grade = (
             math.tan(math.radians(min(site.slope_deg, 80.0)))
-            if phase.edge_type == EdgeType.FLANK_TRACK
+            if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
             else phase.grade_tan_theta
         )
         theta_p = math.atan(grade)
@@ -1126,6 +1126,8 @@ def evaluate_engine1_gates(
         )
         if not has_hardened_tech and meg_mu < 0.055:
             meg_mu = 0.055
+        if mp.haul_unit in ("oxen_team", "elephant_team"):
+            meg_mu += 0.04
         meg_mu_s_override: float | None = None
         if meg_na_params is not None:
             meg_mu_s_override = max(meg_mu, meg_na_params.breakaway_friction_mu_s)
@@ -1168,13 +1170,18 @@ def evaluate_engine1_gates(
 
         meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)
         meg_rope_wt_n = meg_rope_area * m_slope_len * 800.0 * g * max(0.0, math.sin(m_theta))
+        eff_meg_redirection = (
+            "fixed_timber_crossbeam"
+            if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT and mp.rope_redirection == "none"
+            else mp.rope_redirection
+        )
         meg_wrap = (
             math.pi
             if mp.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.FLANK_TRACK, EdgeType.NOVEL_EDGE)
-            and mp.rope_redirection != "none"
-            else (math.pi / 2.0 if mp.rope_redirection != "none" else 0.0)
+            and eff_meg_redirection != "none"
+            else (math.pi / 2.0 if eff_meg_redirection != "none" else 0.0)
         )
-        meg_cap = _rope_capstan_multiplier(mp.rope_redirection, primitives, corner, meg_wrap)
+        meg_cap = _rope_capstan_multiplier(eff_meg_redirection, primitives, corner, meg_wrap)
         # Newton's 3rd Law: total parallel rope cross-section carries 100% of F_load regardless of MA!
         # (Capstan levers/tackles reduce operator force in G5, NEVER dividing total rope tension in G4.)
         m_tension_n = (m_hf.design_pull_n + meg_rope_wt_n) * meg_cap
@@ -1292,9 +1299,11 @@ def evaluate_engine1_gates(
             flex_fos = gran_flex_pa / max(sig_flex, 1.0)
             g4_min_fos = min(g4_min_fos, flex_fos)
 
-        if mp.final_lift_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE):
+        if mp.final_lift_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE) or (
+            meg_mass >= 25_000.0 and mp.delivery_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE)
+        ):
             g4_violations.append(
-                f"Megalith '{meg.id}' uses {mp.final_lift_mechanism.value}: cedar levers/cradles fail "
+                f"Megalith '{meg.id}' uses lever_tier/rolling_cradle: cedar levers/cradles fail "
                 f"in bending/crushing under {meg_mass / 1e3:.0f} t monoliths"
             )
         if mp.final_lift_mechanism == EdgeType.WATER_LOCK:
@@ -1370,17 +1379,37 @@ def evaluate_engine1_gates(
 
         grade = (
             math.tan(math.radians(min(site.slope_deg, 80.0)))
-            if phase.edge_type == EdgeType.FLANK_TRACK
+            if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
             else phase.grade_tan_theta
         )
+        if phase.edge_type == EdgeType.HATNUB_RAMP and grade > 0.25 and not has_hardened_tech:
+            g5_violations.append(
+                f"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds Khufu-attested 0.25 (14 deg) limit"
+            )
         hf = compute_haul_force_bound(blk_kg, grade, mu_k, primitives, corner)
 
         if phase.haul_unit == "oxen_team":
-            n_animals = max(1, math.ceil(hf.steady_pull_n / f_ox))
-            if plan.disputed_assumptions.draft_animals.oxen < n_animals:
+            if phase.edge_type == EdgeType.HATNUB_RAMP:
                 g5_violations.append(
-                    f"Phase '{phase.name}': requires {n_animals} oxen per team but plan allocates "
-                    f"{plan.disputed_assumptions.draft_animals.oxen}"
+                    f"Phase '{phase.name}': oxen teams cannot climb Hatnub flanking rock-cut staircases"
+                )
+            ox_foot = (
+                max(0.40, 1.0 - 4.0 * (grade - 0.12))
+                if phase.lubricant == "wetted_tafla_sleepers" and grade > 0.12
+                else 1.0
+            )
+            n_animals = max(1, math.ceil(hf.steady_pull_n / (f_ox * ox_foot)))
+            concurrent_ox = n_animals * max(1, phase.lanes_up * len(phase.active_faces))
+            if plan.disputed_assumptions.draft_animals.oxen < concurrent_ox:
+                g5_violations.append(
+                    f"Phase '{phase.name}': requires {concurrent_ox} concurrent oxen "
+                    f"({n_animals}/team x {phase.lanes_up * len(phase.active_faces)} lanes) > "
+                    f"{plan.disputed_assumptions.draft_animals.oxen} allocated"
+                )
+            if n_animals > 24 and grade > 0.05:
+                g5_violations.append(
+                    f"Phase '{phase.name}': {n_animals} oxen hitched in tandem on {grade:.2f} ramp "
+                    f"exceeds 24-ox (12-yoke) multi-yoke coordination limit"
                 )
             if phase.lane_width_m < 2.8:
                 g5_violations.append(
@@ -1447,10 +1476,10 @@ def evaluate_engine1_gates(
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
-            # Wet-tafla barefoot traction degrades on unstepped straight & spiral ramps > 12% grade (Hatnub uses stairs!)
+            # Wet-tafla barefoot traction degrades on unstepped straight, spiral & zigzag ramps > 12% grade!
             foot_mult = (
                 max(0.45, 1.0 - 3.5 * (grade - 0.12))
-                if phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.SPIRAL_RAMP)
+                if phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
                 and phase.lubricant == "wetted_tafla_sleepers"
                 and grade > 0.12
                 else 1.0
@@ -1581,9 +1610,20 @@ def evaluate_engine1_gates(
                     f"Megalith '{meg.id}' elephant lift requires {req_el} elephants, exceeding {avail_el}"
                 )
         elif mp.haul_unit == "oxen_team":
-            req_ox = max(1, math.ceil(steady_pull_n / f_ox))
+            if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP:
+                g5_violations.append(
+                    f"Megalith '{meg.id}': oxen teams cannot climb Hatnub flanking staircases"
+                )
+            ox_foot_m = (
+                max(0.40, 1.0 - 4.0 * (m_grade - 0.12))
+                if mp.lubricant == "wetted_tafla_sleepers" and m_grade > 0.12
+                else 1.0
+            )
+            req_ox = max(1, math.ceil(steady_pull_n / (f_ox * ox_foot_m)))
             avail_ox = plan.disputed_assumptions.draft_animals.oxen
-            meg_trac_margin = (avail_ox - req_ox) / max(req_ox, 1)
+            max_yoke_ox = 48 if m_grade <= 0.05 else 32
+            eff_ox_cap = min(avail_ox, max_yoke_ox)
+            meg_trac_margin = (eff_ox_cap - req_ox) / max(req_ox, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
                 g5_worst_z = meg.elevation_z_m
@@ -1592,7 +1632,16 @@ def evaluate_engine1_gates(
                 g5_violations.append(
                     f"Megalith '{meg.id}' oxen lift requires {req_ox} oxen, exceeding {avail_ox}"
                 )
+            elif req_ox > max_yoke_ox:
+                g5_violations.append(
+                    f"Megalith '{meg.id}' oxen lift requires {req_ox} linked oxen on grade {m_grade:.2f}, "
+                    f"exceeding {max_yoke_ox}-ox multi-yoke harness coordination limit"
+                )
         else:
+            if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP and m_grade > 0.25 and not has_hardened_tech:
+                g5_violations.append(
+                    f"Megalith '{meg.id}': Hatnub stepped ramp grade {m_grade:.2f} exceeds 0.25 (14 deg) limit"
+                )
             f_per_hauler = (
                 primitives.human_peak_pull_n.pick(corner) if mp.burst_heave_and_chock else f_hum_sus
             )
@@ -1693,9 +1742,11 @@ def evaluate_engine1_gates(
         )
         if not has_hardened_tech and mu_k < 0.055:
             mu_k = 0.055
+        if phase.haul_unit in ("oxen_team", "elephant_team"):
+            mu_k += 0.04
         grade = (
             math.tan(math.radians(min(site.slope_deg, 80.0)))
-            if phase.edge_type == EdgeType.FLANK_TRACK
+            if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
             else phase.grade_tan_theta
         )
         theta = math.atan(grade)
@@ -1785,8 +1836,8 @@ def evaluate_engine1_gates(
         elif phase.edge_type == EdgeType.WATER_LOCK:
             headway_s = 900.0
         elif phase.edge_type == EdgeType.LEVER_TIER:
-            perim_slots = max(1, int((4.0 * c.side_length_m) / 16.0))
-            avail_stack_tmp = int(plan.disputed_assumptions.peak_workforce * 0.55)
+            perim_slots = max(1, int((len(phase.active_faces) * c.side_length_m) / 16.0))
+            avail_stack_tmp = max(20, int(plan.disputed_assumptions.peak_workforce * 0.55) // shifts_day)
             max_staffed_lanes = max(1, avail_stack_tmp // max(1, c.course * 14))
             lanes = min(perim_slots, max_staffed_lanes)
             headway_s = 1800.0
@@ -1796,11 +1847,14 @@ def evaluate_engine1_gates(
         # Weakly couple headway_s to T3 friction & effective human power (incl. labor_prof.power_multiplier!)
         # Normalized to 1.00 identically at central primitives + rotating_corvee_plus_pros (power_mult=1.0).
         p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
-        if phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER) and not has_hardened_tech:
-            ref_drag = math.sin(theta) + 0.18 * math.cos(theta)
-            act_drag = math.sin(theta) + mu_k * math.cos(theta)
+        if phase.edge_type != EdgeType.WATER_LOCK and not has_hardened_tech:
             p_ratio = primitives.human_sustained_power_w.central / max(p_hum_w, 20.0)
-            t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * (act_drag / max(ref_drag, 0.05)) * p_ratio))
+            if phase.edge_type == EdgeType.LEVER_TIER:
+                t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * p_ratio))
+            else:
+                ref_drag = math.sin(theta) + 0.18 * math.cos(theta)
+                act_drag = math.sin(theta) + mu_k * math.cos(theta)
+                t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * (act_drag / max(ref_drag, 0.05)) * p_ratio))
             headway_s *= t3_pace_mult
 
         # Deck placement cap (realistic 25 min avg dwell incl. horizontal drag & mortar bedding)
@@ -1831,13 +1885,20 @@ def evaluate_engine1_gates(
         c_days = n_blocks / eff_blocks_day
         total_bulk_days += c_days
 
-        # True total stacking headcount across ALL shifts (incl. 1.7x return-walk/rigging + active deck setters!)
+        # True total stacking headcount across ALL shifts (incl. 1.7x return-walk/rigging + active deck setters;
+        # credit animal_w on oxen/elephant phases and bill simultaneous step-relay staffing on LEVER_TIER!)
         active_deck_setters = (
             min(max_deck_crews, max(1, math.ceil(eff_blocks_day * 1500.0 / max(net_daily_s, 1.0)))) * 6
         )
+        animal_credit_j = animal_w * net_daily_s if phase.haul_unit in ("oxen_team", "elephant_team") else 0.0
+        hum_work_j = max(0.0, eff_blocks_day * work_per_block_j - animal_credit_j)
+        lever_relay_staff = int(lanes * c.course * 14 * 0.45) if phase.edge_type == EdgeType.LEVER_TIER else 0
         per_shift_workers = max(
             20,
-            int(((eff_blocks_day * work_per_block_j) / max(p_hum_w * net_daily_s, 1.0)) * 1.70)
+            max(
+                int((hum_work_j / max(p_hum_w * net_daily_s, 1.0)) * 1.70),
+                lever_relay_staff,
+            )
             + active_deck_setters,
         )
         total_course_workers = min(avail_stack_workers_total, per_shift_workers * shifts_day)

@@ -1,0 +1,152 @@
+plan_id: wildcard-zero-sheave-open-corners-v1
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1a
+description: >-
+  Targeted Wildcard #2: 100% 0-slack 13-axis Strict W1a (1 shift x 8.5 h x 300 d/yr,
+  2 quarry benches, rotating corvee+pros, honest peak_workforce=12,000, zero rotating
+  sheaves, zero novel assumptions, ATTESTED concordance) keeping ALL 4 CORNERS EXPOSED
+  (corners_kept_exposed: 4) at Hatnub-attested 20.0% grade with barefoot-safe 12.0%
+  upper open-corner zigzags (zero reliance on >12% zigzag traction exemption!):
+  low 3.81 m East+West 12% mudbrick basal embankments (Courses 1-3); shared 20.0%
+  dressed-stone South stepped Hatnub ramp (Courses 4-80, z=65.09 m, 325.4 m run)
+  carrying both bulk masonry and all 43 granite beams + 24 Campbell chevrons;
+  4-face barefoot-safe 12.0% open-corner dressed-stone zigzags (Courses 81-188,
+  4.5 m inset hairpin pads); and 4-face apex lever tiers (Courses 189-210).
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 12000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+novel_assumptions: []
+lifting_phases:
+  - name: phase-1a-basal-embankments
+    course_start: 1
+    course_end: 3
+    edge_type: straight_ramp
+    novel_assumption_ref: null
+    active_faces: [east, west]
+    grade_tan_theta: 0.12
+    lanes_up: 4
+    lanes_down: 1
+    lane_width_m: 5.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase-1b-south-hatnub-spine
+    course_start: 4
+    course_end: 80
+    edge_type: hatnub_ramp
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 0.2
+    lanes_up: 5
+    lanes_down: 1
+    lane_width_m: 4.2
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase-2-four-face-open-corner-zigzags
+    course_start: 81
+    course_end: 188
+    edge_type: zigzag_ramp
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 0.12
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 2.7
+    corner_turn_pad_m: 4.5
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase-3-apex-lever-tiers
+    course_start: 189
+    course_end: 210
+    edge_type: lever_tier
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.06
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.2
+  corridor_width_m: 19.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 28
+  rope_diameter_m: 0.085
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

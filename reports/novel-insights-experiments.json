@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v2.5 (steady-state-certified)",
+  "simulator_version": "v2.6 (targeted-wildcards-and-untested-branch-hardening)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -406,14 +406,14 @@
       "p90_t3_years": 17.12,
       "fail_gate_counts": {}
     },
-    "agent2-wildcard-v6-as-submitted": {
+    "agent2-wildcard-v7-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 34,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 20.46,
-      "p50_t3_years": 20.6,
-      "p90_t3_years": 20.75,
+      "p10_t3_years": 24.33,
+      "p50_t3_years": 24.48,
+      "p90_t3_years": 24.65,
       "fail_gate_counts": {}
     },
     "agent3-strict-w1a-v7-as-submitted": {
@@ -464,14 +464,14 @@
       "p90_t3_years": 17.12,
       "fail_gate_counts": {}
     },
-    "agent2-wildcard-v6-rope-equalized": {
+    "agent2-wildcard-v7-rope-equalized": {
       "n_draws": 200,
       "varying_primitives": 34,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 20.46,
-      "p50_t3_years": 20.6,
-      "p90_t3_years": 20.75,
+      "p10_t3_years": 24.33,
+      "p50_t3_years": 24.48,
+      "p90_t3_years": 24.65,
       "fail_gate_counts": {}
     }
   },
@@ -507,7 +507,7 @@
       "p90_years": 26.05,
       "on_time_pct": 94.0,
       "temp_fill_m3": 771347.0,
-      "peak_workers": 10200,
+      "peak_workers": 13454,
       "failing_gates": []
     },
     {
@@ -583,9 +583,53 @@
       "p90_years": 34.33,
       "on_time_pct": 21.0,
       "temp_fill_m3": 20000.0,
-      "peak_workers": 5507,
+      "peak_workers": 15346,
       "failing_gates": [
         "G4",
+        "G5"
+      ]
+    },
+    {
+      "family_id": "F07b_herodotus_isler_cradle_steelman",
+      "plan_id": "wildcard-herodotus-isler-steelman-v1",
+      "era_class": "Bronze-Age Wildcard (FAMILY #5)",
+      "verdict": "PASS",
+      "concordance": "NOVEL_COMPATIBLE",
+      "base_years": 20.09,
+      "p50_years": 24.12,
+      "p90_years": 26.78,
+      "on_time_pct": 92.0,
+      "temp_fill_m3": 421302.0,
+      "peak_workers": 15684,
+      "failing_gates": []
+    },
+    {
+      "family_id": "F02b_zero_sheave_open_corners_w1a",
+      "plan_id": "wildcard-zero-sheave-open-corners-v1",
+      "era_class": "Bronze-Age 0-Slack 4-Corner (ATTESTED)",
+      "verdict": "PASS",
+      "concordance": "ATTESTED",
+      "base_years": 21.89,
+      "p50_years": 24.65,
+      "p90_years": 27.2,
+      "on_time_pct": 89.0,
+      "temp_fill_m3": 736756.0,
+      "peak_workers": 8656,
+      "failing_gates": []
+    },
+    {
+      "family_id": "F13_arid_oxen_ramp_diagnostic",
+      "plan_id": "wildcard-arid-oxen-v1",
+      "era_class": "Bronze-Age Oxen Test (W1b)",
+      "verdict": "HARD_FAIL",
+      "concordance": "ATTESTED",
+      "base_years": 21.31,
+      "p50_years": 23.6,
+      "p90_years": 26.25,
+      "on_time_pct": 94.0,
+      "temp_fill_m3": 762707.0,
+      "peak_workers": 13615,
+      "failing_gates": [
         "G5"
       ]
     },
@@ -628,12 +672,12 @@
       "era_class": "Out-of-Epoch (W2)",
       "verdict": "PASS",
       "concordance": "TENSIONED",
-      "base_years": 30.53,
-      "p50_years": 36.28,
-      "p90_years": 40.37,
+      "base_years": 31.7,
+      "p50_years": 37.71,
+      "p90_years": 41.96,
       "on_time_pct": 100.0,
       "temp_fill_m3": 1165760.0,
-      "peak_workers": 6808,
+      "peak_workers": 6119,
       "failing_gates": []
     },
     {
@@ -739,7 +783,7 @@
         "perturbation": "shifts_2",
         "verdict": "PASS",
         "base_years": 15.44,
-        "p50_years": 17.56,
+        "p50_years": 17.58,
         "on_time_pct": 100.0,
         "failing_gates": []
       },
@@ -747,7 +791,7 @@
         "perturbation": "labor_coerced_slaves",
         "verdict": "HARD_FAIL",
         "base_years": 27.28,
-        "p50_years": 31.45,
+        "p50_years": 31.53,
         "on_time_pct": 3.0,
         "failing_gates": [
           "G7"
@@ -1102,5 +1146,5 @@
       }
     ]
   },
-  "runtime_seconds": 2.6
+  "runtime_seconds": 2.9
 }

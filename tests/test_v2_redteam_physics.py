@@ -308,3 +308,30 @@ def test_v25_final_whistleblower_and_giza_temple_site() -> None:
         r_narrow.micro_des_audit.congestion_penalty_applied
         > r_wide.micro_des_audit.congestion_penalty_applied + 0.2
     )
+
+
+def test_v26_targeted_wildcards_and_untested_branches() -> None:
+    """Lock in v2.6: Herodotus-Isler Family #5 PASS, Open-Corner Strict W1a PASS, and Oxen multi-yoke G5 FAIL."""
+    khufu = load_site("giza-khufu")
+    prims = load_primitives()
+    wvs = load_worldviews()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50, seed=42)
+
+    # 1. Family #5 (Herodotus-Isler + Parry Rolling Cradles + Zero-Sheave Hatnub granite lift) PASSES!
+    hero = load_plan(repo_root() / "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml")
+    rep_hero = evaluate_plan(khufu, prims, hero, cfg, worldview=wvs["W1b"])
+    assert rep_hero.overall_physics_verdict == "PASS", rep_hero.bottleneck_summary
+    assert rep_hero.overall_worldview_verdict == "PASS"
+
+    # 2. Zero-Sheave 4-Open-Corner 0-Slack Strict W1a PASSES!
+    open_w1a = load_plan(repo_root() / "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml")
+    rep_open = evaluate_plan(khufu, prims, open_w1a, cfg, worldview=wvs["W1a"])
+    assert rep_open.overall_physics_verdict == "PASS", rep_open.bottleneck_summary
+    assert rep_open.overall_worldview_verdict == "PASS"
+
+    # 3. Arid 2560 BCE Oxen ramp diagnostic passes G7 forage (<15 kt/yr) but FAILS G5 multi-yoke coordination!
+    oxen = load_plan(repo_root() / "plans/wildcards/wildcard-arid-oxen-v1.yaml")
+    rep_ox = evaluate_plan(khufu, prims, oxen, cfg, worldview=wvs["W1b"])
+    assert rep_ox.gates["G7"].status != GateStatus.HARD_FAIL
+    assert rep_ox.gates["G5"].status == GateStatus.HARD_FAIL
+    assert any("multi-yoke" in v for v in rep_ox.gates["G5"].violations)

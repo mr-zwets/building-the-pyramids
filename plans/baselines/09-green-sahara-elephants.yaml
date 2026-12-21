@@ -35,10 +35,10 @@ lifting_phases:
     course_end: 210
     edge_type: "rolling_cradle"
     active_faces: ["south", "west"]
-    grade_tan_theta: 0.22
+    grade_tan_theta: 1.273
     lanes_up: 2
     lanes_down: 1
-    lane_width_m: 3.0
+    lane_width_m: 4.5
     retaining_wall_type: "dressed_stone_retained"
     lubricant: "rolling_wood"
     haul_unit: "human_gang"
