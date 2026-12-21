@@ -232,3 +232,50 @@ trigger beyond what is documented as achieved. All other fields keep the §5 rul
 - P1-15, P1-16 (per-worker earthwork rates) wait for the crew-scaled code change (§5 rule 5).
 - P1-22 (lever-inching) values are verified and logged, but the thresholds are still literals in
   `gates.py`; merging them first needs a behaviour-neutral move into `engine-constants.yaml`.
+
+## 7. Phase 1 result: verification done, merges not applied (Claude, 2026-12-21)
+
+**Verification** (`evidence/source-verification-log.md`, all 141 sources): 37 verified (34 by
+mechanical quote matching on fetched text, 1 corrected locator, 1 agent-relayed, 1 verified but
+downgraded to LOW applicability), 74 unverifiable (paywalls, bot blocks, lending-only books, three
+non-existent archive.org identifiers, quotes not located), 30 LOW-applicability sources not checked.
+
+**Mechanical merge proposals under §5 + M1 (not applied):**
+
+| Field | Current | Rules as written give | Eligible verified sources | Problem |
+|---|---:|---|---|---|
+| `hatnub_max_grade` | 0.25 | low 0.245, **central 0.29**, high 0.29 | Gourdon et al. 2020 (29%), Jarus 2018 (≥ 20%) | None found: direct measurement of the quantity |
+| `rope_splice_efficiency` | 0.80 | low 0.45, central 0.70, high 0.95 | Gutenberg manila tests; IHSA SPG14 table | None found: direct |
+| `quarry_haul_overhead` | 1.7 | low 1.57, central 1.76, high 2.0 | Maloiy et al. 1986; P1-19-04 | Conversion from load-carriage energetics to round-trip ratio made by the sourcer |
+| `shift_productive_frac_1shift` | 0.85 | low 0.25, central 0.50, high 0.90 | 5 sources (ILO 2019, Yi & Chan 2017, Ioannou 2017, NIOSH 2016, Kjellstrom 2009) | Direct, but unclear whether the plan's `effective_shift_hours` already excludes breaks (double counting) |
+| `hauler_body_mass_kg` | 70 | 58, 61.5, 65 (one source) | FAO/WHO/UNU 1985 reference profiles | Single source: zero-information range; modern reference persons, not skeletal data |
+| `hauler_rank_pitch_m` | 1.1 | 1.067 (one source, zero width) | US Ordnance Manual 1862 | Single source collapses the band to a point |
+| `rope_bend_efficiency_redirected` | 0.78 | 1.0 (one source, zero width) | 29 CFR 1910.184 sling ratings | Single source; rated capacities with D/d ≥ 8, not measured retention |
+| `rope_wear_efficiency` | 0.84 | 0.19, **0.435**, 0.95 | Coir geotextile buried in soil; accelerated weathering of fibre composite | Proxies (not rope in hauling service) |
+| `rope_diameter_cap_m` (M1) | 0.11 | **0.040** | Rope-cave *ply* diameter; TWIF sport rule; grip lab studies | Proxies: ply ≠ rope; modern sport rule; cylinder grip |
+| `megalith_haulers_per_file` (M1) | 38 | **172** | Djehutihotep scene: 43 per rope, 172 in total | Rule picks the total, not the per-rope count |
+| `max_haul_speed_m_s` (M1) | 0.55 | **0.017** | Nias: 3 km in 2 days | Daily average advance, not hauling speed |
+| `sledge_length_m` | 3.0 | — | Reisner CG 4928 (ship drag, LOW) | No eligible source |
+| others (P1-04, -07, -14, -17, -18, -20) | — | — | none verified or proxies only | — |
+
+**Why nothing was merged.** The §5/M1 rules assumed every eligible source reports the field's own
+quantity. Several eligible sources are proxies (ply diameter, buried geotextile, a sport rule, a
+daily average) or report a related total, and single sources collapse ranges to a point, which
+would silently remove those fields from the joint uncertainty audit. Fixing this requires a
+judgement per source ("is this the field's quantity, and how does it map?"). The Merger (Claude)
+already knows which plans each constant helps or hurts, so it is not blind and should not make that
+judgement after seeing these proposals.
+
+**Proposed resolution (needs the user's go-ahead):**
+1. **Blind mapping judge.** A fresh Gemini subagent receives only the field definition (as in §4)
+   and the verified sources' quote, conditions and SI value (no current value, no plan, no verdict,
+   no proposal table) and labels each source `DIRECT`, `CONVERTIBLE` (with the conversion written
+   out) or `PROXY`. A second fresh subagent does the same independently; disagreements stay unmerged.
+2. **Amendment M2 (direction-neutral):** a field is merged only with ≥ 2 independent `DIRECT`/
+   `CONVERTIBLE` sources, except limit fields under M1, where one `HIGH` direct instance suffices.
+   A merged range narrower than the placeholder band keeps the placeholder width around the new
+   central, so one study never removes uncertainty.
+3. Then merge mechanically, one field per commit, re-running both audits.
+
+Independent of merging, one factual correction is already made: the Hatnub ramp slope is ≈ 29%
+(Gourdon et al. 2020), not "≥ 20%" (`docs/external-validation-and-citations.md`).

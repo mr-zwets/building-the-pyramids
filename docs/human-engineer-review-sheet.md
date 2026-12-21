@@ -118,7 +118,7 @@ it is too strict and the case that it is too lenient, and space for your verdict
 - **Currently blocks:** `wildcard-herodotus-isler-steelman-v1`, `wildcard-wind-treadwheel-v1`,
   `09-green-sahara-elephants` (all ran `ROLLING_CRADLE` on the `51.84°` face with `none`).
 - **Case it is TOO STRICT:** Parry's rolling-cradle hypothesis uses stepped timber tracks or
-  flanking staircases (like Hatnub's `>= 20%` stairs) where crews stand on steps rather than the
+  flanking staircases (like Hatnub's ramp, `≈ 29%` per Gourdon et al. 2020, with flanking stairs) where crews stand on steps rather than the
   smooth sloped rail, or pull from the upper course without a formal rotating sheave.
 - **Case it is TOO LENIENT:** Even with flanking steps, pulling `2.5–3.8 t` blocks up a `51.84°`
   slope requires `~20–30 kN` (`~105–160` haulers), which cannot stand along flanking steps without a
