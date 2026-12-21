@@ -174,6 +174,25 @@ def _blame(path: str, line: int, rev: str) -> dict[str, str]:
     return {"commit": sha, "version": label, "summary": summary[:90]}
 
 
+def _original_line_text(path: str, line: int, rev: str) -> str:
+    """Text of `line` as last written by a commit not listed in .git-blame-ignore-revs.
+
+    Behaviour-neutral refactors (e.g. v4.0 commit A, which moved literals into
+    evidence/engine-constants.yaml) rewrite rule conditions; tracing past them keeps rule dating stable.
+    """
+    cmd = ["git", "-C", str(ROOT), "blame", "--porcelain", "-L", f"{line},{line}"]
+    if (ROOT / ".git-blame-ignore-revs").exists():
+        cmd += ["--ignore-revs-file", str(ROOT / ".git-blame-ignore-revs")]
+    out = subprocess.run([*cmd, rev, "--", path], capture_output=True, text=True, check=True).stdout
+    head = out.split("\n", 1)[0].split()
+    sha, orig_line = head[0], int(head[1])
+    orig_path = next((ln[9:] for ln in out.splitlines() if ln.startswith("filename ")), path)
+    src = subprocess.run(
+        ["git", "-C", str(ROOT), "show", f"{sha}:{orig_path}"], capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    return src[orig_line - 1].strip()
+
+
 def _introduced(paths: list[str], needle: str, rev: str) -> dict[str, str] | None:
     out = subprocess.run(
         ["git", "-C", str(ROOT), "log", "--reverse", "--format=%h%x09%s", "-S", needle, rev, "--", *paths],
@@ -214,7 +233,8 @@ def main() -> None:
         rel = str(Path(csa._FILES[s["module"]]).relative_to(ROOT))
         s["file"] = rel
         s["last_changed"] = _blame(rel, s["cond_line"], args.rev)
-        cond_text = csa._SOURCES[s["module"]].decode().splitlines()[s["cond_line"] - 1].strip()
+        # Condition line as written before any ignored (behaviour-neutral) refactor commit.
+        cond_text = _original_line_text(rel, s["cond_line"], args.rev)
         # First commit in which this exact condition line appears (falls back to blame).
         s.update(_introduced(files, cond_text, args.rev) or s["last_changed"])
     eng = Engine(sites)

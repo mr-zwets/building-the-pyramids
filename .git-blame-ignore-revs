@@ -1,0 +1,4 @@
+# Commits that only move or reformat code; skipped by `git blame` and by scripts/rule_ablation_audit.py
+# when dating rules (git config blame.ignoreRevsFile .git-blame-ignore-revs).
+# v4.0 commit A: constants moved into evidence/engine-constants.yaml, no behaviour change
+c0bdb29378f42a3f84f7b42cdc65598f024172c7
