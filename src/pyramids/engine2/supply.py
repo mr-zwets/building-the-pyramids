@@ -93,10 +93,8 @@ def evaluate_engine2_supply(
     work_days_yr = da.working_days_per_year
     shifts = da.shifts_per_day
     daily_shift_mult = 1.0 if shifts == 1 else 1.55
-    has_hardened_tech = (
-        "hardened_alloy_mechanical" in da.allowed_tech_tiers
-        or "novel_stone_manipulation" in da.allowed_tech_tiers
-    )
+    # v2.7: Decouple novel_stone_manipulation (cast/softened limestone) from hardened_alloy_mechanical!
+    has_hardened_tech = "hardened_alloy_mechanical" in da.allowed_tech_tiers
 
     # 1. Net core, casing, and ramp retaining-wall stone volumes (with rework & kerf waste)
     rho_core = site.core_density_kg_m3.pick(corner)
@@ -106,8 +104,19 @@ def evaluate_engine2_supply(
     v_casing = sum(c.casing_volume_m3 for c in site.courses)
     v_core = max(0.0, v_masonry - v_casing)
     rework_mult = 1.0 + profile.breakage_rework_rate
+    cast_frac = (
+        0.65
+        if da.stone_form == "partial_cast_core"
+        else 1.0
+        if da.stone_form == "full_cast_limestone"
+        else 0.0
+    )
     # Dressed-stone ramp retaining walls must also be quarried from the local limestone face!
     v_core_to_extract = (v_core + engine1_ramp_masonry_volume_m3) * rework_mult
+    # v2.7 Modeling Dissent fix (Wildcard #5): soft disaggregated marl/rubble for cast geopolymer digs ~2x faster than ashlar!
+    v_core_ashlar_equiv = (
+        v_core * ((1.0 - cast_frac) + 0.50 * cast_frac) + engine1_ramp_masonry_volume_m3
+    ) * rework_mult
     v_casing_to_extract = v_casing * rework_mult
     core_waste_m3 = v_core_to_extract * 0.12
     casing_waste_m3 = v_casing_to_extract * 0.12
@@ -137,7 +146,7 @@ def evaluate_engine2_supply(
     quarry_m3_per_day = max(
         1.0, active_quarrymen_per_shift * daily_shift_mult * m3_per_worker_day * shift_scale
     )
-    quarry_years = v_core_to_extract / (quarry_m3_per_day * work_days_yr)
+    quarry_years = v_core_ashlar_equiv / (quarry_m3_per_day * work_days_yr)
     is_quarry_bound = quarry_years > engine1_bulk_years
 
     # 3. Seasonal Nile Barge Network for Tura casing + Aswan granite (auto-scales to 0 if no casing)
@@ -243,13 +252,6 @@ def evaluate_engine2_supply(
     )
 
     # 5. Copper Budget: Treasury Stockpile + Annual Smelting Inflow (fixes perverse slowdown incentive!)
-    cast_frac = (
-        0.65
-        if da.stone_form == "partial_cast_core"
-        else 1.0
-        if da.stone_form == "full_cast_limestone"
-        else 0.0
-    )
     quarried_limestone_m3 = (
         v_core * (1.0 - cast_frac) + v_casing + engine1_ramp_masonry_volume_m3
     ) * rework_mult
@@ -297,6 +299,15 @@ def evaluate_engine2_supply(
                     else:
                         unique_rig_tracks[key] = h_scale
 
+    # v2.7: Bill timber lock-gate carpentry & caisson shoring on WATER_LOCK phases!
+    water_lock_faces_h: dict[str, float] = {}
+    for p in plan.lifting_phases:
+        if p.edge_type == EdgeType.WATER_LOCK:
+            z_top_p = site.courses[p.course_end - 1].z_top_m
+            for face in p.active_faces:
+                water_lock_faces_h[face] = max(water_lock_faces_h.get(face, 0.0), z_top_p)
+    water_lock_timber_m3 = sum(450.0 * min(2.2, max(0.7, z_f / 65.0)) for z_f in water_lock_faces_h.values())
+
     meg_rig_timber_m3 = (
         1200.0
         if site.megaliths
@@ -308,7 +319,12 @@ def evaluate_engine2_supply(
         v_masonry * 0.004
         + engine1_total_temp_fill_m3 * 0.005
         + rig_timber_scale
-        * (sum(unique_rig_tracks.values()) * 2800.0 + rig_phase_extensions * 700.0 + meg_rig_timber_m3)
+        * (
+            sum(unique_rig_tracks.values()) * 2800.0
+            + rig_phase_extensions * 700.0
+            + meg_rig_timber_m3
+            + water_lock_timber_m3
+        )
     )
     timber_ceiling_m3 = (
         120000.0 if da.climate_regime == "green_sahara_wet" else site.regional_timber_ceiling_arid_m3

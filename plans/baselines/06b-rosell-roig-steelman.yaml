@@ -13,7 +13,7 @@ lifting_phases:
     course_end: 210
     edge_type: "integrated_edge_ramp"
     active_faces: ["north", "east", "south", "west"]
-    grade_tan_theta: 0.125
+    grade_tan_theta: 0.12
     lanes_up: 1
     lanes_down: 1
     lane_width_m: 3.6

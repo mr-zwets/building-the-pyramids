@@ -296,6 +296,34 @@ def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
                 "sample_level_30m_failure": sample_fail,
             }
 
+        # Also record Wave-2 Wildcard #4 Bronze-Age wooden capstan solver for Giza Khafre 400 t
+        if label_prefix == "giza-temple-400t-peak":
+            p_kh = load_plan(root / "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml")
+            rep_kh = evaluate_plan(site, prims, p_kh, cfg)
+            rep_kh_pess = evaluate_plan(
+                site,
+                prims,
+                p_kh,
+                SimulatorConfig(
+                    supply_mode="coupled",
+                    primitive_corner="pessimistic",
+                    bedrock_corner="low",
+                    run_micro_des=False,
+                    stochastic_runs=0,
+                ),
+            )
+            out["giza-khafre-temple-400t__bronze_age_capstan"] = {
+                "verdict": rep_kh.overall_physics_verdict,
+                "pessimistic_verdict": rep_kh_pess.overall_physics_verdict,
+                "years": round(rep_kh.estimated_years_total, 2),
+                "g5_margin": rep_kh.gates["G5"].min_margin,
+                "g4_min_fos": rep_kh.gates["G4"].details.get("min_fos"),
+                "peak_workers": rep_kh.engine2_report.peak_total_headcount_required
+                if rep_kh.engine2_report
+                else 0,
+                "timber_m3": rep_kh.engine2_report.timber_m3_required if rep_kh.engine2_report else 0.0,
+            }
+
         # Also record Adam (1977) horizontal Roman compound capstan (Archetype D) for Baalbek
         if label_prefix == "baalbek-trilithon":
             rep_d = evaluate_plan(site, prims, arch["D_iron_capstan"], cfg)
@@ -459,9 +487,24 @@ def exp6_viable_family_census() -> list[dict[str, Any]]:
         ),
         ("F08_water_lock_elevator", "plans/baselines/08-water-lock-elevator.yaml", "Fringe Hydraulic"),
         (
+            "F08b_water_lock_lowhead_hybrid_rescue",
+            "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
+            "Fringe Rescue (W2 Wet, z<=51m)",
+        ),
+        (
             "F09_lower_ramp_plus_living_funicular_hybrid",
             "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
             "Bronze-Age AI-Discovered (NOVEL_COMPATIBLE)",
+        ),
+        (
+            "F06b_20yr_1bench_2shift_ier_speedrun",
+            "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
+            "Bronze-Age 20yr x 1-Bench (W1b)",
+        ),
+        (
+            "F06c_ultra_lean_desert_minimalist",
+            "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
+            "Bronze-Age Minimalist 4.4k HC (W1b)",
         ),
         ("F10_green_sahara_elephants", "plans/baselines/09-green-sahara-elephants.yaml", "Out-of-Epoch (W2)"),
         (
@@ -472,7 +515,12 @@ def exp6_viable_family_census() -> list[dict[str, Any]]:
         (
             "F12_cast_geopolymer_core",
             "plans/baselines/12-w4-cast-geopolymer-core.yaml",
-            "Alternative Stone (W4)",
+            "Alternative Stone (W4 Arid)",
+        ),
+        (
+            "F12b_cast_geopolymer_wet_rescue",
+            "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
+            "Fringe Rescue (W4 Wet, Attested)",
         ),
     ]
 
@@ -582,7 +630,7 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.6 (targeted-wildcards-and-untested-branch-hardening)",
+        "simulator_version": "v2.7 (wave2-wildcards-and-two-sided-feedback-hardening)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
@@ -596,7 +644,7 @@ def main() -> None:
 
     out_path = repo_root() / "reports" / "novel-insights-experiments.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Ran all 7 v2.5 experiments in {elapsed:.2f} s -> {out_path}")
+    print(f"Ran all 7 v2.7 experiments in {elapsed:.2f} s -> {out_path}")
 
     print("\n=== EXP 1: Menkaure Granite Counterfactual (real 3,500 blocks, 22 yr reign cap) ===")
     for k, v in payload["exp1_menkaure_granite"].items():
@@ -642,7 +690,7 @@ def main() -> None:
             f"fails={v['fail_gate_counts']}"
         )
 
-    print("\n=== EXP 6: Viable Architecture Family Census (12 Khufu Families, Simulator v2.5) ===")
+    print("\n=== EXP 6: Viable Architecture Family Census (19 Khufu Variants, Simulator v2.7) ===")
     for row in payload["exp6_viable_family_census"]:
         print(
             f"  {row['family_id']:44s} | {row['verdict']:9s} | {row['concordance']:16s} | "

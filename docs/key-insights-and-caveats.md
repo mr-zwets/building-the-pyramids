@@ -1,11 +1,12 @@
-# Key Engineering Insights & Methodological Caveats (Simulator v2.6)
+# Key Engineering Insights & Methodological Caveats (Simulator v2.7)
 
-This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.6**
+This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.7**
 (**3/3 Unanimous `STEADY_STATE_CERTIFIED (0 P0s)`** across our independent Physics, Egyptology, and
-Technical peer-review panel, plus **Targeted Wildcard Wave 1** untested-branch hardening): Engine 1
-`G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled upstream supply `G7` + 11-monument
-cross-site validation + **7 counterfactual & Monte Carlo experiments**, followed by explicit
-methodological caveats and our **peer-review & whistleblower convergence log (`v2 → v2.6`)**.
+Technical peer-review panel, plus **Targeted Wildcard Waves 1 & 2** two-sided whistleblower &
+modeling-dissent hardening): Engine 1 `G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled
+upstream supply `G7` + 11-monument cross-site validation + **7 counterfactual & Monte Carlo
+experiments**, followed by explicit methodological caveats and our **convergence log (`v2 → v2.7`)**.
+See [docs/methodology.md](methodology.md) for the full **5-Stage Adversarial Co-Evolution Loop**.
 
 All numbers below are deterministically reproducible in `< 5 s` via:
 ```bash
@@ -21,7 +22,7 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
 
 ---
 
-## 1. Nine Reproducible Engineering Findings
+## 1. Ten Reproducible Engineering Findings
 
 ### Finding 1 — The 60-Tonne Lane-Packing Wall & The Human-Hauling vs. Capstan Boundary (Khufu, Andes & Baalbek)
 - **Khufu (`60 t` King's Chamber granite beams):** At `8.5–9.5%` grade on wetted tafla sleepers
@@ -48,10 +49,14 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
     human dragging (`0 / 56` on wood rollers).
   - **Giza Khafre Mortuary Temple — `400 t` peak limestone monolith (`13.4 × 5.0 × 3.2 m`, Hölscher
     1912; Lehner 1997):** **`0 / 56` PASS** on standard `45 m`-lead direct human pulling (`G5`
-    margin `-0.45` even at `0%` grade) — quantitatively explaining why 4th-Dynasty builders quarried
-    these blocks *in situ* right beside the temple/Sphinx ditch (`100–250 m`, level) and relied on
-    short-stroke **lever-and-cribbing / rocking-inching** or greased hardwood skids (`mu <= 0.10`)
-    rather than long-distance ramp hauling.
+    margin `-0.45` even at `0%` grade). **HOWEVER, Wave-2 Wildcard #4
+    (`plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml`) solved `giza-khafre-temple`
+    strictly inside `2520 BCE` Bronze-Age wood/rope physics** (`MA = 2.5×`, `eta = 0.72`, `64 × 110 mm`
+    flax hawsers, zero iron/steel, honest `2.5%` causeway grade) via **~60–80 bedrock-socketed
+    wooden capstans across a `54 m` open temple forecourt** (`PASS` on ALL 7 gates in **`1.77 yr`**,
+    **`100%` on-time**, `0` deadlocks, **`9/9` (`100%`) T3 survival** even under v2.7 scaled
+    pessimistic friction `mu_k = 0.187`!) — remarkably matching Domenico Fontana's empirical 1586
+    move of the `327 t` Vatican Obelisk (`40` wooden capstans, `907` men + `75` horses).
   - **Baalbek Temple of Jupiter (`800 t` Trilithon, `900 m` SW *Hajar al-Hibla* quarry sitting
     level/uphill per Adam 1977 & Ruprechtsberger 1999):** **`0 / 56` PASS** (`G5` margin `-0.73`),
     and `0 / 56` on wood rollers. By contrast, **Adam (1977)'s horizontal Roman compound wooden
@@ -214,12 +219,14 @@ pinches** hidden in earlier approximations:
   - **W3 mechanized gantry (`11`):** **Physically `PASS`es** (`10.2 yr`, `98%` on-time, `TENSIONED`
     on T1/T2 archaeology — zero alloy wear residues or mechanical foundations at Giza).
 
-### Finding 8 — Viable Architecture Census (Exp 6): 3 Literature-Standard Families + 2 Wildcard Breakthroughs (Family #4 & Family #5 Herodotus!)
-Across **15 distinct construction plans / families** tested for Khufu under Simulator v2.6
-(`exp6_viable_family_census`), **7 fail Bronze-Age physics** (including arid oxen ramps, pure
-levers, pure flank counterweights, water locks, and arid cast geopolymers), **2 pass only outside
-2560 BCE Bronze-Age Egypt** (`Green Sahara elephants` & `W3 iron/alloy gantry`), and **exactly 5
-distinct Bronze-Age families survive all 7 gates**:
+### Finding 8 — Viable Architecture Census (Exp 6): 3 Classic Families + 2 Wildcard Breakthroughs + Extreme Boundary Rescues
+Across **19 distinct Khufu variants / families** tested under Simulator v2.7
+(`exp6_viable_family_census`), **7 fail Bronze-Age physics** (full straight ramp, pure flank
+counterweight, naive water lock, pure levers, arid oxen ramps, arid cast geopolymer, Hatnub-only CW),
+**4 pass ONLY outside arid `2560 BCE` Bronze-Age Egypt** (Green Sahara elephants, W3 iron/alloy
+gantry, plus our Wave-2 **Fringe Rescues**: lined `<= 6.0 m`-head lower-band `z <= 51 m` hydraulic
+hybrid & wet-climate `old_kingdom_attested` cast geopolymer), and **5 distinct arid `2560 BCE`
+Bronze-Age families survive all 7 gates**:
 
 | Surviving Khufu Family (`Simulator v2.6`) | Lineage | Best Exemplar | Base / P90 (On-Time) | Exp 5 (`200` Draws) | Historical Tie-Breaker (Positive Traces vs. Missing Traces) |
 |---|---|---|---|---:|---|
@@ -251,6 +258,18 @@ into **Make-or-Break Levers**, **Strategy Gatekeepers**, and **Surprisingly Flat
 | **`epoch = 6500 BCE` + `green_sahara_wet`** (normal stone ramp) | PASS | `21.1 yr` | `22.4 yr` | 96% | Barely speeds normal stone ramps (`-1.0 yr` shock relief only) |
 | **`nile_access = year_round_canal` / `green_sahara_catchment`** | PASS | `21.1 yr` | `23.2` / `22.9 yr` | 96% | **Surprisingly small (`-0.2 to -0.5 yr`)** because **>95% of Khufu's stone is quarried locally on the Giza plateau**, never touching a Nile barge! |
 | **`peak_workforce = 12,000` vs. `50,000`** | PASS / PASS | `21.1` / `21.1 yr` | `23.4` / `23.4 yr` | 94% / 94% | **Completely flat (`0.0 yr` gain)** above the `~10.2k` minimum — ramps saturate on headway, not warm bodies |
+
+### Finding 10 — Wave-2 Targeted Wildcard Boundaries: Fringe Rescues, `20 yr × 1 Bench` Speedrun & The `4,428`-Worker Desert Minimalist
+Unleashing **Wave-2 Targeted Wildcards #4–#7** (`plans/wildcards/`) mapped four crisp physical
+phase boundaries that neither mainstream baselines nor unconstrained Pharaoh runs had touched:
+
+| Wave-2 Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.7 Verdict & Key Numbers | Physical Boundary Discovered |
+|---|---|---|---|
+| **#4: Khafre `400 t` Bronze-Age Solver** (`wildcard-khafre-400t-bronze-age-v1.yaml`) | Can `2520 BCE` wood/rope move `400 t` Khafre monoliths without iron? | **`PASS`** (`1.77 yr`, **`100%` OT**, **`9/9` T3**, `0` DES, `4,926` HC) | Direct human pull hits a `~200–250 t` wall (`0/56` at `400 t`), but **bedrock-socketed wooden capstans (`MA = 2.5×`)** close `400 t` cleanly (matching Fontana's 1586 `327 t` obelisk move). |
+| **#5A: Water-Lock Rescue** (`wildcard-water-lock-rescue-v1.yaml`) | Minimal relaxations to rescue hydraulic lifts? | **`PASS`** (`19.47 yr`, **`98%` OT**, `0` DES, `13.0k` HC, `12.0k m³` timber) | `12–15 m` locks STILL burst `4 m` walls (`FoS = 0.74–0.92`); true hydrostatic ceiling is **`<= 6.13 m` head** (pess) AND Giza has no catchment above `z = 60 m` -> only a **Green-Sahara lower-band (`z <= 51 m`, 9 lined locks) + dry IER/Hatnub hybrid** closes physics (`TENSIONED`). |
+| **#5B: Cast Geopolymer Rescue** (`wildcard-geopolymer-rescue-v1.yaml`) | Can cast geopolymer pass arid `2560 BCE`? Minimal wet rescue? | **Arid: IMPOSSIBLE** (`183.7 kt > 140 kt` kiln floor); **Wet: `PASS`** (`18.96 yr`, **`93%` OT**) | At `65%` cast core (`900 °C` CaO), kiln fuel alone breaks arid `140 kt` before feeding 1 worker; switching to `green_sahara_wet` (`350 kt`) rescues it with strictly **`old_kingdom_attested`** tools (`237.5 kt` fuel, `10.7k m³` timber, ZERO `novel_stone_manipulation`). |
+| **#6: `20 yr × 1 Bench` Speedrun** (`wildcard-20yr-1bench-speedrun-v1.yaml`) | Can arid `2560 BCE` beat `<= 20 yr` on Dubray's `1` quarry bench? | **`1` shift: WALL** (`35%` max OT); **`2` shifts: `PASS`** (`13.08 yr`, **`100%` OT**, `P90 17.2 y`) | **`1 shift × 1 bench × <= 20 yr` IS a hard stochastic wall**, but **`2` staggered shifts** + tapering 4-face IER (`0 m³` bulk walls) + recessed `25%` South core spine shatters `20 yr` (`13.08 yr` base, `7/9` exact T3 ceiling; `87%` OT even at `300 d × 8.5 h`!). |
+| **#7: Ultra-Lean Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | Minimum possible workforce, firewood & timber for arid Khufu? | **`PASS`** (`20.89 yr`, **`95%` OT**, `0` DES, **`4,428` HC**, **`49.5 kt` fuel**, **`9,910 m³` timber**) | **Minimum physically viable Old Kingdom state is `~4,400–4,500` total people** (vs. Herodotus's `100,000` legend and Lehner's `15–25k` town): 1-bench 1-shift quarry + `22.9 m` mudbrick ramp + wooden-roller 4-channel IER + `550` water-portage donkeys + right-sized `2×45/52 mm` ropes (`-75%` rope wear)! |
 
 ---
 
@@ -371,3 +390,17 @@ cycles**, culminating in a **unanimous 3/3 `STEADY_STATE_CERTIFIED (0 P0s)`** ve
   `t3_pace_mult`, & step-relay headcount billing; `ROLLING_CRADLE` face-slope lock; `oxen_team`
   concurrent herd, multi-yoke cap, steep hoof-slip, megalith `+0.04` churn & `animal_w` credit;
   `HATNUB_RAMP <= 0.25`; `ZIGZAG_RAMP > 12%` traction; and `megalith_plan` tier compliance).
+- **Targeted Wildcard Wave 2 & Two-Sided Feedback Hardening (`v2.6 → v2.7`):** Unleashing 4 more
+  Wildcards (`plans/wildcards/`) solved Khafre's `400 t` monoliths via Bronze-Age wooden capstans,
+  mapped exact hydrostatic (`<= 6.13 m` head, `<= 60 m` Giza watershed) and arid geopolymer (`183.7 kt`
+  kiln floor) rescue boundaries, proved the `1 shift × 1 bench × <= 20 yr` wall vs. `2-shift`
+  `13.08 yr` speedrun, and discovered the **`4,428`-worker / `49.5 kt`-fuel / `9,910 m³`-timber**
+  arid Khufu minimalist floor. Simultaneously, our formalized **Two-Sided Agent Feedback Protocol**
+  ([docs/methodology.md](methodology.md)) closed **6 more untested-branch loopholes**
+  (`NovelAssumptionParams` proportional T3 friction/efficiency scaling, `req_capstan_men` /
+  `req_meg_haulers` Engine 2 headcount billing, `WATER_LOCK` arid-climate + `<= 60 m` watershed +
+  real manual pumping work + G2 width + lock-gate timber, decoupling `novel_stone_manipulation` from
+  `has_hardened_tech` 10× granite saws, and `INTEGRATED_EDGE_RAMP` opposite-face collision + `>12%`
+  wet-tafla traction) **AND fixed 2 valid agent modeling-dissent items** (removing phantom wet-tafla
+  evaporation water from dry `rolling_wood` tracks, and giving soft cast-geopolymer marl digging
+  `2×` quarry speed vs. dressed ashlar).

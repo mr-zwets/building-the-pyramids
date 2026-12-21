@@ -335,3 +335,79 @@ def test_v26_targeted_wildcards_and_untested_branches() -> None:
     assert rep_ox.gates["G7"].status != GateStatus.HARD_FAIL
     assert rep_ox.gates["G5"].status == GateStatus.HARD_FAIL
     assert any("multi-yoke" in v for v in rep_ox.gates["G5"].violations)
+
+
+def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
+    """Lock in v2.7: Wave-2 Wildcards #4-#7 PASS + whistleblower closures + two-sided modeling dissent fixes."""
+    khufu = load_site("giza-khufu")
+    temple = load_site("giza-khafre-temple")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50, seed=42)
+    cfg_fast = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+
+    # 1. Wildcard #4: Khafre 400 t Bronze-Age wooden capstan solver PASSES central & scaled pessimistic!
+    kh400 = load_plan(repo_root() / "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml")
+    rep_kh = evaluate_plan(temple, prims, kh400, cfg)
+    rep_kh_pess = evaluate_plan(
+        temple,
+        prims,
+        kh400,
+        SimulatorConfig(
+            supply_mode="coupled",
+            primitive_corner="pessimistic",
+            bedrock_corner="low",
+            run_micro_des=False,
+            stochastic_runs=0,
+        ),
+    )
+    assert rep_kh.overall_physics_verdict == "PASS", rep_kh.bottleneck_summary
+    assert rep_kh_pess.overall_physics_verdict == "PASS", rep_kh_pess.bottleneck_summary
+    # Whistleblower closure: starving peak_workforce below req_capstan_men MUST fail G5!
+    starved = kh400.model_copy(
+        update={
+            "disputed_assumptions": kh400.disputed_assumptions.model_copy(update={"peak_workforce": 1000})
+        }
+    )
+    assert evaluate_plan(temple, prims, starved, cfg_fast).gates["G5"].status == GateStatus.HARD_FAIL
+
+    # 2. Wildcard #5A: Lower-band z<=51 m lined low-head water-lock hybrid PASSES; arid or z>60 m FAILS G4!
+    wlock = load_plan(repo_root() / "plans/wildcards/wildcard-water-lock-rescue-v1.yaml")
+    assert evaluate_plan(khufu, prims, wlock, cfg).overall_physics_verdict == "PASS"
+    arid_wlock = wlock.model_copy(
+        update={
+            "disputed_assumptions": wlock.disputed_assumptions.model_copy(
+                update={"climate_regime": "late_ahp_arid"}
+            )
+        }
+    )
+    assert evaluate_plan(khufu, prims, arid_wlock, cfg_fast).gates["G4"].status == GateStatus.HARD_FAIL
+
+    # 3. Wildcard #5B: Minimal 2-deviation wet cast geopolymer PASSES & novel_stone_manipulation no longer grants 10x granite saws!
+    geo_res = load_plan(repo_root() / "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml")
+    rep_geo = evaluate_plan(khufu, prims, geo_res, cfg)
+    assert rep_geo.overall_physics_verdict == "PASS", rep_geo.bottleneck_summary
+    geo_plus_nsm = geo_res.model_copy(
+        update={
+            "disputed_assumptions": geo_res.disputed_assumptions.model_copy(
+                update={"allowed_tech_tiers": ["old_kingdom_attested", "novel_stone_manipulation"]}
+            )
+        }
+    )
+    rep_nsm = evaluate_plan(khufu, prims, geo_plus_nsm, cfg_fast)
+    assert rep_geo.engine2_report is not None and rep_nsm.engine2_report is not None
+    assert abs(rep_nsm.engine2_report.granite_prep_years - rep_geo.engine2_report.granite_prep_years) < 0.01
+
+    # 4. Wildcard #6: 20-Year x 1-Bench 2-Shift Speedrun PASSES <= 20 yr with 0 DES deadlocks!
+    spd = load_plan(repo_root() / "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml")
+    rep_spd = evaluate_plan(khufu, prims, spd, cfg)
+    assert rep_spd.overall_physics_verdict == "PASS", rep_spd.bottleneck_summary
+    assert rep_spd.estimated_years_total < 15.0
+
+    # 5. Wildcard #7: Ultra-Lean Desert Minimalist hits <5k HC, <50 kt fuel, <10k m3 timber & Dissent fix removes dry-roller evap!
+    lean = load_plan(repo_root() / "plans/wildcards/wildcard-desert-minimalist-v1.yaml")
+    rep_lean = evaluate_plan(khufu, prims, lean, cfg)
+    assert rep_lean.overall_physics_verdict == "PASS", rep_lean.bottleneck_summary
+    assert rep_lean.engine2_report is not None
+    assert rep_lean.engine2_report.peak_total_headcount_required < 4600
+    assert rep_lean.engine2_report.total_biomass_fuel_kt < 50.0
+    assert rep_lean.engine2_report.timber_m3_required < 10_000.0

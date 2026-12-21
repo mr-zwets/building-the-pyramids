@@ -243,8 +243,16 @@ Every completed agent run (whether it passes or hits an instructive physics wall
 - `trace.md` containing:
   1. A brief log of which gate failures drove each design pivot and what `NovelAssumption` ideas
      succeeded or failed.
-  2. **Mandatory `## Simulator Audit & Loophole Disclosure` section:** Because optimizing Pharaoh
-     Agents read the physics engine closely to find margins, every agent MUST explicitly flag any
-     simulator loopholes, step-function thresholds, uncharged geometry/consumables, or under-modeled
-     physical bottlenecks it encountered or could have exploited — citing exact file paths and line
-     numbers so maintainers can harden the engine before the next benchmark round.
+  2. **Mandatory `## Simulator Audit & Loophole Disclosure` section (too lenient):** Because
+     optimizing Pharaoh Agents read the physics engine closely to find margins, every agent MUST
+     explicitly flag any simulator loopholes, step-function thresholds, uncharged
+     geometry/consumables, or under-modeled physical bottlenecks it encountered or could have
+     exploited — citing exact file paths and line numbers so maintainers can harden the engine
+     before the next benchmark round.
+  3. **Mandatory `## Modeling Dissent & Feedback Box` section (too harsh / missing physics):** Every
+     agent is also invited to challenge parts of the physical model it disagrees with — e.g.,
+     over-conservative flat charges, rigid hardcodes, missing real-world construction degrees of
+     freedom, or boundary conditions that penalize legitimate engineering. Agents never override the
+     deterministic evaluator on their own; structured dissent is reviewed alongside whistleblower
+     reports by maintainers and the 3-lens peer-review panel so patches correct bias in *both*
+     directions.

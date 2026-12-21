@@ -1,0 +1,133 @@
+plan_id: wildcard-geopolymer-rescue-v1
+site_id: giza-khufu
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-2 Wildcard #5 Fringe Rescue B: Minimal 2-deviation Cast Geopolymer rescue
+  (partial_cast_core + green_sahara_wet ONLY; strictly old_kingdom_attested, zero
+  novel_stone_manipulation has_hardened_tech boost, zero unpreserved sheaves/CW) using
+  Hatnub + tapered spiral slurry ramps + apex lever tier + Hatnub dry ramp for solid
+  Aswan granite beams.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: green_sahara_wet
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: partial_cast_core
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+novel_assumptions: []
+lifting_phases:
+  - name: phase_1_lower_slurry_hatnub
+    course_start: 1
+    course_end: 60
+    edge_type: hatnub_ramp
+    active_faces: [south]
+    grade_tan_theta: 0.20
+    lanes_up: 5
+    lanes_down: 2
+    lane_width_m: 2.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.45
+    spoil_sink: giza_main_quarry_depression
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase_2a_mid_slurry_spiral
+    course_start: 61
+    course_end: 150
+    edge_type: spiral_ramp
+    active_faces: [south, west, north, east]
+    grade_tan_theta: 0.12
+    lanes_up: 3
+    lanes_down: 1
+    lane_width_m: 2.5
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.25
+    spoil_sink: giza_main_quarry_depression
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase_2b_upper_slurry_spiral
+    course_start: 151
+    course_end: 185
+    edge_type: spiral_ramp
+    active_faces: [south, west, north, east]
+    grade_tan_theta: 0.12
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 2.4
+    corner_turn_pad_m: 4.6
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase_3_apex_lever_tier
+    course_start: 186
+    course_end: 210
+    edge_type: lever_tier
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    parallel_tracks_per_face: 1
+    availability: 0.9
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.24
+  corridor_width_m: 18.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 28
+  rope_diameter_m: 0.095
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

@@ -1,0 +1,120 @@
+plan_id: wildcard-khafre-400t-bronze-age-v1
+site_id: giza-khafre-temple
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-2 Wildcard #4: Strict 2520 BCE Bronze-Age solver for Khafre & Menkaure Mortuary
+  Temples (400 t peak limestone monoliths, 200 t wall blocks, 18 t Aswan granite pillars;
+  late_ahp_arid, khufu_branch_seasonal, 0 oxen, 0 elephants, NO hardened_alloy_mechanical).
+  Bulk 15 t core courses (Courses 1-8, z=0-12 m) climb an attested 5.0% wide dressed-stone
+  straight ramp on the South face (2 up + 1 down x 12.0 m lanes = 36.0 m width, leaving all
+  4 temple corners exposed). All 200-400 t limestone monoliths and 18 t granite pillars
+  move along an honest 2.5% (180 m) quarry-to-temple causeway using a Bronze-Age wooden
+  capstan/windlass array (MA=2.5x, conservative eta=0.72, flat_sledge wetted tafla skids
+  mu_k=0.14 with breakaway mu_s=0.196, 60 x 110 mm flax hawsers via 2 staggered hardwood
+  turning-sheave banks on paired 0.45 m2 cedar cross-beams fanning into a 48.0 m
+  bedrock-socketed capstan workyard).
+disputed_assumptions:
+  epoch_bce: 2520
+  climate_regime: late_ahp_arid
+  max_duration_years: 15.0
+  peak_workforce: 8000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 400
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+novel_assumptions:
+  - id: bronze_age_wooden_capstan_windlass
+    category: lifting
+    summary: >-
+      Bronze-Age bedrock-socketed wooden capstan/windlass array + lever-inching on wetted
+      tafla timber skids (MA=2.5x, eta=0.72, 60 x 110 mm flax ropes, paired cedar cross-beams)
+    physical_mechanism: >-
+      50-60 acacia/cedar vertical capstan drums socketed into Mokattam bedrock across a 48 m
+      temple forecourt workyard (MA=2.5x, conservative wooden-bearing efficiency eta=0.72)
+      winding 60 parallel 110 mm flax hawsers redirected through 2 staggered hardwood
+      turning-sheave banks on paired 0.45 m2 Lebanese cedar cross-beams onto a 5-runner
+      flat timber sledge gliding over wetted tafla clay & transverse sleepers (mu_k=0.14,
+      pessimistic static breakaway mu_s=0.196) up a 2.5% quarry-to-temple causeway,
+      assisted by wooden fulcrum levers and timber chock-cribs at breakaway and final seating.
+    quantitative_params:
+      max_payload_kg: 450000.0
+      effective_friction_mu_k: 0.14
+      breakaway_friction_mu_s: 0.196
+      cycle_time_s: 240.0
+      lane_width_m: 6.0
+      turn_pad_min_m: 15.0
+      mechanical_efficiency: 0.72
+      safety_factor_min: 1.5
+      rope_count: 64
+      rope_diameter_m: 0.11
+      timber_beam_section_m2: 0.45
+      drive_mode: capstan_winch
+      ballast_mode: none
+      contact_type: flat_sledge
+      mechanical_advantage: 2.5
+      energy_reset_mode: human_reset_paid
+    predicted_traces:
+      - "Bedrock post-socket arrays and circumferential wear grooves along Khafre temple quarry-to-wall approaches"
+      - "Heavy transverse sleeper impressions in compacted tafla haulage embankments"
+      - "Basal lever notches along the lower edges of Khafre and Menkaure 200-400 t core monoliths"
+    reconciliation_notes:
+      - "Strictly Bronze-Age wood/rope physics: NO hardened iron/steel alloys, MA capped at 2.5x, rope diameter <= 110 mm, flat_sledge mu_k >= 0.14."
+      - "Perishable acacia/cedar capstans, hardwood turning sheaves, and flax hawsers belong to unpreserved_bronze_age_wood_rope (zero iron/steel anachronisms)."
+      - "Uses honest 2.5% causeway grade matching (3.0 m - (-1.5 m)) / 180 m rather than a 0% shortcut, and exercises both G4 sheave packing and cedar cross-beam bending."
+lifting_phases:
+  - name: phase-1-wide-straight-ramp
+    course_start: 1
+    course_end: 8
+    edge_type: straight_ramp
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 0.05
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 12.0
+    corner_turn_pad_m: 8.0
+    retaining_wall_type: dressed_stone_retained
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 6
+    rope_diameter_m: 0.08
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_temple_quarry_fill
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.9
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 4.5
+  final_lift_mechanism: novel_edge
+  grade_tan_theta: 0.025
+  corridor_width_m: 54.0
+  has_90deg_turns: false
+  turn_pad_width_m: 16.0
+  rope_redirection: rotating_sheave
+  rope_count: 64
+  rope_diameter_m: 0.11
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: false
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: false
+  novel_assumption_ref: bronze_age_wooden_capstan_windlass
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

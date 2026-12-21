@@ -1,0 +1,101 @@
+plan_id: wildcard-water-lock-rescue-v1
+site_id: giza-khufu
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-2 Wildcard #5 Fringe Rescue A (Topographically Honest Lower-Band Hydraulic Hybrid):
+  9 staged lined low-head (<=6.04 m) Green-Sahara gravity water-lock chambers covering
+  Courses 1-60 (z=0-51.0 m <= 60 m watershed ceiling; FoS_central >= 1.83, FoS_pess >= 1.52)
+  transitioning to a 4-face recessed Integrated Edge Ramp (Courses 61-189) + apex lever tier
+  (Courses 190-210) + strictly old_kingdom_attested Hatnub dry ramp for the 43 Aswan granite
+  beams and 24 Campbell chevrons. Respects BOTH the 6.13 m hydrostatic masonry wall ceiling
+  AND Giza's <=60 m highland catchment limit.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: green_sahara_wet
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: green_sahara_catchment
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - hydraulic_internal
+novel_assumptions: []
+lifting_phases:
+  - {name: lock_stage_01_c1_5, course_start: 1, course_end: 5, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_02_c6_11, course_start: 6, course_end: 11, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_03_c12_18, course_start: 12, course_end: 18, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_04_c19_25, course_start: 19, course_end: 25, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_05_c26_34, course_start: 26, course_end: 34, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_06_c35_39, course_start: 35, course_end: 39, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_07_c40_46, course_start: 40, course_end: 46, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_08_c47_53, course_start: 47, course_end: 53, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - {name: lock_stage_09_c54_60, course_start: 54, course_end: 60, edge_type: water_lock, active_faces: [north, east, south, west], grade_tan_theta: 1.0, lanes_up: 4, lanes_down: 1, lane_width_m: 4.0, corner_turn_pad_m: 5.0, retaining_wall_type: internal_masonry, lubricant: wetted_tafla_sleepers, haul_unit: buoyancy, rope_redirection: none, rope_count: 6, rope_diameter_m: 0.075, runaway_arrest: bollard_chock_stations, water_shaft_lined: true, water_source: green_sahara_catchment, parallel_tracks_per_face: 1, availability: 0.9}
+  - name: phase_upper_4face_ier
+    course_start: 61
+    course_end: 189
+    edge_type: integrated_edge_ramp
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 0.11
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.4
+    corner_turn_pad_m: 4.8
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    parallel_tracks_per_face: 1
+    availability: 0.9
+  - name: phase_apex_lever_tier
+    course_start: 190
+    course_end: 210
+    edge_type: lever_tier
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    lubricant: wetted_tafla_sleepers
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 4
+    rope_diameter_m: 0.065
+    runaway_arrest: bollard_chock_stations
+    parallel_tracks_per_face: 1
+    availability: 0.9
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.24
+  corridor_width_m: 18.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 28
+  rope_diameter_m: 0.095
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

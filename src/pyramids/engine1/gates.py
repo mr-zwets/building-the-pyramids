@@ -75,11 +75,12 @@ def _effective_mu_k(
 ) -> float:
     if edge_type == EdgeType.NOVEL_EDGE and novel_ref:
         na_p = plan.get_novel_assumption(novel_ref).quantitative_params
-        has_hard = (
-            "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
-            or "novel_stone_manipulation" in plan.disputed_assumptions.allowed_tech_tiers
+        has_hard = "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
+        # v2.7: Scale NovelAssumption friction proportionally across T3 corners (no frozen pessimistic mu_k!)
+        t3_mu_scale = primitives.sledge_mu_k_tafla_sleepers.pick(corner) / max(
+            primitives.sledge_mu_k_tafla_sleepers.central, 0.05
         )
-        mu_val = na_p.effective_friction_mu_k
+        mu_val = na_p.effective_friction_mu_k * t3_mu_scale
         # Bronze-Age flat sledges cannot beat experimental wetted-tafla lower bound (0.14, Fall et al. 2014)
         if not has_hard and na_p.contact_type == "flat_sledge":
             mu_val = max(mu_val, primitives.sledge_mu_k_tafla_sleepers.low)
@@ -281,10 +282,8 @@ def evaluate_engine1_gates(
     f_void = site.internal_void_and_porosity_fraction.pick(bedrock_corner)
     phi_rad = math.radians(primitives.ramp_angle_of_repose_deg.pick(corner))
     mu_joint = primitives.masonry_joint_mu.pick(corner)
-    has_hardened_tech = (
-        "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
-        or "novel_stone_manipulation" in plan.disputed_assumptions.allowed_tech_tiers
-    )
+    # v2.7: Decouple novel_stone_manipulation (cast/softened limestone) from hardened_alloy_mechanical!
+    has_hardened_tech = "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
     mp = plan.megalith_plan
     heaviest_meg: MegalithElement | None = (
         max(site.megaliths, key=lambda m: _megalith_mass(m, corner)) if site.megaliths else None
@@ -319,7 +318,9 @@ def evaluate_engine1_gates(
         phase_runs[phase.name] = (vol, mas_v, surf_a, run_m, fits_plateau)
         total_temp_vol += vol
         ramp_masonry_vol += mas_v
-        ramp_surface_area_m2 += surf_a
+        # v2.7 Modeling Dissent fix (Wildcard #7): dry wooden rollerways / dry sand do not evaporate wet tafla!
+        if phase.lubricant in ("wetted_tafla_sleepers", "wetted_sand"):
+            ramp_surface_area_m2 += surf_a
         # Cap fill recycling by actual remaining upper core masonry above course_end (0 at apex!)
         rem_upper_core = sum(c.core_volume_m3 for c in site.courses if c.course > phase.course_end) * (
             1.0 - f_void
@@ -559,15 +560,16 @@ def evaluate_engine1_gates(
                 f"(got {len(phase.active_faces)}; use zigzag_ramp for open-face 180-deg switchbacks)"
             )
 
-        # Summit taper width & helical wrap vertical-pitch check across non-lever/non-internal edge types
+        # Summit taper width & helical wrap vertical-pitch check (v2.7: WATER_LOCK no longer exempted!)
         req_width = (
             max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m * phase.parallel_tracks_per_face
         )
-        if phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.INTERNAL_RAMP, EdgeType.WATER_LOCK):
+        if phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.INTERNAL_RAMP):
             is_abutting_ramp = phase.edge_type in (
                 EdgeType.STRAIGHT_RAMP,
                 EdgeType.HATNUB_RAMP,
                 EdgeType.ZIGZAG_RAMP,
+                EdgeType.WATER_LOCK,
             )
             check_course_idx = (
                 phase.course_end - 1
@@ -608,6 +610,13 @@ def evaluate_engine1_gates(
                     g2_violations.append(
                         f"Phase '{phase.name}': recessed IER vertical pitch {vert_pitch:.2f} m "
                         f"at Course {check_c.course} < 2.50 m minimum headroom"
+                    )
+                # v2.7: Opposite recessed IER channels cannot overlap across the pyramid core!
+                if len(phase.active_faces) >= 3 and 2.0 * req_width > check_c.side_length_m:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': opposite-face IER channels (2 x {req_width:.1f} m = "
+                        f"{2.0 * req_width:.1f} m) collide across Course {check_c.course} core width "
+                        f"({check_c.side_length_m:.1f} m)"
                     )
 
         # Ledge depth check for step-by-step levers
@@ -1095,15 +1104,19 @@ def evaluate_engine1_gates(
                     f"Phase '{phase.name}': unlined water shaft in karstic limestone "
                     f"suffers catastrophic seepage loss"
                 )
-            if phase.water_source == "nile_manual_lift":
-                n_blks = sum(
-                    (site.courses[c - 1].core_volume_m3 + site.courses[c - 1].casing_volume_m3)
-                    * rho_core
-                    / site.courses[c - 1].typical_block_mass_kg
-                    for c in range(phase.course_start, phase.course_end + 1)
-                )
-                water_m3 = n_blks * 5.0
-                water_lift_extra_j += (water_m3 / 1000.0) * hb.water_lift_energy_mj_per_1000m3 * 1e6 / 0.40
+            # v2.7: Enforce green_sahara_wet climate AND realistic plateau watershed elevation (<= 60 m)!
+            if phase.water_source == "green_sahara_catchment":
+                if plan.disputed_assumptions.climate_regime != "green_sahara_wet":
+                    g4_violations.append(
+                        f"Phase '{phase.name}': green_sahara_catchment water lock requires "
+                        f"green_sahara_wet climate regime (got {plan.disputed_assumptions.climate_regime})"
+                    )
+                elif c_end.z_top_m > 60.0:
+                    g4_violations.append(
+                        f"Phase '{phase.name}': gravity-fed watershed catchment cannot supply "
+                        f"locks above z=60.0 m (phase reaches z={c_end.z_top_m:.1f} m, >120 m ASL "
+                        f"with no higher natural basin near Giza)"
+                    )
 
     # Megalith rigging, sheave-packing, scaled roller Hertzian contact, continuous anchor pullout & flexure
     # Checked across ALL site.megaliths (closes upper-course unchecked-monolith loophole!)
@@ -1130,7 +1143,14 @@ def evaluate_engine1_gates(
             meg_mu += 0.04
         meg_mu_s_override: float | None = None
         if meg_na_params is not None:
-            meg_mu_s_override = max(meg_mu, meg_na_params.breakaway_friction_mu_s)
+            # v2.7: Scale static breakaway override proportionally across T3 corners!
+            t3_mu_s_scale = primitives.static_breakaway_ratio.pick(corner) / max(
+                primitives.static_breakaway_ratio.central, 1.0
+            )
+            meg_mu_s_override = max(
+                meg_mu * 1.15,
+                meg_na_params.breakaway_friction_mu_s * t3_mu_s_scale,
+            )
             if meg_na_params.max_payload_kg < meg_mass:
                 g4_min_fos = min(g4_min_fos, meg_na_params.max_payload_kg / meg_mass)
                 g4_violations.append(
@@ -1476,10 +1496,16 @@ def evaluate_engine1_gates(
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
-            # Wet-tafla barefoot traction degrades on unstepped straight, spiral & zigzag ramps > 12% grade!
+            # Wet-tafla barefoot traction degrades on unstepped straight, spiral, zigzag & IER ramps > 12% grade!
             foot_mult = (
                 max(0.45, 1.0 - 3.5 * (grade - 0.12))
-                if phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
+                if phase.edge_type
+                in (
+                    EdgeType.STRAIGHT_RAMP,
+                    EdgeType.SPIRAL_RAMP,
+                    EdgeType.ZIGZAG_RAMP,
+                    EdgeType.INTEGRATED_EDGE_RAMP,
+                )
                 and phase.lubricant == "wetted_tafla_sleepers"
                 and grade > 0.12
                 else 1.0
@@ -1502,6 +1528,7 @@ def evaluate_engine1_gates(
 
     gg_extra_strokes_per_meg: dict[str, int] = {}
     meg_ballast_reset_workers = 0
+    peak_meg_crew_workers = 0
     for meg, steady_pull_n, m_grade in meg_hfs:
         if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT:
             # Grand Gallery counterweight ballast mass & 46.7 m stroke clearance check (v2.4/v2.5!)
@@ -1581,10 +1608,19 @@ def evaluate_engine1_gates(
                 if has_hardened_tech
                 else min(meg_na_params.mechanical_advantage, 2.5)
             )
-            eff_ma = max(1.0, raw_ma * meg_na_params.mechanical_efficiency)
+            eff_cap_eta = (
+                meg_na_params.mechanical_efficiency
+                if has_hardened_tech
+                else min(meg_na_params.mechanical_efficiency, primitives.rope_sheave_efficiency.pick(corner))
+            )
+            eff_ma = max(1.0, raw_ma * eff_cap_eta)
             req_capstan_men = max(8, math.ceil(steady_pull_n / (f_hum_sus * eff_ma)))
+            peak_meg_crew_workers = max(peak_meg_crew_workers, req_capstan_men)
             # Each capstan drum needs ~3.5 m spacing along haulage yard (~32 men per capstan pair)
-            max_capstan_men = max(64, int(mp.corridor_width_m / 1.5) * 96)
+            max_capstan_men = min(
+                plan.disputed_assumptions.peak_workforce,
+                max(64, int(mp.corridor_width_m / 1.5) * 96),
+            )
             cap_margin = (max_capstan_men - req_capstan_men) / max(req_capstan_men, 1)
             if cap_margin < g5_min_margin:
                 g5_min_margin = cap_margin
@@ -1593,7 +1629,7 @@ def evaluate_engine1_gates(
             if req_capstan_men > max_capstan_men:
                 g5_violations.append(
                     f"Megalith '{meg.id}' capstan/gantry requires {req_capstan_men} operators "
-                    f"(MA={eff_ma:.1f}x), exceeding workyard capacity ({max_capstan_men})"
+                    f"(MA={eff_ma:.1f}x), exceeding workyard/workforce capacity ({max_capstan_men})"
                 )
             continue
 
@@ -1654,13 +1690,14 @@ def evaluate_engine1_gates(
             ):
                 f_per_hauler *= max(0.45, 1.0 - 3.5 * (m_grade - 0.12))
             req_meg_haulers = max(1, math.ceil(steady_pull_n / f_per_hauler))
+            peak_meg_crew_workers = max(peak_meg_crew_workers, req_meg_haulers)
             # Parallel hauler files cannot exceed rope_count or extreme lateral rope splay (>9 m/side)!
             n_files = min(
                 int(mp.corridor_width_m / 0.85),
                 max(4, mp.rope_count),
                 max(12, int((meg.width_m + 18.0) / 0.85)),
             )
-            max_meg_haulers = max(10, n_files * 38)
+            max_meg_haulers = min(plan.disputed_assumptions.peak_workforce, max(10, n_files * 38))
             meg_trac_margin = (max_meg_haulers - req_meg_haulers) / max(req_meg_haulers, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
@@ -1791,6 +1828,12 @@ def evaluate_engine1_gates(
             slope_work_j = max(slope_work_j, (course_mass_kg * g * z_mid) / eff_eta)
 
         course_work_j = slope_work_j + deck_drag_work_j
+        # v2.7: Manual Nile-pumped water locks bill real side-pond lockage pumping work into course_work_j!
+        if phase.edge_type == EdgeType.WATER_LOCK and phase.water_source == "nile_manual_lift":
+            escarpment_m = max(0.0, site.plateau.base_elevation_asl_m - site.plateau.nile_floodplain_asl_m)
+            lift_h_m = escarpment_m + z_mid
+            course_pump_j = (n_blocks * 35.0 * 1000.0 * g * lift_h_m) / 0.40
+            course_work_j += course_pump_j
         total_mech_energy_j += course_work_j + quarry_haul_work_j
 
         # Per-lane throughput with kinematic floor for NOVEL_EDGE!
@@ -2047,9 +2090,10 @@ def evaluate_engine1_gates(
         transition_years=transition_years,
         total_years=total_years,
         peak_deck_workers=peak_deck_workers,
-        peak_total_stacking_workers=peak_stack_workers
-        + int(0.60 * peak_ballast_reset_workers)
-        + meg_ballast_reset_workers,
+        peak_total_stacking_workers=max(
+            peak_stack_workers + int(0.60 * peak_ballast_reset_workers) + meg_ballast_reset_workers,
+            peak_meg_crew_workers,
+        ),
         peak_ballast_reset_workers=peak_ballast_reset_workers + meg_ballast_reset_workers,
         bottleneck_summary=bottlenecks,
     )

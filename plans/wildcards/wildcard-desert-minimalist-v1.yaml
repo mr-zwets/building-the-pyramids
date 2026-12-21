@@ -1,0 +1,106 @@
+plan_id: wildcard-desert-minimalist-v1
+site_id: giza-khufu
+mode: mode_a_sandbox
+worldview_id: null
+description: >-
+  Wave-2 Wildcard #7 (Ultra-Lean Desert Minimalist Architect): 1-shift arid 2560 BCE
+  Bronze-Age plan (320 d/yr, 9.0 h/d, 1 quarry bench, rotating_corvee_plus_pros, 0 oxen,
+  0 elephants, solid_quarried, all 4 corners exposed, 0 novel assumptions) minimizing
+  headcount, biomass fuel, and structural timber simultaneously. Pairs a short 22.9 m
+  South cellular-mudbrick straight ramp (Courses 1-25, 16% grade, wooden rollers on
+  sleepers, 0 m3 ramp masonry) delivering heavy 3.0-6.3 t basal blocks and providing an
+  honest zero-turn delivery ramp directly into the Grand Gallery counterweight intake
+  (z=22.9 m, 21x110 mm ropes in 3 staggered tiers inside the real 2.09 m gallery) with
+  a 4-channel helical integrated edge ramp (Courses 26-210, 22% Hatnub-envelope grade,
+  wooden rollers, right-sized 2x45 mm ropes) and 550 Giza-attested water-portage
+  donkeys eliminating human water-carrier overhead.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 5100
+  working_days_per_year: 320
+  effective_shift_hours: 9.0
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 1
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 550
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - old_kingdom_attested
+    - unpreserved_bronze_age_wood_rope
+novel_assumptions: []
+lifting_phases:
+  - name: phase-1-south-mudbrick-delivery-ramp
+    course_start: 1
+    course_end: 25
+    edge_type: straight_ramp
+    novel_assumption_ref: null
+    active_faces: [south]
+    grade_tan_theta: 0.16
+    lanes_up: 3
+    lanes_down: 1
+    lane_width_m: 4.6
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: tafla_mudbrick_cellular
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 2
+    rope_diameter_m: 0.052
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.5
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+  - name: phase-2-four-channel-helical-ier
+    course_start: 26
+    course_end: 210
+    edge_type: integrated_edge_ramp
+    novel_assumption_ref: null
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 0.22
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.6
+    corner_turn_pad_m: 4.6
+    retaining_wall_type: internal_masonry
+    lubricant: rolling_wood
+    haul_unit: human_gang
+    rope_redirection: none
+    rope_count: 2
+    rope_diameter_m: 0.045
+    runaway_arrest: bollard_chock_stations
+    recycle_into_upper_core_fraction: 0.0
+    spoil_sink: giza_main_quarry_depression
+    water_shaft_lined: false
+    water_source: nile_manual_lift
+    parallel_tracks_per_face: 1
+    availability: 0.90
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 22.9
+  final_lift_mechanism: counterweight
+  grade_tan_theta: 0.44
+  corridor_width_m: 5.2
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: rotating_sheave
+  rope_count: 21
+  rope_diameter_m: 0.110
+  lubricant: wetted_tafla_sleepers
+  haul_unit: counterweight
+  burst_heave_and_chock: false
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v2.6 (targeted-wildcards-and-untested-branch-hardening)",
+  "simulator_version": "v2.7 (wave2-wildcards-and-two-sided-feedback-hardening)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -338,6 +338,15 @@
       "fastest_years": null,
       "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-0.90 at z=2 m): Megalith 'khafre_temple_400t_monoliths' wood-roller Hertzian contact (17.8 MPa across 16 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.65)"
     },
+    "giza-khafre-temple-400t__bronze_age_capstan": {
+      "verdict": "PASS",
+      "pessimistic_verdict": "PASS",
+      "years": 1.77,
+      "g5_margin": 0.8286,
+      "g4_min_fos": 2.694,
+      "peak_workers": 4926,
+      "timber_m3": 1664.0
+    },
     "baalbek-trilithon__wetted_tafla_sleepers": {
       "site_id": "baalbek-trilithon",
       "lubricant": "wetted_tafla_sleepers",
@@ -386,14 +395,14 @@
     "06b-rosell-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 77,
-      "survival_pct": 38.5,
-      "p10_t3_years": 20.68,
-      "p50_t3_years": 21.2,
-      "p90_t3_years": 21.93,
+      "pass_count": 88,
+      "survival_pct": 44.0,
+      "p10_t3_years": 20.67,
+      "p50_t3_years": 21.21,
+      "p90_t3_years": 21.95,
       "fail_gate_counts": {
         "G4": 60,
-        "G5": 96
+        "G5": 84
       }
     },
     "agent1-blind-v6-as-submitted": {
@@ -444,13 +453,13 @@
     "06b-rosell-rope-equalized": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 99,
-      "survival_pct": 49.5,
-      "p10_t3_years": 20.68,
-      "p50_t3_years": 21.2,
-      "p90_t3_years": 21.93,
+      "pass_count": 111,
+      "survival_pct": 55.5,
+      "p10_t3_years": 20.67,
+      "p50_t3_years": 21.21,
+      "p90_t3_years": 21.95,
       "fail_gate_counts": {
-        "G5": 96,
+        "G5": 84,
         "G4": 9
       }
     },
@@ -565,11 +574,11 @@
       "verdict": "PASS",
       "concordance": "NOVEL_COMPATIBLE",
       "base_years": 21.07,
-      "p50_years": 25.67,
-      "p90_years": 28.76,
+      "p50_years": 25.68,
+      "p90_years": 28.77,
       "on_time_pct": 71.0,
-      "temp_fill_m3": 12665.0,
-      "peak_workers": 7057,
+      "temp_fill_m3": 13193.0,
+      "peak_workers": 7137,
       "failing_gates": []
     },
     {
@@ -644,13 +653,28 @@
       "p90_years": 86.0,
       "on_time_pct": 0.0,
       "temp_fill_m3": 17641.0,
-      "peak_workers": 4259,
+      "peak_workers": 19830,
       "failing_gates": [
+        "G2",
         "G4",
         "G5",
         "G6",
         "G7"
       ]
+    },
+    {
+      "family_id": "F08b_water_lock_lowhead_hybrid_rescue",
+      "plan_id": "wildcard-water-lock-rescue-v1",
+      "era_class": "Fringe Rescue (W2 Wet, z<=51m)",
+      "verdict": "PASS",
+      "concordance": "TENSIONED",
+      "base_years": 19.47,
+      "p50_years": 20.84,
+      "p90_years": 23.2,
+      "on_time_pct": 98.0,
+      "temp_fill_m3": 414575.0,
+      "peak_workers": 13018,
+      "failing_gates": []
     },
     {
       "family_id": "F09_lower_ramp_plus_living_funicular_hybrid",
@@ -664,6 +688,34 @@
       "on_time_pct": 98.0,
       "temp_fill_m3": 611263.0,
       "peak_workers": 20568,
+      "failing_gates": []
+    },
+    {
+      "family_id": "F06b_20yr_1bench_2shift_ier_speedrun",
+      "plan_id": "wildcard-20yr-1bench-speedrun-v1",
+      "era_class": "Bronze-Age 20yr x 1-Bench (W1b)",
+      "verdict": "PASS",
+      "concordance": "NOVEL_COMPATIBLE",
+      "base_years": 13.08,
+      "p50_years": 14.51,
+      "p90_years": 17.17,
+      "on_time_pct": 100.0,
+      "temp_fill_m3": 133797.0,
+      "peak_workers": 16412,
+      "failing_gates": []
+    },
+    {
+      "family_id": "F06c_ultra_lean_desert_minimalist",
+      "plan_id": "wildcard-desert-minimalist-v1",
+      "era_class": "Bronze-Age Minimalist 4.4k HC (W1b)",
+      "verdict": "PASS",
+      "concordance": "NOVEL_COMPATIBLE",
+      "base_years": 20.89,
+      "p50_years": 23.08,
+      "p90_years": 25.86,
+      "on_time_pct": 95.0,
+      "temp_fill_m3": 41053.0,
+      "peak_workers": 4428,
       "failing_gates": []
     },
     {
@@ -697,18 +749,32 @@
     {
       "family_id": "F12_cast_geopolymer_core",
       "plan_id": "12-w4-cast-geopolymer-core",
-      "era_class": "Alternative Stone (W4)",
+      "era_class": "Alternative Stone (W4 Arid)",
       "verdict": "HARD_FAIL",
       "concordance": "TENSIONED",
-      "base_years": 15.19,
-      "p50_years": 16.76,
-      "p90_years": 19.47,
-      "on_time_pct": 100.0,
+      "base_years": 26.56,
+      "p50_years": 30.93,
+      "p90_years": 35.53,
+      "on_time_pct": 11.0,
       "temp_fill_m3": 41989.0,
-      "peak_workers": 7429,
+      "peak_workers": 8485,
       "failing_gates": [
         "G7"
       ]
+    },
+    {
+      "family_id": "F12b_cast_geopolymer_wet_rescue",
+      "plan_id": "wildcard-geopolymer-rescue-v1",
+      "era_class": "Fringe Rescue (W4 Wet, Attested)",
+      "verdict": "PASS",
+      "concordance": "TENSIONED",
+      "base_years": 18.96,
+      "p50_years": 23.7,
+      "p90_years": 26.5,
+      "on_time_pct": 93.0,
+      "temp_fill_m3": 443899.0,
+      "peak_workers": 14586,
+      "failing_gates": []
     }
   ],
   "exp7_disputed_assumptions_sensitivity": {
@@ -1146,5 +1212,5 @@
       }
     ]
   },
-  "runtime_seconds": 2.9
+  "runtime_seconds": 3.19
 }
