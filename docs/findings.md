@@ -466,3 +466,54 @@ bugs. Every P0/P1 finding was fixed in **Simulator v2**:
   - **Agent #3 (`v2`):** Caught on 13-axis `WORLDVIEW_FAIL` (snuck `2 shifts`, `330 d/yr`, `3 benches`, `permanent_professionals` into `W1a`), `G2` Course 185 zigzag hairpin collapse (`4.9 m` straight run), and `G3` `80.9 m` retaining wall collapse (`FoS = 0.76`).
 - **Verification:** `ruff check`, strict `mypy` (22 files), and `pytest` (`22/22` tests passing in
   `1.41 s`, including `tests/test_v2_redteam_physics.py`).
+
+---
+
+## 2026-12-21 — Phase 6: Cross-Site Validation (10 Monuments, Zero Engine Edits)
+
+**Reproduction commands:**
+```bash
+uv run python scripts/generate_cross_site_dossiers.py
+uv run pyramids phase6
+uv run pytest -v
+```
+
+Nine new monumental dossiers were generated under `evidence/sites/<site_id>/` (bringing the suite
+to **10 monuments**: 7 Egyptian pyramids spanning the 3rd–4th Dynasties plus 3 non-Egyptian
+megalithic stress tests) and evaluated through **Simulator v2** across 4 standardized site-adaptive
+archetypes (`A_attested_ramp`, `B_houdin_2shift`, `C_rosell_roig_ier`, `D_iron_capstan`) with
+**zero changes to the core physics engine** (full table in `reports/phase6-cross-site-matrix.md`):
+
+### 1. Emergent Cross-Site Physical Insights
+
+1. **Early Egyptian Pyramids (`Djoser`, `Meidum`, `Bent`, `Red`) close cleanly on simple Bronze-Age ramps:**
+   - All four monuments (`275k–1,694k m³`, zero Aswan granite ceiling beams) **PASS** under pure
+     `A_attested_ramp` (`<= 48 m` dressed-stone straight ramp + clinging spiral, `1 shift`, `300 d/yr`)
+     at `9.2–18.8 yr` base (`94–100%` on-time, `2,962–5,639` total workers), requiring zero
+     counterweights or internal ramps.
+2. **Menkaure's & Khafre's Granite Casing Mystery Emerges Directly From Stocks's Cutting Rates:**
+   - Despite Menkaure being **11× smaller than Khufu** (`233k m³` vs. `2.59M m³`), every Bronze-Age
+     archetype **HARD-FAILS Gate G7** on Menkaure (`37.3 yr` granite prep, `35.0 yr` critical-path
+     stall!) because encasing **16 lower courses** in Aswan granite starting at Course 2 creates
+     vastly more granite surface area than Khufu's King's Chamber.
+   - This independently reproduces the exact archaeological signature observed on the plateau today:
+     Menkaure **abandoned granite casing after Course 16** (switching back to soft Tura limestone)
+     and **left most of the granite casing blocks rough and undressed with quarry bosses intact**!
+     Khafre shows the same early-course granite squeeze (`15.3 yr` prep if fully pre-dressed before
+     Course 2), explaining why Khafre stopped granite casing after 1–2 courses.
+3. **Baalbek's 800-Tonne Trilithon Cleanly Separates Bronze-Age Rigging From Roman Iron Capstans:**
+   - Every Bronze-Age archetype (`A`, `B`, `C`) **HARD-FAILS G4 & G5** on Baalbek's 800 t Trilithon
+     (`3,030 kN` tension; derated 20-rope plant-fiber **`FoS = 0.46 < 1.50`**).
+   - Roman compound iron-pulley capstans (`D_iron_capstan`, 48 heavy hawsers, stone-paved track)
+     **PASS cleanly in `1.1 yr` (`100%` on-time, `2,157` workers)** — matching Adam (1977).
+4. **Andean Megaliths (`Puma Punku` 131 t & `Sacsayhuamán` 125–200 t) Prove Wide Gentle Causeways:**
+   - Bronze-Age `A_attested_ramp` fails **only `G5`** on a `12 m` / `8.5%` ramp (`892` burst haulers
+     needed vs. `532` fitting in `12 m`), physically proving that pre-wheel Andean builders required
+     **wide, gently graded overland drag causeways (`20–30 m` wide, `< 4%` grade)** with fanned-out
+     human haul teams — matching Protzen's (1993) field evidence and chronicler accounts.
+5. **Parallelism vs. Raw Power on Khufu:**
+   - The 2-face mechanized gantry (`D_iron_capstan`) passes all 9 smaller monuments (`0.8–25.4 yr`),
+     yet **FAILS Khufu (`28.2 > 27.0 yr`)** because 2 tracks cannot match multi-lane/4-face
+     parallelism across `2.59M m³` of bulk core stone!
+- **Verification:** `ruff check`, strict `mypy` (23 source files), and `pytest` (`26/26` tests
+  passing in `2.93 s`, including `tests/test_phase6_cross_site.py`).

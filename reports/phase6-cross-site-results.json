@@ -1,0 +1,668 @@
+[
+  {
+    "site_id": "saqqara-djoser",
+    "name": "Step Pyramid of Djoser (Saqqara, ~2670 BCE)",
+    "height_m": 62.5,
+    "gross_volume_m3": 274563.5,
+    "lifted_mass_mt": 0.57,
+    "gravity_floor_tj": 0.141,
+    "max_megalith_t": 0.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "PASS",
+        "years_base": 15.76,
+        "p90_years": 21.75,
+        "on_time_probability": 0.98,
+        "headcount": 2962,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 450529.6,
+        "energy_tj": 0.8,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "B_houdin_2shift": {
+        "verdict": "PASS",
+        "years_base": 10.35,
+        "p90_years": 14.79,
+        "on_time_probability": 1.0,
+        "headcount": 5090,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 448353.7,
+        "energy_tj": 0.81,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "PASS",
+        "years_base": 16.23,
+        "p90_years": 22.65,
+        "on_time_probability": 0.98,
+        "headcount": 2553,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 5000.0,
+        "energy_tj": 0.59,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.40 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 19.43,
+        "p90_years": 30.51,
+        "on_time_probability": 0.54,
+        "headcount": 1962,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 0.48,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.28 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      }
+    }
+  },
+  {
+    "site_id": "meidum-sneferu",
+    "name": "Meidum Pyramid (Sneferu, ~2600 BCE)",
+    "height_m": 91.65,
+    "gross_volume_m3": 636303.6,
+    "lifted_mass_mt": 1.33,
+    "gravity_floor_tj": 0.45,
+    "max_megalith_t": 0.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "PASS",
+        "years_base": 9.18,
+        "p90_years": 13.79,
+        "on_time_probability": 1.0,
+        "headcount": 4990,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 473761.8,
+        "energy_tj": 2.27,
+        "failing_gates": [],
+        "top_bottleneck": "G3 (PASS, margin=+0.21 at z=92 m): Geotechnical & Gravity-Wall Stability"
+      },
+      "B_houdin_2shift": {
+        "verdict": "PASS",
+        "years_base": 6.57,
+        "p90_years": 10.84,
+        "on_time_probability": 1.0,
+        "headcount": 8678,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 465597.8,
+        "energy_tj": 2.31,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.25 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "PASS",
+        "years_base": 8.15,
+        "p90_years": 12.4,
+        "on_time_probability": 1.0,
+        "headcount": 4295,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 7332.0,
+        "energy_tj": 1.88,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.50 at z=92 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 9.86,
+        "p90_years": 14.31,
+        "on_time_probability": 1.0,
+        "headcount": 2883,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 1.49,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.63 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      }
+    }
+  },
+  {
+    "site_id": "dashur-bent",
+    "name": "Bent Pyramid of Sneferu (Dashur, dual-slope 54.45->43.37 deg)",
+    "height_m": 104.71,
+    "gross_volume_m3": 1447059.8,
+    "lifted_mass_mt": 3.0,
+    "gravity_floor_tj": 1.174,
+    "max_megalith_t": 0.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "PASS",
+        "years_base": 16.18,
+        "p90_years": 22.37,
+        "on_time_probability": 0.98,
+        "headcount": 5639,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 471577.4,
+        "energy_tj": 6.06,
+        "failing_gates": [],
+        "top_bottleneck": "G3 (PASS, margin=+0.21 at z=105 m): Geotechnical & Gravity-Wall Stability"
+      },
+      "B_houdin_2shift": {
+        "verdict": "PASS",
+        "years_base": 11.87,
+        "p90_years": 17.36,
+        "on_time_probability": 1.0,
+        "headcount": 9962,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 463058.5,
+        "energy_tj": 6.26,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.30 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "PASS",
+        "years_base": 16.11,
+        "p90_years": 22.2,
+        "on_time_probability": 0.98,
+        "headcount": 5007,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 8376.8,
+        "energy_tj": 5.23,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.39 at z=105 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 20.01,
+        "p90_years": 27.07,
+        "on_time_probability": 0.89,
+        "headcount": 3276,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 4.15,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.26 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      }
+    }
+  },
+  {
+    "site_id": "dashur-red",
+    "name": "Red Pyramid of Sneferu (Dashur, 43.37 deg)",
+    "height_m": 105.0,
+    "gross_volume_m3": 1694000.2,
+    "lifted_mass_mt": 3.5,
+    "gravity_floor_tj": 1.369,
+    "max_megalith_t": 0.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "PASS",
+        "years_base": 18.77,
+        "p90_years": 26.14,
+        "on_time_probability": 0.94,
+        "headcount": 5630,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 464801.2,
+        "energy_tj": 6.74,
+        "failing_gates": [],
+        "top_bottleneck": "G3 (PASS, margin=+0.21 at z=105 m): Geotechnical & Gravity-Wall Stability"
+      },
+      "B_houdin_2shift": {
+        "verdict": "PASS",
+        "years_base": 13.54,
+        "p90_years": 19.99,
+        "on_time_probability": 0.99,
+        "headcount": 9971,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 458388.0,
+        "energy_tj": 6.94,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.30 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "PASS",
+        "years_base": 19.12,
+        "p90_years": 25.86,
+        "on_time_probability": 0.94,
+        "headcount": 5052,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 8400.0,
+        "energy_tj": 5.79,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.29 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 23.67,
+        "p90_years": 31.9,
+        "on_time_probability": 0.37,
+        "headcount": 3366,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 4.6,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.12 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      }
+    }
+  },
+  {
+    "site_id": "giza-khufu",
+    "name": "Great Pyramid of Giza (Khufu / Akhet Khufu)",
+    "height_m": 146.59,
+    "gross_volume_m3": 2593039.0,
+    "lifted_mass_mt": 4.97,
+    "gravity_floor_tj": 2.74,
+    "max_megalith_t": 60.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "PASS",
+        "years_base": 21.73,
+        "p90_years": 31.01,
+        "on_time_probability": 0.47,
+        "headcount": 7827,
+        "granite_prep_years": 7.09,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 549388.0,
+        "energy_tj": 11.55,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.20 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      },
+      "B_houdin_2shift": {
+        "verdict": "PASS",
+        "years_base": 16.89,
+        "p90_years": 25.71,
+        "on_time_probability": 0.94,
+        "headcount": 13192,
+        "granite_prep_years": 6.44,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 457468.0,
+        "energy_tj": 12.22,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.26 at z=47 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "PASS",
+        "years_base": 20.97,
+        "p90_years": 28.37,
+        "on_time_probability": 0.75,
+        "headcount": 6955,
+        "granite_prep_years": 7.09,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 11727.2,
+        "energy_tj": 10.0,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (PASS, margin=+0.22 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      },
+      "D_iron_capstan": {
+        "verdict": "HARD_FAIL",
+        "years_base": 28.21,
+        "p90_years": 38.66,
+        "on_time_probability": 0.02,
+        "headcount": 5429,
+        "granite_prep_years": 0.34,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 7.5,
+        "failing_gates": [
+          "G6",
+          "G7"
+        ],
+        "top_bottleneck": "G6 (HARD_FAIL, margin=-0.04 at z=1 m): Total stacking + monolith + temp-works + transition duration (28.2 yr) exceeds plan limit (27.0 yr)"
+      }
+    }
+  },
+  {
+    "site_id": "giza-khafre",
+    "name": "Pyramid of Khafre (Giza, 53.13 deg)",
+    "height_m": 143.5,
+    "gross_volume_m3": 2216241.1,
+    "lifted_mass_mt": 4.31,
+    "gravity_floor_tj": 2.171,
+    "max_megalith_t": 22.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "HARD_FAIL",
+        "years_base": 32.55,
+        "p90_years": 43.22,
+        "on_time_probability": 0.0,
+        "headcount": 7510,
+        "granite_prep_years": 15.28,
+        "granite_stall_years": 12.47,
+        "temp_fill_m3": 487430.4,
+        "energy_tj": 8.83,
+        "failing_gates": [
+          "G7"
+        ],
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.21 at z=0 m): Coupled schedule (32.6 yr incl. 12.5 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit"
+      },
+      "B_houdin_2shift": {
+        "verdict": "PASS",
+        "years_base": 26.63,
+        "p90_years": 36.78,
+        "on_time_probability": 0.02,
+        "headcount": 12169,
+        "granite_prep_years": 13.88,
+        "granite_stall_years": 11.26,
+        "temp_fill_m3": 468970.0,
+        "energy_tj": 9.38,
+        "failing_gates": [],
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.01 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "HARD_FAIL",
+        "years_base": 31.85,
+        "p90_years": 41.31,
+        "on_time_probability": 0.0,
+        "headcount": 6948,
+        "granite_prep_years": 15.28,
+        "granite_stall_years": 12.39,
+        "temp_fill_m3": 11480.0,
+        "energy_tj": 7.5,
+        "failing_gates": [
+          "G7"
+        ],
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.18 at z=0 m): Coupled schedule (31.8 yr incl. 12.4 yr granite stall & 0.0 yr transitions) exceeds 27.0 yr limit"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 25.35,
+        "p90_years": 34.23,
+        "on_time_probability": 0.2,
+        "headcount": 5605,
+        "granite_prep_years": 0.73,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 5.41,
+        "failing_gates": [],
+        "top_bottleneck": "G6 (MARGINAL, margin=+0.06 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+      }
+    }
+  },
+  {
+    "site_id": "giza-menkaure",
+    "name": "Pyramid of Menkaure (Giza, 16 Granite Lower Casing Courses)",
+    "height_m": 65.5,
+    "gross_volume_m3": 233432.6,
+    "lifted_mass_mt": 0.49,
+    "gravity_floor_tj": 0.146,
+    "max_megalith_t": 18.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "HARD_FAIL",
+        "years_base": 45.16,
+        "p90_years": 59.23,
+        "on_time_probability": 0.0,
+        "headcount": 4546,
+        "granite_prep_years": 37.3,
+        "granite_stall_years": 35.03,
+        "temp_fill_m3": 461473.8,
+        "energy_tj": 0.69,
+        "failing_gates": [
+          "G7"
+        ],
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.67 at z=0 m): Coupled schedule (45.2 yr incl. 35.0 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit"
+      },
+      "B_houdin_2shift": {
+        "verdict": "HARD_FAIL",
+        "years_base": 39.62,
+        "p90_years": 52.1,
+        "on_time_probability": 0.0,
+        "headcount": 6879,
+        "granite_prep_years": 33.88,
+        "granite_stall_years": 31.65,
+        "temp_fill_m3": 458252.5,
+        "energy_tj": 0.69,
+        "failing_gates": [
+          "G7"
+        ],
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.47 at z=0 m): Coupled schedule (39.6 yr incl. 31.6 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "HARD_FAIL",
+        "years_base": 41.74,
+        "p90_years": 55.56,
+        "on_time_probability": 0.0,
+        "headcount": 3785,
+        "granite_prep_years": 37.3,
+        "granite_stall_years": 35.07,
+        "temp_fill_m3": 5240.0,
+        "energy_tj": 0.49,
+        "failing_gates": [
+          "G7"
+        ],
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.55 at z=0 m): Coupled schedule (41.7 yr incl. 35.1 yr granite stall & 0.0 yr transitions) exceeds 27.0 yr limit"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 6.58,
+        "p90_years": 10.35,
+        "on_time_probability": 1.0,
+        "headcount": 4064,
+        "granite_prep_years": 1.79,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 0.39,
+        "failing_gates": [],
+        "top_bottleneck": "G2 (PASS, margin=+0.35 at z=57 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+      }
+    }
+  },
+  {
+    "site_id": "baalbek-trilithon",
+    "name": "Baalbek Temple of Jupiter Podium (800 t Trilithon, ~1st c. CE)",
+    "height_m": 13.5,
+    "gross_volume_m3": 57000.0,
+    "lifted_mass_mt": 0.13,
+    "gravity_floor_tj": 0.015,
+    "max_megalith_t": 800.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "HARD_FAIL",
+        "years_base": 1.42,
+        "p90_years": 4.75,
+        "on_time_probability": 1.0,
+        "headcount": 4652,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 24410.6,
+        "energy_tj": 0.25,
+        "failing_gates": [
+          "G4",
+          "G5"
+        ],
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.04 at z=7 m): Megalith (800 t) derated rope FoS=0.46 < 1.50 (tension=3030 kN, derate=0.40x across 20 ropes)"
+      },
+      "B_houdin_2shift": {
+        "verdict": "HARD_FAIL",
+        "years_base": 0.9,
+        "p90_years": 4.23,
+        "on_time_probability": 1.0,
+        "headcount": 8883,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 24410.6,
+        "energy_tj": 0.25,
+        "failing_gates": [
+          "G4",
+          "G5"
+        ],
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.33 at z=7 m): Megalith (800 t) derated rope FoS=0.17 < 1.50 (tension=7359 kN, derate=0.30x across 24 ropes)"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "HARD_FAIL",
+        "years_base": 1.07,
+        "p90_years": 4.41,
+        "on_time_probability": 1.0,
+        "headcount": 3397,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 1181.2,
+        "energy_tj": 0.24,
+        "failing_gates": [
+          "G4",
+          "G5"
+        ],
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.33 at z=7 m): Megalith (800 t) derated rope FoS=0.17 < 1.50 (tension=7359 kN, derate=0.30x across 24 ropes)"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 1.08,
+        "p90_years": 4.42,
+        "on_time_probability": 1.0,
+        "headcount": 2157,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 0.23,
+        "failing_gates": [],
+        "top_bottleneck": "G7 (PASS, margin=+0.91 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+      }
+    }
+  },
+  {
+    "site_id": "tiwanaku-puma-punku",
+    "name": "Puma Punku Terraced Platform (Tiwanaku, 131 t slabs, ~600 CE)",
+    "height_m": 5.0,
+    "gross_volume_m3": 45000.0,
+    "lifted_mass_mt": 0.07,
+    "gravity_floor_tj": 0.002,
+    "max_megalith_t": 131.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "HARD_FAIL",
+        "years_base": 0.84,
+        "p90_years": 4.19,
+        "on_time_probability": 1.0,
+        "headcount": 2339,
+        "granite_prep_years": 2.05,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 2586.5,
+        "energy_tj": 1.29,
+        "failing_gates": [
+          "G5"
+        ],
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.40 at z=3 m): Megalith lift requires 892 haulers on grade 0.09, exceeding 12.0 m corridor capacity (532)"
+      },
+      "B_houdin_2shift": {
+        "verdict": "HARD_FAIL",
+        "years_base": 0.53,
+        "p90_years": 3.88,
+        "on_time_probability": 1.0,
+        "headcount": 3744,
+        "granite_prep_years": 1.86,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 2586.5,
+        "energy_tj": 1.29,
+        "failing_gates": [
+          "G4"
+        ],
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.44 at z=3 m): Megalith (131 t) derated rope FoS=1.06 < 1.50 (tension=1207 kN, derate=0.30x across 24 ropes)"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "HARD_FAIL",
+        "years_base": 0.75,
+        "p90_years": 4.11,
+        "on_time_probability": 1.0,
+        "headcount": 2067,
+        "granite_prep_years": 2.05,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 400.0,
+        "energy_tj": 1.28,
+        "failing_gates": [
+          "G4"
+        ],
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.44 at z=3 m): Megalith (131 t) derated rope FoS=1.06 < 1.50 (tension=1207 kN, derate=0.30x across 24 ropes)"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 0.76,
+        "p90_years": 4.12,
+        "on_time_probability": 1.0,
+        "headcount": 2884,
+        "granite_prep_years": 0.1,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 1.28,
+        "failing_gates": [],
+        "top_bottleneck": "G7 (PASS, margin=+0.88 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+      }
+    }
+  },
+  {
+    "site_id": "cusco-sacsayhuaman",
+    "name": "Sacsayhuaman Cyclopean Fortress Walls (Cusco, 125-200 t, ~1450 CE)",
+    "height_m": 18.0,
+    "gross_volume_m3": 68000.0,
+    "lifted_mass_mt": 0.15,
+    "gravity_floor_tj": 0.028,
+    "max_megalith_t": 125.0,
+    "archetypes": {
+      "A_attested_ramp": {
+        "verdict": "HARD_FAIL",
+        "years_base": 1.45,
+        "p90_years": 4.8,
+        "on_time_probability": 1.0,
+        "headcount": 4781,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 46315.7,
+        "energy_tj": 0.85,
+        "failing_gates": [
+          "G5"
+        ],
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.40 at z=18 m): Phase 'lower_straight_ramp': requires 164 haulers per block, exceeding approach lane packing capacity (98)"
+      },
+      "B_houdin_2shift": {
+        "verdict": "HARD_FAIL",
+        "years_base": 0.93,
+        "p90_years": 4.28,
+        "on_time_probability": 1.0,
+        "headcount": 9071,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 46315.7,
+        "energy_tj": 0.85,
+        "failing_gates": [
+          "G4",
+          "G5"
+        ],
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.40 at z=18 m): Phase 'lower_straight_ramp': requires 164 haulers per block, exceeding approach lane packing capacity (98)"
+      },
+      "C_rosell_roig_ier": {
+        "verdict": "HARD_FAIL",
+        "years_base": 0.98,
+        "p90_years": 4.33,
+        "on_time_probability": 1.0,
+        "headcount": 3449,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 1575.0,
+        "energy_tj": 0.83,
+        "failing_gates": [
+          "G4",
+          "G5"
+        ],
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.47 at z=18 m): Phase 'ier_4channel_helical': requires 185 haulers per block, exceeding approach lane packing capacity (98)"
+      },
+      "D_iron_capstan": {
+        "verdict": "PASS",
+        "years_base": 0.98,
+        "p90_years": 4.34,
+        "on_time_probability": 1.0,
+        "headcount": 2278,
+        "granite_prep_years": 0.0,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 10000.0,
+        "energy_tj": 0.81,
+        "failing_gates": [],
+        "top_bottleneck": "G7 (PASS, margin=+0.91 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+      }
+    }
+  }
+]

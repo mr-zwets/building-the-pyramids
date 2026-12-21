@@ -1,0 +1,98 @@
+site_id: giza-khafre
+name: Pyramid of Khafre (Giza, 53.13 deg)
+base_side_m: 215.25
+original_height_m: 143.5
+slope_deg: 53.13
+orientation_error_arcmin: 5.5
+base_leveling_spread_m: 0.03
+gross_volume_m3: 2216241.1
+bedrock_volume_fraction:
+  low: 0.05
+  central: 0.08
+  high: 0.12
+  unit: fraction
+  source_id: petrie_1883_lehner_1997
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+internal_void_and_porosity_fraction:
+  low: 0.04
+  central: 0.07
+  high: 0.1
+  unit: fraction
+  source_id: lehner_1997
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+core_density_kg_m3:
+  low: 2100.0
+  central: 2250.0
+  high: 2400.0
+  unit: kg/m3
+  source_id: klemm_2008_egypt_limestone
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+casing_density_kg_m3:
+  low: 2400.0
+  central: 2500.0
+  high: 2600.0
+  unit: kg/m3
+  source_id: klemm_2008_tura
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+granite_density_kg_m3:
+  low: 2630.0
+  central: 2650.0
+  high: 2670.0
+  unit: kg/m3
+  source_id: aswan_granite_astm
+  tier: T1
+  lock_status: LOCKED_UNDISPUTED
+  notes: ''
+has_grand_gallery: false
+bedrock_knoll_max_z_m: 10.0
+megaliths:
+- id: khafre_granite_base_casing
+  name: Course 1-2 Aswan Pink Granite Casing Megaliths
+  lithology: aswan_granite
+  elevation_z_m: 2.0
+  count: 160
+  unit_mass_low_kg: 15000.0
+  unit_mass_central_kg: 22000.0
+  unit_mass_high_kg: 30000.0
+  length_m: 3.5
+  width_m: 1.6
+  height_m: 1.5
+  clear_span_m: 0.0
+  enclosing_course_min: 2
+  source_id: petrie_1883_lehner_1997
+quarries:
+- id: khafre_giza_quarry
+  name: Khafre West/North Giza Plateau Quarry
+  lithology: mokattam_limestone
+  distance_m: 350.0
+  elevation_below_base_m: 10.0
+  transport_mode: overland
+  max_working_face_m: 950.0
+  source_id: lehner_1985
+- id: tura_maasara
+  name: Tura Fine Limestone Quarries
+  lithology: tura_limestone
+  distance_m: 14500.0
+  elevation_below_base_m: 52.0
+  transport_mode: river_plus_escarpment
+  max_working_face_m: 500.0
+  source_id: klemm_2008
+plateau:
+  base_elevation_asl_m: 70.0
+  nile_floodplain_asl_m: 17.5
+  max_ramp_run_by_face_m:
+    north: 400.0
+    east: 500.0
+    south: 750.0
+    west: 650.0
+  spoil_sinks_m3:
+    giza_khafre_sink: 1500000.0
+  source_id: lehner_1985

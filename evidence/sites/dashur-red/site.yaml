@@ -1,0 +1,84 @@
+site_id: dashur-red
+name: Red Pyramid of Sneferu (Dashur, 43.37 deg)
+base_side_m: 220.0
+original_height_m: 105.0
+slope_deg: 43.37
+orientation_error_arcmin: 8.7
+base_leveling_spread_m: 0.05
+gross_volume_m3: 1694000.2
+bedrock_volume_fraction:
+  low: 0.01
+  central: 0.03
+  high: 0.05
+  unit: fraction
+  source_id: stadelmann_1983
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+internal_void_and_porosity_fraction:
+  low: 0.04
+  central: 0.06
+  high: 0.09
+  unit: fraction
+  source_id: lehner_1997
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+core_density_kg_m3:
+  low: 2100.0
+  central: 2250.0
+  high: 2400.0
+  unit: kg/m3
+  source_id: klemm_2008_egypt_limestone
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+casing_density_kg_m3:
+  low: 2400.0
+  central: 2500.0
+  high: 2600.0
+  unit: kg/m3
+  source_id: klemm_2008_tura
+  tier: T1
+  lock_status: BOUNDED_ESTIMATE
+  notes: ''
+granite_density_kg_m3:
+  low: 2630.0
+  central: 2650.0
+  high: 2670.0
+  unit: kg/m3
+  source_id: aswan_granite_astm
+  tier: T1
+  lock_status: LOCKED_UNDISPUTED
+  notes: ''
+has_grand_gallery: false
+bedrock_knoll_max_z_m: 5.0
+megaliths: []
+quarries:
+- id: dashur_red_quarry
+  name: Dashur Red Limestone Quarry
+  lithology: red_limestone
+  distance_m: 450.0
+  elevation_below_base_m: 12.0
+  transport_mode: overland
+  max_working_face_m: 900.0
+  source_id: stadelmann_1983
+- id: tura_maasara
+  name: Tura Fine Limestone Quarries
+  lithology: tura_limestone
+  distance_m: 18000.0
+  elevation_below_base_m: 28.0
+  transport_mode: river_plus_escarpment
+  max_working_face_m: 450.0
+  source_id: klemm_2008
+plateau:
+  base_elevation_asl_m: 46.0
+  nile_floodplain_asl_m: 18.0
+  max_ramp_run_by_face_m:
+    north: 750.0
+    east: 650.0
+    south: 800.0
+    west: 800.0
+  spoil_sinks_m3:
+    dashur_north_sink: 1500000.0
+  source_id: lehner_1997

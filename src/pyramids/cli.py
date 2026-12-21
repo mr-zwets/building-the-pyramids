@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 from typing import Literal
 
+from pyramids.analysis.cross_site import run_cross_site_validation
 from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
 from pyramids.analysis.sweeps import write_phase4_report
 from pyramids.benchmark.harness import (
@@ -148,9 +149,9 @@ def cmd_eval(
     supply_mode: Literal["infinite_base", "coupled"] = "infinite_base",
     shadow_prices: bool = False,
 ) -> None:
-    site = load_site("giza-khufu")
     prims = load_primitives()
     plan = load_plan(plan_path)
+    site = load_site(plan.site_id)
     rep = evaluate_plan(
         site,
         prims,
@@ -337,9 +338,9 @@ def cmd_phase4() -> None:
 
 
 def cmd_ratchet(plan_path: Path) -> None:
-    site = load_site("giza-khufu")
     prims = load_primitives()
     plan = load_plan(plan_path)
+    site = load_site(plan.site_id)
     slack = compute_assumption_slack(plan)
     steps = run_tightening_ratchet(site, prims, plan, seed=42)
     print(f"=== Mode A Monotonic Tightening Ratchet ({plan.plan_id}) ===")
@@ -363,6 +364,11 @@ def cmd_phase5() -> None:
     print(f"Wrote Phase 5 agent leaderboard: {out}")
 
 
+def cmd_phase6() -> None:
+    md_path, json_path, records = run_cross_site_validation()
+    print(f"Wrote Phase 6 cross-site reports ({len(records)} monuments):\n  - {md_path}\n  - {json_path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -377,6 +383,7 @@ def main() -> None:
     p_ratch = sub.add_parser("ratchet", help="Run Mode A monotonic tightening ratchet on a plan")
     p_ratch.add_argument("plan", type=Path)
     sub.add_parser("phase5", help="Compile Phase 5 Dual-Mode Pharaoh Agent Leaderboard")
+    sub.add_parser("phase6", help="Run Phase 6 Cross-Site Validation across all 10 monuments")
     p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
     p_eval.add_argument("plan", type=Path)
     p_eval.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
@@ -405,6 +412,8 @@ def main() -> None:
         cmd_ratchet(args.plan)
     elif args.cmd == "phase5":
         cmd_phase5()
+    elif args.cmd == "phase6":
+        cmd_phase6()
     elif args.cmd == "eval":
         cmd_eval(
             args.plan,

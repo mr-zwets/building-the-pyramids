@@ -93,20 +93,20 @@ uv run pyramids coupled        # Phase 3 full Engine 1 + Engine 2 coupled supply
 uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry
 uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
 uv run pyramids phase5         # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet report
+uv run pyramids phase6         # Phase 6 Cross-Site Validation across 10 monuments (Simulator v2)
 uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
-uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100 --shadow-prices
+uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled --micro-des --shocks 100 --shadow-prices
 ```
 
 ## Status
 
 - **Spec Phase:** Complete (11 pure-markdown specification docs).
-- **Evidence Track E1 + E3 core:** Complete (`evidence/sites/giza-khufu/`, `evidence/primitives.yaml`,
-  `docs/evidence-origins.md` including 2024–2026 ScanPyramids/Sahure/Ahramat updates).
-- **Simulation Phases 0–5 (Bounds, Engine 1, 2D Micro-DES + Shocks, Engine 2 Coupled Supply,
-  Shadow Prices & 2,000-pt Pareto Sweeps, Dual-Mode Pharaoh Agent Benchmark + Tightening Ratchet):**
-  Complete and verified (`ruff`, strict `mypy` across 22 source files, `pytest` 17/17 passing;
-  16-plan baseline matrix in [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md);
-  3-agent Pareto leaderboard in [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md)).
-- **Next up:** Phase 6 (cross-site validation on Djoser, Meidum, Bent, Red, Khafre, Menkaure, and
-  non-Egyptian megalithic sites such as Baalbek, Puma Punku, and Sacsayhuamán).
+- **Evidence Track E1 + E3 core:** Complete (`evidence/sites/` covering **10 monuments**: Khufu,
+  Djoser, Meidum, Bent, Red, Khafre, Menkaure, Baalbek, Puma Punku, Sacsayhuamán; `evidence/primitives.yaml`
+  with adverse T3 polarity; `docs/evidence-origins.md` including 2024–2026 primary-source updates).
+- **Simulation Phases 0–6 + Simulator v2 Red-Team Physics Overhaul:** Complete and verified (`ruff`,
+  strict `mypy` across 23 source files, `pytest` 26/26 passing in `< 3 s`):
+  - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
+  - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)
+  - [reports/phase6-cross-site-matrix.md](reports/phase6-cross-site-matrix.md) (10-monument cross-site validation matrix)
