@@ -70,6 +70,9 @@ def evaluate_engine2_supply(
     primitives: PrimitiveSet,
     plan: ConstructionPlan,
     engine1_bulk_years: float,
+    engine1_granite_years: float,
+    engine1_temp_finish_years: float,
+    engine1_total_temp_fill_m3: float,
     engine1_peak_stack_workers: int,
     corner: Corner = "central",
     bedrock_corner: Corner = "central",
@@ -143,7 +146,7 @@ def evaluate_engine2_supply(
     tura_barge_years = v_casing_to_extract / max(deployed_phyles * annual_m3_per_phyle, 1.0)
     barge_workers = deployed_phyles * 40 + 160  # +4 heavy Aswan granite crews
 
-    # 4. Granite Cutting/Dressing & Copper Abrasion Loss (Stocks 2003)
+    # 4. Granite Cutting/Dressing, Aswan Critical-Path Deadline & Copper Abrasion Loss (Stocks 2003)
     # ~43 ceiling beams + King's walls + sarcophagus -> ~1,800 m2 precision granite dressing/kerfs
     # Assume average 3.5 cm removed/sawed kerf across ~1,800 m2 -> ~6.3e7 cm3 granite worked
     granite_worked_cm3 = 6.3e7 * rework_mult
@@ -153,11 +156,13 @@ def evaluate_engine2_supply(
     granite_saw_cm3 = granite_worked_cm3 * 0.35
     granite_pound_cm3 = granite_worked_cm3 * 0.65
     # Novel/hardened tooling speeds granite cutting 10x and reduces copper loss
-    if (
+    has_hardened_tech = (
         "hardened_alloy_mechanical" in da.allowed_tech_tiers
         or "novel_stone_manipulation" in da.allowed_tech_tiers
-    ):
+    )
+    if has_hardened_tech:
         saw_rate *= 10.0
+        pound_rate *= 5.0
         cu_loss_g_cm3 = primitives.copper_loss_g_per_cm3_granite.pick(corner) * 0.1
     else:
         cu_loss_g_cm3 = primitives.copper_loss_g_per_cm3_granite.pick(corner)
@@ -165,10 +170,54 @@ def evaluate_engine2_supply(
     granite_worker_hrs = (granite_saw_cm3 / saw_rate) * 2.0 + (granite_pound_cm3 / pound_rate)
     granite_worker_years = granite_worker_hrs / (work_days_yr * da.effective_shift_hours)
 
+    # Hard realism: Aswan granite quarry & King's Chamber dressing workshop concurrency cap
+    max_granite_specialists = 1200 if has_hardened_tech else 450
+    granite_specialists = min(
+        max_granite_specialists,
+        max(80, int(da.peak_workforce * 0.05)),
+    )
+    granite_prep_years = granite_worker_years / max(granite_specialists, 1)
+    # King's Chamber floor sits at z~43 m (Course 50 = ~65% of monument volume).
+    # Assuming a 2.0 yr head start at Aswan before Giza stacking starts, granite prep must finish
+    # before stacking reaches Course 50 — otherwise King's Chamber stalls the critical path!
+    eff_bulk_pre_stall = max(engine1_bulk_years, quarry_years, tura_barge_years)
+    course50_deadline_years = 2.0 + 0.65 * eff_bulk_pre_stall
+    granite_stall_years = max(0.0, granite_prep_years - course50_deadline_years)
+
+    coupled_total_years = (
+        eff_bulk_pre_stall + engine1_granite_years + granite_stall_years + 0.65 * engine1_temp_finish_years
+    )
+
     # Copper lost to granite sawing + limestone chiseling (~0.025 kg Cu lost per m3 limestone dressed)
     cu_granite_t = (granite_saw_cm3 * cu_loss_g_cm3) / 1e6
     cu_limestone_t = ((v_core + v_casing) * 0.025) / 1e3
     copper_loss_tonnes = cu_granite_t + cu_limestone_t
+    annual_copper_loss_t = copper_loss_tonnes / max(coupled_total_years, 1.0)
+    # Early Bronze Age Sinai/Eastern Desert irrecoverable copper replacement ceiling (~8.5 t/yr)
+    copper_annual_ceiling_t = 50.0 if has_hardened_tech else 8.5
+
+    # Imported Lebanese cedar + local acacia structural timber budget
+    # Deduplicate by (edge_type, novel_ref, face) so extending the same flank rig upward
+    # does not double-count a brand-new machine (vertical extension adds +25% wear/cribbing).
+    from pyramids.core.schemas import EdgeType
+
+    unique_rig_installs: set[tuple[str, str | None, str]] = set()
+    rig_phase_extensions = 0
+    for p in plan.lifting_phases:
+        if p.edge_type in (EdgeType.NOVEL_EDGE, EdgeType.COUNTERWEIGHT, EdgeType.ROLLING_CRADLE):
+            for face in p.active_faces:
+                key = (p.edge_type.value, p.novel_assumption_ref, face)
+                if key in unique_rig_installs:
+                    rig_phase_extensions += 1
+                else:
+                    unique_rig_installs.add(key)
+
+    timber_m3_required = (
+        v_masonry * 0.004
+        + engine1_total_temp_fill_m3 * 0.005
+        + (0.0 if has_hardened_tech else len(unique_rig_installs) * 4500.0 + rig_phase_extensions * 1125.0)
+    )
+    timber_ceiling_m3 = 120000.0 if da.climate_regime == "green_sahara_wet" else 35000.0
 
     # 5. Hidden Consumables Iceberg: Gypsum-Lime Mortar & Kiln Fuel (plus CaO lime fuel if cast geopolymer!)
     # Mortar fills ~5-8% of gross core volume (~300-500 kt for Khufu)
@@ -185,11 +234,13 @@ def evaluate_engine2_supply(
     # wetter Green Sahara has abundant timber (~200+ kt)
     fuel_ceiling_kt = 65.0 if da.climate_regime == "late_ahp_arid" else 250.0
 
-    # 6. Workforce Closure: Quarry + Dressing + Stacking + Barges + Support/Bakers/Water/Guards
+    # 6. Workforce Closure: Quarry + Dressing + Granite Specialists + Stacking + Barges + Support/Guards
     dressing_workers = max(
         300, int((v_casing_to_extract / max(target_barge_years * work_days_yr, 1.0)) * 22.0)
     )
-    quarry_and_dress_total = active_quarrymen_day + dressing_workers + int(active_quarrymen_day * 0.35)
+    quarry_and_dress_total = (
+        active_quarrymen_day + dressing_workers + granite_specialists + int(active_quarrymen_day * 0.35)
+    )
     direct_workers = quarry_and_dress_total + engine1_peak_stack_workers + barge_workers
 
     # Support staff: bakers, water carriers, coppersmiths, rope/carpentry (~18% of direct workers)
@@ -282,6 +333,33 @@ def evaluate_engine2_supply(
             f"fuel ceiling ({fuel_ceiling_kt:.1f} kt)"
         )
 
+    # (f) Annual irrecoverable copper-mining replacement rate (Sinai / Eastern Desert smelting cap)
+    cu_margin = (copper_annual_ceiling_t - annual_copper_loss_t) / copper_annual_ceiling_t
+    margins.append((cu_margin, "annual_copper_smelting_rate"))
+    if annual_copper_loss_t > copper_annual_ceiling_t:
+        g7_violations.append(
+            f"Annual irrecoverable copper wear ({annual_copper_loss_t:.1f} t/yr) exceeds "
+            f"Bronze-Age Sinai smelting replacement ceiling ({copper_annual_ceiling_t:.1f} t/yr)"
+        )
+
+    # (g) Imported Lebanese cedar / structural timber ceiling
+    timber_margin = (timber_ceiling_m3 - timber_m3_required) / timber_ceiling_m3
+    margins.append((timber_margin, "structural_timber_supply"))
+    if timber_m3_required > timber_ceiling_m3:
+        g7_violations.append(
+            f"Structural timber demand ({timber_m3_required:,.0f} m3) exceeds "
+            f"{da.climate_regime} Byblos/acacia supply ceiling ({timber_ceiling_m3:,.0f} m3)"
+        )
+
+    # (h) Coupled makespan closure including quarry, barges & Aswan granite critical-path stall
+    coupled_margin = (da.max_duration_years - coupled_total_years) / max(da.max_duration_years, 1.0)
+    margins.append((coupled_margin, "coupled_schedule_closure"))
+    if coupled_total_years > da.max_duration_years:
+        g7_violations.append(
+            f"Coupled schedule ({coupled_total_years:.1f} yr incl. {granite_stall_years:.1f} yr Aswan "
+            f"granite stall) exceeds max_duration_years ({da.max_duration_years:.1f} yr)"
+        )
+
     worst_margin, worst_driver = min(margins, key=lambda x: x[0])
     g7_status = (
         GateStatus.HARD_FAIL
@@ -304,8 +382,12 @@ def evaluate_engine2_supply(
             "quarry_years": round(quarry_years, 2),
             "is_quarry_bound": is_quarry_bound,
             "tura_barge_years": round(tura_barge_years, 2),
+            "granite_prep_years": round(granite_prep_years, 2),
+            "granite_stall_years": round(granite_stall_years, 2),
             "peak_headcount_required": peak_headcount_required,
             "copper_loss_tonnes": round(copper_loss_tonnes, 1),
+            "annual_copper_loss_tonnes": round(annual_copper_loss_t, 2),
+            "timber_m3_required": round(timber_m3_required, 0),
             "mortar_kiln_fuel_kt": round(mortar_kiln_fuel_kt, 1),
             "annual_animal_forage_kt": round(annual_forage_kt, 2),
         },
@@ -319,9 +401,13 @@ def evaluate_engine2_supply(
         tura_barge_crews_required=deployed_phyles,
         tura_barge_years=round(tura_barge_years, 2),
         granite_cutting_worker_years=round(granite_worker_years, 1),
+        granite_prep_years=round(granite_prep_years, 2),
+        granite_stall_years=round(granite_stall_years, 2),
         mortar_total_kt=round(mortar_kt, 1),
         mortar_kiln_fuel_kt=round(mortar_kiln_fuel_kt, 1),
         copper_abrasion_loss_tonnes=round(copper_loss_tonnes, 1),
+        annual_copper_loss_tonnes=round(annual_copper_loss_t, 2),
+        timber_m3_required=round(timber_m3_required, 0),
         peak_total_headcount_required=peak_headcount_required,
         quarry_and_dressing_workers=quarry_and_dress_total,
         stacking_workers=engine1_peak_stack_workers,

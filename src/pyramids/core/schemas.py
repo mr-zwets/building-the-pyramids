@@ -488,9 +488,13 @@ class Engine2Report(BaseModel):
     tura_barge_crews_required: int
     tura_barge_years: float
     granite_cutting_worker_years: float
+    granite_prep_years: float = 0.0
+    granite_stall_years: float = 0.0
     mortar_total_kt: float
     mortar_kiln_fuel_kt: float
     copper_abrasion_loss_tonnes: float
+    annual_copper_loss_tonnes: float = 0.0
+    timber_m3_required: float = 0.0
     peak_total_headcount_required: int
     quarry_and_dressing_workers: int
     stacking_workers: int

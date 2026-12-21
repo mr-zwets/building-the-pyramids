@@ -325,3 +325,52 @@ Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`shapely` Micro-DES, 100-seed 
 - **Next up (`Phase 6`):** Cross-Site Validation — plug in Djoser, Meidum, Bent, Red, Khafre,
   Menkaure, and non-Egyptian megalithic stress-test sites (Baalbek, Puma Punku, Sacsayhuamán)
   without modifying the core physics engine.
+
+---
+
+## 2026-12-21 — Hard Realism Stress Pack (Engine 1 + Engine 2.1 + Desert Shocks)
+
+**Reproduction commands:**
+```bash
+uv run python scripts/archive_phase5_runs.py
+uv run pyramids phase4
+uv run pyramids coupled
+uv run pytest -v
+```
+
+Prompted by a critical audit of why all three Phase 5 Pharaoh agents initially hit `100%` on-time,
+six physically grounded constraints were added to `gates.py`, `supply.py`, `simulator.py`, and
+`stochastic.py` (documented in `docs/physical-model.md`):
+1. **Diminishing returns on a 2nd shift (`gates.py`):** Without artificial lighting, a 2nd shift
+   faces midday desert heat / twilight and shift-changeover friction (`1.50×` net daily throughput
+   vs. `1` shift, down from `1.88×`).
+2. **Non-alloy friction floor & novel-rig wear availability (`gates.py`):** Dusty wooden rollers
+   and sheaves cannot sustain $\mu_k < 0.055$ without hardened metal bearings; unproven `NOVEL_EDGE`
+   timber rigs are capped at `0.78` availability.
+3. **Phase-transition downtime & precision Tura casing finishing (`gates.py`):** Architectural phase
+   changes pay `0.35–0.60 yr` of ramp junction re-grading / hoist-tower relocation downtime, plus a
+   realistic top-down optical casing dressing tail (`~320 d` scaled by labor regime).
+4. **Aswan granite critical-path deadline (`supply.py` Gate `G7`):** Stocks (2003) cutting/pounding
+   rates (`9 cm³/hr` copper+sand saw, `12 cm³/hr` dolerite pounding) are staffed with up to `450`
+   granite specialists (counted in headcount & rations) and must finish before Course 50 (`z ≈ 43 m`,
+   2-year head start). Under pessimistic `low` Stocks rates (`3 cm³/hr`), Aswan granite prep stalls
+   the King's Chamber by `> 2 yr`!
+5. **Annual Sinai copper smelting & Byblos structural timber ceilings (`supply.py` Gate `G7`):**
+   Irrecoverable abrasive copper wear is capped at `8.5 t/yr` for Bronze-Age mining (`50 t/yr` for
+   hardened alloys); structural cedar/acacia timber (deduplicated by unique rig-face installation +
+   `25%` vertical extension wear) is capped at `35,000 m³` in arid Egypt (`120,000 m³` Green Sahara).
+6. **Harsher desert reality (`stochastic.py`):** Added arid *khamsin* sandstorm/heat drag (`+3–9%`)
+   and an `18%` tail probability (`8%` Green Sahara) of a `1.5–3.5 yr` multi-year Nile failure /
+   famine / redesign crisis.
+
+### Impact on the "100% On-Time" Pharaoh Agents & 2,000-Point Sweep
+
+| Target | Before Hard Realism | After Hard Realism | Governing Change |
+|---|---|---|---|
+| **Agent #1 (Blind Mode A — Flank Funiculars)** | `14.2 yr` · `P90=21.1 yr` · **`100%` on-time** | `20.2 yr` · `P90=31.9 yr` · **`12%` on-time** | `0.78` rig availability + phase transitions + *khamsin*/famine shocks crushed schedule margin; `32,390 m³` timber barely clears `35,000 m³` cap |
+| **Agent #2 (Wildcard W6 — Hydro-Roll & Towers)** | `13.1 yr` · `P90=19.8 yr` · **`100%` on-time** | `19.9 yr` · `P90=30.4 yr` · **`45%` on-time** | Drops below a coin flip; `0.055` wood-friction floor + tower relocation downtime + desert shocks hit hard |
+| **Agent #3 (Strict W1a, Iter 2 — 36m/30m Ramp)** | `10.9 yr` · `P90=16.0 yr` · **`100%` on-time** (`1 shift=89%`) | `13.8 yr` · **`P50=19.4 / P90=22.2 yr`** · **`100%` on-time** (`1 shift=58%`) | Still passes, now matching Khufu's real `~20–27 yr` window; #1 upstream constraint becomes **Sinai copper smelting (`7.43 / 8.5 t/yr`)** |
+| **2,000-pt 4D Coupled Pareto Sweep** | Fastest `10.9 yr` | **`886 / 2,000` feasible (`44.3%`)**, fastest **`14.1 yr`** | Over half the parameter space eliminated (`1.15 s` runtime) |
+
+- **Verification:** `ruff format`, `ruff check`, strict `mypy` (22 files), and `pytest` (`18/18`
+  tests passing in `1.36 s`, including `test_hard_realism_stress_pack_mechanisms`).

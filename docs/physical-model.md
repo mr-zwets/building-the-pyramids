@@ -255,6 +255,21 @@ Every simulation run produces:
   T3 bounds alongside the plan's predicted physical traces (`ATTESTED` / `NOVEL_COMPATIBLE` /
   `TENSIONED`).
 
+### Hard Realism Calibration Notes (Engine 1 + Engine 2.1)
+- **2nd-shift diminishing returns:** Without artificial lighting, `shifts_per_day = 2` yields
+  `1.50×` net daily throughput (`0.82` heat/twilight derating × `1.55` shift multiplier vs.
+  `0.85 × 1.0` for 1 shift).
+- **Non-alloy friction & rig wear:** Without `hardened_alloy_mechanical`, dusty wooden rollers/sheaves
+  are bounded by $\mu_k \ge 0.055$, and unproven `NOVEL_EDGE` timber rigs are capped at `0.78`
+  availability. Architectural phase transitions add `0.35–0.60 yr` downtime.
+- **Gate G7 upstream ceilings:** Irrecoverable Bronze-Age copper abrasion is capped at `8.5 t/yr`
+  (`50 t/yr` with hardened alloys); structural cedar/acacia timber (deduplicated per unique rig-face
+  installation + `25%` vertical extension wear) is capped at `35,000 m³` in arid Egypt (`120,000 m³`
+  in Green Sahara); Aswan granite dressing (max `450` specialists at Stocks 2003 rates) must clear
+  Course 50 (`2.0 + 0.65 * T_bulk`) or add critical-path stall years directly to total duration.
+- **Desert tail shocks (`stochastic.py`):** Arid runs include `+3–9%` *khamsin* sandstorm/heat drag
+  and an `18%` probability (`8%` Green Sahara) of a `1.5–3.5 yr` multi-year Nile failure/crisis.
+
 ### High-Priority Open Questions to Answer First
 1. In **Engine 1 (`M_Stacking_Only`)**, which lifting mechanisms — straight ramp, spiral ramp,
    Hatnub ≥20% steep ramp, Houdin internal spiral, Scheuring internal counterweight, Parry cradles,

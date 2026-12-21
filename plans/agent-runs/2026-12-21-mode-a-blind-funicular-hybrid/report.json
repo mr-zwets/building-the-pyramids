@@ -86,23 +86,23 @@
       "gate_id": "G6",
       "name": "Discrete-Event Throughput & 80-Tonne Granite Gauntlet",
       "status": "PASS",
-      "min_margin": 0.4299,
+      "min_margin": 0.1734,
       "governing_equation": "T_total = T_bulk + T_granite + 0.65*T_temp_finish <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
       "details": {
-        "bulk_stacking_years": 12.9,
+        "bulk_stacking_years": 17.53,
         "granite_campaign_years": 0.57,
-        "temp_works_and_finishing_years": 1.21,
-        "total_years": 14.25
+        "temp_works_and_finishing_years": 3.17,
+        "total_years": 20.66
       },
       "violations": []
     },
     "G7": {
       "gate_id": "G7",
       "name": "Coupled Upstream Supply, Consumables & Fauna Closure",
-      "status": "PASS",
-      "min_margin": 0.552,
+      "status": "MARGINAL",
+      "min_margin": 0.0746,
       "governing_equation": "max(T_quarry, T_barge) <= T_max; N_total <= N_cap; F_forage & F_fuel <= ceilings",
       "worst_elevation_m": 0.0,
       "worst_course": 1,
@@ -110,28 +110,32 @@
         "quarry_m3_per_day": 1992.3,
         "quarry_years": 3.57,
         "is_quarry_bound": false,
-        "tura_barge_years": 11.2,
-        "peak_headcount_required": 12342,
+        "tura_barge_years": 14.93,
+        "granite_prep_years": 8.04,
+        "granite_stall_years": 0.0,
+        "peak_headcount_required": 12691,
         "copper_loss_tonnes": 103.9,
+        "annual_copper_loss_tonnes": 5.15,
+        "timber_m3_required": 32390.0,
         "mortar_kiln_fuel_kt": 22.9,
         "annual_animal_forage_kt": 0.0
       },
       "violations": []
     }
   },
-  "estimated_years_total": 14.25,
-  "estimated_years_bulk_stacking": 12.9,
+  "estimated_years_total": 20.16,
+  "estimated_years_bulk_stacking": 17.53,
   "estimated_years_granite_campaign": 0.57,
-  "estimated_years_temp_works_and_finishing": 1.21,
+  "estimated_years_temp_works_and_finishing": 3.17,
   "peak_deck_workers": 888,
   "peak_total_stacking_workers": 807,
   "total_temp_fill_m3": 276954.1,
   "embodied_mechanical_energy_tj": 3.6,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
+    "G6 (PASS, margin=+0.17 at z=1 m): Discrete-Event Throughput & 80-Tonne Granite Gauntlet",
     "G5 (PASS, margin=+0.18 at z=147 m): Traction, Crew/Animal Density & Runaway Safety",
-    "G2 (PASS, margin=+0.28 at z=43 m): 3D Geometric Clearance, Taper Crunch & Sightlines",
-    "G6 (PASS, margin=+0.43 at z=1 m): Discrete-Event Throughput & 80-Tonne Granite Gauntlet"
+    "G2 (PASS, margin=+0.28 at z=43 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",
@@ -220,41 +224,45 @@
   "stochastic_summary": {
     "runs": 100,
     "seed": 42,
-    "p50_years": 18.38,
-    "p90_years": 21.07,
-    "p99_years": 22.65,
-    "on_time_probability": 1.0
+    "p50_years": 27.63,
+    "p90_years": 31.94,
+    "p99_years": 35.67,
+    "on_time_probability": 0.12
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 1992.3,
     "quarry_constrained_years": 3.57,
     "is_quarry_bound": false,
-    "tura_barge_crews_required": 4,
-    "tura_barge_years": 11.2,
+    "tura_barge_crews_required": 3,
+    "tura_barge_years": 14.93,
     "granite_cutting_worker_years": 3619.4,
+    "granite_prep_years": 8.04,
+    "granite_stall_years": 0.0,
     "mortar_total_kt": 317.4,
     "mortar_kiln_fuel_kt": 22.9,
     "copper_abrasion_loss_tonnes": 103.9,
-    "peak_total_headcount_required": 12342,
-    "quarry_and_dressing_workers": 8668,
+    "annual_copper_loss_tonnes": 5.15,
+    "timber_m3_required": 32390.0,
+    "peak_total_headcount_required": 12691,
+    "quarry_and_dressing_workers": 8985,
     "stacking_workers": 807,
-    "support_and_guard_workers": 2547,
-    "daily_human_food_mkcal": 46.9,
-    "daily_human_water_m3": 98.7,
+    "support_and_guard_workers": 2619,
+    "daily_human_food_mkcal": 48.23,
+    "daily_human_water_m3": 101.5,
     "daily_animal_forage_tonnes": 0.0,
     "daily_animal_water_m3": 0.0,
     "annual_animal_forage_kt": 0.0,
     "labor_regime": "rotating_corvee_plus_pros",
     "shifts_per_day": 2,
-    "governing_upstream_bottleneck": "tura_seasonal_barge_fleet"
+    "governing_upstream_bottleneck": "structural_timber_supply"
   },
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -1.17,
-    "working_days_plus10pct": -1.29,
-    "peak_workforce_plus10pct": -0.06,
+    "shift_hours_plus10pct": -1.6,
+    "working_days_plus10pct": -1.75,
+    "peak_workforce_plus10pct": -0.08,
     "quarry_benches_plus1": 0.0,
-    "phase0_lanes_up_plus1": -1.12,
-    "pessimistic_t3_corner": 1.53
+    "phase0_lanes_up_plus1": -1.43,
+    "pessimistic_t3_corner": 2.05
   },
   "primitive_survival_fraction": 0.667
 }

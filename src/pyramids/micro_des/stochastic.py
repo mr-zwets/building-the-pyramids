@@ -41,9 +41,18 @@ def run_stochastic_shocks(
     breakdown_shock = np.clip(rng.lognormal(0.04 * brittleness, 0.09 * brittleness, size=n_runs), 0.90, 1.65)
 
     # Multi-year low-Nile drought shocks (stronger in seasonal Khufu branch than Green Sahara/canal)
-    drought_prob = 0.25 if plan.disputed_assumptions.nile_access == "khufu_branch_seasonal" else 0.08
+    is_arid = plan.disputed_assumptions.climate_regime == "late_ahp_arid"
+    drought_prob = 0.28 if plan.disputed_assumptions.nile_access == "khufu_branch_seasonal" else 0.08
     drought_events = rng.binomial(n=4, p=drought_prob, size=n_runs)
-    drought_years = drought_events * rng.uniform(0.25, 0.55, size=n_runs)
+    drought_years = drought_events * rng.uniform(0.30, 0.65, size=n_runs)
+
+    # Hard realism: Khamsin desert sandstorms & extreme summer heatwaves drag bulk hauling
+    khamsin_drag = rng.uniform(1.03, 1.09, size=n_runs) if is_arid else rng.uniform(1.00, 1.03, size=n_runs)
+
+    # Hard realism: Rare multi-year national crisis (severe Nile failure / famine / structural redesign)
+    crisis_prob = 0.18 if is_arid else 0.08
+    crisis_hit = rng.random(size=n_runs) < crisis_prob
+    crisis_years = np.where(crisis_hit, rng.uniform(1.5, 3.5, size=n_runs), 0.0)
 
     # Granite monolith fracture/rigging contingency multiplier
     granite_shock = np.clip(rng.lognormal(0.08, 0.18, size=n_runs), 0.85, 2.0)
@@ -52,10 +61,11 @@ def run_stochastic_shocks(
     temp_shock = np.clip(rng.normal(1.05, 0.07, size=n_runs), 0.90, 1.30)
 
     total_years = (
-        base_bulk_years * congestion_penalty * friction_shock * breakdown_shock
+        base_bulk_years * congestion_penalty * friction_shock * breakdown_shock * khamsin_drag
         + base_granite_years * granite_shock
         + 0.65 * base_temp_finish_years * temp_shock
         + drought_years
+        + crisis_years
     )
 
     p50 = float(np.percentile(total_years, 50))

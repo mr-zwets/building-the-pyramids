@@ -197,31 +197,38 @@ def evaluate_plan(
             primitives,
             plan,
             engine1_bulk_years=m.bulk_stacking_years,
+            engine1_granite_years=m.granite_campaign_years,
+            engine1_temp_finish_years=m.temp_works_and_finishing_years,
+            engine1_total_temp_fill_m3=m.total_temp_fill_m3,
             engine1_peak_stack_workers=m.peak_total_stacking_workers,
             corner=cfg.primitive_corner,
             bedrock_corner=cfg.bedrock_corner,
         )
         gates_out["G7"] = gate_g7
-        # Coupled schedule cannot outrun quarry extraction or Tura seasonal barges!
+        # Coupled schedule cannot outrun quarry extraction, Tura seasonal barges, or Aswan granite prep!
         effective_bulk_years = max(
             m.bulk_stacking_years,
             engine2_rep.quarry_constrained_years,
             engine2_rep.tura_barge_years,
         )
         effective_total_years = (
-            effective_bulk_years + m.granite_campaign_years + 0.65 * m.temp_works_and_finishing_years
+            effective_bulk_years
+            + m.granite_campaign_years
+            + engine2_rep.granite_stall_years
+            + 0.65 * m.temp_works_and_finishing_years
         )
         if gate_g7.status == GateStatus.HARD_FAIL and gate_g7.violations:
             bottlenecks_out.insert(0, f"G7 (HARD_FAIL): {gate_g7.violations[0]}")
 
     # Optional Phase 2: Seeded Monte Carlo operational shock engine (P50/P90/P99)
+    granite_stall_yr = engine2_rep.granite_stall_years if engine2_rep else 0.0
     stoch_summary = (
         run_stochastic_shocks(
             site,
             primitives,
             plan,
             base_bulk_years=effective_bulk_years,
-            base_granite_years=m.granite_campaign_years,
+            base_granite_years=m.granite_campaign_years + granite_stall_yr,
             base_temp_finish_years=m.temp_works_and_finishing_years,
             congestion_penalty=congestion_pen,
             n_runs=cfg.stochastic_runs,

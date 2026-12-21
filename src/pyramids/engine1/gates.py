@@ -172,6 +172,10 @@ def evaluate_engine1_gates(
     f_bed = site.bedrock_volume_fraction.pick(bedrock_corner)
     f_void = site.internal_void_and_porosity_fraction.pick(bedrock_corner)
     phi_rad = math.radians(primitives.ramp_angle_of_repose_deg.pick(corner))
+    has_hardened_tech = (
+        "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
+        or "novel_stone_manipulation" in plan.disputed_assumptions.allowed_tech_tiers
+    )
 
     # =========================================================================
     # GATE G1: Mass, Volume, Parasitic Work & Spoil-Sink Closure
@@ -513,6 +517,9 @@ def evaluate_engine1_gates(
         mu_k = _effective_mu_k(
             phase.lubricant, phase.edge_type, plan, phase.novel_assumption_ref, primitives, corner
         )
+        # Hard realism: wood-on-wood/limestone rolling friction on dusty ramps >= 0.055 without metal bearings
+        if not has_hardened_tech and mu_k < 0.055:
+            mu_k = 0.055
 
         # Rope stress + capstan loss check
         grade = (
@@ -595,6 +602,9 @@ def evaluate_engine1_gates(
     meg_mu = _effective_mu_k(
         mp.lubricant, mp.final_lift_mechanism, plan, mp.novel_assumption_ref, primitives, corner
     )
+    # Hard realism: non-alloy rolling/sliding wood on dusty limestone cannot hold mu_k < 0.055
+    if not has_hardened_tech and meg_mu < 0.055:
+        meg_mu = 0.055
     meg_grade = (
         math.tan(math.radians(site.slope_deg))
         if mp.final_lift_mechanism == EdgeType.FLANK_TRACK
@@ -682,6 +692,9 @@ def evaluate_engine1_gates(
         mu_k = _effective_mu_k(
             phase.lubricant, phase.edge_type, plan, phase.novel_assumption_ref, primitives, corner
         )
+        # Hard realism: wood-on-wood/limestone rolling friction on dusty ramps >= 0.055 without metal bearings
+        if not has_hardened_tech and mu_k < 0.055:
+            mu_k = 0.055
         # Manure fouling friction penalty when animals haul on earthen/tafla ramps
         if phase.haul_unit in ("oxen_team", "elephant_team"):
             mu_k += 0.04
@@ -822,9 +835,10 @@ def evaluate_engine1_gates(
     work_days_yr = plan.disputed_assumptions.working_days_per_year
     shift_hrs = plan.disputed_assumptions.effective_shift_hours
     shifts_day = plan.disputed_assumptions.shifts_per_day
-    # 2 staggered shifts dodge midday heat (~10% better heat derating, ~1.78x daily corridor hours)
-    shift_heat_factor = 0.85 if shifts_day == 1 else 0.90
-    daily_shift_mult = 1.0 if shifts_day == 1 else 1.78
+    # Hard realism: without artificial lighting, a 2nd shift faces midday heat/twilight &
+    # shift-changeover friction (~1.50x net daily throughput vs 1 shift, not 1.88x)
+    shift_heat_factor = 0.85 if shifts_day == 1 else 0.82
+    daily_shift_mult = 1.0 if shifts_day == 1 else 1.55
     net_shift_s = shift_hrs * 3600.0 * shift_heat_factor * daily_shift_mult
 
     low_band_vol = sum(c.core_volume_m3 for c in site.courses if c.z_top_m <= 14.0)
@@ -853,6 +867,9 @@ def evaluate_engine1_gates(
         mu_k = _effective_mu_k(
             phase.lubricant, phase.edge_type, plan, phase.novel_assumption_ref, primitives, corner
         )
+        # Hard realism: wood-on-wood/limestone rolling friction on dusty ramps >= 0.055 without metal bearings
+        if not has_hardened_tech and mu_k < 0.055:
+            mu_k = 0.055
         grade = (
             math.tan(math.radians(site.slope_deg))
             if phase.edge_type == EdgeType.FLANK_TRACK
@@ -916,6 +933,10 @@ def evaluate_engine1_gates(
 
         # Corridor throughput cap (modulated by labor_regime availability & rework breakage)
         eff_avail = min(1.0, phase.availability * labor_prof.availability_multiplier)
+        # Hard realism: unproven mechanical/roller NOVEL_EDGE timber rigs suffer dust, alignment,
+        # and bearing wear downtime unless backed by hardened metal alloys
+        if phase.edge_type == EdgeType.NOVEL_EDGE and not has_hardened_tech:
+            eff_avail = min(eff_avail, 0.78)
         rework_div = 1.0 + labor_prof.breakage_rework_rate
         lane_blocks_day = (lanes * bidir_factor * eff_avail * (net_shift_s / headway_s)) / rework_div
 
@@ -956,17 +977,39 @@ def evaluate_engine1_gates(
         days_per_megalith *= 1.6  # slower intermittent heave-chock-rest cadence
     granite_days = total_granite_pieces * days_per_megalith
 
-    # Parasitic temp-works construction + dismantling + top-down casing dressing
+    # Parasitic temp-works construction + dismantling + phase-transition downtime + top-down casing dressing
     # Assume ~1,200 m^3/day earthwork build+teardown rate scaled by crew
     earthwork_rate_m3_day = max(400.0, plan.disputed_assumptions.peak_workforce * 0.08)
     temp_work_days = (total_temp_vol + disposed_vol) / earthwork_rate_m3_day
-    casing_dress_days = 180.0  # ~6 months overlapping top-down final dressing
+
+    # Hard realism: architectural transitions between lifting phases (ramp junction re-grading,
+    # bollard/anchorage shifting, or hoisting-tower erection & relocation) add real downtime
+    transition_years = 0.0
+    for prev_p, next_p in zip(plan.lifting_phases, plan.lifting_phases[1:], strict=False):
+        if prev_p.edge_type != next_p.edge_type or prev_p.novel_assumption_ref != next_p.novel_assumption_ref:
+            is_novel_rig = (next_p.edge_type == EdgeType.NOVEL_EDGE and not has_hardened_tech) or (
+                prev_p.edge_type == EdgeType.NOVEL_EDGE and not has_hardened_tech
+            )
+            transition_years += 0.60 if is_novel_rig else 0.35
+        elif prev_p.active_faces != next_p.active_faces:
+            transition_years += 0.25
+
+    # Precision optical top-down Tura casing dressing (~85,500 m2 exterior for Khufu;
+    # ~1.1 yr sequential tail for pros, slower for coerced labor)
+    casing_dress_days = (320.0 / max(labor_prof.power_multiplier, 0.5)) * (
+        1.0 + labor_prof.breakage_rework_rate
+    )
 
     bulk_years = total_bulk_days / work_days_yr
     granite_years = granite_days / work_days_yr
-    temp_fin_years = (temp_work_days + casing_dress_days) / work_days_yr
-    # Temp works overlap ~50% with bulk stacking; final dismantling/dressing is sequential tail
-    total_years = bulk_years + granite_years + 0.65 * temp_fin_years
+    temp_fin_years = (temp_work_days + casing_dress_days) / work_days_yr + transition_years
+    # Temp works overlap ~50% with bulk stacking; phase transitions & final dismantling/dressing are sequential
+    total_years = (
+        bulk_years
+        + granite_years
+        + 0.65 * ((temp_work_days + casing_dress_days) / work_days_yr)
+        + transition_years
+    )
 
     max_years = plan.disputed_assumptions.max_duration_years
     g6_margin = (max_years - total_years) / max(max_years, 1.0)
