@@ -36,11 +36,11 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 | `giza-khafre` | `D_iron_capstan` | **PASS** | 16.9 yr | 23.5 yr | 7,643 | 0.6 yr (stall 0.0) | All G1–G7 pass |
 | `giza-menkaure` | `A_attested_ramp` | **PASS** | 21.8 yr | 28.6 yr | 6,595 | 17.1 yr (stall 11.8) | All G1–G7 pass |
 | `giza-menkaure` | `D_iron_capstan` | **PASS** | 5.3 yr | 8.9 yr | 4,206 | 2.9 yr (stall 0.0) | All G1–G7 pass |
-| `giza-khafre-temple` | `A_attested_ramp` | **HARD_FAIL** | 2.1 yr | 5.5 yr | 6,239 | 0.6 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.80 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92) |
+| `giza-khafre-temple` | `A_attested_ramp` | **HARD_FAIL** | 2.1 yr | 5.5 yr | 6,239 | 0.6 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.78 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92) |
 | `giza-khafre-temple` | `D_iron_capstan` | **HARD_FAIL** | 1.4 yr | 4.7 yr | 3,823 | 0.1 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.16 at z=3 m): Megalith 'khafre_temple_400t_monoliths' capstan/gantry requires 571 operators (MA=4.7x), exceeding workyard/workforce capacity (480) |
 | `baalbek-trilithon` | `A_attested_ramp` | **HARD_FAIL** | 1.5 yr | 4.8 yr | 9,919 | 0.0 yr (stall 0.0) | G4 (HARD_FAIL, margin=-1.10 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.40 < 1.50 (tension=3033 kN, derate=0.35x across 20 ropes) |
 | `baalbek-trilithon` | `D_iron_capstan` | **PASS** | 1.1 yr | 4.4 yr | 4,014 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `tiwanaku-puma-punku` | `A_attested_ramp` | **HARD_FAIL** | 0.4 yr | 3.8 yr | 9,892 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.40 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (532) |
+| `tiwanaku-puma-punku` | `A_attested_ramp` | **HARD_FAIL** | 0.4 yr | 3.8 yr | 9,892 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.33 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (602) |
 | `tiwanaku-puma-punku` | `D_iron_capstan` | **PASS** | 0.4 yr | 3.7 yr | 9,377 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `cusco-sacsayhuaman` | `A_attested_ramp` | **HARD_FAIL** | 1.0 yr | 4.3 yr | 4,984 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.35 at z=2 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92) |
+| `cusco-sacsayhuaman` | `A_attested_ramp` | **HARD_FAIL** | 1.0 yr | 4.3 yr | 4,984 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.33 at z=12 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92) |
 | `cusco-sacsayhuaman` | `D_iron_capstan` | **PASS** | 0.7 yr | 4.1 yr | 4,532 | 0.0 yr (stall 0.0) | All G1–G7 pass |

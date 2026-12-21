@@ -154,16 +154,16 @@ hauler_file_pitch_m:
     Lateral spacing of parallel hauler files (flank deck and megalith G5). Placeholder +/-25% band; [verify in E3].
 
 megalith_haulers_per_file:
-  low: 28.5
-  central: 38.0
-  high: 47.5
+  low: 33.5
+  central: 43.0
+  high: 52.5
   unit: "1"
-  source_id: "unsourced_engine_judgement_v3"
-  tier: "T4"
+  source_id: "wilkinson_1837_manners_customs_vol3_djehutihotep"
+  tier: "T3"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Max haulers per file on a megalith rope (G5). Integer-valued. Placeholder +/-25% band; [verify in E3].
+    Max haulers per file on a megalith rope (G5). Integer-valued. Phase 1 merge (amendment M1, limit field): one HIGH DIRECT instance (blind judges A+B): the El-Bersheh (Djehutihotep, 12th Dynasty) colossus scene shows 172 men in 4 rows of 43 (Wilkinson 1837, Vol. III). central = largest documented instance; band re-centred with the previous width (M2) because a single source gives no range. evidence/source-verification-log.md P1-06-01.
 
 sheave_min_pitch_m:
   low: 0.135

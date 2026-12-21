@@ -477,7 +477,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.80 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92)"
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.78 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
@@ -622,7 +622,7 @@
         "failing_gates": [
           "G5"
         ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.40 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (532)"
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.33 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (602)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
@@ -691,7 +691,7 @@
         "failing_gates": [
           "G5"
         ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.35 at z=2 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92)"
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.33 at z=12 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
