@@ -301,3 +301,7 @@ decisions:
 | `hauler_rank_pitch_m` | P1-08-01 (judges split DIRECT/CONVERTIBLE, same value 1.067) | **hold**: M2 needs ≥ 2 independent sources for a non-limit field |
 | `earthwork_masonry_m3_per_day` | P1-16-01 0.80, P1-16-04 [0.48, 0.95] per worker-day | **hold**: per-worker rate; engine uses a site-wide rate (§5 rule 5) |
 | all other fields | proxies only, or no verified source | placeholder kept |
+
+**Status:** the four merges landed as `6ffa560`, `5b69372`, `bd079aa`, `69182b1` (local, awaiting
+cross-model review before push, methodology rule 7). Effects are in `docs/findings.md`.
+

@@ -684,3 +684,34 @@ minutes apart without prior review.
 - **Reproduce:** `uv run python scripts/constant_sensitivity_audit.py --joint 400`;
   `uv run python scripts/rule_ablation_audit.py`.
 
+## 2026-12-21 — Phase 1 Merges: First Literature-Sourced Engine Constants (`6ffa560`–`69182b1`)
+
+- **Process:** Gemini sourcers (blind, one item each) → 141 candidate sources → Claude verification
+  (37 verified; `evidence/source-verification-log.md`) → two blind Gemini judges labelled each
+  verified source DIRECT / CONVERTIBLE / PROXY (35/37 agreement) → merge rules §5 + M1 + M2, fixed
+  in `docs/ai-workflow/phase1-sourcing-batch.md` §8 before any effect was computed.
+- **Merged (tier T3, one commit each):**
+
+| Field | Before | After [low, central, high] | Sources |
+|---|---:|---|---|
+| `rope_splice_efficiency` | 0.80 | [0.45, 0.70, 0.95] | Dana & Pearl 1922; IHSA 2012 SPG14 |
+| `megalith_haulers_per_file` | 38 | [33.5, 43, 52.5] | Djehutihotep scene, 4 × 43 (Wilkinson 1837) |
+| `hatnub_max_grade` | 0.25 | [0.2275, 0.29, 0.3525] | Gourdon et al. 2020 (~29%); Jarus 2018 (≥ 20%) |
+| `quarry_haul_overhead` | 1.7 | [1.385, 1.81, 2.235] | Maloiy et al. 1986; Bastien et al. 2005 |
+
+- **Held:** `shift_productive_frac_1shift` (sources give 0.40–0.64 of a *scheduled* day; the plan
+  input `effective_shift_hours` is undefined as scheduled vs net), `hauler_rank_pitch_m` (single
+  source), earthwork rates (per-worker; engine is site-wide). 31 of 35 engine constants remain
+  placeholders.
+- **Effect at central constants:** no verdict or duration change for any of 33 plans (198
+  fingerprints); peak headcount `+0.1–1.8%` (Strict W1a `15,639 → 15,708`).
+- **Effect on joint `±25%`/declared-band pass rates (400 draws):** Hatnub-ramp plans up (Strict
+  W1a `61 → 70%`, zero-sheave `55 → 63%`, subterranean `58 → 66%`, geopolymer rescue `24 → 36%`,
+  water-lock rescue `27 → 40%`); rope-heavy sheave plans down (Houdin 2-shift `31 → 22%`, Rosell
+  Roig IER `15 → 11%`). Cause: the sourced Hatnub band sits higher than the placeholder, and the
+  sourced splice band reaches 0.45 (knots and hitches). The relative standing of the classic
+  ramp family therefore rose on sourced data, but it rests on one Hatnub measurement and on a knot
+  efficiency that may not describe how sheave-rigged plans terminate ropes; both are open for the
+  Phase 2 trial. Sampling noise is about `±3–5` points.
+- **Reproduce:** `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
+
