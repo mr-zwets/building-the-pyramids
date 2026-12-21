@@ -1,0 +1,238 @@
+{
+  "exp1_menkaure_granite_counterfactual": {
+    "16_courses_full_dressed": {
+      "verdict": "HARD_FAIL",
+      "total_years": 45.16,
+      "granite_prep_years": 37.3,
+      "granite_stall_years": 35.03,
+      "copper_loss_t": 262.0
+    },
+    "16_courses_rough_outer_bosses_observed": {
+      "verdict": "HARD_FAIL",
+      "total_years": 29.03,
+      "granite_prep_years": 21.18,
+      "granite_stall_years": 18.9,
+      "copper_loss_t": 154.0
+    },
+    "counterfactual_all_96_courses_granite": {
+      "verdict": "HARD_FAIL",
+      "total_years": 117.27,
+      "granite_prep_years": 104.45,
+      "granite_stall_years": 102.18,
+      "copper_loss_t": 711.7
+    }
+  },
+  "exp2_ramp_height_cliff": [
+    {
+      "height_m": 20.0,
+      "mudbrick_fos": 0.99,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.53,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 9.6,
+      "dressed_wall_vol_pct_khufu": 0.7
+    },
+    {
+      "height_m": 30.0,
+      "mudbrick_fos": 1.03,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.57,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 14.4,
+      "dressed_wall_vol_pct_khufu": 2.4
+    },
+    {
+      "height_m": 35.0,
+      "mudbrick_fos": 0.86,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.58,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 16.8,
+      "dressed_wall_vol_pct_khufu": 3.9
+    },
+    {
+      "height_m": 40.0,
+      "mudbrick_fos": 0.66,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.59,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 19.2,
+      "dressed_wall_vol_pct_khufu": 5.8
+    },
+    {
+      "height_m": 45.0,
+      "mudbrick_fos": 0.53,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.59,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 21.6,
+      "dressed_wall_vol_pct_khufu": 8.3
+    },
+    {
+      "height_m": 50.0,
+      "mudbrick_fos": 0.43,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.6,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 24.0,
+      "dressed_wall_vol_pct_khufu": 11.3
+    },
+    {
+      "height_m": 55.0,
+      "mudbrick_fos": 0.36,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.58,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 26.0,
+      "dressed_wall_vol_pct_khufu": 14.9
+    },
+    {
+      "height_m": 60.0,
+      "mudbrick_fos": 0.3,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.36,
+      "dressed_stone_ok": true,
+      "dressed_wall_base_each_m": 26.0,
+      "dressed_wall_vol_pct_khufu": 17.7
+    },
+    {
+      "height_m": 70.0,
+      "mudbrick_fos": 0.22,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 1.01,
+      "dressed_stone_ok": false,
+      "dressed_wall_base_each_m": 26.0,
+      "dressed_wall_vol_pct_khufu": 24.1
+    },
+    {
+      "height_m": 80.9,
+      "mudbrick_fos": 0.17,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 0.76,
+      "dressed_stone_ok": false,
+      "dressed_wall_base_each_m": 26.0,
+      "dressed_wall_vol_pct_khufu": 32.2
+    },
+    {
+      "height_m": 90.0,
+      "mudbrick_fos": 0.14,
+      "mudbrick_ok": false,
+      "dressed_stone_fos": 0.61,
+      "dressed_stone_ok": false,
+      "dressed_wall_base_each_m": 26.0,
+      "dressed_wall_vol_pct_khufu": 39.8
+    }
+  ],
+  "exp3_bent_pyramid_counterfactual": {
+    "actual_bent_height_m": 104.71,
+    "unbent_54deg_height_m": 132.5,
+    "actual_bent_volume_m3": 1447060.0,
+    "unbent_54deg_volume_m3": 1585352.0,
+    "volume_saved_pct": 8.7,
+    "actual_base_center_stress_mpa": 2.31,
+    "unbent_base_center_stress_mpa": 2.92,
+    "stress_reduction_pct": 21.0
+  },
+  "exp4_andean_vs_baalbek_causeway_diagram": {
+    "tiwanaku-puma-punku": {
+      "human_bronze_age_passing_count": 15,
+      "min_passing_width_m": 16.0,
+      "max_passing_grade_pct": 8.5,
+      "sample_passing": [
+        {
+          "grade_pct": 2.0,
+          "width_m": 16.0,
+          "years": 0.9
+        },
+        {
+          "grade_pct": 2.0,
+          "width_m": 20.0,
+          "years": 0.91
+        },
+        {
+          "grade_pct": 2.0,
+          "width_m": 24.0,
+          "years": 0.92
+        }
+      ],
+      "representative_failure_if_none": null
+    },
+    "cusco-sacsayhuaman": {
+      "human_bronze_age_passing_count": 10,
+      "min_passing_width_m": 20.0,
+      "max_passing_grade_pct": 8.5,
+      "sample_passing": [
+        {
+          "grade_pct": 3.0,
+          "width_m": 20.0,
+          "years": 2.17
+        },
+        {
+          "grade_pct": 3.0,
+          "width_m": 24.0,
+          "years": 2.25
+        },
+        {
+          "grade_pct": 3.0,
+          "width_m": 30.0,
+          "years": 2.37
+        }
+      ],
+      "representative_failure_if_none": null
+    },
+    "baalbek-trilithon": {
+      "human_bronze_age_passing_count": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "sample_passing": [],
+      "representative_failure_if_none": "G5 (HARD_FAIL, margin=-0.87 at z=7 m): Phase 'lower_straight_ramp': requires 186 haulers per block, exceeding approach lane packing capacity (126)"
+    }
+  },
+  "exp5_200draw_independent_t3_montecarlo": {
+    "04b-houdin-steelman-2shift": {
+      "draws": 200,
+      "independent_t3_survival_pct": 71.0,
+      "p50_t3_years": 16.84,
+      "p90_t3_years": 16.84,
+      "gate_failure_counts": {
+        "G4": 58
+      }
+    },
+    "06b-rosell-roig-steelman": {
+      "draws": 200,
+      "independent_t3_survival_pct": 71.0,
+      "p50_t3_years": 20.97,
+      "p90_t3_years": 20.97,
+      "gate_failure_counts": {
+        "G4": 58
+      }
+    },
+    "agent1-blind-v3": {
+      "draws": 200,
+      "independent_t3_survival_pct": 80.5,
+      "p50_t3_years": 16.09,
+      "p90_t3_years": 16.09,
+      "gate_failure_counts": {
+        "G4": 39
+      }
+    },
+    "agent2-wildcard-v3": {
+      "draws": 200,
+      "independent_t3_survival_pct": 77.5,
+      "p50_t3_years": 16.99,
+      "p90_t3_years": 16.99,
+      "gate_failure_counts": {
+        "G4": 45
+      }
+    },
+    "agent3-strict-w1a-v3": {
+      "draws": 200,
+      "independent_t3_survival_pct": 97.5,
+      "p50_t3_years": 22.4,
+      "p90_t3_years": 25.15,
+      "gate_failure_counts": {
+        "G7": 5
+      }
+    }
+  }
+}

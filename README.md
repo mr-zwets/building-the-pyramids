@@ -58,6 +58,9 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
 
 | Document | Covers |
 |---|---|
+| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: flagship summary of the sharpest engineering insights, 5 counterfactual & Monte Carlo robustness experiments, and 6 explicit methodological caveats |
+| [docs/findings.md](docs/findings.md) | detailed simulator findings across Phases 0–6, Hard Realism stress tests, and Simulator v2 red-team audit |
+| [reports/README.md](reports/README.md) | index of reproducible JSON and Markdown reports (Phase 4–6 benchmarks, Pharaoh Agent leaderboards, counterfactual experiments) |
 | [AGENTS.md](AGENTS.md) | working rules for humans and AI agents: anti-overconformity charter, epistemic lock tags, `NovelAssumption` rules, SI units, and writing style |
 | [docs/physical-model.md](docs/physical-model.md) | the engineering model: coupled mass/volume identity, Engine 1's six fail-fast physics gates (G1–G6), Engine 2's upstream supply and metabolic accounting, `NovelAssumption` physics contract, primitives, outputs, and open questions |
 | [docs/evidence-and-epistemology.md](docs/evidence-and-epistemology.md) | how archaeological, geological, textual, and experimental evidence meets the model: orthogonal Source Tiers (`T1–T4`) vs. Epistemic Lock Status, the 2×3 feasibility-vs-concordance matrix, symmetric trace accounting, and Evidence Track (E1–E5) |
@@ -94,6 +97,7 @@ uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 
 uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
 uv run pyramids phase5         # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet report
 uv run pyramids phase6         # Phase 6 Cross-Site Validation across 10 monuments (Simulator v2)
+uv run python scripts/run_novel_insight_experiments.py  # 5 counterfactual & 200-draw Monte Carlo robustness experiments (<1s)
 uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
 uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled --micro-des --shocks 100 --shadow-prices
