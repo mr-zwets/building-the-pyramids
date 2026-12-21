@@ -194,3 +194,41 @@ locator, status, SI range, applicability, verifier note).
 6. One item per commit; re-run `constant_sensitivity_audit.py` and `rule_ablation_audit.py`; record
    verdict changes in `docs/findings.md` **after** the merge, never as a reason to revisit a merge.
 7. Merges are complete before the v4.0 freeze. No merge after the Figshare data are opened.
+
+## 6. Amendment M1 to the merge rules (Claude, written before any verification result)
+
+Written after the raw sourcer outputs arrived and after seeing a sample of P1-08, P1-12 and P1-13
+values (including Gourdon et al.'s reported ~29% Hatnub slope), but before any source was verified
+or any merge was computed. Recorded here so the change is visible.
+
+**Problem.** Five fields are *limits*, not typical values: `rope_diameter_cap_m`,
+`hatnub_max_grade`, `max_haul_speed_m_s`, `megalith_haulers_per_file`, `bulk_haulers_per_m_lane`.
+Sources for them mostly report single instances (one rope, one ramp, one hauling team). An instance
+shows that value was achieved; it is a lower bound on the limit, not an estimate of it. The §5
+median-of-midpoints rule would set a limit at a typical instance and fail plans for doing what is
+documented to have been done.
+
+**Rule M1 (limit fields only).** Among `VERIFIED`/`CORRECTED` sources with applicability `HIGH` or
+`MEDIUM` whose conditions match the field definition:
+- `central` = the largest value from a `HIGH`-applicability source (largest documented instance);
+  if there is none, the largest `MEDIUM` value;
+- `high` = the largest value from any eligible source;
+- `low` = the median of all eligible values.
+
+A source that explicitly states a limit (e.g. "ropes thicker than X could not be handled") is used
+as that limit, ahead of instances.
+
+**Consequence stated in advance.** M1 tends to *loosen* hard-fail thresholds relative to §5 (for
+`hatnub_max_grade`, likely above the current `0.25`). That is intended: a hard fail should only
+trigger beyond what is documented as achieved. All other fields keep the §5 rule.
+
+**Field mapping notes (fixed now).**
+- P1-06 gives haulers per rope line → `megalith_haulers_per_file` only. `bulk_haulers_per_m_lane`
+  needs a file pitch, and P1-07 returned no HIGH/MEDIUM source, so it stays a placeholder.
+- P1-14 sources are assigned to `shift_productive_frac_2shift` or `two_shift_daily_multiplier` by
+  what each reports; a source reporting neither is not merged.
+- P1-21 (stature, load height) does not map directly to `ier_min_vertical_pitch_m`; it needs a
+  stated derivation and goes to Phase 2.
+- P1-15, P1-16 (per-worker earthwork rates) wait for the crew-scaled code change (§5 rule 5).
+- P1-22 (lever-inching) values are verified and logged, but the thresholds are still literals in
+  `gates.py`; merging them first needs a behaviour-neutral move into `engine-constants.yaml`.
