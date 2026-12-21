@@ -87,7 +87,10 @@ vs. **surprisingly flat variables**:
 | **`animals = 250` elephants (arid vs. wet `120`)** | **FAIL (`G7`)** / PASS | `~21 yr` | `~23.3` / `~22.8 yr` | 94% / 96% | Climate/epoch acts as a **resource gatekeeper** (fodder, timber `35k→120k m³`, kiln fuel) rather than accelerating normal stone ramps |
 
 - **Resolving the 2025–2026 quarry-bound vs. lift-bound tension (Dubray & Choi 2026 vs. Rosell Roig
-  2025/2026):** Both camps are right in different regimes. A **1-bench, 1-shift** Giza quarry
+  2025/2026):** In this model the binding constraint switches with quarry configuration. The switch
+  point is set by two unsourced constants (`quarrymen_per_m_face = 1.05`, `extra_bench_face_gain =
+  0.55`, `evidence/engine-constants.yaml`), so this is a hypothesis to test, not a resolution. A
+  **1-bench, 1-shift** Giza quarry
   (`~331 m³/day`) is strictly **quarry-bound** (`~30 yr`); opening **2+ stepped benches**
   (`~512+ m³/day`) or running staggered shifts flips Khufu back to **lift-bound**, where ramp
   headway and corner turning govern.
@@ -148,7 +151,8 @@ curve rather than a discovery) separates straight-ramp wall materials cleanly un
 cracked-base toe bearing (`q_max = 2W / 3x_res` when `e > B/6`):
 - **Cellular mudbrick/tafla walls (`0.95 MPa` compressive ceiling):** Pass at **`H <= ~20–22 m`**
   (`FoS = 1.42` at `20 m`), then crush above **`~24–25 m`** (`FoS = 1.14` at `25 m`, `0.95` at
-  `30 m`) — matching real freestanding mudbrick ramps at Meidum, Lisht, and Karnak.
+  `30 m`) — the same order of height as the mudbrick ramp remains reported at Meidum, Lisht, and
+  Karnak (qualitative comparison; heights not digitized `[verify in E2]`).
 - **Dressed-stone gravity walls (`8.25 MPa`):** Stay structurally stable (`FoS ≈ 1.73–1.76`) at all
   heights, but their masonry volume scales cubically ($V_{\text{walls}} \propto H^3 / \text{grade}$):
   `0.8%` of Khufu at `20 m`, `7.9%` at `43 m`, `21.4%` at `60 m`, `52.2%` at `81 m` (while
@@ -221,9 +225,9 @@ broke every Wildcard below.
 | **#10: Zero-Evidence Stealth Architect** (`wildcard-stealth-zero-trace-v1.yaml`) | *"Dissolves missing ramp paradox (`18.7 yr`, `0 m³` masonry)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `48.1 yr`** | (1) **Wrong end & height of Grand Gallery:** real gallery starts north of center (`z=21.3 m`), rises southward, and **ends at `42.9 m`** (`21.6 m` below Campbell's chevrons); (2) hardcoded `240 s` `FLANK_TRACK` headway hid `1.73 m/s` hoisting (`10×` cap); (3) impossible loose `rolling_wood` rollers on `20%` and `51.84°` slopes + wood crushing; (4) `633 > 270` crest-hauler crowding on Course 184 deck. |
 | **#1: Herodotus-Isler Family #5** (`wildcard-herodotus-isler-steelman-v1.yaml`) | *"Resurrects zero-ramp Herodotus (`20.1 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `40.7 yr`** | (1) Khufu's `51.84°` step tread (`0.51–0.70 m`) is too narrow for `1.1–1.4 m` multi-tonne blocks + 14-man lever crew without exterior scaffolding; (2) loose `rolling_wood` on `51.84°` face; (3) height-independent `260 s` `ROLLING_CRADLE` headway. |
 | **#7: `4,428`-Worker Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | *"Minimum viable state is `~4,400` people (`20.9 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G7`) — HC `5,514+`** | (1) Same impossible `z = 22.9 m` Grand Gallery handover (`G2`); (2) loose `rolling_wood` unstable on `16–22%` grade (`sin θ > μ_r cos θ`) + Hertzian crushing (`G4/G5`); (3) `supply.py` under-billed quarry haulers by `~4×` vs. work-energy (`752 MJ/day`), assigned `28` people to `550` donkeys, and used an ultra-lean `16%` camp ratio. |
-| **#9: Wind-Sail & Treadwheel** (`wildcard-wind-treadwheel-v1.yaml`) | *"Zero-ramp, zero-CW PASS (`19.7 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `42.5 yr`** | Loose `rolling_wood` on `51.84°`, unshored `0.43 m` apex step-levers from Course 163, height-independent cradle kinematics, and `4.5 m` capstan circle spacing (`651 > 384`). *(Note: the **negative** finding — Giza's `4–6 m/s` Etesian winds hitting a `5–7 kN` direct-torque wall without impossible gears — remains completely valid!)* |
+| **#9: Wind-Sail & Treadwheel** (`wildcard-wind-treadwheel-v1.yaml`) | *"Zero-ramp, zero-CW PASS (`19.7 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `42.5 yr`** | Loose `rolling_wood` on `51.84°`, unshored `0.43 m` apex step-levers from Course 163, height-independent cradle kinematics, and `4.5 m` capstan circle spacing (`651 > 384`). *(Note: the separate wind-power estimate — Giza's `4–6 m/s` Etesian winds against a `5–7 kN` direct-torque requirement without gearing — does not depend on the bugs above.)* |
 | **#4: Khafre `400 t` Bronze-Age Capstans** (`wildcard-khafre-400t-bronze-age-v1.yaml`) | *"60–80 wooden capstans solve Khafre `400 t` (`1.77 yr`)"* | **`HARD_FAIL` (`G5`: `1,890 > 1,152` operators)** | Realistic `4.5 m` capstan sweep-bar circle spacing (replacing `1.5 m`) blocks packing `1,890` capstan operators into a `54 m` yard — matching archaeology (no bedrock capstan sockets at Khafre; real blocks show basal lever bosses). |
-| **#11: Baalbek `800 t` on Plain Oak Rollers** (`wildcard-baalbek-roman-limit-v1.yaml`) | *"800 t passes on Roman oak rollers (`1.08 yr`)"* | **`HARD_FAIL` (`G4` oak crushing `22.9 > 15.5 MPa` + `G5`)** | Removing the `has_hardened_tech` wood-crushing bypass shows `800 t` crushes plain oak rollers! Switching Archetype D to **Adam (1977)'s greased oak skids (`flat_sledge`) + `24 m` workyard** restores `800 t PASS` (`1.08 yr`) while `1,650 t` DAI still `HARD_FAIL`s `G5`. |
+| **#11: Baalbek `800 t` on Plain Oak Rollers** (`wildcard-baalbek-roman-limit-v1.yaml`) | *"800 t passes on Roman oak rollers (`1.08 yr`)"* | **`HARD_FAIL` (`G4` oak crushing `22.9 > 15.5 MPa` + `G5`)** | Removing the `has_hardened_tech` wood-crushing bypass shows `800 t` crushes plain oak rollers. Switching Archetype D to **Adam (1977)'s greased oak skids (`flat_sledge`) + `24 m` workyard** restores `800 t PASS` (`1.08 yr`) while `1,650 t` DAI still `HARD_FAIL`s `G5`. |
 
 ---
 
@@ -250,8 +254,9 @@ broke every Wildcard below.
    buoyancy-driven tunnel CFD.
 5. **On-site workforce floor excludes the agricultural hinterland:** Even after `v3.2` fixed
    energy-consistent quarry haulers, donkey drovers, and raised on-site camp/trades support to `28%`
-   (yielding `~15.6k` site workers on 0-slack `agent3-v7`, matching Lehner's `15–25k` Heit el-Ghurab
-   estimate), total *national* population required to feed, clothe, and rotate crews across Egypt was
+   (yielding `~15.6k` site workers on 0-slack `agent3-v7`; that figure entered Lehner's `15–25k`
+   Heit el-Ghurab range only through the `support_ratio` change, so it is calibration, not
+   validation), total *national* population required to feed, clothe, and rotate crews across Egypt was
    much larger.
 6. **Khufu reign uncertainty (`~23–27 yr`) & wide empirical error bars (`2.5–6×`):** Stone-working
    rates (`Stocks 2003`: `3–18 cm³/hr` sawing, `5–25 cm³/hr` pounding) and quarry output (`0.20–0.55

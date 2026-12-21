@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "7dcc5ca + uncommitted src/ edits",
+ "source": "0d687e7",
  "rules": [
   {
    "module": "pyramids.engine1.gates",
@@ -849,7 +849,7 @@
    "condition": "timber_fos < 1.5",
    "message": "g4_violations.append( f\"Phase '{phase.name}': derated timber lever/cradle bending FoS={timber_fos:.2f} \" f\"< 1.50 on {max_blk_kg / 1e3:.1f} t blocks\" )",
    "cited_nearby": false,
-   "kind": "budget",
+   "kind": "categorical",
    "file": "src/pyramids/engine1/gates.py",
    "last_changed": {
     "commit": "a1bb08e",
@@ -1003,7 +1003,7 @@
    "condition": "not has_hardened_tech and ma_factor > 8.0",
    "message": "g4_violations.append( f\"Megalith '{meg.id}': timber lever-inching MA={ma_factor:.1f}x exceeds 8.0x \" f\"practical rigid cedar pry-beam leverage limit\" )",
    "cited_nearby": true,
-   "kind": "budget",
+   "kind": "categorical",
    "file": "src/pyramids/engine1/gates.py",
    "last_changed": {
     "commit": "cadedb2",
@@ -1875,11 +1875,11 @@
   {
    "module": "pyramids.engine1.gates",
    "list": "g6_violations",
-   "line": 2374,
+   "line": 2377,
    "col": 8,
-   "end_line": 2377,
+   "end_line": 2380,
    "end_col": 9,
-   "cond_line": 2373,
+   "cond_line": 2376,
    "condition": "total_years > max_years",
    "message": "g6_violations.append( f\"Total stacking + monolith + temp-works + transition duration ({total_years:.1f} yr) \" f\"exceeds plan limit ({max_years:.1f} yr)\" )",
    "cited_nearby": false,
@@ -2678,7 +2678,7 @@
  },
  "version_counterfactual": {
   "v1": {
-   "n_categorical_rules": 24,
+   "n_categorical_rules": 25,
    "rescued_with_budgets": [
     "plans/baselines/06-rosell-roig-edge-ramp.yaml"
    ],
@@ -2796,7 +2796,7 @@
    ]
   },
   "v3.3": {
-   "n_categorical_rules": 5,
+   "n_categorical_rules": 6,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
@@ -2805,5 +2805,669 @@
     "plans/baselines/05b-scheuring-steelman-4track.yaml"
    ]
   }
- }
+ },
+ "enabler_ledger": [
+  {
+   "field": "ballast_mode",
+   "option": "carried_ballast",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "ballast_mode",
+   "option": "gravity_water",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {}
+  },
+  {
+   "field": "ballast_mode",
+   "option": "living_climbers",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "ballast_mode",
+   "option": "none",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "contact_type",
+   "option": "flat_sledge",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "contact_type",
+   "option": "iron_wheels",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS"
+   }
+  },
+  {
+   "field": "contact_type",
+   "option": "wood_rollers",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "drive_mode",
+   "option": "capstan_winch",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "drive_mode",
+   "option": "counterweight_funicular",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "drive_mode",
+   "option": "direct_haul",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "drive_mode",
+   "option": "gantry_crane",
+   "version": "v2.1",
+   "commit": "2e19ef4",
+   "plans": {
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS"
+   }
+  },
+  {
+   "field": "drive_mode",
+   "option": "lever_inching",
+   "version": "v3.3",
+   "commit": "cadedb2",
+   "plans": {
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "counterweight",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS",
+    "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "PASS",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "flank_track",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "hatnub_ramp",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "integrated_edge_ramp",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "PASS",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "internal_ramp",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "lever_tier",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/02-hybrid-external-ramp.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "novel_edge",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "rolling_cradle",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "spiral_ramp",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/baselines/02-hybrid-external-ramp.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "straight_ramp",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/02-hybrid-external-ramp.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS",
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "water_lock",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/08-water-lock-elevator.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "edge_type",
+   "option": "zigzag_ramp",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "energy_reset_mode",
+   "option": "external_fuel_paid",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS"
+   }
+  },
+  {
+   "field": "energy_reset_mode",
+   "option": "green_sahara_gravity_catchment",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {}
+  },
+  {
+   "field": "energy_reset_mode",
+   "option": "human_reset_paid",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "energy_reset_mode",
+   "option": "rubble_gravity_recycled",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "energy_reset_mode",
+   "option": "water_pumped_paid",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {}
+  },
+  {
+   "field": "haul_unit",
+   "option": "buoyancy",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/08-water-lock-elevator.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "haul_unit",
+   "option": "counterweight",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "haul_unit",
+   "option": "elephant_team",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "haul_unit",
+   "option": "human_gang",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "haul_unit",
+   "option": "oxen_team",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "lubricant",
+   "option": "dry_sand",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {}
+  },
+  {
+   "field": "lubricant",
+   "option": "rolling_wood",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "lubricant",
+   "option": "wetted_sand",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {}
+  },
+  {
+   "field": "lubricant",
+   "option": "wetted_tafla_sleepers",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/02-hybrid-external-ramp.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS",
+    "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "PASS",
+    "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "rope_redirection",
+   "option": "fixed_wood_bollard",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "rope_redirection",
+   "option": "none",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "rope_redirection",
+   "option": "rotating_sheave",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "PASS",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "runaway_arrest",
+   "option": "bollard_chock_stations",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/02-hybrid-external-ramp.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS",
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "PASS",
+    "plans/baselines/08-water-lock-elevator.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "runaway_arrest",
+   "option": "none",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {}
+  },
+  {
+   "field": "runaway_arrest",
+   "option": "ratchet_timber_posts",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/02-hybrid-external-ramp.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml": "PASS",
+    "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "PASS",
+    "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
+    "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PASS",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED"
+   }
+  },
+  {
+   "field": "stone_form",
+   "option": "full_cast_limestone",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {}
+  },
+  {
+   "field": "stone_form",
+   "option": "partial_cast_core",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PASS"
+   }
+  },
+  {
+   "field": "stone_form",
+   "option": "solid_quarried",
+   "version": "v1",
+   "commit": "2ae1fe4",
+   "plans": {
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PASS",
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": "PASS",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": "PHYSICALLY_BLOCKED",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PASS"
+   }
+  }
+ ]
 }

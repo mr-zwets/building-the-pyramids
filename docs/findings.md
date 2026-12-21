@@ -651,3 +651,36 @@ made symmetric and a rule 6 (symmetric auditing) added.
   reports predate a v3.3 engine change; Finding 3 needs refreshing.
 - **Reproduce:** `uv run pytest -q`; `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
 
+## 2026-12-21 — Cross-Review of v4.0 Commits B (`7dcc5ca`) and C (`268936b`) + Phase 0 (`c66be5e`)
+
+Reviewer: Claude (different model from the author), after the fact; B and C were committed three
+minutes apart without prior review.
+
+- **B, verdict split:** `PHYSICALLY_BLOCKED` = any HARD_FAIL in G1–G5, a Micro-DES deadlock or a
+  non-schedule G8 failure; `BUDGET_EXCEEDED` = failures only in G6/G7 (or G8 schedule). Consistent
+  with the rule audit: no categorical rule sits in G6/G7. The rule audit's own keyword-based kinds
+  mislabelled two G4 rules and now use the same gate split.
+- **B, pass rate:** `compute_engine_constant_pass_rate` perturbs every engine field by `±25%`.
+  Estimates move `51–59%` across seeds for Strict W1a at 300 draws (audit: `61%` at 400), so
+  pass rates should be quoted with about `±5` points. Both implementations now clip to the declared
+  `[low, high]`.
+- **C, derived headway:** `headway = (sledge + rope train + safety buffer) / v_haul + turn dwell`,
+  `v_haul = P_w / (F_pull + m_body·g·sin θ)`. Physically reasonable. Notes: (1) turn dwell is added
+  to, rather than maxed with, the travel term — conservative; (2) S1 passes narrowly: IER `4° → 10°`
+  gives `17.75 → 21.13 yr` (`1.19×` vs `1.15×` threshold); (3) at `7°` `06b` gives `19.38 yr`,
+  inside Rosell Roig's published `13.8–20.6 yr`, but the 4 new parameters were chosen by an agent
+  that had seen that range, so this is not validation; (4) C introduced 4 new unlisted literals,
+  two of which flip a verdict at `±25%` (body mass `70 kg`, rank pitch `1.1 m`) — moved to
+  `engine-constants.yaml` in Phase 0 with byte-identical fingerprints; (5) audit reports in C were
+  stamped "`7dcc5ca` + uncommitted", i.e. not reproducible from a commit — regenerated on `c66be5e`.
+- **C, tests:** two plans changed verdict and their tests were updated transparently
+  (`02-hybrid` `26.8 → 27.5 yr`, BUDGET_EXCEEDED; blind funicular headcount `26.9k > 25k`,
+  BUDGET_EXCEEDED). One assertion was loosened to `in ("PASS", "BUDGET_EXCEEDED")`.
+- **Phase 0 docs:** removed the remaining overclaims in key-insights (Lehner "matching", "both
+  camps are right", "matching real mudbrick ramps", "remains completely valid!"), noted the
+  31 → 27 + 8 constant deviation in the pre-registration, added methodology rules 7 (cross-model
+  review before merge) and 8 (enablers logged next to bans), and added an enabling-options ledger
+  to the rule-ablation report.
+- **Reproduce:** `uv run python scripts/constant_sensitivity_audit.py --joint 400`;
+  `uv run python scripts/rule_ablation_audit.py`.
+

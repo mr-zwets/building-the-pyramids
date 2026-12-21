@@ -290,6 +290,24 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7b. Status after v4.0 Commits A–C and Phase 0 (`c66be5e`)
+
+- `evidence/engine-constants.yaml` now holds **35** uncited fields: 27 from Commit A, 4 derived-headway
+  parameters from Commit C (`ramp_safety_buffer_m`, `ramp_turn_90_dwell_s`, `ramp_turn_180_dwell_s`,
+  `internal_tunnel_dwell_s`) and 4 literals Commit C introduced, moved in Phase 0
+  (`hauler_rank_pitch_m`, `hauler_body_mass_kg`, `sledge_length_m`, `max_haul_speed_m_s`). No ramp
+  headway is hardcoded any more.
+- Joint `±25%` pass rates (400 draws, `reports/constant-sensitivity-audit-joint.md`): W3 high-tech
+  `67%`, Strict W1a `61%`, subterranean `58%`, zero-sheave `55%`, Houdin 2-shift `31%`, 1-bench
+  speedrun `27%`, Rosell Roig IER `15%`; `02-hybrid-external-ramp` is now `BUDGET_EXCEEDED` at
+  baseline. These estimates carry roughly `±3–5` points of sampling noise (seed and draw count);
+  `compute_engine_constant_pass_rate` (CLI, Phase 4/5) and the audit use the same clipped sampling.
+- Rule-ablation results are unchanged (same 95 rules; 9 v3.2 rules still carry 16 of 23
+  categorical blocker pairs on `NOVEL_COMPATIBLE` plans). The audit now also lists an
+  enabling-options ledger: the only option added in v3.3, `drive_mode: lever_inching`, is used by
+  one plan (`wildcard-khafre-400t-lever-inching-v1`), which passes, and its thresholds
+  (`MA ≤ 8`, apron grade `≤ 4%`, `~35 m/day`) are still literals in `gates.py`.
+
 ## 8. Limits of This Audit
 
 - One-at-a-time and independent-uniform joint sampling; no correlation structure between constants.

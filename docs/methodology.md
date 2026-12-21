@@ -193,3 +193,11 @@ cold-read domain engineering scrutiny**.
    needs a citation or a stated physical derivation before it may fail a plan. Re-run
    `scripts/constant_sensitivity_audit.py` and `scripts/rule_ablation_audit.py` after every engine
    change.
+7. **Cross-model review before merge, and pace.** No engine commit lands until a different model
+   (or a human), in a fresh session, has reviewed its diff together with the re-run
+   `constant_sensitivity_audit.py` and `rule_ablation_audit.py` reports. Chained engine commits
+   minutes apart cannot be reviewed; batch them instead.
+8. **Log enablers next to bans.** Every new plan option or mechanism (e.g. `lever_inching`, v3.3)
+   appears in the enabling-options ledger of `reports/rule-ablation-audit.md` with the verdicts of
+   the plans that use it, so a version that adds bans for some readings and options for others is
+   visible on both sides. New options carry their own thresholds into `evidence/engine-constants.yaml`.

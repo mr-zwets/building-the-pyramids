@@ -6,6 +6,16 @@ headways).
 
 ---
 
+> **Deviation note (Claude, after Commits A–C):** Commit A moved 26 of the 31 audited groups
+> (27 constants) into a *separate* file, `evidence/engine-constants.yaml`, not `primitives.yaml`,
+> so that cited primitives and uncited engine judgement stay distinguishable. The remaining 5 groups
+> (ramp headways) were replaced in Commit C by a derived formula whose 4 parameters, plus 4 literals
+> it introduced, were moved to the same file in Phase 0 (`c66be5e`), giving 35 fields. Commit C's
+> headway parameters were chosen by an agent that had seen Rosell Roig's published `13.8–20.6 yr`;
+> `06b` at `7°` now gives `19.4 yr`, so RR-2/S1-type duration agreement remains *seen*, not blind.
+> Commits B and C landed three minutes apart without cross-model review; they were reviewed
+> afterwards (`docs/findings.md`).
+
 ## 1. Strict `v4.0` Change & Freeze Protocol
 
 Every `v4.0` engine change follows strict one-change-per-commit discipline:
