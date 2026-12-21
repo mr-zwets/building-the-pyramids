@@ -114,7 +114,7 @@ uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled -
   including 2024–2026 primary-source updates).
 - **Simulation Phases 0–6 + Simulator v2.7 (`3/3 STEADY_STATE_CERTIFIED` + Targeted Wildcard Waves 1 & 2 + Two-Sided Feedback Hardening):** Complete and verified
   (`ruff`, strict `mypy` across 23 source files, `pytest` 31/31 passing in `~4.0 s`):
-  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.7 findings — 5 surviving arid Bronze-Age families incl. Herodotus & AI-discovered Family #4, Khafre `400 t` Bronze-Age capstan solver, `4,428`-worker desert minimalist, fringe rescues, 7 experiments & 7 caveats)
+  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.7 findings — **5 surviving arid Bronze-Age Khufu families** [3 classic + AI Family #4 + Herodotus Family #5], separated from **extreme builds** [`4,428`-worker minimalist, `13.1 yr` 1-bench speedrun] and **boundary probes / fringe rescues** [Khafre `400 t` capstans, water-lock, cast geopolymer, arid oxen])
   - [docs/methodology.md](docs/methodology.md) (the 5-stage Adversarial Co-Evolution Loop & Two-Sided Agent Feedback Protocol)
   - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
   - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)

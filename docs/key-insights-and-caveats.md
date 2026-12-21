@@ -219,29 +219,21 @@ pinches** hidden in earlier approximations:
   - **W3 mechanized gantry (`11`):** **Physically `PASS`es** (`10.2 yr`, `98%` on-time, `TENSIONED`
     on T1/T2 archaeology — zero alloy wear residues or mechanical foundations at Giza).
 
-### Finding 8 — Viable Architecture Census (Exp 6): 3 Classic Families + 2 Wildcard Breakthroughs + Extreme Boundary Rescues
-Across **19 distinct Khufu variants / families** tested under Simulator v2.7
-(`exp6_viable_family_census`), **7 fail Bronze-Age physics** (full straight ramp, pure flank
-counterweight, naive water lock, pure levers, arid oxen ramps, arid cast geopolymer, Hatnub-only CW),
-**4 pass ONLY outside arid `2560 BCE` Bronze-Age Egypt** (Green Sahara elephants, W3 iron/alloy
-gantry, plus our Wave-2 **Fringe Rescues**: lined `<= 6.0 m`-head lower-band `z <= 51 m` hydraulic
-hybrid & wet-climate `old_kingdom_attested` cast geopolymer), and **5 distinct arid `2560 BCE`
-Bronze-Age families survive all 7 gates**:
+### Finding 8 — The 5 Legit Arid `2560 BCE` Bronze-Age Khufu Families (3 Classic + 2 Wildcard/AI Breakthroughs)
+Across **19 distinct Khufu variants / families** evaluated under Simulator v2.7
+(`exp6_viable_family_census`), physics narrows the space of **arid `2560 BCE` Bronze-Age Khufu**
+construction down to **exactly 5 surviving architectural families** — 3 literature-standard
+families plus 2 genuinely new / resurrected wildcard families. Extreme optimizations of these
+families (Wildcards #6 & #7) and out-of-epoch/cross-site probes (Wildcards #3, #4, #5) are kept
+strictly separate in **Finding 10** below so they never dilute the core Khufu taxonomy.
 
-| Surviving Khufu Family (`Simulator v2.6`) | Lineage | Best Exemplar | Base / P90 (On-Time) | Exp 5 (`200` Draws) | Historical Tie-Breaker (Positive Traces vs. Missing Traces) |
+| Surviving Arid `2560 BCE` Khufu Family (`Simulator v2.7`) | Lineage | Best Exemplar | Base / P90 (On-Time) | Exp 5 (`200` Draws) | Historical Tie-Breaker (Positive Traces vs. Missing Traces) |
 |---|---|---|---|---:|---|
 | **1. Lower Straight Ramp + 4-Face Tapering Spiral (or Open-Corner Zigzags) + Stepped Hatnub Monolith Ramp + Apex Levers** | Classic / Standard (`ATTESTED`, 0-slack `W1a`) | `agent3-strict-w1a-v7` / `wildcard-zero-sheave-open-corners-v1` | `21.1 / 26.1 yr` (`94%`) / `21.9 / 27.2 yr` (`89%`, 4 open corners) | `94%` / `93%` | Uses 100% attested Old Kingdom tools & zero rotating sheaves; Wildcard #2 proved `corners_kept_exposed: 4` works at 0-slack `W1a`, AND proved a hard **`412k m³` physical minimum floor** for any `20%` zero-sheave plan (Rankine walls alone = `293k m³`). |
 | **2. Lower Straight Ramp (`43 m`) + Internal Spiral Tunnel + Grand Gallery Counterweight** | Classic / Standard (`Houdin 2007`) | `04b-houdin-steelman-2shift` | `17.4 / 27.5 yr` (`83%`) | `61%` (`81.5%` eq.) | Explains Grand Gallery sockets & keeps all 4 corners open; tensioned by absence of *ScanPyramids* spiral tunnel, unattested 4th-Dynasty sheaves, & zero wall rope-grooves. |
-| **3. 4-Channel Recessed Edge-Integrated Ramp (IER) + Grand Gallery Counterweight** | Classic / Standard (`Rosell Roig 2025/26`) | `06b-rosell-roig-steelman` | `21.1 / 28.8 yr` (`71%`) | `38.5%` (`49.5%` eq.) | Near-zero ramp spoil (`0.01M m³`) & open corners; tensioned by missing 4-channel core seams, tight Course-1 `6.34 t` traction (`96/200` G5 fails), & Grand Gallery sheaves. |
+| **3. 4-Channel Recessed Edge-Integrated Ramp (IER) + Grand Gallery Counterweight** | Classic / Standard (`Rosell Roig 2025/26`) | `06b-rosell-roig-steelman` | `21.1 / 28.8 yr` (`71%`) | `44%` (`55.5%` eq.) | Near-zero ramp spoil (`0.01M m³`) & open corners; tensioned by missing 4-channel core seams, tight Course-1 `6.34 t` traction, & Grand Gallery sheaves. *(See Finding 10A for extreme speedrun & minimalist builds of Family #3.)* |
 | **4. Lower Dressed-Stone Ramp (`43–54 m`) + Perched Living-Ballast Funiculars + `54.1 m → 8.25°` Grand Gallery / Spine** | **Novel AI-Discovered Synthesis** (`NOVEL_COMPATIBLE`) | `agent1-v6` / `agent2-v7` | `16.8 / 22.6 yr` (`98%`) / `24.5 / 26.9 yr` (`89%`) | **`100%` (`200/200`)** | **Most physically robust family** — independently invented by Blind Mode A & Wildcard W6 (perching tracks atop the South ramp halves timber `<= 33k m³`; `54.1 m` handover + `8.25°` slipway is the only geometry achieving `200/200` inside Petrie's `2.09 m` Grand Gallery). Uses unattested wooden sheaves/funiculars; predicts mid-face anchor sockets under stripped casing. |
 | **5. Herodotus / Isler Step-Levers + Parry Rolling Cradles + Zero-Sheave Granite Hatnub Ramp** | **Resurrected Classic Wildcard** (`W1b`, 1 shift, 0 sheaves, 4 open corners) | `wildcard-herodotus-isler-steelman-v1` | **`20.1 / 26.8 yr` (`92%`)** | **`96%` (`192/200`)** | **ZERO bulk ramps (`0.42M m³` fill is ONLY for the 60 t granite beams!), lowest energy (`7.31 TJ`), 0 rotating sheaves, 4 open corners, 1 shift (`15.7k` workers, `30.6k m³` timber)!** Resurrects Herodotus (~450 BCE) once paired with a dedicated granite lift; requires unattested large-scale wooden rolling cradles on Courses `51–162`. |
-
-- **Why Arid `2560 BCE` Oxen Lose to Humans on Pyramid Ramps (Wildcard #3 `wildcard-arid-oxen-v1`):**
-  Arid Giza's `15 kt/yr` 365-day forage ceiling does **not** kill oxen (it can feed `~2,400–2,900`
-  oxen; `400` oxen use only `3.58 kt/yr` = `24%`). What kills oxen on Khufu's ramps is **multi-yoke
-  harnessing (`28 > 24` linked oxen on `12%` Course-1 blocks; `302 > 32` linked oxen on `17%` `60 t`
-  granite beams) + cloven-hoof slip on steep wet clay** — quantitatively matching Old Kingdom tomb
-  reliefs showing oxen hauling sledges on **flat overland causeways**, never steep pyramid ramps!
 
 ### Finding 9 — Which Disputed Assumptions Actually Matter? (Exp 7 Global Sensitivity Matrix)
 Perturbing every disputed assumption one-at-a-time across our top 3 surviving Khufu architectures
@@ -259,17 +251,24 @@ into **Make-or-Break Levers**, **Strategy Gatekeepers**, and **Surprisingly Flat
 | **`nile_access = year_round_canal` / `green_sahara_catchment`** | PASS | `21.1 yr` | `23.2` / `22.9 yr` | 96% | **Surprisingly small (`-0.2 to -0.5 yr`)** because **>95% of Khufu's stone is quarried locally on the Giza plateau**, never touching a Nile barge! |
 | **`peak_workforce = 12,000` vs. `50,000`** | PASS / PASS | `21.1` / `21.1 yr` | `23.4` / `23.4 yr` | 94% / 94% | **Completely flat (`0.0 yr` gain)** above the `~10.2k` minimum — ramps saturate on headway, not warm bodies |
 
-### Finding 10 — Wave-2 Targeted Wildcard Boundaries: Fringe Rescues, `20 yr × 1 Bench` Speedrun & The `4,428`-Worker Desert Minimalist
-Unleashing **Wave-2 Targeted Wildcards #4–#7** (`plans/wildcards/`) mapped four crisp physical
-phase boundaries that neither mainstream baselines nor unconstrained Pharaoh runs had touched:
+### Finding 10 — Separate Wildcard Catalog: (A) Physical Extremes of Existing Families & (B) Boundary Probes / Fringe Rescues
+Rather than inflating the core 5-family Khufu count, we separate the remaining Targeted Wildcards
+(`plans/wildcards/`) cleanly into **extreme corners of existing families** vs. **cross-site and
+relaxed-world boundary probes**:
 
-| Wave-2 Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.7 Verdict & Key Numbers | Physical Boundary Discovered |
+#### 10A. Physical Extremes of Existing Arid `2560 BCE` Family #3 (Speedrun & Minimalist Bounds)
+| Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.7 Verdict & Key Numbers | Physical Boundary Discovered |
 |---|---|---|---|
-| **#4: Khafre `400 t` Bronze-Age Solver** (`wildcard-khafre-400t-bronze-age-v1.yaml`) | Can `2520 BCE` wood/rope move `400 t` Khafre monoliths without iron? | **`PASS`** (`1.77 yr`, **`100%` OT**, **`9/9` T3**, `0` DES, `4,926` HC) | Direct human pull hits a `~200–250 t` wall (`0/56` at `400 t`), but **bedrock-socketed wooden capstans (`MA = 2.5×`)** close `400 t` cleanly (matching Fontana's 1586 `327 t` obelisk move). |
-| **#5A: Water-Lock Rescue** (`wildcard-water-lock-rescue-v1.yaml`) | Minimal relaxations to rescue hydraulic lifts? | **`PASS`** (`19.47 yr`, **`98%` OT**, `0` DES, `13.0k` HC, `12.0k m³` timber) | `12–15 m` locks STILL burst `4 m` walls (`FoS = 0.74–0.92`); true hydrostatic ceiling is **`<= 6.13 m` head** (pess) AND Giza has no catchment above `z = 60 m` -> only a **Green-Sahara lower-band (`z <= 51 m`, 9 lined locks) + dry IER/Hatnub hybrid** closes physics (`TENSIONED`). |
-| **#5B: Cast Geopolymer Rescue** (`wildcard-geopolymer-rescue-v1.yaml`) | Can cast geopolymer pass arid `2560 BCE`? Minimal wet rescue? | **Arid: IMPOSSIBLE** (`183.7 kt > 140 kt` kiln floor); **Wet: `PASS`** (`18.96 yr`, **`93%` OT**) | At `65%` cast core (`900 °C` CaO), kiln fuel alone breaks arid `140 kt` before feeding 1 worker; switching to `green_sahara_wet` (`350 kt`) rescues it with strictly **`old_kingdom_attested`** tools (`237.5 kt` fuel, `10.7k m³` timber, ZERO `novel_stone_manipulation`). |
-| **#6: `20 yr × 1 Bench` Speedrun** (`wildcard-20yr-1bench-speedrun-v1.yaml`) | Can arid `2560 BCE` beat `<= 20 yr` on Dubray's `1` quarry bench? | **`1` shift: WALL** (`35%` max OT); **`2` shifts: `PASS`** (`13.08 yr`, **`100%` OT**, `P90 17.2 y`) | **`1 shift × 1 bench × <= 20 yr` IS a hard stochastic wall**, but **`2` staggered shifts** + tapering 4-face IER (`0 m³` bulk walls) + recessed `25%` South core spine shatters `20 yr` (`13.08 yr` base, `7/9` exact T3 ceiling; `87%` OT even at `300 d × 8.5 h`!). |
-| **#7: Ultra-Lean Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | Minimum possible workforce, firewood & timber for arid Khufu? | **`PASS`** (`20.89 yr`, **`95%` OT**, `0` DES, **`4,428` HC**, **`49.5 kt` fuel**, **`9,910 m³` timber**) | **Minimum physically viable Old Kingdom state is `~4,400–4,500` total people** (vs. Herodotus's `100,000` legend and Lehner's `15–25k` town): 1-bench 1-shift quarry + `22.9 m` mudbrick ramp + wooden-roller 4-channel IER + `550` water-portage donkeys + right-sized `2×45/52 mm` ropes (`-75%` rope wear)! |
+| **#6: `20 yr × 1 Bench` Speedrun** (`wildcard-20yr-1bench-speedrun-v1.yaml`) | Can arid `2560 BCE` beat `<= 20 yr` on Dubray's `1` quarry bench? | **`1` shift: WALL** (`35%` max OT); **`2` shifts: `PASS`** (`13.08 yr`, **`100%` OT**, `P90 17.2 y`) | **`1 shift × 1 bench × <= 20 yr` IS a hard stochastic wall**, but **`2` staggered shifts** on Family #3's tapering 4-face IER (`0 m³` bulk walls) + recessed `25%` South core spine shatters `20 yr` (`13.08 yr` base, `7/9` exact T3 ceiling; `87%` OT even at `300 d × 8.5 h`!). |
+| **#7: Ultra-Lean Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | Minimum possible workforce, firewood & timber for arid Khufu? | **`PASS`** (`20.89 yr`, **`95%` OT**, `0` DES, **`4,428` HC**, **`49.5 kt` fuel**, **`9,910 m³` timber**) | **Minimum physically viable Old Kingdom state is `~4,400–4,500` total people** (vs. Herodotus's `100,000` legend and Lehner's `15–25k` town): 1-bench 1-shift quarry + `22.9 m` mudbrick ramp + wooden-roller Family #3 IER + `550` water-portage donkeys + right-sized `2×45/52 mm` ropes (`-75%` rope wear)! |
+
+#### 10B. Boundary Probes & Fringe Rescues (Cross-Site or Out-of-Epoch — Explicitly NOT Arid `2560 BCE` Khufu Families)
+| Wildcard (`plans/wildcards/`) | Exact Question Probed | Simulator v2.7 Verdict & Key Numbers | Physical Boundary Discovered |
+|---|---|---|---|
+| **#4: Khafre `400 t` Bronze-Age Solver** (`wildcard-khafre-400t-bronze-age-v1.yaml`, Site #11) | Can `2520 BCE` wood/rope move `400 t` Khafre monoliths without iron? | **`PASS`** (`1.77 yr`, **`100%` OT**, **`9/9` T3**, `0` DES, `4,926` HC) | Direct human pull hits a `~200–250 t` wall (`0/56` at `400 t`), but **bedrock-socketed wooden capstans (`MA = 2.5×`)** close `400 t` cleanly (matching Fontana's 1586 `327 t` obelisk move). |
+| **#5A: Water-Lock Rescue** (`wildcard-water-lock-rescue-v1.yaml`, `TENSIONED`) | Minimal relaxations to rescue hydraulic lifts? | **`PASS`** (`19.47 yr`, **`98%` OT**, `0` DES, `13.0k` HC, `12.0k m³` timber) | `12–15 m` locks STILL burst `4 m` walls (`FoS = 0.74–0.92`); true hydrostatic ceiling is **`<= 6.13 m` head** (pess) AND Giza has no catchment above `z = 60 m` -> only a **Green-Sahara lower-band (`z <= 51 m`, 9 lined locks) + dry IER/Hatnub hybrid** closes physics. |
+| **#5B: Cast Geopolymer Rescue** (`wildcard-geopolymer-rescue-v1.yaml`, `TENSIONED`) | Can cast geopolymer pass arid `2560 BCE`? Minimal wet rescue? | **Arid: IMPOSSIBLE** (`183.7 kt > 140 kt` kiln floor); **Wet: `PASS`** (`18.96 yr`, **`93%` OT**) | At `65%` cast core (`900 °C` CaO), kiln fuel alone breaks arid `140 kt` before feeding 1 worker; switching to `green_sahara_wet` (`350 kt`) rescues it with strictly **`old_kingdom_attested`** tools (`237.5 kt` fuel, `10.7k m³` timber, ZERO `novel_stone_manipulation`). |
+| **#3: Arid `2560 BCE` Oxen Diagnostic** (`wildcard-arid-oxen-v1.yaml`, Wave 1) | Do desert oxen fail on arid forage or ramp physics? | **`HARD_FAIL` (`G5`)** (`G7` forage passes at `3.58 / 15.0 kt/yr`) | Arid Giza can feed `~2,400–2,900` oxen; oxen fail Khufu ramps on **multi-yoke harnessing (`28 > 24` & `302 > 32` linked oxen) + steep wet-clay hoof slip**, matching Old Kingdom flat-causeway reliefs. |
 
 ---
 
