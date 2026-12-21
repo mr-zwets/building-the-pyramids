@@ -212,6 +212,12 @@
    ],
    "headcount": 17085.0
   },
+  "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
+   "verdict": "PASS",
+   "years": 18.8,
+   "fails": [],
+   "headcount": 9701.0
+  },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
    "verdict": "HARD_FAIL",
    "years": 48.14,
@@ -258,7 +264,7 @@
  "literals": [
   {
    "module": "pyramids.engine1.gates",
-   "line": 81,
+   "line": 85,
    "col": 59,
    "end_col": 63,
    "value": 0.05,
@@ -2704,6 +2710,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -2774,7 +2788,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 3,
+   "n_flips": 4,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -3323,6 +3337,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -3399,7 +3421,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 3,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -3415,7 +3437,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.45,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
@@ -3428,7 +3459,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -3463,7 +3494,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 738,
+   "line": 751,
    "col": 57,
    "end_col": 60,
    "value": 1.5,
@@ -3492,7 +3523,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 749,
+   "line": 762,
    "col": 79,
    "end_col": 83,
    "value": 0.75,
@@ -3521,7 +3552,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 772,
+   "line": 785,
    "col": 27,
    "end_col": 31,
    "value": 0.12,
@@ -3550,7 +3581,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 795,
+   "line": 808,
    "col": 17,
    "end_col": 20,
    "value": 5.0,
@@ -3579,7 +3610,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 799,
+   "line": 812,
    "col": 28,
    "end_col": 31,
    "value": 4.0,
@@ -3608,7 +3639,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 799,
+   "line": 812,
    "col": 44,
    "end_col": 47,
    "value": 2.0,
@@ -3637,7 +3668,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 799,
+   "line": 812,
    "col": 52,
    "end_col": 53,
    "value": 2,
@@ -3666,7 +3697,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 801,
+   "line": 814,
    "col": 73,
    "end_col": 77,
    "value": 0.15,
@@ -3695,7 +3726,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 815,
+   "line": 828,
    "col": 56,
    "end_col": 60,
    "value": 0.8,
@@ -3743,7 +3774,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 816,
+   "line": 829,
    "col": 52,
    "end_col": 55,
    "value": 1000000.0,
@@ -3772,7 +3803,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 822,
+   "line": 835,
    "col": 36,
    "end_col": 40,
    "value": 12.0,
@@ -3801,7 +3832,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 822,
+   "line": 835,
    "col": 52,
    "end_col": 55,
    "value": 1.5,
@@ -3830,7 +3861,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 824,
+   "line": 837,
    "col": 37,
    "end_col": 41,
    "value": 35.0,
@@ -3859,7 +3890,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 839,
+   "line": 852,
    "col": 41,
    "end_col": 45,
    "value": 0.85,
@@ -3888,7 +3919,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 849,
+   "line": 862,
    "col": 26,
    "end_col": 29,
    "value": 1.2,
@@ -3952,7 +3983,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 856,
+   "line": 869,
    "col": 57,
    "end_col": 61,
    "value": 0.01,
@@ -3981,7 +4012,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 861,
+   "line": 874,
    "col": 26,
    "end_col": 29,
    "value": 1.2,
@@ -4010,7 +4041,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 878,
+   "line": 891,
    "col": 76,
    "end_col": 80,
    "value": 0.01,
@@ -4039,7 +4070,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 880,
+   "line": 893,
    "col": 32,
    "end_col": 35,
    "value": 1.2,
@@ -4068,7 +4099,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 880,
+   "line": 893,
    "col": 54,
    "end_col": 57,
    "value": 1.2,
@@ -4097,7 +4128,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 890,
+   "line": 903,
    "col": 24,
    "end_col": 25,
    "value": 2,
@@ -4126,7 +4157,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 891,
+   "line": 904,
    "col": 52,
    "end_col": 56,
    "value": 0.25,
@@ -4155,7 +4186,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 892,
+   "line": 905,
    "col": 24,
    "end_col": 27,
    "value": 3.0,
@@ -4184,7 +4215,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 892,
+   "line": 905,
    "col": 67,
    "end_col": 70,
    "value": 1000000.0,
@@ -4213,7 +4244,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 894,
+   "line": 907,
    "col": 27,
    "end_col": 30,
    "value": 2.5,
@@ -4242,7 +4273,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 894,
+   "line": 907,
    "col": 57,
    "end_col": 60,
    "value": 1.5,
@@ -4271,7 +4302,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 895,
+   "line": 908,
    "col": 58,
    "end_col": 62,
    "value": 0.01,
@@ -4300,7 +4331,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 900,
+   "line": 913,
    "col": 24,
    "end_col": 27,
    "value": 1.2,
@@ -4329,7 +4360,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 906,
+   "line": 919,
    "col": 29,
    "end_col": 32,
    "value": 1.2,
@@ -4358,7 +4389,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 911,
+   "line": 924,
    "col": 24,
    "end_col": 27,
    "value": 1.4,
@@ -4387,7 +4418,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 934,
+   "line": 947,
    "col": 17,
    "end_col": 20,
    "value": 5.0,
@@ -4416,7 +4447,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 937,
+   "line": 950,
    "col": 61,
    "end_col": 64,
    "value": 1000000.0,
@@ -4445,7 +4476,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 939,
+   "line": 952,
    "col": 66,
    "end_col": 69,
    "value": 1000000.0,
@@ -4474,7 +4505,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 939,
+   "line": 952,
    "col": 72,
    "end_col": 76,
    "value": 0.45,
@@ -4503,7 +4534,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 940,
+   "line": 953,
    "col": 71,
    "end_col": 74,
    "value": 1000000.0,
@@ -4560,7 +4591,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 952,
+   "line": 965,
    "col": 44,
    "end_col": 49,
    "value": 0.055,
@@ -4589,7 +4620,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 953,
+   "line": 966,
    "col": 19,
    "end_col": 24,
    "value": 0.055,
@@ -4618,7 +4649,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 961,
+   "line": 974,
    "col": 16,
    "end_col": 21,
    "value": 300.0,
@@ -4647,7 +4678,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 977,
+   "line": 990,
    "col": 45,
    "end_col": 48,
    "value": 0.5,
@@ -4676,7 +4707,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 985,
+   "line": 998,
    "col": 54,
    "end_col": 58,
    "value": 80.0,
@@ -4705,7 +4736,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 992,
+   "line": 1005,
    "col": 65,
    "end_col": 69,
    "value": 0.08,
@@ -4734,7 +4765,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 992,
+   "line": 1005,
    "col": 72,
    "end_col": 77,
    "value": 300.0,
@@ -4763,7 +4794,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 993,
+   "line": 1006,
    "col": 78,
    "end_col": 81,
    "value": 2.0,
@@ -4792,7 +4823,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 993,
+   "line": 1006,
    "col": 86,
    "end_col": 87,
    "value": 2,
@@ -4975,6 +5006,14 @@
        ]
       },
       {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -5131,13 +5170,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 14,
+   "n_flips": 15,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 994,
+   "line": 1007,
    "col": 58,
    "end_col": 63,
    "value": 800.0,
@@ -5166,7 +5205,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 999,
+   "line": 1012,
    "col": 28,
    "end_col": 31,
    "value": 2.0,
@@ -5195,7 +5234,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1009,
+   "line": 1022,
    "col": 22,
    "end_col": 25,
    "value": 1.5,
@@ -5224,7 +5263,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1012,
+   "line": 1025,
    "col": 51,
    "end_col": 54,
    "value": 1000.0,
@@ -5253,7 +5292,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1012,
+   "line": 1025,
    "col": 91,
    "end_col": 94,
    "value": 1000.0,
@@ -5282,7 +5321,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1018,
+   "line": 1031,
    "col": 24,
    "end_col": 28,
    "value": 0.15,
@@ -5311,7 +5350,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1022,
+   "line": 1035,
    "col": 96,
    "end_col": 99,
    "value": 2.0,
@@ -5340,7 +5379,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1022,
+   "line": 1035,
    "col": 104,
    "end_col": 105,
    "value": 2,
@@ -5368,6 +5407,14 @@
       },
       {
        "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
        "fails": [
@@ -5471,13 +5518,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 4,
+   "n_flips": 5,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1034,
+   "line": 1047,
    "col": 62,
    "end_col": 67,
    "value": 500.0,
@@ -5506,7 +5553,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1035,
+   "line": 1048,
    "col": 56,
    "end_col": 59,
    "value": 3.0,
@@ -5535,7 +5582,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1036,
+   "line": 1049,
    "col": 27,
    "end_col": 28,
    "value": 3,
@@ -5592,7 +5639,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1036,
+   "line": 1049,
    "col": 44,
    "end_col": 48,
    "value": 0.45,
@@ -5621,7 +5668,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1037,
+   "line": 1050,
    "col": 30,
    "end_col": 34,
    "value": 0.5,
@@ -5650,7 +5697,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1037,
+   "line": 1050,
    "col": 46,
    "end_col": 50,
    "value": 0.7,
@@ -5690,7 +5737,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1039,
+   "line": 1052,
    "col": 24,
    "end_col": 27,
    "value": 2.0,
@@ -5730,7 +5777,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1040,
+   "line": 1053,
    "col": 44,
    "end_col": 49,
    "value": 1500000000.0,
@@ -5770,7 +5817,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1040,
+   "line": 1053,
    "col": 64,
    "end_col": 68,
    "value": 0.08,
@@ -5810,7 +5857,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1040,
+   "line": 1053,
    "col": 78,
    "end_col": 82,
    "value": 0.35,
@@ -5839,7 +5886,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1040,
+   "line": 1053,
    "col": 84,
    "end_col": 85,
    "value": 2,
@@ -5879,7 +5926,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1041,
+   "line": 1054,
    "col": 45,
    "end_col": 49,
    "value": 1.35,
@@ -5908,7 +5955,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1047,
+   "line": 1060,
    "col": 28,
    "end_col": 32,
    "value": 1.15,
@@ -5965,7 +6012,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1049,
+   "line": 1062,
    "col": 89,
    "end_col": 92,
    "value": 1000000.0,
@@ -5994,7 +6041,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1050,
+   "line": 1063,
    "col": 36,
    "end_col": 39,
    "value": 1000.0,
@@ -6023,7 +6070,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1050,
+   "line": 1063,
    "col": 96,
    "end_col": 99,
    "value": 1000000.0,
@@ -6052,7 +6099,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1054,
+   "line": 1067,
    "col": 61,
    "end_col": 65,
    "value": 0.11,
@@ -6081,7 +6128,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1055,
+   "line": 1068,
    "col": 41,
    "end_col": 45,
    "value": 0.11,
@@ -6110,7 +6157,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1057,
+   "line": 1070,
    "col": 102,
    "end_col": 105,
    "value": 1000.0,
@@ -6139,7 +6186,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1069,
+   "line": 1082,
    "col": 25,
    "end_col": 28,
    "value": 2.5,
@@ -6168,7 +6215,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1070,
+   "line": 1083,
    "col": 45,
    "end_col": 48,
    "value": 2.5,
@@ -6197,7 +6244,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1082,
+   "line": 1095,
    "col": 24,
    "end_col": 28,
    "value": 0.25,
@@ -6226,7 +6273,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1085,
+   "line": 1098,
    "col": 23,
    "end_col": 26,
    "value": 2.0,
@@ -6255,7 +6302,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1085,
+   "line": 1098,
    "col": 42,
    "end_col": 45,
    "value": 3.0,
@@ -6299,7 +6346,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1088,
+   "line": 1101,
    "col": 27,
    "end_col": 29,
    "value": 16,
@@ -6328,7 +6375,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1088,
+   "line": 1101,
    "col": 47,
    "end_col": 49,
    "value": 16,
@@ -6357,7 +6404,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1088,
+   "line": 1101,
    "col": 79,
    "end_col": 82,
    "value": 1.8,
@@ -6386,7 +6433,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1093,
+   "line": 1106,
    "col": 27,
    "end_col": 29,
    "value": 16,
@@ -6415,7 +6462,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1093,
+   "line": 1106,
    "col": 47,
    "end_col": 49,
    "value": 12,
@@ -6444,7 +6491,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1093,
+   "line": 1106,
    "col": 77,
    "end_col": 80,
    "value": 1.8,
@@ -6473,7 +6520,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1108,
+   "line": 1121,
    "col": 28,
    "end_col": 31,
    "value": 1.5,
@@ -6502,7 +6549,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1110,
+   "line": 1123,
    "col": 96,
    "end_col": 99,
    "value": 1000.0,
@@ -6531,7 +6578,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1112,
+   "line": 1125,
    "col": 50,
    "end_col": 53,
    "value": 1000.0,
@@ -6560,7 +6607,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1118,
+   "line": 1131,
    "col": 20,
    "end_col": 23,
    "value": 1.6,
@@ -6589,7 +6636,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1118,
+   "line": 1131,
    "col": 49,
    "end_col": 53,
    "value": 0.14,
@@ -6618,7 +6665,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1120,
+   "line": 1133,
    "col": 25,
    "end_col": 28,
    "value": 2.2,
@@ -6647,7 +6694,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1120,
+   "line": 1133,
    "col": 54,
    "end_col": 58,
    "value": 0.18,
@@ -6676,7 +6723,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1122,
+   "line": 1135,
    "col": 56,
    "end_col": 59,
    "value": 2.0,
@@ -6705,7 +6752,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1123,
+   "line": 1136,
    "col": 50,
    "end_col": 54,
    "value": 0.85,
@@ -6734,7 +6781,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1125,
+   "line": 1138,
    "col": 80,
    "end_col": 84,
    "value": 0.01,
@@ -6763,7 +6810,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1127,
+   "line": 1140,
    "col": 90,
    "end_col": 93,
    "value": 1000.0,
@@ -6792,7 +6839,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1137,
+   "line": 1150,
    "col": 25,
    "end_col": 29,
    "value": 0.09,
@@ -6821,7 +6868,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1139,
+   "line": 1152,
    "col": 47,
    "end_col": 51,
    "value": 0.01,
@@ -6850,7 +6897,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1140,
+   "line": 1153,
    "col": 34,
    "end_col": 35,
    "value": 3,
@@ -6892,7 +6939,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1140,
+   "line": 1153,
    "col": 39,
    "end_col": 42,
    "value": 6.0,
@@ -6921,7 +6968,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1141,
+   "line": 1154,
    "col": 24,
    "end_col": 27,
    "value": 2.0,
@@ -6950,7 +6997,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1141,
+   "line": 1154,
    "col": 43,
    "end_col": 46,
    "value": 3.0,
@@ -6979,7 +7026,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1143,
+   "line": 1156,
    "col": 49,
    "end_col": 52,
    "value": 4.5,
@@ -7008,7 +7055,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1144,
+   "line": 1157,
    "col": 57,
    "end_col": 60,
    "value": 2.0,
@@ -7037,7 +7084,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1144,
+   "line": 1157,
    "col": 73,
    "end_col": 76,
    "value": 4.0,
@@ -7066,7 +7113,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1150,
+   "line": 1163,
    "col": 30,
    "end_col": 33,
    "value": 1.5,
@@ -7095,7 +7142,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1158,
+   "line": 1171,
    "col": 29,
    "end_col": 32,
    "value": 2.0,
@@ -7124,7 +7171,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1158,
+   "line": 1171,
    "col": 36,
    "end_col": 40,
    "value": 0.22,
@@ -7153,7 +7200,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1158,
+   "line": 1171,
    "col": 44,
    "end_col": 48,
    "value": 0.22,
@@ -7182,7 +7229,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1158,
+   "line": 1171,
    "col": 50,
    "end_col": 51,
    "value": 2,
@@ -7211,7 +7258,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1158,
+   "line": 1171,
    "col": 55,
    "end_col": 58,
    "value": 6.0,
@@ -7240,7 +7287,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1159,
+   "line": 1172,
    "col": 25,
    "end_col": 28,
    "value": 0.5,
@@ -7269,7 +7316,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1159,
+   "line": 1172,
    "col": 48,
    "end_col": 52,
    "value": 1.25,
@@ -7298,7 +7345,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1159,
+   "line": 1172,
    "col": 56,
    "end_col": 59,
    "value": 0.9,
@@ -7327,7 +7374,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1166,
+   "line": 1179,
    "col": 28,
    "end_col": 31,
    "value": 1.5,
@@ -7356,7 +7403,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1169,
+   "line": 1182,
    "col": 46,
    "end_col": 49,
    "value": 1000.0,
@@ -7385,7 +7432,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1174,
+   "line": 1187,
    "col": 61,
    "end_col": 65,
    "value": 35.0,
@@ -7414,7 +7461,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1176,
+   "line": 1189,
    "col": 41,
    "end_col": 44,
    "value": 4.0,
@@ -7443,7 +7490,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1182,
+   "line": 1195,
    "col": 53,
    "end_col": 56,
    "value": 1.5,
@@ -7472,7 +7519,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1200,
+   "line": 1213,
    "col": 37,
    "end_col": 41,
    "value": 60.0,
@@ -7501,7 +7548,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1209,
+   "line": 1222,
    "col": 19,
    "end_col": 22,
    "value": 5.0,
@@ -7530,7 +7577,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1226,
+   "line": 1239,
    "col": 46,
    "end_col": 51,
    "value": 0.055,
@@ -7559,7 +7606,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1227,
+   "line": 1240,
    "col": 21,
    "end_col": 26,
    "value": 0.055,
@@ -7588,7 +7635,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1229,
+   "line": 1242,
    "col": 22,
    "end_col": 26,
    "value": 0.04,
@@ -7617,7 +7664,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1237,
+   "line": 1250,
    "col": 25,
    "end_col": 29,
    "value": 1.15,
@@ -7646,7 +7693,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1248,
+   "line": 1261,
    "col": 54,
    "end_col": 58,
    "value": 80.0,
@@ -7675,7 +7722,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1255,
+   "line": 1268,
    "col": 37,
    "end_col": 41,
    "value": 0.05,
@@ -7704,7 +7751,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1256,
+   "line": 1269,
    "col": 53,
    "end_col": 57,
    "value": 10.0,
@@ -7733,7 +7780,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1256,
+   "line": 1269,
    "col": 85,
    "end_col": 90,
    "value": 250.0,
@@ -7762,7 +7809,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1258,
+   "line": 1271,
    "col": 71,
    "end_col": 76,
    "value": 150.0,
@@ -7791,7 +7838,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1258,
+   "line": 1271,
    "col": 78,
    "end_col": 83,
    "value": 250.0,
@@ -7820,9 +7867,502 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1260,
-   "col": 49,
-   "end_col": 52,
+   "line": 1278,
+   "col": 41,
+   "end_col": 44,
+   "value": 0.5,
+   "code": "g4_min_fos = min(g4_min_fos, 0.5)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.45,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.55,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1288,
+   "col": 53,
+   "end_col": 56,
+   "value": 8.0,
+   "code": "if not has_hardened_tech and ma_factor > 8.0:",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 7.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 8.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1289,
+   "col": 45,
+   "end_col": 48,
+   "value": 8.0,
+   "code": "g4_min_fos = min(g4_min_fos, 8.0 / ma_factor)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 7.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 8.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1294,
+   "col": 30,
+   "end_col": 31,
+   "value": 4,
+   "code": "n_levers_g4 = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 3,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 5,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1294,
+   "col": 38,
+   "end_col": 41,
+   "value": 2.0,
+   "code": "n_levers_g4 = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 2.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1296,
+   "col": 62,
+   "end_col": 66,
+   "value": 0.12,
+   "code": "pry_a = min(meg_na_params.timber_beam_section_m2, 0.12) if meg_na_params else 0.09",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.108,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.132,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1296,
+   "col": 90,
+   "end_col": 94,
+   "value": 0.09,
+   "code": "pry_a = min(meg_na_params.timber_beam_section_m2, 0.12) if meg_na_params else 0.09",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.081,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.099,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1297,
+   "col": 41,
+   "end_col": 45,
+   "value": 0.02,
+   "code": "b_pry = math.sqrt(max(pry_a, 0.02))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.018000000000000002,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.022000000000000002,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1298,
+   "col": 28,
+   "end_col": 29,
+   "value": 3,
+   "code": "z_pry = (b_pry**3) / 6.0",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 4,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1298,
+   "col": 33,
+   "end_col": 36,
+   "value": 6.0,
+   "code": "z_pry = (b_pry**3) / 6.0",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 5.4,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 6.6000000000000005,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1299,
+   "col": 33,
+   "end_col": 37,
+   "value": 0.5,
+   "code": "m_pry_nm = f_tip_n * 0.50  # 0.50 m short fulcrum arm on 4.5-5.0 m cedar baulk",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.45,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.55,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1301,
+   "col": 89,
+   "end_col": 93,
+   "value": 0.25,
+   "code": "fulc_stress_pa = (f_tip_n * (1.0 + 1.0 / max(ma_factor, 1.0))) / max(b_pry * 0.25, 0.02)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.225,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.275,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1301,
+   "col": 95,
+   "end_col": 99,
+   "value": 0.02,
+   "code": "fulc_stress_pa = (f_tip_n * (1.0 + 1.0 / max(ma_factor, 1.0))) / max(b_pry * 0.25, 0.02)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.018000000000000002,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.022000000000000002,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1308,
+   "col": 30,
+   "end_col": 33,
+   "value": 1.5,
+   "code": "if pry_bend_fos < 1.5:",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1.35,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 1.6500000000000001,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1310,
+   "col": 55,
+   "end_col": 58,
+   "value": 1000.0,
+   "code": "f\"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) lever-inching pry-beam bending \"",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 900.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 1100.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1311,
+   "col": 64,
+   "end_col": 67,
+   "value": 1000.0,
+   "code": "f\"FoS={pry_bend_fos:.2f} < 1.50 ({f_tip_n / 1e3:.1f} kN/lever across {n_levers_g4} levers)\"",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 900.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 1100.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1313,
+   "col": 31,
+   "end_col": 34,
+   "value": 1.2,
+   "code": "if fulc_bear_fos < 1.2:",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1.08,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 1.32,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1322,
+   "col": 53,
+   "end_col": 56,
    "value": 2.5,
    "code": "if not has_hardened_tech and ma_factor > 2.5:",
    "cited_nearby": false,
@@ -7849,9 +8389,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1261,
-   "col": 41,
-   "end_col": 44,
+   "line": 1323,
+   "col": 45,
+   "end_col": 48,
    "value": 2.5,
    "code": "g4_min_fos = min(g4_min_fos, 2.5 / ma_factor)",
    "cited_nearby": false,
@@ -7878,9 +8418,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1266,
-   "col": 58,
-   "end_col": 62,
+   "line": 1328,
+   "col": 62,
+   "end_col": 66,
    "value": 0.11,
    "code": "if not has_hardened_tech and mp.rope_diameter_m > 0.11:",
    "cited_nearby": false,
@@ -7899,6 +8439,14 @@
       },
       {
        "plan": "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
        "fails": [
@@ -7933,15 +8481,15 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 3,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1267,
-   "col": 41,
-   "end_col": 45,
+   "line": 1329,
+   "col": 45,
+   "end_col": 49,
    "value": 0.11,
    "code": "g4_min_fos = min(g4_min_fos, 0.11 / mp.rope_diameter_m)",
    "cited_nearby": false,
@@ -7968,9 +8516,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1269,
-   "col": 98,
-   "end_col": 101,
+   "line": 1331,
+   "col": 102,
+   "end_col": 105,
    "value": 1000.0,
    "code": "f\"Megalith '{meg.id}': Bronze-Age plant-fiber rope diameter {mp.rope_diameter_m * 1e3:.0f} mm \"",
    "cited_nearby": false,
@@ -7997,9 +8545,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1272,
-   "col": 49,
-   "end_col": 54,
+   "line": 1334,
+   "col": 53,
+   "end_col": 58,
    "value": 0.055,
    "code": "meg_d_mass_scale = (mp.rope_diameter_m / 0.055) ** 2",
    "cited_nearby": false,
@@ -8026,9 +8574,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1272,
-   "col": 59,
-   "end_col": 60,
+   "line": 1334,
+   "col": 63,
+   "end_col": 64,
    "value": 2,
    "code": "meg_d_mass_scale = (mp.rope_diameter_m / 0.055) ** 2",
    "cited_nearby": false,
@@ -8055,9 +8603,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1275,
-   "col": 12,
-   "end_col": 18,
+   "line": 1337,
+   "col": 16,
+   "end_col": 22,
    "value": 1000.0,
    "code": ") / 1000.0",
    "cited_nearby": false,
@@ -8084,9 +8632,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1277,
-   "col": 73,
-   "end_col": 76,
+   "line": 1339,
+   "col": 77,
+   "end_col": 80,
    "value": 2.0,
    "code": "meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)",
    "cited_nearby": false,
@@ -8113,9 +8661,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1277,
-   "col": 81,
-   "end_col": 82,
+   "line": 1339,
+   "col": 85,
+   "end_col": 86,
    "value": 2,
    "code": "meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)",
    "cited_nearby": false,
@@ -8142,6 +8690,14 @@
       },
       {
        "plan": "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
        "fails": [
@@ -8284,6 +8840,14 @@
        ]
       },
       {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -8440,15 +9004,15 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 14,
+   "n_flips": 16,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1278,
-   "col": 54,
-   "end_col": 59,
+   "line": 1340,
+   "col": 58,
+   "end_col": 63,
    "value": 800.0,
    "code": "meg_rope_wt_n = meg_rope_area * m_slope_len * 800.0 * g * max(0.0, math.sin(m_theta))",
    "cited_nearby": false,
@@ -8475,9 +9039,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1288,
-   "col": 28,
-   "end_col": 31,
+   "line": 1351,
+   "col": 32,
+   "end_col": 35,
    "value": 2.0,
    "code": "else (math.pi / 2.0 if eff_meg_redirection != \"none\" else 0.0)",
    "cited_nearby": false,
@@ -8504,9 +9068,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1305,
-   "col": 24,
-   "end_col": 27,
+   "line": 1368,
+   "col": 28,
+   "end_col": 31,
    "value": 1.5,
    "code": "if m_rope_fos < 1.5:",
    "cited_nearby": false,
@@ -8533,9 +9097,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1307,
-   "col": 51,
-   "end_col": 54,
+   "line": 1370,
+   "col": 55,
+   "end_col": 58,
    "value": 1000.0,
    "code": "f\"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) derated rope FoS={m_rope_fos:.2f} < 1.50 \"",
    "cited_nearby": false,
@@ -8562,9 +9126,9 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1308,
-   "col": 42,
-   "end_col": 45,
+   "line": 1371,
+   "col": 46,
+   "end_col": 49,
    "value": 1000.0,
    "code": "f\"(tension={m_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)\"",
    "cited_nearby": false,
@@ -8591,7 +9155,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1315,
+   "line": 1378,
    "col": 20,
    "end_col": 23,
    "value": 1.6,
@@ -8620,7 +9184,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1315,
+   "line": 1378,
    "col": 46,
    "end_col": 50,
    "value": 0.14,
@@ -8649,7 +9213,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1317,
+   "line": 1380,
    "col": 25,
    "end_col": 28,
    "value": 2.2,
@@ -8666,7 +9230,16 @@
     },
     "1.1": {
      "new_value": 2.4200000000000004,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
@@ -8699,13 +9272,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1317,
+   "line": 1380,
    "col": 51,
    "end_col": 55,
    "value": 0.18,
@@ -8747,7 +9320,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1321,
+   "line": 1384,
    "col": 26,
    "end_col": 27,
    "value": 3,
@@ -8768,6 +9341,14 @@
       },
       {
        "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
        "fails": [
@@ -8852,13 +9433,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 3,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1324,
+   "line": 1387,
    "col": 26,
    "end_col": 27,
    "value": 2,
@@ -8887,7 +9468,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1326,
+   "line": 1389,
    "col": 46,
    "end_col": 50,
    "value": 0.85,
@@ -8897,7 +9478,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.765,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
@@ -8937,13 +9527,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1328,
+   "line": 1391,
    "col": 80,
    "end_col": 84,
    "value": 0.01,
@@ -8972,7 +9562,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1330,
+   "line": 1393,
    "col": 83,
    "end_col": 86,
    "value": 1000.0,
@@ -9001,7 +9591,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1337,
+   "line": 1400,
    "col": 100,
    "end_col": 104,
    "value": 0.24,
@@ -9030,7 +9620,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1338,
+   "line": 1401,
    "col": 50,
    "end_col": 54,
    "value": 0.01,
@@ -9059,7 +9649,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1340,
+   "line": 1403,
    "col": 52,
    "end_col": 56,
    "value": 1.22,
@@ -9088,7 +9678,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1340,
+   "line": 1403,
    "col": 61,
    "end_col": 64,
    "value": 6.0,
@@ -9117,7 +9707,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1341,
+   "line": 1404,
    "col": 47,
    "end_col": 50,
    "value": 2.5,
@@ -9146,7 +9736,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1342,
+   "line": 1405,
    "col": 30,
    "end_col": 33,
    "value": 2.0,
@@ -9175,7 +9765,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1342,
+   "line": 1405,
    "col": 72,
    "end_col": 75,
    "value": 4.0,
@@ -9204,7 +9794,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1348,
+   "line": 1411,
    "col": 34,
    "end_col": 37,
    "value": 1.5,
@@ -9233,7 +9823,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1361,
+   "line": 1424,
    "col": 28,
    "end_col": 29,
    "value": 4,
@@ -9262,7 +9852,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1361,
+   "line": 1424,
    "col": 50,
    "end_col": 54,
    "value": 0.8,
@@ -9291,7 +9881,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1362,
+   "line": 1425,
    "col": 28,
    "end_col": 32,
    "value": 0.6,
@@ -9320,7 +9910,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1362,
+   "line": 1425,
    "col": 48,
    "end_col": 52,
    "value": 0.7,
@@ -9349,7 +9939,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1365,
+   "line": 1428,
    "col": 40,
    "end_col": 45,
    "value": 1500000000.0,
@@ -9378,7 +9968,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1365,
+   "line": 1428,
    "col": 60,
    "end_col": 64,
    "value": 0.12,
@@ -9407,7 +9997,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1365,
+   "line": 1428,
    "col": 74,
    "end_col": 78,
    "value": 0.35,
@@ -9436,7 +10026,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1365,
+   "line": 1428,
    "col": 80,
    "end_col": 81,
    "value": 2,
@@ -9465,7 +10055,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1366,
+   "line": 1429,
    "col": 46,
    "end_col": 50,
    "value": 1.35,
@@ -9494,7 +10084,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1372,
+   "line": 1435,
    "col": 28,
    "end_col": 31,
    "value": 1.2,
@@ -9523,7 +10113,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1374,
+   "line": 1437,
    "col": 81,
    "end_col": 84,
    "value": 1000000.0,
@@ -9552,7 +10142,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1375,
+   "line": 1438,
    "col": 92,
    "end_col": 95,
    "value": 1000000.0,
@@ -9581,7 +10171,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1385,
+   "line": 1448,
    "col": 26,
    "end_col": 30,
    "value": 0.25,
@@ -9619,7 +10209,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1389,
+   "line": 1452,
    "col": 29,
    "end_col": 33,
    "value": 25.0,
@@ -9648,7 +10238,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1389,
+   "line": 1452,
    "col": 47,
    "end_col": 53,
    "value": 2500.0,
@@ -9677,7 +10267,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1395,
+   "line": 1458,
    "col": 32,
    "end_col": 35,
    "value": 1.5,
@@ -9706,7 +10296,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1397,
+   "line": 1460,
    "col": 86,
    "end_col": 89,
    "value": 1000.0,
@@ -9735,7 +10325,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1398,
+   "line": 1461,
    "col": 88,
    "end_col": 91,
    "value": 1000.0,
@@ -9764,7 +10354,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1404,
+   "line": 1467,
    "col": 82,
    "end_col": 85,
    "value": 1000000.0,
@@ -9793,7 +10383,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1405,
+   "line": 1468,
    "col": 55,
    "end_col": 58,
    "value": 8.0,
@@ -9822,7 +10412,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1406,
+   "line": 1469,
    "col": 49,
    "end_col": 50,
    "value": 2,
@@ -9851,7 +10441,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1406,
+   "line": 1469,
    "col": 54,
    "end_col": 57,
    "value": 6.0,
@@ -9880,7 +10470,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1407,
+   "line": 1470,
    "col": 43,
    "end_col": 47,
    "value": 0.001,
@@ -9909,7 +10499,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1412,
+   "line": 1475,
    "col": 24,
    "end_col": 32,
    "value": 25000.0,
@@ -9938,7 +10528,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1416,
+   "line": 1479,
    "col": 56,
    "end_col": 59,
    "value": 1000.0,
@@ -9967,7 +10557,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1420,
+   "line": 1483,
    "col": 67,
    "end_col": 70,
    "value": 1000.0,
@@ -9996,7 +10586,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1421,
+   "line": 1484,
    "col": 31,
    "end_col": 37,
    "value": 1000.0,
@@ -10025,7 +10615,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1424,
+   "line": 1487,
    "col": 29,
    "end_col": 32,
    "value": 1.5,
@@ -10054,7 +10644,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1429,
+   "line": 1492,
    "col": 24,
    "end_col": 27,
    "value": 1.8,
@@ -10083,7 +10673,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1443,
+   "line": 1506,
    "col": 64,
    "end_col": 67,
    "value": 1000.0,
@@ -10112,7 +10702,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1452,
+   "line": 1515,
    "col": 20,
    "end_col": 23,
    "value": 2.0,
@@ -10141,7 +10731,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1478,
+   "line": 1541,
    "col": 25,
    "end_col": 30,
    "value": 300.0,
@@ -10170,7 +10760,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1480,
+   "line": 1543,
    "col": 21,
    "end_col": 26,
    "value": 300.0,
@@ -10199,7 +10789,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1484,
+   "line": 1547,
    "col": 44,
    "end_col": 49,
    "value": 0.055,
@@ -10228,7 +10818,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1485,
+   "line": 1548,
    "col": 19,
    "end_col": 24,
    "value": 0.055,
@@ -10257,7 +10847,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1487,
+   "line": 1550,
    "col": 20,
    "end_col": 24,
    "value": 0.04,
@@ -10286,7 +10876,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1490,
+   "line": 1553,
    "col": 54,
    "end_col": 58,
    "value": 80.0,
@@ -10315,7 +10905,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1494,
+   "line": 1557,
    "col": 63,
    "end_col": 67,
    "value": 0.25,
@@ -10325,7 +10915,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.225,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G5"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
@@ -10338,13 +10937,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1500,
+   "line": 1563,
    "col": 57,
    "end_col": 61,
    "value": 0.1,
@@ -10373,7 +10972,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1501,
+   "line": 1564,
    "col": 48,
    "end_col": 52,
    "value": 0.1,
@@ -10402,7 +11001,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1501,
+   "line": 1564,
    "col": 75,
    "end_col": 79,
    "value": 0.1,
@@ -10431,7 +11030,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1516,
+   "line": 1579,
    "col": 20,
    "end_col": 24,
    "value": 0.4,
@@ -10460,7 +11059,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1516,
+   "line": 1579,
    "col": 32,
    "end_col": 35,
    "value": 4.0,
@@ -10489,7 +11088,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1516,
+   "line": 1579,
    "col": 47,
    "end_col": 51,
    "value": 0.12,
@@ -10518,7 +11117,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1517,
+   "line": 1580,
    "col": 74,
    "end_col": 78,
    "value": 0.12,
@@ -10547,7 +11146,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1528,
+   "line": 1591,
    "col": 27,
    "end_col": 29,
    "value": 24,
@@ -10576,7 +11175,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1528,
+   "line": 1591,
    "col": 42,
    "end_col": 46,
    "value": 0.05,
@@ -10605,7 +11204,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1533,
+   "line": 1596,
    "col": 36,
    "end_col": 39,
    "value": 2.8,
@@ -10634,7 +11233,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1537,
+   "line": 1600,
    "col": 41,
    "end_col": 42,
    "value": 2,
@@ -10663,7 +11262,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1537,
+   "line": 1600,
    "col": 45,
    "end_col": 47,
    "value": 16,
@@ -10692,7 +11291,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1545,
+   "line": 1608,
    "col": 36,
    "end_col": 39,
    "value": 4.0,
@@ -10721,7 +11320,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1545,
+   "line": 1608,
    "col": 69,
    "end_col": 72,
    "value": 7.0,
@@ -10750,7 +11349,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1547,
+   "line": 1610,
    "col": 41,
    "end_col": 42,
    "value": 4,
@@ -10779,7 +11378,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1547,
+   "line": 1610,
    "col": 45,
    "end_col": 47,
    "value": 16,
@@ -10808,7 +11407,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1549,
+   "line": 1612,
    "col": 36,
    "end_col": 37,
    "value": 4,
@@ -10837,7 +11436,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1552,
+   "line": 1615,
    "col": 79,
    "end_col": 81,
    "value": 24,
@@ -10866,7 +11465,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1556,
+   "line": 1619,
    "col": 31,
    "end_col": 32,
    "value": 2,
@@ -10895,7 +11494,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1556,
+   "line": 1619,
    "col": 54,
    "end_col": 58,
    "value": 0.4,
@@ -10924,7 +11523,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1571,
+   "line": 1634,
    "col": 19,
    "end_col": 23,
    "value": 70.0,
@@ -10953,7 +11552,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1571,
+   "line": 1634,
    "col": 72,
    "end_col": 76,
    "value": 0.05,
@@ -10982,7 +11581,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1574,
+   "line": 1637,
    "col": 29,
    "end_col": 31,
    "value": 20,
@@ -11011,7 +11610,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1574,
+   "line": 1637,
    "col": 58,
    "end_col": 62,
    "value": 20.0,
@@ -11040,7 +11639,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1583,
+   "line": 1646,
    "col": 73,
    "end_col": 76,
    "value": 1000.0,
@@ -11069,7 +11668,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1601,
+   "line": 1664,
    "col": 94,
    "end_col": 98,
    "value": 0.25,
@@ -11098,7 +11697,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1603,
+   "line": 1666,
    "col": 56,
    "end_col": 59,
    "value": 0.5,
@@ -11127,7 +11726,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1609,
+   "line": 1672,
    "col": 41,
    "end_col": 42,
    "value": 4,
@@ -11156,7 +11755,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1610,
+   "line": 1673,
    "col": 87,
    "end_col": 91,
    "value": 0.88,
@@ -11185,7 +11784,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1618,
+   "line": 1681,
    "col": 43,
    "end_col": 44,
    "value": 8,
@@ -11214,7 +11813,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1618,
+   "line": 1681,
    "col": 66,
    "end_col": 70,
    "value": 0.35,
@@ -11243,7 +11842,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1620,
+   "line": 1683,
    "col": 65,
    "end_col": 69,
    "value": 0.85,
@@ -11272,7 +11871,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1621,
+   "line": 1684,
    "col": 75,
    "end_col": 78,
    "value": 1.1,
@@ -11301,7 +11900,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1624,
+   "line": 1687,
    "col": 47,
    "end_col": 51,
    "value": 0.85,
@@ -11330,7 +11929,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1630,
+   "line": 1693,
    "col": 105,
    "end_col": 109,
    "value": 0.85,
@@ -11359,7 +11958,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1638,
+   "line": 1701,
    "col": 20,
    "end_col": 24,
    "value": 0.45,
@@ -11388,7 +11987,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1638,
+   "line": 1701,
    "col": 32,
    "end_col": 35,
    "value": 3.5,
@@ -11417,7 +12016,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1638,
+   "line": 1701,
    "col": 47,
    "end_col": 51,
    "value": 0.12,
@@ -11446,7 +12045,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1647,
+   "line": 1710,
    "col": 28,
    "end_col": 32,
    "value": 0.12,
@@ -11475,7 +12074,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1650,
+   "line": 1713,
    "col": 27,
    "end_col": 28,
    "value": 4,
@@ -11504,7 +12103,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1651,
+   "line": 1714,
    "col": 35,
    "end_col": 36,
    "value": 8,
@@ -11533,7 +12132,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1651,
+   "line": 1714,
    "col": 71,
    "end_col": 73,
    "value": 28,
@@ -11607,7 +12206,36 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1670,
+   "line": 1736,
+   "col": 72,
+   "end_col": 75,
+   "value": 0.5,
+   "code": "and meg.elevation_z_m + local_q_g4.elevation_below_base_m > 0.5",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.45,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.55,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1744,
    "col": 56,
    "end_col": 60,
    "value": 0.1,
@@ -11636,7 +12264,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1671,
+   "line": 1745,
    "col": 48,
    "end_col": 52,
    "value": 0.1,
@@ -11665,7 +12293,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1671,
+   "line": 1745,
    "col": 79,
    "end_col": 83,
    "value": 0.1,
@@ -11694,7 +12322,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1679,
+   "line": 1753,
    "col": 37,
    "end_col": 41,
    "value": 26.2,
@@ -11723,7 +12351,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1680,
+   "line": 1754,
    "col": 28,
    "end_col": 32,
    "value": 0.12,
@@ -11752,7 +12380,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1680,
+   "line": 1754,
    "col": 87,
    "end_col": 91,
    "value": 0.85,
@@ -11781,7 +12409,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1684,
+   "line": 1758,
    "col": 25,
    "end_col": 29,
    "value": 0.65,
@@ -11810,7 +12438,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1686,
+   "line": 1760,
    "col": 43,
    "end_col": 47,
    "value": 1.15,
@@ -11839,7 +12467,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1686,
+   "line": 1760,
    "col": 62,
    "end_col": 66,
    "value": 0.35,
@@ -11868,7 +12496,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1687,
+   "line": 1761,
    "col": 71,
    "end_col": 75,
    "value": 0.05,
@@ -11897,7 +12525,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1690,
+   "line": 1764,
    "col": 43,
    "end_col": 49,
    "value": 2400.0,
@@ -11926,7 +12554,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1690,
+   "line": 1764,
    "col": 52,
    "end_col": 55,
    "value": 3.8,
@@ -11955,7 +12583,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1691,
+   "line": 1765,
    "col": 32,
    "end_col": 36,
    "value": 0.65,
@@ -11984,7 +12612,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1699,
+   "line": 1773,
    "col": 86,
    "end_col": 89,
    "value": 1000.0,
@@ -12013,7 +12641,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1702,
+   "line": 1776,
    "col": 31,
    "end_col": 34,
    "value": 8.0,
@@ -12042,7 +12670,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1702,
+   "line": 1776,
    "col": 82,
    "end_col": 85,
    "value": 4.0,
@@ -12071,7 +12699,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1704,
+   "line": 1778,
    "col": 70,
    "end_col": 74,
    "value": 0.05,
@@ -12100,7 +12728,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1704,
+   "line": 1778,
    "col": 79,
    "end_col": 83,
    "value": 0.1,
@@ -12129,7 +12757,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1706,
+   "line": 1780,
    "col": 79,
    "end_col": 81,
    "value": 20,
@@ -12158,7 +12786,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1706,
+   "line": 1780,
    "col": 97,
    "end_col": 103,
    "value": 1500.0,
@@ -12187,7 +12815,326 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1712,
+   "line": 1788,
+   "col": 29,
+   "end_col": 33,
+   "value": 0.04,
+   "code": "if m_grade > 0.04 and not has_hardened_tech:",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.036000000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.044000000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1789,
+   "col": 56,
+   "end_col": 60,
+   "value": 0.04,
+   "code": "g5_min_margin = min(g5_min_margin, (0.04 - m_grade) / max(m_grade, 0.04))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.036000000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.044000000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1789,
+   "col": 87,
+   "end_col": 91,
+   "value": 0.04,
+   "code": "g5_min_margin = min(g5_min_margin, (0.04 - m_grade) / max(m_grade, 0.04))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.036000000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.044000000000000004,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1796,
+   "col": 55,
+   "end_col": 58,
+   "value": 8.0,
+   "code": "if mp.corridor_width_m < meg.width_m + 8.0:",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 7.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 8.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1799,
+   "col": 41,
+   "end_col": 44,
+   "value": 8.0,
+   "code": "f\"{meg.width_m + 8.0:.1f} m needed for 4 m pry-beam swing clearance on both flanks\"",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 7.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 8.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1801,
+   "col": 31,
+   "end_col": 32,
+   "value": 4,
+   "code": "n_levers = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 3,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 5,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1801,
+   "col": 39,
+   "end_col": 42,
+   "value": 2.0,
+   "code": "n_levers = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 2.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1802,
+   "col": 66,
+   "end_col": 69,
+   "value": 8.0,
+   "code": "raw_lma = min(meg_na_params.mechanical_advantage, 8.0)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 7.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 8.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1803,
+   "col": 86,
+   "end_col": 90,
+   "value": 0.85,
+   "code": "eff_lma = max(1.0, raw_lma * min(meg_na_params.mechanical_efficiency, 0.85))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 0.765,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 0.935,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1805,
+   "col": 90,
+   "end_col": 92,
+   "value": 10,
+   "code": "max_lever_crew = min(plan.disputed_assumptions.peak_workforce, n_levers * 10)",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 9,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 11,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1806,
+   "col": 36,
+   "end_col": 37,
+   "value": 8,
+   "code": "req_lever_men = max(8, math.ceil(steady_pull_n / (f_hum_pk * eff_lma)))",
+   "cited_nearby": true,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 7,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 9,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 1823,
    "col": 55,
    "end_col": 59,
    "value": 0.1,
@@ -12216,7 +13163,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1712,
+   "line": 1823,
    "col": 76,
    "end_col": 80,
    "value": 26.2,
@@ -12245,7 +13192,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1713,
+   "line": 1824,
    "col": 34,
    "end_col": 38,
    "value": 0.12,
@@ -12274,7 +13221,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1713,
+   "line": 1824,
    "col": 93,
    "end_col": 97,
    "value": 0.85,
@@ -12303,7 +13250,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1717,
+   "line": 1828,
    "col": 29,
    "end_col": 33,
    "value": 0.65,
@@ -12332,7 +13279,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1719,
+   "line": 1830,
    "col": 47,
    "end_col": 51,
    "value": 1.15,
@@ -12361,7 +13308,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1719,
+   "line": 1830,
    "col": 66,
    "end_col": 70,
    "value": 0.35,
@@ -12390,7 +13337,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1720,
+   "line": 1831,
    "col": 77,
    "end_col": 81,
    "value": 0.05,
@@ -12419,7 +13366,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1724,
+   "line": 1835,
    "col": 24,
    "end_col": 27,
    "value": 3.8,
@@ -12448,7 +13395,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1725,
+   "line": 1836,
    "col": 78,
    "end_col": 81,
    "value": 4.0,
@@ -12477,7 +13424,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1726,
+   "line": 1837,
    "col": 33,
    "end_col": 36,
    "value": 8.0,
@@ -12506,7 +13453,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1726,
+   "line": 1837,
    "col": 42,
    "end_col": 45,
    "value": 3.5,
@@ -12535,7 +13482,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1726,
+   "line": 1837,
    "col": 69,
    "end_col": 73,
    "value": 0.45,
@@ -12564,7 +13511,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1726,
+   "line": 1837,
    "col": 76,
    "end_col": 79,
    "value": 2.0,
@@ -12593,7 +13540,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1728,
+   "line": 1839,
    "col": 47,
    "end_col": 53,
    "value": 2400.0,
@@ -12622,7 +13569,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1730,
+   "line": 1841,
    "col": 83,
    "end_col": 87,
    "value": 35.0,
@@ -12651,7 +13598,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1731,
+   "line": 1842,
    "col": 28,
    "end_col": 32,
    "value": 80.0,
@@ -12680,7 +13627,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1731,
+   "line": 1842,
    "col": 76,
    "end_col": 80,
    "value": 0.15,
@@ -12709,7 +13656,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1731,
+   "line": 1842,
    "col": 85,
    "end_col": 89,
    "value": 0.65,
@@ -12738,7 +13685,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1733,
+   "line": 1844,
    "col": 36,
    "end_col": 40,
    "value": 0.65,
@@ -12767,7 +13714,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1741,
+   "line": 1852,
    "col": 82,
    "end_col": 85,
    "value": 1000.0,
@@ -12796,7 +13743,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1744,
+   "line": 1855,
    "col": 35,
    "end_col": 38,
    "value": 8.0,
@@ -12825,7 +13772,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1744,
+   "line": 1855,
    "col": 71,
    "end_col": 74,
    "value": 4.0,
@@ -12854,7 +13801,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1746,
+   "line": 1857,
    "col": 74,
    "end_col": 78,
    "value": 0.05,
@@ -12883,7 +13830,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1746,
+   "line": 1857,
    "col": 83,
    "end_col": 87,
    "value": 0.1,
@@ -12912,7 +13859,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1748,
+   "line": 1859,
    "col": 83,
    "end_col": 85,
    "value": 20,
@@ -12941,7 +13888,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1748,
+   "line": 1859,
    "col": 101,
    "end_col": 107,
    "value": 1500.0,
@@ -12970,7 +13917,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1754,
+   "line": 1865,
    "col": 61,
    "end_col": 64,
    "value": 2.5,
@@ -12999,7 +13946,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1762,
+   "line": 1873,
    "col": 34,
    "end_col": 35,
    "value": 8,
@@ -13028,7 +13975,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1770,
+   "line": 1881,
    "col": 24,
    "end_col": 27,
    "value": 256,
@@ -13057,7 +14004,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1770,
+   "line": 1881,
    "col": 55,
    "end_col": 58,
    "value": 3.0,
@@ -13086,7 +14033,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1770,
+   "line": 1881,
    "col": 62,
    "end_col": 65,
    "value": 160,
@@ -13115,7 +14062,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1775,
+   "line": 1886,
    "col": 24,
    "end_col": 26,
    "value": 64,
@@ -13144,7 +14091,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1775,
+   "line": 1886,
    "col": 54,
    "end_col": 57,
    "value": 4.5,
@@ -13173,7 +14120,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1775,
+   "line": 1886,
    "col": 61,
    "end_col": 63,
    "value": 96,
@@ -13202,7 +14149,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1807,
+   "line": 1918,
    "col": 20,
    "end_col": 24,
    "value": 0.4,
@@ -13231,7 +14178,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1807,
+   "line": 1918,
    "col": 32,
    "end_col": 35,
    "value": 4.0,
@@ -13260,7 +14207,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1807,
+   "line": 1918,
    "col": 49,
    "end_col": 53,
    "value": 0.12,
@@ -13289,7 +14236,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1808,
+   "line": 1919,
    "col": 73,
    "end_col": 77,
    "value": 0.12,
@@ -13318,7 +14265,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1813,
+   "line": 1924,
    "col": 26,
    "end_col": 28,
    "value": 48,
@@ -13347,7 +14294,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1813,
+   "line": 1924,
    "col": 43,
    "end_col": 47,
    "value": 0.05,
@@ -13376,7 +14323,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1813,
+   "line": 1924,
    "col": 53,
    "end_col": 55,
    "value": 32,
@@ -13405,7 +14352,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1830,
+   "line": 1941,
    "col": 77,
    "end_col": 81,
    "value": 0.25,
@@ -13451,7 +14398,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1841,
+   "line": 1952,
    "col": 30,
    "end_col": 34,
    "value": 0.12,
@@ -13480,7 +14427,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1844,
+   "line": 1955,
    "col": 36,
    "end_col": 40,
    "value": 0.45,
@@ -13509,7 +14456,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1844,
+   "line": 1955,
    "col": 48,
    "end_col": 51,
    "value": 3.5,
@@ -13538,7 +14485,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1844,
+   "line": 1955,
    "col": 65,
    "end_col": 69,
    "value": 0.12,
@@ -13567,7 +14514,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1849,
+   "line": 1960,
    "col": 42,
    "end_col": 46,
    "value": 0.85,
@@ -13596,7 +14543,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1850,
+   "line": 1961,
    "col": 20,
    "end_col": 21,
    "value": 4,
@@ -13625,7 +14572,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1851,
+   "line": 1962,
    "col": 20,
    "end_col": 22,
    "value": 12,
@@ -13654,7 +14601,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1851,
+   "line": 1962,
    "col": 43,
    "end_col": 47,
    "value": 18.0,
@@ -13683,7 +14630,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1851,
+   "line": 1962,
    "col": 51,
    "end_col": 55,
    "value": 0.85,
@@ -13712,7 +14659,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1853,
+   "line": 1964,
    "col": 80,
    "end_col": 82,
    "value": 10,
@@ -13741,7 +14688,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1853,
+   "line": 1964,
    "col": 94,
    "end_col": 96,
    "value": 38,
@@ -13770,7 +14717,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1869,
+   "line": 1980,
    "col": 27,
    "end_col": 31,
    "value": 0.15,
@@ -13799,7 +14746,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1882,
+   "line": 1993,
    "col": 68,
    "end_col": 71,
    "value": 1000.0,
@@ -13828,7 +14775,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1894,
+   "line": 2005,
    "col": 24,
    "end_col": 28,
    "value": 0.85,
@@ -13895,7 +14842,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1894,
+   "line": 2005,
    "col": 53,
    "end_col": 57,
    "value": 0.82,
@@ -13936,7 +14883,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1896,
+   "line": 2007,
    "col": 51,
    "end_col": 55,
    "value": 1.35,
@@ -13977,7 +14924,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1897,
+   "line": 2008,
    "col": 37,
    "end_col": 43,
    "value": 3600.0,
@@ -14056,7 +15003,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1903,
+   "line": 2014,
    "col": 30,
    "end_col": 34,
    "value": 0.85,
@@ -14085,7 +15032,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1916,
+   "line": 2027,
    "col": 50,
    "end_col": 55,
    "value": 450.0,
@@ -14114,7 +15061,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1917,
+   "line": 2028,
    "col": 73,
    "end_col": 77,
    "value": 15.0,
@@ -14143,7 +15090,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1922,
+   "line": 2033,
    "col": 16,
    "end_col": 19,
    "value": 0.5,
@@ -14197,7 +15144,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1934,
+   "line": 2045,
    "col": 44,
    "end_col": 49,
    "value": 0.055,
@@ -14226,7 +15173,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1935,
+   "line": 2046,
    "col": 19,
    "end_col": 24,
    "value": 0.055,
@@ -14255,7 +15202,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1937,
+   "line": 2048,
    "col": 20,
    "end_col": 24,
    "value": 0.04,
@@ -14284,7 +15231,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1939,
+   "line": 2050,
    "col": 54,
    "end_col": 58,
    "value": 80.0,
@@ -14313,7 +15260,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1944,
+   "line": 2055,
    "col": 52,
    "end_col": 56,
    "value": 0.05,
@@ -14342,7 +15289,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1944,
+   "line": 2055,
    "col": 59,
    "end_col": 63,
    "value": 10.0,
@@ -14371,7 +15318,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1945,
+   "line": 2056,
    "col": 48,
    "end_col": 53,
    "value": 0.055,
@@ -14400,7 +15347,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1945,
+   "line": 2056,
    "col": 58,
    "end_col": 59,
    "value": 2,
@@ -14429,7 +15376,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1946,
+   "line": 2057,
    "col": 89,
    "end_col": 95,
    "value": 1000.0,
@@ -14458,7 +15405,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1951,
+   "line": 2062,
    "col": 45,
    "end_col": 49,
    "value": 0.48,
@@ -14487,7 +15434,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1951,
+   "line": 2062,
    "col": 71,
    "end_col": 75,
    "value": 0.28,
@@ -14516,7 +15463,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1952,
+   "line": 2063,
    "col": 49,
    "end_col": 53,
    "value": 0.28,
@@ -14545,7 +15492,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1956,
+   "line": 2067,
    "col": 74,
    "end_col": 78,
    "value": 1.45,
@@ -14574,7 +15521,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1967,
+   "line": 2078,
    "col": 61,
    "end_col": 65,
    "value": 0.85,
@@ -14603,7 +15550,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1972,
+   "line": 2083,
    "col": 65,
    "end_col": 69,
    "value": 0.72,
@@ -14632,7 +15579,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1977,
+   "line": 2088,
    "col": 83,
    "end_col": 87,
    "value": 0.05,
@@ -14661,7 +15608,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1977,
+   "line": 2088,
    "col": 90,
    "end_col": 94,
    "value": 0.05,
@@ -14690,7 +15637,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1979,
+   "line": 2090,
    "col": 36,
    "end_col": 40,
    "value": 0.76,
@@ -14719,7 +15666,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1979,
+   "line": 2090,
    "col": 62,
    "end_col": 66,
    "value": 1.15,
@@ -14748,7 +15695,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1980,
+   "line": 2091,
    "col": 82,
    "end_col": 86,
    "value": 0.34,
@@ -14777,7 +15724,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1983,
+   "line": 2094,
    "col": 61,
    "end_col": 65,
    "value": 0.55,
@@ -14806,7 +15753,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1986,
+   "line": 2097,
    "col": 61,
    "end_col": 65,
    "value": 0.35,
@@ -14835,7 +15782,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1988,
+   "line": 2099,
    "col": 61,
    "end_col": 65,
    "value": 0.78,
@@ -14864,7 +15811,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1989,
+   "line": 2100,
    "col": 56,
    "end_col": 60,
    "value": 0.18,
@@ -14893,7 +15840,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1997,
+   "line": 2108,
    "col": 40,
    "end_col": 44,
    "value": 35.0,
@@ -14922,7 +15869,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1997,
+   "line": 2108,
    "col": 47,
    "end_col": 53,
    "value": 1000.0,
@@ -14951,7 +15898,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 1997,
+   "line": 2108,
    "col": 72,
    "end_col": 76,
    "value": 0.4,
@@ -14980,7 +15927,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2009,
+   "line": 2120,
    "col": 23,
    "end_col": 27,
    "value": 0.42,
@@ -15009,7 +15956,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2015,
+   "line": 2126,
    "col": 27,
    "end_col": 30,
    "value": 1.5,
@@ -15038,7 +15985,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2017,
+   "line": 2128,
    "col": 31,
    "end_col": 35,
    "value": 0.45,
@@ -15067,7 +16014,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2017,
+   "line": 2128,
    "col": 37,
    "end_col": 41,
    "value": 0.18,
@@ -15121,7 +16068,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2017,
+   "line": 2128,
    "col": 65,
    "end_col": 69,
    "value": 0.15,
@@ -15150,7 +16097,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2018,
+   "line": 2129,
    "col": 22,
    "end_col": 26,
    "value": 90.0,
@@ -15179,7 +16126,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2022,
+   "line": 2133,
    "col": 23,
    "end_col": 27,
    "value": 70.0,
@@ -15208,7 +16155,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2022,
+   "line": 2133,
    "col": 76,
    "end_col": 80,
    "value": 0.05,
@@ -15237,7 +16184,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2024,
+   "line": 2135,
    "col": 26,
    "end_col": 30,
    "value": 60.0,
@@ -15266,7 +16213,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2024,
+   "line": 2135,
    "col": 33,
    "end_col": 36,
    "value": 2.0,
@@ -15295,7 +16242,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2025,
+   "line": 2136,
    "col": 37,
    "end_col": 40,
    "value": 2.0,
@@ -15349,7 +16296,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2025,
+   "line": 2136,
    "col": 69,
    "end_col": 73,
    "value": 0.08,
@@ -15378,7 +16325,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2028,
+   "line": 2139,
    "col": 24,
    "end_col": 29,
    "value": 180.0,
@@ -15429,7 +16376,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2030,
+   "line": 2141,
    "col": 24,
    "end_col": 29,
    "value": 210.0,
@@ -15468,7 +16415,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2032,
+   "line": 2143,
    "col": 24,
    "end_col": 29,
    "value": 280.0,
@@ -15497,7 +16444,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2034,
+   "line": 2145,
    "col": 24,
    "end_col": 29,
    "value": 420.0,
@@ -15526,7 +16473,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2036,
+   "line": 2147,
    "col": 24,
    "end_col": 29,
    "value": 360.0,
@@ -15555,7 +16502,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2038,
+   "line": 2149,
    "col": 28,
    "end_col": 33,
    "value": 420.0,
@@ -15584,7 +16531,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2038,
+   "line": 2149,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -15613,7 +16560,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2038,
+   "line": 2149,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -15642,7 +16589,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2038,
+   "line": 2149,
    "col": 61,
    "end_col": 65,
    "value": 0.4,
@@ -15671,7 +16618,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2042,
+   "line": 2153,
    "col": 16,
    "end_col": 19,
    "value": 1.5,
@@ -15700,7 +16647,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2044,
+   "line": 2155,
    "col": 25,
    "end_col": 29,
    "value": 0.45,
@@ -15729,7 +16676,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2044,
+   "line": 2155,
    "col": 31,
    "end_col": 35,
    "value": 0.18,
@@ -15758,7 +16705,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2044,
+   "line": 2155,
    "col": 59,
    "end_col": 63,
    "value": 0.15,
@@ -15787,7 +16734,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2046,
+   "line": 2157,
    "col": 28,
    "end_col": 33,
    "value": 240.0,
@@ -15816,7 +16763,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2046,
+   "line": 2157,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -15845,7 +16792,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2046,
+   "line": 2157,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -15874,7 +16821,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2046,
+   "line": 2157,
    "col": 77,
    "end_col": 81,
    "value": 0.08,
@@ -15903,7 +16850,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2048,
+   "line": 2159,
    "col": 24,
    "end_col": 29,
    "value": 900.0,
@@ -15932,7 +16879,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2050,
+   "line": 2161,
    "col": 83,
    "end_col": 87,
    "value": 16.0,
@@ -15961,7 +16908,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2051,
+   "line": 2162,
    "col": 34,
    "end_col": 36,
    "value": 20,
@@ -15990,7 +16937,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2051,
+   "line": 2162,
    "col": 85,
    "end_col": 89,
    "value": 0.55,
@@ -16048,7 +16995,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2052,
+   "line": 2163,
    "col": 76,
    "end_col": 78,
    "value": 14,
@@ -16106,7 +17053,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2054,
+   "line": 2165,
    "col": 24,
    "end_col": 30,
    "value": 1800.0,
@@ -16163,7 +17110,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2058,
+   "line": 2169,
    "col": 16,
    "end_col": 19,
    "value": 1.5,
@@ -16192,7 +17139,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2060,
+   "line": 2171,
    "col": 25,
    "end_col": 29,
    "value": 0.45,
@@ -16221,7 +17168,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2060,
+   "line": 2171,
    "col": 31,
    "end_col": 35,
    "value": 0.18,
@@ -16250,7 +17197,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2060,
+   "line": 2171,
    "col": 59,
    "end_col": 63,
    "value": 0.15,
@@ -16279,7 +17226,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2062,
+   "line": 2173,
    "col": 28,
    "end_col": 33,
    "value": 260.0,
@@ -16308,7 +17255,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2062,
+   "line": 2173,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -16337,7 +17284,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2062,
+   "line": 2173,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -16366,7 +17313,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2062,
+   "line": 2173,
    "col": 78,
    "end_col": 82,
    "value": 0.08,
@@ -16395,7 +17342,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2068,
+   "line": 2179,
    "col": 80,
    "end_col": 84,
    "value": 20.0,
@@ -16424,7 +17371,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2070,
+   "line": 2181,
    "col": 35,
    "end_col": 39,
    "value": 1.65,
@@ -16453,7 +17400,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2070,
+   "line": 2181,
    "col": 45,
    "end_col": 49,
    "value": 0.8,
@@ -16482,7 +17429,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2070,
+   "line": 2181,
    "col": 51,
    "end_col": 55,
    "value": 0.65,
@@ -16527,7 +17474,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2070,
+   "line": 2181,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -16556,7 +17503,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2072,
+   "line": 2183,
    "col": 45,
    "end_col": 49,
    "value": 0.18,
@@ -16595,7 +17542,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2074,
+   "line": 2185,
    "col": 35,
    "end_col": 39,
    "value": 1.65,
@@ -16624,7 +17571,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2074,
+   "line": 2185,
    "col": 45,
    "end_col": 49,
    "value": 0.8,
@@ -16653,7 +17600,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2074,
+   "line": 2185,
    "col": 51,
    "end_col": 55,
    "value": 0.65,
@@ -16717,7 +17664,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2074,
+   "line": 2185,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -16781,7 +17728,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2074,
+   "line": 2185,
    "col": 91,
    "end_col": 95,
    "value": 0.05,
@@ -16810,7 +17757,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2079,
+   "line": 2190,
    "col": 35,
    "end_col": 39,
    "value": 45.0,
@@ -16839,7 +17786,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2079,
+   "line": 2190,
    "col": 89,
    "end_col": 93,
    "value": 0.08,
@@ -16868,7 +17815,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2081,
+   "line": 2192,
    "col": 62,
    "end_col": 68,
    "value": 1500.0,
@@ -16897,7 +17844,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2085,
+   "line": 2196,
    "col": 39,
    "end_col": 43,
    "value": 0.78,
@@ -16939,7 +17886,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2090,
+   "line": 2201,
    "col": 83,
    "end_col": 87,
    "value": 0.55,
@@ -16968,7 +17915,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2091,
+   "line": 2202,
    "col": 30,
    "end_col": 32,
    "value": 20,
@@ -16997,7 +17944,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2093,
+   "line": 2204,
    "col": 59,
    "end_col": 64,
    "value": 450.0,
@@ -17026,7 +17973,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2094,
+   "line": 2205,
    "col": 66,
    "end_col": 72,
    "value": 1800.0,
@@ -17055,7 +18002,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2101,
+   "line": 2212,
    "col": 29,
    "end_col": 32,
    "value": 0.5,
@@ -17084,7 +18031,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2108,
+   "line": 2219,
    "col": 66,
    "end_col": 72,
    "value": 1500.0,
@@ -17113,7 +18060,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2108,
+   "line": 2219,
    "col": 102,
    "end_col": 103,
    "value": 6,
@@ -17142,7 +18089,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2112,
+   "line": 2223,
    "col": 51,
    "end_col": 53,
    "value": 14,
@@ -17171,7 +18118,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2112,
+   "line": 2223,
    "col": 56,
    "end_col": 60,
    "value": 0.45,
@@ -17200,7 +18147,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2114,
+   "line": 2225,
    "col": 12,
    "end_col": 14,
    "value": 20,
@@ -17229,7 +18176,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2116,
+   "line": 2227,
    "col": 69,
    "end_col": 73,
    "value": 1.7,
@@ -17258,7 +18205,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2138,
+   "line": 2249,
    "col": 99,
    "end_col": 103,
    "value": 1.8,
@@ -17287,7 +18234,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2153,
+   "line": 2264,
    "col": 18,
    "end_col": 26,
    "value": 25000.0,
@@ -17316,7 +18263,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2154,
+   "line": 2265,
    "col": 40,
    "end_col": 44,
    "value": 0.08,
@@ -17345,7 +18292,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2154,
+   "line": 2265,
    "col": 48,
    "end_col": 51,
    "value": 1.2,
@@ -17374,7 +18321,123 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2156,
+   "line": 2268,
+   "col": 61,
+   "end_col": 66,
+   "value": 200.0,
+   "code": "inch_dist_m = local_q.distance_m if local_q else 200.0",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 180.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 220.00000000000003,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2269,
+   "col": 31,
+   "end_col": 34,
+   "value": 2.0,
+   "code": "days_per_blk = max(2.0, inch_dist_m / 35.0) * (1.0 + 10.0 * max(0.0, mp.grade_tan_theta))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 2.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2269,
+   "col": 50,
+   "end_col": 54,
+   "value": 35.0,
+   "code": "days_per_blk = max(2.0, inch_dist_m / 35.0) * (1.0 + 10.0 * max(0.0, mp.grade_tan_theta))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 31.5,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 38.5,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2269,
+   "col": 65,
+   "end_col": 69,
+   "value": 10.0,
+   "code": "days_per_blk = max(2.0, inch_dist_m / 35.0) * (1.0 + 10.0 * max(0.0, mp.grade_tan_theta))",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 9.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 11.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "line": 2272,
    "col": 21,
    "end_col": 24,
    "value": 2.5,
@@ -17403,7 +18466,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2156,
+   "line": 2272,
    "col": 56,
    "end_col": 59,
    "value": 5.5,
@@ -17432,7 +18495,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2158,
+   "line": 2274,
    "col": 26,
    "end_col": 29,
    "value": 1.6,
@@ -17461,7 +18524,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2160,
+   "line": 2276,
    "col": 22,
    "end_col": 25,
    "value": 0.8,
@@ -17490,7 +18553,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2161,
+   "line": 2277,
    "col": 29,
    "end_col": 33,
    "value": 0.35,
@@ -17519,7 +18582,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2161,
+   "line": 2277,
    "col": 43,
    "end_col": 51,
    "value": 60000.0,
@@ -17548,7 +18611,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2161,
+   "line": 2277,
    "col": 56,
    "end_col": 60,
    "value": 0.7,
@@ -17577,7 +18640,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2166,
+   "line": 2282,
    "col": 27,
    "end_col": 33,
    "value": 1200.0,
@@ -17616,7 +18679,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2167,
+   "line": 2283,
    "col": 29,
    "end_col": 34,
    "value": 600.0,
@@ -17655,7 +18718,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2168,
+   "line": 2284,
    "col": 68,
    "end_col": 73,
    "value": 150.0,
@@ -17684,7 +18747,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2170,
+   "line": 2286,
    "col": 34,
    "end_col": 39,
    "value": 200.0,
@@ -17713,7 +18776,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2179,
+   "line": 2295,
    "col": 32,
    "end_col": 36,
    "value": 0.6,
@@ -17742,7 +18805,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2179,
+   "line": 2295,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -17755,23 +18818,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.11,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0005
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.11,
-   "max_rel_delta_headcount": 0.0004
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2181,
+   "line": 2297,
    "col": 32,
    "end_col": 36,
    "value": 0.25,
@@ -17800,7 +18863,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2183,
+   "line": 2299,
    "col": 32,
    "end_col": 36,
    "value": 0.2,
@@ -17829,7 +18892,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2187,
+   "line": 2303,
    "col": 36,
    "end_col": 44,
    "value": 84876.0,
@@ -17858,7 +18921,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2188,
+   "line": 2304,
    "col": 25,
    "end_col": 30,
    "value": 320.0,
@@ -17887,7 +18950,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2188,
+   "line": 2304,
    "col": 81,
    "end_col": 84,
    "value": 0.5,
@@ -17916,7 +18979,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2196,
+   "line": 2312,
    "col": 47,
    "end_col": 51,
    "value": 0.65,
@@ -17954,7 +19017,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2211,
+   "line": 2327,
    "col": 23,
    "end_col": 27,
    "value": 0.1,
@@ -17983,7 +19046,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2257,
+   "line": 2373,
    "col": 60,
    "end_col": 64,
    "value": 1000000000000.0,
@@ -18012,7 +19075,7 @@
   },
   {
    "module": "pyramids.engine1.gates",
-   "line": 2265,
+   "line": 2381,
    "col": 37,
    "end_col": 41,
    "value": 0.6,
@@ -20002,9 +21065,38 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 323,
+   "line": 329,
    "col": 8,
-   "end_col": 14,
+   "end_col": 13,
+   "value": 250.0,
+   "code": "250.0",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 225.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.1": {
+     "new_value": 275.0,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "line": 332,
+   "col": 12,
+   "end_col": 18,
    "value": 1200.0,
    "code": "1200.0",
    "cited_nearby": false,
@@ -20031,7 +21123,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 328,
+   "line": 338,
    "col": 23,
    "end_col": 27,
    "value": 0.65,
@@ -20060,7 +21152,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 330,
+   "line": 340,
    "col": 20,
    "end_col": 25,
    "value": 0.004,
@@ -20089,7 +21181,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 331,
+   "line": 341,
    "col": 39,
    "end_col": 44,
    "value": 0.005,
@@ -20118,7 +21210,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 335,
+   "line": 345,
    "col": 46,
    "end_col": 52,
    "value": 2800.0,
@@ -20147,7 +21239,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 336,
+   "line": 346,
    "col": 37,
    "end_col": 42,
    "value": 700.0,
@@ -20176,7 +21268,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 342,
+   "line": 352,
    "col": 8,
    "end_col": 16,
    "value": 120000.0,
@@ -20205,7 +21297,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 346,
+   "line": 356,
    "col": 22,
    "end_col": 26,
    "value": 0.5,
@@ -20234,7 +21326,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 347,
+   "line": 357,
    "col": 72,
    "end_col": 78,
    "value": 1000.0,
@@ -20263,7 +21355,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 347,
+   "line": 357,
    "col": 81,
    "end_col": 84,
    "value": 2.0,
@@ -20292,7 +21384,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 347,
+   "line": 357,
    "col": 89,
    "end_col": 94,
    "value": 750.0,
@@ -20321,7 +21413,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 347,
+   "line": 357,
    "col": 97,
    "end_col": 103,
    "value": 1000.0,
@@ -20350,7 +21442,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 348,
+   "line": 358,
    "col": 92,
    "end_col": 95,
    "value": 2.2,
@@ -20379,7 +21471,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 352,
+   "line": 362,
    "col": 12,
    "end_col": 15,
    "value": 200,
@@ -20408,7 +21500,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 352,
+   "line": 362,
    "col": 91,
    "end_col": 95,
    "value": 22.0,
@@ -20437,7 +21529,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 360,
+   "line": 370,
    "col": 54,
    "end_col": 59,
    "value": 450.0,
@@ -20466,7 +21558,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 361,
+   "line": 371,
    "col": 75,
    "end_col": 79,
    "value": 15.0,
@@ -20495,7 +21587,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 362,
+   "line": 372,
    "col": 46,
    "end_col": 50,
    "value": 9.81,
@@ -20524,7 +21616,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 362,
+   "line": 372,
    "col": 65,
    "end_col": 69,
    "value": 0.18,
@@ -20553,7 +21645,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 364,
+   "line": 374,
    "col": 47,
    "end_col": 53,
    "value": 3600.0,
@@ -20582,7 +21674,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 364,
+   "line": 374,
    "col": 57,
    "end_col": 61,
    "value": 0.85,
@@ -20611,7 +21703,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 364,
+   "line": 374,
    "col": 93,
    "end_col": 97,
    "value": 0.82,
@@ -20640,7 +21732,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 365,
+   "line": 375,
    "col": 38,
    "end_col": 41,
    "value": 1.7,
@@ -20669,7 +21761,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 365,
+   "line": 375,
    "col": 93,
    "end_col": 98,
    "value": 100000.0,
@@ -20698,7 +21790,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 366,
+   "line": 376,
    "col": 58,
    "end_col": 62,
    "value": 0.45,
@@ -20727,7 +21819,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 369,
+   "line": 379,
    "col": 41,
    "end_col": 45,
    "value": 0.8,
@@ -20756,7 +21848,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 370,
+   "line": 380,
    "col": 82,
    "end_col": 86,
    "value": 1.6,
@@ -20785,7 +21877,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 371,
+   "line": 381,
    "col": 40,
    "end_col": 44,
    "value": 0.7,
@@ -20814,7 +21906,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 371,
+   "line": 381,
    "col": 48,
    "end_col": 51,
    "value": 2.0,
@@ -20843,7 +21935,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 374,
+   "line": 384,
    "col": 83,
    "end_col": 87,
    "value": 0.85,
@@ -20872,7 +21964,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 382,
+   "line": 392,
    "col": 39,
    "end_col": 43,
    "value": 0.3,
@@ -20901,7 +21993,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 397,
+   "line": 407,
    "col": 17,
    "end_col": 20,
    "value": 4.0,
@@ -20930,7 +22022,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 400,
+   "line": 410,
    "col": 8,
    "end_col": 14,
    "value": 1000.0,
@@ -20959,7 +22051,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 402,
+   "line": 412,
    "col": 17,
    "end_col": 21,
    "value": 15.0,
@@ -20988,7 +22080,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 405,
+   "line": 415,
    "col": 8,
    "end_col": 14,
    "value": 1000.0,
@@ -21017,7 +22109,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 406,
+   "line": 416,
    "col": 41,
    "end_col": 46,
    "value": 365.0,
@@ -21046,7 +22138,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 406,
+   "line": 416,
    "col": 50,
    "end_col": 56,
    "value": 1000.0,
@@ -21075,7 +22167,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 409,
+   "line": 419,
    "col": 40,
    "end_col": 46,
    "value": 1000.0,
@@ -21104,7 +22196,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 409,
+   "line": 419,
    "col": 50,
    "end_col": 54,
    "value": 80.0,
@@ -21133,7 +22225,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 409,
+   "line": 419,
    "col": 66,
    "end_col": 67,
    "value": 2,
@@ -21162,7 +22254,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 409,
+   "line": 419,
    "col": 78,
    "end_col": 79,
    "value": 4,
@@ -21191,7 +22283,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 409,
+   "line": 419,
    "col": 101,
    "end_col": 104,
    "value": 5.0,
@@ -21220,7 +22312,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 413,
+   "line": 423,
    "col": 25,
    "end_col": 29,
    "value": 0.06,
@@ -21249,7 +22341,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 414,
+   "line": 424,
    "col": 29,
    "end_col": 35,
    "value": 1800.0,
@@ -21278,7 +22370,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 414,
+   "line": 424,
    "col": 39,
    "end_col": 42,
    "value": 1000000.0,
@@ -21307,7 +22399,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 415,
+   "line": 425,
    "col": 41,
    "end_col": 47,
    "value": 1000.0,
@@ -21336,7 +22428,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 415,
+   "line": 425,
    "col": 50,
    "end_col": 54,
    "value": 0.2,
@@ -21365,7 +22457,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 417,
+   "line": 427,
    "col": 16,
    "end_col": 21,
    "value": 0.004,
@@ -21394,7 +22486,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 417,
+   "line": 427,
    "col": 67,
    "end_col": 73,
    "value": 0.0015,
@@ -21423,7 +22515,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 422,
+   "line": 432,
    "col": 47,
    "end_col": 51,
    "value": 0.18,
@@ -21452,7 +22544,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 423,
+   "line": 433,
    "col": 70,
    "end_col": 76,
    "value": 1000.0,
@@ -21481,7 +22573,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 428,
+   "line": 438,
    "col": 71,
    "end_col": 75,
    "value": 0.12,
@@ -21510,7 +22602,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 429,
+   "line": 439,
    "col": 68,
    "end_col": 72,
    "value": 0.3,
@@ -21539,7 +22631,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 433,
+   "line": 443,
    "col": 20,
    "end_col": 24,
    "value": 0.28,
@@ -21568,7 +22660,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 439,
+   "line": 449,
    "col": 72,
    "end_col": 75,
    "value": 1000000.0,
@@ -21597,7 +22689,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 440,
+   "line": 450,
    "col": 73,
    "end_col": 79,
    "value": 1000.0,
@@ -21626,7 +22718,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 446,
+   "line": 456,
    "col": 38,
    "end_col": 42,
    "value": 0.45,
@@ -21655,7 +22747,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 446,
+   "line": 456,
    "col": 45,
    "end_col": 49,
    "value": 0.16,
@@ -21684,7 +22776,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 449,
+   "line": 459,
    "col": 57,
    "end_col": 60,
    "value": 1000000.0,
@@ -21713,7 +22805,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 450,
+   "line": 460,
    "col": 46,
    "end_col": 50,
    "value": 0.05,
@@ -21742,7 +22834,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 450,
+   "line": 460,
    "col": 53,
    "end_col": 57,
    "value": 1.1,
@@ -21771,7 +22863,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 454,
+   "line": 464,
    "col": 21,
    "end_col": 25,
    "value": 0.18,
@@ -21800,7 +22892,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 454,
+   "line": 464,
    "col": 50,
    "end_col": 51,
    "value": 2,
@@ -21829,7 +22921,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 458,
+   "line": 468,
    "col": 10,
    "end_col": 15,
    "value": 365.0,
@@ -21867,7 +22959,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 460,
+   "line": 470,
    "col": 11,
    "end_col": 15,
    "value": 0.7,
@@ -21896,7 +22988,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 461,
+   "line": 471,
    "col": 8,
    "end_col": 11,
    "value": 1000000.0,
@@ -21934,7 +23026,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 463,
+   "line": 473,
    "col": 50,
    "end_col": 54,
    "value": 0.2,
@@ -21963,7 +23055,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 468,
+   "line": 478,
    "col": 22,
    "end_col": 26,
    "value": 25.0,
@@ -21992,7 +23084,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 473,
+   "line": 483,
    "col": 102,
    "end_col": 107,
    "value": 350.0,
@@ -22021,7 +23113,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 476,
+   "line": 486,
    "col": 57,
    "end_col": 60,
    "value": 1000000.0,
@@ -22050,7 +23142,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 477,
+   "line": 487,
    "col": 49,
    "end_col": 52,
    "value": 1.1,
@@ -22079,7 +23171,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 477,
+   "line": 487,
    "col": 55,
    "end_col": 60,
    "value": 365.0,
@@ -22108,7 +23200,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 477,
+   "line": 487,
    "col": 64,
    "end_col": 67,
    "value": 1000000.0,
@@ -22137,7 +23229,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 477,
+   "line": 487,
    "col": 89,
    "end_col": 92,
    "value": 0.5,
@@ -22166,7 +23258,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 478,
+   "line": 488,
    "col": 41,
    "end_col": 45,
    "value": 0.45,
@@ -22195,7 +23287,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 478,
+   "line": 488,
    "col": 72,
    "end_col": 76,
    "value": 0.4,
@@ -22224,7 +23316,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 479,
+   "line": 489,
    "col": 45,
    "end_col": 49,
    "value": 0.55,
@@ -22253,7 +23345,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 479,
+   "line": 489,
    "col": 52,
    "end_col": 58,
    "value": 1000.0,
@@ -22282,7 +23374,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 481,
+   "line": 491,
    "col": 23,
    "end_col": 28,
    "value": 550.0,
@@ -22311,7 +23403,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 481,
+   "line": 491,
    "col": 52,
    "end_col": 58,
    "value": 1000.0,
@@ -22340,7 +23432,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 482,
+   "line": 492,
    "col": 73,
    "end_col": 76,
    "value": 0.1,
@@ -22369,7 +23461,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 530,
+   "line": 540,
    "col": 24,
    "end_col": 28,
    "value": 40.0,
@@ -22398,7 +23490,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 531,
+   "line": 541,
    "col": 26,
    "end_col": 29,
    "value": 0.1,
@@ -22427,7 +23519,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 577,
+   "line": 587,
    "col": 26,
    "end_col": 30,
    "value": 0.12,

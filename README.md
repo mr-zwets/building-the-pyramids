@@ -118,8 +118,13 @@ uv run pyramids eval plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.y
   height-independent `FLANK_TRACK`/`ROLLING_CRADLE` cycle times, unstable loose wood rollers on
   steep slopes, `0.51 m` step-tread footing, oak-roller crushing under `800 t` Baalbek, realistic
   `4.5 m` capstan circle spacing, and a `~4×` quarry-hauler energy under-bill. Patching all 10 in
-  **Simulator v3.2** left all **3 classic Khufu families** intact (with realistic `~15.6k` site
-  headcount aligning cleanly with Heit el-Ghurab), while rightly breaking the simulator-artifact
-  Wildcards (Stealth #10, Herodotus #5, `4,428` Minimalist #7, Wind-Treadwheel #9, and Khafre
-  `400 t` wooden capstans). See [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md)
-  for the full honest breakdown.
+  **Simulator v3.2** left all **3 classic Khufu families** passing at baseline constants (`~15.6k`
+  site headcount, inside Lehner's Heit el-Ghurab range only after a `v3.2` support-ratio change) and
+  broke the unconventional Wildcards (Stealth #10, Herodotus #5, `4,428` Minimalist #7,
+  Wind-Treadwheel #9, and Khafre `400 t` wooden capstans). Two follow-up audits qualify this: the
+  surviving plans pass in only `14–66%` of draws when the unsourced engine constants vary by `±25%`
+  ([docs/contested-constants.md](docs/contested-constants.md)), and of the 6 Khufu plans that passed
+  in `v3.1` and fail in `v3.2`, 5 are blocked only by categorical rules added in that same uncited
+  review pass (plus budgets)
+  ([reports/rule-ablation-audit.md](reports/rule-ablation-audit.md)). See
+  [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) for the full breakdown.

@@ -7,8 +7,11 @@ how robust the current PASS / HARD_FAIL verdicts are to them. It applies the AGE
 explicit `[low, central, high]` range"* to the engine code itself, which `evidence/primitives.yaml`
 (35 sourced primitives) does not cover.
 
-The audit was run on a clean, frozen checkout of commit `e02a15b` (Simulator v3.2). No engine file
-was modified.
+The audit was first run on a clean, frozen checkout of commit `e02a15b` (Simulator v3.2); Sections
+3.1–3.4 report those numbers. It was re-run on `cadedb2` (v3.3) with identical joint pass fractions
+for all 29 pre-existing Khufu plans (Section 3.5); the files in `reports/` hold the v3.3 run. No
+engine file was modified. A companion rule-ablation audit (Section 3.6) asks the question this
+audit cannot: whether each categorical *rule* should exist at all.
 
 ## 1. Reproduction
 
@@ -98,9 +101,9 @@ or new plans may activate them.
    on constant choices that have no source.
 3. **The casualty log is robust to constant magnitudes, not to rule choice.** The `v3.2` casualties
    (Stealth, Herodotus-Isler, Desert Minimalist, Wind-Treadwheel) fail in 400/400 draws, usually on
-   4–5 gates at once. This audit perturbs thresholds, not categorical rules. Rules such as "no loose
-   rollers above 10% grade" or "Bronze-Age MA ≤ 2.5" are tested only through their numeric threshold.
-   Whether each rule should exist at all needs a human domain review.
+   4–5 gates at once. Those gates are not independent evidence, however: Section 3.6 shows that for
+   5 of the 6 Khufu plans that passed in v3.1 and fail in v3.2, every categorical blocker is one of
+   the 9 uncited rules added in v3.2, and the remaining failures are budgets.
 4. **Several `v3.2` cold-read additions are now the binding constraints.** The summit-cap height
    fraction and summit step width (`gates.py:636, 649`) are the top failure drivers for Strict W1a,
    the subterranean and zero-sheave wildcards. The IER check height (`gates.py:582`) is the top
@@ -121,6 +124,51 @@ constant causes failure). Full table in
 | Blind funicular | `ier_check_height_frac` `+0.153`, `rope_diameter_cap_m` `−0.130`, `extra_bench_face_gain` `+0.043` |
 | 1-bench speedrun | `rope_diameter_cap_m` `−0.183`, `ier_check_height_frac` `+0.136`, `earthwork_m3_day_masonry` `−0.037` |
 | Hybrid external ramp | `shift_heat_factor_1shift` `−0.137`, `haulers_per_m_lane` `−0.094`, `headway_spiral_s` `+0.064` |
+
+### 3.5 Re-run on v3.3 (`cadedb2`)
+
+| Quantity | v3.2 | v3.3 |
+|---|---:|---:|
+| Literals audited | 694 | 728 |
+| Non-identity literals flipping ≥ 1 verdict (`±10%` / `±25%`) | 21 / 56 | 25 / 59 |
+| Joint pass fractions of the 29 pre-existing plans | — | identical to v3.2 |
+| `wildcard-stealth-v33-honest-v1` (new, baseline PASS) | — | **8%** |
+
+The new low-trace Stealth plan is the most fragile PASS in the repository: it fails on `G4` in 288
+and on `G5` in 204 of 400 draws.
+
+### 3.6 Rule-ablation audit (v3.3)
+
+`uv run python scripts/rule_ablation_audit.py` →
+[reports/rule-ablation-audit.md](../reports/rule-ablation-audit.md). Each of the `95`
+`*_violations.append(...)` sites in `gates.py` / `supply.py` is one rule (83 categorical, 12 budget;
+1 has a citation within 3 lines). For each failing Khufu plan the audit finds a 1-minimal set of
+rules whose removal lets it pass, separately for categorical rules with all budgets lifted. Each rule
+is dated by the first commit containing its condition line.
+
+| Categorical blockers by version introduced | ATTESTED | NOVEL_COMPATIBLE | TENSIONED |
+|---|---:|---:|---:|
+| v1 | 6 | 4 | 4 |
+| v2 – v2.6 | 7 | 3 | 2 |
+| **v3.2 (9 rules, cold-read pass)** | **1** | **16** | **3** |
+
+- The rule-site count rose at every engine commit, `32 → 95`, and was never reduced.
+- 6 Khufu plans passed in v3.1 and fail in v3.2. For 5 (Stealth, Herodotus-Isler, Desert Minimalist,
+  hydro-roll tower, green-Sahara elephants) every categorical blocker is a v3.2 rule; Wind-Treadwheel
+  is also blocked by a v2.1 capstan rule activated by the v3.2 `4.5 m` capstan spacing.
+- 2 failing plans (`03b-hatnub-plus-counterweight`, `05b-scheuring-steelman-4track`) fail on budgets
+  only: they are too slow or too timber/fuel-hungry for the assumed limits, not physically blocked.
+  `HARD_FAIL` currently does not distinguish the two.
+- The failing published-theory baselines (Hatnub steep ramp, Houdin internal spiral, Scheuring,
+  Rosell Roig un-steelmanned) are blocked by v1–v2.1 rules (crew packing, wall `FoS`, rope `FoS`),
+  so the mainstream families are not shielded by rule choice either; they pass only in steelmanned
+  form.
+
+The v3.2 rules (step-tread width, Grand Gallery handover, roller crushing, loose rollers above 10%
+grade, crest redirection on steep faces, deck packing) may each be physically right. None cites a
+source, they were added in one AI review pass triggered by unconventional plans that passed, and
+they now carry most of the categorical case against those plans. They are the first rules a human
+rigging or geotechnical engineer should review.
 
 ## 4. Contested Constants
 
@@ -145,7 +193,7 @@ Locations are at `e02a15b`. The audit script matches by source line, not line nu
 | `summit_min_step_w_m` | `0.35 m` | `gates.py:649` | 0 / 6 | Minimum summit step width for lever staging. | Source (lever crew footing) |
 | `ier_check_height_frac` | `0.88` | `gates.py:582` | 3 / 4 | IER width is checked at the course at 88% of height rather than across the whole phase. Already flagged by Agent #1's whistleblower notes and still open. | Check every course in the phase; remove the constant |
 | `ier_min_vert_pitch_m` | `2.5 m` | `gates.py:614` | 0 / 3 | Vertical headroom between IER wraps. | Derive from load height + crew clearance |
-| `hatnub_max_grade` | `0.25` | `gates.py:1494, 1830` | 2 / 8 | Error message calls it "Khufu-attested (14°)". The ramp is attested at the Hatnub travertine quarry and dated to Khufu's reign, not observed at Giza. The threshold should equal the published measured slope, with its uncertainty, and no Hatnub entry exists yet in `evidence/`. | Primary publication of the Hatnub ramp `[verify in E2]` |
+| `hatnub_max_grade` | `0.25` | `gates.py:1494, 1830` | 2 / 8 | Error message calls it "Khufu-attested (14°)". The ramp is attested at the Hatnub travertine quarry and dated to Khufu's reign, not observed at Giza. `docs/external-validation-and-citations.md` records the published slope as `≥ 20%`; the engine cap of `25%` is not that number, and no Hatnub entry exists yet in `evidence/`. | Primary publication of the Hatnub ramp `[verify in E2]` |
 
 ### 4.3 Crew packing and traction (`G5`)
 
@@ -160,7 +208,7 @@ Locations are at `e02a15b`. The audit script matches by source line, not line nu
 |---|---:|---|---:|---:|---:|---|
 | `shift_heat_factor_1shift` | `0.85` | `gates.py:1894`, `supply.py:364` | 1 / 3 | 22.2 | 14% | Fraction of a shift that is productive. Changes duration linearly for every plan. |
 | `shift_heat_factor_2shift` / `two_shift_daily_mult` | `0.82` / `1.35` | `gates.py:1894, 1896` | 0 / 1 | 15.3 | 6% | `1.35` replaced `1.55` in `v3.2` with no source. It decides whether 2-shift plans (Houdin steelman, speedrun) pass. |
-| `headway_*_s` (straight 180, spiral 210, IER 280, zigzag 360, internal 420) | s | `gates.py:2028–2036` | 0–1 / 0–2 | up to 7.7 | up to 19% | Fixed per edge type, not derived from speed, path length and corner dwell (unlike `FLANK_TRACK` after `v3.2`). Their ratios partly set the ranking between ramp architectures. Rosell Roig's published 4–6 min IER dispatch headway brackets the IER value only. |
+| `headway_*_s` (straight 180, spiral 210, IER 280, zigzag 360, internal 420) | s | `gates.py:2028–2036` | 0–1 / 0–2 | up to 7.7 | up to 19% | Fixed per edge type, not derived from speed, path length and corner dwell (unlike `FLANK_TRACK` after `v3.2`). Their ratios partly set the ranking between ramp architectures. For `06b-rosell-roig-steelman` (v3.3), bulk stacking is `19.77 yr` at every IER grade from `4°` to `10°` and scales linearly with this headway (`200 s → 15.5 yr`, `360 s → 26.7 yr` total), so ramp steepness does not slow hauling in the throughput model; only the `G5` traction check sees grade. |
 | `pace_ref_mu` | `0.18` | `gates.py:2072` | 1 / 1 | 3.0 | 5% | Reference friction used to scale headway; should be the plan's own primitive. |
 | `earthwork_m3_day_loose` / `_masonry` | `1200` / `600 m³/d` | `gates.py:2166–2167` | 1 / 1 | **27.3** / 1.0 | 0% | Site-wide temp-works rate that does not scale with crew size. The single largest duration effect found. |
 | `lever_stack_workforce_frac` | `0.55` | `gates.py:2051` | 0 / 1 | 7.5 | 24% | Share of workforce available to lever tiers. |

@@ -43,3 +43,30 @@ def test_multi_mutation_is_column_safe() -> None:
     lits = audit._collect_literals("m", src)
     out = audit._multi_mutated_source(src, [(lits[0], 0.5), (lits[1], 0.25)])
     assert out == b"x = 0.5 if a else 0.25\n"
+
+
+def _load_rule_audit() -> ModuleType:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    spec = importlib.util.spec_from_file_location(
+        "rule_ablation_audit", ROOT / "scripts" / "rule_ablation_audit.py"
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_rule_ablation_instrumentation_roundtrip() -> None:
+    audit = _load_rule_audit()
+    src = b"def f(x):\n    g1_violations = []\n    if x > 1:\n        g1_violations.append(\n            'too big'\n        )\n    return g1_violations\n"
+    sites = audit._rule_sites("m", src)
+    assert len(sites) == 1 and sites[0]["condition"] == "x > 1"
+    ns: dict[str, object] = {}
+    exec(compile(audit._variant(src, list(enumerate(sites)), set()), "m", "exec"), ns)
+    audit._FIRED.clear()
+    fired = audit._FIRED
+    assert ns["f"](2) == ["too big"]  # type: ignore[operator]
+    assert fired == {0}
+    ns2: dict[str, object] = {}
+    exec(compile(audit._variant(src, list(enumerate(sites)), {0}), "m", "exec"), ns2)
+    assert ns2["f"](2) == []  # type: ignore[operator]

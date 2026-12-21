@@ -421,6 +421,20 @@
     "G7": 400
    }
   },
+  "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
+   "baseline": "PASS",
+   "pass_fraction": 0.08,
+   "years_p10": 16.63,
+   "years_p50": 19.99,
+   "years_p90": 23.52,
+   "fail_gate_counts": {
+    "G2": 182,
+    "G4": 288,
+    "G5": 204,
+    "G6": 5,
+    "G7": 5
+   }
+  },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
@@ -665,6 +679,28 @@
    [
     "meg_file_spacing_m",
     0.0339
+   ]
+  ],
+  "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": [
+   [
+    "gallery_sheave_width_frac",
+    -0.1538
+   ],
+   [
+    "hatnub_max_grade",
+    -0.1445
+   ],
+   [
+    "rope_diameter_cap_m",
+    -0.1404
+   ],
+   [
+    "ier_check_height_frac",
+    0.1119
+   ],
+   [
+    "earthwork_m3_day_masonry",
+    -0.0749
    ]
   ],
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": [

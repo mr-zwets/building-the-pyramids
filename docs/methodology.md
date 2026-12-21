@@ -125,7 +125,7 @@ still harbor hidden bugs. Targeted single-objective Wildcards walk deliberately 
 (`LEVER_TIER`, `ROLLING_CRADLE`, `oxen_team`, `capstan_winch`, `WATER_LOCK`, `FLANK_TRACK`,
 `partial_cast_core`), surfacing both real boundary behavior and untested-branch exploits.
 
-### Stage 6 — Zero-History Cold-Read Domain Audit (The Crucial `v3.2` Lesson!)
+### Stage 6 — Zero-History Cold-Read Domain Audit (The `v3.2` Lesson)
 After 5 rounds of internal AI red-teaming and 3 waves of Wildcards (`v3.1`), we ran **three
 completely fresh, zero-history cold-read critics** instructed to give *zero flattery* and grade
 every flagship claim `A–D` while checking raw code equations.
@@ -180,6 +180,16 @@ cold-read domain engineering scrutiny**.
 4. **Never call internal LLM loops "peer review."** Use automated multi-perspective AI red-teaming
    as a rapid pre-audit, then finish with a **zero-history cold-read audit** focused specifically on
    real-world geometry, field operations, and overclaim removal.
-5. **Run Targeted Wildcards after stabilization — and treat shocking Wildcard "miracles" as
-   suspected simulator bugs first!** If a Wildcard suddenly dissolves a 4,500-year-old engineering
-   constraint, check your equations before writing a headline.
+5. **Run Targeted Wildcards after stabilization, and treat every surprising PASS as a suspected
+   simulator bug — mainstream ones included.** If a Wildcard suddenly dissolves a 4,500-year-old
+   engineering constraint, check your equations before writing a headline. Apply the same scrutiny to
+   a steelmanned textbook plan that passes on a 0-slack margin.
+6. **Audit symmetrically.** Bug hunts triggered only by unconventional successes add rules that only
+   fail unconventional plans. The rule-site count in `gates.py` + `supply.py` rose at every engine
+   commit (`32 → 95`), and the `v3.2` audit's 9 new categorical rules decide 16 of 23 categorical
+   blocker pairs on `NOVEL_COMPATIBLE` Khufu plans but 1 of 14 on `ATTESTED` ones
+   ([reports/rule-ablation-audit.md](../reports/rule-ablation-audit.md)). Each review round should
+   also include a reviewer tasked with finding over-strict or unsourced rules, and every new rule
+   needs a citation or a stated physical derivation before it may fail a plan. Re-run
+   `scripts/constant_sensitivity_audit.py` and `scripts/rule_ablation_audit.py` after every engine
+   change.

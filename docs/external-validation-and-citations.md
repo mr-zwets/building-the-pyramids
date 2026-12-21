@@ -43,6 +43,16 @@ Engine 1 (`supply_mode="infinite_base"`) and Engine 2 (`supply_mode="coupled"`):
 burst pulling (`~360 N/worker`) or half the friction (`mu_k ≈ 0.08`, e.g., rollers/lubricated
 runners). This is an authentic, falsifiable assumption difference — *not* a bug to tune away.
 
+**Qualifier on the timeline agreement (added after a follow-up check, `cadedb2`):** the `21.07 yr`
+figure is not an independent reproduction of Rosell Roig's schedule. (1) The comparison plan is
+`06b-rosell-roig-steelman`, which was built from his published geometry and parameters. (2) In the
+throughput model the IER timeline does not depend on grade: bulk stacking is `19.77 yr` at every IER
+grade from `4°` to `10°`, and it is set by the hardcoded `headway_s = 280.0` (`gates.py`), which lies
+inside his published `4–6 min` dispatch headway. Sweeping that constant across his range
+(`240–360 s`) gives `18.3–26.7 yr` total. The agreement therefore restates an input. The hauler-count
+disagreement (`47` vs. `24–25`) is the informative part of this comparison. See
+[contested-constants.md](contested-constants.md) §4.4.
+
 ### 2.2 Diary of Merer (Tallet 2017) — Explicit Anti-Circularity Disclosure
 - **NOT independent on per-phyle rate:** `supply.py:170` hardcodes `220 m³/month/phyle` (`~200`
   blocks/month at `~1.1 m³`/block, `40` men/phyle), which was **directly calibrated to Merer** —

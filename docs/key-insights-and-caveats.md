@@ -33,7 +33,8 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
 > are deterministic results at one set of engine constants, most of which carry no source. Under a
 > joint `±25%` perturbation of the 31 unsourced constants that decide Khufu verdicts, the passing
 > plans pass in only 14–66% of draws (Strict W1a 61%, Houdin 2-shift 27%, Rosell Roig IER 14%),
-> while the `v3.2` casualty wildcards fail in 100%. The `~15.6k` headcount match with Heit el-Ghurab
+> while the `v3.2` casualty wildcards fail in 100% (but rest on 9 uncited `v3.2` rules; see
+> [rule-ablation-audit.md](../reports/rule-ablation-audit.md)). The `~15.6k` headcount match with Heit el-Ghurab
 > follows a `v3.2` parameter change (`support_ratio 0.16 → 0.28`) and is not independent
 > validation. See [contested-constants.md](contested-constants.md).
 
@@ -69,8 +70,9 @@ dolerite pounding + `5%` selective copper sawing (`Stocks 2003`; `Arnold 1991`),
 
 ### Finding 2 — Quarry-Bench Phase Flip & Why Nile Canals / Huge Headcounts Barely Move Khufu's Schedule (Exp 7)
 Perturbing every disputed assumption one-at-a-time on our 0-slack strict `W1a` Khufu reference build
-(`agent3-strict-w1a-v7`, `v3.2` energy-consistent workforce `~15.6k` — aligning directly with
-Lehner's `15,000–25,000` Heit el-Ghurab estimate!) separates parameters into **true bottlenecks**
+(`agent3-strict-w1a-v7`, `v3.2` workforce `~15.6k`, inside Lehner's `15,000–25,000` Heit el-Ghurab
+estimate only after the `v3.2` `support_ratio 0.16 → 0.28` change, so not independent validation;
+see [contested-constants.md](contested-constants.md) §5) separates parameters into **true bottlenecks**
 vs. **surprisingly flat variables**:
 
 | Disputed Assumption Perturbation (`agent3-strict-w1a-v7`, `v3.2`) | Verdict | Base | Shock `P50` | On-Time (`27 yr`) | Quantitative Takeaway |
@@ -110,12 +112,12 @@ megalithic sites maps a clean mechanical phase boundary:
 - **Giza Khafre Mortuary Temple — `400 t` peak monolith:** **`0/56` PASS** on direct human pulling
   (`G5` margin `-0.45` at `0%`). Under `v3.2`'s realistic `4.5 m` capstan sweep-bar circle spacing,
   even Bronze-Age wooden capstans (`wildcard-khafre-400t-bronze-age-v1`) **now fail `G5`** (`1,890 >
-  1,152` operators in a `54 m` forecourt) — aligning cleanly with archaeology, which finds **no
+  1,152` operators in a `54 m` forecourt) — consistent with archaeology, which finds **no
   capstan sockets** on the cleared Khafre bedrock and instead observes **basal lever bosses**
   indicative of short-stroke lever-inching over `< 250 m` (not yet modeled as a dedicated edge type).
 - **Baalbek Temple of Jupiter (`800 t` Trilithon → `1,050 t` → `1,650 t` DAI 2014):** **`0/56` PASS**
   on direct human hauling (`G5 -0.73`), and under `v3.2` even Roman oak rollers **crush** (`22.9 MPa
-  > 15.5 MPa` perp bearing, `FoS = 0.68`)! Switching to **Adam (1977)'s greased oak skids
+  > 15.5 MPa` perp bearing, `FoS = 0.68`). Switching to **Adam (1977)'s greased oak skids
   (`flat_sledge`) + multi-row Roman capstan workyard (`>= 24 m` wide, iron-axled *polyspaston*,
   `MA = 6×`)** passes `800 t` cleanly (`~1.1 yr`, `G5 +0.09`). Pushing further, Vitruvian wooden
   sheaves saturate around `MA_eff <= 8.33×` (`η_s = 0.88`), placing `1,050 t` *Hajar al-Hibla* near
@@ -184,8 +186,11 @@ cracked-base toe bearing (`q_max = 2W / 3x_res` when `e > B/6`):
 ## 2. Surviving Arid `2560 BCE` Khufu Architectures & The `v3.2` Cold-Read Audit Casualty Log
 
 ### 2A. What Actually Survives `v3.2` Physics (3 Classic Families + 1 Theoretical AI Hybrid)
-After `v3.2` closed the 10 cold-read physics and Giza geography bugs, **every archaeologically
-grounded mainstream family survived intact**, while speculative simulator-artifact Wildcards broke:
+After `v3.2` closed the 10 cold-read physics and Giza geography bugs, the three published-theory
+families still pass at baseline constants, while the unconventional Wildcards in 2B broke. Under joint
+`±25%` variation of the unsourced engine constants they pass in `61%` (Strict W1a), `27%` (Houdin
+2-shift) and `14%` (Rosell Roig IER) of draws, so this simulator does not rank them
+([contested-constants.md](contested-constants.md) §3):
 
 | Arid `2560 BCE` Khufu Architecture (`Simulator v3.2`) | Status / Lineage | Representative Plan | Base / P90 (On-Time) | Site HC | Exp 5 (`200` Draws) | Key Historical / Engineering Tension |
 |---|---|---|---|---:|---:|---|
@@ -194,19 +199,27 @@ grounded mainstream family survived intact**, while speculative simulator-artifa
 | **3. 4-Channel Recessed Integrated Edge-Ramp (IER) + Grand Gallery / Core Spine** | **Core Classic (`Rosell Roig 2025/26`, `NOVEL_COMPATIBLE`)** | `06b-rosell-roig-steelman` / `wildcard-20yr-1bench-speedrun-v1` | `~21 / 29 yr` (`71%`) / `~13.1 / 17.2 yr` (`100%`, 2-shift) | `~8.3–18.5k` | `44%` | Near-zero ramp spoil (`0.01M m³`) & open corners; tensioned by absence of 4-channel core seams, tight Course-1 `6.34 t` traction, & unattested sheaves. |
 | **4. Lower Ramp (`43 m`) + Perched Living-Ballast `52°` Funiculars + Core Spine** | **Theoretical AI Hybrid (`NOVEL_COMPATIBLE` — Boundary Probe)** | `agent1-blind-balanced-funicular-hybrid` | `~18.6 / 24.9 yr` (`98%`) | `~22.9k` | **`100%`** | **Mathematically optimal under 1D energy/timber screens, physically high-risk & unattested in real rigging:** stitching 4 distinct lifting systems + sliding 50–80 live riders down `52°` wet-mud rails every 5 min has severe real-world safety/settlement hazards and zero Giza traces. |
 
-### 2B. The `v3.2` Cold-Read Audit Casualty Log (Wildcards Broken by Real Physics!)
-Prior to `v3.2`, several exciting Wildcards passed our internal AI red-teamed simulator (`v2.6–v3.1`).
-A zero-history 3-critic Cold-Read Audit (Egyptologist, Civil/Rigging Engineer, Science Editor)
-caught **10 concrete physical and geographic omissions** in ~20 minutes. Patching them in `v3.2`
-immediately broke every simulator-artifact Wildcard — an instructive demonstration of why human
-domain inspection remains indispensable:
+### 2B. The `v3.2` Cold-Read Audit Casualty Log (Wildcards Broken by `v3.2` Rules)
+Prior to `v3.2`, several Wildcards passed our internal AI red-teamed simulator (`v2.6–v3.1`). A
+zero-history 3-critic Cold-Read Audit (AI personas: Egyptologist, Civil/Rigging Engineer, Science
+Editor; not human experts) reported **10 physical and geographic omissions**. Patching them in `v3.2`
+broke every Wildcard below.
 
-| Archived Wildcard (`plans/wildcards/`) | Pre-`v3.2` Claim (Retracted!) | **`v3.2` Real Physics Verdict** | Exact Simulator Bug(s) Exposed by Cold-Read Audit |
+> **Rule-ablation qualifier** ([reports/rule-ablation-audit.md](../reports/rule-ablation-audit.md)):
+> 6 Khufu plans passed in `v3.1` and fail in `v3.2` (Stealth, Herodotus-Isler, Desert Minimalist,
+> Wind-Treadwheel, hydro-roll tower, green-Sahara elephants). For 5 of them every categorical rule
+> that now blocks them was introduced in `v3.2` (`9` rules, none cited); Wind-Treadwheel is also
+> blocked by a `v2.1` capstan rule that the `v3.2` `4.5 m` capstan spacing activated. Their other
+> failures are duration, fuel or timber budgets. These failures are robust to `±25%` threshold changes but not yet to the question
+> of whether each `v3.2` rule is correct. That needs a sourced or human-expert review of those 9
+> rules (listed in the report).
+
+| Archived Wildcard (`plans/wildcards/`) | Pre-`v3.2` Claim (withdrawn) | **`v3.2` Verdict** | Exact Simulator Bug(s) Exposed by Cold-Read Audit |
 |---|---|---|---|
-| **#10: Zero-Evidence Stealth Architect** (`wildcard-stealth-zero-trace-v1.yaml`) | *"Dissolves missing ramp paradox (`18.7 yr`, `0 m³` masonry)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — blows up to `48.1 yr`!** | (1) **Wrong end & height of Grand Gallery:** real gallery starts north of center (`z=21.3 m`), rises southward, and **ends at `42.9 m`** (`21.6 m` below Campbell's chevrons); (2) hardcoded `240 s` `FLANK_TRACK` headway hid `1.73 m/s` hoisting (`10×` cap); (3) impossible loose `rolling_wood` rollers on `20%` and `51.84°` slopes + wood crushing; (4) `633 > 270` crest-hauler crowding on Course 184 deck. |
-| **#1: Herodotus-Isler Family #5** (`wildcard-herodotus-isler-steelman-v1.yaml`) | *"Resurrects zero-ramp Herodotus (`20.1 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — blows up to `40.7 yr`!** | (1) Khufu's `51.84°` step tread (`0.51–0.70 m`) is too narrow for `1.1–1.4 m` multi-tonne blocks + 14-man lever crew without exterior scaffolding; (2) loose `rolling_wood` on `51.84°` face; (3) height-independent `260 s` `ROLLING_CRADLE` headway. |
-| **#7: `4,428`-Worker Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | *"Minimum viable state is `~4,400` people (`20.9 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G7`) — HC jumps to `5,514+`!** | (1) Same impossible `z = 22.9 m` Grand Gallery handover (`G2`); (2) loose `rolling_wood` unstable on `16–22%` grade (`sin θ > μ_r cos θ`) + Hertzian crushing (`G4/G5`); (3) `supply.py` under-billed quarry haulers by `~4×` vs. work-energy (`752 MJ/day`), assigned `28` people to `550` donkeys, and used an ultra-lean `16%` camp ratio. |
-| **#9: Wind-Sail & Treadwheel** (`wildcard-wind-treadwheel-v1.yaml`) | *"Zero-ramp, zero-CW PASS (`19.7 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — blows up to `42.5 yr`!** | Loose `rolling_wood` on `51.84°`, unshored `0.43 m` apex step-levers from Course 163, height-independent cradle kinematics, and `4.5 m` capstan circle spacing (`651 > 384`). *(Note: the **negative** finding — Giza's `4–6 m/s` Etesian winds hitting a `5–7 kN` direct-torque wall without impossible gears — remains completely valid!)* |
+| **#10: Zero-Evidence Stealth Architect** (`wildcard-stealth-zero-trace-v1.yaml`) | *"Dissolves missing ramp paradox (`18.7 yr`, `0 m³` masonry)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `48.1 yr`** | (1) **Wrong end & height of Grand Gallery:** real gallery starts north of center (`z=21.3 m`), rises southward, and **ends at `42.9 m`** (`21.6 m` below Campbell's chevrons); (2) hardcoded `240 s` `FLANK_TRACK` headway hid `1.73 m/s` hoisting (`10×` cap); (3) impossible loose `rolling_wood` rollers on `20%` and `51.84°` slopes + wood crushing; (4) `633 > 270` crest-hauler crowding on Course 184 deck. |
+| **#1: Herodotus-Isler Family #5** (`wildcard-herodotus-isler-steelman-v1.yaml`) | *"Resurrects zero-ramp Herodotus (`20.1 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `40.7 yr`** | (1) Khufu's `51.84°` step tread (`0.51–0.70 m`) is too narrow for `1.1–1.4 m` multi-tonne blocks + 14-man lever crew without exterior scaffolding; (2) loose `rolling_wood` on `51.84°` face; (3) height-independent `260 s` `ROLLING_CRADLE` headway. |
+| **#7: `4,428`-Worker Desert Minimalist** (`wildcard-desert-minimalist-v1.yaml`) | *"Minimum viable state is `~4,400` people (`20.9 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G7`) — HC `5,514+`** | (1) Same impossible `z = 22.9 m` Grand Gallery handover (`G2`); (2) loose `rolling_wood` unstable on `16–22%` grade (`sin θ > μ_r cos θ`) + Hertzian crushing (`G4/G5`); (3) `supply.py` under-billed quarry haulers by `~4×` vs. work-energy (`752 MJ/day`), assigned `28` people to `550` donkeys, and used an ultra-lean `16%` camp ratio. |
+| **#9: Wind-Sail & Treadwheel** (`wildcard-wind-treadwheel-v1.yaml`) | *"Zero-ramp, zero-CW PASS (`19.7 yr`)"* | **`HARD_FAIL` (`G2, G4, G5, G6, G7`) — `42.5 yr`** | Loose `rolling_wood` on `51.84°`, unshored `0.43 m` apex step-levers from Course 163, height-independent cradle kinematics, and `4.5 m` capstan circle spacing (`651 > 384`). *(Note: the **negative** finding — Giza's `4–6 m/s` Etesian winds hitting a `5–7 kN` direct-torque wall without impossible gears — remains completely valid!)* |
 | **#4: Khafre `400 t` Bronze-Age Capstans** (`wildcard-khafre-400t-bronze-age-v1.yaml`) | *"60–80 wooden capstans solve Khafre `400 t` (`1.77 yr`)"* | **`HARD_FAIL` (`G5`: `1,890 > 1,152` operators)** | Realistic `4.5 m` capstan sweep-bar circle spacing (replacing `1.5 m`) blocks packing `1,890` capstan operators into a `54 m` yard — matching archaeology (no bedrock capstan sockets at Khafre; real blocks show basal lever bosses). |
 | **#11: Baalbek `800 t` on Plain Oak Rollers** (`wildcard-baalbek-roman-limit-v1.yaml`) | *"800 t passes on Roman oak rollers (`1.08 yr`)"* | **`HARD_FAIL` (`G4` oak crushing `22.9 > 15.5 MPa` + `G5`)** | Removing the `has_hardened_tech` wood-crushing bypass shows `800 t` crushes plain oak rollers! Switching Archetype D to **Adam (1977)'s greased oak skids (`flat_sledge`) + `24 m` workyard** restores `800 t PASS` (`1.08 yr`) while `1,650 t` DAI still `HARD_FAIL`s `G5`. |
 

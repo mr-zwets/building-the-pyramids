@@ -1,0 +1,2775 @@
+{
+ "site": "giza-khufu",
+ "source": "cadedb2",
+ "rules": [
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g1_violations",
+   "line": 351,
+   "col": 16,
+   "end_line": 354,
+   "end_col": 17,
+   "cond_line": 350,
+   "condition": "disp > sink_cap",
+   "message": "g1_violations.append( f\"Phase '{phase.name}': disposed temp fill {disp:,.0f} m3 exceeds \" f\"spoil sink '{phase.spoil_sink}' capacity ({sink_cap:,.0f} m3)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g1_violations",
+   "line": 463,
+   "col": 8,
+   "end_line": 465,
+   "end_col": 9,
+   "cond_line": 460,
+   "condition": "disposed_vol > total_sink_cap",
+   "message": "g1_violations.append( f\"Total disposed spoil {disposed_vol:,.0f} m3 exceeds all site sinks ({total_sink_cap:,.0f} m3)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 518,
+   "col": 20,
+   "end_line": 521,
+   "end_col": 21,
+   "cond_line": 517,
+   "condition": "run_m > max_run",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': ramp/track run {run_m:.0f} m overflows \" f\"{face} plateau boundary ({max_run:.0f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 539,
+   "col": 16,
+   "end_line": 542,
+   "end_col": 17,
+   "cond_line": 538,
+   "condition": "phase.corner_turn_pad_m < req_pad",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m \" f\"< required {req_pad:.2f} m for {blk_l:.1f}x{blk_w:.1f} m sledge\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 554,
+   "col": 16,
+   "end_line": 558,
+   "end_col": 17,
+   "cond_line": 553,
+   "condition": "avail_straight < 12.0",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': zigzag hairpin collapse at Course {c_end.course} \" f\"(face {top_side:.1f} m - 2x{phase.corner_turn_pad_m:.1f} m pads = \" f\"{avail_straight:.1f} m < 12.0 m minimum straight ra",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 563,
+   "col": 12,
+   "end_line": 566,
+   "end_col": 13,
+   "cond_line": 562,
+   "condition": "phase.edge_type == EdgeType.SPIRAL_RAMP and len(phase.active_faces) < 4",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': continuous 90-deg spiral_ramp requires all 4 faces \" f\"(got {len(phase.active_faces)}; use zigzag_ramp for open-face 180-deg switchbacks)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 592,
+   "col": 16,
+   "end_line": 595,
+   "end_col": 17,
+   "cond_line": 591,
+   "condition": "req_width > width_cap",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': track/ramp width {req_width:.1f} m exceeds \" f\"Course {check_c.course} usable face width {width_cap:.1f} m\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 607,
+   "col": 20,
+   "end_line": 610,
+   "end_col": 21,
+   "cond_line": 606,
+   "condition": "vert_pitch < req_pitch",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': clinging spiral vertical wrap pitch {vert_pitch:.2f} m \" f\"at Course {check_c.course} < required {req_pitch:.2f} m (helical wrap collision)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 615,
+   "col": 20,
+   "end_line": 618,
+   "end_col": 21,
+   "cond_line": 614,
+   "condition": "vert_pitch < 2.5",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': recessed IER vertical pitch {vert_pitch:.2f} m \" f\"at Course {check_c.course} < 2.50 m minimum headroom\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 621,
+   "col": 20,
+   "end_line": 625,
+   "end_col": 21,
+   "cond_line": 620,
+   "condition": "len(phase.active_faces) >= 3 and 2.0 * req_width > check_c.side_length_m",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': opposite-face IER channels (2 x {req_width:.1f} m = \" f\"{2.0 * req_width:.1f} m) collide across Course {check_c.course} core width \" f\"({check_c.side_length_m:.1f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b3cfc",
+    "version": "v2.7",
+    "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
+   },
+   "commit": "b6b3cfc",
+   "version": "v2.7",
+   "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 644,
+   "col": 20,
+   "end_line": 648,
+   "end_col": 21,
+   "cond_line": 643,
+   "condition": "min_step_w < req_ledge_m",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': bulk step-lever tread width {min_step_w:.2f} m \" f\"< {req_ledge_m:.2f} m required for {max_blk_d:.2f} m block + lever crew footing \" f\"(unshored step-levering requires wide-s",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 650,
+   "col": 16,
+   "end_line": 653,
+   "end_col": 17,
+   "cond_line": 649,
+   "condition": "min_step_w < 0.35",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': upper course step width {min_step_w:.2f} m too narrow \" f\"for summit lever staging\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 665,
+   "col": 16,
+   "end_line": 668,
+   "end_col": 17,
+   "cond_line": 664,
+   "condition": "mp.turn_pad_width_m < req_meg_pad",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' 90-deg turn pad {mp.turn_pad_width_m:.2f} m < required \" f\"{req_meg_pad:.2f} m for {meg.length_m:.1f} m monolith\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 670,
+   "col": 12,
+   "end_line": 673,
+   "end_col": 13,
+   "cond_line": 669,
+   "condition": "mp.corridor_width_m < meg.width_m + 1.0",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.2f} m too tight for \" f\"{meg.width_m:.2f} m wide monolith + clearance\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 676,
+   "col": 12,
+   "end_line": 679,
+   "end_col": 13,
+   "cond_line": 675,
+   "condition": "meg_face_w > 0.0 and mp.corridor_width_m > meg_face_w * 0.85",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.1f} m exceeds usable face \" f\"width {meg_face_w * 0.85:.1f} m at z={meg.elevation_z_m:.1f} m\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 685,
+   "col": 16,
+   "end_line": 688,
+   "end_col": 17,
+   "cond_line": 684,
+   "condition": "meg_run_m > south_cap",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' incline run ({meg_run_m:.0f} m at z={meg.elevation_z_m:.1f} m) \" f\"overflows south plateau boundary ({south_cap:.0f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "3155e38",
+    "version": "v2.2",
+    "summary": "Simulator v2.2: Round 4 Pharaoh agents + Round 2 peer-review loophole closures"
+   },
+   "commit": "3155e38",
+   "version": "v2.2",
+   "summary": "Simulator v2.2: Round 4 Pharaoh agents + Round 2 peer-review loophole closures"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 706,
+   "col": 16,
+   "end_line": 709,
+   "end_col": 17,
+   "cond_line": 705,
+   "condition": "mp.handover_elevation_m > deliv_max_z + 1.0",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' counterweight handover z={mp.handover_elevation_m:.1f} m \" f\"exceeds delivering straight/Hatnub ramp top (z={deliv_max_z:.1f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "f51c3e9",
+    "version": "v2.5",
+    "summary": "Simulator v2.5 Steady-State Certified (3/3 0 P0s): add Exp 6 census, Exp 7 sensitivity & P"
+   },
+   "commit": "f51c3e9",
+   "version": "v2.5",
+   "summary": "Simulator v2.5 Steady-State Certified (3/3 0 P0s): add Exp 6 census, Exp 7 sensitivity & P"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 721,
+   "col": 16,
+   "end_line": 726,
+   "end_col": 17,
+   "cond_line": 720,
+   "condition": "site.has_grand_gallery and meg.elevation_z_m > 45.0 and mp.handover_elevation_m < 41.5",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' Grand Gallery counterweight handover z={mp.handover_elevation_m:.1f} m \" f\"< 41.5 m: real Grand Gallery begins north of center (z=21.3 m), rises southward at 26.2 deg, \" f\"and ",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 731,
+   "col": 16,
+   "end_line": 735,
+   "end_col": 17,
+   "cond_line": 729,
+   "condition": "z_center_max < meg.elevation_z_m - 0.5",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' internal counterweight slipway (grade={mp.grade_tan_theta:.2f} \" f\"from handover z={mp.handover_elevation_m:.1f} m) reaches only z={z_center_max:.1f} m \" f\"at pyramid center (<",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 745,
+   "col": 12,
+   "end_line": 748,
+   "end_col": 13,
+   "cond_line": 737,
+   "condition": "mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref is not None and plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_param",
+   "message": "g2_violations.append( f\"Megalith '{meg.id}' at z={meg.elevation_z_m:.1f} m cannot be lifted vertically above \" f\"handover z={mp.handover_elevation_m:.1f} m via grade={mp.grade_tan_theta:.3f} lever-inching\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 764,
+   "col": 20,
+   "end_line": 769,
+   "end_col": 21,
+   "cond_line": 763,
+   "condition": "cov_phase.corner_turn_pad_m < req_cov_pad",
+   "message": "g2_violations.append( f\"Upper monolith '{meg.id}' at z={meg.elevation_z_m:.1f} m sits above \" f\"megalith handover ({mp.handover_elevation_m:.1f} m) and cannot navigate \" f\"phase '{cov_phase.name}' turn pad ({cov_phase.co",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 773,
+   "col": 8,
+   "end_line": 773,
+   "end_col": 102,
+   "cond_line": 772,
+   "condition": "site.has_grand_gallery and not mp.bridging_over_grand_gallery",
+   "message": "g2_violations.append(\"Plan omits temporary bridging/shoring across open Grand Gallery trench\")",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g2_violations",
+   "line": 777,
+   "col": 8,
+   "end_line": 779,
+   "end_col": 9,
+   "cond_line": 776,
+   "condition": "sf.corners_kept_exposed == 0 and not sf.has_internal_or_notched_sightlines",
+   "message": "g2_violations.append( \"All 4 monument corners occluded with no notched or internal surveying sightline protocol\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g3_violations",
+   "line": 853,
+   "col": 16,
+   "end_line": 856,
+   "end_col": 17,
+   "cond_line": 848,
+   "condition": "phase.edge_type == EdgeType.HATNUB_RAMP and phase.retaining_wall_type != \"dressed_stone_retained\"",
+   "message": "g3_violations.append( f\"Phase '{phase.name}': Hatnub steep-ramp bollards anchored in earthen fill \" f\"rather than dressed stone/bedrock risk pull-out shear failure\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g3_violations",
+   "line": 863,
+   "col": 16,
+   "end_line": 866,
+   "end_col": 17,
+   "cond_line": 862,
+   "condition": "fos_wall < 1.2",
+   "message": "g3_violations.append( f\"Phase '{phase.name}': gravity retaining wall fails sliding/overturning \" f\"equilibrium (FoS={fos_wall:.2f} < 1.20 at z={h_ramp:.1f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g3_violations",
+   "line": 875,
+   "col": 16,
+   "end_line": 878,
+   "end_col": 17,
+   "cond_line": 874,
+   "condition": "fos_bear < 1.2",
+   "message": "g3_violations.append( f\"Phase '{phase.name}': eccentric ramp toe bearing {toe_mpa:.2f} MPa exceeds \" f\"fractured rock-mass limit {rockmass_allow_mpa:.1f} MPa (FoS={fos_bear:.2f})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g3_violations",
+   "line": 894,
+   "col": 16,
+   "end_line": 897,
+   "end_col": 17,
+   "cond_line": 893,
+   "condition": "gw_meg.min_fos < 1.2 or fos_meg_bear < 1.2",
+   "message": "g3_violations.append( f\"Megalith ramp wall at z={z_g3_meg:.1f} m fails stability/toe bearing \" f\"(wall FoS={gw_meg.min_fos:.2f}, toe FoS={fos_meg_bear:.2f})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g3_violations",
+   "line": 914,
+   "col": 12,
+   "end_line": 917,
+   "end_col": 13,
+   "cond_line": 913,
+   "condition": "fos_runner < 1.2",
+   "message": "g3_violations.append( f\"Monolith '{meg.id}' non-uniform runner contact stress {m_runner_mpa:.2f} MPa \" f\"exceeds sleeper/tafla track limit {allow_runner_mpa:.1f} MPa (FoS={fos_runner:.2f})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 982,
+   "col": 16,
+   "end_line": 985,
+   "end_col": 17,
+   "cond_line": 978,
+   "condition": "na.max_payload_kg < eff_payload_req_kg",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': NovelAssumption max_payload_kg ({na.max_payload_kg:.0f} kg) \" f\"< heaviest course payload ({eff_payload_req_kg:.0f} kg)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 991,
+   "col": 16,
+   "end_line": 994,
+   "end_col": 17,
+   "cond_line": 986,
+   "condition": "na.energy_reset_mode == \"green_sahara_gravity_catchment\" and plan.disputed_assumptions.climate_regime != \"green_sahara_wet\"",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': energy_reset_mode='green_sahara_gravity_catchment' \" f\"cannot operate under climate_regime='{plan.disputed_assumptions.climate_regime}'\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1023,
+   "col": 12,
+   "end_line": 1027,
+   "end_col": 13,
+   "cond_line": 1022,
+   "condition": "rope_fos < 1.5",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': derated rope FoS={rope_fos:.2f} < 1.50 \" f\"(tension={total_rope_tension_n / 1e3:.1f} kN incl. {rope_self_weight_n / 1e3:.1f} kN \" f\"rope weight, derate={derate:.2f}x)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1041,
+   "col": 16,
+   "end_line": 1044,
+   "end_col": 17,
+   "cond_line": 1039,
+   "condition": "n_minus_1_fos < 1.0",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': steep incline ({grade:.2f}) with {phase.rope_count} ropes lacks \" f\"N-1 single-line snap redundancy (surviving static FoS={n_minus_1_fos:.2f} < 1.00)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1061,
+   "col": 16,
+   "end_line": 1065,
+   "end_col": 17,
+   "cond_line": 1060,
+   "condition": "roll_fos_b < 1.15",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': bulk wood-roller Hertzian stress ({p0_b_pa / 1e6:.1f} MPa on \" f\"{max_blk_kg / 1e3:.1f} t block) crushes hardwood rollers ({wood_allow_b / 1e6:.1f} MPa, \" f\"FoS={roll_fos_b:.",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1069,
+   "col": 12,
+   "end_line": 1072,
+   "end_col": 13,
+   "cond_line": 1067,
+   "condition": "not has_hardened_tech and phase.rope_diameter_m > 0.11",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': Bronze-Age plant-fiber rope diameter {phase.rope_diameter_m * 1e3:.0f} mm \" f\"exceeds 110 mm practical handling & bend-radius limit\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1084,
+   "col": 16,
+   "end_line": 1087,
+   "end_col": 17,
+   "cond_line": 1082,
+   "condition": "bulk_ma > 2.5",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': Bronze-Age mechanical advantage MA={bulk_ma:.1f}x > 2.5x \" f\"requires hardened_alloy_mechanical tier\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "02bdac1",
+    "version": "v2.9",
+    "summary": "Simulator v2.9: Wave-3 Targeted Wildcards (#8-#11), G8 Hardening & Two-Sided Feedback Fixe"
+   },
+   "commit": "02bdac1",
+   "version": "v2.9",
+   "summary": "Simulator v2.9: Wave-3 Targeted Wildcards (#8-#11), G8 Hardening & Two-Sided Feedback Fixe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1122,
+   "col": 16,
+   "end_line": 1126,
+   "end_col": 17,
+   "cond_line": 1121,
+   "condition": "anchor_fos < 1.5",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': external crest headframe outward pull ({f_horiz_n / 1e3:.0f} kN \" f\"across {n_tr_face} track(s), {leg_mult:.0f}x wrap) exceeds top-course masonry anchor \" f\"resistance ({anch",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1139,
+   "col": 16,
+   "end_line": 1142,
+   "end_col": 17,
+   "cond_line": 1137,
+   "condition": "req_sheave_w > avail_sheave_w",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': {phase.rope_count} x {phase.rope_diameter_m * 1e3:.0f} mm \" f\"sheaves need {req_sheave_w:.2f} m bank width > lane clearance {avail_sheave_w:.2f} m\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1164,
+   "col": 20,
+   "end_line": 1167,
+   "end_col": 21,
+   "cond_line": 1163,
+   "condition": "beam_fos < 1.5",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': sheave cross-beam (A={beam_a:.2f} m2, span={span_m:.1f} m) \" f\"fails cedar bending (FoS={beam_fos:.2f} < 1.50)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1180,
+   "col": 16,
+   "end_line": 1183,
+   "end_col": 17,
+   "cond_line": 1179,
+   "condition": "timber_fos < 1.5",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': derated timber lever/cradle bending FoS={timber_fos:.2f} \" f\"< 1.50 on {max_blk_kg / 1e3:.1f} t blocks\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1196,
+   "col": 16,
+   "end_line": 1200,
+   "end_col": 17,
+   "cond_line": 1195,
+   "condition": "hb.unreinforced_masonry_sliding_fos < 1.5",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': hydrostatic pressure {hb.pressure_mpa:.2f} MPa \" f\"at {head_m:.1f} m head breaches unreinforced masonry sliding stability \" f\"(FoS={hb.unreinforced_masonry_sliding_fos:.2f} <",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1202,
+   "col": 16,
+   "end_line": 1205,
+   "end_col": 17,
+   "cond_line": 1201,
+   "condition": "not phase.water_shaft_lined",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': unlined water shaft in karstic limestone \" f\"suffers catastrophic seepage loss\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1209,
+   "col": 20,
+   "end_line": 1212,
+   "end_col": 21,
+   "cond_line": 1208,
+   "condition": "plan.disputed_assumptions.climate_regime != \"green_sahara_wet\"",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': green_sahara_catchment water lock requires \" f\"green_sahara_wet climate regime (got {plan.disputed_assumptions.climate_regime})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b3cfc",
+    "version": "v2.7",
+    "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
+   },
+   "commit": "b6b3cfc",
+   "version": "v2.7",
+   "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1214,
+   "col": 20,
+   "end_line": 1218,
+   "end_col": 21,
+   "cond_line": 1213,
+   "condition": "c_end.z_top_m > 60.0",
+   "message": "g4_violations.append( f\"Phase '{phase.name}': gravity-fed watershed catchment cannot supply \" f\"locks above z=60.0 m (phase reaches z={c_end.z_top_m:.1f} m, >120 m ASL \" f\"with no higher natural basin near Giza)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b3cfc",
+    "version": "v2.7",
+    "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
+   },
+   "commit": "b6b3cfc",
+   "version": "v2.7",
+   "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1255,
+   "col": 16,
+   "end_line": 1258,
+   "end_col": 17,
+   "cond_line": 1253,
+   "condition": "meg_na_params.max_payload_kg < meg_mass",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' NovelAssumption max_payload_kg \" f\"({meg_na_params.max_payload_kg:.0f} kg) < monolith ({meg_mass:.0f} kg)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1279,
+   "col": 12,
+   "end_line": 1281,
+   "end_col": 13,
+   "cond_line": 1273,
+   "condition": "not has_hardened_tech and meg_na_params is not None and meg_na_params.contact_type == \"iron_wheels\"",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}': contact_type='iron_wheels' requires hardened_alloy_mechanical tier\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1290,
+   "col": 16,
+   "end_line": 1293,
+   "end_col": 17,
+   "cond_line": 1288,
+   "condition": "not has_hardened_tech and ma_factor > 8.0",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}': timber lever-inching MA={ma_factor:.1f}x exceeds 8.0x \" f\"practical rigid cedar pry-beam leverage limit\" )",
+   "cited_nearby": true,
+   "kind": "budget",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1309,
+   "col": 16,
+   "end_line": 1312,
+   "end_col": 17,
+   "cond_line": 1308,
+   "condition": "pry_bend_fos < 1.5",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) lever-inching pry-beam bending \" f\"FoS={pry_bend_fos:.2f} < 1.50 ({f_tip_n / 1e3:.1f} kN/lever across {n_levers_g4} levers)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1314,
+   "col": 16,
+   "end_line": 1316,
+   "end_col": 17,
+   "cond_line": 1313,
+   "condition": "fulc_bear_fos < 1.2",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' lever-inching fulcrum bearing FoS={fulc_bear_fos:.2f} < 1.20\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1324,
+   "col": 16,
+   "end_line": 1327,
+   "end_col": 17,
+   "cond_line": 1322,
+   "condition": "not has_hardened_tech and ma_factor > 2.5",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}': compound mechanical advantage MA={ma_factor:.1f}x > 2.5x \" f\"requires hardened_alloy_mechanical tier (anachronistic multi-fall polyspaston in Bronze Age)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "3155e38",
+   "version": "v2.2",
+   "summary": "Simulator v2.2: Round 4 Pharaoh agents + Round 2 peer-review loophole closures"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1330,
+   "col": 16,
+   "end_line": 1333,
+   "end_col": 17,
+   "cond_line": 1328,
+   "condition": "not has_hardened_tech and mp.rope_diameter_m > 0.11",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}': Bronze-Age plant-fiber rope diameter {mp.rope_diameter_m * 1e3:.0f} mm \" f\"exceeds 110 mm practical handling & bend-radius limit\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1369,
+   "col": 16,
+   "end_line": 1372,
+   "end_col": 17,
+   "cond_line": 1368,
+   "condition": "m_rope_fos < 1.5",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' ({meg_mass / 1e3:.0f} t) derated rope FoS={m_rope_fos:.2f} < 1.50 \" f\"(tension={m_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1392,
+   "col": 16,
+   "end_line": 1396,
+   "end_col": 17,
+   "cond_line": 1390,
+   "condition": "req_sheave_w > avail_sheave_w",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}': {mp.rope_count} x {mp.rope_diameter_m * 1e3:.0f} mm sheaves \" f\"need {req_sheave_w:.2f} m width ({n_banks} tiers) > corridor clearance \" f\"{avail_sheave_w:.2f} m (eff width {e",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1412,
+   "col": 20,
+   "end_line": 1415,
+   "end_col": 21,
+   "cond_line": 1411,
+   "condition": "meg_beam_fos < 1.5",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}': sheave cross-beam (A={meg_beam_a:.2f} m2 across {n_banks} \" f\"tiers, span={meg_span:.2f} m) fails cedar bending (FoS={meg_beam_fos:.2f} < 1.50)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1436,
+   "col": 16,
+   "end_line": 1440,
+   "end_col": 17,
+   "cond_line": 1435,
+   "condition": "roller_fos < 1.2",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' wood-roller Hertzian contact ({p0_pa / 1e6:.1f} MPa across \" f\"{n_rollers} rollers) crushes hardwood perp to grain ({wood_allow_pa / 1e6:.1f} MPa, \" f\"FoS={roller_fos:.2f})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1459,
+   "col": 16,
+   "end_line": 1463,
+   "end_col": 17,
+   "cond_line": 1458,
+   "condition": "meg_anchor_fos < 1.5",
+   "message": "g4_violations.append( f\"External megalith hoist '{meg.id}' outward pull ({meg_f_horiz / 1e3:.0f} kN) \" f\"exceeds unmortared backing-course anchor limit ({meg_anchor_res / 1e3:.0f} kN, \" f\"FoS={meg_anchor_fos:.2f} < 1.50)",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1477,
+   "col": 12,
+   "end_line": 1480,
+   "end_col": 13,
+   "cond_line": 1474,
+   "condition": "mp.final_lift_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE) or ( meg_mass >= 25_000.0 and mp.delivery_mechanism in (EdgeType.LEVER_TIER, EdgeType.",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' uses lever_tier/rolling_cradle: cedar levers/cradles fail \" f\"in bending/crushing under {meg_mass / 1e3:.0f} t monoliths\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g4_violations",
+   "line": 1482,
+   "col": 12,
+   "end_line": 1485,
+   "end_col": 13,
+   "cond_line": 1481,
+   "condition": "mp.final_lift_mechanism == EdgeType.WATER_LOCK",
+   "message": "g4_violations.append( f\"Megalith '{meg.id}' uses water_lock: {meg_mass / 1e3:.0f} t monolith requires \" f\">{meg_mass / 1000.0:.0f} m3 submerged pontoon displacement in sealed high-head lock\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1530,
+   "col": 12,
+   "end_line": 1532,
+   "end_col": 13,
+   "cond_line": 1526,
+   "condition": "phase.runaway_arrest == \"none\" and phase.edge_type not in ( EdgeType.WATER_LOCK, EdgeType.LEVER_TIER, )",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': inclined haulage lacks physical runaway-arrest hardware\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1558,
+   "col": 12,
+   "end_line": 1560,
+   "end_col": 13,
+   "cond_line": 1557,
+   "condition": "phase.edge_type == EdgeType.HATNUB_RAMP and grade > 0.25 and not has_hardened_tech",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds Khufu-attested 0.25 (14 deg) limit\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1567,
+   "col": 12,
+   "end_line": 1570,
+   "end_col": 13,
+   "cond_line": 1563,
+   "condition": "phase.lubricant == \"rolling_wood\" and grade > 0.10 and not has_hardened_tech",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': loose rolling_wood rollers are statically unstable on grade {grade:.2f} \" f\"(> 0.10 rolling-resistance threshold; downhill runaway without captive braked axles)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1575,
+   "col": 16,
+   "end_line": 1577,
+   "end_col": 17,
+   "cond_line": 1574,
+   "condition": "phase.edge_type == EdgeType.HATNUB_RAMP",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': oxen teams cannot climb Hatnub flanking rock-cut staircases\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1586,
+   "col": 16,
+   "end_line": 1590,
+   "end_col": 17,
+   "cond_line": 1585,
+   "condition": "plan.disputed_assumptions.draft_animals.oxen < concurrent_ox",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': requires {concurrent_ox} concurrent oxen \" f\"({n_animals}/team x {phase.lanes_up * len(phase.active_faces)} lanes) > \" f\"{plan.disputed_assumptions.draft_animals.oxen} alloca",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1592,
+   "col": 16,
+   "end_line": 1595,
+   "end_col": 17,
+   "cond_line": 1591,
+   "condition": "n_animals > 24 and grade > 0.05",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': {n_animals} oxen hitched in tandem on {grade:.2f} ramp \" f\"exceeds 24-ox (12-yoke) multi-yoke coordination limit\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1597,
+   "col": 16,
+   "end_line": 1599,
+   "end_col": 17,
+   "cond_line": 1596,
+   "condition": "phase.lane_width_m < 2.8",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': lane width {phase.lane_width_m:.1f} m too narrow for oxen team\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1604,
+   "col": 16,
+   "end_line": 1607,
+   "end_col": 17,
+   "cond_line": 1603,
+   "condition": "plan.disputed_assumptions.draft_animals.elephants < n_animals",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': requires {n_animals} elephants per team but plan allocates \" f\"{plan.disputed_assumptions.draft_animals.elephants}\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1609,
+   "col": 16,
+   "end_line": 1609,
+   "end_col": 109,
+   "cond_line": 1608,
+   "condition": "phase.lane_width_m < 4.0 or phase.corner_turn_pad_m < 7.0",
+   "message": "g5_violations.append(f\"Phase '{phase.name}': lane/turn pad too tight for elephant haul team\")",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1644,
+   "col": 16,
+   "end_line": 1647,
+   "end_col": 17,
+   "cond_line": 1643,
+   "condition": "req_riders > max_riders",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': living-climber ballast needs {req_riders} riders on one \" f\"{phase.lane_width_m:.1f} m wide sled for {blk_kg / 1e3:.1f} t block (max {max_riders})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1667,
+   "col": 20,
+   "end_line": 1670,
+   "end_col": 21,
+   "cond_line": 1665,
+   "condition": "phase.rope_redirection == \"none\"",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': human gang cannot walk/haul directly on {grade:.2f} \" f\"({math.degrees(math.atan(grade)):.1f} deg) face without crest rope redirection\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1694,
+   "col": 24,
+   "end_line": 1698,
+   "end_col": 25,
+   "cond_line": 1693,
+   "condition": "concurrent_deck_haulers > max_deck_pullers or train_len_m > chk_c.side_length_m * 0.85",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': crest-redirected hauling requires {concurrent_deck_haulers} \" f\"concurrent deck haulers ({train_len_m:.1f} m rope train) exceeding Course \" f\"{chk_c.course} deck capacity ({m",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1721,
+   "col": 16,
+   "end_line": 1724,
+   "end_col": 17,
+   "cond_line": 1720,
+   "condition": "req_team > max_team_in_lane",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': requires {req_team} haulers per block, exceeding \" f\"approach lane packing capacity ({max_team_in_lane})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1727,
+   "col": 8,
+   "end_line": 1727,
+   "end_col": 90,
+   "cond_line": 1726,
+   "condition": "heaviest_meg is not None and mp.runaway_arrest == \"none\"",
+   "message": "g5_violations.append(\"Megalith heavy-lift lacks physical runaway-arrest hardware\")",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1740,
+   "col": 12,
+   "end_line": 1743,
+   "end_col": 13,
+   "cond_line": 1734,
+   "condition": "local_q_g4 is not None and meg.elevation_z_m + local_q_g4.elevation_below_base_m > 0.5 and m_grade < 0.0",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}': negative haul grade ({m_grade:.3f}) contradicts uphill quarry-to-monolith \" f\"rise (+{meg.elevation_z_m + local_q_g4.elevation_below_base_m:.1f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1746,
+   "col": 12,
+   "end_line": 1748,
+   "end_col": 13,
+   "cond_line": 1744,
+   "condition": "mp.lubricant == \"rolling_wood\" and m_grade > 0.10 and not has_hardened_tech",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}': loose rolling_wood rollers are statically unstable on grade {m_grade:.2f} (> 0.10)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "e02a15b",
+    "version": "v3.2",
+    "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1772,
+   "col": 20,
+   "end_line": 1775,
+   "end_col": 21,
+   "cond_line": 1771,
+   "condition": "trolley_len_m > max_trolley_m",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' Grand Gallery counterweight ({m_cw_kg / 1e3:.0f} t -> \" f\"{trolley_len_m:.1f} m trolley) exceeds 65% of gallery length ({max_trolley_m:.1f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "50647cf",
+    "version": "v2.3",
+    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1792,
+   "col": 20,
+   "end_line": 1795,
+   "end_col": 21,
+   "cond_line": 1788,
+   "condition": "m_grade > 0.04 and not has_hardened_tech",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}': short-stroke lever-inching unstable on grade {m_grade:.3f} \" f\"(exceeds 0.04 level/gentle-apron slip-back limit)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1797,
+   "col": 20,
+   "end_line": 1800,
+   "end_col": 21,
+   "cond_line": 1796,
+   "condition": "mp.corridor_width_m < meg.width_m + 8.0",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}': lever-inching corridor {mp.corridor_width_m:.1f} m < \" f\"{meg.width_m + 8.0:.1f} m needed for 4 m pry-beam swing clearance on both flanks\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1814,
+   "col": 20,
+   "end_line": 1818,
+   "end_col": 21,
+   "cond_line": 1813,
+   "condition": "req_lever_men > max_lever_crew",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' lever-inching requires {req_lever_men} crew \" f\"(MA_eff={eff_lma:.1f}x), exceeding perimeter slot capacity ({max_lever_crew} across \" f\"{n_levers} levers)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "cadedb2",
+    "version": "v3.3",
+    "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+   },
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1851,
+   "col": 24,
+   "end_line": 1854,
+   "end_col": 25,
+   "cond_line": 1850,
+   "condition": "trolley_len_m > max_trolley_m",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' novel counterweight ({m_cw_kg / 1e3:.0f} t -> \" f\"{trolley_len_m:.1f} m trolley) exceeds 65% of ballast track ({max_trolley_m:.1f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "4cc01b6",
+    "version": "v2.5",
+    "summary": "Simulator v2.5: close residual whistleblower notes & add Site #11 Giza 200-400t temples"
+   },
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1894,
+   "col": 16,
+   "end_line": 1897,
+   "end_col": 17,
+   "cond_line": 1893,
+   "condition": "req_capstan_men > max_capstan_men",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' capstan/gantry requires {req_capstan_men} operators \" f\"(MA={eff_ma:.1f}x), exceeding workyard/workforce capacity ({max_capstan_men})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "2e19ef4",
+    "version": "v2.1",
+    "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+   },
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1909,
+   "col": 16,
+   "end_line": 1911,
+   "end_col": 17,
+   "cond_line": 1908,
+   "condition": "req_el > avail_el",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' elephant lift requires {req_el} elephants, exceeding {avail_el}\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1914,
+   "col": 16,
+   "end_line": 1916,
+   "end_col": 17,
+   "cond_line": 1913,
+   "condition": "mp.final_lift_mechanism == EdgeType.HATNUB_RAMP",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}': oxen teams cannot climb Hatnub flanking staircases\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1932,
+   "col": 16,
+   "end_line": 1934,
+   "end_col": 17,
+   "cond_line": 1931,
+   "condition": "req_ox > avail_ox",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' oxen lift requires {req_ox} oxen, exceeding {avail_ox}\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1936,
+   "col": 16,
+   "end_line": 1939,
+   "end_col": 17,
+   "cond_line": 1935,
+   "condition": "req_ox > max_yoke_ox",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' oxen lift requires {req_ox} linked oxen on grade {m_grade:.2f}, \" f\"exceeding {max_yoke_ox}-ox multi-yoke harness coordination limit\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1942,
+   "col": 16,
+   "end_line": 1944,
+   "end_col": 17,
+   "cond_line": 1941,
+   "condition": "mp.final_lift_mechanism == EdgeType.HATNUB_RAMP and m_grade > 0.25 and not has_hardened_tech",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}': Hatnub stepped ramp grade {m_grade:.2f} exceeds 0.25 (14 deg) limit\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "b6b6aa3",
+    "version": "v2.6",
+    "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g5_violations",
+   "line": 1971,
+   "col": 16,
+   "end_line": 1974,
+   "end_col": 17,
+   "cond_line": 1970,
+   "condition": "req_meg_haulers > max_meg_haulers",
+   "message": "g5_violations.append( f\"Megalith '{meg.id}' lift requires {req_meg_haulers} haulers on grade {m_grade:.3f}, \" f\"exceeding {mp.corridor_width_m:.1f} m / {mp.rope_count}-rope corridor capacity ({max_meg_haulers})\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.gates",
+   "list": "g6_violations",
+   "line": 2318,
+   "col": 8,
+   "end_line": 2321,
+   "end_col": 9,
+   "cond_line": 2317,
+   "condition": "total_years > max_years",
+   "message": "g6_violations.append( f\"Total stacking + monolith + temp-works + transition duration ({total_years:.1f} yr) \" f\"exceeds plan limit ({max_years:.1f} yr)\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine1/gates.py",
+   "last_changed": {
+    "commit": "a1bb08e",
+    "version": "v1",
+    "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 508,
+   "col": 8,
+   "end_line": 512,
+   "end_col": 9,
+   "cond_line": 507,
+   "condition": "quarry_years > da.max_duration_years",
+   "message": "g7_violations.append( f\"Local quarry ({quarry_m3_per_day:.0f} m3/day across {da.quarry_active_benches} benches, \" f\"incl. {engine1_ramp_masonry_volume_m3:,.0f} m3 ramp masonry) needs {quarry_years:.1f} yr \" f\"> {da.max_d",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "56a1df3",
+    "version": "v1",
+    "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+   },
+   "commit": "56a1df3",
+   "version": "v1",
+   "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 518,
+   "col": 12,
+   "end_line": 521,
+   "end_col": 13,
+   "cond_line": 517,
+   "condition": "tura_barge_years > da.max_duration_years",
+   "message": "g7_violations.append( f\"Casing barge fleet ({deployed_phyles} phyles x {inundation_months:.1f} mo/yr) \" f\"needs {tura_barge_years:.1f} yr > {da.max_duration_years:.1f} yr limit\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "56a1df3",
+   "version": "v1",
+   "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 527,
+   "col": 12,
+   "end_line": 530,
+   "end_col": 13,
+   "cond_line": 526,
+   "condition": "harbor_phyle_equivalents > max_harbor_phyles",
+   "message": "g7_violations.append( f\"Total Akhet harbor cargo ({total_harbor_kt_yr:.1f} kt/yr = {harbor_phyle_equivalents:.1f} \" f\"phyle-eq) exceeds harbor berth ceiling ({max_harbor_phyles})\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 535,
+   "col": 8,
+   "end_line": 538,
+   "end_col": 9,
+   "cond_line": 534,
+   "condition": "peak_headcount_required > da.peak_workforce",
+   "message": "g7_violations.append( f\"Coupled headcount ({peak_headcount_required:,} incl. {earthworks_workers:,} earthworks & \" f\"{total_support:,} support/water/guards) exceeds peak_workforce cap ({da.peak_workforce:,})\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "56a1df3",
+    "version": "v1",
+    "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+   },
+   "commit": "56a1df3",
+   "version": "v1",
+   "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 545,
+   "col": 12,
+   "end_line": 548,
+   "end_col": 13,
+   "cond_line": 544,
+   "condition": "annual_forage_kt > forage_ceiling_kt",
+   "message": "g7_violations.append( f\"365-day draft-animal forage ({annual_forage_kt:.1f} kt/yr) exceeds \" f\"{da.climate_regime} local supply ceiling ({forage_ceiling_kt:.1f} kt/yr)\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "56a1df3",
+    "version": "v1",
+    "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+   },
+   "commit": "56a1df3",
+   "version": "v1",
+   "summary": "Phase 3: Engine 2 coupled supply (quarry faces, Merer seasonal barges, mortar fuel, copper"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 553,
+   "col": 8,
+   "end_line": 556,
+   "end_col": 9,
+   "cond_line": 552,
+   "condition": "total_biomass_fuel_kt > fuel_ceiling_kt",
+   "message": "g7_violations.append( f\"Total biomass fuel ({total_biomass_fuel_kt:.1f} kt: {mortar_kiln_fuel_kt:.1f} kt mortar + \" f\"{camp_and_forging_fuel_kt:.1f} kt camp/forging) exceeds {da.climate_regime} ceiling ({fuel_ceiling_kt:",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 561,
+   "col": 8,
+   "end_line": 564,
+   "end_col": 9,
+   "cond_line": 560,
+   "condition": "copper_loss_tonnes > copper_budget_limit_t",
+   "message": "g7_violations.append( f\"Irrecoverable copper wear ({copper_loss_tonnes:.1f} t, peak {peak_annual_copper_t:.1f} t/yr) \" f\"exceeds stockpile+smelting budget ({copper_budget_limit_t:.1f} t)\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "dd9a8bd",
+    "version": "v2",
+    "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+   },
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 569,
+   "col": 8,
+   "end_line": 572,
+   "end_col": 9,
+   "cond_line": 568,
+   "condition": "timber_m3_required > timber_ceiling_m3",
+   "message": "g7_violations.append( f\"Structural timber demand ({timber_m3_required:,.0f} m3) exceeds \" f\"{da.climate_regime} supply ceiling ({timber_ceiling_m3:,.0f} m3)\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "028ccae",
+    "version": "Hard Realism Stress Pack",
+    "summary": "Hard Realism Stress Pack: 2nd-shift fatigue, Aswan granite stall, copper/timber caps, and "
+   },
+   "commit": "028ccae",
+   "version": "Hard Realism Stress Pack",
+   "summary": "Hard Realism Stress Pack: 2nd-shift fatigue, Aswan granite stall, copper/timber caps, and "
+  },
+  {
+   "module": "pyramids.engine2.supply",
+   "list": "g7_violations",
+   "line": 577,
+   "col": 8,
+   "end_line": 580,
+   "end_col": 9,
+   "cond_line": 576,
+   "condition": "coupled_total_years > da.max_duration_years",
+   "message": "g7_violations.append( f\"Coupled schedule ({coupled_total_years:.1f} yr incl. {granite_stall_years:.1f} yr granite \" f\"stall & {engine1_transition_years:.1f} yr transitions) exceeds {da.max_duration_years:.1f} yr limit\" )",
+   "cited_nearby": false,
+   "kind": "budget",
+   "file": "src/pyramids/engine2/supply.py",
+   "last_changed": {
+    "commit": "028ccae",
+    "version": "Hard Realism Stress Pack",
+    "summary": "Hard Realism Stress Pack: 2nd-shift fatigue, Aswan granite stall, copper/timber caps, and "
+   },
+   "commit": "028ccae",
+   "version": "Hard Realism Stress Pack",
+   "summary": "Hard Realism Stress Pack: 2nd-shift fatigue, Aswan granite stall, copper/timber caps, and "
+  }
+ ],
+ "plans": {
+  "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 18.63,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "ATTESTED",
+   "years": 21.06,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 27.36,
+   "fired": [
+    10,
+    85,
+    91,
+    94
+   ],
+   "fired_budget": [
+    85,
+    91,
+    94
+   ],
+   "rescue_set": [
+    10,
+    85,
+    91,
+    94
+   ],
+   "categorical_rescue_set": [
+    10
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/01-straight-ramp-full.yaml": {
+   "baseline_fail": true,
+   "concordance": "ATTESTED",
+   "years": 99.91,
+   "fired": [
+    0,
+    1,
+    2,
+    6,
+    15,
+    84,
+    85,
+    91,
+    93,
+    94
+   ],
+   "fired_budget": [
+    85,
+    91,
+    93,
+    94
+   ],
+   "rescue_set": [
+    0,
+    1,
+    2,
+    6,
+    15,
+    84,
+    85,
+    91,
+    93,
+    94
+   ],
+   "categorical_rescue_set": [
+    0,
+    1,
+    2,
+    6,
+    15,
+    84
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/02-hybrid-external-ramp.yaml": {
+   "baseline_fail": false,
+   "concordance": "ATTESTED",
+   "years": 26.77,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/baselines/03-hatnub-steep-ramp.yaml": {
+   "baseline_fail": true,
+   "concordance": "ATTESTED",
+   "years": 37.08,
+   "fired": [
+    69,
+    84,
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    69,
+    84,
+    85,
+    94
+   ],
+   "categorical_rescue_set": [
+    69,
+    84
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 31.19,
+   "fired": [
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    85,
+    94
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
+  },
+  "plans/baselines/04-houdin-internal-spiral.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 43.74,
+   "fired": [
+    24,
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    24,
+    85,
+    94
+   ],
+   "categorical_rescue_set": [
+    24
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/04b-houdin-steelman-2shift.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 19.47,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/baselines/05-scheuring-counterweight.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 68.25,
+   "fired": [
+    50,
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    50,
+    85,
+    94
+   ],
+   "categorical_rescue_set": [
+    50
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/05b-scheuring-steelman-4track.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 38.12,
+   "fired": [
+    85,
+    91,
+    93,
+    94
+   ],
+   "fired_budget": [
+    85,
+    91,
+    93,
+    94
+   ],
+   "rescue_set": [
+    85,
+    91,
+    93,
+    94
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
+  },
+  "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 21.48,
+   "fired": [
+    69,
+    84
+   ],
+   "fired_budget": [],
+   "rescue_set": [
+    69,
+    84
+   ],
+   "categorical_rescue_set": [
+    69,
+    84
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/06b-rosell-roig-steelman.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 21.07,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/baselines/07-herodotus-levers-only.yaml": {
+   "baseline_fail": true,
+   "concordance": "ATTESTED",
+   "years": 25.49,
+   "fired": [
+    10,
+    50,
+    55,
+    84
+   ],
+   "fired_budget": [],
+   "rescue_set": [
+    10,
+    50,
+    55,
+    84
+   ],
+   "categorical_rescue_set": [
+    10,
+    50,
+    55,
+    84
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/08-water-lock-elevator.yaml": {
+   "baseline_fail": true,
+   "concordance": "TENSIONED",
+   "years": 64.36,
+   "fired": [
+    6,
+    39,
+    40,
+    50,
+    56,
+    84,
+    85,
+    91,
+    94
+   ],
+   "fired_budget": [
+    85,
+    91,
+    94
+   ],
+   "rescue_set": [
+    6,
+    39,
+    40,
+    50,
+    56,
+    84,
+    85,
+    91,
+    94
+   ],
+   "categorical_rescue_set": [
+    6,
+    39,
+    40,
+    50,
+    56,
+    84
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/09-green-sahara-elephants.yaml": {
+   "baseline_fail": true,
+   "concordance": "TENSIONED",
+   "years": 45.35,
+   "fired": [
+    59,
+    67
+   ],
+   "fired_budget": [],
+   "rescue_set": [
+    59,
+    67
+   ],
+   "categorical_rescue_set": [
+    59,
+    67
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/10-wildcard-novel-cradle.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 40.82,
+   "fired": [
+    35,
+    69,
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    35,
+    69,
+    85,
+    94
+   ],
+   "categorical_rescue_set": [
+    35,
+    69
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": {
+   "baseline_fail": false,
+   "concordance": "TENSIONED",
+   "years": 11.53,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/baselines/12-w4-cast-geopolymer-core.yaml": {
+   "baseline_fail": true,
+   "concordance": "TENSIONED",
+   "years": 26.56,
+   "fired": [
+    17,
+    91,
+    93
+   ],
+   "fired_budget": [
+    91,
+    93
+   ],
+   "rescue_set": [
+    17,
+    91,
+    93
+   ],
+   "categorical_rescue_set": [
+    17
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 13.08,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/wildcards/wildcard-arid-oxen-v1.yaml": {
+   "baseline_fail": true,
+   "concordance": "ATTESTED",
+   "years": 21.24,
+   "fired": [
+    62,
+    82
+   ],
+   "fired_budget": [],
+   "rescue_set": [
+    62,
+    82
+   ],
+   "categorical_rescue_set": [
+    62,
+    82
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/wildcards/wildcard-desert-minimalist-v1.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 20.92,
+   "fired": [
+    17,
+    32,
+    59,
+    89
+   ],
+   "fired_budget": [
+    89
+   ],
+   "rescue_set": [
+    17,
+    32,
+    59,
+    89
+   ],
+   "categorical_rescue_set": [
+    17,
+    32,
+    59
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
+   "baseline_fail": false,
+   "concordance": "TENSIONED",
+   "years": 18.89,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 40.71,
+   "fired": [
+    10,
+    32,
+    59,
+    67,
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    10,
+    32,
+    59,
+    67,
+    85,
+    94
+   ],
+   "categorical_rescue_set": [
+    10,
+    32,
+    59,
+    67
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 18.8,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 48.14,
+   "fired": [
+    17,
+    32,
+    59,
+    68,
+    85,
+    94
+   ],
+   "fired_budget": [
+    85,
+    94
+   ],
+   "rescue_set": [
+    17,
+    32,
+    59,
+    68,
+    85,
+    94
+   ],
+   "categorical_rescue_set": [
+    17,
+    32,
+    59,
+    68
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
+   "baseline_fail": false,
+   "concordance": "ATTESTED",
+   "years": 17.21,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
+   "baseline_fail": false,
+   "concordance": "TENSIONED",
+   "years": 19.4,
+   "fired": [],
+   "fired_budget": []
+  },
+  "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 42.47,
+   "fired": [
+    10,
+    32,
+    59,
+    67,
+    78,
+    85,
+    91,
+    94
+   ],
+   "fired_budget": [
+    85,
+    91,
+    94
+   ],
+   "rescue_set": [
+    10,
+    32,
+    59,
+    67,
+    78,
+    85,
+    91,
+    94
+   ],
+   "categorical_rescue_set": [
+    10,
+    32,
+    59,
+    67,
+    78
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
+   "baseline_fail": false,
+   "concordance": "ATTESTED",
+   "years": 21.83,
+   "fired": [],
+   "fired_budget": []
+  }
+ },
+ "version_counterfactual": {
+  "v1": {
+   "n_categorical_rules": 24,
+   "rescued_with_budgets": [
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml"
+   ],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03-hatnub-steep-ramp.yaml",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/04-houdin-internal-spiral.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml"
+   ]
+  },
+  "v2": {
+   "n_categorical_rules": 10,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v2.1": {
+   "n_categorical_rules": 8,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05-scheuring-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v2.2": {
+   "n_categorical_rules": 2,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v2.3": {
+   "n_categorical_rules": 12,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v2.5": {
+   "n_categorical_rules": 1,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v2.6": {
+   "n_categorical_rules": 8,
+   "rescued_with_budgets": [
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml"
+   ],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml"
+   ]
+  },
+  "v2.7": {
+   "n_categorical_rules": 3,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v2.9": {
+   "n_categorical_rules": 1,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  },
+  "v3.2": {
+   "n_categorical_rules": 9,
+   "rescued_with_budgets": [
+    "plans/baselines/09-green-sahara-elephants.yaml"
+   ],
+   "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/09-green-sahara-elephants.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml"
+   ]
+  },
+  "v3.3": {
+   "n_categorical_rules": 5,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml"
+   ]
+  }
+ }
+}

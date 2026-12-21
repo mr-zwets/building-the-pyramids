@@ -599,3 +599,32 @@ headcount agreement is a calibration outcome, not validation. (4) Finding 2's qu
 vs. lift-bound switch depends on two unsourced quarry constants (`1.05` quarrymen per metre of face,
 `0.55` per extra bench). Full list, reasoning and recommended fixes:
 [contested-constants.md](contested-constants.md).
+
+## 2026-12-21 — Rule-Ablation Audit, v3.3 Constant Re-run & IER Grade Invariance (`cadedb2`)
+
+- **Question:** Do the categorical rules (not just their thresholds) decide Khufu verdicts
+  asymmetrically, and does the v3.3 engine change the constant-sensitivity picture?
+- **Scenario:** all 31 `giza-khufu` plans; `supply_mode=coupled`, no Micro-DES, no shocks, `G8` off;
+  clean checkout of `cadedb2`.
+- **Reproduce:** `uv run python scripts/rule_ablation_audit.py`;
+  `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
+
+| Result | Value |
+|---|---|
+| Rule sites (`*_violations.append`) in `gates.py` + `supply.py` | 95 (83 categorical, 12 budget); 1 with a nearby citation |
+| Rule-site count across engine commits | monotone `32 → 95`, never reduced |
+| Categorical blocker pairs from the 9 `v3.2` rules | ATTESTED 1 / 14, NOVEL_COMPATIBLE 16 / 23, TENSIONED 3 / 9 |
+| Plans PASS in `v3.1`, HARD_FAIL in `v3.2` | 6; for 5 of them every categorical blocker is a `v3.2` rule |
+| Failing plans blocked by budgets only | `03b-hatnub-plus-counterweight`, `05b-scheuring-steelman-4track` |
+| Joint `±25%` pass fractions, 29 pre-existing plans | identical to v3.2 |
+| `wildcard-stealth-v33-honest-v1` joint pass fraction | 8% (most fragile PASS) |
+| `06b-rosell-roig-steelman` bulk stacking vs. IER grade `4°–10°` | constant `19.77 yr`; total `15.5 → 26.7 yr` for IER headway `200 → 360 s` |
+
+**What this changes:** (1) The `v3.2` casualty-log failures rest on 9 uncited rules added in one AI
+review pass that was triggered by unconventional plans passing; they are not independent
+corroboration even though they span 4–5 gates. Those 9 rules are the first candidates for human
+expert review. (2) `HARD_FAIL` mixes "physically blocked" with "too slow / over budget"; two plans are
+the latter only. (3) The un-tuned Rosell Roig timeline agreement in
+`docs/external-validation-and-citations.md` restates the hardcoded IER headway; IER grade does not
+affect throughput. (4) `docs/methodology.md` rule 5 (treat surprising Wildcard passes as bugs) was
+made symmetric and a rule 6 (symmetric auditing) added.
