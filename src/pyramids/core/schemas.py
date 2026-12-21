@@ -718,6 +718,7 @@ class FeasibilityReport(BaseModel):
     supply_mode: Literal["infinite_base", "coupled"]
     input_hash: str
     overall_physics_verdict: Literal["PASS", "HARD_FAIL"]
+    detailed_verdict: Literal["PASS", "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED"] = "PASS"
     overall_worldview_verdict: Literal["PASS", "WORLDVIEW_FAIL", "N/A"]
     gates: dict[str, GateResult]
     estimated_years_total: float
@@ -737,3 +738,4 @@ class FeasibilityReport(BaseModel):
     subterranean_audit: SubterraneanAudit | None = None
     shadow_prices_years_per_plus10pct: dict[str, float] = Field(default_factory=dict)
     primitive_survival_fraction: float | None = None
+    engine_constant_pass_rate: float | None = None

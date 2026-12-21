@@ -7,7 +7,11 @@ from pathlib import Path
 from typing import Literal
 
 from pyramids.analysis.cross_site import run_cross_site_validation
-from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
+from pyramids.analysis.sensitivity import (
+    compute_engine_constant_pass_rate,
+    compute_primitive_survival,
+    compute_shadow_prices,
+)
 from pyramids.analysis.sweeps import write_phase4_report
 from pyramids.benchmark.harness import (
     compute_assumption_slack,
@@ -168,7 +172,11 @@ def cmd_eval(
             subterranean_depth_override_m=subterranean_depth_override_m,
         ),
     )
-    print(f"Plan: {rep.plan_id} ({rep.overall_physics_verdict}) | {rep.estimated_years_total:.2f} yr")
+    rob_str = ""
+    if rep.detailed_verdict == "PASS":
+        rob = compute_engine_constant_pass_rate(site, prims, plan, supply_mode=supply_mode, n_draws=100)
+        rob_str = f" [const-rob={rob * 100:.0f}%]"
+    print(f"Plan: {rep.plan_id} ({rep.detailed_verdict}{rob_str}) | {rep.estimated_years_total:.2f} yr")
     for gid, gr in rep.gates.items():
         print(
             f"  {gid} [{gr.status.value:9s}] margin={gr.min_margin:+.3f} @ z={gr.worst_elevation_m:.1f}m | {gr.name}"

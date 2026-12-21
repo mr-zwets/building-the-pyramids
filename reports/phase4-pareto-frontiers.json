@@ -4,6 +4,8 @@
     {
       "plan_id": "01-straight-ramp-full",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 99.91,
       "p50_years": 109.72,
       "p90_years": 118.56,
@@ -34,6 +36,8 @@
     {
       "plan_id": "02-hybrid-external-ramp",
       "verdict": "PASS",
+      "detailed_verdict": "PASS",
+      "engine_constant_pass_rate": 0.13,
       "years_base": 26.77,
       "p50_years": 31.34,
       "p90_years": 34.72,
@@ -58,6 +62,8 @@
     {
       "plan_id": "03-hatnub-steep-ramp",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 37.08,
       "p50_years": 45.47,
       "p90_years": 52.09,
@@ -86,6 +92,8 @@
     {
       "plan_id": "03b-hatnub-plus-counterweight",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "BUDGET_EXCEEDED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 31.19,
       "p50_years": 38.12,
       "p90_years": 43.67,
@@ -113,6 +121,8 @@
     {
       "plan_id": "04-houdin-internal-spiral",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 43.74,
       "p50_years": 53.77,
       "p90_years": 63.57,
@@ -141,6 +151,8 @@
     {
       "plan_id": "04b-houdin-steelman-2shift",
       "verdict": "PASS",
+      "detailed_verdict": "PASS",
+      "engine_constant_pass_rate": 0.33,
       "years_base": 19.47,
       "p50_years": 27.36,
       "p90_years": 30.9,
@@ -165,6 +177,8 @@
     {
       "plan_id": "05-scheuring-counterweight",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 68.25,
       "p50_years": 80.48,
       "p90_years": 92.65,
@@ -193,6 +207,8 @@
     {
       "plan_id": "05b-scheuring-steelman-4track",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "BUDGET_EXCEEDED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 38.12,
       "p50_years": 44.38,
       "p90_years": 51.0,
@@ -220,6 +236,8 @@
     {
       "plan_id": "06-rosell-roig-edge-ramp",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 21.48,
       "p50_years": 26.05,
       "p90_years": 29.3,
@@ -246,6 +264,8 @@
     {
       "plan_id": "06b-rosell-roig-steelman",
       "verdict": "PASS",
+      "detailed_verdict": "PASS",
+      "engine_constant_pass_rate": 0.17,
       "years_base": 21.07,
       "p50_years": 25.68,
       "p90_years": 28.77,
@@ -270,6 +290,8 @@
     {
       "plan_id": "07-herodotus-levers-only",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 25.49,
       "p50_years": 29.86,
       "p90_years": 34.33,
@@ -298,6 +320,8 @@
     {
       "plan_id": "08-water-lock-elevator",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 64.36,
       "p50_years": 74.62,
       "p90_years": 86.0,
@@ -328,6 +352,8 @@
     {
       "plan_id": "09-green-sahara-elephants",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 45.35,
       "p50_years": 54.2,
       "p90_years": 60.42,
@@ -354,6 +380,8 @@
     {
       "plan_id": "10-wildcard-novel-cradle",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 40.82,
       "p50_years": 49.07,
       "p90_years": 56.0,
@@ -383,6 +411,8 @@
     {
       "plan_id": "11-w3-ancient-high-tech-hybrid",
       "verdict": "PASS",
+      "detailed_verdict": "PASS",
+      "engine_constant_pass_rate": 0.63,
       "years_base": 11.53,
       "p50_years": 14.68,
       "p90_years": 16.83,
@@ -407,6 +437,8 @@
     {
       "plan_id": "12-w4-cast-geopolymer-core",
       "verdict": "HARD_FAIL",
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 26.56,
       "p50_years": 30.93,
       "p90_years": 35.53,
@@ -435,7 +467,7 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 1.985,
+    "elapsed_s": 2.0,
     "pass_count": 769,
     "pass_fraction": 0.385,
     "min_years_passing": 13.57,

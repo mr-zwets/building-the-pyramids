@@ -811,3 +811,38 @@ def test_v33_lever_inching_and_whistleblower_closures() -> None:
     assert rep_st33.overall_physics_verdict == "PASS", rep_st33.bottleneck_summary
     assert rep_st33.engine2_report is not None
     assert rep_st33.engine2_report.ramp_masonry_volume_m3 < 70_000.0
+
+
+def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
+    """Lock in v4.0 commit B: split HARD_FAIL into BUDGET_EXCEEDED vs PHYSICALLY_BLOCKED and
+    compute joint +/-25% engine-constant robustness pass-rates on passing plans."""
+    from pyramids.analysis.sensitivity import compute_engine_constant_pass_rate
+
+    khufu = load_site("giza-khufu")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+
+    # 1. Plans with zero categorical physical blockers (only duration/fuel/timber over cap) -> BUDGET_EXCEEDED
+    for fname in (
+        "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+        "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    ):
+        rep = evaluate_plan(khufu, prims, load_plan(repo_root() / fname), cfg)
+        assert rep.overall_physics_verdict == "HARD_FAIL"
+        assert rep.detailed_verdict == "BUDGET_EXCEEDED", f"{fname}: got {rep.detailed_verdict}"
+
+    # 2. Plans violating physical/geometry/mechanics rules -> PHYSICALLY_BLOCKED
+    for fname in (
+        "plans/baselines/01-straight-ramp-full.yaml",
+        "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    ):
+        rep = evaluate_plan(khufu, prims, load_plan(repo_root() / fname), cfg)
+        assert rep.overall_physics_verdict == "HARD_FAIL"
+        assert rep.detailed_verdict == "PHYSICALLY_BLOCKED", f"{fname}: got {rep.detailed_verdict}"
+
+    # 3. Passing plans get detailed_verdict == PASS and measurable robustness pass rate
+    a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    rep_a3 = evaluate_plan(khufu, prims, a3, cfg)
+    assert rep_a3.detailed_verdict == "PASS"
+    rob = compute_engine_constant_pass_rate(khufu, prims, a3, supply_mode="coupled", n_draws=50)
+    assert 0.10 <= rob <= 0.95

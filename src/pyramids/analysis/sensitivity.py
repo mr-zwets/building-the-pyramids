@@ -132,3 +132,58 @@ def compute_primitive_survival(
             if rep.overall_physics_verdict == "PASS":
                 passed += 1
     return round(passed / max(total, 1), 3)
+
+
+def compute_engine_constant_pass_rate(
+    site: SiteDossier,
+    primitives: PrimitiveSet,
+    plan: ConstructionPlan,
+    supply_mode: Literal["infinite_base", "coupled"] = "coupled",
+    n_draws: int = 100,
+    spread: float = 0.25,
+    seed: int = 20261221,
+) -> float:
+    """Joint robustness pass rate under independent +/-spread scaling of all EngineConstants fields.
+
+    Uses the same placeholder +/-25% band as scripts/constant_sensitivity_audit.py so every PASS
+    verdict can be reported alongside its robustness to uncited engine judgement constants.
+    """
+    import random
+
+    rng = random.Random(seed)
+    eng = primitives.engine
+    field_names = list(type(eng).model_fields.keys())
+    int_fields = {"bulk_haulers_per_m_lane", "megalith_haulers_per_file"}
+    unit_cap_fields = {
+        "rope_splice_efficiency",
+        "rope_bend_efficiency_redirected",
+        "rope_bend_efficiency_straight",
+        "rope_wear_efficiency",
+        "summit_cap_height_frac",
+        "upper_check_height_frac",
+        "gallery_sheave_width_frac",
+        "shift_productive_frac_1shift",
+        "shift_productive_frac_2shift",
+        "stack_workforce_frac",
+        "temp_finish_serial_frac",
+    }
+    cfg = SimulatorConfig(supply_mode=supply_mode, run_micro_des=False, stochastic_runs=0)
+    passed = 0
+    for _ in range(n_draws):
+        updates = {}
+        for fname in field_names:
+            bv = getattr(eng, fname)
+            mult = rng.uniform(1.0 - spread, 1.0 + spread)
+            val = bv.central * mult
+            if fname in int_fields:
+                val = float(max(1, int(round(val))))
+            elif fname in unit_cap_fields:
+                val = min(1.0, max(0.05, val))
+            else:
+                val = max(1e-6, val)
+            updates[fname] = bv.model_copy(update={"central": val})
+        p_draw = primitives.model_copy(update={"engine": eng.model_copy(update=updates)})
+        rep = evaluate_plan(site, p_draw, plan, cfg)
+        if rep.overall_physics_verdict == "PASS":
+            passed += 1
+    return round(passed / max(n_draws, 1), 3)

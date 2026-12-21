@@ -9,7 +9,11 @@ from typing import Any
 
 import yaml
 
-from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
+from pyramids.analysis.sensitivity import (
+    compute_engine_constant_pass_rate,
+    compute_primitive_survival,
+    compute_shadow_prices,
+)
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -257,6 +261,7 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
         wv = wvs.get(plan.worldview_id) if plan.worldview_id else None
         rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
         surv = compute_primitive_survival(site, prims, plan, supply_mode="coupled")
+        rob = compute_engine_constant_pass_rate(site, prims, plan, supply_mode="coupled", n_draws=100)
         ratchet = run_tightening_ratchet(site, prims, plan, seed=42)
         slack = compute_assumption_slack(plan)
         e2 = rep.engine2_report
@@ -267,10 +272,15 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
         if rep.micro_des_audit and rep.micro_des_audit.deadlocks_detected > 0:
             failing.append("DES")
         fail_str = ", ".join(failing) if failing else "—"
+        v_disp = (
+            f"**PASS** ({rob * 100:.0f}%)"
+            if rep.detailed_verdict == "PASS"
+            else f"**{rep.detailed_verdict}**"
+        )
 
         agent_rows.append(
             f"| `{rdir.name}` | `{plan.mode}` / `{plan.worldview_id or 'open'}` | "
-            f"**{rep.overall_physics_verdict}** ({rep.overall_worldview_verdict}) | "
+            f"{v_disp} ({rep.overall_worldview_verdict}) | "
             f"{rep.estimated_years_total:.1f} yr | {ss.p50_years:.1f} / {ss.p90_years:.1f} yr | "
             f"{ss.on_time_probability * 100:.0f}% | {surv * 100:.0f}% | "
             f"{rep.total_temp_fill_m3 / 1e6:.2f}M m³ | {rep.embodied_mechanical_energy_tj:.1f} TJ | "

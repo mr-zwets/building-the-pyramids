@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "c7a89ae",
+ "source": "4675868 + uncommitted src/ edits",
  "rules": [
   {
    "module": "pyramids.engine1.gates",

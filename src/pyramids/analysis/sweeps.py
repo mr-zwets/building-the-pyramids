@@ -9,7 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
+from pyramids.analysis.sensitivity import (
+    compute_engine_constant_pass_rate,
+    compute_primitive_survival,
+    compute_shadow_prices,
+)
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, SimulatorConfig, SiteDossier
 from pyramids.engine1.simulator import evaluate_plan
@@ -119,6 +123,7 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
         rep = evaluate_plan(plan_site, prims, plan, cfg)
         sp = compute_shadow_prices(plan_site, prims, plan, supply_mode="coupled")
         surv = compute_primitive_survival(plan_site, prims, plan, supply_mode="coupled")
+        rob = compute_engine_constant_pass_rate(plan_site, prims, plan, supply_mode="coupled", n_draws=100)
         e2 = rep.engine2_report
         ss = rep.stochastic_summary
         ma = rep.micro_des_audit
@@ -127,9 +132,14 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
         failing = [k for k, g in rep.gates.items() if g.status.value == "HARD_FAIL"]
         fail_str = ", ".join(failing) if failing else "—"
         top_lever = min(sp.items(), key=lambda kv: kv[1])
+        verdict_cell = (
+            f"**PASS** ({rob * 100:.0f}%)"
+            if rep.detailed_verdict == "PASS"
+            else f"**{rep.detailed_verdict}**"
+        )
 
         rows_md.append(
-            f"| `{rep.plan_id}` | **{rep.overall_physics_verdict}** | {rep.estimated_years_total:.1f} yr | "
+            f"| `{rep.plan_id}` | {verdict_cell} | {rep.estimated_years_total:.1f} yr | "
             f"{ss.p50_years:.1f} / {ss.p90_years:.1f} yr | {ss.on_time_probability * 100:.0f}% | "
             f"{surv * 100:.0f}% | {rep.total_temp_fill_m3 / 1e6:.2f}M m³ | {rep.embodied_mechanical_energy_tj:.1f} TJ | "
             f"{e2.peak_total_headcount_required:,} | {fail_str} | `{top_lever[0]}` ({top_lever[1]:+.2f} yr) | "
@@ -139,6 +149,8 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
             {
                 "plan_id": rep.plan_id,
                 "verdict": rep.overall_physics_verdict,
+                "detailed_verdict": rep.detailed_verdict,
+                "engine_constant_pass_rate": rob,
                 "years_base": rep.estimated_years_total,
                 "p50_years": ss.p50_years,
                 "p90_years": ss.p90_years,

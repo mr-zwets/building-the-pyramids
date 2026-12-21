@@ -435,6 +435,30 @@ def evaluate_plan(
     if micro_audit and micro_audit.deadlocks_detected > 0:
         any_hard_fail = True
     physics_verdict: Literal["PASS", "HARD_FAIL"] = "HARD_FAIL" if any_hard_fail else "PASS"
+
+    # v4.0 commit B: Split HARD_FAIL into PHYSICALLY_BLOCKED (categorical physics/geometry/mechanics
+    # failure in G1-G5, Micro-DES deadlocks, or physical G8 checks) vs BUDGET_EXCEEDED (physically
+    # feasible, exceeding only time/resource caps in G6, G7, or G8 schedule limit).
+    if not any_hard_fail:
+        detailed_verdict: Literal["PASS", "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED"] = "PASS"
+    else:
+        physical_gates_failed = any(
+            gates_out[gid].status == GateStatus.HARD_FAIL
+            for gid in ("G1", "G2", "G3", "G4", "G5")
+            if gid in gates_out
+        )
+        des_deadlock = bool(micro_audit and micro_audit.deadlocks_detected > 0)
+        g8_physical_fail = False
+        if "G8" in gates_out and gates_out["G8"].status == GateStatus.HARD_FAIL:
+            g8_physical_fail = any(
+                "yr limit" not in v.lower() and "duration" not in v.lower()
+                for v in gates_out["G8"].violations
+            )
+        detailed_verdict = (
+            "PHYSICALLY_BLOCKED"
+            if (physical_gates_failed or des_deadlock or g8_physical_fail)
+            else "BUDGET_EXCEEDED"
+        )
     wv_verdict = _check_worldview_compliance(plan, worldview)
 
     return FeasibilityReport(
@@ -443,6 +467,7 @@ def evaluate_plan(
         supply_mode=cfg.supply_mode,
         input_hash=stable_input_hash(site.site_id, plan, cfg),
         overall_physics_verdict=physics_verdict,
+        detailed_verdict=detailed_verdict,
         overall_worldview_verdict=wv_verdict,
         gates=gates_out,
         estimated_years_total=round(effective_total_years, 2),
