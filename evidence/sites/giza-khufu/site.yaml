@@ -1,0 +1,218 @@
+site_id: "giza-khufu"
+name: "Great Pyramid of Giza (Khufu / Akhet Khufu)"
+base_side_m: 230.363          # Dash/AERA (2015) mean (Cole 1925: 230.364 m; 440 royal cubits)
+original_height_m: 146.59     # Petrie (1883) 280 royal cubits
+slope_deg: 51.8444            # 51 deg 50' 40" (seked 5.5 palms, tan = 14/11)
+orientation_error_arcmin: 3.9 # Dash (2015): 3'54" +/- 44" CCW of True North
+base_leveling_spread_m: 0.021 # Petrie (1883) / Cole (1925) / Dash (2015)
+gross_volume_m3: 2593039.0    # Exact (1/3) * 230.363^2 * 146.59 = 2,593,039 m3 (Dash 2015 base x Petrie 1883 height)
+
+bedrock_volume_fraction:
+  low: 0.06
+  central: 0.10
+  high: 0.15
+  unit: "fraction"
+  source_id: "lehner_1997_petrie_1883"
+  tier: "T1"
+  lock_status: "BOUNDED_ESTIMATE"
+  notes: "Internal natural bedrock knoll (~150k-400k m3, ~7-12 m visible at grotto/corners); 23% kept only for extreme sensitivity."
+
+internal_void_and_porosity_fraction:
+  low: 0.05
+  central: 0.08
+  high: 0.12
+  unit: "fraction"
+  source_id: "petrie_1883_dormion_2004"
+  tier: "T1"
+  lock_status: "BOUNDED_ESTIMATE"
+  notes: "Known chambers/passages/ScanPyramids voids plus core mortar/rubble joint voids."
+
+core_density_kg_m3:
+  low: 2100.0
+  central: 2300.0
+  high: 2450.0
+  unit: "kg/m3"
+  source_id: "klemm_2008_mokattam"
+  tier: "T1"
+  lock_status: "BOUNDED_ESTIMATE"
+  notes: "Porous Middle Eocene Mokattam nummulitic limestone."
+
+casing_density_kg_m3:
+  low: 2400.0
+  central: 2500.0
+  high: 2600.0
+  unit: "kg/m3"
+  source_id: "klemm_2008_tura"
+  tier: "T1"
+  lock_status: "BOUNDED_ESTIMATE"
+  notes: "Fine dense white Tura/Maasara limestone."
+
+granite_density_kg_m3:
+  low: 2630.0
+  central: 2650.0
+  high: 2670.0
+  unit: "kg/m3"
+  source_id: "aswan_granite_astm"
+  tier: "T1"
+  lock_status: "LOCKED_UNDISPUTED"
+  notes: "Aswan pink/red granite (Rosa Aswan)."
+
+grand_gallery_z_range_m: [21.0, 43.0]
+grand_gallery_length_m: 46.7
+
+megaliths:
+  - id: "kings_chamber_ceiling"
+    name: "King's Chamber Ceiling Beams (Tier 0 / Davison Floor)"
+    lithology: "aswan_granite"
+    elevation_z_m: 48.86
+    count: 9
+    unit_mass_low_kg: 45000.0
+    unit_mass_central_kg: 60000.0
+    unit_mass_high_kg: 72000.0
+    length_m: 7.5
+    width_m: 1.25
+    height_m: 1.9
+    clear_span_m: 5.234
+    enclosing_course_min: 59
+    source_id: "petrie_1883_dormion_2004"
+
+  - id: "davison_ceiling"
+    name: "Davison's Chamber Ceiling Beams (Tier 1)"
+    lithology: "aswan_granite"
+    elevation_z_m: 53.0
+    count: 8
+    unit_mass_low_kg: 30000.0
+    unit_mass_central_kg: 45000.0
+    unit_mass_high_kg: 60000.0
+    length_m: 7.2
+    width_m: 1.25
+    height_m: 1.6
+    clear_span_m: 5.234
+    enclosing_course_min: 66
+    source_id: "vyse_1840_dormion_2004"
+
+  - id: "wellington_ceiling"
+    name: "Wellington's Chamber Ceiling Beams (Tier 2)"
+    lithology: "aswan_granite"
+    elevation_z_m: 56.0
+    count: 9
+    unit_mass_low_kg: 30000.0
+    unit_mass_central_kg: 45000.0
+    unit_mass_high_kg: 60000.0
+    length_m: 7.2
+    width_m: 1.20
+    height_m: 1.6
+    clear_span_m: 5.234
+    enclosing_course_min: 71
+    source_id: "vyse_1840_dormion_2004"
+
+  - id: "nelson_ceiling"
+    name: "Nelson's Chamber Ceiling Beams (Tier 3)"
+    lithology: "aswan_granite"
+    elevation_z_m: 59.0
+    count: 9
+    unit_mass_low_kg: 28000.0
+    unit_mass_central_kg: 42000.0
+    unit_mass_high_kg: 58000.0
+    length_m: 7.2
+    width_m: 1.20
+    height_m: 1.5
+    clear_span_m: 5.234
+    enclosing_course_min: 76
+    source_id: "vyse_1840_dormion_2004"
+
+  - id: "arbuthnot_ceiling"
+    name: "Lady Arbuthnot's Chamber Ceiling Beams (Tier 4)"
+    lithology: "aswan_granite"
+    elevation_z_m: 61.5
+    count: 8
+    unit_mass_low_kg: 28000.0
+    unit_mass_central_kg: 42000.0
+    unit_mass_high_kg: 58000.0
+    length_m: 7.2
+    width_m: 1.25
+    height_m: 1.5
+    clear_span_m: 5.234
+    enclosing_course_min: 80
+    source_id: "vyse_1840_dormion_2004"
+
+  - id: "campbell_chevrons"
+    name: "Campbell's Chamber Gabled Limestone Rafters"
+    lithology: "giza_limestone"
+    elevation_z_m: 64.5
+    count: 24
+    unit_mass_low_kg: 20000.0
+    unit_mass_central_kg: 32000.0
+    unit_mass_high_kg: 48000.0
+    length_m: 5.5
+    width_m: 1.3
+    height_m: 1.8
+    clear_span_m: 5.234
+    enclosing_course_min: 85
+    source_id: "vyse_1840_dormion_2004"
+
+  - id: "kings_chamber_sarcophagus"
+    name: "King's Chamber Monolithic Granite Sarcophagus"
+    lithology: "aswan_granite"
+    elevation_z_m: 43.0
+    count: 1
+    unit_mass_low_kg: 3500.0
+    unit_mass_central_kg: 3750.0
+    unit_mass_high_kg: 4000.0
+    length_m: 2.28
+    width_m: 0.98
+    height_m: 1.05
+    clear_span_m: 0.0
+    enclosing_course_min: 50
+    source_id: "petrie_1883"
+
+quarries:
+  - id: "giza_main_quarry"
+    name: "Khufu Main Quarry (Central Field, South of Pyramid)"
+    lithology: "mokattam_limestone"
+    distance_m: 450.0
+    elevation_below_base_m: 15.0  # Max 30 m deep; average extraction lift ~15 m below base
+    transport_mode: "overland"
+    max_working_face_m: 900.0     # ~400m x 260m horseshoe perimeter
+    source_id: "lehner_1985_mdik41"
+
+  - id: "tura_maasara"
+    name: "Tura / Maasara Fine White Limestone Quarries"
+    lithology: "tura_limestone"
+    distance_m: 14500.0
+    elevation_below_base_m: 43.0  # Nile harbor ~17.5 m ASL to Khufu base ~61 m ASL
+    transport_mode: "river_plus_escarpment"
+    max_working_face_m: 500.0
+    source_id: "klemm_2008_tallet_2017"
+
+  - id: "aswan_granite"
+    name: "Aswan Pink Granite Quarries (First Cataract)"
+    lithology: "aswan_granite"
+    distance_m: 860000.0
+    elevation_below_base_m: 43.0
+    transport_mode: "river_plus_escarpment"
+    max_working_face_m: 200.0
+    source_id: "klemm_2008"
+
+  - id: "widan_el_faras"
+    name: "Widan el-Faras Basalt Quarry (Northern Faiyum)"
+    lithology: "basalt"
+    distance_m: 67000.0
+    elevation_below_base_m: 20.0
+    transport_mode: "overland_desert"
+    max_working_face_m: 150.0
+    source_id: "klemm_2008_blagden"
+
+plateau:
+  base_elevation_asl_m: 61.0      # GPMP/AERA: 60-62 m ASL
+  nile_floodplain_asl_m: 17.5     # Holocene floodplain 17-18 m ASL (flood crest ~14 m)
+  max_ramp_run_by_face_m:
+    north: 70.0                   # Lehner (1985): ~70 m to North escarpment cliff!
+    east: 350.0                   # Lehner (1985): ~350 m to East escarpment!
+    south: 750.0                  # South into Main Quarry / Khafre zone (~650-750 m usable run)
+    west: 600.0                   # Western plateau / cemetery zone
+  spoil_sinks_m3:
+    giza_main_quarry_depression: 1200000.0  # Partial backfill / southern quarry fill capacity
+    eastern_escarpment_talus: 350000.0
+    timber_reclaimed: 50000.0
+  source_id: "lehner_1985_gpmp"
