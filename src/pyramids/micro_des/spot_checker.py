@@ -82,7 +82,12 @@ def _simulate_single_course_des(
     sim_horizon_s = 2.0 * daily_s
 
     n_faces = len(phase.active_faces)
-    raw_lanes = max(1, phase.lanes_up * n_faces * phase.parallel_tracks_per_face)
+    eff_face_tracks = (
+        phase.parallel_tracks_per_face
+        if phase.edge_type == EdgeType.SPIRAL_RAMP
+        else n_faces * phase.parallel_tracks_per_face
+    )
+    raw_lanes = max(1, phase.lanes_up * eff_face_tracks)
 
     if phase.edge_type == EdgeType.LEVER_TIER:
         avail_stack_workers = int(plan.disputed_assumptions.peak_workforce * 0.55)
@@ -100,14 +105,27 @@ def _simulate_single_course_des(
     )
     path_len = max(z_mid / max(math.sin(theta), 0.05), 10.0)
 
-    # Unified headway constants matching Engine 1 G6
+    # Unified headway constants matching Engine 1 G6 (v2.3 vertical hoist cap + living-climber dwell)
     if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
-        na_cyc = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.cycle_time_s
-        v_max = 1.5 if has_hardened_tech else 0.45
-        base_service_s = max(na_cyc, 90.0 + (2.0 * path_len) / v_max)
+        na_p = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
+        if has_hardened_tech:
+            v_max = 1.5
+        else:
+            v_max = min(0.45, 0.18 / max(math.sin(theta), 0.15)) * labor_prof.power_multiplier
+        t_board = 90.0
+        if not has_hardened_tech and na_p.ballast_mode == "living_climbers":
+            mu_est = max(na_p.effective_friction_mu_k, 0.14)
+            n_r = math.ceil(
+                (c.typical_block_mass_kg * (math.sin(theta) + mu_est * math.cos(theta)))
+                / (70.0 * max(math.sin(theta) - mu_est * math.cos(theta), 0.05))
+            )
+            t_board = 60.0 + 2.0 * n_r
+        base_service_s = max(na_p.cycle_time_s, t_board + (2.0 * path_len) / max(v_max, 0.08))
     elif phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
         base_service_s = 180.0
-    elif phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
+    elif phase.edge_type == EdgeType.SPIRAL_RAMP:
+        base_service_s = 210.0
+    elif phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
         base_service_s = 280.0
     elif phase.edge_type == EdgeType.INTERNAL_RAMP:
         base_service_s = 420.0
@@ -154,7 +172,11 @@ def _simulate_single_course_des(
     lane_res = simpy.Resource(env, capacity=lanes_cap)
     corner_cap = max(
         1,
-        n_faces if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP) else 1,
+        n_faces
+        if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP)
+        else (
+            phase.lanes_up * phase.parallel_tracks_per_face if phase.edge_type == EdgeType.SPIRAL_RAMP else 1
+        ),
     )
     corner_res = simpy.Resource(env, capacity=corner_cap)
     deck_res = simpy.Resource(env, capacity=deck_crews_cap)
@@ -174,7 +196,8 @@ def _simulate_single_course_des(
 
     nom_lane_rate = lanes_cap / eff_mean_service_s
     nom_deck_rate = deck_crews_cap / setting_dwell_s
-    target_rate = min(nom_lane_rate, nom_deck_rate) * 0.86
+    # v2.3: lift self-throttling cap so genuinely overloaded upper decks queue realistically
+    target_rate = min(nom_lane_rate * 0.90, nom_deck_rate * 0.96)
     mean_interarrival = max(5.0, 1.0 / max(target_rate, 1e-6))
 
     def move_block() -> Generator[simpy.Event, Any, None]:

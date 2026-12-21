@@ -191,6 +191,7 @@ class SiteDossier(BaseModel):
     plateau: PlateauBoundary
     grand_gallery_z_range_m: tuple[float, float] = (21.0, 43.0)
     grand_gallery_length_m: float = 46.7
+    grand_gallery_width_m: float = 2.09
     has_grand_gallery: bool = True
     bedrock_knoll_max_z_m: float = 14.0
     regional_copper_annual_ceiling_t: float = 8.5

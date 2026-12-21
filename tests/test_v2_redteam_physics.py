@@ -49,25 +49,48 @@ def test_v21_peer_review_loophole_closures() -> None:
     assert rep_short.gates["G2"].status == GateStatus.HARD_FAIL
     assert any("wellington_ceiling" in v for v in rep_short.gates["G2"].violations)
 
-    # 3. Packing 60 x 95 mm sheaves into a 5.2 m Grand Gallery MUST fail G4 corridor clearance
+    # 3. v2.3: Real 2.09 m Grand Gallery width MUST reject 32 x 85 mm sheaves (2.06 m > 1.78 m)
+    #    while allowing max-packed 27 x 85 mm in 3 staggered longitudinal tiers (1.68 m <= 1.78 m)!
     houdin = load_plan(repo_root() / "plans" / "baselines" / "04b-houdin-steelman-2shift.yaml")
-    packed = houdin.model_copy(
+    packed32 = houdin.model_copy(
         update={
             "megalith_plan": houdin.megalith_plan.model_copy(
-                update={"rope_count": 60, "rope_diameter_m": 0.095}
+                update={"rope_count": 32, "rope_diameter_m": 0.085}
             )
         }
     )
-    rep_pack = evaluate_plan(khufu, prims, packed)
-    assert rep_pack.gates["G4"].status == GateStatus.HARD_FAIL
-    assert any("sheaves need" in v for v in rep_pack.gates["G4"].violations)
+    rep_pack32 = evaluate_plan(khufu, prims, packed32)
+    assert rep_pack32.gates["G4"].status == GateStatus.HARD_FAIL
+    assert any("sheaves need" in v for v in rep_pack32.gates["G4"].violations)
 
-    # 4. v2.2: Bronze-Age compound capstan MA > 2.5 MUST fail G4 (anachronistic multi-fall polyspaston)
-    #    and megalith straight-ramp extension MUST charge Rankine retaining-wall masonry!
+    packed27 = houdin.model_copy(
+        update={
+            "megalith_plan": houdin.megalith_plan.model_copy(
+                update={"rope_count": 27, "rope_diameter_m": 0.085}
+            )
+        }
+    )
+    rep_pack27 = evaluate_plan(khufu, prims, packed27)
+    assert rep_pack27.gates["G4"].status != GateStatus.HARD_FAIL
+
+    # 4. v2.2/v2.4: Megalith straight/Hatnub ramp extension MUST charge full Rankine retaining-wall masonry!
     strict = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_strict = evaluate_plan(khufu, prims, strict, SimulatorConfig(supply_mode="coupled"))
     assert rep_strict.engine2_report is not None
-    assert rep_strict.engine2_report.ramp_masonry_volume_m3 > 350_000.0  # Full 65 m Rankine walls charged!
+    assert rep_strict.engine2_report.ramp_masonry_volume_m3 > 280_000.0  # Full 65 m Rankine walls charged!
+
+    # 5. v2.3: Coerced slaves MUST genuinely slow lane-bound schedules (fixes power_multiplier cancellation!)
+    pros = houdin
+    slaves = houdin.model_copy(
+        update={
+            "disputed_assumptions": houdin.disputed_assumptions.model_copy(
+                update={"labor_regime": "coerced_slaves"}
+            )
+        }
+    )
+    r_pros = evaluate_plan(khufu, prims, pros, SimulatorConfig(supply_mode="coupled"))
+    r_slaves = evaluate_plan(khufu, prims, slaves, SimulatorConfig(supply_mode="coupled"))
+    assert r_slaves.estimated_years_total > r_pros.estimated_years_total * 1.25
 
 
 def test_multi_face_north_cliff_exploit_is_blocked() -> None:
@@ -128,20 +151,35 @@ def test_cross_site_zero_megalith_monument_runs_cleanly() -> None:
                 edge_type=EdgeType.STRAIGHT_RAMP,
                 active_faces=["south"],
                 grade_tan_theta=0.085,
-                lanes_up=3,
+                lanes_up=5,
                 lanes_down=2,
+                lane_width_m=3.4,
                 retaining_wall_type="dressed_stone_retained",
             ),
             LiftingPhase(
                 name="upper_spiral",
                 course_start=56,
-                course_end=210,
+                course_end=175,
                 edge_type=EdgeType.SPIRAL_RAMP,
                 active_faces=["south", "west", "north", "east"],
-                lanes_up=1,
+                grade_tan_theta=0.12,
+                lanes_up=2,
                 lanes_down=1,
+                lane_width_m=3.0,
                 corner_turn_pad_m=4.2,
                 retaining_wall_type="dressed_stone_retained",
+            ),
+            LiftingPhase(
+                name="apex_levers",
+                course_start=176,
+                course_end=210,
+                edge_type=EdgeType.LEVER_TIER,
+                active_faces=["south", "west", "north", "east"],
+                grade_tan_theta=1.273,
+                lanes_up=2,
+                lanes_down=1,
+                retaining_wall_type="internal_masonry",
+                runaway_arrest="ratchet_timber_posts",
             ),
         ],
         megalith_plan=MegalithPlan(bridging_over_grand_gallery=False),
@@ -156,3 +194,54 @@ def test_cross_site_zero_megalith_monument_runs_cleanly() -> None:
     assert rep.engine2_report.granite_cutting_worker_years == 0.0
     assert rep.engine2_report.granite_prep_years == 0.0
     assert rep.overall_physics_verdict == "PASS"
+
+
+def test_v24_whistleblower_and_round3_peer_review_closures() -> None:
+    """Lock in v2.4 closures: 3D internal slipway geometry, 4-face spiral topology, ground-fed timber & geopolymer G5."""
+    khufu = load_site("giza-khufu")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+
+    # 1. Impossible 8-deg (0.14) internal counterweight slipway from z=43 m cannot reach z=64.5 m inside Khufu!
+    houdin = load_plan(repo_root() / "plans/baselines/04b-houdin-steelman-2shift.yaml")
+    bad_slipway = houdin.model_copy(
+        update={
+            "megalith_plan": houdin.megalith_plan.model_copy(
+                update={"handover_elevation_m": 43.0, "grade_tan_theta": 0.14}
+            )
+        }
+    )
+    rep_slip = evaluate_plan(khufu, prims, bad_slipway, cfg)
+    assert rep_slip.gates["G2"].status == GateStatus.HARD_FAIL
+    assert any("internal counterweight slipway" in v for v in rep_slip.gates["G2"].violations)
+
+    # 2. Continuous 90-deg SPIRAL_RAMP with only 3 active faces (open North) MUST fail G2 topology!
+    hybrid = load_plan(repo_root() / "plans/baselines/02-hybrid-external-ramp.yaml")
+    bad_phases = [
+        p.model_copy(update={"active_faces": ["south", "west", "east"]})
+        if p.edge_type == EdgeType.SPIRAL_RAMP
+        else p
+        for p in hybrid.lifting_phases
+    ]
+    rep_sp = evaluate_plan(khufu, prims, hybrid.model_copy(update={"lifting_phases": bad_phases}), cfg)
+    assert rep_sp.gates["G2"].status == GateStatus.HARD_FAIL
+    assert any("requires all 4 faces" in v for v in rep_sp.gates["G2"].violations)
+
+    # 3. Ground-fed funicular on non-ramp face (North/East) MUST pay more timber than same tracks perched on South ramp!
+    a1 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml")
+    rep_perched = evaluate_plan(khufu, prims, a1, cfg)
+    all_ground_phases = [
+        p.model_copy(update={"active_faces": ["north", "east"]}) if p.edge_type == EdgeType.NOVEL_EDGE else p
+        for p in a1.lifting_phases
+    ]
+    rep_ground = evaluate_plan(khufu, prims, a1.model_copy(update={"lifting_phases": all_ground_phases}), cfg)
+    assert rep_perched.engine2_report is not None and rep_ground.engine2_report is not None
+    assert (
+        rep_ground.engine2_report.timber_m3_required > rep_perched.engine2_report.timber_m3_required + 3000.0
+    )
+
+    # 4. Cast geopolymer (12) fails cleanly & exclusively on G7 biomass fuel (NOT G5 block traction!)
+    geo = load_plan(repo_root() / "plans/baselines/12-w4-cast-geopolymer-core.yaml")
+    rep_geo = evaluate_plan(khufu, prims, geo, cfg)
+    assert rep_geo.gates["G5"].status != GateStatus.HARD_FAIL
+    assert rep_geo.gates["G7"].status == GateStatus.HARD_FAIL

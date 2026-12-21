@@ -16,7 +16,7 @@ lifting_phases:
     grade_tan_theta: 0.125
     lanes_up: 1
     lanes_down: 1
-    lane_width_m: 3.2
+    lane_width_m: 3.6
     corner_turn_pad_m: 4.5
     retaining_wall_type: "internal_masonry"
     lubricant: "wetted_tafla_sleepers"

@@ -8,6 +8,7 @@ canonical construction archetypes through Simulator v2 (Gates G1-G7 + Micro-DES 
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -64,17 +65,25 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
         )
     ]
     if has_upper:
+        apex_c = max(ramp_cap_c + 1, int(n_c * 0.84))
+        apex_side = site.courses[apex_c - 1].side_length_m
+        sp_lanes_up = 2 if apex_side >= 34.0 else 1
+        sp_lane_w = min(lane_w, 3.0) if sp_lanes_up == 2 else min(lane_w, 2.8)
+        # Ensure spiral grade satisfies helical wrap vertical clearance at apex_c!
+        tan_p = math.tan(math.radians(min(site.slope_deg, 80.0)))
+        req_sp_g = ((sp_lanes_up + 1) * sp_lane_w * tan_p) / max(4.0 * apex_side, 1.0)
+        sp_grade = min(0.14, max(0.095, round(req_sp_g + 0.015, 3)))
         phases_a.append(
             LiftingPhase(
                 name="upper_spiral_wrap",
                 course_start=ramp_cap_c + 1,
-                course_end=n_c,
+                course_end=apex_c,
                 edge_type=EdgeType.SPIRAL_RAMP,
                 active_faces=["south", "west", "north", "east"],
-                grade_tan_theta=0.09,
-                lanes_up=1,
+                grade_tan_theta=sp_grade,
+                lanes_up=sp_lanes_up,
                 lanes_down=1,
-                lane_width_m=lane_w,
+                lane_width_m=sp_lane_w,
                 corner_turn_pad_m=pad_w,
                 retaining_wall_type="dressed_stone_retained",
                 lubricant="wetted_tafla_sleepers",
@@ -82,6 +91,24 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
                 recycle_into_upper_core_fraction=0.15,
             )
         )
+        if apex_c < n_c:
+            phases_a.append(
+                LiftingPhase(
+                    name="apex_lever_tier",
+                    course_start=apex_c + 1,
+                    course_end=n_c,
+                    edge_type=EdgeType.LEVER_TIER,
+                    active_faces=["north", "east", "south", "west"],
+                    grade_tan_theta=1.273,
+                    lanes_up=2,
+                    lanes_down=1,
+                    lane_width_m=2.5,
+                    corner_turn_pad_m=4.0,
+                    retaining_wall_type="internal_masonry",
+                    lubricant="wetted_tafla_sleepers",
+                    runaway_arrest="ratchet_timber_posts",
+                )
+            )
     plan_a = ConstructionPlan(
         plan_id=f"{site.site_id}--A-attested-ramp",
         site_id=site.site_id,
@@ -428,11 +455,11 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     json_path = reports_dir / "phase6-cross-site-results.json"
 
     md_lines = [
-        "# Phase 6 Cross-Site Validation Matrix (10 Monuments, Simulator v2.2)",
+        "# Phase 6 Cross-Site Validation Matrix (10 Monuments, Simulator v2.4)",
         "",
         "Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: "
         "every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and "
-        "is evaluated through Simulator v2.2 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
+        "is evaluated through Simulator v2.4 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
         "",
         "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + 3 Megalithic Stress Tests)",
         "",

@@ -307,7 +307,7 @@ def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
 def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -> dict[str, Any]:
     """200-draw Monte Carlo across all 34 varying T3 primitives + monolith mass [45-72 t].
 
-    Runs BOTH as-submitted plans AND rope-equalized controls (32x85 mm ropes inside 5.2 m
+    Runs BOTH as-submitted plans AND rope-equalized controls (27x85 mm ropes inside real 2.09 m
     Grand Gallery sheave clearance) to cleanly separate rope-sizing margins from physics!
     """
     root = repo_root()
@@ -340,22 +340,23 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
         ("04b-houdin-as-submitted", load_plan(root / "plans/baselines/04b-houdin-steelman-2shift.yaml")),
         ("06b-rosell-as-submitted", load_plan(root / "plans/baselines/06b-rosell-roig-steelman.yaml")),
         (
-            "agent1-blind-as-submitted",
+            "agent1-blind-v6-as-submitted",
             load_plan(root / "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml"),
         ),
         (
-            "agent2-wildcard-v4-as-submitted",
+            "agent2-wildcard-v6-as-submitted",
             load_plan(root / "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml"),
         ),
         (
-            "agent3-strict-w1a-v4-as-submitted",
+            "agent3-strict-w1a-v6-as-submitted",
             load_plan(root / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml"),
         ),
     ]
 
-    # Add rope-equalized controls (32 x 85 mm hawsers inside 5.2 m corridor -> 16*0.187=2.99 m <= 4.42 m!)
+    # Add rope-equalized controls: max Grand Gallery 2.09 m packing (27 x 85 mm in 3 staggered tiers:
+    # ceil(27/3) * 0.187 = 1.68 m <= 1.78 m; 32 x 85 mm = 2.06 m > 1.78 m physically fails!)
     def _equalize_ropes(p: ConstructionPlan, label: str) -> tuple[str, ConstructionPlan]:
-        mp_eq = p.megalith_plan.model_copy(update={"rope_count": 32, "rope_diameter_m": 0.085})
+        mp_eq = p.megalith_plan.model_copy(update={"rope_count": 27, "rope_diameter_m": 0.085})
         phases_eq = [
             ph.model_copy(update={"rope_diameter_m": max(ph.rope_diameter_m, 0.06)})
             for ph in p.lifting_phases
@@ -366,8 +367,8 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
         *raw_plans,
         _equalize_ropes(raw_plans[0][1], "04b-houdin-rope-equalized"),
         _equalize_ropes(raw_plans[1][1], "06b-rosell-rope-equalized"),
-        _equalize_ropes(raw_plans[2][1], "agent1-blind-rope-equalized"),
-        _equalize_ropes(raw_plans[3][1], "agent2-wildcard-v4-rope-equalized"),
+        _equalize_ropes(raw_plans[2][1], "agent1-blind-v6-rope-equalized"),
+        _equalize_ropes(raw_plans[3][1], "agent2-wildcard-v6-rope-equalized"),
     ]
 
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
@@ -409,7 +410,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.2 (post-2-round-adversarial-peer-review)",
+        "simulator_version": "v2.4 (post-3-round-peer-review-and-whistleblower-freeze)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
@@ -421,7 +422,7 @@ def main() -> None:
 
     out_path = repo_root() / "reports" / "novel-insights-experiments.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Ran all 5 v2.1 experiments in {elapsed:.2f} s -> {out_path}")
+    print(f"Ran all 5 v2.4 experiments in {elapsed:.2f} s -> {out_path}")
 
     print("\n=== EXP 1: Menkaure Granite Counterfactual (real 3,500 blocks, 22 yr reign cap) ===")
     for k, v in payload["exp1_menkaure_granite"].items():

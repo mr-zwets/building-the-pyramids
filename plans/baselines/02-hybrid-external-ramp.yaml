@@ -13,19 +13,33 @@ lifting_phases:
     edge_type: "straight_ramp"
     active_faces: ["south"]
     grade_tan_theta: 0.085
-    lanes_up: 3
+    lanes_up: 5
     lanes_down: 2
-    lane_width_m: 3.2
+    lane_width_m: 3.4
     retaining_wall_type: "dressed_stone_retained"
     lubricant: "wetted_tafla_sleepers"
     runaway_arrest: "bollard_chock_stations"
     recycle_into_upper_core_fraction: 0.35
-  - name: "upper_spiral_wrap"
+  - name: "mid_spiral_wrap"
     course_start: 59
-    course_end: 210
+    course_end: 145
     edge_type: "spiral_ramp"
     active_faces: ["south", "west", "north", "east"]
-    grade_tan_theta: 0.09
+    grade_tan_theta: 0.105
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 4.5
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.15
+  - name: "upper_spiral_taper"
+    course_start: 146
+    course_end: 190
+    edge_type: "spiral_ramp"
+    active_faces: ["south", "west", "north", "east"]
+    grade_tan_theta: 0.105
     lanes_up: 1
     lanes_down: 1
     lane_width_m: 3.0
@@ -34,6 +48,19 @@ lifting_phases:
     lubricant: "wetted_tafla_sleepers"
     runaway_arrest: "bollard_chock_stations"
     recycle_into_upper_core_fraction: 0.15
+  - name: "apex_lever_tier"
+    course_start: 191
+    course_end: 210
+    edge_type: "lever_tier"
+    active_faces: ["south", "west", "north", "east"]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 2.8
+    corner_turn_pad_m: 4.0
+    retaining_wall_type: "internal_masonry"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "ratchet_timber_posts"
 megalith_plan:
   delivery_mechanism: "straight_ramp"
   handover_elevation_m: 65.0

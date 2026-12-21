@@ -133,7 +133,7 @@ def evaluate_engine2_supply(
     active_quarrymen_total = active_quarrymen_per_shift * shifts
 
     m3_per_worker_day = primitives.limestone_quarry_m3_per_worker_day.pick(corner)
-    shift_scale = (da.effective_shift_hours / 8.5) * (0.85 + 0.15 * profile.power_multiplier)
+    shift_scale = (da.effective_shift_hours / 8.5) * (0.50 + 0.50 * profile.power_multiplier)
     quarry_m3_per_day = max(
         1.0, active_quarrymen_per_shift * daily_shift_mult * m3_per_worker_day * shift_scale
     )
@@ -263,25 +263,50 @@ def evaluate_engine2_supply(
     # Total supply available over 2-yr pre-build + project duration
     copper_budget_limit_t = copper_stockpile + copper_annual_cap * (coupled_total_years + 2.0)
 
-    # 6. Structural Timber Budget (per unique (edge_type, novel_ref, face, track_idx)!)
-    unique_rig_tracks: set[tuple[str, str | None, str, int]] = set()
+    # 6. Structural Timber Budget (ALL lanes billed, scaled by TRUE ground-to-crest height per face!)
+    lower_ramp_z_by_face: dict[str, float] = {}
+    for p in plan.lifting_phases:
+        if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
+            z_p_top = site.courses[p.course_end - 1].z_top_m
+            for f in p.active_faces:
+                lower_ramp_z_by_face[f] = max(lower_ramp_z_by_face.get(f, 0.0), z_p_top)
+
+    unique_rig_tracks: dict[tuple[str, str | None, str, int], float] = {}
     rig_phase_extensions = 0
     for p in plan.lifting_phases:
-        if p.edge_type in (EdgeType.NOVEL_EDGE, EdgeType.COUNTERWEIGHT, EdgeType.ROLLING_CRADLE):
-            n_tracks = max(1, p.parallel_tracks_per_face * min(p.lanes_up, 4))
+        if p.edge_type in (
+            EdgeType.NOVEL_EDGE,
+            EdgeType.COUNTERWEIGHT,
+            EdgeType.ROLLING_CRADLE,
+            EdgeType.FLANK_TRACK,
+        ):
+            n_tracks = max(1, p.parallel_tracks_per_face * p.lanes_up)
+            z_top_p = site.courses[p.course_end - 1].z_top_m
+            z_bot_p = site.courses[p.course_start - 1].z_bottom_m
             for face in p.active_faces:
+                # Ground-fed tracks on faces without a lower ramp pay full z_top height (v2.4 P0 fix!)
+                dh_face = max(z_top_p - z_bot_p, z_top_p - lower_ramp_z_by_face.get(face, 0.0))
+                h_scale = min(2.2, max(0.7, dh_face / 65.0))
                 for t_idx in range(n_tracks):
                     key = (p.edge_type.value, p.novel_assumption_ref, face, t_idx)
                     if key in unique_rig_tracks:
                         rig_phase_extensions += 1
+                        unique_rig_tracks[key] = max(unique_rig_tracks[key], h_scale)
                     else:
-                        unique_rig_tracks.add(key)
+                        unique_rig_tracks[key] = h_scale
 
+    meg_rig_timber_m3 = (
+        1200.0
+        if site.megaliths
+        and plan.megalith_plan.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE)
+        else 0.0
+    )
     rig_timber_scale = 0.65 if has_hardened_tech else 1.0
     timber_m3_required = (
         v_masonry * 0.004
         + engine1_total_temp_fill_m3 * 0.005
-        + rig_timber_scale * (len(unique_rig_tracks) * 2800.0 + rig_phase_extensions * 700.0)
+        + rig_timber_scale
+        * (sum(unique_rig_tracks.values()) * 2800.0 + rig_phase_extensions * 700.0 + meg_rig_timber_m3)
     )
     timber_ceiling_m3 = (
         120000.0 if da.climate_regime == "green_sahara_wet" else site.regional_timber_ceiling_arid_m3
@@ -380,7 +405,12 @@ def evaluate_engine2_supply(
     ) / 1e6
     # Chisel annealing braziers & smelting charcoal (~0.20 kt dry wood-eq per tonne copper worn)
     copper_forging_fuel_kt = copper_loss_tonnes * 0.20
-    camp_and_forging_fuel_kt = camp_cooking_fuel_kt + copper_forging_fuel_kt
+    # External fuel paid for fuel-powered NOVEL_EDGE rigs (closes free external_fuel_paid loophole!)
+    uses_ext_fuel = any(
+        na.quantitative_params.energy_reset_mode == "external_fuel_paid" for na in plan.novel_assumptions
+    )
+    ext_rig_fuel_kt = 25.0 if uses_ext_fuel else 0.0
+    camp_and_forging_fuel_kt = camp_cooking_fuel_kt + copper_forging_fuel_kt + ext_rig_fuel_kt
     total_biomass_fuel_kt = mortar_kiln_fuel_kt + camp_and_forging_fuel_kt
     fuel_ceiling_kt = site.regional_fuel_ceiling_arid_kt if da.climate_regime == "late_ahp_arid" else 350.0
 

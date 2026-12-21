@@ -139,6 +139,7 @@ def _phase_temp_volume_and_masonry(
     site: SiteDossier,
     primitives: PrimitiveSet,
     corner: Corner,
+    lower_ramp_z_by_face: dict[str, float] | None = None,
 ) -> tuple[float, float, float, float, bool]:
     """Return (total_temp_vol_m3, ramp_masonry_vol_m3, surface_area_m2, max_run_m, fits_all_faces)."""
     c_start = site.courses[phase.course_start - 1]
@@ -190,11 +191,13 @@ def _phase_temp_volume_and_masonry(
         avg_perim = 4.0 * 0.5 * (c_start.side_length_m + c_end.side_length_m)
         path_len = (z_top - z_bot) / phase.grade_tan_theta
         tan_pyr = math.tan(math.radians(min(site.slope_deg, 80.0)))
-        cross_sec = 0.5 * (total_width**2) * min(tan_pyr, 1.3)
-        # Volume, masonry & wetted surface scale with n_faces parallel spiral tracks!
-        vol = path_len * cross_sec * n_faces
+        n_helices = max(1, phase.parallel_tracks_per_face)
+        single_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+        cross_sec = 0.5 * (single_w**2) * min(tan_pyr, 1.3)
+        # Volume, masonry & wetted surface scale with n_helices (1 continuous 4-face wrap = 1 helix!)
+        vol = path_len * cross_sec * n_helices
         masonry_v = vol * 0.30 if phase.retaining_wall_type == "dressed_stone_retained" else 0.0
-        return vol, masonry_v, path_len * total_width * n_faces, min(path_len, avg_perim), True
+        return vol, masonry_v, path_len * single_w * n_helices, min(path_len, avg_perim), True
 
     if phase.edge_type == EdgeType.ZIGZAG_RAMP:
         # Stacked hairpin embankment on each active face (no artificial 18 m height cap!)
@@ -217,17 +220,31 @@ def _phase_temp_volume_and_masonry(
 
     if phase.edge_type == EdgeType.NOVEL_EDGE:
         # Any novel incline flatter than the monument face projects outward & needs real cribbing/trestle!
+        # Ground-fed tracks on faces without a lower ramp pay full z_top wetting area (v2.4 P0 fix!).
         tan_pyr = math.tan(math.radians(min(site.slope_deg, 80.0)))
+        sin_g = max(math.sin(math.atan(phase.grade_tan_theta)), 0.08)
+        dh_n = z_top - z_bot
+        lmap = lower_ramp_z_by_face or {}
+        tafla_area = 0.0
+        if phase.lubricant == "wetted_tafla_sleepers":
+            for f in phase.active_faces:
+                dh_face = max(dh_n, z_top - lmap.get(f, 0.0))
+                tafla_area += (dh_face / sin_g) * total_width
         if phase.grade_tan_theta < tan_pyr - 0.02:
-            dh_n = z_top - z_bot
             proj_m = max(0.0, dh_n * (1.0 / phase.grade_tan_theta - 1.0 / tan_pyr))
             run_check = dh_n / phase.grade_tan_theta if phase.grade_tan_theta < 0.8 else proj_m
             fits_all = all(run_check <= site.plateau.max_ramp_run_by_face_m[f] for f in phase.active_faces)
             crib_vol = (
                 0.5 * proj_m * dh_n * total_width * n_faces * (0.25 if phase.grade_tan_theta >= 0.8 else 0.35)
             )
-            return max(5000.0 * n_faces, crib_vol), 0.0, total_width * proj_m * n_faces, run_check, fits_all
-        return 5000.0 * n_faces, 0.0, 0.0, 0.0, True
+            return (
+                max(5000.0 * n_faces, crib_vol),
+                0.0,
+                max(tafla_area, total_width * proj_m * n_faces),
+                run_check,
+                fits_all,
+            )
+        return 5000.0 * n_faces, 0.0, tafla_area, 0.0, True
 
     # Levers, cradles, counterweights, flank tracks: minimal earthen cribbing
     return 5000.0 * n_faces, 0.0, 0.0, 0.0, True
@@ -287,16 +304,27 @@ def evaluate_engine1_gates(
     g1_min_margin = 1.0
     temp_lift_energy_j = 0.0
 
+    lower_ramp_z_by_face: dict[str, float] = {}
+    for p in plan.lifting_phases:
+        if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
+            z_p_top = site.courses[p.course_end - 1].z_top_m
+            for f in p.active_faces:
+                lower_ramp_z_by_face[f] = max(lower_ramp_z_by_face.get(f, 0.0), z_p_top)
+
     phase_runs: dict[str, tuple[float, float, float, float, bool]] = {}
     for phase in plan.lifting_phases:
         vol, mas_v, surf_a, run_m, fits_plateau = _phase_temp_volume_and_masonry(
-            phase, site, primitives, corner
+            phase, site, primitives, corner, lower_ramp_z_by_face
         )
         phase_runs[phase.name] = (vol, mas_v, surf_a, run_m, fits_plateau)
         total_temp_vol += vol
         ramp_masonry_vol += mas_v
         ramp_surface_area_m2 += surf_a
-        rec = vol * phase.recycle_into_upper_core_fraction
+        # Cap fill recycling by actual remaining upper core masonry above course_end (0 at apex!)
+        rem_upper_core = sum(c.core_volume_m3 for c in site.courses if c.course > phase.course_end) * (
+            1.0 - f_void
+        )
+        rec = min(vol * phase.recycle_into_upper_core_fraction, rem_upper_core * 0.30)
         disp = vol - rec
         recycled_vol += rec
         disposed_vol += disp
@@ -320,11 +348,12 @@ def evaluate_engine1_gates(
                 )
 
     # Dedicated megalith ramp fill + Rankine retaining-wall masonry whenever megalith_plan uses
-    # STRAIGHT_RAMP, HATNUB_RAMP, or an inclined NOVEL_EDGE rising above straight_max_z!
+    # STRAIGHT_RAMP, HATNUB_RAMP, or an inclined NOVEL_EDGE projecting outside the monument face!
     tan_pyr_site = math.tan(math.radians(min(site.slope_deg, 80.0)))
     is_meg_incline = mp.final_lift_mechanism in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP) or (
         mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.grade_tan_theta < tan_pyr_site - 0.02
     )
+    meg_ext_wall_z = 0.0
     if heaviest_meg is not None and is_meg_incline and mp.grade_tan_theta > 0.0:
         max_meg_z_g1 = max(m.elevation_z_m for m in site.megaliths)
         meg_phase = _phase_for_course(plan, heaviest_meg.enclosing_course_min)
@@ -333,17 +362,37 @@ def evaluate_engine1_gates(
             * meg_phase.lane_width_m
             * meg_phase.parallel_tracks_per_face
         )
+        straight_phases = [
+            p for p in plan.lifting_phases if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+        ]
         straight_max_z = max(
-            (
-                site.courses[p.course_end - 1].z_top_m
-                for p in plan.lifting_phases
-                if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
-            ),
+            (site.courses[p.course_end - 1].z_top_m for p in straight_phases),
             default=0.0,
         )
-        if max_meg_z_g1 > straight_max_z + 1.0:
+        # Only subtract existing dressed-stone wall volume from phases that ACTUALLY built stone walls!
+        stone_straight = [p for p in straight_phases if p.retaining_wall_type == "dressed_stone_retained"]
+        stone_lo_p = (
+            max(stone_straight, key=lambda p: site.courses[p.course_end - 1].z_top_m)
+            if stone_straight
+            else None
+        )
+        stone_lo_z = site.courses[stone_lo_p.course_end - 1].z_top_m if stone_lo_p is not None else 0.0
+        stone_lo_grade = stone_lo_p.grade_tan_theta if stone_lo_p is not None else mp.grade_tan_theta
+
+        # For NOVEL_EDGE recessed core spines, compute exact elevation where spine exits the pyramid face
+        if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE:
+            x_int = max(
+                0.0,
+                (site.original_height_m - max_meg_z_g1) / max(tan_pyr_site - mp.grade_tan_theta, 0.05),
+            )
+            z_ext_target = max(0.0, max_meg_z_g1 - mp.grade_tan_theta * x_int)
+        else:
+            z_ext_target = max_meg_z_g1
+
+        if z_ext_target > straight_max_z + 1.0:
+            meg_ext_wall_z = z_ext_target
             rv_hi = compute_straight_ramp_volume(
-                site, primitives, max_meg_z_g1, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
+                site, primitives, z_ext_target, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
             )
             rv_lo = (
                 compute_straight_ramp_volume(
@@ -353,35 +402,45 @@ def evaluate_engine1_gates(
                 else None
             )
             extra_fill = max(0.0, rv_hi.retained_volume_m3 - (rv_lo.retained_volume_m3 if rv_lo else 0.0))
-            # Charge real uncapped Rankine dressed-stone retaining walls for the upper megalith ramp!
+            # Charge real uncapped Rankine dressed-stone retaining walls for ALL projecting megalith ramps!
             gw_hi = compute_gravity_wall_equilibrium(
-                max_meg_z_g1, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
+                z_ext_target, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
             )
-            wall_hi = 2.0 * (1.0 / 3.0) * 0.625 * gw_hi.actual_wall_base_m * max_meg_z_g1 * rv_hi.run_length_m
-            if straight_max_z > 0.5 and rv_lo is not None:
+            wall_hi = 2.0 * (1.0 / 3.0) * 0.625 * gw_hi.actual_wall_base_m * z_ext_target * rv_hi.run_length_m
+            if stone_lo_z > 0.5:
+                rv_stone_lo = compute_straight_ramp_volume(
+                    site, primitives, stone_lo_z, stone_lo_grade, mp.corridor_width_m, "south", corner
+                )
                 gw_lo = compute_gravity_wall_equilibrium(
-                    straight_max_z, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
+                    stone_lo_z, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
                 )
                 wall_lo = (
-                    2.0 * (1.0 / 3.0) * 0.625 * gw_lo.actual_wall_base_m * straight_max_z * rv_lo.run_length_m
+                    2.0
+                    * (1.0 / 3.0)
+                    * 0.625
+                    * gw_lo.actual_wall_base_m
+                    * stone_lo_z
+                    * rv_stone_lo.run_length_m
                 )
             else:
                 wall_lo = 0.0
-            # Recessed internal NOVEL_EDGE spines use surrounding core masonry rather than external walls
-            extra_wall = (
-                0.0 if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE else max(0.0, wall_hi - wall_lo)
-            )
+            extra_wall = max(0.0, wall_hi - wall_lo)
             extra_tot = extra_fill + extra_wall
             total_temp_vol += extra_tot
             ramp_masonry_vol += extra_wall
-            recycled_vol += extra_tot * 0.30
-            disposed_vol += extra_tot * 0.70
+            ramp_surface_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
+            rem_meg_core = sum(c.core_volume_m3 for c in site.courses if c.z_bottom_m >= z_ext_target) * (
+                1.0 - f_void
+            )
+            meg_rec = min(extra_tot * 0.30, rem_meg_core * 0.25)
+            recycled_vol += meg_rec
+            disposed_vol += extra_tot - meg_rec
         elif mp.corridor_width_m > bulk_w + 1.0:
             extra_w = mp.corridor_width_m - bulk_w
             rv_extra = compute_straight_ramp_volume(
                 site,
                 primitives,
-                max_meg_z_g1,
+                z_ext_target,
                 mp.grade_tan_theta,
                 extra_w,
                 "south",
@@ -492,9 +551,15 @@ def evaluate_engine1_gates(
                     f"{avail_straight:.1f} m < 12.0 m minimum straight ramp)"
                 )
 
-        # Summit taper width check across non-lever/non-internal edge types:
-        # External abutting ramps check exact c_end face width; clinging/climbing systems that
-        # taper into the pyramidion tip check usable face width at min(course_end, 90% height).
+        # SPIRAL_RAMP topology & multi-helix vertical clearance (v2.4):
+        # Continuous 90-deg spiral MUST wrap all 4 faces (open-face requires zigzag_ramp 180-deg hairpins!)
+        if phase.edge_type == EdgeType.SPIRAL_RAMP and len(phase.active_faces) < 4:
+            g2_violations.append(
+                f"Phase '{phase.name}': continuous 90-deg spiral_ramp requires all 4 faces "
+                f"(got {len(phase.active_faces)}; use zigzag_ramp for open-face 180-deg switchbacks)"
+            )
+
+        # Summit taper width & helical wrap vertical-pitch check across non-lever/non-internal edge types
         req_width = (
             max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m * phase.parallel_tracks_per_face
         )
@@ -521,6 +586,29 @@ def evaluate_engine1_gates(
                     f"Phase '{phase.name}': track/ramp width {req_width:.1f} m exceeds "
                     f"Course {check_c.course} usable face width {width_cap:.1f} m"
                 )
+            if phase.edge_type == EdgeType.SPIRAL_RAMP:
+                n_helices = max(1, phase.parallel_tracks_per_face)
+                single_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+                vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / n_helices
+                req_pitch = single_w * tan_pyr_site
+                pitch_margin = (vert_pitch - req_pitch) / max(req_pitch, 1.0)
+                if pitch_margin < g2_min_margin:
+                    g2_min_margin = pitch_margin
+                    g2_worst_z = check_c.z_top_m
+                    g2_worst_course = check_c.course
+                if vert_pitch < req_pitch:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': clinging spiral vertical wrap pitch {vert_pitch:.2f} m "
+                        f"at Course {check_c.course} < required {req_pitch:.2f} m (helical wrap collision)"
+                    )
+            elif phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
+                n_helices = max(1, len(phase.active_faces) * phase.parallel_tracks_per_face)
+                vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / n_helices
+                if vert_pitch < 2.5:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': recessed IER vertical pitch {vert_pitch:.2f} m "
+                        f"at Course {check_c.course} < 2.50 m minimum headroom"
+                    )
 
         # Ledge depth check for step-by-step levers
         if phase.edge_type == EdgeType.LEVER_TIER:
@@ -568,6 +656,22 @@ def evaluate_engine1_gates(
                 g2_violations.append(
                     f"Megalith '{meg.id}' incline run ({meg_run_m:.0f} m at z={meg.elevation_z_m:.1f} m) "
                     f"overflows south plateau boundary ({south_cap:.0f} m)"
+                )
+        # Internal counterweight slipway geometry check (v2.4 P0 fix): a straight internal slipway
+        # starting at handover_elevation_m on the pyramid face can rise at most half_deck * grade to center!
+        if (
+            mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT
+            and meg.elevation_z_m > mp.handover_elevation_m + 1.0
+            and mp.grade_tan_theta > 0.0
+        ):
+            half_deck_h = 0.5 * site.deck_side_m(mp.handover_elevation_m)
+            z_center_max = mp.handover_elevation_m + half_deck_h * mp.grade_tan_theta
+            if z_center_max < meg.elevation_z_m - 0.5:
+                req_g = (meg.elevation_z_m - mp.handover_elevation_m) / max(half_deck_h, 1.0)
+                g2_violations.append(
+                    f"Megalith '{meg.id}' internal counterweight slipway (grade={mp.grade_tan_theta:.2f} "
+                    f"from handover z={mp.handover_elevation_m:.1f} m) reaches only z={z_center_max:.1f} m "
+                    f"at pyramid center (< {meg.elevation_z_m:.1f} m; need grade >= {req_g:.2f})"
                 )
         # Check elevation coverage: if a straight/Hatnub megalith ramp stops below an upper monolith,
         # the covering upper phase must be geometrically able to turn/carry that monolith!
@@ -700,6 +804,25 @@ def evaluate_engine1_gates(
                     f"fractured rock-mass limit {rockmass_allow_mpa:.1f} MPa (FoS={fos_bear:.2f})"
                 )
 
+    # Also evaluate G3 gravity-wall & rock-mass toe bearing on ALL projecting megalith ramp extensions!
+    if heaviest_meg is not None and is_meg_incline and mp.grade_tan_theta > 0.0:
+        z_g3_meg = (
+            meg_ext_wall_z
+            if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
+            else max(m.elevation_z_m for m in site.megaliths)
+        )
+        if z_g3_meg > 1.0:
+            gw_meg = compute_gravity_wall_equilibrium(
+                z_g3_meg, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
+            )
+            fos_meg_bear = rockmass_allow_mpa / max(gw_meg.toe_bearing_mpa, 0.01)
+            g3_min_fos = min(g3_min_fos, gw_meg.min_fos, fos_meg_bear)
+            if gw_meg.min_fos < 1.2 or fos_meg_bear < 1.2:
+                g3_violations.append(
+                    f"Megalith ramp wall at z={z_g3_meg:.1f} m fails stability/toe bearing "
+                    f"(wall FoS={gw_meg.min_fos:.2f}, toe FoS={fos_meg_bear:.2f})"
+                )
+
     # Non-uniform contact concentration (3.0x on uneven sleepers) across ALL site.megaliths
     runner_stress_mpa = 0.0
     for meg in site.megaliths:
@@ -830,8 +953,14 @@ def evaluate_engine1_gates(
                 f"rope weight, derate={derate:.2f}x)"
             )
 
-        # Continuous external crest-headframe anchor pullout check (NO grade >= 0.80 step cliff,
-        # NO capstan_winch exemption; evaluated at BOTH c_start and c_end deck block mass!)
+        if not has_hardened_tech and phase.rope_diameter_m > 0.11:
+            g4_min_fos = min(g4_min_fos, 0.11 / phase.rope_diameter_m)
+            g4_violations.append(
+                f"Phase '{phase.name}': Bronze-Age plant-fiber rope diameter {phase.rope_diameter_m * 1e3:.0f} mm "
+                f"exceeds 110 mm practical handling & bend-radius limit"
+            )
+        # Continuous external crest-headframe anchor pullout check (v2.3: 180-deg wrap carries 2*T*cos(theta)
+        # across ascending+descending funicular legs, AND multi-track lanes share finite top-rim blocks!)
         if (
             (
                 phase.edge_type == EdgeType.FLANK_TRACK
@@ -840,17 +969,21 @@ def evaluate_engine1_gates(
             and grade > 0.25
             and not has_hardened_tech
         ):
-            # Case 1: heaviest block (c_start) with matching c_start backing blocks
-            f_horiz_bot = total_rope_tension_n * math.cos(theta_p)
-            anchor_res_bot = 16.0 * mu_joint * max_blk_kg * g
+            leg_mult = 2.0 if wrap_rad >= 3.0 else 1.0
+            n_tr_face = max(1, phase.lanes_up * phase.parallel_tracks_per_face)
+            # Case 1: heaviest block (c_start) across concurrent tracks sharing c_start rim
+            blks_bot = min(16 * n_tr_face, max(16, int(c_start.side_length_m / 1.8)))
+            f_horiz_bot = n_tr_face * leg_mult * total_rope_tension_n * math.cos(theta_p)
+            anchor_res_bot = blks_bot * mu_joint * max_blk_kg * g
             fos_bot = anchor_res_bot / max(f_horiz_bot, 1.0)
-            # Case 2: top-of-phase block (c_end) + full rope self-weight against lighter c_end backing blocks
+            # Case 2: top-of-phase block (c_end) + full rope self-weight against finite c_end rim blocks
+            blks_top = min(16 * n_tr_face, max(12, int(c_end.side_length_m / 1.8)))
             hf_top = compute_haul_force_bound(
                 c_end.typical_block_mass_kg, grade, mu_k, primitives, corner, mu_s_override
             )
             t_top = (hf_top.design_pull_n + rope_self_weight_n) * cap_mult
-            f_horiz_top = t_top * math.cos(theta_p)
-            anchor_res_top = 16.0 * mu_joint * c_end.typical_block_mass_kg * g
+            f_horiz_top = n_tr_face * leg_mult * t_top * math.cos(theta_p)
+            anchor_res_top = blks_top * mu_joint * c_end.typical_block_mass_kg * g
             fos_top = anchor_res_top / max(f_horiz_top, 1.0)
             anchor_fos = min(fos_bot, fos_top)
             f_horiz_n = f_horiz_top if fos_top <= fos_bot else f_horiz_bot
@@ -861,12 +994,12 @@ def evaluate_engine1_gates(
                 g4_worst_course = c_end.course
             if anchor_fos < 1.5:
                 g4_violations.append(
-                    f"Phase '{phase.name}': external crest headframe outward pull ({f_horiz_n / 1e3:.0f} kN) "
-                    f"exceeds top-course masonry anchor resistance ({anchor_res_n / 1e3:.0f} kN, "
-                    f"FoS={anchor_fos:.2f} < 1.50)"
+                    f"Phase '{phase.name}': external crest headframe outward pull ({f_horiz_n / 1e3:.0f} kN "
+                    f"across {n_tr_face} track(s), {leg_mult:.0f}x wrap) exceeds top-course masonry anchor "
+                    f"resistance ({anchor_res_n / 1e3:.0f} kN, FoS={anchor_fos:.2f} < 1.50)"
                 )
 
-        # Sheave-packing width check for rotating sheaves on bulk phases
+        # Sheave-packing width & crest cross-beam bending check for rotating sheaves on bulk phases
         if phase.rope_redirection == "rotating_sheave":
             pitch_m = (
                 max(1.6 * phase.rope_diameter_m, 0.14)
@@ -881,6 +1014,30 @@ def evaluate_engine1_gates(
                     f"Phase '{phase.name}': {phase.rope_count} x {phase.rope_diameter_m * 1e3:.0f} mm "
                     f"sheaves need {req_sheave_w:.2f} m bank width > lane clearance {avail_sheave_w:.2f} m"
                 )
+            if not has_hardened_tech:
+                # Wire timber_beam_section_m2 into real crest cross-beam bending check!
+                beam_a = (
+                    plan.get_novel_assumption(
+                        phase.novel_assumption_ref
+                    ).quantitative_params.timber_beam_section_m2
+                    if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref
+                    else 0.09
+                )
+                b_side = math.sqrt(max(beam_a, 0.01))
+                z_beam = (b_side**3) / 6.0
+                leg_m = 2.0 if wrap_rad >= 3.0 else 1.0
+                span_m = min(phase.lane_width_m, 2.5)
+                m_beam = (leg_m * total_rope_tension_n / 2.0) * span_m / 4.0
+                beam_fos = cedar_struct_pa / max(m_beam / z_beam, 1.0)
+                if beam_fos < g4_min_fos:
+                    g4_min_fos = beam_fos
+                    g4_worst_z = c_end.z_top_m
+                    g4_worst_course = c_end.course
+                if beam_fos < 1.5:
+                    g4_violations.append(
+                        f"Phase '{phase.name}': sheave cross-beam (A={beam_a:.2f} m2, span={span_m:.1f} m) "
+                        f"fails cedar bending (FoS={beam_fos:.2f} < 1.50)"
+                    )
 
         # Timber bending stress check for levers, rolling cradles & timber novel frames
         if phase.edge_type in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE):
@@ -979,7 +1136,16 @@ def evaluate_engine1_gates(
                 f"Megalith '{meg.id}': compound mechanical advantage MA={ma_factor:.1f}x > 2.5x "
                 f"requires hardened_alloy_mechanical tier (anachronistic multi-fall polyspaston in Bronze Age)"
             )
-        meg_rope_work_km_blocks += (meg.count * m_slope_len * mp.rope_count * ma_factor) / 1000.0
+        if not has_hardened_tech and mp.rope_diameter_m > 0.11:
+            g4_min_fos = min(g4_min_fos, 0.11 / mp.rope_diameter_m)
+            g4_violations.append(
+                f"Megalith '{meg.id}': Bronze-Age plant-fiber rope diameter {mp.rope_diameter_m * 1e3:.0f} mm "
+                f"exceeds 110 mm practical handling & bend-radius limit"
+            )
+        meg_d_mass_scale = (mp.rope_diameter_m / 0.055) ** 2
+        meg_rope_work_km_blocks += (
+            meg.count * m_slope_len * mp.rope_count * ma_factor * meg_d_mass_scale
+        ) / 1000.0
 
         meg_rope_area = mp.rope_count * (math.pi * (mp.rope_diameter_m / 2.0) ** 2)
         meg_rope_wt_n = meg_rope_area * m_slope_len * 800.0 * g * max(0.0, math.sin(m_theta))
@@ -1010,21 +1176,48 @@ def evaluate_engine1_gates(
                 f"(tension={m_tension_n / 1e3:.0f} kN, derate={meg_derate:.2f}x across {mp.rope_count} ropes)"
             )
 
-        # Sheave-bank corridor packing width check (closes infinite parallel-rope loophole!)
+        # Sheave-bank corridor packing width check (v2.3: enforces REAL 2.09 m Grand Gallery width
+        # for internal COUNTERWEIGHT on sites with a Grand Gallery, allowing up to 3 staggered tiers!)
         if mp.rope_redirection == "rotating_sheave":
             pitch_m = (
                 max(1.6 * mp.rope_diameter_m, 0.14)
                 if has_hardened_tech
                 else max(2.2 * mp.rope_diameter_m, 0.18)
             )
-            req_sheave_w = math.ceil(mp.rope_count / 2.0) * pitch_m
-            avail_sheave_w = mp.corridor_width_m * 0.85
+            if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT and site.has_grand_gallery:
+                eff_corridor_w = min(mp.corridor_width_m, site.grand_gallery_width_m)
+                n_banks = 3  # 3 staggered longitudinal cross-beam tiers along the 46.7 m Grand Gallery
+            else:
+                eff_corridor_w = mp.corridor_width_m
+                n_banks = 2
+            req_sheave_w = math.ceil(mp.rope_count / n_banks) * pitch_m
+            avail_sheave_w = eff_corridor_w * 0.85
             if req_sheave_w > avail_sheave_w:
                 g4_min_fos = min(g4_min_fos, avail_sheave_w / max(req_sheave_w, 0.01))
                 g4_violations.append(
                     f"Megalith '{meg.id}': {mp.rope_count} x {mp.rope_diameter_m * 1e3:.0f} mm sheaves "
-                    f"need {req_sheave_w:.2f} m width > corridor clearance {avail_sheave_w:.2f} m"
+                    f"need {req_sheave_w:.2f} m width ({n_banks} tiers) > corridor clearance "
+                    f"{avail_sheave_w:.2f} m (eff width {eff_corridor_w:.2f} m)"
                 )
+            if not has_hardened_tech:
+                # Grand Gallery / megalith cross-beam bending check (paired 40x60 cm lintels default,
+                # or novel timber_beam_section_m2 if declared!)
+                meg_beam_a = meg_na_params.timber_beam_section_m2 if meg_na_params is not None else 0.24
+                b_meg = math.sqrt(max(meg_beam_a, 0.01))
+                # Deep rectangular lintel (h = 1.5*b, width = b/1.5) for heavy gallery cross-beams
+                z_meg_beam = (meg_beam_a * (b_meg * 1.22)) / 6.0
+                meg_span = min(eff_corridor_w, 2.5)
+                m_meg_beam = (2.0 * m_tension_n / n_banks) * meg_span / 4.0
+                meg_beam_fos = cedar_struct_pa / max(m_meg_beam / z_meg_beam, 1.0)
+                if meg_beam_fos < g4_min_fos:
+                    g4_min_fos = meg_beam_fos
+                    g4_worst_z = meg.elevation_z_m
+                    g4_worst_course = meg.enclosing_course_min
+                if meg_beam_fos < 1.5:
+                    g4_violations.append(
+                        f"Megalith '{meg.id}': sheave cross-beam (A={meg_beam_a:.2f} m2 across {n_banks} "
+                        f"tiers, span={meg_span:.2f} m) fails cedar bending (FoS={meg_beam_fos:.2f} < 1.50)"
+                    )
 
         # Typed roller contact check (ZERO prose substring matching!) scaled to monolith dimensions
         uses_wood_rollers = mp.lubricant == "rolling_wood" or (
@@ -1138,7 +1331,16 @@ def evaluate_engine1_gates(
                 f"Phase '{phase.name}': inclined haulage lacks physical runaway-arrest hardware"
             )
 
-        blk_kg = c_end.typical_block_mass_kg
+        # Check G5 traction against HEAVIEST block in the phase (closes c_end lightest-course loophole!)
+        # Geopolymer slurry baskets carry <=300 kg payloads, matching G4!
+        blk_kg = max(
+            site.courses[c - 1].typical_block_mass_kg for c in range(phase.course_start, phase.course_end + 1)
+        )
+        if (
+            plan.disputed_assumptions.stone_form in ("partial_cast_core", "full_cast_limestone")
+            and blk_kg > 300.0
+        ):
+            blk_kg = 300.0
         mu_k = _effective_mu_k(
             phase.lubricant, phase.edge_type, plan, phase.novel_assumption_ref, primitives, corner
         )
@@ -1188,6 +1390,32 @@ def evaluate_engine1_gates(
         effective_deck_crew = min(active_on_deck, deck_spatial_cap)
         peak_deck_workers = max(peak_deck_workers, effective_deck_crew)
 
+        # Living-climbers gondola carriage packing check (closes 130-human phantom sled loophole!)
+        if (
+            phase.edge_type == EdgeType.NOVEL_EDGE
+            and phase.novel_assumption_ref is not None
+            and plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.ballast_mode
+            == "living_climbers"
+            and not has_hardened_tech
+        ):
+            th_g5 = math.atan(grade)
+            req_riders = math.ceil(
+                (blk_kg * (math.sin(th_g5) + mu_k * math.cos(th_g5)))
+                / (70.0 * max(math.sin(th_g5) - mu_k * math.cos(th_g5), 0.05))
+            )
+            # Practical ~10 m inclined sled holds at most ~20 riders per meter of lane width
+            max_riders = max(20, int(phase.lane_width_m * 20.0))
+            rider_margin = (max_riders - req_riders) / max(req_riders, 1)
+            if rider_margin < g5_min_margin:
+                g5_min_margin = rider_margin
+                g5_worst_z = site.courses[phase.course_start - 1].z_bottom_m
+                g5_worst_course = phase.course_start
+            if req_riders > max_riders:
+                g5_violations.append(
+                    f"Phase '{phase.name}': living-climber ballast needs {req_riders} riders on one "
+                    f"{phase.lane_width_m:.1f} m wide sled for {blk_kg / 1e3:.1f} t block (max {max_riders})"
+                )
+
         # Typed drive_mode check (ZERO prose substring matching!)
         is_counterweight_novel = (
             phase.edge_type == EdgeType.NOVEL_EDGE
@@ -1200,7 +1428,15 @@ def evaluate_engine1_gates(
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
-            req_team = hf.human_haulers_steady
+            # Wet-tafla barefoot traction degrades on unstepped straight ramps > 12% grade (Hatnub uses stairs!)
+            foot_mult = (
+                max(0.45, 1.0 - 3.5 * (grade - 0.12))
+                if phase.edge_type == EdgeType.STRAIGHT_RAMP
+                and phase.lubricant == "wetted_tafla_sleepers"
+                and grade > 0.12
+                else 1.0
+            )
+            req_team = max(4, math.ceil(hf.steady_pull_n / (f_hum_sus * foot_mult)))
             max_team_in_lane = max(8, int((phase.lane_width_m / 1.0) * 28))
             traction_margin = (max_team_in_lane - req_team) / max(req_team, 1)
             if traction_margin < g5_min_margin:
@@ -1216,8 +1452,37 @@ def evaluate_engine1_gates(
     if heaviest_meg is not None and mp.runaway_arrest == "none":
         g5_violations.append("Megalith heavy-lift lacks physical runaway-arrest hardware")
 
+    gg_extra_strokes_per_meg: dict[str, int] = {}
     for meg, steady_pull_n, m_grade in meg_hfs:
         if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT:
+            # Grand Gallery counterweight ballast mass & 46.7 m stroke clearance check (v2.4 P1!)
+            if site.has_grand_gallery and not has_hardened_tech:
+                gg_th = math.radians(26.2)
+                eta_sh = (
+                    primitives.rope_sheave_efficiency.pick(corner)
+                    if mp.rope_redirection == "rotating_sheave"
+                    else 0.65
+                )
+                m_cw_kg = (steady_pull_n * 1.15 / max(eta_sh, 0.35)) / (
+                    g * max(math.sin(gg_th) - 0.14 * math.cos(gg_th), 0.05)
+                )
+                # Bench-riding ballast trolley (3.8 m^2 cross-section, 2400 kg/m^3 stone/sand)
+                trolley_len_m = m_cw_kg / (2400.0 * 3.8)
+                max_trolley_m = 0.65 * site.grand_gallery_length_m  # leaves >= 35% (~16 m) stroke!
+                cw_margin = (max_trolley_m - trolley_len_m) / max(max_trolley_m, 1.0)
+                if cw_margin < g5_min_margin:
+                    g5_min_margin = cw_margin
+                    g5_worst_z = meg.elevation_z_m
+                    g5_worst_course = meg.enclosing_course_min
+                if trolley_len_m > max_trolley_m:
+                    g5_violations.append(
+                        f"Megalith '{meg.id}' Grand Gallery counterweight ({m_cw_kg / 1e3:.0f} t -> "
+                        f"{trolley_len_m:.1f} m trolley) exceeds 65% of gallery length ({max_trolley_m:.1f} m)"
+                    )
+                stroke_m = max(8.0, site.grand_gallery_length_m - trolley_len_m - 4.0)
+                dz_m = max(0.0, meg.elevation_z_m - mp.handover_elevation_m)
+                lift_len = dz_m / max(math.sin(math.atan(max(m_grade, 0.05))), 0.10)
+                gg_extra_strokes_per_meg[meg.id] = max(1, math.ceil(lift_len / stroke_m))
             continue
         if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and meg_na_params is not None:
             if meg_na_params.drive_mode == "counterweight_funicular":
@@ -1272,8 +1537,22 @@ def evaluate_engine1_gates(
             f_per_hauler = (
                 primitives.human_peak_pull_n.pick(corner) if mp.burst_heave_and_chock else f_hum_sus
             )
+            # Wet-tafla barefoot traction degrades on unstepped straight ramps > 12% without burst-chock!
+            if (
+                mp.final_lift_mechanism == EdgeType.STRAIGHT_RAMP
+                and mp.lubricant == "wetted_tafla_sleepers"
+                and m_grade > 0.12
+                and not mp.burst_heave_and_chock
+            ):
+                f_per_hauler *= max(0.45, 1.0 - 3.5 * (m_grade - 0.12))
             req_meg_haulers = max(1, math.ceil(steady_pull_n / f_per_hauler))
-            max_meg_haulers = max(10, int(mp.corridor_width_m / 0.85) * 38)
+            # Parallel hauler files cannot exceed rope_count or extreme lateral rope splay (>9 m/side)!
+            n_files = min(
+                int(mp.corridor_width_m / 0.85),
+                max(4, mp.rope_count),
+                max(12, int((meg.width_m + 18.0) / 0.85)),
+            )
+            max_meg_haulers = max(10, n_files * 38)
             meg_trac_margin = (max_meg_haulers - req_meg_haulers) / max(req_meg_haulers, 1)
             if meg_trac_margin < g5_min_margin:
                 g5_min_margin = meg_trac_margin
@@ -1282,7 +1561,7 @@ def evaluate_engine1_gates(
             if req_meg_haulers > max_meg_haulers:
                 g5_violations.append(
                     f"Megalith '{meg.id}' lift requires {req_meg_haulers} haulers on grade {m_grade:.3f}, "
-                    f"exceeding {mp.corridor_width_m:.1f} m corridor capacity ({max_meg_haulers})"
+                    f"exceeding {mp.corridor_width_m:.1f} m / {mp.rope_count}-rope corridor capacity ({max_meg_haulers})"
                 )
 
     g5_status = (
@@ -1362,7 +1641,8 @@ def evaluate_engine1_gates(
         )
         theta = math.atan(grade)
         path_len = max(z_mid / max(math.sin(theta), 0.05), 10.0)
-        rope_work_km_blocks += (n_blocks * path_len * phase.rope_count) / 1000.0
+        d_mass_scale = (phase.rope_diameter_m / 0.055) ** 2
+        rope_work_km_blocks += (n_blocks * path_len * phase.rope_count * d_mass_scale) / 1000.0
 
         # Physical mechanical work: slope lift + horizontal deck drag + quarry overland drag
         slope_work_j = course_mass_kg * g * (z_mid + mu_k * path_len * math.cos(theta))
@@ -1392,6 +1672,9 @@ def evaluate_engine1_gates(
                 )
                 eta_hoist = min(0.76, 1.0 / max(cw_ratio, 1.15))
                 eta_phys_max = eta_hoist if is_living_weight else eta_hoist * 0.34
+            elif na.energy_reset_mode == "rubble_gravity_recycled":
+                # Rubble ballast still requires quarrying/staging & friction losses (no free perpetual energy!)
+                eta_phys_max = min(na.mechanical_efficiency, 0.55)
             else:
                 eta_phys_max = min(na.mechanical_efficiency, 0.78)
             eff_eta = min(na.mechanical_efficiency, max(0.18, eta_phys_max))
@@ -1401,18 +1684,36 @@ def evaluate_engine1_gates(
         total_mech_energy_j += course_work_j + quarry_haul_work_j
 
         # Per-lane throughput with kinematic floor for NOVEL_EDGE!
-        lanes = phase.lanes_up * n_faces * phase.parallel_tracks_per_face
+        # Continuous 4-face SPIRAL_RAMP has parallel_tracks_per_face helices (not 4 phantom stacked helices!)
+        eff_face_tracks = (
+            phase.parallel_tracks_per_face
+            if phase.edge_type == EdgeType.SPIRAL_RAMP
+            else n_faces * phase.parallel_tracks_per_face
+        )
+        lanes = phase.lanes_up * eff_face_tracks
         bidir_factor = 0.42 if phase.lanes_down == 0 else 1.0
 
         if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
             na = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
-            # Kinematic cycle floor: load/unload + round-trip travel along actual slope length
-            v_max_ms = 1.5 if has_hardened_tech else 0.45
-            t_kinematic = 90.0 + (2.0 * path_len) / v_max_ms
+            # Realistic Bronze-Age vertical hoist speed <= 0.18 m/s (scaled by labor regime power!)
+            if has_hardened_tech:
+                v_max_ms = 1.5
+            else:
+                v_max_ms = min(0.45, 0.18 / max(math.sin(theta), 0.15)) * labor_prof.power_multiplier
+            t_board = 90.0
+            if not has_hardened_tech and na.ballast_mode == "living_climbers":
+                n_r_c = math.ceil(
+                    (c.typical_block_mass_kg * (math.sin(theta) + mu_k * math.cos(theta)))
+                    / (70.0 * max(math.sin(theta) - mu_k * math.cos(theta), 0.05))
+                )
+                t_board = 60.0 + 2.0 * n_r_c
+            t_kinematic = t_board + (2.0 * path_len) / max(v_max_ms, 0.08)
             headway_s = max(na.cycle_time_s, t_kinematic)
         elif phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
             headway_s = 180.0
-        elif phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
+        elif phase.edge_type == EdgeType.SPIRAL_RAMP:
+            headway_s = 210.0
+        elif phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
             headway_s = 280.0
         elif phase.edge_type == EdgeType.INTERNAL_RAMP:
             headway_s = 420.0
@@ -1433,16 +1734,14 @@ def evaluate_engine1_gates(
         else:  # ROLLING_CRADLE
             headway_s = 260.0
 
-        # Weakly couple headway_s to T3 friction & human power so Monte Carlo T3 draws propagate
-        # realistically into lane-bound schedule P50/P90 (normalized to 1.00 at central primitives!)
+        # Weakly couple headway_s to T3 friction & effective human power (incl. labor_prof.power_multiplier!)
+        # Normalized to 1.00 identically at central primitives + rotating_corvee_plus_pros (power_mult=1.0).
         p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
         if phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER) and not has_hardened_tech:
             ref_drag = math.sin(theta) + 0.18 * math.cos(theta)
             act_drag = math.sin(theta) + mu_k * math.cos(theta)
-            p_ratio = (primitives.human_sustained_power_w.central * labor_prof.power_multiplier) / max(
-                p_hum_w, 20.0
-            )
-            t3_pace_mult = min(1.35, max(0.80, 0.65 + 0.35 * (act_drag / max(ref_drag, 0.05)) * p_ratio))
+            p_ratio = primitives.human_sustained_power_w.central / max(p_hum_w, 20.0)
+            t3_pace_mult = min(1.65, max(0.80, 0.65 + 0.35 * (act_drag / max(ref_drag, 0.05)) * p_ratio))
             headway_s *= t3_pace_mult
 
         # Deck placement cap (realistic 25 min avg dwell incl. horizontal drag & mortar bedding)
@@ -1519,13 +1818,18 @@ def evaluate_engine1_gates(
             base_d = 2.5 if not mp.has_90deg_turns else 5.5
             if mp.burst_heave_and_chock:
                 base_d *= 1.6
+            extra_strokes = max(0, gg_extra_strokes_per_meg.get(meg.id, 1) - 1)
+            base_d += 0.8 * extra_strokes
             mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
             granite_days += meg.count * base_d * mass_scale
 
-    # Parasitic temp-works build+teardown (using explicit crew rate, NOT phantom peak_workforce*0.08!)
-    # Assume dedicated earthworks division = ~1,200 m3/day (scaled by labor regime)
-    earthwork_rate_m3_day = 1200.0 * labor_prof.power_multiplier
-    temp_work_days = (total_temp_vol + disposed_vol) / max(earthwork_rate_m3_day, 200.0)
+    # Parasitic temp-works build+teardown: dressed Rankine masonry lays at ~600 m3/d vs ~1,200 m3/d loose fill
+    loose_fill_v = max(0.0, total_temp_vol - ramp_masonry_vol)
+    earthwork_rate_loose = 1200.0 * labor_prof.power_multiplier
+    earthwork_rate_masonry = 600.0 * labor_prof.power_multiplier
+    temp_work_days = ramp_masonry_vol / max(earthwork_rate_masonry, 150.0) + (
+        loose_fill_v + disposed_vol
+    ) / max(earthwork_rate_loose, 200.0)
 
     # Architectural phase transitions (unbundled — NEVER discounted by 0.65!)
     transition_years = 0.0
@@ -1537,6 +1841,8 @@ def evaluate_engine1_gates(
             transition_years += 0.60 if is_novel_rig else 0.35
         elif prev_p.active_faces != next_p.active_faces:
             transition_years += 0.25
+        elif prev_p.lanes_up != next_p.lanes_up:
+            transition_years += 0.20
 
     # Cross-site optical outer-casing dressing tail (scaled by actual site casing volume vs Khufu!)
     total_casing_v = sum(c.casing_volume_m3 for c in site.courses)
@@ -1617,7 +1923,7 @@ def evaluate_engine1_gates(
         transition_years=transition_years,
         total_years=total_years,
         peak_deck_workers=peak_deck_workers,
-        peak_total_stacking_workers=max(peak_stack_workers, peak_ballast_reset_workers),
+        peak_total_stacking_workers=peak_stack_workers + int(0.60 * peak_ballast_reset_workers),
         peak_ballast_reset_workers=peak_ballast_reset_workers,
         bottleneck_summary=bottlenecks,
     )

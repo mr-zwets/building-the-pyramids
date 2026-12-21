@@ -17,7 +17,7 @@ lifting_phases:
     grade_tan_theta: 0.20
     lanes_up: 3
     lanes_down: 2
-    lane_width_m: 3.5
+    lane_width_m: 4.5
     retaining_wall_type: "dressed_stone_retained"
     lubricant: "wetted_tafla_sleepers"
     rope_redirection: "fixed_wood_bollard"
