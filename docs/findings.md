@@ -705,13 +705,23 @@ minutes apart without prior review.
   placeholders.
 - **Effect at central constants:** no verdict or duration change for any of 33 plans (198
   fingerprints); peak headcount `+0.1–1.8%` (Strict W1a `15,639 → 15,708`).
-- **Effect on joint `±25%`/declared-band pass rates (400 draws):** Hatnub-ramp plans up (Strict
-  W1a `61 → 70%`, zero-sheave `55 → 63%`, subterranean `58 → 66%`, geopolymer rescue `24 → 36%`,
-  water-lock rescue `27 → 40%`); rope-heavy sheave plans down (Houdin 2-shift `31 → 22%`, Rosell
-  Roig IER `15 → 11%`). Cause: the sourced Hatnub band sits higher than the placeholder, and the
-  sourced splice band reaches 0.45 (knots and hitches). The relative standing of the classic
-  ramp family therefore rose on sourced data, but it rests on one Hatnub measurement and on a knot
-  efficiency that may not describe how sheave-rigged plans terminate ropes; both are open for the
-  Phase 2 trial. Sampling noise is about `±3–5` points.
+- **Effect on joint pass rates (400 draws), corrected after review:** the first version of this
+  entry quoted a run whose sampler drew `central × U[0.75, 1.25]` clipped to the band, so sourced
+  bands were not sampled as declared (Gemini rule-7 review). Fixed in `2e9373b` (uniform over each
+  declared `[low, high]`). Before merges (`93bdec1`) → after merges with the fixed sampler
+  (`2e9373b`): Strict W1a `61.3 → 70.2%`, zero-sheave `55.0 → 63.5%`, subterranean `58.2 → 66.8%`,
+  geopolymer rescue `24.0 → 38.5%`, water-lock rescue `26.5 → 45.2%`, 1-bench speedrun
+  `27.3 → 35.0%`, W3 high-tech `67.0 → 89.5%`, Houdin 2-shift `31.0 → 19.8%`, Rosell Roig IER
+  `15.2 → 14.5%`, stealth v3.3 `8.0 → 16.2%`. Both the merges and the sampler change contribute
+  (the sampler change alone alters clipped placeholder fields too), so these are not pure merge
+  effects. Sampling noise is about `±3–5` points.
+- **Other reports moved by the merges:** Exp 4 megalith sweep (43 instead of 38 haulers per file):
+  Sacsayhuamán `40 → 44/56`, Puma Punku `38 → 40/56`, Giza 200 t temples `4 → 14/56` (now up to
+  `+2%` grade); Exp 5 T3 Monte Carlo (splice `0.70`): Houdin `04b` `59.5 → 44.0%`, Rosell Roig `06b`
+  `44.0 → 34.5%`. key-insights Finding 3 and the Exp 5 column note updated.
+- **Reading:** Hatnub-ramp plans gain because the sourced Hatnub band sits higher than the
+  placeholder; rope-heavy sheave plans lose because the sourced splice band reaches `0.45` (knots
+  and hitches), which may not describe how sheave-rigged plans terminate ropes. Both are open for
+  the Phase 2 trial.
 - **Reproduce:** `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
 

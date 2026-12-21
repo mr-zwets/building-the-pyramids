@@ -8,9 +8,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 16.8 yr | 20.4 / 22.6 yr | 98% | 33% | 0.61M m³ | 10.2 TJ | 26,925 | 5 | G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (50%) (PASS) | 21.1 yr | 24.2 / 26.7 yr | 91% | 67% | 0.75M m³ | 10.5 TJ | 15,639 | 0 | — | `ATTESTED` |
-| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 25.7 yr | 30.1 / 33.7 yr | 18% | 0% | 0.64M m³ | 9.6 TJ | 21,353 | 6 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 16.8 yr | 20.4 / 22.6 yr | 98% | 33% | 0.61M m³ | 10.2 TJ | 27,020 | 5 | G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (64%) (PASS) | 21.1 yr | 24.2 / 26.7 yr | 91% | 67% | 0.75M m³ | 10.5 TJ | 15,708 | 0 | — | `ATTESTED` |
+| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 25.7 yr | 30.1 / 33.7 yr | 18% | 0% | 0.64M m³ | 9.6 TJ | 21,400 | 6 | G2 | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 

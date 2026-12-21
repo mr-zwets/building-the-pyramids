@@ -13,7 +13,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 22644050.4,
       "embodied_energy_tj": 31.69,
-      "headcount_required": 19685,
+      "headcount_required": 19763,
       "quarry_bound": true,
       "des_penalty": 1.093,
       "failing_gates": [
@@ -37,7 +37,7 @@
       "plan_id": "02-hybrid-external-ramp",
       "verdict": "HARD_FAIL",
       "detailed_verdict": "BUDGET_EXCEEDED",
-      "engine_constant_pass_rate": 0.11,
+      "engine_constant_pass_rate": 0.13,
       "years_base": 27.45,
       "p50_years": 31.96,
       "p90_years": 35.64,
@@ -45,7 +45,7 @@
       "primitive_survival_fraction": 0.444,
       "temp_fill_m3": 1036853.8,
       "embodied_energy_tj": 11.28,
-      "headcount_required": 14941,
+      "headcount_required": 14993,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -74,7 +74,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 520282.7,
       "embodied_energy_tj": 10.07,
-      "headcount_required": 6989,
+      "headcount_required": 7020,
       "quarry_bound": false,
       "des_penalty": 1.068,
       "failing_gates": [
@@ -104,7 +104,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 648031.0,
       "embodied_energy_tj": 10.12,
-      "headcount_required": 7813,
+      "headcount_required": 7852,
       "quarry_bound": false,
       "des_penalty": 1.071,
       "failing_gates": [
@@ -133,7 +133,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 598065.9,
       "embodied_energy_tj": 12.25,
-      "headcount_required": 9225,
+      "headcount_required": 9258,
       "quarry_bound": false,
       "des_penalty": 1.05,
       "failing_gates": [
@@ -155,7 +155,7 @@
       "plan_id": "04b-houdin-steelman-2shift",
       "verdict": "PASS",
       "detailed_verdict": "PASS",
-      "engine_constant_pass_rate": 0.37,
+      "engine_constant_pass_rate": 0.27,
       "years_base": 16.04,
       "p50_years": 22.65,
       "p90_years": 25.42,
@@ -163,7 +163,7 @@
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 561857.1,
       "embodied_energy_tj": 12.24,
-      "headcount_required": 17995,
+      "headcount_required": 18077,
       "quarry_bound": false,
       "des_penalty": 1.246,
       "failing_gates": [],
@@ -189,7 +189,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.95,
-      "headcount_required": 5881,
+      "headcount_required": 5898,
       "quarry_bound": false,
       "des_penalty": 1.022,
       "failing_gates": [
@@ -219,7 +219,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.95,
-      "headcount_required": 11738,
+      "headcount_required": 11765,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -248,7 +248,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 11258.1,
       "embodied_energy_tj": 9.88,
-      "headcount_required": 8386,
+      "headcount_required": 8444,
       "quarry_bound": false,
       "des_penalty": 1.012,
       "failing_gates": [
@@ -276,7 +276,7 @@
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 13193.1,
       "embodied_energy_tj": 10.0,
-      "headcount_required": 8886,
+      "headcount_required": 8945,
       "quarry_bound": false,
       "des_penalty": 1.012,
       "failing_gates": [],
@@ -302,7 +302,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.43,
-      "headcount_required": 17297,
+      "headcount_required": 17342,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -332,7 +332,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 17640.8,
       "embodied_energy_tj": 152.59,
-      "headcount_required": 21893,
+      "headcount_required": 21910,
       "quarry_bound": false,
       "des_penalty": 1.004,
       "failing_gates": [
@@ -364,7 +364,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 1165759.9,
       "embodied_energy_tj": 11.01,
-      "headcount_required": 6041,
+      "headcount_required": 6076,
       "quarry_bound": false,
       "des_penalty": 1.096,
       "failing_gates": [
@@ -392,7 +392,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 1237055.4,
       "embodied_energy_tj": 11.0,
-      "headcount_required": 9141,
+      "headcount_required": 9177,
       "quarry_bound": false,
       "des_penalty": 1.06,
       "failing_gates": [
@@ -415,7 +415,7 @@
       "plan_id": "11-w3-ancient-high-tech-hybrid",
       "verdict": "PASS",
       "detailed_verdict": "PASS",
-      "engine_constant_pass_rate": 0.65,
+      "engine_constant_pass_rate": 0.81,
       "years_base": 11.53,
       "p50_years": 14.68,
       "p90_years": 16.83,
@@ -423,7 +423,7 @@
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 39911.4,
       "embodied_energy_tj": 7.44,
-      "headcount_required": 13078,
+      "headcount_required": 13179,
       "quarry_bound": false,
       "des_penalty": 1.021,
       "failing_gates": [],
@@ -449,7 +449,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 41989.0,
       "embodied_energy_tj": 13.14,
-      "headcount_required": 9776,
+      "headcount_required": 9819,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -470,9 +470,9 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 2.159,
-    "pass_count": 608,
-    "pass_fraction": 0.304,
+    "elapsed_s": 2.197,
+    "pass_count": 606,
+    "pass_fraction": 0.303,
     "min_years_passing": 11.33,
     "sampled_frontier": [
       {

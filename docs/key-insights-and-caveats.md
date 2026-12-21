@@ -105,15 +105,15 @@ megalithic sites maps a clean mechanical phase boundary:
   inside an `8 m` corridor (`~340` max). Every viable Khufu plan must use either (1) synchronized
   burst heave-and-chock (`380 N`) on a `12–19 m` straight or stepped Hatnub ramp, or (2) a
   core-anchored internal counterweight (Grand Gallery or recessed South spine).
-- **Sacsayhuamán (`120–128 t` limestone) & Puma Punku (`131 t` sandstone):** **`40/56`** and
-  **`38/56` PASS** on earthen/tafla skidways (`width >= 16 m`, up to `8.5%` uphill; `47/56` and
-  `44/56` with `width >= 12–16 m` before the v3.3 engine changes, refreshed at `c0bdb29` — consistent with
-  Protzen 1993 and Protzen & Nair 2013); **`0/56` PASS** on bare wooden rollers (Hertzian crushing
+- **Sacsayhuamán (`120–128 t` limestone) & Puma Punku (`131 t` sandstone):** **`44/56`** and
+  **`40/56` PASS** on earthen/tafla skidways (`width >= 12 m` and `>= 16 m`, up to `8.5%` uphill) at
+  `2e9373b`, after the Phase 1 sourced merge `megalith_haulers_per_file = 43` (Djehutihotep scene);
+  history: `47/56`, `44/56` (v3.2), `40/56`, `38/56` (v3.3 – v4.0 with 38 per file). Consistent with
+  Protzen 1993 and Protzen & Nair 2013; **`0/56` PASS** on bare wooden rollers (Hertzian crushing
   `> 11.5 MPa`).
-- **Giza Khafre & Menkaure Mortuary Temples — `200 t` wall monoliths:** **`4/56` PASS (`8/56` before
-  v3.3) — ONLY on
-  wide (`>= 24 m`) level or downhill (`<= 0%`) aprons**; even `+0.5%` uphill exceeds `45 m`-lead
-  direct human dragging.
+- **Giza Khafre & Menkaure Mortuary Temples — `200 t` wall monoliths:** **`14/56` PASS** at
+  `2e9373b` (history: `8/56` v3.2, `4/56` v3.3 – v4.0 with 38 per file) — only on aprons
+  `>= 20 m` wide and at most `+2%` uphill; steeper grades exceed `45 m`-lead direct human dragging.
 - **Giza Khafre Mortuary Temple — `400 t` peak monolith:** **`0/56` PASS** on direct human pulling
   (`G5` margin `-0.45` at `0%`). Under `v3.2`'s realistic `4.5 m` capstan sweep-bar circle spacing,
   even Bronze-Age wooden capstans (`wildcard-khafre-400t-bronze-age-v1`) **now fail `G5`** (`1,890 >
@@ -204,6 +204,11 @@ families still pass at baseline constants, while the unconventional Wildcards in
 | **2. Lower Ramp (`43 m`) + Internal Spiral Tunnel + Grand Gallery Counterweight** | **Core Classic (`Houdin 2007`, `NOVEL_COMPATIBLE`)** | `04b-houdin-steelman-2shift` | `~19.5 / 30.9 yr` (`48%` under `v3.2` `1.35×` 2-shift) | `~15.1k` | `60.5%` | Open corners & uses Grand Gallery; tensioned by absence of *ScanPyramids* spiral tunnel, unattested 4th-Dynasty sheaves, & 2-shift twilight overhead. |
 | **3. 4-Channel Recessed Integrated Edge-Ramp (IER) + Grand Gallery / Core Spine** | **Core Classic (`Rosell Roig 2025/26`, `NOVEL_COMPATIBLE`)** | `06b-rosell-roig-steelman` / `wildcard-20yr-1bench-speedrun-v1` | `~21 / 29 yr` (`71%`) / `~13.1 / 17.2 yr` (`100%`, 2-shift) | `~8.3–18.5k` | `44%` | Near-zero ramp spoil (`0.01M m³`) & open corners; tensioned by absence of 4-channel core seams, tight Course-1 `6.34 t` traction, & unattested sheaves. |
 | **4. Lower Ramp (`43 m`) + Perched Living-Ballast `52°` Funiculars + Core Spine** | **Theoretical AI Hybrid (`NOVEL_COMPATIBLE` — Boundary Probe)** | `agent1-blind-balanced-funicular-hybrid` | `~18.6 / 24.9 yr` (`98%`) | `~22.9k` | **`100%`** | **Mathematically optimal under 1D energy/timber screens, physically high-risk & unattested in real rigging:** stitching 4 distinct lifting systems + sliding 50–80 live riders down `52°` wet-mud rails every 5 min has severe real-world safety/settlement hazards and zero Giza traces. |
+
+> **Exp 5 column note:** the `200`-draw values above are from Simulator v3.2. At `2e9373b` (after
+> the Phase 1 merge `rope_splice_efficiency 0.80 → 0.70`) Exp 5 gives Houdin `04b` `44.0%` as
+> submitted (`74.0%` rope-equalized) and Rosell Roig `06b` `34.5%` (`54.0%`), from more G4 rope
+> failures under adverse primitive draws (`reports/novel-insights-experiments.json`).
 
 ### 2B. The `v3.2` Cold-Read Audit Casualty Log (Wildcards Broken by `v3.2` Rules)
 Prior to `v3.2`, several Wildcards passed our internal AI red-teamed simulator (`v2.6–v3.1`). A

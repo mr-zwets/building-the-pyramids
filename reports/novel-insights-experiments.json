@@ -255,7 +255,7 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 131.0,
       "total_grid_cells": 56,
-      "passing_cells": 38,
+      "passing_cells": 40,
       "min_passing_width_m": 16.0,
       "max_passing_grade_pct": 8.5,
       "fastest_years": 0.46,
@@ -277,8 +277,8 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 120.0,
       "total_grid_cells": 56,
-      "passing_cells": 40,
-      "min_passing_width_m": 16.0,
+      "passing_cells": 44,
+      "min_passing_width_m": 12.0,
       "max_passing_grade_pct": 8.5,
       "fastest_years": 1.45,
       "sample_level_30m_failure": ""
@@ -299,9 +299,9 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 200.0,
       "total_grid_cells": 56,
-      "passing_cells": 4,
-      "min_passing_width_m": 24.0,
-      "max_passing_grade_pct": 0.0,
+      "passing_cells": 14,
+      "min_passing_width_m": 20.0,
+      "max_passing_grade_pct": 2.0,
       "fastest_years": 2.27,
       "sample_level_30m_failure": ""
     },
@@ -325,7 +325,7 @@
       "min_passing_width_m": null,
       "max_passing_grade_pct": null,
       "fastest_years": null,
-      "sample_level_30m_failure": "G5 (HARD_FAIL, margin=-0.45 at z=3 m): Megalith 'khafre_temple_400t_monoliths' lift requires 1856 haulers on grade 0.000, exceeding 30.0 m / 48-rope corridor capacity (1026)"
+      "sample_level_30m_failure": "G5 (HARD_FAIL, margin=-0.37 at z=3 m): Megalith 'khafre_temple_400t_monoliths' lift requires 1856 haulers on grade 0.000, exceeding 30.0 m / 48-rope corridor capacity (1161)"
     },
     "giza-temple-400t-peak__rolling_wood": {
       "site_id": "giza-temple-400t-peak",
@@ -344,7 +344,7 @@
       "years": 1.77,
       "g5_margin": -0.3905,
       "g4_min_fos": 2.694,
-      "peak_workers": 6862,
+      "peak_workers": 6872,
       "timber_m3": 1664.0
     },
     "baalbek-trilithon__wetted_tafla_sleepers": {
@@ -356,7 +356,7 @@
       "min_passing_width_m": null,
       "max_passing_grade_pct": null,
       "fastest_years": null,
-      "sample_level_30m_failure": "G5 (HARD_FAIL, margin=-0.73 at z=7 m): Megalith 'baalbek_trilithon' lift requires 3712 haulers on grade 0.000, exceeding 30.0 m / 48-rope corridor capacity (988)"
+      "sample_level_30m_failure": "G5 (HARD_FAIL, margin=-0.70 at z=7 m): Megalith 'baalbek_trilithon' lift requires 3712 haulers on grade 0.000, exceeding 30.0 m / 48-rope corridor capacity (1118)"
     },
     "baalbek-trilithon__rolling_wood": {
       "site_id": "baalbek-trilithon",
@@ -382,27 +382,27 @@
     "04b-houdin-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 119,
-      "survival_pct": 59.5,
+      "pass_count": 88,
+      "survival_pct": 44.0,
       "p10_t3_years": 15.56,
       "p50_t3_years": 16.02,
       "p90_t3_years": 16.6,
       "fail_gate_counts": {
-        "G4": 60,
+        "G4": 94,
         "G5": 28,
-        "G7": 6
+        "G7": 7
       }
     },
     "06b-rosell-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 88,
-      "survival_pct": 44.0,
+      "pass_count": 69,
+      "survival_pct": 34.5,
       "p10_t3_years": 18.64,
       "p50_t3_years": 19.25,
       "p90_t3_years": 19.98,
       "fail_gate_counts": {
-        "G4": 60,
+        "G4": 94,
         "G5": 84
       }
     },
@@ -427,7 +427,8 @@
       "p50_t3_years": 25.7,
       "p90_t3_years": 25.94,
       "fail_gate_counts": {
-        "G2": 200
+        "G2": 200,
+        "G7": 1
       }
     },
     "agent3-strict-w1a-v7-as-submitted": {
@@ -445,28 +446,28 @@
     "04b-houdin-rope-equalized": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 155,
-      "survival_pct": 77.5,
+      "pass_count": 148,
+      "survival_pct": 74.0,
       "p10_t3_years": 15.56,
       "p50_t3_years": 16.02,
       "p90_t3_years": 16.6,
       "fail_gate_counts": {
         "G5": 28,
-        "G7": 16,
-        "G4": 9
+        "G7": 20,
+        "G4": 17
       }
     },
     "06b-rosell-rope-equalized": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 111,
-      "survival_pct": 55.5,
+      "pass_count": 108,
+      "survival_pct": 54.0,
       "p10_t3_years": 18.64,
       "p50_t3_years": 19.25,
       "p90_t3_years": 19.98,
       "fail_gate_counts": {
         "G5": 84,
-        "G4": 9
+        "G4": 17
       }
     },
     "agent1-blind-v6-rope-equalized": {
@@ -507,7 +508,7 @@
       "p90_years": 111.55,
       "on_time_pct": 0.0,
       "temp_fill_m3": 22644050.0,
-      "peak_workers": 19685,
+      "peak_workers": 19763,
       "failing_gates": [
         "G1",
         "G2",
@@ -527,7 +528,7 @@
       "p90_years": 26.68,
       "on_time_pct": 91.0,
       "temp_fill_m3": 753347.0,
-      "peak_workers": 15639,
+      "peak_workers": 15708,
       "failing_gates": []
     },
     {
@@ -541,7 +542,7 @@
       "p90_years": 45.05,
       "on_time_pct": 0.0,
       "temp_fill_m3": 648031.0,
-      "peak_workers": 7813,
+      "peak_workers": 7852,
       "failing_gates": [
         "G6",
         "G7"
@@ -558,7 +559,7 @@
       "p90_years": 25.42,
       "on_time_pct": 96.0,
       "temp_fill_m3": 561857.0,
-      "peak_workers": 17995,
+      "peak_workers": 18077,
       "failing_gates": []
     },
     {
@@ -572,7 +573,7 @@
       "p90_years": 51.0,
       "on_time_pct": 0.0,
       "temp_fill_m3": 20000.0,
-      "peak_workers": 11738,
+      "peak_workers": 11765,
       "failing_gates": [
         "G6",
         "G7"
@@ -589,7 +590,7 @@
       "p90_years": 26.37,
       "on_time_pct": 94.0,
       "temp_fill_m3": 13193.0,
-      "peak_workers": 8886,
+      "peak_workers": 8945,
       "failing_gates": []
     },
     {
@@ -603,7 +604,7 @@
       "p90_years": 34.33,
       "on_time_pct": 21.0,
       "temp_fill_m3": 20000.0,
-      "peak_workers": 17297,
+      "peak_workers": 17342,
       "failing_gates": [
         "G2",
         "G4",
@@ -621,7 +622,7 @@
       "p90_years": 54.4,
       "on_time_pct": 0.0,
       "temp_fill_m3": 408702.0,
-      "peak_workers": 17085,
+      "peak_workers": 17115,
       "failing_gates": [
         "G2",
         "G4",
@@ -641,7 +642,7 @@
       "p90_years": 26.83,
       "on_time_pct": 90.0,
       "temp_fill_m3": 718952.0,
-      "peak_workers": 10407,
+      "peak_workers": 10473,
       "failing_gates": []
     },
     {
@@ -655,7 +656,7 @@
       "p90_years": 26.88,
       "on_time_pct": 90.0,
       "temp_fill_m3": 744707.0,
-      "peak_workers": 15782,
+      "peak_workers": 15848,
       "failing_gates": [
         "G5"
       ]
@@ -671,7 +672,7 @@
       "p90_years": 86.0,
       "on_time_pct": 0.0,
       "temp_fill_m3": 17641.0,
-      "peak_workers": 21893,
+      "peak_workers": 21910,
       "failing_gates": [
         "G2",
         "G4",
@@ -691,7 +692,7 @@
       "p90_years": 22.97,
       "on_time_pct": 98.0,
       "temp_fill_m3": 396575.0,
-      "peak_workers": 15197,
+      "peak_workers": 15268,
       "failing_gates": []
     },
     {
@@ -705,7 +706,7 @@
       "p90_years": 22.6,
       "on_time_pct": 98.0,
       "temp_fill_m3": 611263.0,
-      "peak_workers": 26925,
+      "peak_workers": 27020,
       "failing_gates": [
         "G7"
       ]
@@ -721,7 +722,7 @@
       "p90_years": 17.17,
       "on_time_pct": 100.0,
       "temp_fill_m3": 133797.0,
-      "peak_workers": 20162,
+      "peak_workers": 20237,
       "failing_gates": []
     },
     {
@@ -735,7 +736,7 @@
       "p90_years": 26.21,
       "on_time_pct": 93.0,
       "temp_fill_m3": 51387.0,
-      "peak_workers": 5527,
+      "peak_workers": 5576,
       "failing_gates": [
         "G2",
         "G4",
@@ -754,7 +755,7 @@
       "p90_years": 22.17,
       "on_time_pct": 98.0,
       "temp_fill_m3": 718952.0,
-      "peak_workers": 17799,
+      "peak_workers": 17899,
       "failing_gates": []
     },
     {
@@ -768,7 +769,7 @@
       "p90_years": 57.32,
       "on_time_pct": 0.0,
       "temp_fill_m3": 176754.0,
-      "peak_workers": 14513,
+      "peak_workers": 14538,
       "failing_gates": [
         "G2",
         "G4",
@@ -788,7 +789,7 @@
       "p90_years": 66.67,
       "on_time_pct": 0.0,
       "temp_fill_m3": 40865.0,
-      "peak_workers": 9349,
+      "peak_workers": 9375,
       "failing_gates": [
         "G2",
         "G4",
@@ -808,7 +809,7 @@
       "p90_years": 50.96,
       "on_time_pct": 100.0,
       "temp_fill_m3": 1165760.0,
-      "peak_workers": 6041,
+      "peak_workers": 6076,
       "failing_gates": [
         "G5"
       ]
@@ -824,7 +825,7 @@
       "p90_years": 16.83,
       "on_time_pct": 98.0,
       "temp_fill_m3": 39911.0,
-      "peak_workers": 13078,
+      "peak_workers": 13179,
       "failing_gates": []
     },
     {
@@ -838,7 +839,7 @@
       "p90_years": 35.53,
       "on_time_pct": 11.0,
       "temp_fill_m3": 41989.0,
-      "peak_workers": 9776,
+      "peak_workers": 9819,
       "failing_gates": [
         "G2",
         "G7"
@@ -855,7 +856,7 @@
       "p90_years": 33.28,
       "on_time_pct": 24.0,
       "temp_fill_m3": 425899.0,
-      "peak_workers": 16127,
+      "peak_workers": 16183,
       "failing_gates": []
     }
   ],

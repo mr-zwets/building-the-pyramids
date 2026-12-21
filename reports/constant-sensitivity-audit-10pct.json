@@ -11,13 +11,13 @@
    "fails": [
     "G7"
    ],
-   "headcount": 26925.0
+   "headcount": 27020.0
   },
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
    "verdict": "PASS",
    "years": 21.06,
    "fails": [],
-   "headcount": 15639.0
+   "headcount": 15708.0
   },
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
    "verdict": "HARD_FAIL",
@@ -25,7 +25,7 @@
    "fails": [
     "G2"
    ],
-   "headcount": 21353.0
+   "headcount": 21400.0
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
@@ -37,7 +37,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 19685.0
+   "headcount": 19763.0
   },
   "plans/baselines/02-hybrid-external-ramp.yaml": {
    "verdict": "HARD_FAIL",
@@ -46,7 +46,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 14941.0
+   "headcount": 14993.0
   },
   "plans/baselines/03-hatnub-steep-ramp.yaml": {
    "verdict": "HARD_FAIL",
@@ -56,7 +56,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 6989.0
+   "headcount": 7020.0
   },
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "verdict": "HARD_FAIL",
@@ -65,7 +65,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 7813.0
+   "headcount": 7852.0
   },
   "plans/baselines/04-houdin-internal-spiral.yaml": {
    "verdict": "HARD_FAIL",
@@ -75,13 +75,13 @@
     "G6",
     "G7"
    ],
-   "headcount": 9225.0
+   "headcount": 9258.0
   },
   "plans/baselines/04b-houdin-steelman-2shift.yaml": {
    "verdict": "PASS",
    "years": 16.04,
    "fails": [],
-   "headcount": 17995.0
+   "headcount": 18077.0
   },
   "plans/baselines/05-scheuring-counterweight.yaml": {
    "verdict": "HARD_FAIL",
@@ -91,7 +91,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 5881.0
+   "headcount": 5898.0
   },
   "plans/baselines/05b-scheuring-steelman-4track.yaml": {
    "verdict": "HARD_FAIL",
@@ -100,7 +100,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 11738.0
+   "headcount": 11765.0
   },
   "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
    "verdict": "HARD_FAIL",
@@ -108,13 +108,13 @@
    "fails": [
     "G5"
    ],
-   "headcount": 8386.0
+   "headcount": 8444.0
   },
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "verdict": "PASS",
    "years": 19.29,
    "fails": [],
-   "headcount": 8886.0
+   "headcount": 8945.0
   },
   "plans/baselines/07-herodotus-levers-only.yaml": {
    "verdict": "HARD_FAIL",
@@ -124,7 +124,7 @@
     "G4",
     "G5"
    ],
-   "headcount": 17297.0
+   "headcount": 17342.0
   },
   "plans/baselines/08-water-lock-elevator.yaml": {
    "verdict": "HARD_FAIL",
@@ -136,7 +136,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 21893.0
+   "headcount": 21910.0
   },
   "plans/baselines/09-green-sahara-elephants.yaml": {
    "verdict": "HARD_FAIL",
@@ -144,7 +144,7 @@
    "fails": [
     "G5"
    ],
-   "headcount": 6041.0
+   "headcount": 6076.0
   },
   "plans/baselines/10-wildcard-novel-cradle.yaml": {
    "verdict": "HARD_FAIL",
@@ -155,13 +155,13 @@
     "G6",
     "G7"
    ],
-   "headcount": 9141.0
+   "headcount": 9177.0
   },
   "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": {
    "verdict": "PASS",
    "years": 11.53,
    "fails": [],
-   "headcount": 13078.0
+   "headcount": 13179.0
   },
   "plans/baselines/12-w4-cast-geopolymer-core.yaml": {
    "verdict": "HARD_FAIL",
@@ -170,13 +170,13 @@
     "G2",
     "G7"
    ],
-   "headcount": 9776.0
+   "headcount": 9819.0
   },
   "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": {
    "verdict": "PASS",
    "years": 13.08,
    "fails": [],
-   "headcount": 20162.0
+   "headcount": 20237.0
   },
   "plans/wildcards/wildcard-arid-oxen-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -184,7 +184,7 @@
    "fails": [
     "G5"
    ],
-   "headcount": 15782.0
+   "headcount": 15848.0
   },
   "plans/wildcards/wildcard-desert-minimalist-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -195,13 +195,13 @@
     "G5",
     "G7"
    ],
-   "headcount": 5527.0
+   "headcount": 5576.0
   },
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "verdict": "PASS",
    "years": 23.75,
    "fails": [],
-   "headcount": 16127.0
+   "headcount": 16183.0
   },
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -213,13 +213,13 @@
     "G6",
     "G7"
    ],
-   "headcount": 17085.0
+   "headcount": 17115.0
   },
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "verdict": "PASS",
    "years": 18.0,
    "fails": [],
-   "headcount": 9824.0
+   "headcount": 9895.0
   },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -231,19 +231,19 @@
     "G6",
     "G7"
    ],
-   "headcount": 9349.0
+   "headcount": 9375.0
   },
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "verdict": "PASS",
    "years": 16.84,
    "fails": [],
-   "headcount": 17799.0
+   "headcount": 17899.0
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "verdict": "PASS",
    "years": 19.4,
    "fails": [],
-   "headcount": 15197.0
+   "headcount": 15268.0
   },
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -255,13 +255,13 @@
     "G6",
     "G7"
    ],
-   "headcount": 14513.0
+   "headcount": 14538.0
   },
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
    "verdict": "PASS",
    "years": 21.83,
    "fails": [],
-   "headcount": 10407.0
+   "headcount": 10473.0
   }
  },
  "literals": [
@@ -541,19 +541,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 7.43,
-     "max_rel_delta_headcount": 0.0392
+     "max_rel_delta_headcount": 0.0391
     },
     "1.1": {
      "new_value": 1.375,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 7.44,
-     "max_rel_delta_headcount": 0.0394
+     "max_rel_delta_headcount": 0.0392
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 7.44,
-   "max_rel_delta_headcount": 0.0394
+   "max_rel_delta_headcount": 0.0392
   },
   {
    "module": "pyramids.engine1.gates",
@@ -594,12 +594,12 @@
       }
      ],
      "max_abs_delta_years": 0.44,
-     "max_rel_delta_headcount": 0.0073
+     "max_rel_delta_headcount": 0.0074
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.45,
-   "max_rel_delta_headcount": 0.0073
+   "max_rel_delta_headcount": 0.0074
   },
   {
    "module": "pyramids.engine1.gates",
@@ -686,12 +686,12 @@
       }
      ],
      "max_abs_delta_years": 0.44,
-     "max_rel_delta_headcount": 0.0073
+     "max_rel_delta_headcount": 0.0074
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.45,
-   "max_rel_delta_headcount": 0.0073
+   "max_rel_delta_headcount": 0.0074
   },
   {
    "module": "pyramids.engine1.gates",
@@ -708,7 +708,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 2.2,
@@ -744,7 +744,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
@@ -766,7 +766,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 0.6875,
@@ -938,12 +938,12 @@
       }
      ],
      "max_abs_delta_years": 6.3,
-     "max_rel_delta_headcount": 0.0091
+     "max_rel_delta_headcount": 0.0097
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 6.3,
-   "max_rel_delta_headcount": 0.0091
+   "max_rel_delta_headcount": 0.0097
   },
   {
    "module": "pyramids.engine1.gates",
@@ -1054,7 +1054,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -1083,7 +1083,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -1112,12 +1112,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.05,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.05,
-   "max_rel_delta_headcount": 0.0007
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "pyramids.engine1.gates",
@@ -1221,7 +1221,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 4.4,
@@ -1250,7 +1250,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 5.5,
@@ -1279,7 +1279,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 3.3000000000000003,
@@ -1337,19 +1337,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0002
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0001
+   "max_rel_delta_headcount": 0.0002
   },
   {
    "module": "pyramids.engine1.gates",
@@ -2062,7 +2062,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.17,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0043
     },
     "1.1": {
      "new_value": 2.2,
@@ -2074,7 +2074,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.17,
-   "max_rel_delta_headcount": 0.0042
+   "max_rel_delta_headcount": 0.0043
   },
   {
    "module": "pyramids.engine1.gates",
@@ -2091,19 +2091,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.19,
-     "max_rel_delta_headcount": 0.001
+     "max_rel_delta_headcount": 0.0009
     },
     "1.1": {
      "new_value": 3.3000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.16,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0041
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.19,
-   "max_rel_delta_headcount": 0.0042
+   "max_rel_delta_headcount": 0.0041
   },
   {
    "module": "pyramids.engine1.gates",
@@ -2120,7 +2120,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.17,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0043
     },
     "1.1": {
      "new_value": 0.6875,
@@ -2132,7 +2132,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.17,
-   "max_rel_delta_headcount": 0.0042
+   "max_rel_delta_headcount": 0.0043
   },
   {
    "module": "pyramids.engine1.gates",
@@ -4080,8 +4080,78 @@
    "effects": {
     "0.9": {
      "new_value": 900000.0,
-     "verdict_flips": [],
-     "gate_set_changes": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+       "from": [
+        "G5",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
+       "from": [
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -4093,7 +4163,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -4458,6 +4528,14 @@
      "new_value": 1,
      "verdict_flips": [
       {
+       "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": "PASS",
        "to": "HARD_FAIL",
@@ -4793,7 +4871,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 12,
+   "n_flips": 13,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -8143,13 +8221,83 @@
     },
     "1.1": {
      "new_value": 2.2,
-     "verdict_flips": [],
-     "gate_set_changes": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+       "from": [
+        "G5",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
+       "from": [
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -8581,13 +8729,83 @@
     },
     "1.1": {
      "new_value": 1.6500000000000001,
-     "verdict_flips": [],
-     "gate_set_changes": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+       "from": [
+        "G5",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
+       "from": [
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -11517,19 +11735,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.04,
-     "max_rel_delta_headcount": 0.0056
+     "max_rel_delta_headcount": 0.0058
     },
     "1.1": {
      "new_value": 28.82,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0039
+     "max_rel_delta_headcount": 0.0041
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.1,
-   "max_rel_delta_headcount": 0.0056
+   "max_rel_delta_headcount": 0.0058
   },
   {
    "module": "pyramids.engine1.gates",
@@ -11633,14 +11851,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0032
+     "max_rel_delta_headcount": 0.0034
     },
     "1.1": {
      "new_value": 1.265,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0034
+     "max_rel_delta_headcount": 0.0032
     }
    },
    "n_flips": 0,
@@ -12358,7 +12576,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0011
+     "max_rel_delta_headcount": 0.001
     },
     "1.1": {
      "new_value": 28.82,
@@ -12370,7 +12588,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.02,
-   "max_rel_delta_headcount": 0.0011
+   "max_rel_delta_headcount": 0.001
   },
   {
    "module": "pyramids.engine1.gates",
@@ -12474,14 +12692,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 1.265,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0005
     }
    },
    "n_flips": 0,
@@ -13090,7 +13308,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
@@ -13876,7 +14094,7 @@
       }
      ],
      "max_abs_delta_years": 7.41,
-     "max_rel_delta_headcount": 0.0371
+     "max_rel_delta_headcount": 0.0375
     },
     "1.1": {
      "new_value": 3960.0000000000005,
@@ -13890,12 +14108,12 @@
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 6.07,
-     "max_rel_delta_headcount": 0.0307
+     "max_rel_delta_headcount": 0.0312
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 7.41,
-   "max_rel_delta_headcount": 0.0371
+   "max_rel_delta_headcount": 0.0375
   },
   {
    "module": "pyramids.engine1.gates",
@@ -13999,7 +14217,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 5.06,
-     "max_rel_delta_headcount": 0.0603
+     "max_rel_delta_headcount": 0.0602
     },
     "1.1": {
      "new_value": 0.55,
@@ -14024,7 +14242,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 5.14,
-   "max_rel_delta_headcount": 0.0603
+   "max_rel_delta_headcount": 0.0602
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14215,19 +14433,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0359
+     "max_rel_delta_headcount": 0.0357
     },
     "1.1": {
      "new_value": 0.060500000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0266
+     "max_rel_delta_headcount": 0.0264
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0359
+   "max_rel_delta_headcount": 0.0357
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14244,19 +14462,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0381
+     "max_rel_delta_headcount": 0.038
     },
     "1.1": {
      "new_value": 3,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0543
+     "max_rel_delta_headcount": 0.0541
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0543
+   "max_rel_delta_headcount": 0.0541
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14273,19 +14491,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.017
+     "max_rel_delta_headcount": 0.0169
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0137
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.017
+   "max_rel_delta_headcount": 0.0169
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14302,19 +14520,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0089
+     "max_rel_delta_headcount": 0.0088
     },
     "1.1": {
      "new_value": 0.528,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0092
+     "max_rel_delta_headcount": 0.0091
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0092
+   "max_rel_delta_headcount": 0.0091
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14331,7 +14549,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0067
+     "max_rel_delta_headcount": 0.0068
     },
     "1.1": {
      "new_value": 0.30800000000000005,
@@ -14360,7 +14578,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0089
+     "max_rel_delta_headcount": 0.0088
     },
     "1.1": {
      "new_value": 0.30800000000000005,
@@ -14418,7 +14636,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0175
+     "max_rel_delta_headcount": 0.0173
     },
     "1.1": {
      "new_value": 0.935,
@@ -14430,7 +14648,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0175
+   "max_rel_delta_headcount": 0.0173
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14592,19 +14810,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0452
+     "max_rel_delta_headcount": 0.0451
     },
     "1.1": {
      "new_value": 0.37400000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.037
+     "max_rel_delta_headcount": 0.0369
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0452
+   "max_rel_delta_headcount": 0.0451
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14737,7 +14955,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0781
+     "max_rel_delta_headcount": 0.078
     },
     "1.1": {
      "new_value": 38.5,
@@ -14766,7 +14984,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0781
+     "max_rel_delta_headcount": 0.078
     },
     "1.1": {
      "new_value": 1100.0,
@@ -14802,7 +15020,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0711
+     "max_rel_delta_headcount": 0.071
     }
    },
    "n_flips": 0,
@@ -14824,19 +15042,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.97,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.011
     },
     "1.1": {
      "new_value": 0.462,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.43,
-     "max_rel_delta_headcount": 0.01
+     "max_rel_delta_headcount": 0.0102
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.97,
-   "max_rel_delta_headcount": 0.0105
+   "max_rel_delta_headcount": 0.011
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14853,19 +15071,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.51,
-     "max_rel_delta_headcount": 0.0224
+     "max_rel_delta_headcount": 0.0226
     },
     "1.1": {
      "new_value": 1.6500000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.41,
-     "max_rel_delta_headcount": 0.0174
+     "max_rel_delta_headcount": 0.0175
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.51,
-   "max_rel_delta_headcount": 0.0224
+   "max_rel_delta_headcount": 0.0226
   },
   {
    "module": "pyramids.engine1.gates",
@@ -14924,19 +15142,19 @@
       }
      ],
      "max_abs_delta_years": 2.31,
-     "max_rel_delta_headcount": 0.0439
+     "max_rel_delta_headcount": 0.044
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.88,
-     "max_rel_delta_headcount": 0.042
+     "max_rel_delta_headcount": 0.0423
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.31,
-   "max_rel_delta_headcount": 0.0439
+   "max_rel_delta_headcount": 0.044
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15011,19 +15229,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0012
+     "max_rel_delta_headcount": 0.0013
     },
     "1.1": {
      "new_value": 77.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0012
+     "max_rel_delta_headcount": 0.0011
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.1,
-   "max_rel_delta_headcount": 0.0012
+   "max_rel_delta_headcount": 0.0013
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15069,19 +15287,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.07,
-     "max_rel_delta_headcount": 0.0009
+     "max_rel_delta_headcount": 0.0007
     },
     "1.1": {
      "new_value": 66.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0006
+     "max_rel_delta_headcount": 0.0008
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.08,
-   "max_rel_delta_headcount": 0.0009
+   "max_rel_delta_headcount": 0.0008
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15105,12 +15323,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0012
+     "max_rel_delta_headcount": 0.0013
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.09,
-   "max_rel_delta_headcount": 0.0012
+   "max_rel_delta_headcount": 0.0013
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15127,7 +15345,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.07,
-     "max_rel_delta_headcount": 0.0471
+     "max_rel_delta_headcount": 0.0473
     },
     "1.1": {
      "new_value": 2.2,
@@ -15152,7 +15370,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.08,
-   "max_rel_delta_headcount": 0.0471
+   "max_rel_delta_headcount": 0.0473
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15343,19 +15561,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.93,
-     "max_rel_delta_headcount": 0.0014
+     "max_rel_delta_headcount": 0.001
     },
     "1.1": {
      "new_value": 462.00000000000006,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.06,
-     "max_rel_delta_headcount": 0.0284
+     "max_rel_delta_headcount": 0.0282
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.06,
-   "max_rel_delta_headcount": 0.0284
+   "max_rel_delta_headcount": 0.0282
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15372,19 +15590,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.56,
-     "max_rel_delta_headcount": 0.006
+     "max_rel_delta_headcount": 0.0061
     },
     "1.1": {
      "new_value": 99.00000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.56,
-     "max_rel_delta_headcount": 0.0072
+     "max_rel_delta_headcount": 0.0071
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.56,
-   "max_rel_delta_headcount": 0.0072
+   "max_rel_delta_headcount": 0.0071
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15401,19 +15619,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 5.06,
-     "max_rel_delta_headcount": 0.0111
+     "max_rel_delta_headcount": 0.0113
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 5.14,
-     "max_rel_delta_headcount": 0.0294
+     "max_rel_delta_headcount": 0.0293
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 5.14,
-   "max_rel_delta_headcount": 0.0294
+   "max_rel_delta_headcount": 0.0293
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15437,7 +15655,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.6,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0108
     }
    },
    "n_flips": 0,
@@ -15517,19 +15735,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.91,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0043
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.2,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0041
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 3.91,
-   "max_rel_delta_headcount": 0.004
+   "max_rel_delta_headcount": 0.0043
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15611,12 +15829,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.49,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.49,
-   "max_rel_delta_headcount": 0.0005
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15633,19 +15851,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.52,
-     "max_rel_delta_headcount": 0.0045
+     "max_rel_delta_headcount": 0.0044
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.52,
-     "max_rel_delta_headcount": 0.0036
+     "max_rel_delta_headcount": 0.0041
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 3.52,
-   "max_rel_delta_headcount": 0.0045
+   "max_rel_delta_headcount": 0.0044
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15691,19 +15909,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 6.3,
-     "max_rel_delta_headcount": 0.0843
+     "max_rel_delta_headcount": 0.0844
     },
     "1.1": {
      "new_value": 990.0000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 6.3,
-     "max_rel_delta_headcount": 0.0731
+     "max_rel_delta_headcount": 0.0732
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 6.3,
-   "max_rel_delta_headcount": 0.0843
+   "max_rel_delta_headcount": 0.0844
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15720,19 +15938,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.33,
-     "max_rel_delta_headcount": 0.11
+     "max_rel_delta_headcount": 0.1096
     },
     "1.1": {
      "new_value": 17.6,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.38,
-     "max_rel_delta_headcount": 0.1066
+     "max_rel_delta_headcount": 0.1062
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.38,
-   "max_rel_delta_headcount": 0.11
+   "max_rel_delta_headcount": 0.1096
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15801,7 +16019,7 @@
       }
      ],
      "max_abs_delta_years": 3.13,
-     "max_rel_delta_headcount": 0.0881
+     "max_rel_delta_headcount": 0.0882
     }
    },
    "n_flips": 0,
@@ -15823,7 +16041,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.42,
-     "max_rel_delta_headcount": 0.0077
+     "max_rel_delta_headcount": 0.008
     },
     "1.1": {
      "new_value": 1980.0000000000002,
@@ -15846,12 +16064,12 @@
       }
      ],
      "max_abs_delta_years": 2.43,
-     "max_rel_delta_headcount": 0.0058
+     "max_rel_delta_headcount": 0.006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.43,
-   "max_rel_delta_headcount": 0.0077
+   "max_rel_delta_headcount": 0.008
   },
   {
    "module": "pyramids.engine1.gates",
@@ -15926,19 +16144,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.93,
-     "max_rel_delta_headcount": 0.0147
+     "max_rel_delta_headcount": 0.0151
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.4,
-     "max_rel_delta_headcount": 0.0167
+     "max_rel_delta_headcount": 0.0168
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.93,
-   "max_rel_delta_headcount": 0.0167
+   "max_rel_delta_headcount": 0.0168
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16013,19 +16231,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.32,
-     "max_rel_delta_headcount": 0.0017
+     "max_rel_delta_headcount": 0.0016
     },
     "1.1": {
      "new_value": 99.00000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.32,
-     "max_rel_delta_headcount": 0.0017
+     "max_rel_delta_headcount": 0.0016
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.32,
-   "max_rel_delta_headcount": 0.0017
+   "max_rel_delta_headcount": 0.0016
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16042,19 +16260,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.64,
-     "max_rel_delta_headcount": 0.0182
+     "max_rel_delta_headcount": 0.0184
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.63,
-     "max_rel_delta_headcount": 0.0137
+     "max_rel_delta_headcount": 0.0138
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.64,
-   "max_rel_delta_headcount": 0.0182
+   "max_rel_delta_headcount": 0.0184
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16187,7 +16405,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.58,
-     "max_rel_delta_headcount": 0.0044
+     "max_rel_delta_headcount": 0.0046
     },
     "1.1": {
      "new_value": 0.7150000000000001,
@@ -16210,12 +16428,12 @@
       }
      ],
      "max_abs_delta_years": 1.58,
-     "max_rel_delta_headcount": 0.0039
+     "max_rel_delta_headcount": 0.004
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.58,
-   "max_rel_delta_headcount": 0.0044
+   "max_rel_delta_headcount": 0.0046
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16232,19 +16450,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.85,
-     "max_rel_delta_headcount": 0.0021
+     "max_rel_delta_headcount": 0.0022
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.85,
-     "max_rel_delta_headcount": 0.0024
+     "max_rel_delta_headcount": 0.0025
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.85,
-   "max_rel_delta_headcount": 0.0024
+   "max_rel_delta_headcount": 0.0025
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16339,7 +16557,7 @@
       }
      ],
      "max_abs_delta_years": 4.33,
-     "max_rel_delta_headcount": 0.0327
+     "max_rel_delta_headcount": 0.0328
     }
    },
    "n_flips": 0,
@@ -16361,7 +16579,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.33,
-     "max_rel_delta_headcount": 0.0191
+     "max_rel_delta_headcount": 0.0192
     },
     "1.1": {
      "new_value": 0.385,
@@ -16386,7 +16604,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.33,
-   "max_rel_delta_headcount": 0.0191
+   "max_rel_delta_headcount": 0.0192
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16439,12 +16657,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.03,
-     "max_rel_delta_headcount": 0.0031
+     "max_rel_delta_headcount": 0.0032
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.03,
-   "max_rel_delta_headcount": 0.0031
+   "max_rel_delta_headcount": 0.0032
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16497,12 +16715,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.03,
-     "max_rel_delta_headcount": 0.0048
+     "max_rel_delta_headcount": 0.0047
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.03,
-   "max_rel_delta_headcount": 0.0048
+   "max_rel_delta_headcount": 0.0047
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16532,19 +16750,19 @@
       }
      ],
      "max_abs_delta_years": 2.74,
-     "max_rel_delta_headcount": 0.0535
+     "max_rel_delta_headcount": 0.0538
     },
     "1.1": {
      "new_value": 0.8580000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.23,
-     "max_rel_delta_headcount": 0.0544
+     "max_rel_delta_headcount": 0.0548
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.74,
-   "max_rel_delta_headcount": 0.0544
+   "max_rel_delta_headcount": 0.0548
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16684,12 +16902,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0052
+     "max_rel_delta_headcount": 0.0051
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0052
+   "max_rel_delta_headcount": 0.0051
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16713,12 +16931,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0097
+     "max_rel_delta_headcount": 0.0096
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0097
+   "max_rel_delta_headcount": 0.0096
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16735,7 +16953,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.1
+     "max_rel_delta_headcount": 0.0998
     },
     "1.1": {
      "new_value": 16,
@@ -16753,12 +16971,12 @@
       }
      ],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.1003
+     "max_rel_delta_headcount": 0.1
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.1003
+   "max_rel_delta_headcount": 0.1
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16780,14 +16998,25 @@
     "1.1": {
      "new_value": 0.49500000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0701
+     "max_rel_delta_headcount": 0.0699
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0701
+   "max_rel_delta_headcount": 0.0699
   },
   {
    "module": "pyramids.engine1.gates",
@@ -16833,7 +17062,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.079
+     "max_rel_delta_headcount": 0.0789
     },
     "1.1": {
      "new_value": 1.87,
@@ -16862,19 +17091,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0157
+     "max_rel_delta_headcount": 0.0156
     },
     "1.1": {
      "new_value": 1.9800000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0159
+     "max_rel_delta_headcount": 0.0158
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0159
+   "max_rel_delta_headcount": 0.0158
   },
   {
    "module": "pyramids.engine1.gates",
@@ -17616,19 +17845,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0159
+     "max_rel_delta_headcount": 0.0158
     },
     "1.1": {
      "new_value": 0.66,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0159
+     "max_rel_delta_headcount": 0.0158
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0159
+   "max_rel_delta_headcount": 0.0158
   },
   {
    "module": "pyramids.engine2.supply",
@@ -17645,19 +17874,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.44,
-     "max_rel_delta_headcount": 0.0375
+     "max_rel_delta_headcount": 0.038
     },
     "1.1": {
      "new_value": 1.1880000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.17,
-     "max_rel_delta_headcount": 0.0308
+     "max_rel_delta_headcount": 0.0313
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.44,
-   "max_rel_delta_headcount": 0.0375
+   "max_rel_delta_headcount": 0.038
   },
   {
    "module": "pyramids.engine2.supply",
@@ -17703,19 +17932,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.07,
-     "max_rel_delta_headcount": 0.0614
+     "max_rel_delta_headcount": 0.0615
     },
     "1.1": {
      "new_value": 1.122,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.0,
-     "max_rel_delta_headcount": 0.0512
+     "max_rel_delta_headcount": 0.0514
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 4.07,
-   "max_rel_delta_headcount": 0.0614
+   "max_rel_delta_headcount": 0.0615
   },
   {
    "module": "pyramids.engine2.supply",
@@ -17732,14 +17961,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0043
+     "max_rel_delta_headcount": 0.0044
     },
     "1.1": {
      "new_value": 0.066,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0044
+     "max_rel_delta_headcount": 0.0043
     }
    },
    "n_flips": 0,
@@ -17877,19 +18106,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.29,
-     "max_rel_delta_headcount": 0.0087
+     "max_rel_delta_headcount": 0.0088
     },
     "1.1": {
      "new_value": 0.0495,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.29,
-     "max_rel_delta_headcount": 0.0035
+     "max_rel_delta_headcount": 0.0034
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.29,
-   "max_rel_delta_headcount": 0.0087
+   "max_rel_delta_headcount": 0.0088
   },
   {
    "module": "pyramids.engine2.supply",
@@ -17933,7 +18162,7 @@
       }
      ],
      "max_abs_delta_years": 7.41,
-     "max_rel_delta_headcount": 0.0804
+     "max_rel_delta_headcount": 0.0805
     },
     "1.1": {
      "new_value": 1.078,
@@ -17947,12 +18176,12 @@
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 6.06,
-     "max_rel_delta_headcount": 0.0754
+     "max_rel_delta_headcount": 0.0755
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 7.41,
-   "max_rel_delta_headcount": 0.0804
+   "max_rel_delta_headcount": 0.0805
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18038,19 +18267,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.23,
-     "max_rel_delta_headcount": 0.0246
+     "max_rel_delta_headcount": 0.0248
     },
     "1.1": {
      "new_value": 1.7050000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.0,
-     "max_rel_delta_headcount": 0.0241
+     "max_rel_delta_headcount": 0.0245
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.23,
-   "max_rel_delta_headcount": 0.0246
+   "max_rel_delta_headcount": 0.0248
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18270,19 +18499,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.91,
-     "max_rel_delta_headcount": 0.0628
+     "max_rel_delta_headcount": 0.063
     },
     "1.1": {
      "new_value": 9.350000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.9,
-     "max_rel_delta_headcount": 0.0519
+     "max_rel_delta_headcount": 0.052
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.91,
-   "max_rel_delta_headcount": 0.0628
+   "max_rel_delta_headcount": 0.063
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18299,19 +18528,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.0,
-     "max_rel_delta_headcount": 0.0298
+     "max_rel_delta_headcount": 0.0299
     },
     "1.1": {
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.91,
-     "max_rel_delta_headcount": 0.0271
+     "max_rel_delta_headcount": 0.0272
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.0,
-   "max_rel_delta_headcount": 0.0298
+   "max_rel_delta_headcount": 0.0299
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18328,19 +18557,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.0,
-     "max_rel_delta_headcount": 0.0298
+     "max_rel_delta_headcount": 0.0299
     },
     "1.1": {
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.91,
-     "max_rel_delta_headcount": 0.0271
+     "max_rel_delta_headcount": 0.0272
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.0,
-   "max_rel_delta_headcount": 0.0298
+   "max_rel_delta_headcount": 0.0299
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18357,19 +18586,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0084
+     "max_rel_delta_headcount": 0.0083
     },
     "1.1": {
      "new_value": 3.8500000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0098
+     "max_rel_delta_headcount": 0.0097
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0098
+   "max_rel_delta_headcount": 0.0097
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18444,19 +18673,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0084
+     "max_rel_delta_headcount": 0.0083
     },
     "1.1": {
      "new_value": 242.00000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0098
+     "max_rel_delta_headcount": 0.0097
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0098
+   "max_rel_delta_headcount": 0.0097
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18589,19 +18818,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0069
+     "max_rel_delta_headcount": 0.0068
     },
     "1.1": {
      "new_value": 44,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0069
+     "max_rel_delta_headcount": 0.0068
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0069
+   "max_rel_delta_headcount": 0.0068
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18618,19 +18847,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0038
+     "max_rel_delta_headcount": 0.0039
     },
     "1.1": {
      "new_value": 176,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0039
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.004
+   "max_rel_delta_headcount": 0.0039
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18908,19 +19137,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0107
     },
     "1.1": {
      "new_value": 496,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0043
+     "max_rel_delta_headcount": 0.0042
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0105
+   "max_rel_delta_headcount": 0.0107
   },
   {
    "module": "pyramids.engine2.supply",
@@ -18966,19 +19195,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0107
     },
     "1.1": {
      "new_value": 9900,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0048
+     "max_rel_delta_headcount": 0.0046
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0105
+   "max_rel_delta_headcount": 0.0107
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19024,19 +19253,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0107
     },
     "1.1": {
      "new_value": 0.05500000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0062
+     "max_rel_delta_headcount": 0.0061
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0105
+   "max_rel_delta_headcount": 0.0107
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19800,19 +20029,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0153
+     "max_rel_delta_headcount": 0.0152
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0154
+     "max_rel_delta_headcount": 0.0153
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0154
+   "max_rel_delta_headcount": 0.0153
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19829,19 +20058,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0153
+     "max_rel_delta_headcount": 0.0152
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0154
+     "max_rel_delta_headcount": 0.0153
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0154
+   "max_rel_delta_headcount": 0.0153
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19858,19 +20087,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.017
+     "max_rel_delta_headcount": 0.0169
     },
     "1.1": {
      "new_value": 825.0000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0137
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.017
+   "max_rel_delta_headcount": 0.0169
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19887,19 +20116,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.017
+     "max_rel_delta_headcount": 0.0169
     },
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0137
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.017
+   "max_rel_delta_headcount": 0.0169
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19916,19 +20145,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0153
+     "max_rel_delta_headcount": 0.0152
     },
     "1.1": {
      "new_value": 2.4200000000000004,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0154
+     "max_rel_delta_headcount": 0.0153
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0154
+   "max_rel_delta_headcount": 0.0153
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19974,19 +20203,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0078
+     "max_rel_delta_headcount": 0.0077
     },
     "1.1": {
      "new_value": 24.200000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.008
+     "max_rel_delta_headcount": 0.0079
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.008
+   "max_rel_delta_headcount": 0.0079
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20061,19 +20290,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0145
     },
     "1.1": {
      "new_value": 10.791000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0143
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0138
+   "max_rel_delta_headcount": 0.0145
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20090,19 +20319,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0118
+     "max_rel_delta_headcount": 0.0122
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0116
+     "max_rel_delta_headcount": 0.0122
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0118
+   "max_rel_delta_headcount": 0.0122
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20119,19 +20348,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0154
+     "max_rel_delta_headcount": 0.0161
     },
     "1.1": {
      "new_value": 3960.0000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0125
+     "max_rel_delta_headcount": 0.0131
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0154
+   "max_rel_delta_headcount": 0.0161
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20235,19 +20464,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0315
+     "max_rel_delta_headcount": 0.0314
     },
     "1.1": {
      "new_value": 1.7600000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0257
+     "max_rel_delta_headcount": 0.0256
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0315
+   "max_rel_delta_headcount": 0.0314
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20300,7 +20529,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0144
+     "max_rel_delta_headcount": 0.0143
     }
    },
    "n_flips": 0,
@@ -20322,19 +20551,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.049
+     "max_rel_delta_headcount": 0.0488
     },
     "1.1": {
      "new_value": 0.935,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0401
+     "max_rel_delta_headcount": 0.04
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.049
+   "max_rel_delta_headcount": 0.0488
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20351,14 +20580,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0104
+     "max_rel_delta_headcount": 0.0105
     },
     "1.1": {
      "new_value": 0.33,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0105
+     "max_rel_delta_headcount": 0.0103
     }
    },
    "n_flips": 0,
@@ -20409,7 +20638,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0064
     },
     "1.1": {
      "new_value": 1100.0,
@@ -20421,7 +20650,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0065
+   "max_rel_delta_headcount": 0.0064
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20583,7 +20812,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0064
     },
     "1.1": {
      "new_value": 88.0,
@@ -20595,7 +20824,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0065
+   "max_rel_delta_headcount": 0.0064
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20612,19 +20841,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0199
+     "max_rel_delta_headcount": 0.0197
     },
     "1.1": {
      "new_value": 3,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0199
+     "max_rel_delta_headcount": 0.0197
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0199
+   "max_rel_delta_headcount": 0.0197
   },
   {
    "module": "pyramids.engine2.supply",
@@ -20648,7 +20877,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0017
+     "max_rel_delta_headcount": 0.0016
     }
    },
    "n_flips": 0,
@@ -20706,7 +20935,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -20735,7 +20964,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -20764,7 +20993,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
@@ -20793,7 +21022,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -20822,7 +21051,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
@@ -20873,14 +21102,14 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0012
+     "max_rel_delta_headcount": 0.0011
     },
     "1.1": {
      "new_value": 0.0016500000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0011
+     "max_rel_delta_headcount": 0.0012
     }
    },
    "n_flips": 0,
@@ -20989,19 +21218,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0086
+     "max_rel_delta_headcount": 0.0085
     },
     "1.1": {
      "new_value": 0.33,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.007
+     "max_rel_delta_headcount": 0.0069
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0086
+   "max_rel_delta_headcount": 0.0085
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21283,7 +21512,16 @@
     },
     "1.1": {
      "new_value": 401.50000000000006,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
@@ -21300,7 +21538,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -21987,27 +22225,97 @@
    "line": 0,
    "col": 0,
    "end_col": 0,
-   "value": 0.8,
+   "value": 0.7,
    "code": "rope_splice_efficiency",
-   "cited_nearby": false,
+   "cited_nearby": true,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 0.7200000000000001,
-     "verdict_flips": [],
-     "gate_set_changes": [],
+     "new_value": 0.63,
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+       "from": [
+        "G5",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
+       "from": [
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
     "1.1": {
-     "new_value": 0.8800000000000001,
+     "new_value": 0.77,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22023,8 +22331,78 @@
    "effects": {
     "0.9": {
      "new_value": 0.7020000000000001,
-     "verdict_flips": [],
-     "gate_set_changes": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+       "from": [
+        "G5",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
+       "from": [
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -22036,7 +22414,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22081,8 +22459,78 @@
    "effects": {
     "0.9": {
      "new_value": 0.756,
-     "verdict_flips": [],
-     "gate_set_changes": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": "PASS",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+       "from": [
+        "G5",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
+       "from": [
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -22094,7 +22542,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 0,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22256,52 +22704,27 @@
    "line": 0,
    "col": 0,
    "end_col": 0,
-   "value": 0.25,
+   "value": 0.29,
    "code": "hatnub_max_grade",
-   "cited_nearby": false,
+   "cited_nearby": true,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 0.225,
-     "verdict_flips": [
-      {
-       "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G5"
-       ]
-      },
-      {
-       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G5"
-       ]
-      },
-      {
-       "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
-       "from": "PASS",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G5"
-       ]
-      }
-     ],
+     "new_value": 0.261,
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
     "1.1": {
-     "new_value": 0.275,
+     "new_value": 0.319,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 3,
+   "n_flips": 0,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -22476,39 +22899,39 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.24,
-     "max_rel_delta_headcount": 0.0347
+     "max_rel_delta_headcount": 0.0344
     },
     "1.1": {
      "new_value": 0.935,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.27,
-     "max_rel_delta_headcount": 0.0476
+     "max_rel_delta_headcount": 0.0475
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.27,
-   "max_rel_delta_headcount": 0.0476
+   "max_rel_delta_headcount": 0.0475
   },
   {
    "module": "evidence/engine-constants.yaml",
    "line": 0,
    "col": 0,
    "end_col": 0,
-   "value": 38,
+   "value": 43,
    "code": "megalith_haulers_per_file",
-   "cited_nearby": false,
+   "cited_nearby": true,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 34,
+     "new_value": 38,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
     "1.1": {
-     "new_value": 42,
+     "new_value": 48,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
@@ -22665,7 +23088,7 @@
       }
      ],
      "max_abs_delta_years": 7.41,
-     "max_rel_delta_headcount": 0.0261
+     "max_rel_delta_headcount": 0.0258
     },
     "1.1": {
      "new_value": 0.935,
@@ -22684,7 +23107,7 @@
    },
    "n_flips": 1,
    "max_abs_delta_years": 7.41,
-   "max_rel_delta_headcount": 0.0261
+   "max_rel_delta_headcount": 0.0258
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22713,19 +23136,19 @@
       }
      ],
      "max_abs_delta_years": 5.08,
-     "max_rel_delta_headcount": 0.0155
+     "max_rel_delta_headcount": 0.0154
     },
     "1.1": {
      "new_value": 0.902,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.16,
-     "max_rel_delta_headcount": 0.0179
+     "max_rel_delta_headcount": 0.0177
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 5.08,
-   "max_rel_delta_headcount": 0.0179
+   "max_rel_delta_headcount": 0.0177
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22754,19 +23177,19 @@
       }
      ],
      "max_abs_delta_years": 5.08,
-     "max_rel_delta_headcount": 0.0253
+     "max_rel_delta_headcount": 0.026
     },
     "1.1": {
      "new_value": 1.4850000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.16,
-     "max_rel_delta_headcount": 0.0296
+     "max_rel_delta_headcount": 0.0301
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 5.08,
-   "max_rel_delta_headcount": 0.0296
+   "max_rel_delta_headcount": 0.0301
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22783,19 +23206,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.64,
-     "max_rel_delta_headcount": 0.0033
+     "max_rel_delta_headcount": 0.0032
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.61,
-     "max_rel_delta_headcount": 0.0046
+     "max_rel_delta_headcount": 0.0048
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.64,
-   "max_rel_delta_headcount": 0.0046
+   "max_rel_delta_headcount": 0.0048
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -22886,7 +23309,7 @@
       }
      ],
      "max_abs_delta_years": 2.43,
-     "max_rel_delta_headcount": 0.0748
+     "max_rel_delta_headcount": 0.0746
     },
     "1.1": {
      "new_value": 0.6050000000000001,
@@ -22951,19 +23374,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.12,
-     "max_rel_delta_headcount": 0.0701
+     "max_rel_delta_headcount": 0.0702
     },
     "1.1": {
      "new_value": 1.1550000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.73,
-     "max_rel_delta_headcount": 0.0706
+     "max_rel_delta_headcount": 0.0707
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.12,
-   "max_rel_delta_headcount": 0.0706
+   "max_rel_delta_headcount": 0.0707
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23009,48 +23432,48 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0201
+     "max_rel_delta_headcount": 0.02
     },
     "1.1": {
      "new_value": 0.30800000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0201
+     "max_rel_delta_headcount": 0.02
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0201
+   "max_rel_delta_headcount": 0.02
   },
   {
    "module": "evidence/engine-constants.yaml",
    "line": 0,
    "col": 0,
    "end_col": 0,
-   "value": 1.7,
+   "value": 1.81,
    "code": "quarry_haul_overhead",
-   "cited_nearby": false,
+   "cited_nearby": true,
    "identity": false,
    "effects": {
     "0.9": {
-     "new_value": 1.53,
+     "new_value": 1.629,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0145
     },
     "1.1": {
-     "new_value": 1.87,
+     "new_value": 1.9910000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0138
+     "max_rel_delta_headcount": 0.0143
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0138
+   "max_rel_delta_headcount": 0.0145
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23059,7 +23482,7 @@
    "end_col": 0,
    "value": 25.0,
    "code": "ramp_safety_buffer_m",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23081,7 +23504,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.6,
-     "max_rel_delta_headcount": 0.032
+     "max_rel_delta_headcount": 0.0319
     }
    },
    "n_flips": 1,
@@ -23095,7 +23518,7 @@
    "end_col": 0,
    "value": 120.0,
    "code": "ramp_turn_90_dwell_s",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23117,12 +23540,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.88,
-     "max_rel_delta_headcount": 0.0281
+     "max_rel_delta_headcount": 0.0284
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 0.88,
-   "max_rel_delta_headcount": 0.0281
+   "max_rel_delta_headcount": 0.0284
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23131,7 +23554,7 @@
    "end_col": 0,
    "value": 210.0,
    "code": "ramp_turn_180_dwell_s",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23139,19 +23562,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.32,
-     "max_rel_delta_headcount": 0.0057
+     "max_rel_delta_headcount": 0.0059
     },
     "1.1": {
      "new_value": 231.00000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.32,
-     "max_rel_delta_headcount": 0.0085
+     "max_rel_delta_headcount": 0.0087
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.32,
-   "max_rel_delta_headcount": 0.0085
+   "max_rel_delta_headcount": 0.0087
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23160,7 +23583,7 @@
    "end_col": 0,
    "value": 120.0,
    "code": "internal_tunnel_dwell_s",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23168,7 +23591,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.88,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0043
     },
     "1.1": {
      "new_value": 132.0,
@@ -23189,7 +23612,7 @@
    "end_col": 0,
    "value": 1.1,
    "code": "hauler_rank_pitch_m",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23197,7 +23620,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.91,
-     "max_rel_delta_headcount": 0.0154
+     "max_rel_delta_headcount": 0.0155
     },
     "1.1": {
      "new_value": 1.2100000000000002,
@@ -23218,7 +23641,7 @@
    "end_col": 0,
    "value": 70.0,
    "code": "hauler_body_mass_kg",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23247,7 +23670,7 @@
    "end_col": 0,
    "value": 3.0,
    "code": "sledge_length_m",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
@@ -23255,19 +23678,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.19,
-     "max_rel_delta_headcount": 0.0039
+     "max_rel_delta_headcount": 0.004
     },
     "1.1": {
      "new_value": 3.3000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.19,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0041
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.19,
-   "max_rel_delta_headcount": 0.004
+   "max_rel_delta_headcount": 0.0041
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23276,7 +23699,7 @@
    "end_col": 0,
    "value": 0.55,
    "code": "max_haul_speed_m_s",
-   "cited_nearby": true,
+   "cited_nearby": false,
    "identity": false,
    "effects": {
     "0.9": {
