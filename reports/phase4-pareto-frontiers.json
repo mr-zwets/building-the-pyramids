@@ -4,14 +4,14 @@
     {
       "plan_id": "01-straight-ramp-full",
       "verdict": "HARD_FAIL",
-      "years_base": 95.46,
-      "p50_years": 103.6,
-      "p90_years": 111.54,
+      "years_base": 95.82,
+      "p50_years": 103.95,
+      "p90_years": 112.03,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 22644050.4,
       "embodied_energy_tj": 31.69,
-      "headcount_required": 13949,
+      "headcount_required": 13737,
       "quarry_bound": false,
       "des_penalty": 1.003,
       "failing_gates": [
@@ -22,100 +22,102 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.52,
-        "working_days_plus10pct": -8.68,
+        "shift_hours_plus10pct": -1.54,
+        "working_days_plus10pct": -8.71,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -1.33,
-        "pessimistic_t3_corner": 18.44
+        "phase0_lanes_up_plus1": -1.69,
+        "pessimistic_t3_corner": 18.08
       },
       "concordance": "ATTESTED"
     },
     {
       "plan_id": "02-hybrid-external-ramp",
       "verdict": "PASS",
-      "years_base": 21.53,
-      "p50_years": 27.21,
-      "p90_years": 30.61,
-      "on_time_probability": 0.48,
+      "years_base": 23.32,
+      "p50_years": 28.88,
+      "p90_years": 32.53,
+      "on_time_probability": 0.23,
       "primitive_survival_fraction": 0.667,
-      "temp_fill_m3": 650837.0,
-      "embodied_energy_tj": 11.59,
-      "headcount_required": 7946,
-      "quarry_bound": false,
+      "temp_fill_m3": 1041983.5,
+      "embodied_energy_tj": 11.66,
+      "headcount_required": 8204,
+      "quarry_bound": true,
       "des_penalty": 1.091,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.62,
-        "working_days_plus10pct": -1.93,
+        "shift_hours_plus10pct": -1.67,
+        "working_days_plus10pct": -2.09,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -1.6,
-        "pessimistic_t3_corner": 13.85
+        "quarry_benches_plus1": -0.18,
+        "phase0_lanes_up_plus1": 0.13,
+        "pessimistic_t3_corner": 18.51
       },
       "concordance": "ATTESTED"
     },
     {
       "plan_id": "03-hatnub-steep-ramp",
       "verdict": "HARD_FAIL",
-      "years_base": 26.7,
-      "p50_years": 32.42,
-      "p90_years": 37.25,
+      "years_base": 27.4,
+      "p50_years": 33.22,
+      "p90_years": 38.18,
       "on_time_probability": 0.02,
       "primitive_survival_fraction": 0.0,
-      "temp_fill_m3": 520282.7,
-      "embodied_energy_tj": 10.07,
-      "headcount_required": 6778,
+      "temp_fill_m3": 572182.8,
+      "embodied_energy_tj": 10.11,
+      "headcount_required": 6908,
       "quarry_bound": false,
       "des_penalty": 1.055,
       "failing_gates": [
-        "G5"
+        "G5",
+        "G6",
+        "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.14,
-        "working_days_plus10pct": -2.4,
+        "shift_hours_plus10pct": -2.19,
+        "working_days_plus10pct": -2.46,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -6.19,
-        "pessimistic_t3_corner": 9.21
+        "phase0_lanes_up_plus1": -6.33,
+        "pessimistic_t3_corner": 8.87
       },
       "concordance": "ATTESTED"
     },
     {
       "plan_id": "03b-hatnub-plus-counterweight",
       "verdict": "PASS",
-      "years_base": 20.63,
-      "p50_years": 25.47,
-      "p90_years": 28.45,
-      "on_time_probability": 0.74,
+      "years_base": 21.19,
+      "p50_years": 26.08,
+      "p90_years": 29.17,
+      "on_time_probability": 0.61,
       "primitive_survival_fraction": 0.667,
-      "temp_fill_m3": 594802.5,
-      "embodied_energy_tj": 10.1,
-      "headcount_required": 7330,
+      "temp_fill_m3": 646702.6,
+      "embodied_energy_tj": 10.15,
+      "headcount_required": 7445,
       "quarry_bound": false,
       "des_penalty": 1.05,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.57,
-        "working_days_plus10pct": -1.84,
+        "shift_hours_plus10pct": -1.6,
+        "working_days_plus10pct": -1.89,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -0.55,
-        "pessimistic_t3_corner": 15.52
+        "phase0_lanes_up_plus1": -0.83,
+        "pessimistic_t3_corner": 15.32
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "04-houdin-internal-spiral",
       "verdict": "HARD_FAIL",
-      "years_base": 41.99,
-      "p50_years": 49.61,
-      "p90_years": 58.57,
+      "years_base": 42.87,
+      "p50_years": 50.6,
+      "p90_years": 59.79,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 420008.3,
       "embodied_energy_tj": 12.2,
-      "headcount_required": 7119,
+      "headcount_required": 7054,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -124,50 +126,50 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -3.59,
-        "working_days_plus10pct": -3.78,
+        "shift_hours_plus10pct": -3.67,
+        "working_days_plus10pct": -3.86,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -2.18,
-        "pessimistic_t3_corner": 9.04
+        "phase0_lanes_up_plus1": -2.24,
+        "pessimistic_t3_corner": 9.56
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "04b-houdin-steelman-2shift",
       "verdict": "PASS",
-      "years_base": 16.59,
-      "p50_years": 22.51,
-      "p90_years": 25.25,
-      "on_time_probability": 0.97,
+      "years_base": 16.9,
+      "p50_years": 22.97,
+      "p90_years": 25.66,
+      "on_time_probability": 0.94,
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 561857.1,
       "embodied_energy_tj": 12.24,
-      "headcount_required": 13423,
+      "headcount_required": 13227,
       "quarry_bound": false,
       "des_penalty": 1.163,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.26,
-        "working_days_plus10pct": -1.48,
+        "shift_hours_plus10pct": -1.29,
+        "working_days_plus10pct": -1.51,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -1.34,
-        "pessimistic_t3_corner": 5.9
+        "phase0_lanes_up_plus1": -1.38,
+        "pessimistic_t3_corner": 5.59
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "05-scheuring-counterweight",
       "verdict": "HARD_FAIL",
-      "years_base": 66.49,
-      "p50_years": 78.91,
-      "p90_years": 90.91,
+      "years_base": 67.95,
+      "p50_years": 80.65,
+      "p90_years": 92.89,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.95,
-      "headcount_required": 4669,
+      "headcount_required": 4652,
       "quarry_bound": false,
       "des_penalty": 1.028,
       "failing_gates": [
@@ -176,26 +178,26 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -5.93,
-        "working_days_plus10pct": -6.04,
+        "shift_hours_plus10pct": -6.06,
+        "working_days_plus10pct": -6.17,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -9.58,
-        "pessimistic_t3_corner": 10.74
+        "phase0_lanes_up_plus1": -9.8,
+        "pessimistic_t3_corner": 11.32
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "05b-scheuring-steelman-4track",
       "verdict": "HARD_FAIL",
-      "years_base": 33.23,
-      "p50_years": 39.08,
-      "p90_years": 45.0,
+      "years_base": 33.94,
+      "p50_years": 39.92,
+      "p90_years": 45.96,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.95,
-      "headcount_required": 8832,
+      "headcount_required": 8773,
       "quarry_bound": false,
       "des_penalty": 1.01,
       "failing_gates": [
@@ -203,62 +205,62 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.92,
-        "working_days_plus10pct": -3.02,
+        "shift_hours_plus10pct": -2.98,
+        "working_days_plus10pct": -3.08,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -3.03,
-        "pessimistic_t3_corner": 5.16
+        "phase0_lanes_up_plus1": -3.09,
+        "pessimistic_t3_corner": 5.44
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "06-rosell-roig-edge-ramp",
       "verdict": "HARD_FAIL",
-      "years_base": 21.06,
-      "p50_years": 25.59,
-      "p90_years": 28.42,
-      "on_time_probability": 0.74,
+      "years_base": 21.48,
+      "p50_years": 25.8,
+      "p90_years": 29.0,
+      "on_time_probability": 0.67,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 11258.1,
       "embodied_energy_tj": 9.88,
-      "headcount_required": 6914,
+      "headcount_required": 6849,
       "quarry_bound": false,
       "des_penalty": 1.001,
       "failing_gates": [
         "G5"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.76,
-        "working_days_plus10pct": -1.92,
+        "shift_hours_plus10pct": -1.79,
+        "working_days_plus10pct": -1.95,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -5.45,
-        "pessimistic_t3_corner": 7.34
+        "phase0_lanes_up_plus1": -5.87,
+        "pessimistic_t3_corner": 6.92
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "06b-rosell-roig-steelman",
       "verdict": "PASS",
-      "years_base": 20.54,
-      "p50_years": 24.99,
-      "p90_years": 27.79,
-      "on_time_probability": 0.79,
+      "years_base": 20.97,
+      "p50_years": 25.33,
+      "p90_years": 28.36,
+      "on_time_probability": 0.75,
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 11258.1,
       "embodied_energy_tj": 9.88,
-      "headcount_required": 6934,
+      "headcount_required": 6869,
       "quarry_bound": false,
       "des_penalty": 1.001,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.76,
-        "working_days_plus10pct": -1.87,
+        "shift_hours_plus10pct": -1.8,
+        "working_days_plus10pct": -1.91,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -5.44,
-        "pessimistic_t3_corner": 7.21
+        "phase0_lanes_up_plus1": -5.87,
+        "pessimistic_t3_corner": 6.78
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
@@ -321,38 +323,38 @@
     {
       "plan_id": "09-green-sahara-elephants",
       "verdict": "PASS",
-      "years_base": 28.08,
-      "p50_years": 31.4,
-      "p90_years": 35.01,
+      "years_base": 28.58,
+      "p50_years": 31.96,
+      "p90_years": 35.63,
       "on_time_probability": 1.0,
       "primitive_survival_fraction": 0.667,
       "temp_fill_m3": 1165759.9,
       "embodied_energy_tj": 10.75,
-      "headcount_required": 6886,
+      "headcount_required": 6825,
       "quarry_bound": false,
       "des_penalty": 1.01,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.09,
-        "working_days_plus10pct": -2.52,
+        "shift_hours_plus10pct": -2.13,
+        "working_days_plus10pct": -2.56,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -3.17,
-        "pessimistic_t3_corner": 16.47
+        "phase0_lanes_up_plus1": -3.67,
+        "pessimistic_t3_corner": 15.97
       },
       "concordance": "TENSIONED"
     },
     {
       "plan_id": "10-wildcard-novel-cradle",
       "verdict": "HARD_FAIL",
-      "years_base": 34.81,
-      "p50_years": 40.07,
-      "p90_years": 45.8,
+      "years_base": 35.48,
+      "p50_years": 40.85,
+      "p90_years": 46.69,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
-      "temp_fill_m3": 1229216.9,
-      "embodied_energy_tj": 10.63,
-      "headcount_required": 7015,
+      "temp_fill_m3": 1237055.4,
+      "embodied_energy_tj": 10.64,
+      "headcount_required": 6937,
       "quarry_bound": false,
       "des_penalty": 1.001,
       "failing_gates": [
@@ -360,35 +362,35 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.67,
-        "working_days_plus10pct": -3.11,
+        "shift_hours_plus10pct": -2.73,
+        "working_days_plus10pct": -3.17,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -2.92,
-        "pessimistic_t3_corner": 10.06
+        "phase0_lanes_up_plus1": -2.99,
+        "pessimistic_t3_corner": 9.42
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
     {
       "plan_id": "11-w3-ancient-high-tech-hybrid",
       "verdict": "PASS",
-      "years_base": 10.13,
-      "p50_years": 12.8,
-      "p90_years": 14.88,
+      "years_base": 10.21,
+      "p50_years": 12.89,
+      "p90_years": 14.96,
       "on_time_probability": 0.99,
       "primitive_survival_fraction": 0.667,
-      "temp_fill_m3": 20000.0,
-      "embodied_energy_tj": 7.42,
-      "headcount_required": 10934,
+      "temp_fill_m3": 45706.6,
+      "embodied_energy_tj": 7.44,
+      "headcount_required": 10975,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [],
       "shadow_prices": {
-        "shift_hours_plus10pct": -0.82,
+        "shift_hours_plus10pct": -0.81,
         "working_days_plus10pct": -0.92,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": 0.0,
-        "phase0_lanes_up_plus1": -0.29,
+        "phase0_lanes_up_plus1": -0.23,
         "pessimistic_t3_corner": 7.67
       },
       "concordance": "TENSIONED"
@@ -396,14 +398,14 @@
     {
       "plan_id": "12-w4-cast-geopolymer-core",
       "verdict": "HARD_FAIL",
-      "years_base": 15.11,
-      "p50_years": 16.69,
-      "p90_years": 19.39,
+      "years_base": 15.19,
+      "p50_years": 16.76,
+      "p90_years": 19.47,
       "on_time_probability": 1.0,
       "primitive_survival_fraction": 0.0,
-      "temp_fill_m3": 20000.0,
-      "embodied_energy_tj": 7.84,
-      "headcount_required": 7900,
+      "temp_fill_m3": 41989.0,
+      "embodied_energy_tj": 7.86,
+      "headcount_required": 7938,
       "quarry_bound": true,
       "des_penalty": 1.0,
       "failing_gates": [
@@ -411,10 +413,10 @@
       ],
       "shadow_prices": {
         "shift_hours_plus10pct": -1.26,
-        "working_days_plus10pct": -1.37,
+        "working_days_plus10pct": -1.38,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": -3.64,
-        "phase0_lanes_up_plus1": 0.0,
+        "phase0_lanes_up_plus1": 0.03,
         "pessimistic_t3_corner": 12.67
       },
       "concordance": "TENSIONED"
@@ -423,10 +425,10 @@
   "pareto_sweep": {
     "plan_id": "04b-houdin-steelman-2shift",
     "n_points": 2000,
-    "elapsed_s": 1.595,
-    "pass_count": 1297,
-    "pass_fraction": 0.648,
-    "min_years_passing": 11.49,
+    "elapsed_s": 1.621,
+    "pass_count": 1281,
+    "pass_fraction": 0.64,
+    "min_years_passing": 11.69,
     "sampled_frontier": [
       {
         "workforce": 60000,
@@ -658,7 +660,7 @@
         "shift_hours": 6.17,
         "working_days": 180,
         "benches": 2,
-        "years": 36.15,
+        "years": 36.85,
         "pass": false,
         "quarry_bound": false
       },
@@ -667,7 +669,7 @@
         "shift_hours": 7.5,
         "working_days": 180,
         "benches": 2,
-        "years": 30.5,
+        "years": 31.08,
         "pass": false,
         "quarry_bound": false
       },
@@ -676,8 +678,8 @@
         "shift_hours": 8.83,
         "working_days": 180,
         "benches": 2,
-        "years": 26.55,
-        "pass": true,
+        "years": 27.05,
+        "pass": false,
         "quarry_bound": false
       },
       {
@@ -685,7 +687,7 @@
         "shift_hours": 10.17,
         "working_days": 180,
         "benches": 2,
-        "years": 23.62,
+        "years": 24.05,
         "pass": true,
         "quarry_bound": false
       },
@@ -694,7 +696,7 @@
         "shift_hours": 11.5,
         "working_days": 180,
         "benches": 2,
-        "years": 21.39,
+        "years": 21.76,
         "pass": true,
         "quarry_bound": false
       },
@@ -703,7 +705,7 @@
         "shift_hours": 6.17,
         "working_days": 220,
         "benches": 2,
-        "years": 29.64,
+        "years": 30.22,
         "pass": false,
         "quarry_bound": false
       },
@@ -712,7 +714,7 @@
         "shift_hours": 7.5,
         "working_days": 220,
         "benches": 2,
-        "years": 25.02,
+        "years": 25.49,
         "pass": true,
         "quarry_bound": false
       },
@@ -721,7 +723,7 @@
         "shift_hours": 8.83,
         "working_days": 220,
         "benches": 2,
-        "years": 21.79,
+        "years": 22.19,
         "pass": true,
         "quarry_bound": false
       },
@@ -730,7 +732,7 @@
         "shift_hours": 10.17,
         "working_days": 220,
         "benches": 2,
-        "years": 19.39,
+        "years": 19.74,
         "pass": true,
         "quarry_bound": false
       },
@@ -739,7 +741,7 @@
         "shift_hours": 11.5,
         "working_days": 220,
         "benches": 2,
-        "years": 17.56,
+        "years": 17.87,
         "pass": true,
         "quarry_bound": false
       },
@@ -748,7 +750,7 @@
         "shift_hours": 6.17,
         "working_days": 260,
         "benches": 2,
-        "years": 25.13,
+        "years": 25.62,
         "pass": true,
         "quarry_bound": false
       },
@@ -757,7 +759,7 @@
         "shift_hours": 7.5,
         "working_days": 260,
         "benches": 2,
-        "years": 21.22,
+        "years": 21.63,
         "pass": true,
         "quarry_bound": false
       },
@@ -766,7 +768,7 @@
         "shift_hours": 8.83,
         "working_days": 260,
         "benches": 2,
-        "years": 18.49,
+        "years": 18.83,
         "pass": true,
         "quarry_bound": false
       },
@@ -775,7 +777,7 @@
         "shift_hours": 10.17,
         "working_days": 260,
         "benches": 2,
-        "years": 16.46,
+        "years": 16.76,
         "pass": true,
         "quarry_bound": false
       },
@@ -784,7 +786,7 @@
         "shift_hours": 11.5,
         "working_days": 260,
         "benches": 2,
-        "years": 14.91,
+        "years": 15.17,
         "pass": true,
         "quarry_bound": false
       },
@@ -793,7 +795,7 @@
         "shift_hours": 6.17,
         "working_days": 300,
         "benches": 2,
-        "years": 21.83,
+        "years": 22.25,
         "pass": true,
         "quarry_bound": false
       },
@@ -802,7 +804,7 @@
         "shift_hours": 7.5,
         "working_days": 300,
         "benches": 2,
-        "years": 18.44,
+        "years": 18.79,
         "pass": true,
         "quarry_bound": false
       },
@@ -811,7 +813,7 @@
         "shift_hours": 8.83,
         "working_days": 300,
         "benches": 2,
-        "years": 16.07,
+        "years": 16.37,
         "pass": true,
         "quarry_bound": false
       },
@@ -820,7 +822,7 @@
         "shift_hours": 10.17,
         "working_days": 300,
         "benches": 2,
-        "years": 14.31,
+        "years": 14.57,
         "pass": true,
         "quarry_bound": false
       },
@@ -829,7 +831,7 @@
         "shift_hours": 11.5,
         "working_days": 300,
         "benches": 2,
-        "years": 12.97,
+        "years": 13.2,
         "pass": true,
         "quarry_bound": false
       },
@@ -838,7 +840,7 @@
         "shift_hours": 6.17,
         "working_days": 340,
         "benches": 2,
-        "years": 19.3,
+        "years": 19.68,
         "pass": true,
         "quarry_bound": false
       },
@@ -847,7 +849,7 @@
         "shift_hours": 7.5,
         "working_days": 340,
         "benches": 2,
-        "years": 16.31,
+        "years": 16.62,
         "pass": true,
         "quarry_bound": false
       },
@@ -856,7 +858,7 @@
         "shift_hours": 8.83,
         "working_days": 340,
         "benches": 2,
-        "years": 14.22,
+        "years": 14.48,
         "pass": true,
         "quarry_bound": false
       },
@@ -865,7 +867,7 @@
         "shift_hours": 10.17,
         "working_days": 340,
         "benches": 2,
-        "years": 12.67,
+        "years": 12.9,
         "pass": true,
         "quarry_bound": false
       },
@@ -874,7 +876,7 @@
         "shift_hours": 11.5,
         "working_days": 340,
         "benches": 2,
-        "years": 11.49,
+        "years": 11.69,
         "pass": true,
         "quarry_bound": false
       }

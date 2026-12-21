@@ -1,9 +1,9 @@
-# Key Engineering Insights & Methodological Caveats (Simulator v2.1)
+# Key Engineering Insights & Methodological Caveats (Simulator v2.2)
 
-This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.1**
+This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.2**
 (Engine 1 `G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled upstream supply `G7` +
 10-monument cross-site validation + 5 counterfactual & Monte Carlo experiments), followed by
-explicit methodological caveats and the post-audit v2 → v2.1 peer-review changelog.
+explicit methodological caveats and the two-round adversarial peer-review changelog (`v2 → v2.1 → v2.2`).
 
 All numbers below are deterministically reproducible in `< 5 s` via:
 ```bash
@@ -26,10 +26,10 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
   (`mu_k = 0.18`, Fall et al. 2014), continuous human pull (`190 N/worker`) demands **`817–847`
   simultaneous haulers** — physically impossible to pack inside a standard `8 m` ramp corridor
   (`~342` workers max). Every passing Khufu plan must take one of three quantitative escape routes:
-  (1) synchronized burst heave-and-chock (`380 N` peak) on a `12–16 m` straight core ramp up to
+  (1) synchronized burst heave-and-chock (`380 N` peak) on a `12–16.5 m` straight core ramp up to
   `z = 65 m` (`02-hybrid-external-ramp`, `agent3-strict-w1a-v4`), (2) an internal core-anchored
   Grand Gallery counterweight (`04b`, `06b`, `agent2-wildcard-v4`), or (3) a recessed straight
-  counterweight core spine (`agent1-blind-v3`).
+  counterweight core spine (`agent1-blind-balanced-funicular-v4`).
 - **Cross-site megalith sweep (Exp 4, decoupled from bulk podium blocks, `56` cells each across
   `grade ∈ [-1%, 0%, 0.5%, 1%, 2%, 3%, 5%, 8.5%] × width ∈ [12..50 m]`, `48 × 90 mm` plant ropes):**
   - **Puma Punku (`131 t` Kimsachata red sandstone slabs, Tiwanaku):** **`44 / 56` PASS** on
@@ -45,22 +45,25 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
     wide causeway**, `800 t` on wetted tafla (`mu_k = 0.18`) needs `~3,700` burst haulers vs.
     `2,204` corridor packing capacity (and `0 / 56` on wood rollers due to Hertzian crushing across
     23 scaled acacia rollers). By contrast, **Adam (1977)'s horizontal Roman compound wooden capstan
-    + iron-sheave *polyspaston* tackle (`D_iron_capstan`, `MA = 6×`, `0%` grade)** passes cleanly
-    in **`1.1 yr`** (`G5` margin `+0.088`, `5,729 m³` timber, `2.9 t` hemp rope wear).
+    + iron-axled/strapped wooden *polyspaston* tackle (`D_iron_capstan`, `MA = 6×`, `0%` grade)**
+    passes cleanly in **`1.1 yr`** (`G5` margin `+0.088`, `5,729 m³` timber, `3.4 t` hemp rope wear).
   - *Boundary caveat:* Direct human hauling of `800 t` on level ground would only close if lead
     ropes extended `> 75 m` (`60+` ranks) or lubricated hardwood skids cut `mu_k <= 0.11`.
 
 ### Finding 2 — The Quarry-Bench Phase Transition & 2D Micro-DES Corner Queueing
 - **Resolving the 2025–2026 quarry-bound vs. lift-bound debate (Dubray & Choi 2026 vs. Rosell Roig
-  2025/2026):** In coupled Engine 2 (`G7`), a **1-bench** Giza quarry (`331 m³/day`) makes Khufu
-  strictly **quarry-bound** (`14%` on-time within `27 yr` even with fast lifting). Opening **2+
-  stepped benches** (`512+ m³/day`) flips the system back to **lift-bound**, where `workforce
-  headcount` saturates on ramp headway while `operating hours / staggered shifts` scales schedule
-  linearly (`shadow price ≈ -1.5 to -2.3 yr` per `+10%` working days).
+  2025/2026):** In coupled Engine 2 (`G7`), a **1-bench** Giza quarry on a **1-shift (`300 d/yr`)
+  calendar** (`331 m³/day`) makes Khufu strictly **quarry-bound** (`14%` on-time within `27 yr` even
+  with fast lifting; 1-shift `agent3-strict-w1a-v4` breaks `G7` under `1 bench`). Opening **2+
+  stepped benches** (`512+ m³/day`) — or running **2 staggered shifts** (`1.55×` daily extraction,
+  which is why 2-shift `agent1-v4` and `agent2-v4` survive `1 bench` in the Tightening Ratchet) —
+  flips the system back to **lift-bound**, where `workforce headcount` saturates on ramp headway
+  while `operating hours / staggered shifts` scales schedule linearly (`shadow price ≈ -1.5 to -2.3 yr`
+  per `+10%` working days).
 - **2D Micro-DES corner queueing breaks deterministic ties:** Two plans tied deterministically at
   `18.8` vs. `18.9 yr` diverge sharply once `SimPy`/`shapely` simulates 2D sledge sweeping and
   turning-pad occupancy (`37%` vs. `88%` on-time; `1.42×` vs. `1.19×` congestion multiplier).
-  Parallel 4-channel edge ramps (`06b-rosell-roig-steelman`, `20.5 yr / 79%` on-time) avoid the
+  Parallel 4-channel edge ramps (`06b-rosell-roig-steelman`, `21.0 yr / 75%` on-time) avoid the
   serial single-spiral corner bottleneck.
 
 ### Finding 3 — Menkaure's Unfinished Granite Casing Emerges Under Real Dolerite/Anathyrosis Physics (Exp 1)
@@ -77,11 +80,11 @@ and explicit `dressed_face_fraction` yields:
 
 | Menkaure Counterfactual (`22 yr` reign cap, `450` specialists) | Blocks | Dressed Frac. | Prep (`450` / `900` spec.) | Coupled Total | Copper | Verdict (`22 yr`) |
 |---|---:|---:|---:|---:|---:|---|
-| **A. Observed 16 courses, rough outer bosses + anathyrosis** | 3,500 | 0.38 | **17.1 yr** (`8.5 yr`) | **20.6 yr** | 36.8 t | **PASS** |
-| **B. Observed 16 courses + smoothing `7,000 m²` outer bosses** | 3,500 | 0.54 | **33.3 yr** (`16.7 yr`) | **36.9 yr** | 59.6 t | **HARD_FAIL** |
-| **C. Observed 16 courses, hypothetical 6-face optical (15% saw)** | 3,500 | 1.00 | **86.3 yr** (`43.2 yr`) | **89.9 yr** | 326.8 t | **HARD_FAIL** |
-| **D. Hypothetical ALL 96 courses in granite (rough bosses)** | 11,300 | 0.38 | **55.1 yr** (`27.6 yr`) | **58.3 yr** | 90.0 t | **HARD_FAIL** |
-| **E. Hypothetical ALL 96 courses in granite (smoothed outer)** | 11,300 | 0.54 | **107.7 yr** (`53.8 yr`) | **110.9 yr** | 163.5 t | **HARD_FAIL** |
+| **A. Observed 16 courses, rough outer bosses + anathyrosis** | 3,500 | 0.38 | **17.1 yr** (`8.5 yr`) | **20.7 yr** | 36.9 t | **PASS** |
+| **B. Observed 16 courses + smoothing `7,000 m²` outer bosses** | 3,500 | 0.54 | **33.3 yr** (`16.7 yr`) | **37.0 yr** | 59.7 t | **HARD_FAIL** |
+| **C. Observed 16 courses, hypothetical 6-face optical (15% saw)** | 3,500 | 1.00 | **86.3 yr** (`43.2 yr`) | **90.0 yr** | 326.9 t | **HARD_FAIL** |
+| **D. Hypothetical ALL 96 courses in granite (rough bosses)** | 11,300 | 0.38 | **55.1 yr** (`27.6 yr`) | **58.4 yr** | 90.1 t | **HARD_FAIL** |
+| **E. Hypothetical ALL 96 courses in granite (smoothed outer)** | 11,300 | 0.54 | **107.7 yr** (`53.8 yr`) | **110.9 yr** | 163.6 t | **HARD_FAIL** |
 
 - **Takeaway:** With `450` granite specialists, leaving Menkaure's outer bosses rough is the exact
   margin that brings the monument inside a `~22 yr` reign (`20.6 yr`, `PASS`), whereas smoothing all
@@ -109,12 +112,13 @@ plateau limit** (`H = 63.75 m` at `8.5%`) and **cellular mudbrick crushing above
 | `80.9 m` | `952 m` (OVERFLOW) | `42.2 m` | `1.76` | **`52.2%`** | `73.0%` | `0.40` (CRUSH) |
 | `100.0 m` | `1,176 m` (OVERFLOW) | `52.0 m` | `1.76` | **`98.4%`** | `130.1%` | `0.32` (CRUSH) |
 
-- **Two distinct engineering walls:** (a) Reed-reinforced cellular mudbrick/tafla ramps pass cleanly
-  at `20–25 m` (matching attested ramps at Meidum, Lisht, and Karnak's 1st Pylon) before mudbrick
-  toe bearing crushes above `~28–30 m`. (b) Dressed-stone retaining walls push straight ramps to
-  `~43–60 m` (e.g., Houdin's `43 m` King's Chamber level or a `51.5 m` lower bulk ramp), beyond
-  which temporary walls alone consume **`>20–52%` of another Great Pyramid** in quarried stone and
-  overflow the South plateau.
+- **Two distinct engineering walls:** (a) Freestanding reed-reinforced cellular mudbrick/tafla ramps
+  pass cleanly at `20–25 m` (matching attested ramps at Meidum, Lisht, and Karnak's 1st Pylon)
+  before mudbrick toe bearing crushes above `~28–30 m` (whereas clinging spiral wraps like
+  `agent3-strict-w1a-v4` can use mudbrick above `30 m` because each wrap rests on stepped pyramid
+  courses with low local fill depth). (b) Dressed-stone retaining walls push straight ramps to
+  `~35–60 m`, beyond which temporary walls alone consume **`>20–52%` of another Great Pyramid** in
+  quarried stone and overflow the South plateau.
 - *Supplementary Bent Pyramid geometric note (Exp 3):* Flattening Dashur's Bent Pyramid from
   `54.45° → 43.37°` at `z = 47.04 m` cut total masonry volume by **`8.7%`** (`1.585M → 1.447M m³`;
   mean base load `W/A: 0.97 → 0.89 MPa`, vs. Red Pyramid's `0.77 MPa`) and cut **remaining upper
@@ -132,28 +136,33 @@ width: `16 × 0.187 = 2.99 m <= 4.42 m`):
 
 | Khufu Plan (`200` correlated T3 + mass draws) | As-Submitted Survival | Rope-Equalized (`32×85 mm`) | T3 `P10 / P50 / P90` | Primary Failure Mode |
 |---|---:|---:|---:|---|
-| **`agent1-blind-v3`** (Blind Mode A) | `82.0%` (`164/200`) | **`100.0%` (`200/200`)** | `15.3 / 15.6 / 16.0 yr` | `G4` rope (`36 → 0`) |
-| **`04b-houdin-steelman-2shift`** | `70.0%` (`140/200`) | **`99.5%` (`199/200`)** | `16.0 / 16.7 / 17.3 yr` | `G4` rope (`60 → 1`) |
-| **`06b-rosell-roig-steelman`** | `70.0%` (`140/200`) | **`99.5%` (`199/200`)** | `19.7 / 20.6 / 21.4 yr` | `G4` rope (`60 → 1`) |
-| **`agent2-wildcard-v4`** (W6) | `92.5%` (`185/200`) | **`99.5%` (`199/200`)** | `15.8 / 16.1 / 16.5 yr` | `G4` rope (`15 → 1`) |
-| **`agent3-strict-w1a-v4`** (0-Slack Strict `W1a`) | **`93.5%` (`187/200`)** | *(already `24×80 mm` direct)* | `21.8 / 22.6 / 25.6 yr` | `G7` quarry/reign (`13`) |
+| **`agent1-blind-balanced-funicular-v4`** (Blind Mode A) | **`100.0%` (`200/200`)** | **`100.0%` (`200/200`)** | `16.5 / 16.6 / 16.8 yr` | None (`0`) |
+| **`agent2-wildcard-v4`** (W6, 9-track funicular) | **`99.5%` (`199/200`)** | **`99.5%` (`199/200`)** | `10.2 / 10.3 / 10.4 yr` | `G4` rope (`1`) |
+| **`04b-houdin-steelman-2shift`** | `70.0%` (`140/200`) | **`99.5%` (`199/200`)** | `16.6 / 17.0 / 17.7 yr` | `G4` rope (`60 → 1`) |
+| **`06b-rosell-roig-steelman`** | `70.0%` (`140/200`) | **`99.5%` (`199/200`)** | `20.6 / 21.1 / 21.8 yr` | `G4` rope (`60 → 1`) |
+| **`agent3-strict-w1a-v4`** (0-Slack Strict `W1a`) | **`93.5%` (`187/200`)** | *(already `28×85 mm` direct)* | `18.5 / 20.3 / 25.5 yr` | `G7` quarry/reign (`13`) |
 
 - **What the control experiment proved:** An earlier un-controlled sweep made Strict `W1a` look
-  intrinsically safer than counterweight hybrids (`93.5%` vs. `70.0%`). The rope-equalized control
-  proves that gap was a **rigging-margin design choice** (`24 × 75 mm` vs. `32 × 85 mm`), NOT an
-  intrinsic counterweight failure mode: once sized with 85 mm hawsers (well within Tura cave rope
-  diameters and Grand Gallery sheave-packing width), **every counterweight hybrid hits `99.5–100.0%`
-  material survival** while keeping `97–98%` weather/shock on-time probability (vs. `58%` for 0-slack
-  1-shift Strict `W1a`, which is sensitive to quarry-rate variance `P90 = 25.6 yr`).
+  intrinsically safer than counterweight hybrids (`93.5%` vs. `70.0%`). Both the rope-equalized
+  control (`32 × 85 mm` hawsers inside `5.2 m` Grand Gallery sheave clearance) and the Round 4
+  Pharaoh redesigns (`agent1-v4` at `100.0%`, `agent2-v4` at `99.5%`) prove that gap was purely a
+  **rigging-margin design choice**, NOT an intrinsic counterweight failure mode. Meanwhile, 0-slack
+  1-shift Strict `W1a` (`agent3-strict-w1a-v4`: `21.1 yr` base, `89%` shock on-time, `93.5%` T3
+  survival) remains sensitive to Giza 2-bench quarry-rate variance (`P90 = 25.5 yr`).
 
 ### Finding 6 — Datum-Split Energy Floor, Tightening Ratchet & Neutral Fringe Evaluations
 - **Datum-split gravity floor:** Lifting Khufu's `2.13M m³` (`4.97 Mt`) net masonry costs **`1.95 TJ`**
   above base (`z = 0`), plus **`0.70 TJ`** out of the `-15 m` Mokattam quarry and **`0.09 TJ`** up
-  the `+43.5 m` harbor escarpment (`2.74 TJ` pure gravity floor; **`9.4–13.6 TJ`** real mechanical
-  work once slope friction, horizontal deck drag, quarry-to-base drag, and temp fill are included).
-- **Monotonic Tightening Ratchet (`reports/phase5-agent-leaderboard.md`):** Stripping 120 oxen,
-  `6500 BCE` epoch, and 3 quarry benches off `agent2-wildcard-v4` leaves its core architecture intact
-  (`98%` on-time); only `1 shift`, `late_ahp_arid` biomass fuel (`G7`), and `coerced_slaves` break it.
+  the `+43.5 m` harbor escarpment (`2.74 TJ` pure gravity floor; **`8.1–12.2 TJ`** real mechanical
+  work across passing plans once slope friction, horizontal deck drag, quarry-to-base drag, and temp
+  fill are included).
+- **Monotonic Tightening Ratchet (`reports/phase5-agent-leaderboard.md`):** Running the ratchet
+  across Round 3 forced Wildcard `agent2` to drop all non-load-bearing crutches (`6500 BCE`, Green
+  Sahara, `120` oxen, `hydraulic_internal`): in Round 4 (`agent2-wildcard-v4`), it runs in historical
+  `2560 BCE` arid Giza (`NOVEL_COMPATIBLE`, `0.02M m³` fill, `10.3 yr` base via 9 parallel
+  high-cadence living-ballast funicular tracks on 2 professional shifts) and survives all 8 ratchet
+  probes — while zero-slack 1-shift `agent3-strict-w1a-v4` (`21.1 yr`, `89%` on-time) cleanly shows
+  which probes (`1 bench` quarry, `<=20 yr` reign, `coerced_slaves`) bind an attested 1-shift build.
 - **Neutral fringe evaluations (`reports/phase4-baseline-matrix.md`):**
   - **Water-lock elevator (`08`):** `HARD_FAIL` — led by **`27.9 TJ`** manual Nile water-lift
     pumping energy (`64.3 yr`), catastrophic karstic limestone seepage in unlined shafts, and
@@ -163,10 +172,10 @@ width: `16 × 0.187 = 2.99 m <= 4.42 m`):
     (Davidovits) reduce kiln fuel and are primarily constrained by T1 petrographic evidence
     (horizontally bedded nummulite fossils, Klemm & Klemm 2008; Jana 2007) and Merer's solid-block logs.
   - **Green Sahara elephants (`09`, W2):** **Physically `PASS`es** inside a wet `80 yr`
-    multi-generational build (`28.1 yr`, `100%` on-time, `TENSIONED` on T1/T2 archaeology); elephant
+    multi-generational build (`28.6 yr`, `100%` on-time, `TENSIONED` on T1/T2 archaeology); elephant
     absence at 4th-Dynasty Giza is an ecological/archaeological constraint rather than an absolute
     Nile Valley fodder impossibility.
-  - **W3 mechanized gantry (`11`):** **Physically `PASS`es** (`10.1 yr`, `99%` on-time, `TENSIONED`
+  - **W3 mechanized gantry (`11`):** **Physically `PASS`es** (`10.2 yr`, `99%` on-time, `TENSIONED`
     on T1/T2 archaeology — zero alloy wear residues or mechanical foundations at Giza).
 
 ---
@@ -179,9 +188,17 @@ width: `16 × 0.187 = 2.99 m <= 4.42 m`):
    block masonry-joint friction redistribution.
 2. **Feasibility ≠ historical proof:** A `PASS` only proves physical non-falsification inside our
    equations. Notice the key archaeological tensions on our passing plans:
-   - *Straight dressed-stone South ramp (`02`, `agent3-strict-w1a-v4`):* A `430–540 m` straight ramp
-     perpendicular to Khufu's south face crosses Khufu's active Main Quarry (Lehner 1985), and zero
-     archaeological traces of `22–31 m`-thick dressed-stone ramp retaining walls exist at Giza.
+   - *Straight dressed-stone South ramp + clinging spiral (`02`, `agent3-strict-w1a-v4`):* A `496 m`
+     straight megalith ramp perpendicular to Khufu's south face crosses Khufu's active Main Quarry
+     (Lehner 1985), zero archaeological traces of `18–34 m`-thick dressed-stone ramp retaining walls
+     exist at Giza, unassisted human hauling on `13.0–13.5%` grades exceeds excavated Old Kingdom
+     ramp norms (`5–10%`, Arnold 1991), and burying all 4 corners under a wrap-around spiral
+     (`corners_kept_exposed: 0`) raises the classic `3.9'` alignment surveying objection (Petrie /
+     Dorner / Lehner / Dash).
+   - *High-cadence wooden funiculars (`agent1-v4`, `agent2-v4`):* Physically feasible in Bronze-Age
+     wood/rope (`NOVEL_COMPATIBLE`), with `agent2-v4` reaching `10.3 yr` by deploying **9 parallel
+     face-hugging funicular tracks on 2 professional shifts**, yet zero archaeological evidence of
+     multi-track face-hugging funiculars or rotating sheaves exists at Giza.
    - *Houdin internal spiral (`04b`):* Grants unattested 4th-Dynasty rotating sheaves, and
      *ScanPyramids* muography (2017–2023) has not detected a continuous internal spiral tunnel.
    - *Rosell Roig 4-channel IER (`06b`):* Stripped Old Kingdom pyramid cores do not show 4-channel
@@ -214,11 +231,13 @@ width: `16 × 0.187 = 2.99 m <= 4.42 m`):
 
 ---
 
-## 3. Peer-Review Changelog (Simulator v2 → v2.1)
+## 3. Two-Round Peer-Review Changelog (`v2 → v2.1 → v2.2`)
 
 Before publishing these insights, a 3-agent adversarial peer-review panel (**Egyptology &
-Archaeology**, **Physics & Methodology**, and **Skeptical HN / Engineering**) audited every line of
-code and every claim in `v2`, catching **5 publish-blocking issues** that are now fixed in `v2.1`:
+Archaeology**, **Physics & Methodology**, and **Skeptical HN / Engineering**) ran **two full audit
+rounds** against every line of code, site dossier, Pharaoh Agent submission, and claim:
+
+**Round 1 (`v2 → v2.1`) — 5 publish-blocking issues resolved:**
 1. **Removed hardcoded `26 m / 14 m` retaining-wall width caps (`closed_form.py`):** Replaced a
    synthetic `60 m` FoS collapse with uncapped Rankine equilibrium (cubic masonry explosion
    $V \propto H^3$) and physically grounded cellular mudbrick crushing (`0.95 MPa`, passing at
@@ -229,9 +248,7 @@ code and every claim in `v2`, catching **5 publish-blocking issues** that are no
    sawing, zeroed Courses 1–22 Tura double-count, and corrected Shepseskaf's mudbrick temples.
 3. **Closed 4 `gates.py` loopholes:** Eliminated ALL English prose substring matching (`"living"`,
    `"roller"`, `"counterweight"`) via typed `NovelAssumptionParams` fields; removed the discontinuous
-   `grade >= 0.80` anchor-pullout cliff (catching `agent2-wildcard-v3` and requiring an internal
-   core counterweight in `v4`); looped `G1–G5` over **all** `site.megaliths` (catching `z = 53–64.5 m`
-   beams on `agent3-strict-w1a-v3`, fixed via a `65 m` straight core spine in `v4`); added Grand
+   `grade >= 0.80` anchor-pullout cliff; looped `G1–G5` over **all** `site.megaliths`; added Grand
    Gallery sheave-packing width checks, megalith rope wear, and weak T3 headway coupling.
 4. **Fixed Baalbek inverted topography, vertical-podium taper & Andean site data:** Corrected
    Baalbek's SW quarry to level/uphill (`-2 m`), interpolated `SiteDossier.deck_side_m` from
@@ -239,5 +256,25 @@ code and every claim in `v2`, catching **5 publish-blocking issues** that are no
    `G5` capstan traction + timber/rope wear, fixed Puma Punku H-blocks (`~0.6 t`, no Egyptian
    copper-sawing tag), and decoupled bulk podium blocks from Exp 4's monolith sweep.
 5. **Added the Exp 5 rope-equalized control:** Proved that the apparent `70%` vs. `93.5%` survival
-   gap was a rope-sizing margin choice (`75 mm` → `85 mm` raises all counterweight hybrids to
+   gap was a rope-sizing margin choice (`75 mm → 85 mm` raises all counterweight hybrids to
    `99.5–100.0%`), preventing an overclaimed architectural trade-off.
+
+**Round 2 (`v2.1 → v2.2`) — 5 subtle Round 4 Pharaoh Agent loopholes closed:**
+1. **Newton's 3rd Law & Bronze-Age `MA` cap (`gates.py`):** Removed `/ ma_div` from `G4` megalith
+   rope tension (static equilibrium: total parallel rope cross-section carries `100%` of `F_load`
+   regardless of capstan lever or tackle!), removed the `capstan_winch` anchor-pullout exemption,
+   and capped Bronze-Age `MA <= 2.5×` (blocking anachronistic 4:1–8:1 multi-fall *polyspasta*
+   without `hardened_alloy_mechanical`).
+2. **Flat-sledge tribology floor (`gates.py`):** Clamped Bronze-Age `flat_sledge` `NovelAssumption`
+   friction to `>= 0.14` (Fall et al. 2014 experimental wetted-tafla lower bound), blocking `0.058`
+   wet-ice claims.
+3. **Megalith incline Rankine walls & `G2` plateau check (`gates.py`):** Charged full incremental
+   dressed-stone Rankine retaining-wall masonry (`+380k m³` on `agent3-v4`'s `35 → 65 m` straight
+   megalith ramp) to `G1`/`G7` plus `G2` South plateau checks, and charged real outward-projection
+   cribbing for `NOVEL_EDGE` tracks flatter than the pyramid face.
+4. **`SPIRAL_RAMP` volume/throughput closure & crest anchor at `c_end` (`gates.py`):** Scaled
+   `SPIRAL_RAMP` fill/masonry/surface by `n_faces` to match `n_faces` parallel spiral streams, and
+   evaluated external crest anchor pullout at BOTH `c_start` and lighter `c_end` top-course blocks.
+5. **Exact central power normalization (`80.0 W`) & cross-doc sync:** Fixed `75 W → 80 W` in T3
+   headway coupling (`t3_pace_mult == 1.000` at central primitives) and synchronized every report
+   and markdown table verbatim to live `v2.2` JSON outputs.

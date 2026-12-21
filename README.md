@@ -77,12 +77,12 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
    catalog, Khufu site dossier, and vertical-slice simulation plan.
 2. **Evidence Track (E1 + E3 core complete).** Primary-source compilation into structured, cited
    datasets under `evidence/` (`10` monumental sites + `35` T3 physical primitives).
-3. **Simulation Track (Phases 0–6 + Simulator v2.1 complete).** Core schemas and closed-form bounds
+3. **Simulation Track (Phases 0–6 + Simulator v2.2 complete).** Core schemas and closed-form bounds
    (Phase 0) → Engine 1 "Just Stack the Blocks" (Phase 1) → 2D Micro-DES spot-checker & stochastic
    shocks (Phase 2) → Engine 2 coupled upstream supply chain (Phase 3) → canonical theory baselines
    & shadow-price API (Phase 4) → Mode A & Mode B multi-agent Pharaoh benchmark (Phase 5) →
-   10-monument cross-site validation (Phase 6) → 3-agent adversarial red-team (`v2`) & peer-review
-   hardening (`v2.1`).
+   10-monument cross-site validation (Phase 6) → 3-agent adversarial red-team (`v2`) & two-round
+   peer-review hardening (`v2.1 → v2.2`).
 
 ## Quick Start
 
@@ -96,7 +96,7 @@ uv run pyramids coupled        # Phase 3 full Engine 1 + Engine 2 coupled supply
 uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry
 uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
 uv run pyramids phase5         # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet report
-uv run pyramids phase6         # Phase 6 Cross-Site Validation across 10 monuments (Simulator v2.1)
+uv run pyramids phase6         # Phase 6 Cross-Site Validation across 10 monuments (Simulator v2.2)
 uv run python scripts/run_novel_insight_experiments.py  # 5 peer-reviewed counterfactual & 200-draw MC experiments (<2s)
 uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
@@ -109,9 +109,9 @@ uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled -
 - **Evidence Track E1 + E3 core:** Complete (`evidence/sites/` covering **10 monuments**: Khufu,
   Djoser, Meidum, Bent, Red, Khafre, Menkaure, Baalbek, Puma Punku, Sacsayhuamán; `evidence/primitives.yaml`
   with adverse T3 polarity; `docs/evidence-origins.md` including 2024–2026 primary-source updates).
-- **Simulation Phases 0–6 + Simulator v2.1 Peer-Reviewed Physics Hardening:** Complete and verified
+- **Simulation Phases 0–6 + Simulator v2.2 Two-Round Peer-Reviewed Physics:** Complete and verified
   (`ruff`, strict `mypy` across 23 source files, `pytest` 27/27 passing in `~3 s`):
-  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.1 findings, 5 counterfactuals, 7 caveats & peer-review changelog)
+  - [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) (start here: flagship v2.2 findings, 5 counterfactuals, 7 caveats & 2-round peer-review changelog)
   - [reports/phase4-baseline-matrix.md](reports/phase4-baseline-matrix.md) (16 Khufu baselines + 2,000-pt sweep)
   - [reports/phase5-agent-leaderboard.md](reports/phase5-agent-leaderboard.md) (3 live Pharaoh Agent runs + Tightening Ratchet)
   - [reports/phase6-cross-site-matrix.md](reports/phase6-cross-site-matrix.md) (10-monument cross-site validation matrix)

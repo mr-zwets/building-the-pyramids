@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v2.1 (post-3-agent-peer-review)",
+  "simulator_version": "v2.2 (post-2-round-adversarial-peer-review)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -9,9 +9,9 @@
       "saw_fraction": 0.05,
       "granite_prep_years_450_spec": 17.06,
       "granite_prep_years_900_spec_est": 8.53,
-      "granite_stall_years": 11.85,
-      "coupled_total_years": 20.62,
-      "copper_loss_tonnes": 36.8,
+      "granite_stall_years": 11.82,
+      "coupled_total_years": 20.7,
+      "copper_loss_tonnes": 36.9,
       "verdict_at_22yr": "PASS"
     },
     "B_observed_16c_smoothed_outer_bosses": {
@@ -22,9 +22,9 @@
       "saw_fraction": 0.05,
       "granite_prep_years_450_spec": 33.33,
       "granite_prep_years_900_spec_est": 16.66,
-      "granite_stall_years": 28.12,
-      "coupled_total_years": 36.89,
-      "copper_loss_tonnes": 59.6,
+      "granite_stall_years": 28.09,
+      "coupled_total_years": 36.97,
+      "copper_loss_tonnes": 59.7,
       "verdict_at_22yr": "HARD_FAIL"
     },
     "C_observed_16c_full_6face_optical": {
@@ -35,9 +35,9 @@
       "saw_fraction": 0.15,
       "granite_prep_years_450_spec": 86.32,
       "granite_prep_years_900_spec_est": 43.16,
-      "granite_stall_years": 81.11,
-      "coupled_total_years": 89.88,
-      "copper_loss_tonnes": 326.8,
+      "granite_stall_years": 81.08,
+      "coupled_total_years": 89.96,
+      "copper_loss_tonnes": 326.9,
       "verdict_at_22yr": "HARD_FAIL"
     },
     "D_hypothetical_all_96c_rough_boss": {
@@ -48,9 +48,9 @@
       "saw_fraction": 0.05,
       "granite_prep_years_450_spec": 55.1,
       "granite_prep_years_900_spec_est": 27.55,
-      "granite_stall_years": 47.47,
-      "coupled_total_years": 58.32,
-      "copper_loss_tonnes": 90.0,
+      "granite_stall_years": 47.42,
+      "coupled_total_years": 58.38,
+      "copper_loss_tonnes": 90.1,
       "verdict_at_22yr": "HARD_FAIL"
     },
     "E_hypothetical_all_96c_smoothed_outer": {
@@ -61,9 +61,9 @@
       "saw_fraction": 0.05,
       "granite_prep_years_450_spec": 107.66,
       "granite_prep_years_900_spec_est": 53.83,
-      "granite_stall_years": 100.03,
-      "coupled_total_years": 110.88,
-      "copper_loss_tonnes": 163.5,
+      "granite_stall_years": 99.98,
+      "coupled_total_years": 110.94,
+      "copper_loss_tonnes": 163.6,
       "verdict_at_22yr": "HARD_FAIL"
     }
   },
@@ -321,7 +321,7 @@
       "years": 1.1,
       "g5_margin": 0.0884,
       "g4_min_fos": 5.0,
-      "rope_wear_tonnes": 2.9,
+      "rope_wear_tonnes": 3.4,
       "timber_m3": 5729.0
     }
   },
@@ -331,9 +331,9 @@
       "varying_primitives": 34,
       "pass_count": 140,
       "survival_pct": 70.0,
-      "p10_t3_years": 15.98,
-      "p50_t3_years": 16.65,
-      "p90_t3_years": 17.33,
+      "p10_t3_years": 16.58,
+      "p50_t3_years": 17.03,
+      "p90_t3_years": 17.65,
       "fail_gate_counts": {
         "G4": 60
       }
@@ -343,9 +343,9 @@
       "varying_primitives": 34,
       "pass_count": 140,
       "survival_pct": 70.0,
-      "p10_t3_years": 19.74,
-      "p50_t3_years": 20.58,
-      "p90_t3_years": 21.42,
+      "p10_t3_years": 20.6,
+      "p50_t3_years": 21.1,
+      "p90_t3_years": 21.84,
       "fail_gate_counts": {
         "G4": 60
       }
@@ -353,25 +353,23 @@
     "agent1-blind-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 164,
-      "survival_pct": 82.0,
-      "p10_t3_years": 15.28,
-      "p50_t3_years": 15.62,
-      "p90_t3_years": 15.95,
-      "fail_gate_counts": {
-        "G4": 36
-      }
+      "pass_count": 200,
+      "survival_pct": 100.0,
+      "p10_t3_years": 16.52,
+      "p50_t3_years": 16.64,
+      "p90_t3_years": 16.77,
+      "fail_gate_counts": {}
     },
     "agent2-wildcard-v4-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 34,
-      "pass_count": 185,
-      "survival_pct": 92.5,
-      "p10_t3_years": 15.75,
-      "p50_t3_years": 16.11,
-      "p90_t3_years": 16.46,
+      "pass_count": 199,
+      "survival_pct": 99.5,
+      "p10_t3_years": 10.22,
+      "p50_t3_years": 10.26,
+      "p90_t3_years": 10.36,
       "fail_gate_counts": {
-        "G4": 15
+        "G4": 1
       }
     },
     "agent3-strict-w1a-v4-as-submitted": {
@@ -379,9 +377,9 @@
       "varying_primitives": 34,
       "pass_count": 187,
       "survival_pct": 93.5,
-      "p10_t3_years": 21.84,
-      "p50_t3_years": 22.57,
-      "p90_t3_years": 25.55,
+      "p10_t3_years": 18.52,
+      "p50_t3_years": 20.25,
+      "p90_t3_years": 25.49,
       "fail_gate_counts": {
         "G7": 13
       }
@@ -391,9 +389,9 @@
       "varying_primitives": 34,
       "pass_count": 199,
       "survival_pct": 99.5,
-      "p10_t3_years": 15.98,
-      "p50_t3_years": 16.65,
-      "p90_t3_years": 17.33,
+      "p10_t3_years": 16.58,
+      "p50_t3_years": 17.03,
+      "p90_t3_years": 17.65,
       "fail_gate_counts": {
         "G4": 1
       }
@@ -403,9 +401,9 @@
       "varying_primitives": 34,
       "pass_count": 199,
       "survival_pct": 99.5,
-      "p10_t3_years": 19.74,
-      "p50_t3_years": 20.58,
-      "p90_t3_years": 21.42,
+      "p10_t3_years": 20.6,
+      "p50_t3_years": 21.1,
+      "p90_t3_years": 21.84,
       "fail_gate_counts": {
         "G4": 1
       }
@@ -415,9 +413,9 @@
       "varying_primitives": 34,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 15.28,
-      "p50_t3_years": 15.62,
-      "p90_t3_years": 15.95,
+      "p10_t3_years": 16.52,
+      "p50_t3_years": 16.64,
+      "p90_t3_years": 16.77,
       "fail_gate_counts": {}
     },
     "agent2-wildcard-v4-rope-equalized": {
@@ -425,13 +423,13 @@
       "varying_primitives": 34,
       "pass_count": 199,
       "survival_pct": 99.5,
-      "p10_t3_years": 15.75,
-      "p50_t3_years": 16.11,
-      "p90_t3_years": 16.46,
+      "p10_t3_years": 10.22,
+      "p50_t3_years": 10.26,
+      "p90_t3_years": 10.36,
       "fail_gate_counts": {
         "G4": 1
       }
     }
   },
-  "runtime_seconds": 1.83
+  "runtime_seconds": 1.84
 }

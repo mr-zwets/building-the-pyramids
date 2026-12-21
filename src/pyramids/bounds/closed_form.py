@@ -322,8 +322,8 @@ def compute_gravity_wall_equilibrium(
     # Uncapped Rankine gravity-wall sizing (Simulator v2.1: zero artificial width caps!).
     # Walls are proportioned to satisfy Rankine sliding/overturning equilibrium, so tall
     # dressed-stone ramps remain structurally stable while their masonry volume explodes as H^3 / grade.
-    # For cellular mudbrick/tafla walls (reed-mat reinforced, Arnold 1991), allowable internal
-    # mudbrick compressive stress (~0.70 MPa) governs physical crushing above ~35-40 m height.
+    # For cellular mudbrick/tafla walls (reed-mat reinforced, Arnold 1991 / Kemp 2000), allowable
+    # mudbrick compressive stress (~0.95 MPa) governs physical crushing above ~28-30 m height.
     if wall_type == "dressed_stone_retained":
         eff_gamma_w = gamma_w
         actual_b = max(2.5, req_b)

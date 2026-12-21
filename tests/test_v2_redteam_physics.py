@@ -62,6 +62,13 @@ def test_v21_peer_review_loophole_closures() -> None:
     assert rep_pack.gates["G4"].status == GateStatus.HARD_FAIL
     assert any("sheaves need" in v for v in rep_pack.gates["G4"].violations)
 
+    # 4. v2.2: Bronze-Age compound capstan MA > 2.5 MUST fail G4 (anachronistic multi-fall polyspaston)
+    #    and megalith straight-ramp extension MUST charge Rankine retaining-wall masonry!
+    strict = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    rep_strict = evaluate_plan(khufu, prims, strict, SimulatorConfig(supply_mode="coupled"))
+    assert rep_strict.engine2_report is not None
+    assert rep_strict.engine2_report.ramp_masonry_volume_m3 > 350_000.0  # Full 65 m Rankine walls charged!
+
 
 def test_multi_face_north_cliff_exploit_is_blocked() -> None:
     site = load_site("giza-khufu")

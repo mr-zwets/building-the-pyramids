@@ -11,7 +11,7 @@
 3 non-Egyptian megalithic stress-test sites:
   - baalbek-trilithon    (Baalbek Temple of Jupiter Podium, 800 t Trilithon, ~1st c. CE)
   - tiwanaku-puma-punku  (Puma Punku Terraced Platform, 131 t sandstone slabs, ~600 CE)
-  - cusco-sacsayhuaman   (Sacsayhuaman Cyclopean Zigzag Walls, 125-200 t monoliths, ~1450 CE)
+  - cusco-sacsayhuaman   (Sacsayhuaman Cyclopean Zigzag Walls, 120-128 t monoliths, ~1450 CE)
 """
 
 from __future__ import annotations

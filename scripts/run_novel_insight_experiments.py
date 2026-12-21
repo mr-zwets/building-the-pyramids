@@ -409,7 +409,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.1 (post-3-agent-peer-review)",
+        "simulator_version": "v2.2 (post-2-round-adversarial-peer-review)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
