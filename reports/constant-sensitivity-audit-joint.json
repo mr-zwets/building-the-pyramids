@@ -185,7 +185,7 @@
    "years_p90": 49.48,
    "fail_gate_counts": {
     "G2": 175,
-    "G4": 101,
+    "G4": 166,
     "G5": 400,
     "G6": 400,
     "G7": 400
@@ -193,13 +193,13 @@
   },
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "baseline": "HARD_FAIL",
-   "pass_fraction": 0.02,
+   "pass_fraction": 0.015,
    "years_p10": 26.84,
    "years_p50": 32.46,
    "years_p90": 39.79,
    "fail_gate_counts": {
     "G2": 175,
-    "G4": 156,
+    "G4": 216,
     "G5": 189,
     "G6": 354,
     "G7": 355
@@ -213,7 +213,7 @@
    "years_p90": 46.13,
    "fail_gate_counts": {
     "G3": 400,
-    "G4": 156,
+    "G4": 216,
     "G5": 98,
     "G6": 399,
     "G7": 399
@@ -221,12 +221,12 @@
   },
   "plans/baselines/04b-houdin-steelman-2shift.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.31,
+   "pass_fraction": 0.2225,
    "years_p10": 14.03,
    "years_p50": 16.78,
    "years_p90": 21.57,
    "fail_gate_counts": {
-    "G4": 156,
+    "G4": 216,
     "G5": 98,
     "G7": 113
    }
@@ -252,7 +252,7 @@
    "years_p90": 52.76,
    "fail_gate_counts": {
     "G2": 110,
-    "G4": 156,
+    "G4": 216,
     "G6": 399,
     "G7": 400
    }
@@ -265,6 +265,7 @@
    "years_p90": 25.51,
    "fail_gate_counts": {
     "G2": 174,
+    "G4": 1,
     "G5": 400,
     "G6": 20,
     "G7": 20
@@ -272,13 +273,13 @@
   },
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "baseline": "PASS",
-   "pass_fraction": 0.1525,
+   "pass_fraction": 0.1075,
    "years_p10": 16.42,
    "years_p50": 19.72,
    "years_p90": 24.34,
    "fail_gate_counts": {
     "G2": 182,
-    "G4": 156,
+    "G4": 216,
     "G5": 170,
     "G6": 9,
     "G7": 9
@@ -320,6 +321,7 @@
    "years_p90": 46.11,
    "fail_gate_counts": {
     "G2": 146,
+    "G4": 7,
     "G5": 400
    }
   },
@@ -356,7 +358,7 @@
    "years_p90": 32.48,
    "fail_gate_counts": {
     "G2": 400,
-    "G4": 213,
+    "G4": 242,
     "G6": 186,
     "G7": 400
    }
@@ -536,46 +538,46 @@
   ],
   "plans/baselines/04b-houdin-steelman-2shift.yaml": [
    [
-    "haulers_per_m_lane",
-    -0.0827
-   ],
-   [
-    "two_shift_daily_mult",
-    -0.0819
-   ],
-   [
     "rope_derate_wear",
-    -0.0775
-   ],
-   [
-    "shift_heat_factor_2shift",
-    -0.0621
+    -0.0974
    ],
    [
     "rope_derate_bend",
-    -0.0516
+    -0.0788
+   ],
+   [
+    "rope_derate_splice",
+    -0.0779
+   ],
+   [
+    "two_shift_daily_mult",
+    -0.0673
+   ],
+   [
+    "haulers_per_m_lane",
+    -0.0667
    ]
   ],
   "plans/baselines/06b-rosell-roig-steelman.yaml": [
    [
     "ier_check_height_frac",
-    0.121
+    0.1246
    ],
    [
     "haulers_per_m_lane",
-    -0.1164
+    -0.1169
    ],
    [
     "rope_derate_splice",
-    -0.0515
+    -0.0739
+   ],
+   [
+    "rope_derate_bend",
+    -0.0646
    ],
    [
     "rope_derate_wear",
-    -0.0469
-   ],
-   [
-    "internal_tunnel_dwell_s",
-    -0.0449
+    -0.0646
    ]
   ],
   "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": [

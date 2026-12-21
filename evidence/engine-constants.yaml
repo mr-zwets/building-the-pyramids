@@ -22,16 +22,16 @@ rope_diameter_cap_m:
     Max plant-fibre rope diameter without hardened tech (bulk + megalith G4). Placeholder +/-25% band; [verify in E3].
 
 rope_splice_efficiency:
-  low: 0.6
-  central: 0.8
-  high: 1.0
+  low: 0.45
+  central: 0.7
+  high: 0.95
   unit: "dimensionless"
-  source_id: "unsourced_engine_judgement_v3"
-  tier: "T4"
+  source_id: "dana_pearl_1922_ropes_tackle; ihsa_2012_spg14_table4"
+  tier: "T3"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Eye-splice / knot efficiency in rope derating (G4). Placeholder +/-25% band; [verify in E3].
+    Eye-splice / knot efficiency in rope derating (G4). Phase 1 merge (§5): two DIRECT sources (blind judges A+B): Dana & Pearl (1922) manila laboratory tests (Gutenberg #56585; eye splice 90%, short splice 80%, hitches down to 45%) and IHSA SPG14 Table 4 (splices 90-95%, knots 50%). low/high = min/max, central = median of midpoints. evidence/source-verification-log.md P1-02-01, P1-02-02.
 
 rope_bend_efficiency_redirected:
   low: 0.585

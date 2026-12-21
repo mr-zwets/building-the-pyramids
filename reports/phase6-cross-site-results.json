@@ -493,7 +493,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.15 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.35 < 1.50 (tension=3687 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.20 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.30 < 1.50 (tension=3687 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -509,7 +509,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.15 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.35 < 1.50 (tension=3687 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.20 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.30 < 1.50 (tension=3687 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
         "verdict": "HARD_FAIL",
@@ -551,7 +551,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.04 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.46 < 1.50 (tension=3033 kN, derate=0.40x across 20 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.10 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.40 < 1.50 (tension=3033 kN, derate=0.35x across 20 ropes)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
@@ -567,7 +567,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.33 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.17 < 1.50 (tension=7363 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.35 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.15 < 1.50 (tension=7363 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -583,7 +583,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.33 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.17 < 1.50 (tension=7363 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-1.35 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.15 < 1.50 (tension=7363 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
         "verdict": "PASS",
@@ -637,7 +637,7 @@
         "failing_gates": [
           "G4"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.45 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=1.05 < 1.50 (tension=1215 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.58 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=0.92 < 1.50 (tension=1215 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -652,7 +652,7 @@
         "failing_gates": [
           "G4"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.45 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=1.05 < 1.50 (tension=1215 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.58 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=0.92 < 1.50 (tension=1215 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
         "verdict": "PASS",
@@ -707,7 +707,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.36 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.14 < 1.50 (tension=1114 kN, derate=0.30x across 24 ropes)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.50 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.00 < 1.50 (tension=1114 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -723,7 +723,7 @@
           "G4",
           "G5"
         ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.40 at z=12 m): Phase 'ier_4channel_helical': requires 154 haulers per block, exceeding approach lane packing capacity (92)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.50 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.00 < 1.50 (tension=1114 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
         "verdict": "PASS",
