@@ -101,3 +101,39 @@ plateau:
   spoil_sinks_m3:
     menkaure_quarry_sink: 600000.0
   source_id: lehner_1985
+
+subterranean_works:
+  mapped_tunnel_length_m:
+    low: 95.0
+    central: 140.0
+    high: 230.0
+    unit: m
+    source_id: reisner_1931_maragioglio_rinaldi
+    tier: T1
+    lock_status: BOUNDED_ESTIMATE
+    notes: "Descending passage, unfinished upper passage, and granite-lined lower burial descent."
+  tunnel_cross_section_m2: 1.8
+  parallel_access_headings: 2
+  cavern_volume_m3:
+    low: 700.0
+    central: 1100.0
+    high: 1900.0
+    unit: m3
+    source_id: reisner_1931_lehner_1997
+    tier: T1
+    lock_status: BOUNDED_ESTIMATE
+    notes: "Deep rock-cut antechamber, 6-niche chamber, and lower granite burial vault."
+  perimeter_leveling_volume_m3:
+    low: 4000.0
+    central: 8000.0
+    high: 15000.0
+    unit: m3
+    source_id: reisner_1931
+    tier: T1
+    lock_status: BOUNDED_ESTIMATE
+    notes: "Menkaure sloped SW plateau terrace leveling & foundation masonry bedding."
+  max_cavern_span_m: 3.85
+  crown_pillar_depth_m: 12.0
+  seal_course: null
+  source_id: reisner_1931_lehner_1997
+  notes: "Deep rock-cut chamber sequence beneath Menkaure."

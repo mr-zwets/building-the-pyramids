@@ -148,6 +148,8 @@ def cmd_eval(
     shocks: int = 0,
     supply_mode: Literal["infinite_base", "coupled"] = "infinite_base",
     shadow_prices: bool = False,
+    include_subterranean_works: bool = False,
+    subterranean_volume_scale: float = 1.0,
 ) -> None:
     prims = load_primitives()
     plan = load_plan(plan_path)
@@ -160,6 +162,8 @@ def cmd_eval(
             supply_mode=supply_mode,
             run_micro_des=run_micro_des,
             stochastic_runs=shocks,
+            include_subterranean_works=include_subterranean_works,
+            subterranean_volume_scale=subterranean_volume_scale,
         ),
     )
     print(f"Plan: {rep.plan_id} ({rep.overall_physics_verdict}) | {rep.estimated_years_total:.2f} yr")
@@ -179,6 +183,17 @@ def cmd_eval(
             f"food={e2.daily_human_food_mkcal:.1f}M kcal/d | "
             f"mortar_fuel={e2.mortar_kiln_fuel_kt:.1f} kt | Cu_loss={e2.copper_abrasion_loss_tonnes:.1f} t | "
             f"forage={e2.annual_animal_forage_kt:.1f} kt/yr"
+        )
+    if rep.subterranean_audit:
+        sa = rep.subterranean_audit
+        print(
+            f"Subterranean (G8, scale={sa.volume_scale_applied:.1f}x): "
+            f"excavation={sa.total_subterranean_excavation_m3:,.0f} m3 "
+            f"(tunnels={sa.tunnel_volume_m3:.0f}, cavern={sa.cavern_volume_m3:.0f}, "
+            f"leveling={sa.perimeter_leveling_volume_m3:,.0f}) | "
+            f"sub_time={sa.total_subterranean_years:.2f} yr (vent={sa.ventilation_efficiency:.2f}, "
+            f"delay=+{sa.critical_path_delay_years:.2f} yr) | "
+            f"crown_FoS={sa.crown_pillar_fos:.2f} (@ {sa.crown_overburden_mpa:.2f} MPa)"
         )
     if shadow_prices:
         sp = compute_shadow_prices(site, prims, plan, supply_mode=supply_mode)
@@ -392,6 +407,17 @@ def main() -> None:
     p_eval.add_argument(
         "--shadow-prices", action="store_true", help="Compute finite-difference shadow prices"
     )
+    p_eval.add_argument(
+        "--subterranean",
+        action="store_true",
+        help="Enable optional Gate G8 subterranean tunneling, leveling & crown-pillar audit",
+    )
+    p_eval.add_argument(
+        "--subterranean-scale",
+        type=float,
+        default=1.0,
+        help="Multiplier on mapped subterranean volume/length to test unmapped extent sensitivity",
+    )
     p_sens = sub.add_parser("sensitivity", help="Run Engine 1 workforce/shift/calendar sensitivity sweeps")
     p_sens.add_argument("plan", type=Path, nargs="?", default=None)
 
@@ -421,6 +447,8 @@ def main() -> None:
             shocks=args.shocks,
             supply_mode="coupled" if args.coupled else "infinite_base",
             shadow_prices=args.shadow_prices,
+            include_subterranean_works=args.subterranean,
+            subterranean_volume_scale=args.subterranean_scale,
         )
     elif args.cmd == "sensitivity":
         cmd_sensitivity(args.plan)

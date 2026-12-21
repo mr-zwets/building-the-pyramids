@@ -100,3 +100,39 @@ plateau:
   spoil_sinks_m3:
     giza_khafre_sink: 1500000.0
   source_id: lehner_1985
+
+subterranean_works:
+  mapped_tunnel_length_m:
+    low: 110.0
+    central: 165.0
+    high: 280.0
+    unit: m
+    source_id: petrie_1883_maragioglio_rinaldi
+    tier: T1
+    lock_status: BOUNDED_ESTIMATE
+    notes: "Twin upper & lower descending rock-cut passages plus connecting blind chambers."
+  tunnel_cross_section_m2: 2.0
+  parallel_access_headings: 2
+  cavern_volume_m3:
+    low: 900.0
+    central: 1400.0
+    high: 2400.0
+    unit: m3
+    source_id: petrie_1883_lehner_1997
+    tier: T1
+    lock_status: BOUNDED_ESTIMATE
+    notes: "Rock-cut main burial chamber (14.15 x 4.97 x 6.83 m) + lower subsidiary chamber."
+  perimeter_leveling_volume_m3:
+    low: 25000.0
+    central: 45000.0
+    high: 75000.0
+    unit: m3
+    source_id: lehner_1985_1997
+    tier: T1
+    lock_status: BOUNDED_ESTIMATE
+    notes: "Khafre famously cut down a ~10 m bedrock scarp along the NW plateau corner to level the terrace."
+  max_cavern_span_m: 4.97
+  crown_pillar_depth_m: 10.5
+  seal_course: null
+  source_id: petrie_1883_lehner_1997
+  notes: "Open-trench & rock-cut twin passages plus massive NW plateau leveling cut."

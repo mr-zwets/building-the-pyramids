@@ -411,3 +411,56 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     assert rep_lean.engine2_report.peak_total_headcount_required < 4600
     assert rep_lean.engine2_report.total_biomass_fuel_kt < 50.0
     assert rep_lean.engine2_report.timber_m3_required < 10_000.0
+
+
+def test_v28_optional_subterranean_toggle_and_scale_sensitivity() -> None:
+    """Lock in v2.8: Subterranean G8 is OFF by default, PASSES mapped Khufu/Djoser when ON, and reacts to scale."""
+    khufu = load_site("giza-khufu")
+    djoser = load_site("saqqara-djoser")
+    prims = load_primitives()
+    a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+
+    # 1. Default OFF: no G8 gate, subterranean_audit is None
+    rep_off = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
+    assert "G8" not in rep_off.gates
+    assert rep_off.subterranean_audit is None
+
+    # 2. Toggle ON (1x mapped Khufu): G8 appears, passes crown-pillar stability & adds modest leveling prep
+    rep_on = evaluate_plan(
+        khufu,
+        prims,
+        a3,
+        SimulatorConfig(supply_mode="coupled", include_subterranean_works=True),
+    )
+    assert "G8" in rep_on.gates
+    assert rep_on.subterranean_audit is not None
+    assert rep_on.gates["G8"].status != GateStatus.HARD_FAIL
+    assert rep_on.subterranean_audit.crown_pillar_fos >= 1.5
+    assert rep_on.estimated_years_total > rep_off.estimated_years_total
+
+    # 3. Disputed/unmapped scale sensitivity: 10x subterranean Khufu single-heading tunnel breaks G8!
+    rep_10x = evaluate_plan(
+        khufu,
+        prims,
+        a3,
+        SimulatorConfig(
+            supply_mode="coupled",
+            include_subterranean_works=True,
+            subterranean_volume_scale=10.0,
+        ),
+    )
+    assert rep_10x.gates["G8"].status == GateStatus.HARD_FAIL
+
+    # 4. Djoser's real 5.7 km subterranean labyrinth takes multiple years even across 12 shafts!
+    from pyramids.analysis.cross_site import build_site_archetype_plans
+
+    dj_plan = dict(build_site_archetype_plans(djoser))["A_attested_ramp"]
+    rep_dj = evaluate_plan(
+        djoser,
+        prims,
+        dj_plan,
+        SimulatorConfig(supply_mode="coupled", include_subterranean_works=True),
+    )
+    assert rep_dj.subterranean_audit is not None
+    assert rep_dj.subterranean_audit.tunnel_volume_m3 > 12_000.0
+    assert rep_dj.subterranean_audit.total_subterranean_years > 4.0

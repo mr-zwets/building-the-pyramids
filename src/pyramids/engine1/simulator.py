@@ -20,6 +20,7 @@ from pyramids.core.schemas import (
     WorldviewPreset,
 )
 from pyramids.engine1.gates import evaluate_engine1_gates
+from pyramids.engine2.subterranean import evaluate_subterranean_works
 from pyramids.engine2.supply import evaluate_engine2_supply
 from pyramids.micro_des.spot_checker import run_micro_des_audit
 from pyramids.micro_des.stochastic import run_stochastic_shocks
@@ -290,6 +291,23 @@ def evaluate_plan(
             + m.transition_years
         )
 
+    sub_audit = None
+    if cfg.include_subterranean_works:
+        sub_res = evaluate_subterranean_works(
+            site,
+            primitives,
+            plan,
+            above_ground_bulk_years=effective_bulk_years,
+            above_ground_total_years=effective_total_years,
+            corner=cfg.primitive_corner,
+            bedrock_corner=cfg.bedrock_corner,
+            volume_scale=cfg.subterranean_volume_scale,
+        )
+        if sub_res is not None:
+            sub_audit, gate_g8 = sub_res
+            gates_out["G8"] = gate_g8
+            effective_total_years += sub_audit.critical_path_delay_years
+
     # Re-rank bottleneck summary across ALL gates G1-G7 (never hides MARGINAL G7!)
     ranked_all = sorted(
         gates_out.values(),
@@ -349,4 +367,5 @@ def evaluate_plan(
         micro_des_audit=micro_audit,
         stochastic_summary=stoch_summary,
         engine2_report=engine2_rep,
+        subterranean_audit=sub_audit,
     )

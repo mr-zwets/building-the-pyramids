@@ -167,6 +167,23 @@ class PlateauBoundary(BaseModel):
     source_id: str
 
 
+class SubterraneanSpec(BaseModel):
+    """Bounded T1 subterranean rock-cut & bedrock-leveling specification (explicitly brackets unmapped scope)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    mapped_tunnel_length_m: BoundedValue
+    tunnel_cross_section_m2: float = Field(gt=0.3)
+    parallel_access_headings: int = Field(default=1, ge=1)
+    cavern_volume_m3: BoundedValue
+    perimeter_leveling_volume_m3: BoundedValue
+    max_cavern_span_m: float = Field(gt=0.5)
+    crown_pillar_depth_m: float = Field(gt=1.0)
+    seal_course: int | None = None
+    source_id: str = ""
+    notes: str = ""
+
+
 class SiteDossier(BaseModel):
     """Immutable physical target specification for a monumental site."""
 
@@ -199,6 +216,7 @@ class SiteDossier(BaseModel):
     regional_timber_ceiling_arid_m3: float = 35000.0
     regional_fuel_ceiling_arid_kt: float = 140.0
     regional_forage_ceiling_kt: float = 15.0
+    subterranean_works: SubterraneanSpec | None = None
 
     def net_masonry_volume_m3(
         self,
@@ -483,6 +501,32 @@ class SimulatorConfig(BaseModel):
     micro_des_courses: list[int] | None = None
     stochastic_runs: int = Field(default=0, ge=0)
     seed: int = 42
+    include_subterranean_works: bool = False
+    subterranean_volume_scale: float = Field(default=1.0, gt=0.1, le=20.0)
+
+
+class SubterraneanAudit(BaseModel):
+    """Optional Gate G8 audit of subterranean rock-cutting, ventilation, leveling & crown-pillar stability."""
+
+    model_config = ConfigDict(frozen=True)
+
+    tunnel_volume_m3: float
+    cavern_volume_m3: float
+    perimeter_leveling_volume_m3: float
+    total_subterranean_excavation_m3: float
+    volume_scale_applied: float
+    ventilation_efficiency: float
+    tunnel_excavation_years: float
+    cavern_excavation_years: float
+    leveling_prep_years: float
+    total_subterranean_years: float
+    critical_path_delay_years: float
+    crown_overburden_mpa: float
+    crown_pillar_fos: float
+    subterranean_copper_tonnes: float
+    subterranean_lamp_fuel_kt: float
+    peak_underground_workers: int
+    governing_underground_constraint: str
 
 
 class CourseDesDetail(BaseModel):
@@ -611,5 +655,6 @@ class FeasibilityReport(BaseModel):
     micro_des_audit: MicroDesAudit | None = None
     stochastic_summary: StochasticSummary | None = None
     engine2_report: Engine2Report | None = None
+    subterranean_audit: SubterraneanAudit | None = None
     shadow_prices_years_per_plus10pct: dict[str, float] = Field(default_factory=dict)
     primitive_survival_fraction: float | None = None

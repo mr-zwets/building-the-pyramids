@@ -216,3 +216,39 @@ plateau:
     eastern_escarpment_talus: 350000.0
     timber_reclaimed: 50000.0
   source_id: "lehner_1985_gpmp"
+
+subterranean_works:
+  mapped_tunnel_length_m:
+    low: 85.0
+    central: 140.0
+    high: 240.0
+    unit: "m"
+    source_id: "petrie_1883_dormion_2004"
+    tier: "T1"
+    lock_status: "BOUNDED_ESTIMATE"
+    notes: "Rock-cut Descending Passage (~67 m in bedrock) + 16 m S dead-end + ~58 m Well Shaft; high bound brackets unmapped fissures/extensions."
+  tunnel_cross_section_m2: 1.26
+  parallel_access_headings: 1
+  cavern_volume_m3:
+    low: 380.0
+    central: 460.0
+    high: 1100.0
+    unit: "m3"
+    source_id: "petrie_1883_lehner_1997"
+    tier: "T1"
+    lock_status: "BOUNDED_ESTIMATE"
+    notes: "Unfinished Subterranean Chamber (~14.0 x 8.3 x 3.5 m) + pit shaft; high bound allows for disputed/unmapped lower karst cavities."
+  perimeter_leveling_volume_m3:
+    low: 12000.0
+    central: 25000.0
+    high: 45000.0
+    unit: "m3"
+    source_id: "dash_2015_lehner_1997"
+    tier: "T1"
+    lock_status: "BOUNDED_ESTIMATE"
+    notes: "Trimming uneven Mokattam perimeter terrace to 2.1 cm flatness around the 8-12 m central bedrock knoll."
+  max_cavern_span_m: 8.3
+  crown_pillar_depth_m: 30.0
+  seal_course: 20
+  source_id: "petrie_1883_lehner_1997"
+  notes: "Confined 1.05x1.20 m single-heading descending tunnel + 30 m deep unfinished Subterranean Chamber."
