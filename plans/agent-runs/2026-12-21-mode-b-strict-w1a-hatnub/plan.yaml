@@ -1,17 +1,18 @@
-plan_id: agent3-strict-w1a-v6
+plan_id: agent3-strict-w1a-v7
 site_id: giza-khufu
 mode: mode_b_worldview
 worldview_id: W1a
-description: '100% 0-slack 13-axis Strict W1a for Simulator v2.4 (1 shift x 8.5 h x
+description: '100% 0-slack 13-axis Strict W1a for Simulator v2.5 (1 shift x 8.5 h x
   300 d/yr, 2 quarry benches, rotating corvee+pros, zero rotating sheaves, zero novel
   assumptions): barefoot-safe 12.0% dressed-stone-retained south straight ramp (Courses
   1-50, z=43.0 m, 358 m run, 7 up / 2 down x 4.6 m lanes handling 6.34 t basal blocks),
   a continuous 4-face single-helix tapering 12.0% spiral ramp (Phase 2a Courses 51-140
-  at 4 up / 1 down x 3.0 m = 15 m dressed-stone-retained; Phase 2b Courses 141-190 at
-  1 up / 1 down x 3.0 m = 6 m mudbrick-cellular, 0% recycling), 4-face apex lever
-  tiers (Courses 191-210), and a Khufu-attested 20.0% stepped Hatnub ramp (19.0 m
-  wide, 323 m run, burst-heave-and-chock, 28 x 85 mm ropes, rope_redirection: none)
-  clearing all 43 granite beams and 24 Campbell chevrons up to z=65.0 m.'
+  at 4 up / 1 down x 3.0 m = 15 m dressed-stone-retained with matching 15.0 m multi-lane
+  corner terraces; Phase 2b Courses 141-190 at 1 up / 1 down x 3.0 m = 6 m mudbrick-cellular,
+  4.5 m pads, 0% recycling), 4-face apex lever tiers (Courses 191-210), and a Khufu-attested
+  20.0% stepped Hatnub ramp (19.0 m wide, 323 m run, burst-heave-and-chock, 28 x 85 mm
+  ropes, rope_redirection: none) clearing all 43 granite beams and 24 Campbell chevrons
+  up to z=65.0 m.'
 disputed_assumptions:
   epoch_bce: 2560
   climate_regime: late_ahp_arid
@@ -71,7 +72,7 @@ lifting_phases:
   lanes_up: 4
   lanes_down: 1
   lane_width_m: 3.0
-  corner_turn_pad_m: 4.5
+  corner_turn_pad_m: 15.0
   retaining_wall_type: dressed_stone_retained
   lubricant: wetted_tafla_sleepers
   haul_unit: human_gang

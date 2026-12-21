@@ -8,9 +8,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | 16.7 yr | 20.3 / 22.4 yr | 98% | 100% | 0.61M m³ | 10.2 TJ | 19,967 | 5 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.6 / 26.1 yr | 94% | 67% | 0.77M m³ | 10.5 TJ | 9,818 | 0 | — | `ATTESTED` |
-| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | 20.6 yr | 24.3 / 27.0 yr | 89% | 100% | 0.63M m³ | 9.5 TJ | 14,491 | 7 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PASS** (N/A) | 16.8 yr | 20.4 / 22.6 yr | 98% | 100% | 0.61M m³ | 10.2 TJ | 20,568 | 5 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PASS** (PASS) | 21.1 yr | 23.6 / 26.1 yr | 94% | 67% | 0.77M m³ | 10.5 TJ | 10,200 | 0 | — | `ATTESTED` |
+| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PASS** (PASS) | 20.6 yr | 24.3 / 27.0 yr | 89% | 100% | 0.63M m³ | 9.5 TJ | 15,029 | 7 | — | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -20,8 +20,8 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (98%), calendar_and_shift→`300 d/yr x 8.5 h` (98%), quarry_benches→`1 bench (Dubray)` (97%), climate_and_nile→`arid + seasonal Nile` (98%), draft_animals→`zero oxen/elephants` (98%)
 - **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (slow), shifts_per_day→`1 shift` (slow), labor_regime→`coerced_slaves` (G7)
 
-### `2026-12-21-mode-b-strict-w1a-hatnub` (`agent3-strict-w1a-v6`)
-- **Description:** 100% 0-slack 13-axis Strict W1a for Simulator v2.4 (1 shift x 8.5 h x 300 d/yr, 2 quarry benches, rotating corvee+pros, zero rotating sheaves, zero novel assumptions): barefoot-safe 12.0% dressed-stone-retained south straight ramp (Courses 1-50, z=43.0 m, 358 m run, 7 up / 2 down x 4.6 m lanes handling 6.34 t basal blocks), a continuous 4-face single-helix tapering 12.0% spiral ramp (Phase 2a Courses 51-140 at 4 up / 1 down x 3.0 m = 15 m dressed-stone-retained; Phase 2b Courses 141-190 at 1 up / 1 down x 3.0 m = 6 m mudbrick-cellular, 0% recycling), 4-face apex lever tiers (Courses 191-210), and a Khufu-attested 20.0% stepped Hatnub ramp (19.0 m wide, 323 m run, burst-heave-and-chock, 28 x 85 mm ropes, rope_redirection: none) clearing all 43 granite beams and 24 Campbell chevrons up to z=65.0 m.
+### `2026-12-21-mode-b-strict-w1a-hatnub` (`agent3-strict-w1a-v7`)
+- **Description:** 100% 0-slack 13-axis Strict W1a for Simulator v2.5 (1 shift x 8.5 h x 300 d/yr, 2 quarry benches, rotating corvee+pros, zero rotating sheaves, zero novel assumptions): barefoot-safe 12.0% dressed-stone-retained south straight ramp (Courses 1-50, z=43.0 m, 358 m run, 7 up / 2 down x 4.6 m lanes handling 6.34 t basal blocks), a continuous 4-face single-helix tapering 12.0% spiral ramp (Phase 2a Courses 51-140 at 4 up / 1 down x 3.0 m = 15 m dressed-stone-retained with matching 15.0 m multi-lane corner terraces; Phase 2b Courses 141-190 at 1 up / 1 down x 3.0 m = 6 m mudbrick-cellular, 4.5 m pads, 0% recycling), 4-face apex lever tiers (Courses 191-210), and a Khufu-attested 20.0% stepped Hatnub ramp (19.0 m wide, 323 m run, burst-heave-and-chock, 28 x 85 mm ropes, rope_redirection: none) clearing all 43 granite beams and 24 Campbell chevrons up to z=65.0 m.
 - **Assumption Deviations from strict W1a (0):** None (100% strict W1a)
 - **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (94%), calendar_and_shift→`300 d/yr x 8.5 h` (94%), shifts_per_day→`1 shift` (94%), climate_and_nile→`arid + seasonal Nile` (94%), draft_animals→`zero oxen/elephants` (94%)
 - **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (G7), quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (G7)

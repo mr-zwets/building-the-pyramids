@@ -1,10 +1,10 @@
-# Key Engineering Insights & Methodological Caveats (Simulator v2.4)
+# Key Engineering Insights & Methodological Caveats (Simulator v2.5)
 
-This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.4**
+This document summarizes the sharpest, reproducible quantitative findings from **Simulator v2.5**
 (Engine 1 `G1–G6` + 2D `SimPy`/`shapely` Micro-DES + Engine 2 coupled upstream supply `G7` +
-10-monument cross-site validation + 5 counterfactual & Monte Carlo experiments), followed by
+11-monument cross-site validation + 5 counterfactual & Monte Carlo experiments), followed by
 explicit methodological caveats and our **three-round adversarial peer-review & whistleblower
-convergence log (`v2 → v2.1 → v2.2 → v2.3 → v2.4`)**.
+convergence log (`v2 → v2.1 → v2.2 → v2.3 → v2.4 → v2.5`)**.
 
 All numbers below are deterministically reproducible in `< 5 s` via:
 ```bash
@@ -33,25 +33,33 @@ Primary outputs: [reports/phase4-baseline-matrix.md](../reports/phase4-baseline-
   core-anchored Grand Gallery counterweight (`04b`, `06b`, `agent2-wildcard-v6`), or (3) a recessed
   straight counterweight core spine (`agent1-blind-balanced-funicular-v6`).
 - **Cross-site megalith sweep (Exp 4, decoupled from bulk podium blocks, `56` cells each across
-  `grade ∈ [-1%, 0%, 0.5%, 1%, 2%, 3%, 5%, 8.5%] × width ∈ [12..50 m]`, `48 × 90 mm` plant ropes):**
-  - **Puma Punku (`131 t` Kimsachata red sandstone slabs, Tiwanaku):** **`44 / 56` PASS** on
-    wetted-tafla/earthen skidways once `width >= 16 m` (matching Protzen & Nair 2013's human-haul
-    demonstration); **`0 / 56` PASS** on acacia wood rollers (perpendicular-to-grain Hertzian
-    crushing `> 11.5 MPa`).
+  `grade ∈ [-1%, 0%, 0.5%, 1%, 2%, 3%, 5%, 8.5%] × width ∈ [12..50 m]`, `48 × 90 mm` plant ropes) —
+  mapping the exact `120 t → 200 t → 400 t → 800 t` phase transition:**
   - **Sacsayhuamán (`120–128 t` Yucay limestone bastion monoliths, Cusco):** **`47 / 56` PASS** on
-    earthen/tafla skidways once `width >= 12 m` (matching Protzen 1993 and Spanish chroniclers);
-    **`0 / 56` PASS** on wood rollers.
-  - **Baalbek Temple of Jupiter (`800 t` Trilithon, SW *Hajar al-Hibla* quarry sitting level /
-    slightly uphill per Adam 1977 & Ruprechtsberger 1999):** **`0 / 56` PASS** with direct human
-    pulling within standard `45 m` rope leads and physical rope-fan splay — even on a **level `0%`
-    or `-1%` downhill `50 m` wide causeway**, `800 t` on wetted tafla (`mu_k = 0.18`) exceeds human
-    corridor packing (`G5` margin `-0.73`), and `0 / 56` pass on wood rollers due to Hertzian
-    crushing across 23 scaled acacia rollers. By contrast, **Adam (1977)'s horizontal Roman compound
-    wooden capstan + iron-axled/strapped wooden *polyspaston* tackle (`D_iron_capstan`, `MA = 6×`,
-    `0%` grade)** passes cleanly in **`1.08 yr`** (`G5` margin `+0.088`, `4,871 m³` timber, `9.4 t`
-    hemp rope wear).
-  - *Boundary caveat:* Direct human hauling of `800 t` on level ground would only close if lead
-    ropes extended `> 75 m` (`60+` ranks) or lubricated hardwood skids cut `mu_k <= 0.11`.
+    earthen/tafla skidways once `width >= 12 m` (up to `8.5%` uphill, matching Protzen 1993 and
+    Spanish chroniclers); **`0 / 56` PASS** on wood rollers (Hertzian crushing `> 11.5 MPa`).
+  - **Puma Punku (`131 t` Kimsachata red sandstone slabs, Tiwanaku):** **`44 / 56` PASS** on
+    wetted-tafla/earthen skidways once `width >= 16 m` (up to `8.5%` uphill, matching Protzen &
+    Nair 2013); **`0 / 56` PASS** on acacia wood rollers.
+  - **Giza Khafre & Menkaure Mortuary Temples — `200 t` limestone wall monoliths (Arnold 1991
+    Table 3.1; Reisner 1931):** **`8 / 56` PASS — ONLY on wide (`>= 24 m`) level or downhill
+    (`<= 0.0%`) quarry aprons!** Even a `+0.5%` uphill ramp pushes `200 t` past `45 m`-lead direct
+    human dragging (`0 / 56` on wood rollers).
+  - **Giza Khafre Mortuary Temple — `400 t` peak limestone monolith (`13.4 × 5.0 × 3.2 m`, Hölscher
+    1912; Lehner 1997):** **`0 / 56` PASS** on standard `45 m`-lead direct human pulling (`G5`
+    margin `-0.45` even at `0%` grade) — quantitatively explaining why 4th-Dynasty builders quarried
+    these blocks *in situ* right beside the temple/Sphinx ditch (`100–250 m`, level) and relied on
+    short-stroke **lever-and-cribbing / rocking-inching** or greased hardwood skids (`mu <= 0.10`)
+    rather than long-distance ramp hauling.
+  - **Baalbek Temple of Jupiter (`800 t` Trilithon, `900 m` SW *Hajar al-Hibla* quarry sitting
+    level/uphill per Adam 1977 & Ruprechtsberger 1999):** **`0 / 56` PASS** (`G5` margin `-0.73`),
+    and `0 / 56` on wood rollers. By contrast, **Adam (1977)'s horizontal Roman compound wooden
+    capstan + iron-axled/strapped wooden *polyspaston* tackle (`D_iron_capstan`, `MA = 6×`, `0%`
+    grade)** passes cleanly in **`1.08 yr`** (`G5` margin `+0.088`, `4,871 m³` timber, `9.4 t` hemp
+    rope wear).
+  - *Boundary caveat:* Direct human hauling above `~200–250 t` on level ground would only close if
+    lead ropes extended `> 75 m` (`60+` ranks), greased hardwood skids cut `mu_k <= 0.10`, or crews
+    switched to short-stroke lever-inching over short distances (`< 250 m`).
 
 ### Finding 2 — The Quarry-Bench Phase Transition & 2D Micro-DES Corner Queueing
 - **Resolving the 2025–2026 quarry-bound vs. lift-bound debate (Dubray & Choi 2026 vs. Rosell Roig
@@ -175,11 +183,11 @@ pinches** hidden in earlier approximations:
   was forced back onto a `43–54 m` dressed-stone South lower ramp**, converging all 3 radically
   different AI architectures into a remarkably tight physical frontier:
 
-| Agent / Architecture (Simulator v2.4) | Round 1 / v2.1 | Round 4 / v2.2 | **Round 6 / v2.4 (Frozen)** | On-Time (`27 yr`) | Exp 5 T3 Surv. | Coerced Slaves |
+| Agent / Architecture (Simulator v2.5) | Round 1 / v2.1 | Round 4 / v2.2 | **Round 6–7 / v2.5 (Frozen)** | On-Time (`27 yr`) | Exp 5 T3 Surv. | Coerced Slaves |
 |---|---:|---:|---:|---:|---:|---|
-| **Agent #1 (`Mode A` Blind Hybrid, `5` slack)** | `14.2 yr` (`0.42M m³`) | `16.7 yr` (`0.43M m³`) | **`16.7 yr` (`0.61M m³`, `20.0k` men)** | **98%** (`P90 22.4 y`) | **100%** (`200/200`) | **FAIL (`G7`)** |
-| **Agent #3 (`Mode B` 0-Slack Strict `W1a`)** | `23.9 yr` *(3 slack)* | `21.1 yr` (`0.78M m³`) | **`21.1 yr` (`0.77M m³`, `9.8k` men)** | **94%** (`P90 26.1 y`) | **94%** (`188/200`) | **FAIL (`G7`)** |
-| **Agent #2 (`Mode B` `W6` Wildcard)** | `13.1 yr` (`0.02M m³`) | `10.3 yr` (`0.02M m³`) | **`20.6 yr` (`0.63M m³`, `14.5k` men)** | **89%** (`P90 27.0 y`) | **100%** (`200/200`) | **FAIL (`G6,G7`)** |
+| **Agent #1 (`Mode A` Blind Hybrid, `5` slack)** | `14.2 yr` (`0.42M m³`) | `16.7 yr` (`0.43M m³`) | **`16.8 yr` (`0.61M m³`, `20.6k` men)** | **98%** (`P90 22.6 y`) | **100%** (`200/200`) | **FAIL (`G7`)** |
+| **Agent #3 (`Mode B` 0-Slack Strict `W1a`)** | `23.9 yr` *(3 slack)* | `21.1 yr` (`0.78M m³`) | **`21.1 yr` (`0.77M m³`, `10.2k` men)** | **94%** (`P90 26.1 y`) | **94%** (`188/200`) | **FAIL (`G7`)** |
+| **Agent #2 (`Mode B` `W6` Wildcard)** | `13.1 yr` (`0.02M m³`) | `10.3 yr` (`0.02M m³`) | **`20.6 yr` (`0.63M m³`, `15.0k` men)** | **89%** (`P90 27.0 y`) | **100%** (`200/200`) | **FAIL (`G6,G7`)** |
 
 ### Finding 7 — Datum-Split Energy Floor & Neutral Fringe Evaluations
 - **Datum-split gravity floor:** Lifting Khufu's `2.13M m³` (`4.97 Mt`) net masonry costs **`1.95 TJ`**
@@ -207,7 +215,7 @@ pinches** hidden in earlier approximations:
 
 ---
 
-## 2. Eight Explicit Methodological & Archaeological Caveats
+## 2. Seven Explicit Methodological & Archaeological Caveats
 
 1. **Macro analytical + 2D Micro-DES, not 3D FEA or dynamic shock physics:** `G1–G7` use closed-form
    equilibrium, Rankine earth pressures, Hertzian line contact, and 2D `SimPy`/`shapely` queueing.
@@ -244,32 +252,27 @@ pinches** hidden in earlier approximations:
    total workers with a higher support-to-builder ratio than our `0.24` baseline (`supply.py` yields
    `~9,800` direct site workers on 1-shift `agent3-v6`, representing a lower-bound workforce). Note
    also that a 4th-Dynasty *phyle* was `~200` men subdivided into four `~40–50`-man *za* crews.
-4. **Remaining transparent v2.4 whistleblower notes:** Per our mandatory disclosure protocol, the
-   three Round 6 `trace.md` files document minor residual modeling abstractions kept out of v2.4:
-   `NOVEL_EDGE` `counterweight_funicular` monolith lifts skip `G5` trolley-length checks (unlike
-   `EdgeType.COUNTERWEIGHT`), multi-lane `SPIRAL_RAMP` `G2` checks single-sledge corner pads while
-   Micro-DES allows `lanes_up` concurrent turn servers, `peak_workforce` caps set `max_deck_crews`
-   while camp fuel bills `peak_headcount_required`, and steep `51.84°` tafla wetting uses uniform
-   film evaporation rather than runoff hydraulics.
+4. **Remaining transparent v2.5 modeling boundaries:** Steep `51.84°` tafla wetting uses uniform
+   film evaporation rather than runoff hydraulics, wooden sheave-axle frictional charring cadence
+   depends on grease/tallow re-application outside static mechanics, and short-stroke lever-inching
+   of `400 t` Giza temple monoliths over `< 250 m` is inferred from the `G5` direct-dragging boundary
+   rather than modeled as a dedicated multi-lever step-inching edge type.
 5. **Aged papyrus rope lower bound:** Our T3 lower bound (`18 MPa`) comes from a 4,500-year-old
    desiccated Tura cave papyrus specimen, whereas fresh 4th-Dynasty haulage cordage also used
    stronger halfa grass, palm fiber, and flax (`30–65 MPa`).
-6. **Unmodeled Giza `200–400 t` temple monoliths:** Menkaure's mortuary temple (`~200–220 t`) and
-   Khafre's temples (`~100–400 t`) contain limestone blocks moved by 4th-Dynasty Egyptians without
-   iron capstans — a priority future validation target for the `120 t` vs. `800 t` haulage gap.
-7. **Non-Egyptian site modeling scope:** Phase 6 tests cross-site generalization without engine
+6. **Non-Egyptian site modeling scope:** Phase 6 tests cross-site generalization without engine
    tuning, but non-Egyptian sites reuse Giza-calibrated primitives: Puma Punku is modeled with its
    `~65%` compacted-earth mound, `~0.6–10 t` andesite H-blocks/gateways, `131 t` sandstone slabs,
    and `90 km` Lake Titicaca quarry (Protzen & Nair 2013; Vranich 2006), while Altiplano non-timber
    sledging and Sacsayhuamán's three stepped zigzag terrace walls remain macro abstractions.
-8. **Deterministic T3 sensitivities still carry wide empirical error bars:** Experimental stone-working
+7. **Deterministic T3 sensitivities still carry wide empirical error bars:** Experimental stone-working
    rates (`Stocks 2003`: `3–18 cm³/hr` sawing, `5–25 cm³/hr` pounding) and quarry output (`0.20–0.55
    m³/worker-day`) span `2.5–6×` ranges, which is why all headline claims should be read alongside
    our `P10 / P50 / P90` Monte Carlo intervals rather than single-point durations.
 
 ---
 
-## 3. Three-Round Peer-Review & Whistleblower Changelog (`v2 → v2.1 → v2.2 → v2.3 → v2.4`)
+## 3. Three-Round Peer-Review & Whistleblower Changelog (`v2 → v2.1 → v2.2 → v2.3 → v2.4 → v2.5`)
 
 Before freezing Simulator v2.4, a 3-agent adversarial peer-review panel (**Egyptology & Archaeology**,
 **Physics & Methodology**, and **Skeptical HN / Technical**) plus a mandatory **Pharaoh Agent
@@ -304,3 +307,11 @@ Whistleblower Disclosure Protocol** (`AGENTS.md`) ran **four full audit-and-patc
   enforced continuous 4-face `SPIRAL_RAMP` topology, single-helix vertical wrap pitch (`G2/G6/DES`),
   `G5` rope-file splay cap & steep wet-tafla foot traction, `+0.20 yr` same-face lane-tapering
   downtime, and fixed `12-w4-cast-geopolymer-core`'s `G5` slurry-basket check.
+- **Final Micro-Polish & Site #11 (`v2.4 → v2.5`):** Closed the last 3 Round 6 whistleblower notes —
+  added `NOVEL_EDGE` `counterweight_funicular` megalith `G5` trolley-length/stroke symmetry +
+  intermittent ballast-reset crew billing, tied multi-lane `SPIRAL_RAMP` Micro-DES `corner_cap` to
+  actual `corner_turn_pad_m` slot width (forcing `agent3-strict-w1a-v7` to declare a matching `15.0 m`
+  4-lane corner terrace), included active deck-setting crews in billed headcount & decoupled
+  `granite_specialists` from `peak_workforce` cap inflation, extended `>12%` wet-tafla foot traction
+  to `SPIRAL_RAMP`, and added **Site #11 (`giza-khafre-temple`, `200–400 t` limestone monoliths)** to
+  map the exact `120 t → 200 t → 400 t → 800 t` phase transition.

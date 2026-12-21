@@ -1428,10 +1428,10 @@ def evaluate_engine1_gates(
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
-            # Wet-tafla barefoot traction degrades on unstepped straight ramps > 12% grade (Hatnub uses stairs!)
+            # Wet-tafla barefoot traction degrades on unstepped straight & spiral ramps > 12% grade (Hatnub uses stairs!)
             foot_mult = (
                 max(0.45, 1.0 - 3.5 * (grade - 0.12))
-                if phase.edge_type == EdgeType.STRAIGHT_RAMP
+                if phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.SPIRAL_RAMP)
                 and phase.lubricant == "wetted_tafla_sleepers"
                 and grade > 0.12
                 else 1.0
@@ -1453,9 +1453,10 @@ def evaluate_engine1_gates(
         g5_violations.append("Megalith heavy-lift lacks physical runaway-arrest hardware")
 
     gg_extra_strokes_per_meg: dict[str, int] = {}
+    meg_ballast_reset_workers = 0
     for meg, steady_pull_n, m_grade in meg_hfs:
         if mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT:
-            # Grand Gallery counterweight ballast mass & 46.7 m stroke clearance check (v2.4 P1!)
+            # Grand Gallery counterweight ballast mass & 46.7 m stroke clearance check (v2.4/v2.5!)
             if site.has_grand_gallery and not has_hardened_tech:
                 gg_th = math.radians(26.2)
                 eta_sh = (
@@ -1483,9 +1484,48 @@ def evaluate_engine1_gates(
                 dz_m = max(0.0, meg.elevation_z_m - mp.handover_elevation_m)
                 lift_len = dz_m / max(math.sin(math.atan(max(m_grade, 0.05))), 0.10)
                 gg_extra_strokes_per_meg[meg.id] = max(1, math.ceil(lift_len / stroke_m))
+                meg_ballast_reset_workers = max(meg_ballast_reset_workers, max(20, int(m_cw_kg / 1500.0)))
             continue
         if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and meg_na_params is not None:
             if meg_na_params.drive_mode == "counterweight_funicular":
+                # v2.5 symmetry: check counterweight ballast trolley length & multi-stroke re-rigging!
+                if not has_hardened_tech:
+                    cw_th = max(math.atan(max(m_grade, 0.10)), math.radians(26.2))
+                    eta_sh = (
+                        primitives.rope_sheave_efficiency.pick(corner)
+                        if mp.rope_redirection == "rotating_sheave"
+                        else 0.65
+                    )
+                    m_cw_kg = (steady_pull_n * 1.15 / max(eta_sh, 0.35)) / (
+                        g * max(math.sin(cw_th) - 0.14 * math.cos(cw_th), 0.05)
+                    )
+                    # Wide core-spine ballast track (up to 4.0 m x 2.0 m = 8.0 m^2 cross-section)
+                    trolley_cs = (
+                        3.8
+                        if (site.has_grand_gallery and mp.corridor_width_m <= 4.0)
+                        else min(8.0, max(3.5, mp.corridor_width_m * 0.45 * 2.0))
+                    )
+                    trolley_len_m = m_cw_kg / (2400.0 * trolley_cs)
+                    cw_track_len = max(
+                        site.grand_gallery_length_m if site.has_grand_gallery else 35.0,
+                        min(80.0, (meg.elevation_z_m / max(math.sin(cw_th), 0.15)) * 0.65),
+                    )
+                    max_trolley_m = 0.65 * cw_track_len
+                    cw_margin = (max_trolley_m - trolley_len_m) / max(max_trolley_m, 1.0)
+                    if cw_margin < g5_min_margin:
+                        g5_min_margin = cw_margin
+                        g5_worst_z = meg.elevation_z_m
+                        g5_worst_course = meg.enclosing_course_min
+                    if trolley_len_m > max_trolley_m:
+                        g5_violations.append(
+                            f"Megalith '{meg.id}' novel counterweight ({m_cw_kg / 1e3:.0f} t -> "
+                            f"{trolley_len_m:.1f} m trolley) exceeds 65% of ballast track ({max_trolley_m:.1f} m)"
+                        )
+                    stroke_m = max(8.0, cw_track_len - trolley_len_m - 4.0)
+                    dz_m = max(0.0, meg.elevation_z_m - mp.handover_elevation_m)
+                    lift_len = dz_m / max(math.sin(math.atan(max(m_grade, 0.05))), 0.10)
+                    gg_extra_strokes_per_meg[meg.id] = max(1, math.ceil(lift_len / stroke_m))
+                    meg_ballast_reset_workers = max(meg_ballast_reset_workers, max(20, int(m_cw_kg / 1500.0)))
                 continue
             # Real capstan/polyspaston traction check (Bronze-Age cap MA <= 2.5x without hardened tech!)
             raw_ma = (
@@ -1772,10 +1812,14 @@ def evaluate_engine1_gates(
         c_days = n_blocks / eff_blocks_day
         total_bulk_days += c_days
 
-        # True total stacking headcount across ALL shifts (incl. 1.7x return-walk/rigging duty factor!)
+        # True total stacking headcount across ALL shifts (incl. 1.7x return-walk/rigging + active deck setters!)
+        active_deck_setters = (
+            min(max_deck_crews, max(1, math.ceil(eff_blocks_day * 1500.0 / max(net_daily_s, 1.0)))) * 6
+        )
         per_shift_workers = max(
             20,
-            int(((eff_blocks_day * work_per_block_j) / max(p_hum_w * net_daily_s, 1.0)) * 1.70),
+            int(((eff_blocks_day * work_per_block_j) / max(p_hum_w * net_daily_s, 1.0)) * 1.70)
+            + active_deck_setters,
         )
         total_course_workers = min(avail_stack_workers_total, per_shift_workers * shifts_day)
         peak_stack_workers = max(peak_stack_workers, total_course_workers)
@@ -1923,7 +1967,9 @@ def evaluate_engine1_gates(
         transition_years=transition_years,
         total_years=total_years,
         peak_deck_workers=peak_deck_workers,
-        peak_total_stacking_workers=peak_stack_workers + int(0.60 * peak_ballast_reset_workers),
-        peak_ballast_reset_workers=peak_ballast_reset_workers,
+        peak_total_stacking_workers=peak_stack_workers
+        + int(0.60 * peak_ballast_reset_workers)
+        + meg_ballast_reset_workers,
+        peak_ballast_reset_workers=peak_ballast_reset_workers + meg_ballast_reset_workers,
         bottleneck_summary=bottlenecks,
     )

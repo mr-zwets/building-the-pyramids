@@ -170,12 +170,16 @@ def _simulate_single_course_des(
 
     env = simpy.Environment()
     lane_res = simpy.Resource(env, capacity=lanes_cap)
+    single_pad_req = max(3.5, c.typical_block_length_m + 1.5)
+    pad_slots = max(1, int(phase.corner_turn_pad_m / single_pad_req))
     corner_cap = max(
         1,
         n_faces
         if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP)
         else (
-            phase.lanes_up * phase.parallel_tracks_per_face if phase.edge_type == EdgeType.SPIRAL_RAMP else 1
+            min(phase.lanes_up, pad_slots) * phase.parallel_tracks_per_face
+            if phase.edge_type == EdgeType.SPIRAL_RAMP
+            else 1
         ),
     )
     corner_res = simpy.Resource(env, capacity=corner_cap)

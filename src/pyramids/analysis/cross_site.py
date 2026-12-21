@@ -363,7 +363,7 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     prims = load_primitives(root)
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
 
-    # Order chronologically: 7 Egyptian pyramids, then 3 non-Egyptian megalithic stress tests
+    # Order chronologically: 7 Egyptian pyramids + Giza 200-400 t temples, then 3 non-Egyptian stress tests
     preferred_order = [
         "saqqara-djoser",
         "meidum-sneferu",
@@ -372,6 +372,7 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
         "giza-khufu",
         "giza-khafre",
         "giza-menkaure",
+        "giza-khafre-temple",
         "baalbek-trilithon",
         "tiwanaku-puma-punku",
         "cusco-sacsayhuaman",
@@ -455,13 +456,13 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     json_path = reports_dir / "phase6-cross-site-results.json"
 
     md_lines = [
-        "# Phase 6 Cross-Site Validation Matrix (10 Monuments, Simulator v2.4)",
+        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v2.5)",
         "",
         "Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: "
         "every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and "
-        "is evaluated through Simulator v2.4 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
+        "is evaluated through Simulator v2.5 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
         "",
-        "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + 3 Megalithic Stress Tests)",
+        "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)",
         "",
         "| Site ID | Height | Gross Vol. | Max Monolith | Gravity Floor | A: Bronze-Age Ramp | B: Houdin 2-Shift | C: Rosell Roig IER | D: Iron Capstan / Crane |",
         "|---|---:|---:|---:|---:|---|---|---|---|",

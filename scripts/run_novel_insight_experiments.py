@@ -225,7 +225,8 @@ def exp3_bent_vs_red_pyramid_load_summary() -> dict[str, Any]:
 
 def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
     """Sweep decoupled megalith hauling (grades -1% to +8.5%, widths 12-50 m, 48x90 mm ropes)
-    across Puma Punku (131 t), Sacsayhuaman (120 t), and Baalbek (800 t) on tafla sledges & rollers.
+    across Puma Punku (131 t), Sacsayhuaman (120 t), Giza Temples (200 t wall vs 400 t peak),
+    and Baalbek (800 t) on tafla sledges & rollers.
     """
     root = repo_root()
     prims = load_primitives(root)
@@ -235,11 +236,22 @@ def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
     widths = [12.0, 16.0, 20.0, 24.0, 30.0, 40.0, 50.0]
 
     out: dict[str, Any] = {}
-    for sid in ("tiwanaku-puma-punku", "cusco-sacsayhuaman", "baalbek-trilithon"):
+    sweep_targets: list[tuple[str, str, bool]] = [
+        ("tiwanaku-puma-punku", "tiwanaku-puma-punku", False),
+        ("cusco-sacsayhuaman", "cusco-sacsayhuaman", False),
+        ("giza-khafre-temple", "giza-temple-200t-walls", True),
+        ("giza-khafre-temple", "giza-temple-400t-peak", False),
+        ("baalbek-trilithon", "baalbek-trilithon", False),
+    ]
+    for sid, label_prefix, filter_200t in sweep_targets:
         site = load_site(sid, root)
+        if filter_200t:
+            site = site.model_copy(
+                update={"megaliths": [m for m in site.megaliths if m.unit_mass_central_kg <= 250_000.0]}
+            )
         arch = dict(build_site_archetype_plans(site))
         base_a = arch["A_attested_ramp"]
-        # Give bulk podium phase generous width & 2.5% grade so 18 t bulk blocks NEVER mask monolith physics!
+        # Give bulk podium phase generous width & 2.5% grade so bulk blocks NEVER mask monolith physics!
         ph0_clean = base_a.lifting_phases[0].model_copy(
             update={"grade_tan_theta": 0.025, "lane_width_m": 10.0, "lanes_up": 2, "lanes_down": 1}
         )
@@ -277,9 +289,9 @@ def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
                         )
                     elif not sample_fail and gr == 0.0 and w == 30.0:
                         sample_fail = rep.bottleneck_summary[0] if rep.bottleneck_summary else ""
-            key = f"{sid}__{lub}"
+            key = f"{label_prefix}__{lub}"
             out[key] = {
-                "site_id": sid,
+                "site_id": label_prefix,
                 "lubricant": lub,
                 "max_monolith_t": max(m.unit_mass_central_kg / 1e3 for m in site.megaliths),
                 "total_grid_cells": len(grades) * len(widths),
@@ -291,7 +303,7 @@ def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
             }
 
         # Also record Adam (1977) horizontal Roman compound capstan (Archetype D) for Baalbek
-        if sid == "baalbek-trilithon":
+        if label_prefix == "baalbek-trilithon":
             rep_d = evaluate_plan(site, prims, arch["D_iron_capstan"], cfg)
             out["baalbek-trilithon__roman_capstan_D"] = {
                 "verdict": rep_d.overall_physics_verdict,
@@ -410,7 +422,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.4 (post-3-round-peer-review-and-whistleblower-freeze)",
+        "simulator_version": "v2.5 (final-whistleblower-closure-and-giza-temples)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
@@ -422,7 +434,7 @@ def main() -> None:
 
     out_path = repo_root() / "reports" / "novel-insights-experiments.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Ran all 5 v2.4 experiments in {elapsed:.2f} s -> {out_path}")
+    print(f"Ran all 5 v2.5 experiments in {elapsed:.2f} s -> {out_path}")
 
     print("\n=== EXP 1: Menkaure Granite Counterfactual (real 3,500 blocks, 22 yr reign cap) ===")
     for k, v in payload["exp1_menkaure_granite"].items():

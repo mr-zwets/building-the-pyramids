@@ -245,3 +245,66 @@ def test_v24_whistleblower_and_round3_peer_review_closures() -> None:
     rep_geo = evaluate_plan(khufu, prims, geo, cfg)
     assert rep_geo.gates["G5"].status != GateStatus.HARD_FAIL
     assert rep_geo.gates["G7"].status == GateStatus.HARD_FAIL
+
+
+def test_v25_final_whistleblower_and_giza_temple_site() -> None:
+    """Lock in v2.5: Giza 200-400 t temple monolith boundary, multi-lane spiral corner_cap & NOVEL_EDGE CW G5."""
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+
+    # 1. Site #11 (giza-khafre-temple): 200 t wall blocks PASS on 0% wide tafla apron; 400 t peak monolith FAILS G5!
+    temple = load_site("giza-khafre-temple")
+    assert len(temple.megaliths) == 3
+    temple_200 = temple.model_copy(
+        update={"megaliths": [m for m in temple.megaliths if m.unit_mass_central_kg <= 250_000.0]}
+    )
+    level_plan = ConstructionPlan(
+        plan_id="temple-level-test",
+        site_id="giza-khafre-temple",
+        disputed_assumptions=DisputedAssumptions(max_duration_years=20.0, peak_workforce=25000),
+        lifting_phases=[
+            LiftingPhase(
+                name="podium",
+                course_start=1,
+                course_end=len(temple.courses),
+                edge_type=EdgeType.STRAIGHT_RAMP,
+                active_faces=["south"],
+                grade_tan_theta=0.025,
+                lanes_up=2,
+                lanes_down=1,
+                lane_width_m=10.0,
+                retaining_wall_type="dressed_stone_retained",
+            )
+        ],
+        megalith_plan=MegalithPlan(
+            delivery_mechanism=EdgeType.STRAIGHT_RAMP,
+            handover_elevation_m=3.0,
+            final_lift_mechanism=EdgeType.STRAIGHT_RAMP,
+            grade_tan_theta=0.0,
+            corridor_width_m=30.0,
+            has_90deg_turns=False,
+            burst_heave_and_chock=True,
+            rope_count=48,
+            rope_diameter_m=0.09,
+            bridging_over_grand_gallery=False,
+        ),
+    )
+    assert evaluate_plan(temple_200, prims, level_plan, cfg).overall_physics_verdict == "PASS"
+    rep_400 = evaluate_plan(temple, prims, level_plan, cfg)
+    assert rep_400.gates["G5"].status == GateStatus.HARD_FAIL
+
+    # 2. Multi-lane SPIRAL_RAMP with narrow 4.5 m pad gets penalized in Micro-DES vs matching 15 m terrace!
+    khufu = load_site("giza-khufu")
+    a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    narrow_phases = [
+        p.model_copy(update={"corner_turn_pad_m": 4.5}) if p.name == "phase-2a-mid-spiral-ramp" else p
+        for p in a3.lifting_phases
+    ]
+    des_cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=0)
+    r_wide = evaluate_plan(khufu, prims, a3, des_cfg)
+    r_narrow = evaluate_plan(khufu, prims, a3.model_copy(update={"lifting_phases": narrow_phases}), des_cfg)
+    assert r_wide.micro_des_audit is not None and r_narrow.micro_des_audit is not None
+    assert (
+        r_narrow.micro_des_audit.congestion_penalty_applied
+        > r_wide.micro_des_audit.congestion_penalty_applied + 0.2
+    )

@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v2.4 (post-3-round-peer-review-and-whistleblower-freeze)",
+  "simulator_version": "v2.5 (final-whistleblower-closure-and-giza-temples)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -294,6 +294,50 @@
       "fastest_years": null,
       "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-0.65 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' wood-roller Hertzian contact (13.5 MPa across 10 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.85)"
     },
+    "giza-temple-200t-walls__wetted_tafla_sleepers": {
+      "site_id": "giza-temple-200t-walls",
+      "lubricant": "wetted_tafla_sleepers",
+      "max_monolith_t": 200.0,
+      "total_grid_cells": 56,
+      "passing_cells": 8,
+      "min_passing_width_m": 24.0,
+      "max_passing_grade_pct": 0.0,
+      "fastest_years": 2.27,
+      "sample_level_30m_failure": ""
+    },
+    "giza-temple-200t-walls__rolling_wood": {
+      "site_id": "giza-temple-200t-walls",
+      "lubricant": "rolling_wood",
+      "max_monolith_t": 200.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "fastest_years": null,
+      "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-0.90 at z=2 m): Megalith 'giza_temple_200t_wall_blocks' wood-roller Hertzian contact (19.0 MPa across 10 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.60)"
+    },
+    "giza-temple-400t-peak__wetted_tafla_sleepers": {
+      "site_id": "giza-temple-400t-peak",
+      "lubricant": "wetted_tafla_sleepers",
+      "max_monolith_t": 400.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "fastest_years": null,
+      "sample_level_30m_failure": "G5 (HARD_FAIL, margin=-0.45 at z=3 m): Megalith 'khafre_temple_400t_monoliths' lift requires 1856 haulers on grade 0.000, exceeding 30.0 m / 48-rope corridor capacity (1026)"
+    },
+    "giza-temple-400t-peak__rolling_wood": {
+      "site_id": "giza-temple-400t-peak",
+      "lubricant": "rolling_wood",
+      "max_monolith_t": 400.0,
+      "total_grid_cells": 56,
+      "passing_cells": 0,
+      "min_passing_width_m": null,
+      "max_passing_grade_pct": null,
+      "fastest_years": null,
+      "sample_level_30m_failure": "G4 (HARD_FAIL, margin=-0.90 at z=2 m): Megalith 'khafre_temple_400t_monoliths' wood-roller Hertzian contact (17.8 MPa across 16 rollers) crushes acacia perp to grain (11.5 MPa, FoS=0.65)"
+    },
     "baalbek-trilithon__wetted_tafla_sleepers": {
       "site_id": "baalbek-trilithon",
       "lubricant": "wetted_tafla_sleepers",
@@ -357,9 +401,9 @@
       "varying_primitives": 34,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 16.54,
-      "p50_t3_years": 16.73,
-      "p90_t3_years": 16.96,
+      "p10_t3_years": 16.69,
+      "p50_t3_years": 16.88,
+      "p90_t3_years": 17.12,
       "fail_gate_counts": {}
     },
     "agent2-wildcard-v6-as-submitted": {
@@ -415,9 +459,9 @@
       "varying_primitives": 34,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 16.54,
-      "p50_t3_years": 16.73,
-      "p90_t3_years": 16.96,
+      "p10_t3_years": 16.69,
+      "p50_t3_years": 16.88,
+      "p90_t3_years": 17.12,
       "fail_gate_counts": {}
     },
     "agent2-wildcard-v6-rope-equalized": {
@@ -431,5 +475,5 @@
       "fail_gate_counts": {}
     }
   },
-  "runtime_seconds": 1.93
+  "runtime_seconds": 2.04
 }

@@ -210,7 +210,9 @@ def evaluate_engine2_supply(
     eff_bulk_pre_stall = max(engine1_bulk_years, quarry_years, tura_barge_years)
     if has_granite:
         max_granite_specialists = 1200 if has_hardened_tech else 450
-        granite_specialists = min(max_granite_specialists, max(80, int(da.peak_workforce * 0.05)))
+        # Derive specialist pool from active site scale (prevents free buffs from peak_workforce cap inflation!)
+        active_wf_basis = min(da.peak_workforce, max(int(engine1_peak_stack_workers * 1.8), 9000))
+        granite_specialists = min(max_granite_specialists, max(80, int(active_wf_basis * 0.05)))
         granite_prep_years = granite_worker_years / max(granite_specialists, 1)
         post_dress_years = granite_post_worker_years / max(granite_specialists, 1)
         # Evaluate cumulative granite schedule at each enclosing-course milestone!
