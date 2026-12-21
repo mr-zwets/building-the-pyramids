@@ -322,16 +322,16 @@ camp_support_ratio:
     On-site camp/auxiliary support workers per direct worker (G7 headcount). Raised from 0.16 in v3.2; that change moved Strict W1a headcount across Lehner's 15,000 bound (calibrated, not validated). Placeholder +/-25% band; [verify in E3].
 
 quarry_haul_overhead:
-  low: 1.275
-  central: 1.7
-  high: 2.125
+  low: 1.385
+  central: 1.81
+  high: 2.235
   unit: "dimensionless"
-  source_id: "unsourced_engine_judgement_v3"
-  tier: "T4"
+  source_id: "maloiy_et_al_1986_nature; bastien_et_al_2005_ejap"
+  tier: "T3"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "high"
   notes: >-
-    Return-walk/rigging overhead on the work-energy quarry hauler bill (G7). Placeholder +/-25% band; [verify in E3].
+    Return-walk overhead on the work-energy quarry hauler bill (G7): ratio of round-trip to loaded-haul energy. Phase 1 merge (§5): two CONVERTIBLE sources (blind judges A+B, same conversion R = 1 + E_empty/E_loaded): Maloiy et al. (1986) [1.667, 2.0] and Bastien et al. (2005) [1.571, 2.0]. central = median of midpoints; band re-centred with the previous width (M2). Covers the return walk only, not rigging time. evidence/source-verification-log.md P1-19-03, P1-19-04.
 
 ramp_safety_buffer_m:
   low: 18.75

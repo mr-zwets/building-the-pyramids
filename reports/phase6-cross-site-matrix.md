@@ -22,25 +22,25 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 
 | Site ID | Archetype | Verdict | Base | P90 | Headcount | Granite Prep (Stall) | Governing Bottleneck / Failure |
 |---|---|---|---:|---:|---:|---|---|
-| `saqqara-djoser` | `A_attested_ramp` | **PASS** | 11.3 yr | 16.0 yr | 6,653 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `saqqara-djoser` | `D_iron_capstan` | **PASS** | 13.4 yr | 21.3 yr | 3,047 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `meidum-sneferu` | `A_attested_ramp` | **PASS** | 10.9 yr | 15.6 yr | 9,422 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `meidum-sneferu` | `D_iron_capstan` | **PASS** | 6.8 yr | 11.1 yr | 5,020 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `dashur-bent` | `A_attested_ramp` | **PASS** | 17.0 yr | 23.4 yr | 13,737 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `dashur-bent` | `D_iron_capstan` | **PASS** | 13.6 yr | 19.1 yr | 5,846 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `dashur-red` | `A_attested_ramp` | **PASS** | 18.8 yr | 25.5 yr | 14,085 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `dashur-red` | `D_iron_capstan` | **PASS** | 16.1 yr | 22.4 yr | 5,813 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `giza-khufu` | `A_attested_ramp` | **HARD_FAIL** | 30.0 yr | 40.6 yr | 17,558 | 7.1 yr (stall 0.0) | G6 (HARD_FAIL, margin=-0.11 at z=1 m): Total stacking + monolith + temp-works + transition duration (30.0 yr) exceeds plan limit (27.0 yr) |
-| `giza-khufu` | `D_iron_capstan` | **HARD_FAIL** | 23.5 yr | 31.7 yr | 8,117 | 0.9 yr (stall 0.0) | G2 (HARD_FAIL, margin=+1.50 at z=129 m): Megalith 'arbuthnot_ceiling' incline run (769 m at z=61.5 m) overflows south plateau boundary (750 m) |
-| `giza-khafre` | `A_attested_ramp` | **PASS** | 23.5 yr | 32.1 yr | 18,216 | 3.3 yr (stall 0.3) | All G1–G7 pass |
-| `giza-khafre` | `D_iron_capstan` | **PASS** | 16.9 yr | 23.5 yr | 7,643 | 0.6 yr (stall 0.0) | All G1–G7 pass |
-| `giza-menkaure` | `A_attested_ramp` | **PASS** | 21.8 yr | 28.6 yr | 6,595 | 17.1 yr (stall 11.8) | All G1–G7 pass |
-| `giza-menkaure` | `D_iron_capstan` | **PASS** | 5.3 yr | 8.9 yr | 4,206 | 2.9 yr (stall 0.0) | All G1–G7 pass |
-| `giza-khafre-temple` | `A_attested_ramp` | **HARD_FAIL** | 2.1 yr | 5.5 yr | 6,239 | 0.6 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.78 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92) |
-| `giza-khafre-temple` | `D_iron_capstan` | **HARD_FAIL** | 1.4 yr | 4.7 yr | 3,823 | 0.1 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.16 at z=3 m): Megalith 'khafre_temple_400t_monoliths' capstan/gantry requires 571 operators (MA=4.7x), exceeding workyard/workforce capacity (480) |
-| `baalbek-trilithon` | `A_attested_ramp` | **HARD_FAIL** | 1.5 yr | 4.8 yr | 9,919 | 0.0 yr (stall 0.0) | G4 (HARD_FAIL, margin=-1.10 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.40 < 1.50 (tension=3033 kN, derate=0.35x across 20 ropes) |
-| `baalbek-trilithon` | `D_iron_capstan` | **PASS** | 1.1 yr | 4.4 yr | 4,014 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `tiwanaku-puma-punku` | `A_attested_ramp` | **HARD_FAIL** | 0.4 yr | 3.8 yr | 9,892 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.33 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (602) |
-| `tiwanaku-puma-punku` | `D_iron_capstan` | **PASS** | 0.4 yr | 3.7 yr | 9,377 | 0.0 yr (stall 0.0) | All G1–G7 pass |
-| `cusco-sacsayhuaman` | `A_attested_ramp` | **HARD_FAIL** | 1.0 yr | 4.3 yr | 4,984 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.33 at z=12 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92) |
-| `cusco-sacsayhuaman` | `D_iron_capstan` | **PASS** | 0.7 yr | 4.1 yr | 4,532 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `saqqara-djoser` | `A_attested_ramp` | **PASS** | 11.3 yr | 16.0 yr | 6,662 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `saqqara-djoser` | `D_iron_capstan` | **PASS** | 13.4 yr | 21.3 yr | 3,053 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `meidum-sneferu` | `A_attested_ramp` | **PASS** | 10.9 yr | 15.6 yr | 9,455 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `meidum-sneferu` | `D_iron_capstan` | **PASS** | 6.8 yr | 11.1 yr | 5,054 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `dashur-bent` | `A_attested_ramp` | **PASS** | 17.0 yr | 23.4 yr | 13,788 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `dashur-bent` | `D_iron_capstan` | **PASS** | 13.6 yr | 19.1 yr | 5,893 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `dashur-red` | `A_attested_ramp` | **PASS** | 18.8 yr | 25.5 yr | 14,133 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `dashur-red` | `D_iron_capstan` | **PASS** | 16.1 yr | 22.4 yr | 5,857 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `giza-khufu` | `A_attested_ramp` | **HARD_FAIL** | 30.0 yr | 40.6 yr | 17,604 | 7.1 yr (stall 0.0) | G6 (HARD_FAIL, margin=-0.11 at z=1 m): Total stacking + monolith + temp-works + transition duration (30.0 yr) exceeds plan limit (27.0 yr) |
+| `giza-khufu` | `D_iron_capstan` | **HARD_FAIL** | 23.5 yr | 31.7 yr | 8,172 | 0.9 yr (stall 0.0) | G2 (HARD_FAIL, margin=+1.50 at z=129 m): Megalith 'arbuthnot_ceiling' incline run (769 m at z=61.5 m) overflows south plateau boundary (750 m) |
+| `giza-khafre` | `A_attested_ramp` | **PASS** | 23.5 yr | 32.1 yr | 18,253 | 3.3 yr (stall 0.3) | All G1–G7 pass |
+| `giza-khafre` | `D_iron_capstan` | **PASS** | 16.9 yr | 23.5 yr | 7,682 | 0.6 yr (stall 0.0) | All G1–G7 pass |
+| `giza-menkaure` | `A_attested_ramp` | **PASS** | 21.8 yr | 28.6 yr | 6,606 | 17.1 yr (stall 11.8) | All G1–G7 pass |
+| `giza-menkaure` | `D_iron_capstan` | **PASS** | 5.3 yr | 8.9 yr | 4,221 | 2.9 yr (stall 0.0) | All G1–G7 pass |
+| `giza-khafre-temple` | `A_attested_ramp` | **HARD_FAIL** | 2.1 yr | 5.5 yr | 6,251 | 0.6 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.78 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92) |
+| `giza-khafre-temple` | `D_iron_capstan` | **HARD_FAIL** | 1.4 yr | 4.7 yr | 3,835 | 0.1 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.16 at z=3 m): Megalith 'khafre_temple_400t_monoliths' capstan/gantry requires 571 operators (MA=4.7x), exceeding workyard/workforce capacity (480) |
+| `baalbek-trilithon` | `A_attested_ramp` | **HARD_FAIL** | 1.5 yr | 4.8 yr | 9,978 | 0.0 yr (stall 0.0) | G4 (HARD_FAIL, margin=-1.10 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.40 < 1.50 (tension=3033 kN, derate=0.35x across 20 ropes) |
+| `baalbek-trilithon` | `D_iron_capstan` | **PASS** | 1.1 yr | 4.4 yr | 4,079 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `tiwanaku-puma-punku` | `A_attested_ramp` | **HARD_FAIL** | 0.4 yr | 3.8 yr | 10,389 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.33 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (602) |
+| `tiwanaku-puma-punku` | `D_iron_capstan` | **PASS** | 0.4 yr | 3.7 yr | 9,871 | 0.0 yr (stall 0.0) | All G1–G7 pass |
+| `cusco-sacsayhuaman` | `A_attested_ramp` | **HARD_FAIL** | 1.0 yr | 4.3 yr | 5,095 | 0.0 yr (stall 0.0) | G5 (HARD_FAIL, margin=-0.33 at z=12 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92) |
+| `cusco-sacsayhuaman` | `D_iron_capstan` | **PASS** | 0.7 yr | 4.1 yr | 4,652 | 0.0 yr (stall 0.0) | All G1–G7 pass |
