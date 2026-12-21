@@ -1,0 +1,23 @@
+worldview_id: "W6"
+name: "Wildcard / Out-of-the-Box Invention Track"
+description: "Locks only Tier-1 universal physics and undisputed monument geometry; explicitly welcomes NovelAssumption inventions."
+allow_novel_assumptions: true
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: "late_ahp_arid"
+  max_duration_years: 40.0
+  peak_workforce: 60000
+  working_days_per_year: 320
+  effective_shift_hours: 9.0
+  nile_access: "year_round_canal"
+  stone_form: "solid_quarried"
+  draft_animals:
+    donkeys: 2000
+    oxen: 1000
+    elephants: 200
+  allowed_tech_tiers:
+    - "old_kingdom_attested"
+    - "unpreserved_bronze_age_wood_rope"
+    - "hydraulic_internal"
+    - "hardened_alloy_mechanical"
+    - "novel_stone_manipulation"

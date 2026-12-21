@@ -1,0 +1,20 @@
+worldview_id: "W5"
+name: "Herodotus Mass Corvee / Multi-Generational"
+description: "100,000 rotating workers testing whether brute-force labor solves throughput or chokes on spatial congestion."
+allow_novel_assumptions: false
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: "late_ahp_arid"
+  max_duration_years: 20.0
+  peak_workforce: 100000
+  working_days_per_year: 300
+  effective_shift_hours: 9.0
+  nile_access: "khufu_branch_seasonal"
+  stone_form: "solid_quarried"
+  draft_animals:
+    donkeys: 3000
+    oxen: 500
+    elephants: 0
+  allowed_tech_tiers:
+    - "old_kingdom_attested"
+    - "unpreserved_bronze_age_wood_rope"

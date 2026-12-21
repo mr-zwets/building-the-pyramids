@@ -1,0 +1,265 @@
+"""Closed-form physical and geometric bounds (Layer 1 / Phase 0).
+
+Pure analytical functions with zero historical narrative: answers what cannot
+possibly work before running the full course-by-course simulator.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Literal
+
+from pyramids.core.invariants import check_volume_identity
+from pyramids.core.schemas import PrimitiveSet, SiteDossier
+
+Corner = Literal["low", "central", "high"]
+
+
+@dataclass(frozen=True)
+class GravityFloorResult:
+    v_gross_m3: float
+    v_bedrock_m3: float
+    v_voids_m3: float
+    v_masonry_m3: float
+    lifted_masonry_mass_mt: float
+    e_monument_above_base_tj: float
+    e_quarry_to_base_tj: float
+    e_harbor_to_plateau_tj: float
+    e_total_stone_gravity_tj: float
+
+
+@dataclass(frozen=True)
+class RampVolumeBound:
+    target_height_m: float
+    grade_tan_theta: float
+    run_length_m: float
+    unretained_volume_m3: float
+    retained_volume_m3: float
+    ratio_unretained_to_pyramid: float
+    ratio_retained_to_pyramid: float
+    fits_face_run_limit: bool
+
+
+@dataclass(frozen=True)
+class HaulForceBound:
+    mass_kg: float
+    grade_tan_theta: float
+    mu_k: float
+    mu_s: float
+    dynamic_surge: float
+    steady_pull_n: float
+    breakaway_pull_n: float
+    design_pull_n: float
+    human_haulers_steady: int
+    human_haulers_breakaway: int
+
+
+@dataclass(frozen=True)
+class HydrostaticBound:
+    head_m: float
+    pressure_mpa: float
+    outward_force_per_m_width_mn: float
+    unreinforced_masonry_sliding_fos: float
+    water_lift_energy_mj_per_1000m3: float
+
+
+def compute_gravity_floor(
+    site: SiteDossier,
+    primitives: PrimitiveSet,
+    bedrock_corner: Corner = "central",
+    primitive_corner: Corner = "central",
+) -> GravityFloorResult:
+    """Compute datum-split gravitational potential energy floor (TJ)."""
+    g = primitives.gravity_m_s2.pick(primitive_corner)
+    rho_core = site.core_density_kg_m3.pick(primitive_corner)
+    rho_casing = site.casing_density_kg_m3.pick(primitive_corner)
+
+    f_bed = site.bedrock_volume_fraction.pick(bedrock_corner)
+    f_void = site.internal_void_and_porosity_fraction.pick(bedrock_corner)
+    v_gross = site.gross_volume_m3
+    v_bedrock = v_gross * f_bed
+    v_voids = v_gross * f_void
+    v_masonry = v_gross - v_bedrock - v_voids
+    check_volume_identity(v_gross, v_bedrock, v_masonry, v_voids)
+
+    # Bedrock knoll occupies lower courses up to ~12 m; allocate bedrock reduction
+    # proportionally across courses with z_top <= 14 m so upper courses keep full stone mass.
+    low_band_vol = sum(c.core_volume_m3 for c in site.courses if c.z_top_m <= 14.0)
+    bedrock_frac_in_low = min(0.85, v_bedrock / max(low_band_vol, 1.0))
+
+    total_core_mass_kg = 0.0
+    total_casing_mass_kg = 0.0
+    e_monument_j = 0.0
+
+    for c in site.courses:
+        z_mid = 0.5 * (c.z_bottom_m + c.z_top_m)
+        core_v = c.core_volume_m3 * (1.0 - f_void)
+        if c.z_top_m <= 14.0:
+            core_v *= 1.0 - bedrock_frac_in_low
+        casing_v = c.casing_volume_m3
+
+        m_core = core_v * rho_core
+        m_casing = casing_v * rho_casing
+        total_core_mass_kg += m_core
+        total_casing_mass_kg += m_casing
+        e_monument_j += (m_core + m_casing) * g * z_mid
+
+    # Add granite monoliths explicitly
+    total_granite_mass_kg = 0.0
+    for meg in site.megaliths:
+        if "granite" in meg.lithology.lower():
+            m_tot = meg.count * (
+                meg.unit_mass_low_kg
+                if primitive_corner == "low"
+                else meg.unit_mass_high_kg
+                if primitive_corner == "high"
+                else meg.unit_mass_central_kg
+            )
+            total_granite_mass_kg += m_tot
+            e_monument_j += m_tot * g * meg.elevation_z_m
+
+    # Quarry-to-base lift (local Mokattam core sits in depressed quarry)
+    local_q = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    quarry_depth_m = local_q.elevation_below_base_m if local_q else 15.0
+    e_quarry_j = total_core_mass_kg * g * max(0.0, quarry_depth_m)
+
+    # Harbor-to-plateau escarpment lift for Tura casing + Aswan granite
+    escarpment_m = max(0.0, site.plateau.base_elevation_asl_m - site.plateau.nile_floodplain_asl_m)
+    e_harbor_j = (total_casing_mass_kg + total_granite_mass_kg) * g * escarpment_m
+
+    total_mass_kg = total_core_mass_kg + total_casing_mass_kg + total_granite_mass_kg
+    return GravityFloorResult(
+        v_gross_m3=v_gross,
+        v_bedrock_m3=v_bedrock,
+        v_voids_m3=v_voids,
+        v_masonry_m3=v_masonry,
+        lifted_masonry_mass_mt=total_mass_kg / 1e9,
+        e_monument_above_base_tj=e_monument_j / 1e12,
+        e_quarry_to_base_tj=e_quarry_j / 1e12,
+        e_harbor_to_plateau_tj=e_harbor_j / 1e12,
+        e_total_stone_gravity_tj=(e_monument_j + e_quarry_j + e_harbor_j) / 1e12,
+    )
+
+
+def compute_straight_ramp_volume(
+    site: SiteDossier,
+    primitives: PrimitiveSet,
+    target_height_m: float,
+    grade_tan_theta: float,
+    top_width_m: float,
+    face: Literal["north", "east", "south", "west"] = "south",
+    primitive_corner: Corner = "central",
+) -> RampVolumeBound:
+    """Analytical volume of a straight ramp rising from z=0 to target_height_m.
+
+    Unretained ramp has trapezoidal cross-section A(h) = w*h + h^2 / tan(phi).
+    Integrating h from 0 to H along x = h / s gives:
+      V_unretained = (1/s) * (0.5 * w * H^2 + (1 / (3 * tan(phi))) * H^3)
+    Vertical retained ramp omits the side-slope prisms:
+      V_retained = 0.5 * w * H^2 / s
+    Note: omits wedge overlap inside pyramid face (~small correction at low H,
+    conservative by ~H^3 / (6 * tan(51.8 deg)) * w / H).
+    """
+    phi_rad = math.radians(primitives.ramp_angle_of_repose_deg.pick(primitive_corner))
+    tan_phi = math.tan(phi_rad)
+    s = grade_tan_theta
+    h = target_height_m
+
+    run_length = h / s
+    # Subtract the pyramid-face abutment wedge (pyramid slope ~51.84 deg)
+    tan_pyr = math.tan(math.radians(site.slope_deg))
+    retained_raw = 0.5 * top_width_m * h * h / s
+    wedge_cut = 0.5 * top_width_m * h * h / tan_pyr
+    v_retained = max(0.0, retained_raw - wedge_cut)
+
+    side_slopes = (h**3) / (3.0 * s * tan_phi)
+    side_wedge = (h**3) / (3.0 * tan_pyr * tan_phi)
+    v_unretained = v_retained + max(0.0, side_slopes - side_wedge)
+
+    max_run = site.plateau.max_ramp_run_by_face_m[face]
+    return RampVolumeBound(
+        target_height_m=h,
+        grade_tan_theta=s,
+        run_length_m=run_length,
+        unretained_volume_m3=v_unretained,
+        retained_volume_m3=v_retained,
+        ratio_unretained_to_pyramid=v_unretained / site.gross_volume_m3,
+        ratio_retained_to_pyramid=v_retained / site.gross_volume_m3,
+        fits_face_run_limit=run_length <= max_run,
+    )
+
+
+def compute_haul_force_bound(
+    mass_kg: float,
+    grade_tan_theta: float,
+    mu_k: float,
+    primitives: PrimitiveSet,
+    primitive_corner: Corner = "central",
+) -> HaulForceBound:
+    """Static breakaway, steady kinetic, and dynamic design hauling force on slope."""
+    g = primitives.gravity_m_s2.pick(primitive_corner)
+    theta = math.atan(grade_tan_theta)
+    mu_s = mu_k * primitives.static_breakaway_ratio.pick(primitive_corner)
+    k_dyn = primitives.dynamic_surge_factor.pick(primitive_corner)
+
+    steady_n = mass_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
+    breakaway_n = mass_kg * g * (math.sin(theta) + mu_s * math.cos(theta))
+    design_n = k_dyn * max(steady_n, breakaway_n)
+
+    f_hum_sus = primitives.human_sustained_pull_n.pick(primitive_corner)
+    f_hum_peak = primitives.human_peak_pull_n.pick(primitive_corner)
+
+    return HaulForceBound(
+        mass_kg=mass_kg,
+        grade_tan_theta=grade_tan_theta,
+        mu_k=mu_k,
+        mu_s=mu_s,
+        dynamic_surge=k_dyn,
+        steady_pull_n=steady_n,
+        breakaway_pull_n=breakaway_n,
+        design_pull_n=design_n,
+        human_haulers_steady=max(1, math.ceil(steady_n / f_hum_sus)),
+        human_haulers_breakaway=max(1, math.ceil(breakaway_n / f_hum_peak)),
+    )
+
+
+def min_corner_turn_pad_m(block_length_m: float, block_width_m: float, margin_m: float = 0.6) -> float:
+    """Minimum square 90-degree turning pad side to pivot an L x W sledge/monolith."""
+    # Diagonal swept envelope plus crew levering clearance on both sides
+    diag = math.hypot(block_length_m, block_width_m)
+    return diag + 2.0 * margin_m
+
+
+def compute_hydrostatic_bound(
+    head_m: float,
+    wall_thickness_m: float,
+    site: SiteDossier,
+    primitives: PrimitiveSet,
+    primitive_corner: Corner = "central",
+) -> HydrostaticBound:
+    """Hydrostatic pressure and unreinforced dry/gypsum masonry sliding stability."""
+    g = primitives.gravity_m_s2.pick(primitive_corner)
+    rho_w = primitives.water_density_kg_m3.pick(primitive_corner)
+    rho_stone = site.core_density_kg_m3.pick(primitive_corner)
+    mu_joint = primitives.masonry_joint_mu.pick(primitive_corner)
+
+    p_pa = rho_w * g * head_m
+    # Total triangular hydrostatic thrust per meter width of shaft wall: 0.5 * rho_w * g * h^2
+    thrust_n_per_m = 0.5 * rho_w * g * (head_m**2)
+    # Resisting weight of unreinforced limestone wall of height head_m and thickness wall_thickness_m
+    wall_weight_n_per_m = rho_stone * g * head_m * wall_thickness_m
+    sliding_resistance_n_per_m = mu_joint * wall_weight_n_per_m
+    fos = sliding_resistance_n_per_m / max(thrust_n_per_m, 1.0)
+
+    # Minimum gravity energy to lift 1000 m^3 of makeup water from Nile floodplain to base + head
+    escarpment_m = max(0.0, site.plateau.base_elevation_asl_m - site.plateau.nile_floodplain_asl_m)
+    e_lift_mj = (1000.0 * rho_w * g * (escarpment_m + head_m)) / 1e6
+
+    return HydrostaticBound(
+        head_m=head_m,
+        pressure_mpa=p_pa / 1e6,
+        outward_force_per_m_width_mn=thrust_n_per_m / 1e6,
+        unreinforced_masonry_sliding_fos=fos,
+        water_lift_energy_mj_per_1000m3=e_lift_mj,
+    )

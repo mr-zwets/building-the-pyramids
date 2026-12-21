@@ -1,0 +1,16 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Generated scratch outputs (committed reports live in reports/)
+output/
+*.tmp
+.DS_Store

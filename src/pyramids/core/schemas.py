@@ -1,0 +1,480 @@
+"""Strict SI-unit Pydantic schemas matching docs/plan-schema-and-agent-protocol.md."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class SourceTier(StrEnum):
+    T1 = "T1"  # Direct physical measurement
+    T2 = "T2"  # Contemporary primary artifact or text
+    T3 = "T3"  # Experimental or physical primitive
+    T4 = "T4"  # Interpretive, secondary, or speculative claim
+
+
+class LockStatus(StrEnum):
+    LOCKED_UNDISPUTED = "LOCKED_UNDISPUTED"
+    BOUNDED_ESTIMATE = "BOUNDED_ESTIMATE"
+    DISPUTED_FREE = "DISPUTED_FREE"
+
+
+class GateStatus(StrEnum):
+    PASS = "PASS"
+    MARGINAL = "MARGINAL"
+    HARD_FAIL = "HARD_FAIL"
+
+
+class ConcordanceCategory(StrEnum):
+    ATTESTED = "ATTESTED"
+    NOVEL_COMPATIBLE = "NOVEL_COMPATIBLE"
+    TENSIONED = "TENSIONED"
+
+
+class EdgeType(StrEnum):
+    STRAIGHT_RAMP = "straight_ramp"
+    SPIRAL_RAMP = "spiral_ramp"
+    ZIGZAG_RAMP = "zigzag_ramp"
+    HATNUB_RAMP = "hatnub_ramp"
+    INTERNAL_RAMP = "internal_ramp"
+    INTEGRATED_EDGE_RAMP = "integrated_edge_ramp"
+    COUNTERWEIGHT = "counterweight"
+    FLANK_TRACK = "flank_track"
+    WATER_LOCK = "water_lock"
+    LEVER_TIER = "lever_tier"
+    ROLLING_CRADLE = "rolling_cradle"
+    NOVEL_EDGE = "novel_edge"
+
+
+class BoundedValue(BaseModel):
+    """Physical or experimental quantity with explicit [low, central, high] bounds."""
+
+    model_config = ConfigDict(frozen=True)
+
+    low: float
+    central: float
+    high: float
+    unit: str
+    source_id: str
+    tier: SourceTier
+    lock_status: LockStatus = LockStatus.BOUNDED_ESTIMATE
+    notes: str = ""
+
+    @model_validator(mode="after")
+    def _validate_order(self) -> BoundedValue:
+        if not (self.low <= self.central <= self.high):
+            raise ValueError(
+                f"BoundedValue requires low <= central <= high, got [{self.low}, {self.central}, {self.high}]"
+            )
+        return self
+
+    def pick(self, corner: Literal["low", "central", "high"] = "central") -> float:
+        if corner == "low":
+            return self.low
+        if corner == "high":
+            return self.high
+        return self.central
+
+
+class CourseSpec(BaseModel):
+    """Single masonry course in a monument's vertical discretization (all SI)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    course: int = Field(ge=1)
+    height_m: float = Field(gt=0)
+    z_bottom_m: float = Field(ge=0)
+    z_top_m: float = Field(gt=0)
+    side_length_m: float = Field(gt=0)
+    area_m2: float = Field(gt=0)
+    gross_volume_m3: float = Field(gt=0)
+    casing_volume_m3: float = Field(ge=0)
+    core_volume_m3: float = Field(ge=0)
+    typical_block_mass_kg: float = Field(gt=0)
+
+
+class MegalithElement(BaseModel):
+    """Heavy precision element that must pass the megalithic gauntlet."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    name: str
+    lithology: str
+    elevation_z_m: float = Field(ge=0)
+    count: int = Field(ge=1)
+    unit_mass_low_kg: float = Field(gt=0)
+    unit_mass_central_kg: float = Field(gt=0)
+    unit_mass_high_kg: float = Field(gt=0)
+    length_m: float = Field(gt=0)
+    width_m: float = Field(gt=0)
+    height_m: float = Field(gt=0)
+    clear_span_m: float = Field(ge=0)
+    enclosing_course_min: int = Field(ge=1)
+    source_id: str
+
+
+class QuarrySpec(BaseModel):
+    """Stone quarry source with horizontal distance and elevation delta to base z=0."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    name: str
+    lithology: str
+    distance_m: float = Field(gt=0)
+    elevation_below_base_m: float  # positive means quarry/harbor sits below pyramid z=0
+    transport_mode: Literal["overland", "river_plus_escarpment", "overland_desert"]
+    max_working_face_m: float = Field(gt=0)
+    source_id: str
+
+
+class PlateauBoundary(BaseModel):
+    """Topographical boundaries and spoil-disposal sinks around the monument."""
+
+    model_config = ConfigDict(frozen=True)
+
+    base_elevation_asl_m: float
+    nile_floodplain_asl_m: float
+    max_ramp_run_by_face_m: dict[Literal["north", "east", "south", "west"], float]
+    spoil_sinks_m3: dict[str, float]
+    source_id: str
+
+
+class SiteDossier(BaseModel):
+    """Immutable physical target specification for a monumental site."""
+
+    model_config = ConfigDict(frozen=True)
+
+    site_id: str
+    name: str
+    base_side_m: float = Field(gt=0)
+    original_height_m: float = Field(gt=0)
+    slope_deg: float = Field(gt=0, lt=90)
+    orientation_error_arcmin: float = Field(ge=0)
+    base_leveling_spread_m: float = Field(ge=0)
+    gross_volume_m3: float = Field(gt=0)
+    bedrock_volume_fraction: BoundedValue
+    internal_void_and_porosity_fraction: BoundedValue
+    core_density_kg_m3: BoundedValue
+    casing_density_kg_m3: BoundedValue
+    granite_density_kg_m3: BoundedValue
+    courses: list[CourseSpec]
+    megaliths: list[MegalithElement]
+    quarries: list[QuarrySpec]
+    plateau: PlateauBoundary
+    grand_gallery_z_range_m: tuple[float, float] = (21.0, 43.0)
+    grand_gallery_length_m: float = 46.7
+
+    def net_masonry_volume_m3(
+        self,
+        bedrock_corner: Literal["low", "central", "high"] = "central",
+        void_corner: Literal["low", "central", "high"] = "central",
+    ) -> float:
+        f_bed = self.bedrock_volume_fraction.pick(bedrock_corner)
+        f_void = self.internal_void_and_porosity_fraction.pick(void_corner)
+        return self.gross_volume_m3 * (1.0 - f_bed - f_void)
+
+    def deck_area_m2(self, z_m: float) -> float:
+        if z_m >= self.original_height_m:
+            return 0.0
+        ratio = max(0.0, 1.0 - z_m / self.original_height_m)
+        return (self.base_side_m * ratio) ** 2
+
+    def deck_side_m(self, z_m: float) -> float:
+        if z_m >= self.original_height_m:
+            return 0.0
+        return self.base_side_m * max(0.0, 1.0 - z_m / self.original_height_m)
+
+
+class PrimitiveSet(BaseModel):
+    """Cited [low, central, high] physical, material, and biological primitives (T3)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    gravity_m_s2: BoundedValue
+    ramp_angle_of_repose_deg: BoundedValue
+    ramp_fill_density_kg_m3: BoundedValue
+    sledge_mu_k_dry_sand: BoundedValue
+    sledge_mu_k_wet_sand: BoundedValue
+    sledge_mu_k_tafla_sleepers: BoundedValue
+    static_breakaway_ratio: BoundedValue  # mu_s / mu_k
+    dynamic_surge_factor: BoundedValue
+    human_sustained_pull_n: BoundedValue
+    human_peak_pull_n: BoundedValue
+    human_sustained_power_w: BoundedValue
+    human_kcal_per_day: BoundedValue
+    human_water_l_per_day: BoundedValue
+    ox_sustained_pull_n: BoundedValue
+    ox_fodder_kg_per_day: BoundedValue
+    ox_water_l_per_day: BoundedValue
+    elephant_sustained_pull_n: BoundedValue
+    elephant_forage_kg_per_day: BoundedValue
+    elephant_water_l_per_day: BoundedValue
+    rope_tensile_mpa: BoundedValue
+    rope_capstan_mu_fixed_wood: BoundedValue
+    rope_sheave_efficiency: BoundedValue
+    cedar_bending_mpa: BoundedValue
+    acacia_bearing_mpa: BoundedValue
+    limestone_bearing_mpa: BoundedValue
+    masonry_joint_mu: BoundedValue
+    granite_flexural_tensile_mpa: BoundedValue
+    water_density_kg_m3: BoundedValue
+    karst_seepage_m3_per_m2_day: BoundedValue
+    copper_saw_granite_cm3_per_hr: BoundedValue
+    copper_loss_g_per_cm3_granite: BoundedValue
+    dolerite_pound_granite_cm3_per_hr: BoundedValue
+    limestone_quarry_m3_per_worker_day: BoundedValue
+
+
+class DraftAnimalConfig(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    donkeys: int = Field(default=0, ge=0)
+    oxen: int = Field(default=0, ge=0)
+    elephants: int = Field(default=0, ge=0)
+
+
+class DisputedAssumptions(BaseModel):
+    """The 8 explicitly disputed axes from docs/scenarios.md."""
+
+    model_config = ConfigDict(frozen=True)
+
+    epoch_bce: int = Field(default=2560, ge=1500, le=15000)
+    climate_regime: Literal["late_ahp_arid", "green_sahara_wet"] = "late_ahp_arid"
+    max_duration_years: float = Field(default=27.0, gt=0, le=500.0)
+    peak_workforce: int = Field(default=25000, ge=100, le=500000)
+    working_days_per_year: int = Field(default=300, ge=60, le=365)
+    effective_shift_hours: float = Field(default=8.5, gt=1.0, le=16.0)
+    nile_access: Literal["khufu_branch_seasonal", "year_round_canal", "green_sahara_catchment"] = (
+        "khufu_branch_seasonal"
+    )
+    stone_form: Literal["solid_quarried", "partial_cast_core", "full_cast_limestone"] = "solid_quarried"
+    draft_animals: DraftAnimalConfig = Field(default_factory=DraftAnimalConfig)
+    allowed_tech_tiers: list[
+        Literal[
+            "old_kingdom_attested",
+            "unpreserved_bronze_age_wood_rope",
+            "hydraulic_internal",
+            "hardened_alloy_mechanical",
+            "novel_stone_manipulation",
+        ]
+    ] = Field(default=["old_kingdom_attested"])
+
+
+class NovelAssumptionParams(BaseModel):
+    """Concrete physical parameters required for any NovelAssumption (zero magic cheats)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    max_payload_kg: float = Field(gt=0)
+    effective_friction_mu_k: float = Field(ge=0.005, le=1.0)
+    breakaway_friction_mu_s: float = Field(ge=0.005, le=1.2)
+    cycle_time_s: float = Field(gt=0)
+    lane_width_m: float = Field(gt=0.5)
+    turn_pad_min_m: float = Field(gt=0.5)
+    mechanical_efficiency: float = Field(gt=0.0, le=1.0)
+    safety_factor_min: float = Field(ge=1.2)
+    rope_count: int = Field(default=4, ge=1)
+    rope_diameter_m: float = Field(default=0.05, gt=0.005)
+    timber_beam_section_m2: float = Field(default=0.09, gt=0.001)
+    energy_reset_mode: Literal[
+        "human_reset_paid",
+        "rubble_gravity_recycled",
+        "water_pumped_paid",
+        "green_sahara_gravity_catchment",
+        "external_fuel_paid",
+    ] = "human_reset_paid"
+
+
+class NovelAssumption(BaseModel):
+    """Explicitly declared unconventional or agent-invented assumption."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    category: Literal["lifting", "cutting", "material", "power", "fauna", "climate", "other"]
+    summary: str
+    physical_mechanism: str
+    quantitative_params: NovelAssumptionParams
+    predicted_traces: list[str] = Field(min_length=1)
+    reconciliation_notes: list[str] = Field(default_factory=list)
+
+
+class LiftingPhase(BaseModel):
+    """One elevation-band lifting regime using the unified TransportEdge contract."""
+
+    model_config = ConfigDict(frozen=True)
+
+    name: str
+    course_start: int = Field(ge=1)
+    course_end: int = Field(ge=1)
+    edge_type: EdgeType
+    novel_assumption_ref: str | None = None
+    active_faces: list[Literal["north", "east", "south", "west"]] = Field(default=["south"])
+    grade_tan_theta: float = Field(default=0.085, gt=0.0, le=2.0)
+    lanes_up: int = Field(default=2, ge=1)
+    lanes_down: int = Field(default=1, ge=0)
+    lane_width_m: float = Field(default=3.5, gt=0.5)
+    corner_turn_pad_m: float = Field(default=5.0, gt=0.5)
+    retaining_wall_type: Literal[
+        "none_unretained", "tafla_mudbrick_cellular", "dressed_stone_retained", "internal_masonry"
+    ] = "tafla_mudbrick_cellular"
+    lubricant: Literal["dry_sand", "wetted_sand", "wetted_tafla_sleepers", "rolling_wood"] = (
+        "wetted_tafla_sleepers"
+    )
+    haul_unit: Literal["human_gang", "oxen_team", "elephant_team", "counterweight", "buoyancy"] = "human_gang"
+    rope_redirection: Literal["none", "fixed_wood_bollard", "rotating_sheave"] = "none"
+    rope_count: int = Field(default=4, ge=1)
+    rope_diameter_m: float = Field(default=0.05, gt=0.005)
+    runaway_arrest: Literal["none", "bollard_chock_stations", "ratchet_timber_posts"] = (
+        "bollard_chock_stations"
+    )
+    recycle_into_upper_core_fraction: float = Field(default=0.0, ge=0.0, le=0.95)
+    spoil_sink: str = "giza_main_quarry_depression"
+    water_shaft_lined: bool = False
+    water_source: Literal["nile_manual_lift", "green_sahara_catchment"] = "nile_manual_lift"
+    parallel_tracks_per_face: int = Field(default=1, ge=1)
+    availability: float = Field(default=0.90, gt=0.1, le=1.0)  # MTBF / (MTBF + MTTR)
+
+    @model_validator(mode="after")
+    def _validate_courses(self) -> LiftingPhase:
+        if self.course_end < self.course_start:
+            raise ValueError(
+                f"LiftingPhase {self.name}: course_end ({self.course_end}) "
+                f"< course_start ({self.course_start})"
+            )
+        if self.edge_type == EdgeType.NOVEL_EDGE and not self.novel_assumption_ref:
+            raise ValueError(f"LiftingPhase {self.name}: novel_edge requires novel_assumption_ref")
+        return self
+
+
+class MegalithPlan(BaseModel):
+    """Dedicated plan for the 43 Aswan granite beams (25-70 t at 43-65 m) and chevrons."""
+
+    model_config = ConfigDict(frozen=True)
+
+    delivery_mechanism: EdgeType = EdgeType.STRAIGHT_RAMP
+    handover_elevation_m: float = Field(default=49.0, ge=0.0)
+    final_lift_mechanism: EdgeType = EdgeType.STRAIGHT_RAMP
+    grade_tan_theta: float = Field(default=0.08, gt=0.0, le=1.5)
+    corridor_width_m: float = Field(default=6.0, gt=1.0)
+    has_90deg_turns: bool = False
+    turn_pad_width_m: float = Field(default=10.0, gt=1.0)
+    rope_redirection: Literal["none", "fixed_wood_bollard", "rotating_sheave"] = "none"
+    rope_count: int = Field(default=16, ge=1)
+    rope_diameter_m: float = Field(default=0.07, gt=0.01)
+    lubricant: Literal["dry_sand", "wetted_sand", "wetted_tafla_sleepers", "rolling_wood"] = (
+        "wetted_tafla_sleepers"
+    )
+    haul_unit: Literal["human_gang", "oxen_team", "elephant_team", "counterweight", "buoyancy"] = "human_gang"
+    burst_heave_and_chock: bool = False
+    runaway_arrest: Literal["none", "bollard_chock_stations", "ratchet_timber_posts"] = (
+        "bollard_chock_stations"
+    )
+    bridging_over_grand_gallery: bool = True
+    novel_assumption_ref: str | None = None
+
+
+class SurveyingAndFinishing(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    corners_kept_exposed: int = Field(default=3, ge=0, le=4)
+    has_internal_or_notched_sightlines: bool = False
+    casing_sequence: Literal[
+        "casing_first_rough_boss_top_down_dress", "pre_dressed_placement", "scaffold_casing_last"
+    ] = "casing_first_rough_boss_top_down_dress"
+
+
+class ConstructionPlan(BaseModel):
+    """Declarative candidate engineering design evaluated by Engine 1 & Engine 2."""
+
+    model_config = ConfigDict(frozen=True)
+
+    plan_id: str
+    site_id: str = "giza-khufu"
+    mode: Literal["mode_a_sandbox", "mode_b_worldview"] = "mode_a_sandbox"
+    worldview_id: str | None = None
+    description: str = ""
+    disputed_assumptions: DisputedAssumptions = Field(default_factory=DisputedAssumptions)
+    novel_assumptions: list[NovelAssumption] = Field(default_factory=list)
+    lifting_phases: list[LiftingPhase] = Field(min_length=1)
+    megalith_plan: MegalithPlan = Field(default_factory=MegalithPlan)
+    surveying_and_finishing: SurveyingAndFinishing = Field(default_factory=SurveyingAndFinishing)
+
+    def get_novel_assumption(self, ref_id: str) -> NovelAssumption:
+        for na in self.novel_assumptions:
+            if na.id == ref_id:
+                return na
+        raise KeyError(f"Unknown novel_assumption_ref: {ref_id}")
+
+
+class WorldviewPreset(BaseModel):
+    """Frozen disputed-assumption bundle for Mode B evaluation."""
+
+    model_config = ConfigDict(frozen=True)
+
+    worldview_id: str
+    name: str
+    description: str
+    disputed_assumptions: DisputedAssumptions
+    allow_novel_assumptions: bool = False
+
+
+class SimulatorConfig(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    supply_mode: Literal["infinite_base", "coupled"] = "infinite_base"
+    primitive_corner: Literal["low", "central", "high"] = "central"
+    bedrock_corner: Literal["low", "central", "high"] = "central"
+    stochastic_runs: int = Field(default=0, ge=0)
+    seed: int = 42
+
+
+class GateResult(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    gate_id: str
+    name: str
+    status: GateStatus
+    min_margin: float  # >0 = safe headroom, <0 = violation magnitude
+    governing_equation: str
+    worst_elevation_m: float
+    worst_course: int
+    details: dict[str, float | str | int | bool] = Field(default_factory=dict)
+    violations: list[str] = Field(default_factory=list)
+
+
+class ConcordanceReport(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    category: ConcordanceCategory
+    attested_matches: list[str] = Field(default_factory=list)
+    novel_unattested: list[str] = Field(default_factory=list)
+    t1_t2_tensions: list[str] = Field(default_factory=list)
+    predicted_testable_traces: list[str] = Field(default_factory=list)
+
+
+class FeasibilityReport(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    plan_id: str
+    site_id: str
+    supply_mode: Literal["infinite_base", "coupled"]
+    input_hash: str
+    overall_physics_verdict: Literal["PASS", "HARD_FAIL"]
+    overall_worldview_verdict: Literal["PASS", "WORLDVIEW_FAIL", "N/A"]
+    gates: dict[str, GateResult]
+    estimated_years_total: float
+    estimated_years_bulk_stacking: float
+    estimated_years_granite_campaign: float
+    estimated_years_temp_works_and_finishing: float
+    peak_deck_workers: int
+    peak_total_stacking_workers: int
+    total_temp_fill_m3: float
+    embodied_mechanical_energy_tj: float
+    gravity_floor_monument_tj: float
+    bottleneck_summary: list[str]
+    concordance: ConcordanceReport

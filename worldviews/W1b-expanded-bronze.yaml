@@ -1,0 +1,20 @@
+worldview_id: "W1b"
+name: "Expanded Bronze-Age Mechanics"
+description: "4th-Dynasty era & materials, allowing plausible unpreserved wooden/rope machinery (sheaves, cradles, internal ramps, counterweights) and optional oxen."
+allow_novel_assumptions: false
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: "late_ahp_arid"
+  max_duration_years: 30.0
+  peak_workforce: 45000
+  working_days_per_year: 300
+  effective_shift_hours: 9.0
+  nile_access: "khufu_branch_seasonal"
+  stone_form: "solid_quarried"
+  draft_animals:
+    donkeys: 1500
+    oxen: 400
+    elephants: 0
+  allowed_tech_tiers:
+    - "old_kingdom_attested"
+    - "unpreserved_bronze_age_wood_rope"

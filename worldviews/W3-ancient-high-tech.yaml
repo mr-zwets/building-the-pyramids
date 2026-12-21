@@ -1,0 +1,22 @@
+worldview_id: "W3"
+name: "Ancient High-Tech / Novel Stone Manipulation"
+description: "Parameterized advanced cutting or powered lifting (must still close Tier-1 physics, deck area, queueing, and trace accounting)."
+allow_novel_assumptions: true
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: "late_ahp_arid"
+  max_duration_years: 20.0
+  peak_workforce: 15000
+  working_days_per_year: 300
+  effective_shift_hours: 10.0
+  nile_access: "khufu_branch_seasonal"
+  stone_form: "solid_quarried"
+  draft_animals:
+    donkeys: 500
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - "old_kingdom_attested"
+    - "unpreserved_bronze_age_wood_rope"
+    - "hardened_alloy_mechanical"
+    - "novel_stone_manipulation"

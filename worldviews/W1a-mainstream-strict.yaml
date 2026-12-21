@@ -1,0 +1,19 @@
+worldview_id: "W1a"
+name: "Mainstream 4th-Dynasty Consensus (Strict)"
+description: "Strictly T2-attested <= 4th-Dynasty tools, 20-27 yr Khufu reign, 15k-35k workforce, Khufu/Ahramat Nile branch, human haulers."
+allow_novel_assumptions: false
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: "late_ahp_arid"
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  nile_access: "khufu_branch_seasonal"
+  stone_form: "solid_quarried"
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+    - "old_kingdom_attested"
