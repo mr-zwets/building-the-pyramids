@@ -1,0 +1,85 @@
+# Building the Pyramids
+
+A constraint-based physical, logistical, and multi-agent engineering testbed for investigating how
+the Great Pyramid of Giza (Khufu) could have been built — and a reusable framework for testing
+construction hypotheses across other monumental and megalithic sites.
+
+No simulation code is implemented yet. Phase 1 is the complete markdown specification: the physical
+model and hard engineering gates, the evidence and epistemology rules, the disputed-fact axes and
+experimental modes, a neutral catalog of published and fringe construction theories, the Great
+Pyramid site dossier, and the vertical-slice architecture and build order for the simulation and
+agent benchmark that follow.
+
+## Overview
+
+Most debates about pyramid construction fail in one of two opposite ways: either they over-conform
+to a textbook narrative and quietly hand-wave real bottlenecks (ramp volume, 60-tonne granite corner
+turns, mortar kiln fuel, survey sightlines), or they jump to exotic claims without checking whether
+the alternative actually closes mass, energy, stress, geometry, and logistics.
+
+This repository replaces prose advocacy with an open, physics-disciplined engineering sandbox:
+
+- **Creativity disciplined by physics, not orthodoxy.** The goal is *not* to validate mainstream
+  Egyptology. Many of the sharpest insights come from unconventional or fringe ideas — or from
+  mechanisms nobody has proposed yet. Agents are explicitly encouraged to explore out-of-the-box
+  hypotheses and declare novel or weird assumptions (`NovelAssumption`) as long as they state exact
+  physical parameters (forces, power, geometry, consumables) and name the observable physical traces
+  their assumptions predict.
+- **Separate undisputed physical facts from disputed assumptions.** What is directly measurable on
+  the plateau today (geometry, orientation, chambers, granite monoliths, stone petrography) is
+  locked. Uncertain physical estimates (internal bedrock hillock volume, exact block count, seasonal
+  Nile stage) carry explicit uncertainty bands. Genuinely disputed variables (age/climate, river
+  configuration, technology level, population, draft animals including oxen or elephants, build
+  duration, lifting architecture) stay explicit, editable parameters.
+- **Run two complementary experimental modes.**
+  - **Mode A — Open Creative Pharaoh Sandbox (run first):** Give agents only the locked physical
+    monument and invariant laws of physics. Let them pick generous disputed facts — and invent novel
+    assumptions — to find *any* end-to-end buildable plan first. Then tighten assumptions step by
+    step to discover which assumptions actually do the real physics work and which bottlenecks are
+    universal physical walls.
+  - **Mode B — Fixed Worldviews & Wildcard Arena:** Test agents inside coherent named worlds
+    (Mainstream 4th Dynasty, Expanded Bronze-Age Mechanics, Much Older / Green Sahara Pyramid,
+    Ancient High-Tech Stone Manipulation, Cast Geopolymer, Mass Corvée / Multi-Generational) plus a
+    dedicated Wildcard Track for agent-invented approaches.
+- **Decouple "Just Stack the Blocks" from the full supply chain.** Build **Engine 1** first:
+  assume the dressed blocks are already sitting at the base ($z = 0$) and pit lifting/stacking
+  architectures (external ramps, internal ramps, water elevators, counterweights, levers, hybrids,
+  and novel agent designs) head-to-head on six fail-fast physics gates plus a 2D discrete-event
+  congestion spot-checker. Then bolt on **Engine 2** (quarries, seasonal Nile barges, tool wear,
+  mortar fuel, human/animal logistics) across a clean staging-buffer boundary.
+- **One site first, extensible by design.** Khufu's Great Pyramid at Giza is Site #1 because it is
+  the best-measured and most tightly constrained monument of antiquity. Site data stays cleanly
+  isolated from the physics engine so other Egyptian pyramids (Djoser, Meidum, Bent, Red, Khafre,
+  Menkaure) and non-Egyptian megalithic sites (Baalbek, Puma Punku, Sacsayhuamán, Göbekli Tepe) can
+  plug in without modifying the engine.
+
+## Document Map
+
+| Document | Covers |
+|---|---|
+| [AGENTS.md](AGENTS.md) | working rules for humans and AI agents: anti-overconformity charter, epistemic lock tags, `NovelAssumption` rules, SI units, and writing style |
+| [docs/physical-model.md](docs/physical-model.md) | the engineering model: coupled mass/volume identity, Engine 1's six fail-fast physics gates (G1–G6), Engine 2's upstream supply and metabolic accounting, `NovelAssumption` physics contract, primitives, outputs, and open questions |
+| [docs/evidence-and-epistemology.md](docs/evidence-and-epistemology.md) | how archaeological, geological, textual, and experimental evidence meets the model: orthogonal Source Tiers (`T1–T4`) vs. Epistemic Lock Status, the 2×3 feasibility-vs-concordance matrix, symmetric trace accounting, and Evidence Track (E1–E5) |
+| [docs/scenarios.md](docs/scenarios.md) | the canonical Disputed-Facts Table, Mode A (Pharaoh Sandbox + Tightening Ratchet), Mode B (Worldviews W1–W6), orthogonal evaluation modifiers, and two-tier falsification rules |
+| [docs/theories.md](docs/theories.md) | neutral engineering catalog of major, recent (through 2025/2026), and fringe pyramid construction theories — sequencing, external/internal/edge-integrated ramps, levers, rockers, counterweights, hydraulics, geopolymers, and alternative stone-working claims |
+| [docs/prior-art.md](docs/prior-art.md) | inventory of prior quantitative/computational reconstructions (Rosell Roig 2025/2026, Dubray & Choi 2026, K-Dense, Craig Smith, Houdin/Dassault), the quarry-bound vs. ramp-bound tension, and reusable open E1–E3 datasets |
+| [docs/framework.md](docs/framework.md) | software and multi-agent benchmark architecture: Engine 1 (macro + 2D micro-DES spot-checker) vs. Engine 2 (coupled supply network), compute budget & caching guardrails, invariants, and 6-phase vertical-slice build order |
+| [docs/plan-schema-and-agent-protocol.md](docs/plan-schema-and-agent-protocol.md) | declarative YAML/JSON contracts (`ConstructionPlan`, `NovelAssumption`, `FeasibilityReport`) and the Pharaoh Agent experimental protocol (information barriers, iteration budgets, archival format) |
+| [docs/sites/giza-khufu.md](docs/sites/giza-khufu.md) | Site #1 dossier: Khufu's Great Pyramid geometry, coupled masonry/bedrock bounds, granite monoliths, internal chambers/voids, quarries (including basalt), seasonal Nile/paleoclimate data, mortar C-14, draft animals, and the template contract for future sites |
+
+## Project Roadmap
+
+1. **Phase 1 — Specification (current commit).** Pure markdown specification, neutral theory
+   catalog, Khufu site dossier, and vertical-slice simulation plan.
+2. **Evidence Track (E1–E5).** Primary-source compilation into structured, cited datasets under
+   `evidence/` (Petrie, Cole, Dash, Lehner, Arnold, Stocks, Klemm & Klemm, Tallet / Merer, Ghoneim
+   et al. Ahramat Branch, ScanPyramids, mortar C-14, experimental trials).
+3. **Simulation Track (Phases 0–6).** Core schemas and closed-form bounds (Phase 0) → Engine 1
+   "Just Stack the Blocks" end-to-end MVP (Phase 1) → 2D Micro-DES spot-checker & stochastic
+   calibration (Phase 2) → Engine 2 coupled upstream supply chain (Phase 3) → canonical theory
+   baselines & shadow-price API (Phase 4) → Mode A & Mode B multi-agent Pharaoh benchmark (Phase 5)
+   → cross-site expansion (Phase 6).
+
+## Status
+
+Phase 1 specification complete and ready to kick off Evidence Track E1 and Simulation Phase 0.
