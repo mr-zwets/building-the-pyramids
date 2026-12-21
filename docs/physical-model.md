@@ -185,10 +185,13 @@ loops feeding the $z = 0$ staging yard:
      consumables for any W3/novel tooling).
    - **Timber & rope:** Imported cedar vs. local acacia/sycamore replacement rates; natural-fiber
      rope fatigue retirement.
-4. **Human Workforce & Agricultural Coupling:** Skill stratification (master masons, surveyors,
-   riggers, smiths vs. seasonal haulers), caloric intake ($3{,}000\text{--}4{,}500\text{ kcal/day}$),
-   potable water ($6\text{--}10\text{ L/day}$ in Egyptian heat), camp/bakery/water-carrier overhead,
-   and agricultural harvest opportunity cost.
+4. **Human Workforce, Labor Regime & Shift Scheduling:** Explicit `labor_regime`
+   (`permanent_professionals` | `rotating_corvee_plus_pros` | `coerced_slaves`) and
+   `shifts_per_day` (`1` vs. `2` staggered shifts avoiding midday heat). Couples skill
+   stratification (master masons, surveyors, riggers, smiths vs. haulers), sustained mechanical
+   power (`45–65 W` undernourished/coerced vs. `80–100 W` well-fed pros), stone breakage/rework
+   rates and breakdown `MTTR`, guard/overseer overhead, caloric intake ($3{,}000\text{--}4{,}500\text{ kcal/day}$),
+   potable water ($6\text{--}10\text{ L/day}$), and 365-day vs. seasonal agricultural camp upkeep.
 5. **Draft-Animal Logistics (When Enabled):** Explicit biological ledger for donkeys, oxen
    ($\sim 10\text{--}15\text{ kg}$ dry fodder + $40\text{--}60\text{ L}$ water/day), and North
    African/Atlas elephants ($\sim 150\text{--}250\text{ kg}$ forage + $100\text{--}200\text{ L}$

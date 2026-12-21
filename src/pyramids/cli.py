@@ -114,6 +114,63 @@ def cmd_eval(plan_path: Path) -> None:
     print(f"Concordance: {rep.concordance.category.value}")
 
 
+def cmd_sensitivity(plan_path: Path | None = None) -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+    target = plan_path or (repo_root() / "plans" / "baselines" / "02-hybrid-external-ramp.yaml")
+    base = load_plan(target)
+    cfg = SimulatorConfig(supply_mode="infinite_base")
+
+    print(f"=== Engine 1 Labor & Schedule Sensitivity ({base.plan_id}) ===")
+    print("\n1. Workforce size (8.5 h/day, 300 d/yr):")
+    for wf in (2000, 5000, 10000, 15000, 25000, 35000, 100000):
+        p = base.model_copy(
+            update={
+                "disputed_assumptions": base.disputed_assumptions.model_copy(
+                    update={"peak_workforce": wf, "effective_shift_hours": 8.5, "working_days_per_year": 300}
+                )
+            }
+        )
+        r = evaluate_plan(site, prims, p, cfg)
+        print(
+            f"  workforce={wf:6d} | years={r.estimated_years_total:5.1f} "
+            f"(bulk={r.estimated_years_bulk_stacking:4.1f}, temp={r.estimated_years_temp_works_and_finishing:4.1f}) "
+            f"| {r.overall_physics_verdict}"
+        )
+
+    print("\n2. Effective shift hours/day (25,000 workers, 300 d/yr):")
+    for hrs in (5.0, 6.5, 8.5, 10.0, 12.0):
+        p = base.model_copy(
+            update={
+                "disputed_assumptions": base.disputed_assumptions.model_copy(
+                    update={
+                        "peak_workforce": 25000,
+                        "effective_shift_hours": hrs,
+                        "working_days_per_year": 300,
+                    }
+                )
+            }
+        )
+        r = evaluate_plan(site, prims, p, cfg)
+        print(f"  shift={hrs:4.1f} h/d | years={r.estimated_years_total:5.1f} | {r.overall_physics_verdict}")
+
+    print("\n3. Working days/year (25,000 workers, 8.5 h/day):")
+    for days in (120, 200, 250, 300, 350):
+        p = base.model_copy(
+            update={
+                "disputed_assumptions": base.disputed_assumptions.model_copy(
+                    update={
+                        "peak_workforce": 25000,
+                        "effective_shift_hours": 8.5,
+                        "working_days_per_year": days,
+                    }
+                )
+            }
+        )
+        r = evaluate_plan(site, prims, p, cfg)
+        print(f"  days={days:3d}/yr   | years={r.estimated_years_total:5.1f} | {r.overall_physics_verdict}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -121,6 +178,8 @@ def main() -> None:
     sub.add_parser("benchmark", help="Run Engine 1 benchmark across plans/baselines/*.yaml")
     p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
     p_eval.add_argument("plan", type=Path)
+    p_sens = sub.add_parser("sensitivity", help="Run Engine 1 workforce/shift/calendar sensitivity sweeps")
+    p_sens.add_argument("plan", type=Path, nargs="?", default=None)
 
     args = parser.parse_args()
     if args.cmd == "bounds":
@@ -129,6 +188,8 @@ def main() -> None:
         cmd_benchmark()
     elif args.cmd == "eval":
         cmd_eval(args.plan)
+    elif args.cmd == "sensitivity":
+        cmd_sensitivity(args.plan)
 
 
 if __name__ == "__main__":

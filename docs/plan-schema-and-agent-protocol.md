@@ -29,6 +29,10 @@ disputed_assumptions:
   climate_regime: "late_ahp_arid" # "late_ahp_arid" | "green_sahara_wet"
   max_duration_years: 27
   peak_workforce: 28000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1               # 1 or 2 (staggered dawn + late-afternoon shifts avoiding midday heat)
+  labor_regime: "rotating_corvee_plus_pros" # permanent_professionals | rotating_corvee_plus_pros | coerced_slaves
   nile_access: "khufu_branch_seasonal"
   stone_form: "solid_quarried"    # "solid_quarried" | "partial_cast_core" | ...
   draft_animals:

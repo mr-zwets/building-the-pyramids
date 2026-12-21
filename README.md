@@ -87,6 +87,7 @@ uv sync
 uv run pytest                  # unit, invariant, and Engine 1 gate tests
 uv run pyramids bounds         # Phase 0 closed-form physical bounds
 uv run pyramids benchmark      # Engine 1 ('Just Stack the Blocks') 10-plan benchmark
+uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
 uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml
 ```
 

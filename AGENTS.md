@@ -37,6 +37,7 @@ uv run mypy                           # strict typecheck
 uv run pytest                         # unit, invariant & Engine 1 tests (passes before calling done)
 uv run pyramids bounds                # Phase 0 closed-form physical bounds
 uv run pyramids benchmark             # Engine 1 comparative benchmark across plans/baselines/
+uv run pyramids sensitivity           # Engine 1 workforce, shift-hours & working-days sensitivity
 uv run pyramids eval <plan.yaml>      # inspect gate-by-gate physics & concordance for one plan
 ```
 
