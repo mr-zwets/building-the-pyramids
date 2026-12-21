@@ -84,12 +84,14 @@ This repository replaces prose advocacy with an open, physics-disciplined engine
 
 ```bash
 uv sync
-uv run pytest                  # unit, invariant, Engine 1 & Phase 2 Micro-DES tests
+uv run pytest                  # unit, invariant, Engine 1, Micro-DES & Engine 2 tests
 uv run pyramids bounds         # Phase 0 closed-form physical bounds
 uv run pyramids benchmark      # Engine 1 ('Just Stack the Blocks') 10-plan benchmark
 uv run pyramids audit          # Phase 2 2D SimPy/shapely Micro-DES + 100-seed Monte Carlo P50/P90
+uv run pyramids coupled        # Phase 3 full Engine 1 + Engine 2 coupled supply audit (G1-G7)
+uv run pyramids labor-compare  # compare slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry
 uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
-uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --micro-des --shocks 100
+uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100
 ```
 
 ## Status
@@ -97,8 +99,10 @@ uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --micro-des -
 - **Spec Phase:** Complete (11 pure-markdown specification docs).
 - **Evidence Track E1 + E3 core:** Complete (`evidence/sites/giza-khufu/`, `evidence/primitives.yaml`,
   `docs/evidence-origins.md` including 2024–2026 ScanPyramids/Sahure/Ahramat updates).
-- **Simulation Phase 0, Phase 1 (Engine 1 MVP) & Phase 2 (2D Micro-DES + Monte Carlo Shocks):**
-  Complete and verified (`ruff`, strict `mypy`, `pytest` 8/8 passing; full 10-plan audit runs in
-  `0.48 s`, findings logged in [docs/findings.md](docs/findings.md)).
-- **Next up:** Phase 3 (Engine 2 coupled quarry, seasonal Nile, `labor_regime`, consumables &
-  365-day fauna supply network) and Phase 4 (shadow-price API & full baseline sweeps).
+- **Simulation Phases 0–3 (Bounds, Engine 1 MVP, 2D Micro-DES + Shocks, Engine 2 Coupled Supply):**
+  Complete and verified (`ruff`, strict `mypy` across 17 files, `pytest` 12/12 passing; full
+  10-plan coupled + Micro-DES + 100-seed audit runs in `0.49 s`, logged in
+  [docs/findings.md](docs/findings.md)).
+- **Next up:** Phase 4 (finite-difference `shadow_prices` API, `% weeks binding` attribution,
+  steelmanned theory upgrades & 2,000-point phase diagrams) and Phase 5 (Dual-Mode Pharaoh Agent
+  Benchmark: Mode A Creative Sandbox + Tightening Ratchet & Mode B Fixed Worldviews + Wildcard W6).

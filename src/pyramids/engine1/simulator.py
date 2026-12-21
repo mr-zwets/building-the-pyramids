@@ -20,6 +20,7 @@ from pyramids.core.schemas import (
     WorldviewPreset,
 )
 from pyramids.engine1.gates import evaluate_engine1_gates
+from pyramids.engine2.supply import evaluate_engine2_supply
 from pyramids.micro_des.spot_checker import run_micro_des_audit
 from pyramids.micro_des.stochastic import run_stochastic_shocks
 
@@ -176,13 +177,43 @@ def evaluate_plan(
     )
     congestion_pen = micro_audit.congestion_penalty_applied if micro_audit else 1.0
 
+    # Optional Phase 3: Engine 2 coupled upstream supply, consumables, labor regime & fauna
+    gates_out = dict(m.gates)
+    engine2_rep = None
+    effective_bulk_years = m.bulk_stacking_years
+    effective_total_years = m.total_years
+    bottlenecks_out = list(m.bottleneck_summary)
+
+    if cfg.supply_mode == "coupled":
+        engine2_rep, gate_g7 = evaluate_engine2_supply(
+            site,
+            primitives,
+            plan,
+            engine1_bulk_years=m.bulk_stacking_years,
+            engine1_peak_stack_workers=m.peak_total_stacking_workers,
+            corner=cfg.primitive_corner,
+            bedrock_corner=cfg.bedrock_corner,
+        )
+        gates_out["G7"] = gate_g7
+        # Coupled schedule cannot outrun quarry extraction or Tura seasonal barges!
+        effective_bulk_years = max(
+            m.bulk_stacking_years,
+            engine2_rep.quarry_constrained_years,
+            engine2_rep.tura_barge_years,
+        )
+        effective_total_years = (
+            effective_bulk_years + m.granite_campaign_years + 0.65 * m.temp_works_and_finishing_years
+        )
+        if gate_g7.status == GateStatus.HARD_FAIL and gate_g7.violations:
+            bottlenecks_out.insert(0, f"G7 (HARD_FAIL): {gate_g7.violations[0]}")
+
     # Optional Phase 2: Seeded Monte Carlo operational shock engine (P50/P90/P99)
     stoch_summary = (
         run_stochastic_shocks(
             site,
             primitives,
             plan,
-            base_bulk_years=m.bulk_stacking_years,
+            base_bulk_years=effective_bulk_years,
             base_granite_years=m.granite_campaign_years,
             base_temp_finish_years=m.temp_works_and_finishing_years,
             congestion_penalty=congestion_pen,
@@ -193,8 +224,8 @@ def evaluate_plan(
         else None
     )
 
-    # Tier-1 Universal Physics Verdict (G1-G6 hard fails + Micro-DES 2D deadlocks)
-    any_hard_fail = any(g.status == GateStatus.HARD_FAIL for g in m.gates.values())
+    # Tier-1 Universal Physics Verdict (G1-G7 hard fails + Micro-DES 2D deadlocks)
+    any_hard_fail = any(g.status == GateStatus.HARD_FAIL for g in gates_out.values())
     if micro_audit and micro_audit.deadlocks_detected > 0:
         any_hard_fail = True
     physics_verdict: Literal["PASS", "HARD_FAIL"] = "HARD_FAIL" if any_hard_fail else "PASS"
@@ -207,9 +238,9 @@ def evaluate_plan(
         input_hash=stable_input_hash(site.site_id, plan, cfg),
         overall_physics_verdict=physics_verdict,
         overall_worldview_verdict=wv_verdict,
-        gates=m.gates,
-        estimated_years_total=round(m.total_years, 2),
-        estimated_years_bulk_stacking=round(m.bulk_stacking_years, 2),
+        gates=gates_out,
+        estimated_years_total=round(effective_total_years, 2),
+        estimated_years_bulk_stacking=round(effective_bulk_years, 2),
         estimated_years_granite_campaign=round(m.granite_campaign_years, 2),
         estimated_years_temp_works_and_finishing=round(m.temp_works_and_finishing_years, 2),
         peak_deck_workers=m.peak_deck_workers,
@@ -217,8 +248,9 @@ def evaluate_plan(
         total_temp_fill_m3=round(m.total_temp_fill_m3, 1),
         embodied_mechanical_energy_tj=round(m.embodied_mechanical_energy_tj, 2),
         gravity_floor_monument_tj=round(grav.e_monument_above_base_tj, 2),
-        bottleneck_summary=m.bottleneck_summary,
+        bottleneck_summary=bottlenecks_out[:4],
         concordance=_classify_concordance(plan),
         micro_des_audit=micro_audit,
         stochastic_summary=stoch_summary,
+        engine2_report=engine2_rep,
     )

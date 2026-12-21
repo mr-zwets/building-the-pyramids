@@ -27,6 +27,7 @@ from pyramids.core.schemas import (
     PrimitiveSet,
     SiteDossier,
 )
+from pyramids.engine2.supply import labor_regime_factors
 
 Corner = Literal["low", "central", "high"]
 
@@ -817,10 +818,14 @@ def evaluate_engine1_gates(
     # =========================================================================
     # GATE G6: Course-by-Course Throughput, Congestion & Granite Gauntlet
     # =========================================================================
+    labor_prof = labor_regime_factors(plan.disputed_assumptions.labor_regime)
     work_days_yr = plan.disputed_assumptions.working_days_per_year
     shift_hrs = plan.disputed_assumptions.effective_shift_hours
-    # Midday heat & shift walk-up transit derating (~15% average loss)
-    net_shift_s = shift_hrs * 3600.0 * 0.85
+    shifts_day = plan.disputed_assumptions.shifts_per_day
+    # 2 staggered shifts dodge midday heat (~10% better heat derating, ~1.78x daily corridor hours)
+    shift_heat_factor = 0.85 if shifts_day == 1 else 0.90
+    daily_shift_mult = 1.0 if shifts_day == 1 else 1.78
+    net_shift_s = shift_hrs * 3600.0 * shift_heat_factor * daily_shift_mult
 
     low_band_vol = sum(c.core_volume_m3 for c in site.courses if c.z_top_m <= 14.0)
     v_bedrock = site.gross_volume_m3 * f_bed
@@ -909,12 +914,14 @@ def evaluate_engine1_gates(
         max_deck_crews = max(1, int(c.area_m2 / 45.0))
         deck_cap_blocks_day = max_deck_crews * (net_shift_s / 1200.0)
 
-        # Corridor throughput cap
-        lane_blocks_day = lanes * bidir_factor * phase.availability * (net_shift_s / headway_s)
+        # Corridor throughput cap (modulated by labor_regime availability & rework breakage)
+        eff_avail = min(1.0, phase.availability * labor_prof.availability_multiplier)
+        rework_div = 1.0 + labor_prof.breakage_rework_rate
+        lane_blocks_day = (lanes * bidir_factor * eff_avail * (net_shift_s / headway_s)) / rework_div
 
         # Workforce energy/hauling cap (Engine 1 stacking crew budget = ~55% of peak_workforce)
         avail_stack_workers = int(plan.disputed_assumptions.peak_workforce * 0.55)
-        p_hum_w = primitives.human_sustained_power_w.pick(corner)
+        p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
         # Average mechanical power capacity across stacking crew (include draft animals if used)
         animal_w = (
             plan.disputed_assumptions.draft_animals.oxen * 450.0

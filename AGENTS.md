@@ -34,10 +34,12 @@ The specification is eight documents in `docs/`, plus `README.md`. Read them bef
 ```bash
 uv run ruff check src tests scripts   # lint
 uv run mypy                           # strict typecheck
-uv run pytest                         # unit, invariant, Engine 1 & Phase 2 Micro-DES tests
+uv run pytest                         # unit, invariant, Engine 1, Micro-DES & Engine 2 tests
 uv run pyramids bounds                # Phase 0 closed-form physical bounds
 uv run pyramids benchmark             # Engine 1 comparative benchmark across plans/baselines/
 uv run pyramids audit                 # Phase 2 2D Micro-DES + 100-seed Monte Carlo P50/P90 audit
+uv run pyramids coupled               # Phase 3 full Engine 1 + Engine 2 coupled supply audit
+uv run pyramids labor-compare         # slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry test
 uv run pyramids sensitivity           # Engine 1 workforce, shift-hours & working-days sensitivity
 uv run pyramids eval <plan.yaml>      # inspect gate-by-gate physics & concordance for one plan
 ```

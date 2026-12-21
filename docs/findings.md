@@ -153,3 +153,49 @@ uv run pyramids audit
 - **Next major test (`Phase 3 / Engine 2`):** Coupling quarry-face concurrency (testing Dubray &
   Choi's 2026 quarry-bound finding), `labor_regime` + `shifts_per_day`, mortar kiln fuel
   (`~400–500 kt`), copper wear, seasonal Nile barges, and 365-day elephant/oxen upkeep.
+
+---
+
+## 2026-12-21 — Phase 3: Engine 2 Coupled Supply, Labor Regimes, Quarry Transition & 365-Day Fauna
+
+**Reproduction commands:**
+```bash
+uv run pyramids coupled
+uv run pyramids labor-compare
+uv run pyramids eval plans/baselines/10-wildcard-novel-cradle.yaml --coupled --micro-des --shocks 100
+```
+
+**Runtime:** **`0.49 s`** wall-clock for all 10 baselines with full Engine 1 + Engine 2 (`G1–G7`)
++ 5-course 2D `SimPy`/`shapely` Micro-DES + 100-seed Monte Carlo shocks.
+
+### 1. Resolving the Dubray & Choi (2026) vs. Rosell Roig (2025/2026) Bottleneck Tension
+Running `uv run pyramids labor-compare` on `10-wildcard-novel-cradle` exposes a sharp **quarry
+phase transition** controlled by the number of simultaneously active stepped quarry benches in
+Khufu's Main Quarry (`~900 m` horseshoe perimeter):
+
+| Configuration (`30k` cap, `27 yr` limit) | Verdict | Base | P90 | P(On-Time) | Quarry Rate | Binding Regime | Active Headcount (Support/Guards) |
+|---|---|---:|---:|---:|---:|---|---:|
+| **Single-bench quarry (Dubray test)** | `PASS` | 23.6 yr | 34.2 yr | **14%** | `331 m³/d` | **`QUARRY-BOUND`** | `3,586` (`740`) |
+| **Coerced slaves (1 shift, 2 benches)** | `PASS` | 24.4 yr | 35.4 yr | **8%** | `488 m³/d` | `lift-bound` | `5,196` (`1,485`) |
+| **Rotating corvée + pros (1 shift, 2 benches)** | `PASS` | 19.9 yr | 28.8 yr | **76%** | `512 m³/d` | `lift-bound` | `4,597` (`949`) |
+| **Permanent pros (1 shift, 2 benches)** | `PASS` | 18.9 yr | 27.3 yr | **88%** | `518 m³/d` | `lift-bound` | `4,524` (`876`) |
+| **Permanent pros (2 staggered shifts, 2 benches)** | `PASS` | **11.0 yr** | **15.6 yr** | **100%** | `1,037 m³/d` | `lift-bound` | `7,686` (`1,488`) |
+
+- **Takeaway 1 (Quarry vs. Lift):** With **1 active quarry bench** (`331 m³/day`, closely matching
+  Dubray & Choi's `283 m³/day`), the Giza Main Quarry starves the lifting system (`QUARRY-BOUND`,
+  only `14%` P(on-time)). Stepping the quarry into **2+ concurrent benches** raises extraction to
+  `512+ m³/day` (`13.9 yr` quarry time) and flips the pyramid back to **lift-bound**.
+- **Takeaway 2 (Slaves vs. Professionals):** Purely through physics (`0.68×` sustained power,
+  `12%` breakage/rework, `0.84×` breakdown availability, `22%` guard overhead), coerced slave labor
+  collapses on-time probability from **`88%` → `8%`** while requiring **+70% more non-productive
+  support/guard staff** (`1,485` vs. `876`). Conversely, running **2 staggered shifts** of
+  professionals (dawn + late afternoon avoiding midday heat) cuts completion to **`11.0 yr` base /
+  `15.6 yr` P90 (`100%` on-time)** with only `~7,700` active workers — consistent with Heit
+  el-Ghurab's permanent artisan housing scale.
+- **Takeaway 3 (365-Day Elephant Forage Trap):** `09-green-sahara-elephants` (`120` Atlas elephants
+  + `200` oxen + `400` donkeys) demands **`10.3 kt/yr`** (`~28 t/day`) of year-round forage. That
+  clears wet-savanna Green Sahara ceilings (`40 kt/yr`, `G7 PASS`) but **HARD-FAILS** arid
+  4th-Dynasty Giza (`6.0 kt/yr` ceiling).
+- **Takeaway 4 (Hidden Consumables):** Closing Engine 2 accounts for **`~318 kt`** of gypsum-lime
+  mortar requiring **`22.9 kt`** of kiln fuel, plus **`~100+ tonnes`** of copper lost to granite
+  and limestone abrasion — matching the copper contamination spikes measured in Giza harbor cores.

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import Literal
 
 from pyramids.bounds.closed_form import (
     compute_gravity_floor,
@@ -133,7 +134,12 @@ def cmd_benchmark(run_micro_des: bool = False, shocks: int = 0) -> None:
         )
 
 
-def cmd_eval(plan_path: Path, run_micro_des: bool = False, shocks: int = 0) -> None:
+def cmd_eval(
+    plan_path: Path,
+    run_micro_des: bool = False,
+    shocks: int = 0,
+    supply_mode: Literal["infinite_base", "coupled"] = "infinite_base",
+) -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
     plan = load_plan(plan_path)
@@ -142,7 +148,7 @@ def cmd_eval(plan_path: Path, run_micro_des: bool = False, shocks: int = 0) -> N
         prims,
         plan,
         SimulatorConfig(
-            supply_mode="infinite_base",
+            supply_mode=supply_mode,
             run_micro_des=run_micro_des,
             stochastic_runs=shocks,
         ),
@@ -154,6 +160,17 @@ def cmd_eval(plan_path: Path, run_micro_des: bool = False, shocks: int = 0) -> N
         )
         for v in gr.violations:
             print(f"       -> {v}")
+    if rep.engine2_report:
+        e2 = rep.engine2_report
+        print(
+            f"Engine 2 ({e2.labor_regime}, {e2.shifts_per_day} shift): "
+            f"quarry={e2.quarry_core_m3_per_day:.0f} m3/d ({e2.quarry_constrained_years:.1f} yr, "
+            f"{'QUARRY-BOUND' if e2.is_quarry_bound else 'lift-bound'}) | "
+            f"headcount={e2.peak_total_headcount_required:,} | "
+            f"food={e2.daily_human_food_mkcal:.1f}M kcal/d | "
+            f"mortar_fuel={e2.mortar_kiln_fuel_kt:.1f} kt | Cu_loss={e2.copper_abrasion_loss_tonnes:.1f} t | "
+            f"forage={e2.annual_animal_forage_kt:.1f} kt/yr"
+        )
     if rep.micro_des_audit:
         ma = rep.micro_des_audit
         print(
@@ -227,6 +244,73 @@ def cmd_sensitivity(plan_path: Path | None = None) -> None:
         print(f"  days={days:3d}/yr   | years={r.estimated_years_total:5.1f} | {r.overall_physics_verdict}")
 
 
+def cmd_coupled() -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100)
+    plans = sorted((repo_root() / "plans" / "baselines").glob("*.yaml"))
+
+    header = (
+        f"{'Plan ID':28s} | {'Phys':9s} | {'Yrs':5s} {'P90':5s} | {'QryYr':5s} {'QryBnd':6s} | "
+        f"{'Workers':7s} | {'Forage':7s} | {'Fuel':6s} | {'G7':4s}"
+    )
+    print("=== Engine 1 + Engine 2 Coupled Supply Audit (Micro-DES + 100 Shocks) ===")
+    print(header)
+    print("-" * len(header))
+    short = {"PASS": "OK", "MARGINAL": "MARG", "HARD_FAIL": "FAIL"}
+    for path in plans:
+        rep = evaluate_plan(site, prims, load_plan(path), cfg)
+        e2 = rep.engine2_report
+        assert e2 is not None
+        p90 = f"{rep.stochastic_summary.p90_years:5.1f}" if rep.stochastic_summary else "  -  "
+        g7 = short[rep.gates["G7"].status.value]
+        print(
+            f"{rep.plan_id:28s} | {rep.overall_physics_verdict:9s} | "
+            f"{rep.estimated_years_total:5.1f} {p90} | {e2.quarry_constrained_years:5.1f} "
+            f"{'YES' if e2.is_quarry_bound else 'no':6s} | {e2.peak_total_headcount_required:7,d} | "
+            f"{e2.annual_animal_forage_kt:5.1f}kt | {e2.mortar_kiln_fuel_kt:4.1f}kt | {g7:4s}"
+        )
+
+
+def cmd_labor_compare() -> None:
+    site = load_site("giza-khufu")
+    prims = load_primitives()
+    base = load_plan(repo_root() / "plans" / "baselines" / "10-wildcard-novel-cradle.yaml")
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100)
+
+    print(f"=== Labor Regime & Shift Comparison ({base.plan_id}, Coupled Engine 1+2) ===")
+    cases = [
+        ("Coerced slaves (1 shift)", "coerced_slaves", 1, 2),
+        ("Rotating corvee + pros (1 shift)", "rotating_corvee_plus_pros", 1, 2),
+        ("Permanent pros (1 shift)", "permanent_professionals", 1, 2),
+        ("Permanent pros (2 staggered shifts)", "permanent_professionals", 2, 2),
+        ("Single-bench quarry (Dubray test)", "rotating_corvee_plus_pros", 1, 1),
+    ]
+    for label, regime, shifts, benches in cases:
+        p = base.model_copy(
+            update={
+                "disputed_assumptions": base.disputed_assumptions.model_copy(
+                    update={
+                        "labor_regime": regime,
+                        "shifts_per_day": shifts,
+                        "quarry_active_benches": benches,
+                        "peak_workforce": 30000,
+                    }
+                )
+            }
+        )
+        r = evaluate_plan(site, prims, p, cfg)
+        e2 = r.engine2_report
+        ss = r.stochastic_summary
+        assert e2 is not None and ss is not None
+        print(
+            f"  {label:36s} | {r.overall_physics_verdict:9s} | yrs={r.estimated_years_total:4.1f} "
+            f"(P90={ss.p90_years:4.1f}, onTime={ss.on_time_probability * 100:3.0f}%) | "
+            f"quarry={e2.quarry_core_m3_per_day:5.0f} m3/d ({'QRY' if e2.is_quarry_bound else 'LFT'}) | "
+            f"headcount={e2.peak_total_headcount_required:6,d} (supp={e2.support_and_guard_workers:4,d})"
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -235,10 +319,13 @@ def main() -> None:
     p_bench.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
     p_bench.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
     sub.add_parser("audit", help="Run full Phase 2 Micro-DES + 100-seed Monte Carlo shock audit")
+    sub.add_parser("coupled", help="Run Phase 3 Engine 1 + Engine 2 coupled supply audit")
+    sub.add_parser("labor-compare", help="Compare slaves vs. corvee vs. professionals & 1 vs. 2 shifts")
     p_eval = sub.add_parser("eval", help="Evaluate a single ConstructionPlan YAML")
     p_eval.add_argument("plan", type=Path)
     p_eval.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
     p_eval.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
+    p_eval.add_argument("--coupled", action="store_true", help="Enable Engine 2 coupled supply (Gate G7)")
     p_sens = sub.add_parser("sensitivity", help="Run Engine 1 workforce/shift/calendar sensitivity sweeps")
     p_sens.add_argument("plan", type=Path, nargs="?", default=None)
 
@@ -249,8 +336,17 @@ def main() -> None:
         cmd_benchmark(run_micro_des=args.micro_des, shocks=args.shocks)
     elif args.cmd == "audit":
         cmd_benchmark(run_micro_des=True, shocks=100)
+    elif args.cmd == "coupled":
+        cmd_coupled()
+    elif args.cmd == "labor-compare":
+        cmd_labor_compare()
     elif args.cmd == "eval":
-        cmd_eval(args.plan, run_micro_des=args.micro_des, shocks=args.shocks)
+        cmd_eval(
+            args.plan,
+            run_micro_des=args.micro_des,
+            shocks=args.shocks,
+            supply_mode="coupled" if args.coupled else "infinite_base",
+        )
     elif args.cmd == "sensitivity":
         cmd_sensitivity(args.plan)
 

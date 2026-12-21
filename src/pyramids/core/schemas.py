@@ -248,6 +248,11 @@ class DisputedAssumptions(BaseModel):
     peak_workforce: int = Field(default=25000, ge=100, le=500000)
     working_days_per_year: int = Field(default=300, ge=60, le=365)
     effective_shift_hours: float = Field(default=8.5, gt=1.0, le=16.0)
+    shifts_per_day: int = Field(default=1, ge=1, le=2)
+    labor_regime: Literal["permanent_professionals", "rotating_corvee_plus_pros", "coerced_slaves"] = (
+        "rotating_corvee_plus_pros"
+    )
+    quarry_active_benches: int = Field(default=2, ge=1, le=5)
     nile_access: Literal["khufu_branch_seasonal", "year_round_canal", "green_sahara_catchment"] = (
         "khufu_branch_seasonal"
     )
@@ -472,6 +477,34 @@ class StochasticSummary(BaseModel):
     on_time_probability: float
 
 
+class Engine2Report(BaseModel):
+    """Coupled upstream supply, consumables, labor regime, and 365-day fauna ledger (Phase 3)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    quarry_core_m3_per_day: float
+    quarry_constrained_years: float
+    is_quarry_bound: bool
+    tura_barge_crews_required: int
+    tura_barge_years: float
+    granite_cutting_worker_years: float
+    mortar_total_kt: float
+    mortar_kiln_fuel_kt: float
+    copper_abrasion_loss_tonnes: float
+    peak_total_headcount_required: int
+    quarry_and_dressing_workers: int
+    stacking_workers: int
+    support_and_guard_workers: int
+    daily_human_food_mkcal: float
+    daily_human_water_m3: float
+    daily_animal_forage_tonnes: float
+    daily_animal_water_m3: float
+    annual_animal_forage_kt: float
+    labor_regime: str
+    shifts_per_day: int
+    governing_upstream_bottleneck: str
+
+
 class GateResult(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -519,3 +552,4 @@ class FeasibilityReport(BaseModel):
     concordance: ConcordanceReport
     micro_des_audit: MicroDesAudit | None = None
     stochastic_summary: StochasticSummary | None = None
+    engine2_report: Engine2Report | None = None
