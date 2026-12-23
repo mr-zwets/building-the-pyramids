@@ -61,6 +61,7 @@
       },
       "violations": [],
       "conditions": [
+        "Phase 'south-stepped-stone-ramp': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
         "Phase 'ledge-seated-hairpin-ramps': relies on a declared 31 kPa bond with the pyramid face (no measured value for such a joint)",
         "Phase 'ledge-seated-wrap-ramp': relies on a declared 31 kPa bond with the pyramid face (no measured value for such a joint)"
       ]
@@ -170,7 +171,7 @@
     "G7 (MARGINAL, margin=+0.05 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
     "G5 (MARGINAL, margin=+0.07 at z=65 m): Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (36 m long) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn. No extra people are charged, and the 3.5 min allowed per turn was never measured",
     "G2 (MARGINAL, margin=+0.16 at z=140 m): Phase 'apex-levers': levers work from steps only 0.64 m deep near the top (the scaffolding this needs is not designed or charged)",
-    "G3 (MARGINAL, margin=+0.28 at z=109 m): Phase 'ledge-seated-hairpin-ramps': relies on a declared 31 kPa bond with the pyramid face (no measured value for such a joint)"
+    "G3 (MARGINAL, margin=+0.28 at z=109 m): Phase 'south-stepped-stone-ramp': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",

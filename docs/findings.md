@@ -1223,3 +1223,29 @@ Google Gemini reviewed `v4.10` ([review](ai-workflow/gemini-review-v4.10.md)). T
 
 Reproduce: `uv run pyramids phase5`, `uv run pyramids phase6`, `uv run python scripts/tip_finish_check.py`, `uv run python scripts/swing_two_joints.py` and
 `uv run pytest tests/test_v411_gemini_review.py`. Gemini has not checked these fixes yet.
+
+---
+
+## 2026-12-23 — `v4.12`: Gaps Gemini Found in the `v4.11` Fixes
+
+Gemini checked `v4.11` ([check](ai-workflow/gemini-review-v4.11.md)). It called the fixes for five findings right and for four incomplete, still disagreed on part of finding 2, and found an error in our lever-top helper. Decisions
+were written before the plans were rerun ([response](ai-workflow/gemini-review-v4.11-response.md)).
+
+| Gap | Now |
+|---|---|
+| Levers without a return lane ran at 42% speed | Full speed; levers send nothing back down. The lever-finished templates and tests of `v4.11` were too slow |
+| Rope friction at a bend was missing for oxen, elephants and directly hauled novel machines | Charged: a team of 22 oxen becomes 38 round a wooden post |
+| Granite ramp missed when it was a novel type or when the block ramp stood on another side; wetted even when dry | One function finds it for G1, G2 and G7; only wet surfaces are wetted |
+| Ground pressure under loose ramps used the full height | Height at the base edge |
+| Rope posts in a stone-walled ramp filled with loose stone passed silently | A condition |
+| Two slopes for loose sides; rope thickness judged for levers | One slope; not judged |
+
+**Results:** no verdict changed for any of the 38 plans. The Traditionalist gets a seventh condition: the rope posts of its south ramp stand in loose fill. All other figures of the five newest plans are the same.
+Cross-site templates with a lever top are 0.6 to 2.2 years faster than in `v4.11`; Houdin's tunnel at Khafre stays over budget.
+
+- **The Traditionalist's lower stone need (2.90M to 2.63M m³) has a price.** Its ramp is now cheaper as two stone walls with loose fill than as solid stone, and much of that fill comes from quarry waste.
+  That is also why its rope posts lose their solid footing.
+- **Block shape.** The 1.30 m block width is a default in the code, not site data. The block masses were generated from a square footprint, so 140 of 210 courses have a step under half the block's depth.
+- **Still open, for the project owner:** whether levers on such steps should fail unless the plan declares staging, as ramps on the face must declare how they are held.
+
+Reproduce: `uv run pyramids phase5`, `uv run pyramids phase6`, `uv run python scripts/tip_finish_check.py` and `uv run pytest tests/test_v412_gemini_check.py`. Not reviewed by another model or a human yet.

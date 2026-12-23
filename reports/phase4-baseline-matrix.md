@@ -6,7 +6,7 @@ Generated deterministically via `uv run pyramids phase4`.
 
 | Plan | Physics | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Headcount | Failing Gates | Top Shadow-Price Lever | Concordance |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
-| `01-straight-ramp-full` | **PHYSICALLY_BLOCKED** | 71.7 yr | 75.2 / 80.4 yr | 0% | 0% | 21.27M m³ | 30.5 TJ | 15,013 | G2, G6, G7 | `quarry_benches_plus1` (-13.48 yr) | `ATTESTED` |
+| `01-straight-ramp-full` | **PHYSICALLY_BLOCKED** | 74.5 yr | 78.1 / 83.4 yr | 0% | 0% | 22.30M m³ | 31.4 TJ | 14,990 | G2, G6, G7 | `quarry_benches_plus1` (-13.97 yr) | `ATTESTED` |
 | `02-hybrid-external-ramp` | **PHYSICALLY_BLOCKED** | 27.7 yr | 32.9 / 39.0 yr | 6% | 0% | 0.73M m³ | 11.3 TJ | 16,427 | G3, G6, G7 | `working_days_plus10pct` (-2.44 yr) | `ATTESTED` |
 | `03-hatnub-steep-ramp` | **PHYSICALLY_BLOCKED** | 37.5 yr | 50.8 / 60.0 yr | 0% | 0% | 0.17M m³ | 11.7 TJ | 10,867 | G2, G3, G6, G7 | `phase0_lanes_up_plus1` (-8.10 yr) | `ATTESTED` |
 | `03b-hatnub-plus-counterweight` | **PHYSICALLY_BLOCKED** | 27.6 yr | 35.2 / 41.8 yr | 2% | 0% | 0.30M m³ | 11.8 TJ | 10,275 | G2, G3, G6, G7 | `phase0_lanes_up_plus1` (-3.56 yr) | `NOVEL_COMPATIBLE` |

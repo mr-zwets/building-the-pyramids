@@ -12,7 +12,7 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PHYSICALLY_BLOCKED** (PASS) | 18.3 yr | 20.2 / 22.8 yr | 98% | 0% | 0.54M m³ | 10.5 TJ | 17,732 | 0 | G3 | `NOVEL_COMPATIBLE` |
 | `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **CONDITIONAL** (9%, 2 conditions) (PASS) | 20.8 yr | 24.9 / 27.7 yr | 80% | 67% | 0.59M m³ | 9.5 TJ | 24,544 | 6 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **CONDITIONAL** (72%, 6 conditions) (N/A) | 16.6 yr | 20.3 / 22.9 yr | 98% | 67% | 0.51M m³ | 10.8 TJ | 16,032 | 3 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (63%, 6 conditions) (PASS) | 18.7 yr | 20.9 / 23.9 yr | 98% | 67% | 0.52M m³ | 9.7 TJ | 12,850 | 0 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (63%, 7 conditions) (PASS) | 18.7 yr | 20.9 / 23.9 yr | 98% | 67% | 0.52M m³ | 9.7 TJ | 12,850 | 0 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **CONDITIONAL** (66%, 7 conditions) (PASS) | 22.4 yr | 25.0 / 28.0 yr | 98% | 67% | 0.06M m³ | 12.8 TJ | 12,907 | 11 | — | `TENSIONED` |
 | `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 17.5 yr | 20.4 / 22.9 yr | 98% | 0% | 0.58M m³ | 11.0 TJ | 18,796 | 2 | G2 | `NOVEL_COMPATIBLE` |
 | `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (PASS) | 41.6 yr | 48.2 / 55.2 yr | 0% | 0% | 0.36M m³ | 7.4 TJ | 32,991 | 1 | G6, G7 | `ATTESTED` |

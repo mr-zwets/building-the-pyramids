@@ -199,12 +199,12 @@
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 56.79,
-   "years_p50": 69.94,
-   "years_p90": 85.09,
+   "years_p10": 58.9,
+   "years_p50": 72.61,
+   "years_p90": 88.39,
    "fail_gate_counts": {
     "G2": 400,
-    "G6": 185,
+    "G6": 205,
     "G7": 400
    }
   },
