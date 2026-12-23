@@ -189,6 +189,17 @@
     "G7": 7
    }
   },
+  "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": {
+   "baseline": "CONDITIONAL",
+   "pass_fraction": 0.9375,
+   "years_p10": 15.39,
+   "years_p50": 19.03,
+   "years_p90": 23.54,
+   "fail_gate_counts": {
+    "G6": 7,
+    "G7": 25
+   }
+  },
   "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
@@ -200,6 +211,14 @@
     "G6": 292,
     "G7": 345
    }
+  },
+  "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": {
+   "baseline": "CONDITIONAL",
+   "pass_fraction": 1.0,
+   "years_p10": 16.58,
+   "years_p50": 19.76,
+   "years_p90": 23.24,
+   "fail_gate_counts": {}
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline": "HARD_FAIL",
@@ -546,6 +565,28 @@
  },
  "drivers": {
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": [
+   [
+    "quarrymen_per_m_face",
+    0.1101
+   ],
+   [
+    "ramp_safety_buffer_m",
+    -0.0796
+   ],
+   [
+    "camp_support_ratio",
+    0.066
+   ],
+   [
+    "extra_bench_face_gain",
+    0.0607
+   ],
+   [
+    "gallery_sheave_width_frac",
+    -0.0575
+   ]
+  ],
+  "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": [
    [
     "quarrymen_per_m_face",
     0.1101

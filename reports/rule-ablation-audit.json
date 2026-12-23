@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "74fd763",
+ "source": "8717739",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2585,6 +2585,18 @@
    ],
    "fails_on_budgets_only": false
   },
+  "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 16.6,
+   "fired": [
+    13,
+    29,
+    83,
+    84
+   ],
+   "fired_budget": []
+  },
   "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
@@ -2611,6 +2623,19 @@
     12
    ],
    "fails_on_budgets_only": false
+  },
+  "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 18.66,
+   "fired": [
+    13,
+    31,
+    32,
+    83,
+    84
+   ],
+   "fired_budget": []
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline_fail": true,
@@ -3660,6 +3685,7 @@
    "plans": {
     "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3679,6 +3705,7 @@
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/06b-rosell-roig-steelman.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3709,7 +3736,9 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3760,6 +3789,7 @@
    "plans": {
     "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
@@ -3778,6 +3808,7 @@
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -3813,6 +3844,7 @@
    "commit": "2ae1fe4",
    "plans": {
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": "PHYSICALLY_BLOCKED"
    }
@@ -3914,6 +3946,7 @@
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3981,6 +4014,7 @@
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -4033,6 +4067,7 @@
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -4085,6 +4120,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -4179,6 +4215,7 @@
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "CONDITIONAL",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "CONDITIONAL",

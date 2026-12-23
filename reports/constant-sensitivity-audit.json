@@ -59,6 +59,12 @@
    ],
    "headcount": 18796.0
   },
+  "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": {
+   "verdict": "CONDITIONAL",
+   "years": 16.6,
+   "fails": [],
+   "headcount": 16032.0
+  },
   "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
    "verdict": "HARD_FAIL",
    "years": 41.59,
@@ -68,6 +74,12 @@
     "G7"
    ],
    "headcount": 32991.0
+  },
+  "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": {
+   "verdict": "CONDITIONAL",
+   "years": 18.66,
+   "fails": [],
+   "headcount": 12850.0
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
@@ -2843,6 +2855,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [],
@@ -2850,7 +2870,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -2903,6 +2923,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [],
@@ -2917,7 +2945,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -2941,6 +2969,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [],
@@ -2955,7 +2991,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -3521,6 +3557,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [],
@@ -3535,7 +3579,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -3559,6 +3603,14 @@
        "fails": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
       }
      ],
      "gate_set_changes": [],
@@ -3573,7 +3625,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -5189,6 +5241,22 @@
        "fails": [
         "G4"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -5547,7 +5615,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 4,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -8870,6 +8938,22 @@
        "fails": [
         "G4"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -9258,7 +9342,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 4,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
