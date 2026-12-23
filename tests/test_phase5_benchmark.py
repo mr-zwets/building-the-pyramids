@@ -65,16 +65,18 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             assert staged.detailed_verdict == "CONDITIONAL"
             continue
         if rdir.name == "2026-12-21-mode-a-blind-funicular-hybrid":
-            # v4.0 commit C physics-derived straight-ramp headway speeds lower ramp dispatch, pushing peak
-            # stacking headcount to ~26.9k > 25k declared cap (BUDGET_EXCEEDED, zero physical blockers!)
             # v4.1: its upper open edge channels also overlap (G2)
+            # Its stacking crews push the headcount to 27.5k, over its cap of 25k (G7)
             assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G7"}
             assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
             continue
         if "engineer" in rdir.name:
-            # v4.16: only one 3.0 m sledge fits its 8 m corner pads, and empty sledges turn there too
-            assert {g for g, r in rep.gates.items() if r.violations} == {"G7"}
-            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
+            # v4.17: two 3.0 m sledges fit diagonally on its 8 m corner pads; with one it takes too long
+            assert rep.detailed_verdict == "CONDITIONAL", rep.bottleneck_summary
+            wide = prims.engine.turn_box_margin_m.model_copy(update={"central": 0.75})
+            engine = prims.engine.model_copy(update={"turn_box_margin_m": wide})
+            one = evaluate_plan(site, prims.model_copy(update={"engine": engine}), plan, cfg, worldview=wv)
+            assert one.detailed_verdict == "BUDGET_EXCEEDED"
             continue
         if rdir.name in PASSING_V42:
             if "resonant-swings" in rdir.name:  # v4.14: bare levers at the tip
@@ -103,8 +105,8 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             assert fast.estimated_years_total < 29.0
             continue
         # v4.1: its wrap-around ramps declare no seating on the face; v4.14: nor do its levers declare staging
-        # v4.16: with stone cut course by course it also needs 27.4 of 27 years (G7)
-        assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3", "G7"}, rep.bottleneck_summary
+        # v4.17: back within 27 years (25.4), four sledges turn on its 15 m pads instead of three
+        assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3"}, rep.bottleneck_summary
         assert all("slides on the" in v for v in rep.gates["G3"].violations)
         assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
         if plan.worldview_id == "W1a":

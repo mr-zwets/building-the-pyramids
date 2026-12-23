@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from pyramids.bounds.closed_form import min_corner_turn_pad_m
 from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
@@ -119,10 +120,16 @@ def _ramp_channels(phase: LiftingPhase) -> int:
     return len(phase.active_faces) * phase.parallel_tracks_per_face
 
 
-def _pad_places(phase: LiftingPhase, course: CourseSpec, sledge_length_m: float) -> int:
-    """Sledges that fit side by side on one channel's corner pad."""
-    single_pad_m = max(3.5, max(course.typical_block_length_m, sledge_length_m) + 1.5)
-    return max(1, int(phase.corner_turn_pad_m / single_pad_m))
+def _pad_places(phase: LiftingPhase, course: CourseSpec, sledge_length_m: float, margin_m: float) -> int:
+    """Sledges that can turn at the same time on one channel's corner pad.
+
+    At a 90-degree corner, sledges in neighbouring lanes turn diagonally from each other: n turning boxes of
+    side b need a pad of b (1 + (n - 1) / sqrt 2). At a switchback the lanes lie side by side and need n b.
+    """
+    length_m = max(course.typical_block_length_m, sledge_length_m)
+    box_m = min_corner_turn_pad_m(length_m, course.turning_width_m, margin_m)
+    step_m = box_m if phase.edge_type == EdgeType.ZIGZAG_RAMP else box_m / math.sqrt(2.0)
+    return 1 + max(0, int((phase.corner_turn_pad_m - box_m) / step_m + 1e-9))
 
 
 @dataclass(frozen=True)
@@ -197,7 +204,7 @@ def _ramp_headway_parts_s(
     straight_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / trip.speed_m_s
     if trip.turn_s <= 0.0:
         return straight_s, 0.0
-    places = _pad_places(phase, course, ec.sledge_length_m.central)
+    places = _pad_places(phase, course, ec.sledge_length_m.central, ec.turn_box_margin_m.central)
     turn_s = trip.turn_s
     if phase.lanes_down > 0 and places <= phase.lanes_up:
         turn_s *= 1.0 + ec.empty_turn_share.central

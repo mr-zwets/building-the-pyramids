@@ -33,7 +33,7 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine2.quarry import check_quarry_stone
-from pyramids.engine2.schedule import BuildSchedule, stone_need_by_course
+from pyramids.engine2.schedule import BuildSchedule, level_crew, stone_need_by_course
 
 Corner = CornerLiteral
 
@@ -172,19 +172,13 @@ def evaluate_engine2_supply(
     # Course order (v4.16): no course is finished before its own stone is cut
     core_by_course = [w.core_m3 for w in engine1.course_work]
     core_scale = v_core / max(sum(core_by_course), 1.0)
-    reusing = [
-        p.course_end
-        for p in plan.lifting_phases
-        if p.recycle_into_upper_core_fraction > 0.0 and p.course_end < len(site.courses)
-    ]
     ramp_equiv_m3 = engine1.ramp_masonry_volume_m3 * rework_mult + 0.50 * rubble_dug_m3
     core_equiv = rework_mult * ((1.0 - cast_frac) + 0.50 * cast_frac)
     stone_need = stone_need_by_course(
         [v * core_scale * core_equiv for v in core_by_course],
         engine1.ramp_growth_m3,
         ramp_equiv_m3,
-        engine1.reused_ramp_stone_m3 * core_equiv,
-        max(reusing, default=0) + 1,
+        [(first, m3 * core_equiv) for first, m3 in engine1.reuse_credits],
         reused_leveling_stone_m3 * core_equiv,
     )
     schedule = BuildSchedule(
@@ -193,9 +187,77 @@ def evaluate_engine2_supply(
         pause_years=engine1.pause_years,
         head_start_years=engine1.serial_ramp_build_years,
     )
+    is_quarry_bound = float(schedule.bulk_years()) > engine1.bulk_stacking_years + 0.01
+    # Dedicated quarry-to-base overland haulers (v3.2: billed by actual work-energy conservation with
+    # 1.7x return-walk/rigging overhead — closes 4x under-billing artifact in Desert Minimalist!)
+    # Haulers keep up with the quarry: all core and ramp stone, for as long as it is being cut (v4.16)
+    daily_q_vol = (v_core_net_quarry + engine1.ramp_masonry_volume_m3 + rubble_rock_m3) / max(
+        quarry_years * work_days_yr, 1.0
+    )
+    local_q_s = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    q_dist_m = local_q_s.distance_m if local_q_s else 450.0
+    q_rise_m = max(0.0, local_q_s.elevation_below_base_m if local_q_s else 15.0)
+    daily_q_work_j = daily_q_vol * rho_core * 9.81 * (q_rise_m + 0.18 * q_dist_m)
+    p_hum_q_w = primitives.human_sustained_power_w.pick(corner) * profile.power_multiplier
+    shift_net_s_q = (
+        da.effective_shift_hours
+        * 3600.0
+        * (
+            ec.shift_productive_frac_1shift.central
+            if da.shifts_per_day == 1
+            else ec.shift_productive_frac_2shift.central
+        )
+    )
+    energy_q_haulers = int(
+        math.ceil((ec.quarry_haul_overhead.central * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5))
+    )
+    quarry_haul_workers = max(int(math.ceil(daily_q_vol * 0.45)), energy_q_haulers)
+    # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
+    # The same crew that sets the build time in G6 is billed here at its peak
+    earthworks_workers = engine1.earthwork_crew
+    # Peak headcount: the busiest course at the pace it is really built (v4.16), with the crew kept as even as
+    # a small delay allows (v4.17). Quarry crews stay until the last stone is cut, ramp builders until the last
+    # ramp stone is laid.
+    quarry_people = int(active_quarrymen_total * 1.30) + quarry_haul_workers
+    quarry_end = quarry_years - schedule.head_start_years
+    last_ramp_course = max((i for i, v in enumerate(engine1.ramp_growth_m3) if v > 0.0), default=-1)
+    stack_pool = int(da.peak_workforce * ec.stack_workforce_frac.central)
+    granite_courses = {min(g.enclosing_course_min, len(site.courses)) - 1 for g in site.megaliths}
+
+    def stacking_people(i: int, laying_days: float) -> int:
+        work = engine1.course_work[i]
+        n = work.people(work.n_blocks / laying_days, shifts, stack_pool) + engine1.ballast_people
+        return max(n, engine1.granite_crew) if i in granite_courses else n
+
+    def people_at_work(i: int, laying_days: float, start_years: float) -> int:
+        return (
+            stacking_people(i, laying_days)
+            + (quarry_people if start_years < quarry_end else 0)
+            + (earthworks_workers if i <= last_ramp_course else 0)
+        )
+
+    # Only time to spare is used: nobody misses the deadline to save people
+    laying_years = float(schedule.bulk_years())
+    spare_years = da.max_duration_years - (
+        laying_years
+        + engine1.granite_campaign_years
+        + ec.temp_finish_serial_frac.central * engine1.temp_works_and_finishing_years
+        + engine1.transition_years
+        + extra_schedule_delay_years
+    )
+    levelling_years = ec.levelling_delay_share.central * laying_years
+    if spare_years > 0.0:
+        levelling_years = min(levelling_years, spare_years)
+    schedule, busiest, peak_i = level_crew(schedule, work_days_yr, people_at_work, levelling_years)
+    peak_course = engine1.course_work[peak_i].course
     bulk_in_order = float(schedule.bulk_years())
-    course_ends = [float(t) for t in schedule.course_ends()]
-    is_quarry_bound = bulk_in_order > engine1.bulk_stacking_years + 0.01
+    course_ends = schedule.plain_course_ends()
+    peak_start = course_ends[peak_i - 1] if peak_i > 0 else 0.0
+    stacking_at_peak = stacking_people(
+        peak_i, max((course_ends[peak_i] - peak_start - engine1.pause_years[peak_i]) * work_days_yr, 1e-9)
+    )
+    if schedule.head_start_years > 0.0:  # quarry and ramp builders at work before the first course (v4.17)
+        busiest = max(busiest, quarry_people + earthworks_workers)
 
     # 3. Seasonal Nile Barge Network for Tura casing + Aswan granite (auto-scales to 0 if no casing)
     inundation_months = (
@@ -410,34 +472,6 @@ def evaluate_engine2_supply(
         if v_casing_to_extract > 1.0
         else 0
     )
-    # Dedicated quarry-to-base overland haulers (v3.2: billed by actual work-energy conservation with
-    # 1.7x return-walk/rigging overhead — closes 4x under-billing artifact in Desert Minimalist!)
-    # Haulers keep up with the quarry: all core and ramp stone, for as long as it is being cut (v4.16)
-    daily_q_vol = (v_core_net_quarry + engine1.ramp_masonry_volume_m3 + rubble_rock_m3) / max(
-        quarry_years * work_days_yr, 1.0
-    )
-    local_q_s = next((q for q in site.quarries if q.transport_mode == "overland"), None)
-    q_dist_m = local_q_s.distance_m if local_q_s else 450.0
-    q_rise_m = max(0.0, local_q_s.elevation_below_base_m if local_q_s else 15.0)
-    daily_q_work_j = daily_q_vol * rho_core * 9.81 * (q_rise_m + 0.18 * q_dist_m)
-    p_hum_q_w = primitives.human_sustained_power_w.pick(corner) * profile.power_multiplier
-    shift_net_s_q = (
-        da.effective_shift_hours
-        * 3600.0
-        * (
-            ec.shift_productive_frac_1shift.central
-            if da.shifts_per_day == 1
-            else ec.shift_productive_frac_2shift.central
-        )
-    )
-    energy_q_haulers = int(
-        math.ceil((ec.quarry_haul_overhead.central * daily_q_work_j) / max(p_hum_q_w * shift_net_s_q, 1.0e5))
-    )
-    quarry_haul_workers = max(int(math.ceil(daily_q_vol * 0.45)), energy_q_haulers)
-    # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
-    # The same crew that sets the build time in G6 is billed here at its peak
-    earthworks_workers = engine1.earthwork_crew
-
     quarry_and_dress_total = (
         active_quarrymen_total
         + dressing_workers
@@ -445,30 +479,6 @@ def evaluate_engine2_supply(
         + quarry_haul_workers
         + int(active_quarrymen_total * 0.30)
     )
-    # Peak headcount: the busiest course at the pace it is really built (v4.16). Quarry crews stay until
-    # the last stone is cut, ramp builders until the last ramp stone is laid.
-    quarry_people = int(active_quarrymen_total * 1.30) + quarry_haul_workers
-    quarry_end = quarry_years - schedule.head_start_years
-    last_ramp_course = max((i for i, v in enumerate(engine1.ramp_growth_m3) if v > 0.0), default=-1)
-    stack_pool = int(da.peak_workforce * ec.stack_workforce_frac.central)
-    granite_courses = {min(g.enclosing_course_min, len(site.courses)) - 1 for g in site.megaliths}
-    busiest = 0
-    stacking_at_peak = 0
-    peak_course = 1
-    start = 0.0
-    for i, (work, end) in enumerate(zip(engine1.course_work, course_ends, strict=True)):
-        laying_days = max((end - start - engine1.pause_years[i]) * work_days_yr, 1e-9)
-        stacking = work.people(work.n_blocks / laying_days, shifts, stack_pool) + engine1.ballast_people
-        if i in granite_courses:
-            stacking = max(stacking, engine1.granite_crew)
-        together = (
-            stacking
-            + (quarry_people if start < quarry_end else 0)
-            + (earthworks_workers if i <= last_ramp_course else 0)
-        )
-        if together > busiest:
-            busiest, stacking_at_peak, peak_course = together, stacking, work.course
-        start = end
     direct_workers = busiest + dressing_workers + granite_specialists + barge_workers + extra_direct_workers
 
     # Draft animal forage & water (365-day upkeep)

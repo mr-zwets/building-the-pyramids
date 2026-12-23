@@ -59,8 +59,31 @@ def ramp_foot_m(top_m: float, grade: float, face_tan: float) -> float:
     return max(0.0, top_m / grade - top_m / face_tan)
 
 
+def same_ramp_below(plan: ConstructionPlan, phase: LiftingPhase) -> LiftingPhase | None:
+    """The highest earlier phase that is the lower part of the same ground ramp."""
+    if phase.edge_type not in GROUND_RAMPS:
+        return None
+
+    def shape(p: LiftingPhase) -> tuple[object, ...]:
+        road = max(1, p.lanes_up + p.lanes_down) * p.lane_width_m * p.parallel_tracks_per_face
+        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, road, p.retaining_wall_type
+
+    below = [p for p in plan.lifting_phases if p.course_end < phase.course_start and shape(p) == shape(phase)]
+    return max(below, key=lambda p: p.course_end, default=None)
+
+
+def ramp_top_phase(plan: ConstructionPlan, ramp: LiftingPhase) -> LiftingPhase:
+    """The phase that finishes the ground ramp this phase belongs to; the phase itself if it is not split."""
+    top = ramp
+    for p in plan.lifting_phases:  # sorted by course
+        if same_ramp_below(plan, p) == top:
+            top = p
+    return top
+
+
 def feeds_phase_above(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
     """True if a ramp on the face starts from this ramp, or levers directly above it get their blocks from it."""
+    ramp = ramp_top_phase(plan, ramp)
     later = [p for p in plan.lifting_phases if p.course_start > ramp.course_end]
     return any(
         p.edge_type in FACE_RAMPS
@@ -71,7 +94,7 @@ def feeds_phase_above(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
 
 def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
     """A ramp is taken down early only if its stone is reused and nothing above it still needs it."""
-    if not any(p.course_start > ramp.course_end for p in plan.lifting_phases):
+    if not any(p.course_start > ramp_top_phase(plan, ramp).course_end for p in plan.lifting_phases):
         return True
     return ramp.recycle_into_upper_core_fraction <= 0.0 or feeds_phase_above(plan, ramp)
 

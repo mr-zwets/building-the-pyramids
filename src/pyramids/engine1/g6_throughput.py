@@ -10,6 +10,7 @@ from pyramids.core.schemas import (
     GateResult,
     GateStatus,
     LiftingPhase,
+    SiteDossier,
 )
 from pyramids.engine1.g1_mass import G1Result
 from pyramids.engine1.g4_rigging import G4Result
@@ -58,6 +59,12 @@ class G6Result:
     serial_ramp_build_years: float
 
 
+def _mean_side_m(phase: LiftingPhase, site: SiteDossier) -> float:
+    """Average side of the pyramid over a phase, weighted by height."""
+    courses = site.courses[phase.course_start - 1 : phase.course_end]
+    return sum(c.side_length_m * c.height_m for c in courses) / max(sum(c.height_m for c in courses), 1e-9)
+
+
 def _notch_share(phase: LiftingPhase, ctx: GateContext, face_tan: float) -> float:
     """Share of a phase's stone left out for its open channel."""
     if phase.edge_type != EdgeType.INTEGRATED_EDGE_RAMP:
@@ -66,6 +73,7 @@ def _notch_share(phase: LiftingPhase, ctx: GateContext, face_tan: float) -> floa
     path_m = (courses[-1].z_top_m - courses[0].z_bottom_m) / phase.grade_tan_theta
     width_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
     notch = channel_notch_m3(path_m, width_m, face_tan, _ramp_channels(phase))
+    notch += corner_pad_extra_m3(phase, path_m, _mean_side_m(phase, ctx.site), face_tan)
     return min(0.9, notch / max(sum(c.gross_volume_m3 for c in courses), 1.0))
 
 
@@ -253,11 +261,16 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             headway_s = max(_ramp_headway_parts_s(primitives, plan, phase, c, mu_k, corner))
             if phase.haul_unit == "human_gang":
                 trip = haul_trip(primitives, plan, phase, c, mu_k, corner)
-                leg_m = c.side_length_m
-                if phase.edge_type == EdgeType.ZIGZAG_RAMP:
-                    leg_m = max(12.0, leg_m - 2.0 * phase.corner_turn_pad_m)
-                climbed_m = z_mid - site.courses[phase.course_start - 1].z_bottom_m
-                bends = climbed_m / grade / leg_m if trip.turn_s > 0.0 else 0.0
+                # Legs get shorter with height, so bends are added up course by course (v4.17)
+                pads_m = 2.0 * phase.corner_turn_pad_m if phase.edge_type == EdgeType.ZIGZAG_RAMP else 0.0
+                bends = (
+                    sum(
+                        b.height_m / grade / max(12.0, b.side_length_m - pads_m)
+                        for b in site.courses[phase.course_start - 1 : c.course]
+                    )
+                    if trip.turn_s > 0.0
+                    else 0.0
+                )
                 haul_people_s = trip.crew * (
                     path_len / trip.speed_m_s
                     + bends * trip.turn_s
@@ -470,7 +483,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m,
             g1.tan_pyr_site,
             n_ch,
-        ) + corner_pad_extra_m3(phase, rise_m / phase.grade_tan_theta, c_top.side_length_m, g1.tan_pyr_site)
+        ) + corner_pad_extra_m3(
+            phase, rise_m / phase.grade_tan_theta, _mean_side_m(phase, site), g1.tan_pyr_site
+        )
         mu_k = _effective_mu_k(phase.lubricant, phase.edge_type, plan, None, primitives, corner)
         gap_s = max(_ramp_headway_parts_s(primitives, plan, phase, c_top, mu_k, corner))
         per_day = phase.lanes_up * n_ch * phase.availability * net_daily_s / gap_s

@@ -43,6 +43,7 @@ class Engine1Metrics:
     ramp_masonry_volume_m3: float
     ramp_rubble_volume_m3: float
     reused_ramp_stone_m3: float
+    reuse_credits: tuple[tuple[int, float], ...]
     ramp_surface_area_m2: float
     rope_work_km_blocks: float
     embodied_mechanical_energy_tj: float
@@ -105,6 +106,7 @@ def evaluate_engine1_gates(
         ramp_masonry_volume_m3=g1.ramp_masonry_vol,
         ramp_rubble_volume_m3=g1.ramp_rubble_vol,
         reused_ramp_stone_m3=g1.reused_ramp_stone,
+        reuse_credits=g1.reuse_credits,
         ramp_surface_area_m2=g1.ramp_surface_area_m2,
         rope_work_km_blocks=g6.rope_work_km_blocks,
         embodied_mechanical_energy_tj=g6.total_mech_energy_j / 1e12,

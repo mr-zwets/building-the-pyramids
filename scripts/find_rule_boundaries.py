@@ -41,10 +41,11 @@ def _candidates(value: Any, path: str) -> list[Any]:
     return [value]
 
 
-def _scan(rel: str) -> dict[str, dict[str, Any]]:
+def _scan(task: tuple[str, list[str]]) -> dict[str, dict[str, Any]]:
+    rel, paths = task
     base = lib.full_plan(rel)
     found: dict[str, dict[str, Any]] = {}
-    for path in lib.scalar_paths(base):
+    for path in paths:
         value = lib.get(base, path)
         results = []
         for cand in _candidates(value, path):
@@ -85,10 +86,14 @@ def _bisect(rel: str, base: Any, path: str, rule: str, ok: Any, bad: Any) -> tup
 
 
 def main() -> None:
-    plans = [str(p.relative_to(ROOT)) for p in lib.plan_files()]
+    tasks = []  # a few inputs of one plan each, so that no single plan holds up the rest
+    for file in lib.plan_files():
+        rel = str(file.relative_to(ROOT))
+        paths = lib.scalar_paths(lib.full_plan(rel))
+        tasks += [(rel, paths[i : i + 8]) for i in range(0, len(paths), 8)]
     best: dict[str, dict[str, Any]] = {}
-    with ProcessPoolExecutor(max_workers=16) as pool:
-        for found in pool.map(_scan, plans):
+    with ProcessPoolExecutor(max_workers=14) as pool:
+        for found in pool.map(_scan, tasks):
             for rule, row in found.items():
                 if rule not in best or row["w"] < best[rule]["w"]:
                     best[rule] = row

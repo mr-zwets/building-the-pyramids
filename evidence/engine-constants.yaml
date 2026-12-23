@@ -441,6 +441,30 @@ lever_step_cycle_s:
   notes: >-
     Time to lever one block up one step (G6, Micro-DES). Low: Hodges and Keable 1989 as quoted by De Haan 2009, 0.81 m lift in 200 s plus 20 s sideways. High: Isler 2001 as quoted by Hussey-Pailos 2005, 90 min for 2 t, first try. Central: judgement kept from v4.6; no trial timed a practised crew's full cycle. Block mass and step height are not modelled. See docs/findings.md, v4.9.
 
+turn_box_margin_m:
+  low: 0.3
+  central: 0.45
+  high: 0.75
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v417"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Room for the people with levers on each side of a sledge that turns 90 degrees (G2 pad size, G6 places on a pad). 0.45 was a literal in G2 before v4.17; 0.75 is the room G2 asks for granite beams. At 0.75 only one 3 m sledge fits on an 8 m pad. [verify in E3].
+
+levelling_delay_share:
+  low: 0.0
+  central: 0.01
+  high: 0.03
+  unit: "fraction"
+  source_id: "unsourced_engine_judgement_v417"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Delay of the laying time the builders accept to keep the crew even instead of hiring thousands of people for a few days (G7). A planning choice, not a measurement; the delay is added to the build time.
+
 empty_turn_share:
   low: 0.1
   central: 0.25

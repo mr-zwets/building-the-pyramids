@@ -9,7 +9,6 @@ from pyramids.bounds.closed_form import compute_straight_ramp_volume
 from pyramids.bounds.ground_ramp import ABUTTING_RAMPS, STONE_WALL_TYPES, abutting_stone_section
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
-    ConstructionPlan,
     CornerLiteral,
     EdgeType,
     GateResult,
@@ -23,7 +22,13 @@ from pyramids.engine1.gate_common import (
     _phase_for_course,
     _phase_temp_volume_and_masonry,
 )
-from pyramids.engine2.quarry import feeds_phase_above, separate_granite_ramp_top_m, south_block_ramps
+from pyramids.engine2.quarry import (
+    feeds_phase_above,
+    ramp_top_phase,
+    same_ramp_below,
+    separate_granite_ramp_top_m,
+    south_block_ramps,
+)
 
 
 @dataclass(frozen=True)
@@ -41,6 +46,7 @@ class G1Result:
         float  # loose ramp fill, described in evidence/primitives.yaml as limestone rubble and clay
     )
     reused_ramp_stone: float
+    reuse_credits: tuple[tuple[int, float], ...]  # (first course that can use it, m3)
     ramp_surface_area_m2: float
     ramp_work_area_m2: float
     recycled_vol: float
@@ -68,19 +74,6 @@ def _rubble_fill_m3(
         ).retained_volume_m3
         for face in phase.active_faces
     )
-
-
-def _same_ramp_below(plan: ConstructionPlan, phase: LiftingPhase) -> LiftingPhase | None:
-    """The highest earlier phase that is the lower part of the same ground ramp."""
-    if phase.edge_type not in ABUTTING_RAMPS:
-        return None
-
-    def shape(p: LiftingPhase) -> tuple[object, ...]:
-        road = max(1, p.lanes_up + p.lanes_down) * p.lane_width_m * p.parallel_tracks_per_face
-        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, road, p.retaining_wall_type
-
-    below = [p for p in plan.lifting_phases if p.course_end < phase.course_start and shape(p) == shape(phase)]
-    return max(below, key=lambda p: p.course_end, default=None)
 
 
 def _add_growth(
@@ -125,7 +118,9 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
     disposed_vol = 0.0
     ramp_masonry_vol = 0.0
     ramp_rubble_vol = 0.0
-    reused_ramp_stone = 0.0
+    reuse_wanted: dict[int, tuple[float, float]] = {}  # by top course: fill and stone the plan wants to reuse
+    recycled_by_top: dict[int, float] = {}
+    recycled_by_ramp: dict[str, float] = {}
     ramp_surface_area_m2 = 0.0
     ramp_work_area_m2 = 0.0  # all ramp surface, wetted or not: room for the earthworks crew
     g1_violations: list[str] = []
@@ -151,7 +146,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         rubble_v = _rubble_fill_m3(phase, vol - mas_v, site, primitives, corner)
         z_from = 0.0 if phase.edge_type in ABUTTING_RAMPS else site.courses[phase.course_start - 1].z_bottom_m
         # One ground ramp described in several phases: the taller one already contains the lower one
-        lower = _same_ramp_below(plan, phase)
+        lower = same_ramp_below(plan, phase)
         if lower is not None:
             low_vol, low_mas, low_area = phase_runs[lower.name][:3]
             rubble_v -= _rubble_fill_m3(lower, low_vol - low_mas, site, primitives, corner)
@@ -170,17 +165,22 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         # v2.7 Modeling Dissent fix (Wildcard #7): dry wooden rollerways / dry sand do not evaporate wet tafla!
         if phase.lubricant in ("wetted_tafla_sleepers", "wetted_sand"):
             ramp_surface_area_m2 += surf_a
-        # Cap fill recycling by actual remaining upper core masonry above course_end (0 at apex!)
-        rem_upper_core = sum(c.core_volume_m3 for c in site.courses if c.course > phase.course_end) * (
+        # Cap fill recycling by actual remaining upper core masonry above the finished ramp (0 at apex!)
+        whole_ramp = ramp_top_phase(plan, phase)
+        rem_upper_core = sum(c.core_volume_m3 for c in site.courses if c.course > whole_ramp.course_end) * (
             1.0 - f_void
         )
         # A ramp that still feeds an outside ramp or levers above it cannot be taken apart and reused up there
         still_needed = phase.edge_type in ABUTTING_RAMPS and feeds_phase_above(plan, phase)
         rec_frac = 0.0 if still_needed else phase.recycle_into_upper_core_fraction
-        rec = min(vol * rec_frac, rem_upper_core * 0.30)
+        room = rem_upper_core * 0.30 - recycled_by_ramp.get(whole_ramp.name, 0.0)
+        rec = min(vol * rec_frac, max(0.0, room))
+        recycled_by_ramp[whole_ramp.name] = recycled_by_ramp.get(whole_ramp.name, 0.0) + rec
         disp = vol - rec
         recycled_vol += rec
-        reused_ramp_stone += rec * mas_v / max(vol, 1.0)
+        wanted, stone_wanted = reuse_wanted.get(whole_ramp.course_end, (0.0, 0.0))
+        reuse_wanted[whole_ramp.course_end] = (wanted + vol * rec_frac, stone_wanted + mas_v * rec_frac)
+        recycled_by_top[whole_ramp.course_end] = recycled_by_top.get(whole_ramp.course_end, 0.0) + rec
         disposed_vol += disp
 
         c_end = site.courses[phase.course_end - 1]
@@ -209,6 +209,14 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
                         f"spoil sink '{sink}' capacity ({sink_cap:,.0f} m3)"
                     )
                 )
+
+    # Stone in the reused fill, for each ramp as a whole: the 30% limit cuts all its parts alike
+    reuse_credits = tuple(
+        (top + 1, recycled_by_top[top] * stone / fill)
+        for top, (fill, stone) in reuse_wanted.items()
+        if stone > 0.0
+    )
+    reused_ramp_stone = sum(m3 for _, m3 in reuse_credits)
 
     # Dedicated megalith ramp fill + Rankine retaining-wall masonry whenever megalith_plan uses
     # STRAIGHT_RAMP, HATNUB_RAMP, or an inclined NOVEL_EDGE projecting outside the monument face!
@@ -361,6 +369,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         ramp_masonry_vol=ramp_masonry_vol,
         ramp_rubble_vol=ramp_rubble_vol,
         reused_ramp_stone=reused_ramp_stone,
+        reuse_credits=reuse_credits,
         ramp_surface_area_m2=ramp_surface_area_m2,
         ramp_work_area_m2=ramp_work_area_m2,
         recycled_vol=recycled_vol,

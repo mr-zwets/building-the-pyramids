@@ -59,11 +59,12 @@ def test_many_runs_at_once_equal_one_by_one() -> None:
     s = BuildSchedule((1.0, 4.0, 2.0), (3.0, 1.0, 2.0), (0.0, 0.5, 0.0), 0.7)
     lift, quarry = np.array([0.9, 1.0, 1.4]), np.array([1.2, 1.0, 0.8])
     together = s.bulk_years(lift, quarry)
+    assert s.plain_course_ends() == pytest.approx([float(t) for t in s.course_ends()])
     assert together == pytest.approx([float(s.bulk_years(a, b)) for a, b in zip(lift, quarry, strict=True)])
 
 
 def test_stone_need_adds_up_and_reuse_only_helps_higher_courses() -> None:
-    need = stone_need_by_course([10.0, 10.0, 10.0], [1.0, 3.0, 0.0], 8.0, 5.0, 3, 4.0)
+    need = stone_need_by_course([10.0, 10.0, 10.0], [1.0, 3.0, 0.0], 8.0, [(3, 5.0)], 4.0)
     assert need == pytest.approx([10.0 - 4.0 + 2.0, 10.0 + 6.0, 10.0 - 5.0])
 
 

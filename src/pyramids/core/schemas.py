@@ -312,6 +312,8 @@ class EngineConstantSet(BaseModel):
     hauler_rank_pitch_m: BoundedValue
     hauler_body_mass_kg: BoundedValue
     sledge_length_m: BoundedValue
+    turn_box_margin_m: BoundedValue
+    levelling_delay_share: BoundedValue
     empty_turn_share: BoundedValue
     walk_back_speed_m_s: BoundedValue
     max_haul_speed_m_s: BoundedValue
@@ -636,6 +638,17 @@ class ConstructionPlan(BaseModel):
         unknown = sorted(r for r in refs if r is not None and r not in known)
         if unknown:
             raise ValueError(f"unknown novel_assumption_ref: {', '.join(unknown)}")
+        mp = self.megalith_plan
+        for where, unit, edge, ref in [
+            (p.name, p.haul_unit, p.edge_type, p.novel_assumption_ref) for p in self.lifting_phases
+        ] + [("MegalithPlan", mp.haul_unit, mp.final_lift_mechanism, mp.novel_assumption_ref)]:
+            if edge != EdgeType.NOVEL_EDGE or ref is None or unit not in ("counterweight", "buoyancy"):
+                continue
+            q = self.get_novel_assumption(ref).quantitative_params
+            if unit == "counterweight" and q.drive_mode != "counterweight_funicular":
+                raise ValueError(f"{where}: haul_unit counterweight needs drive_mode counterweight_funicular")
+            if unit == "buoyancy" and q.ballast_mode != "gravity_water":
+                raise ValueError(f"{where}: haul_unit buoyancy needs ballast_mode gravity_water")
         return self
 
     def get_novel_assumption(self, ref_id: str) -> NovelAssumption:

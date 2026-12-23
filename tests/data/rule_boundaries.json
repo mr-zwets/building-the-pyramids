@@ -22,6 +22,55 @@
    "fails": 0
   },
   {
+   "rule": "G2: Granite at z={} m: a flat {} does not climb",
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+   "input": "megalith_plan/grade_tan_theta",
+   "passes": 1e-06,
+   "fails": 0.0
+  },
+  {
+   "rule": "G2: Granite at z={} m: the plan has no {} that reaches it",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "megalith_plan/delivery_mechanism",
+   "passes": "straight_ramp",
+   "fails": "spiral_ramp"
+  },
+  {
+   "rule": "G2: Granite cannot pass phase '{}': a {} does not carry the beams",
+   "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+   "input": "megalith_plan/final_lift_mechanism",
+   "passes": "hatnub_ramp",
+   "fails": "rolling_cradle"
+  },
+  {
+   "rule": "G2: Granite is handed over at z={} m, but the ground ramps end at {} m",
+   "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+   "input": "megalith_plan/handover_elevation_m",
+   "passes": 22.263188,
+   "fails": 22.496485
+  },
+  {
+   "rule": "G2: Granite needs {} m of width on phase '{}', which is {} m wide",
+   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+   "input": "megalith_plan/corridor_width_m",
+   "passes": 6.3125,
+   "fails": 6.421875
+  },
+  {
+   "rule": "G2: Granite turns corners on phase '{}', but has_90deg_turns is false",
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+   "input": "megalith_plan/final_lift_mechanism",
+   "passes": "hatnub_ramp",
+   "fails": "spiral_ramp"
+  },
+  {
+   "rule": "G2: Granite uses phase '{}' at grade {}, but that ramp is built at {}",
+   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.129101,
+   "fails": 0.130468
+  },
+  {
    "rule": "G2: Megalith '{}' 90-deg turn pad {} m < required {} m for {} m monolith",
    "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
    "input": "megalith_plan/turn_pad_width_m",
@@ -69,6 +118,20 @@
    "input": "megalith_plan/handover_elevation_m",
    "passes": 12.261719,
    "fails": 12.09375
+  },
+  {
+   "rule": "G2: Megalith '{}' needs {} m to turn on phase '{}', whose corner pads are {} m",
+   "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+   "input": "megalith_plan/handover_elevation_m",
+   "passes": 0.994375,
+   "fails": 1.007812
+  },
+  {
+   "rule": "G2: Megalith '{}': levers cannot bring a {} m wide beam up steps of {} m; less than half of it is supported",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "megalith_plan/delivery_mechanism",
+   "passes": "straight_ramp",
+   "fails": "lever_tier"
   },
   {
    "rule": "G2: Phase '{}': bulk step-lever tread width {} m < {} m required for {} m block + lever crew footing (unshored step-levering requires wide-stepped faces, not {} deg slope)",
@@ -195,13 +258,6 @@
    "input": "megalith_plan/handover_elevation_m",
    "passes": 63.984375,
    "fails": 62.96875
-  },
-  {
-   "rule": "G2: {}",
-   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
-   "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.129101,
-   "fails": 0.130468
   },
   {
    "rule": "G2: {}: ramp with side walls is {} m wide at its {}, wider than the usable face ({} m)",
@@ -676,8 +732,8 @@
    "rule": "G7: Coupled headcount ({} incl. {} earthworks & {} support/water/guards) exceeds peak_workforce cap ({})",
    "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 33725,
-   "fails": 33724
+   "passes": 28692,
+   "fails": 28691
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
@@ -711,15 +767,15 @@
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
    "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 46528,
-   "fails": 46530
+   "passes": 46623,
+   "fails": 46625
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 47280,
-   "fails": 47282
+   "passes": 9615,
+   "fails": 9616
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

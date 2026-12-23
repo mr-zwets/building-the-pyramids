@@ -52,36 +52,113 @@ def _ground_ramp_widths(
 
 
 LANE_CLEARANCE_M = 0.2  # unsourced
+TURNING_RAMPS = (
+    EdgeType.SPIRAL_RAMP,
+    EdgeType.ZIGZAG_RAMP,
+    EdgeType.INTERNAL_RAMP,
+    EdgeType.INTEGRATED_EDGE_RAMP,
+)
+
+CARRYING_RAMPS = (*ABUTTING_RAMPS, *TURNING_RAMPS)
 
 
-def _granite_route_gap(plan: ConstructionPlan, site: SiteDossier) -> str:
-    """Why the declared way up cannot bring the granite to its place, or an empty string."""
+def _granite_way_up(
+    plan: ConstructionPlan, site: SiteDossier, by: EdgeType, up_to_m: float, own_ramp: bool
+) -> list[str]:
+    """Why the beams cannot travel from the ground to a height by the declared means (empty if they can).
+
+    ``own_ramp``: a ground ramp declared here is built for the granite and charged in G1 if the plan has none.
+    """
     mp = plan.megalith_plan
-    lift = mp.final_lift_mechanism
-    top = max((m.elevation_z_m for m in site.megaliths), default=0.0)
-    if top <= 1.0 or lift in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE, EdgeType.LEVER_TIER):
-        return ""
-    if lift in ABUTTING_RAMPS:
-        if mp.grade_tan_theta <= 0.0:
-            return (
-                f"Granite at z={top:.1f} m: a {lift.value} with grade {mp.grade_tan_theta:.3f} does not climb"
+    g2_violations: list[str] = []  # named as in the gate, so the rule audits find these rules too
+    raised = [m for m in site.megaliths if m.elevation_z_m > 1.0]
+    if up_to_m <= 1.0 or not raised:
+        return []
+    if by == EdgeType.LEVER_TIER:
+        # Same rule as for ordinary blocks: less than half supported tips off the step (v4.17)
+        for m in raised:
+            step_m = min(
+                c.height_m / math.tan(math.radians(min(c.course_slope_deg or site.slope_deg, 80.0)))
+                for c in site.courses
+                if c.z_bottom_m < min(m.elevation_z_m, up_to_m)
             )
-        return ""
-    route = [p for p in plan.lifting_phases if p.edge_type == lift]
-    reach = max((site.courses[p.course_end - 1].z_top_m for p in route), default=0.0)
-    # A beam is brought in over the course it stands on
-    if reach < top - 1.0:
-        return (
-            f"Granite at z={top:.1f} m: the plan has no {lift.value} that reaches it (highest {reach:.1f} m)"
+            if step_m < 0.5 * m.width_m:
+                g2_violations.append(
+                    f"Megalith '{m.id}': levers cannot bring a {m.width_m:.2f} m wide beam up steps of "
+                    f"{step_m:.2f} m; less than half of it is supported"
+                )
+        return g2_violations
+    if by in ABUTTING_RAMPS:
+        if own_ramp:
+            if mp.grade_tan_theta <= 0.0:
+                g2_violations.append(f"Granite at z={up_to_m:.1f} m: a flat {by.value} does not climb")
+            return g2_violations
+        top = max(
+            (
+                site.courses[p.course_end - 1].z_top_m
+                for p in plan.lifting_phases
+                if p.edge_type in ABUTTING_RAMPS
+            ),
+            default=0.0,
         )
-    if lift != EdgeType.WATER_LOCK:
-        steepest = max(p.grade_tan_theta for p in route if site.courses[p.course_start - 1].z_bottom_m < top)
-        if mp.grade_tan_theta < steepest - 0.005:
-            return (
-                f"Granite uses the {lift.value} at grade {mp.grade_tan_theta:.3f}, but that ramp is built at "
-                f"{steepest:.3f}"
+        if top < up_to_m - 1.0:
+            g2_violations.append(
+                f"Granite is handed over at z={up_to_m:.1f} m, but the ground ramps end at {top:.1f} m"
             )
-    return ""
+        return g2_violations
+    # A beam is brought in over the course it stands on
+    way = [p for p in plan.lifting_phases if site.courses[p.course_start - 1].z_bottom_m < up_to_m - 1.0]
+    reach = site.courses[way[-1].course_end - 1].z_top_m
+    if way[-1].edge_type != by or reach < up_to_m - 1.0:
+        g2_violations.append(f"Granite at z={up_to_m:.1f} m: the plan has no {by.value} that reaches it")
+        return g2_violations
+    for p in way:
+        if p.edge_type != by and p.edge_type not in CARRYING_RAMPS:
+            g2_violations.append(
+                f"Granite cannot pass phase '{p.name}': a {p.edge_type.value} does not carry the beams"
+            )
+            continue
+        if p.edge_type not in CARRYING_RAMPS:
+            continue
+        road_m = max(1, p.lanes_up + p.lanes_down) * p.lane_width_m
+        # corridor_width_m belongs to the last lift; a ramp that only delivers must at least hold the beam
+        need_road_m = mp.corridor_width_m if own_ramp else max(m.width_m for m in raised)
+        if need_road_m > road_m + 1e-6:
+            g2_violations.append(
+                f"Granite needs {need_road_m:.1f} m of width on phase '{p.name}', which is {road_m:.1f} m wide"
+            )
+        if own_ramp and mp.grade_tan_theta < p.grade_tan_theta - 0.005:
+            g2_violations.append(
+                f"Granite uses phase '{p.name}' at grade {mp.grade_tan_theta:.3f}, but that ramp is built at "
+                f"{p.grade_tan_theta:.3f}"
+            )
+        if p.edge_type not in TURNING_RAMPS:
+            continue
+        if own_ramp and not mp.has_90deg_turns:
+            g2_violations.append(f"Granite turns corners on phase '{p.name}', but has_90deg_turns is false")
+        z_from = site.courses[p.course_start - 1].z_bottom_m
+        for m in raised:
+            if m.elevation_z_m <= z_from + 1.0:
+                continue
+            need_m = min_corner_turn_pad_m(m.length_m, m.width_m, 0.75)
+            if p.corner_turn_pad_m < need_m:
+                g2_violations.append(
+                    soft(
+                        f"Megalith '{m.id}' needs {need_m:.1f} m to turn on phase '{p.name}', whose corner pads "
+                        f"are {p.corner_turn_pad_m:.1f} m",
+                        hard_if=p.corner_turn_pad_m < min_corner_turn_pad_m(m.length_m, m.width_m, 0.0),
+                    )
+                )
+    return g2_violations
+
+
+def _granite_route_gaps(plan: ConstructionPlan, site: SiteDossier) -> list[str]:
+    """Follow the granite from the ground to its place, or to the machine that lifts it the rest of the way."""
+    mp = plan.megalith_plan
+    if mp.final_lift_mechanism in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE):
+        return _granite_way_up(plan, site, mp.delivery_mechanism, mp.handover_elevation_m, own_ramp=False)
+    top = max((m.elevation_z_m for m in site.megaliths), default=0.0)
+    return _granite_way_up(plan, site, mp.final_lift_mechanism, top, own_ramp=True)
 
 
 def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
@@ -138,7 +215,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
             EdgeType.INTEGRATED_EDGE_RAMP,
         ):
             sledge_l = max(blk_l, ec.sledge_length_m.central)
-            req_pad = min_corner_turn_pad_m(sledge_l, blk_w, margin_m=0.45)
+            req_pad = min_corner_turn_pad_m(sledge_l, blk_w, margin_m=ec.turn_box_margin_m.central)
             pad_margin = (phase.corner_turn_pad_m - req_pad) / req_pad
             if pad_margin < g2_min_margin:
                 g2_min_margin = pad_margin
@@ -553,10 +630,10 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                         )
                     )
 
-    route_gap = _granite_route_gap(plan, site)
-    if route_gap:
+    route_gaps = _granite_route_gaps(plan, site)
+    if route_gaps:
         g2_min_margin = min(g2_min_margin, -1.0)
-        g2_violations.append(route_gap)
+        g2_violations.extend(route_gaps)
 
     # Bridging over Grand Gallery trench (only on sites that have one!)
     if site.has_grand_gallery and not mp.bridging_over_grand_gallery:

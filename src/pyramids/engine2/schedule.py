@@ -7,7 +7,8 @@ Here a course ends no earlier than its lifting allows and no earlier than its ow
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, replace
 from typing import Any
 
 import numpy as np
@@ -59,25 +60,97 @@ class BuildSchedule:
             ends.append(t)
         return ends
 
+    def plain_course_ends(self) -> list[float]:
+        """The same for a single run, without arrays (about ten times faster)."""
+        t, stone, ends = 0.0, -self.head_start_years, []
+        for lift, cut, pause in zip(self.lift_years, self.stone_years, self.pause_years, strict=True):
+            stone += cut
+            t = max(t + pause + lift, stone)
+            ends.append(t)
+        return ends
+
     def bulk_years(self, lift_factor: Any = 1.0, quarry_factor: Any = 1.0) -> NDArray[np.float64]:
         """Laying time without the pauses, which the reports list separately."""
         return self.course_ends(lift_factor, quarry_factor)[-1] - sum(self.pause_years)
+
+
+def level_crew(
+    schedule: BuildSchedule,
+    days_per_year: float,
+    people: Callable[[int, float, float], int],
+    max_delay_years: float,
+) -> tuple[BuildSchedule, int, int]:
+    """The smallest crew that delays laying by at most ``max_delay_years``: (its schedule, people, course index).
+
+    ``people(i, laying_days, start_years)`` is everyone at work on course i if it is laid in that many days.
+    Without this, the stone piled up during a granite pause would be laid at full speed, and the headcount
+    would be set by a dozen days of sprinting.
+    """
+
+    def busiest(s: BuildSchedule) -> tuple[int, int]:
+        start, most, where = 0.0, 0, 0
+        for i, end in enumerate(s.plain_course_ends()):
+            n = people(i, max((end - start - s.pause_years[i]) * days_per_year, 1e-9), start)
+            if n > most:
+                most, where = n, i
+            start = end
+        return most, where
+
+    def with_limit(limit: int) -> BuildSchedule | None:
+        """Every course at the fastest pace that keeps within the limit."""
+        t, stone, lifts = 0.0, -schedule.head_start_years, []
+        for i, (lift, cut, pause) in enumerate(
+            zip(schedule.lift_years, schedule.stone_years, schedule.pause_years, strict=True)
+        ):
+            stone += cut
+            waiting = max(lift, stone - t - pause)
+            if people(i, max(waiting * days_per_year, 1e-9), t) > limit:
+                fast, slow = waiting, waiting * 2.0
+                while people(i, slow * days_per_year, t) > limit:
+                    fast, slow = slow, slow * 2.0
+                    if t + pause + fast > latest:
+                        return None
+                for _ in range(7):  # to within 1% of the pace
+                    mid = 0.5 * (fast + slow)
+                    fast, slow = (mid, slow) if people(i, mid * days_per_year, t) > limit else (fast, mid)
+                lift = slow
+            lifts.append(lift)
+            t = max(t + pause + lift, stone)
+            if t > latest:
+                return None
+        return replace(schedule, lift_years=tuple(lifts))
+
+    peak, where = busiest(schedule)
+    latest = schedule.plain_course_ends()[-1] + max_delay_years + 1e-9
+    best = schedule
+    if max_delay_years <= 0.0:
+        return best, peak, where
+    low, high = peak // 3, peak
+    while high - low > max(1, peak // 200):  # to within 0.5% of the crew
+        mid = (low + high) // 2
+        trial = with_limit(mid)
+        if trial is None:
+            low = mid
+        else:
+            best, high = trial, mid
+    peak, where = busiest(best)
+    return best, peak, where
 
 
 def stone_need_by_course(
     core_m3: list[float],
     ramp_profile: list[float],
     ramp_stone_m3: float,
-    reused_m3: float,
-    reuse_from_course: int,
+    reuse_credits: Sequence[tuple[int, float]],
     leveling_stone_m3: float,
 ) -> list[float]:
     """Quarry stone each course waits for: its own core and the growth of the ramps up to it (m3).
 
-    Reused ramp stone replaces core from ``reuse_from_course`` up, levelling stone replaces it from course 1 up.
+    Reused ramp stone, given as (first course, m3), replaces core from that course up; levelling stone replaces
+    it from course 1 up.
     """
     need = list(core_m3)
-    for start, credit in ((reuse_from_course, reused_m3), (1, leveling_stone_m3)):
+    for start, credit in sorted([*reuse_credits, (1, leveling_stone_m3)], reverse=True):
         for i in range(start - 1, len(need)):
             used = min(credit, need[i])
             need[i] -= used

@@ -336,12 +336,12 @@ def test_v26_targeted_wildcards_and_untested_branches() -> None:
     # 2. Zero-Sheave 4-Open-Corner Strict W1a: ramps slide (v4.1) and its hairpin legs overlap (v4.2)
     open_w1a = load_plan(repo_root() / "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml")
     rep_open = evaluate_plan(khufu, prims, open_w1a, cfg, worldview=wvs["W1a"])
-    # v4.16: crews counted from the round trip exceed its 12,000 cap (G7)
-    assert {g for g, r in rep_open.gates.items() if r.violations} == {"G2", "G3", "G7"}
+    # v4.17: 10,859 people for a cap of 12,000 once the crew is levelled after the granite
+    assert {g for g, r in rep_open.gates.items() if r.violations} == {"G2", "G3"}
     rep_seated = evaluate_plan(
         khufu, prims, with_step_staging(with_face_seating(open_w1a)), cfg, worldview=wvs["W1a"]
     )
-    assert {g for g, r in rep_seated.gates.items() if r.violations} == {"G2", "G7"}
+    assert {g for g, r in rep_seated.gates.items() if r.violations} == {"G2"}
     assert all("stacked legs overlap" in v for v in rep_seated.gates["G2"].violations)
     assert rep_open.overall_worldview_verdict == "PASS"
 
@@ -510,8 +510,8 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
     )
     for rep_sub in (rep_sub_cen, rep_sub_pess):
         # v4.1 face sliding (G3); v4.2 overlapping hairpin legs (G2)
-        # v4.16: crews counted from the round trip exceed its 20,000 cap (G7)
-        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3", "G7"}
+        # v4.17: 18,842 people for a cap of 20,000 once the crew is levelled after the granite
+        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3"}
     assert rep_sub_cen.subterranean_audit is not None and rep_sub_pess.subterranean_audit is not None
     # Whistleblower fix: bedrock_corner="pessimistic" now maps to high subterranean volume (not central)!
     assert rep_sub_pess.subterranean_audit.tunnel_volume_m3 > rep_sub_cen.subterranean_audit.tunnel_volume_m3
@@ -725,8 +725,8 @@ def test_v32_cold_read_audit_physics_closures() -> None:
     # 2. Energy-consistent quarry haulers + realistic camp support raise strict W1a site HC into Heit el-Ghurab band
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
-    # v4.1 face sliding, v4.14 bare levers, v4.16 27.4 of 27 years
-    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3", "G7"}
+    # v4.1 face sliding, v4.14 bare levers; v4.17 25.4 of 27 years
+    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3"}
     assert rep_a3.engine2_report is not None
     assert rep_a3.engine2_report.peak_total_headcount_required >= 14_000
 
