@@ -11,10 +11,10 @@
       "gate_id": "G1",
       "name": "Mass, Volume & Spoil-Sink Closure",
       "status": "PASS",
-      "min_margin": 0.5833,
+      "min_margin": 0.5655,
       "governing_equation": "V_disposed = V_temp * (1 - f_recycle) <= V_spoil_sink",
-      "worst_elevation_m": 65.09,
-      "worst_course": 80,
+      "worst_elevation_m": 146.59,
+      "worst_course": 210,
       "details": {
         "net_masonry_volume_m3": 2126292.0,
         "total_temp_fill_m3": 521409.7,

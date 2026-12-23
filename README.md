@@ -14,10 +14,10 @@ assumptions, and what each one would have cost.
 
 | | How it works | Time | People on site | Temporary ramp | What stops it today |
 |---|---|---:|---:|---:|---|
-| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~28 yr | ~13,800 | 0.65M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
-| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~43 yr, two shifts | ~15,700 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
-| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~21 yr | ~11,400 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
-| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~18 yr | ~27,900 | 0.58M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
+| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~28 yr | ~13,700 | 0.63M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
+| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~43 yr, two shifts | ~15,600 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
+| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~21 yr | ~11,200 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
+| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~18 yr | ~27,000 | 0.55M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
 
 None of these four plans works as drawn. They were drawn before a review in December 2026 corrected the simulator, and
 they have not been redesigned.
@@ -35,26 +35,26 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Two newer ramp designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.19`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.20`) builds the courses in order,
 so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 34 yr (43) | ~13,500 | Too slow for its 27 years, because one sledge team at a time can turn in its corners. If two could, on slightly larger corners, it would take 25 years (32), but nobody has tried that |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 34 yr (43) | ~13,500 | Too slow for its 27 years, because one sledge team at a time can turn in its corners. If two could, on slightly larger corners, it would take 25.5 years (32.5), but nobody has tried that |
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 27 yr (34) | ~11,700 | Only just fits, and not once 0.7 years for the scaffolding are added. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
-| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~12,800 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
+| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~11,900 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it is impossible as drawn. None of the plans has been redesigned since.
 
 **27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 8% of runs with setbacks for 27 years, 36% for 30 and 84% for 34.
-The first reaches 10% at 34 years and 68% at 40 ([details](docs/sites/giza-khufu.md)).
+The first reaches 9% at 34 years and 67% at 40 ([details](docs/sites/giza-khufu.md)).
 
 **This does not show that ramps could not do it.** The time hangs on numbers nobody knows well:
 
 - **How fast people cut stone with copper tools.** Two trials exist. Between 0.13 and 0.35 m³ per person per day, the second design takes 35 to 20 years.
 - **How long a turn takes.** We assume 2 minutes per right angle, without a source. Published guesses run from half a minute to 4 minutes.
 
-When our own engineering assumptions vary together, the second design stays possible in 52% of the draws and the first in 17%. Quarry speed, friction, pull and rope strength are kept fixed in that test.
+When our own engineering assumptions vary together, the second design stays possible in 52% of the draws and the first in 16%. Quarry speed, friction, pull and rope strength are kept fixed in that test.
 
 **The white casing is included; the rest of the complex is not.** The queens' pyramids, causeway, temple, court and wall add about two more years. A golden tip hardly matters,
 and there is no evidence that Khufu's had one. See [the finished monument](docs/finished-complex.md).

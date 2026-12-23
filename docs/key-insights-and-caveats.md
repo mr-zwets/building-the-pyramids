@@ -38,29 +38,29 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — One of Two New Ramp Designs Only Just Fits 27 Years; the Other Is Too Slow as Drawn; the Four Older Family Plans Fail
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.19`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.20`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer** (Mode A) | **Over budget** (`G7`) | 33.9 / 43.3 yr | 13,502 | 17% | One sledge team at a time can turn on its 8 m corner pads. With 8.4 m pads and two teams at once, which nobody has tried: 25.4 / 32.4 yr. The 65 m dry-stone ramp is treated as one block |
+| **Engineer** (Mode A) | **Over budget** (`G7`) | 34.0 / 43.4 yr | 13,501 | 16% | One sledge team at a time can turn on its 8 m corner pads. With 8.4 m pads and two teams at once, which nobody has tried: 25.5 / 32.5 yr. The 65 m dry-stone ramp is treated as one block |
 | **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 27.0 / 33.6 yr | 11,740 | 52% | 31 kPa bond with the face, unmeasured; rope posts in loose fill; on the hairpins pulling round a post takes 196 people where 86 fit |
-| **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.3 / 30.7 yr | 12,768 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
-| **Inheritor** (Mode A) | **Blocked** (`G2`) | 26.6 / 33.7 yr | 14,844 | 0% | Its new channels cut through the ramp whose stone it reuses |
+| **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.3 / 30.7 yr | 11,894 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
+| **Inheritor** (Mode A) | **Blocked** (`G2`) | 26.8 / 33.9 yr | 14,842 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
 - **Scaffolding for the levers** is designed separately and not charged by the simulator: 116 to 155 m³ of timber and 0.6 to 0.8 years ([design](ai-workflow/staged-levers-design.md)). It takes the Traditionalist to 27.7 years, over its limit.
 - **The rest of the complex** adds 4 to 11% masonry on top ([calculation](finished-complex.md)).
-- **Quarry rate:** at 0.13 / 0.19 (used) / 0.26 / 0.35 m³ per worker-day the Traditionalist takes 34.7 / 27.0 / 22.8 / 19.7 years and the Engineer 40.1 / 33.9 / 30.3 / 27.7.
+- **Quarry rate:** at 0.13 / 0.19 (used) / 0.26 / 0.35 m³ per worker-day the Traditionalist takes 34.7 / 27.0 / 22.8 / 19.7 years and the Engineer 40.3 / 34.0 / 30.5 / 27.9.
 - **Turn time (`v4.8`)** has no measurement. The engine uses 2 min per right angle and 3.5 per hairpin:
 
 | Minutes per right angle (hairpins in proportion) | 0.5 | 1 | 2 (used) | 2.8 | 4 | 6 | Breaks 27 yr above |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Engineer | 23.9 | 27.0 | 33.9 | 39.2 | 47.3 | 60.8 | 1.0 min |
+| Engineer | 24.0 | 27.2 | 34.0 | 39.4 | 47.6 | 61.1 | 1.0 min |
 | Traditionalist | 22.9 | 24.0 | 27.0 | 29.6 | 33.4 | 39.6 | 2.0 min |
 
-- **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 36 / 84 / 99% of the shock runs and the Engineer in 0 / 10 / 68% ([details](sites/giza-khufu.md)).
+- **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 36 / 84 / 99% of the shock runs and the Engineer in 0 / 9 / 67% ([details](sites/giza-khufu.md)).
 - **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 33,000 people.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.18`.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.19`.
 - **Missing plan:** a ramp that leans on the pyramid but stands on the ground, as Lehner and Stadelmann propose, has not been tested.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about

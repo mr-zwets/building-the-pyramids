@@ -1,7 +1,7 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-23, engine `v4.19`):** Google Gemini reviewed `v4.10` to `v4.18`; the errors it found last are fixed in `v4.19` ([what to check](ai-workflow/gemini-review-v4.18-response.md)). No human outside this project has reviewed it.
+**Status (2026-12-23, engine `v4.20`):** Google Gemini reviewed `v4.10` to `v4.19`; the errors it found last are fixed in `v4.20` ([what to check](ai-workflow/gemini-review-v4.19-response.md)). No human outside this project has reviewed it.
 Claude models wrote the engine, the plans and all earlier reviews.
 
 ## What we need from you
@@ -12,7 +12,7 @@ give a better number or formula if you have one. A short answer to questions 1 t
 
 | Plan | How it lifts | Years | Stays possible when 40 engine constants vary |
 |---|---|---:|---:|
-| Engineer | 11.5% stone ramp to 65 m, then a channel left open in the pyramid's edge | 34 (25 with 8.4 m pads and two teams at once) | 17% |
+| Engineer | 11.5% stone ramp to 65 m, then a channel left open in the pyramid's edge | 34 (25.5 with 8.4 m pads and two teams at once) | 16% |
 | Traditionalist | 22% stone ramp to 65 m, then narrow ramps clinging to the faces | 27 | 52% |
 | Dreamer | Chains of large timber swings, no ramp; needs a wetter climate for the timber | 25 | Blocked as drawn |
 

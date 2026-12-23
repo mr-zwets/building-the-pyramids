@@ -11,10 +11,10 @@
       "gate_id": "G1",
       "name": "Mass, Volume & Spoil-Sink Closure",
       "status": "PASS",
-      "min_margin": 0.3647,
+      "min_margin": 0.3634,
       "governing_equation": "V_disposed = V_temp * (1 - f_recycle) <= V_spoil_sink",
-      "worst_elevation_m": 65.09,
-      "worst_course": 80,
+      "worst_elevation_m": 120.6,
+      "worst_course": 170,
       "details": {
         "net_masonry_volume_m3": 2126292.0,
         "total_temp_fill_m3": 882125.0,
@@ -103,7 +103,7 @@
       "gate_id": "G6",
       "name": "Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
       "status": "MARGINAL",
-      "min_margin": 0.0238,
+      "min_margin": 0.0183,
       "governing_equation": "T_total = T_bulk + T_monolith + 0.65*T_temp_finish + T_transitions <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
@@ -111,10 +111,10 @@
         "bulk_stacking_years": 20.23,
         "granite_campaign_years": 0.69,
         "temp_works_and_finishing_years": 3.52,
-        "transition_years": 3.15,
-        "channel_refill_years": 2.25,
+        "transition_years": 3.3,
+        "channel_refill_years": 2.4,
         "earthwork_crew": 1800,
-        "total_years": 26.36
+        "total_years": 26.51
       },
       "violations": [],
       "conditions": []
@@ -123,7 +123,7 @@
       "gate_id": "G7",
       "name": "Coupled Upstream Supply, Consumables & Macro-Logistics",
       "status": "HARD_FAIL",
-      "min_margin": -0.2537,
+      "min_margin": -0.2592,
       "governing_equation": "Coupled schedule, quarry+ramp masonry, stockpile+smelting Cu, timber, fuel & harbor closure",
       "worst_elevation_m": 0.0,
       "worst_course": 1,
@@ -136,14 +136,14 @@
         "tura_barge_years": 19.2,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "peak_headcount_required": 13502,
+        "peak_headcount_required": 13501,
         "earthworks_workers": 1800,
         "copper_loss_tonnes": 112.8,
-        "copper_budget_limit_tonnes": 339.7,
+        "copper_budget_limit_tonnes": 341.0,
         "peak_annual_copper_loss_tonnes": 9.05,
         "timber_m3_required": 12916.0,
         "rope_wear_tonnes": 5153.2,
-        "total_biomass_fuel_kt": 102.7,
+        "total_biomass_fuel_kt": 102.9,
         "harbor_phyle_equivalents": 8.5,
         "annual_animal_forage_kt": 0.0,
         "south_ramp_foot_from_base_m": 515.0,
@@ -155,12 +155,12 @@
         "quarry_stone_margin_central": -0.05
       },
       "violations": [
-        "Coupled schedule (33.8 yr incl. 0.0 yr granite stall & 3.1 yr transitions) exceeds 27.0 yr limit"
+        "Coupled schedule (34.0 yr incl. 0.0 yr granite stall & 3.3 yr transitions) exceeds 27.0 yr limit"
       ],
       "conditions": []
     }
   },
-  "estimated_years_total": 33.85,
+  "estimated_years_total": 34.0,
   "estimated_years_bulk_stacking": 27.72,
   "estimated_years_granite_campaign": 0.69,
   "estimated_years_temp_works_and_finishing": 3.52,
@@ -170,10 +170,10 @@
   "embodied_mechanical_energy_tj": 10.91,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
-    "G7 (HARD_FAIL, margin=-0.25 at z=0 m): Coupled schedule (33.8 yr incl. 0.0 yr granite stall & 3.1 yr transitions) exceeds 27.0 yr limit",
+    "G7 (HARD_FAIL, margin=-0.26 at z=0 m): Coupled schedule (34.0 yr incl. 0.0 yr granite stall & 3.3 yr transitions) exceeds 27.0 yr limit",
     "G2 (MARGINAL, margin=-0.04 at z=138 m): Phase 'edge_summit': corner turn pad 4.00 m < required 4.17 m for 3.0x1.3 m sledge",
     "G6 (MARGINAL, margin=+0.02 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
-    "G1 (PASS, margin=+0.36 at z=65 m): Mass, Volume & Spoil-Sink Closure"
+    "G1 (PASS, margin=+0.36 at z=121 m): Mass, Volume & Spoil-Sink Closure"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",
@@ -263,9 +263,9 @@
   "stochastic_summary": {
     "runs": 10000,
     "seed": 42,
-    "p50_years": 38.07,
-    "p90_years": 43.26,
-    "p99_years": 48.63,
+    "p50_years": 38.22,
+    "p90_years": 43.41,
+    "p99_years": 48.78,
     "on_time_probability": 0.0
   },
   "engine2_report": {
@@ -273,7 +273,7 @@
     "quarry_constrained_years": 15.63,
     "is_quarry_bound": true,
     "bulk_years_in_course_order": 27.72,
-    "coupled_total_years": 33.8495,
+    "coupled_total_years": 33.9985,
     "tura_barge_crews_required": 6,
     "tura_barge_years": 19.2,
     "granite_cutting_worker_years": 3189.4,
@@ -281,23 +281,23 @@
     "granite_stall_years": 0.0,
     "mortar_total_kt": 220.5,
     "mortar_kiln_fuel_kt": 15.9,
-    "camp_and_forging_fuel_kt": 86.8,
-    "total_biomass_fuel_kt": 102.7,
+    "camp_and_forging_fuel_kt": 87.1,
+    "total_biomass_fuel_kt": 102.9,
     "copper_abrasion_loss_tonnes": 112.8,
-    "annual_copper_loss_tonnes": 3.33,
+    "annual_copper_loss_tonnes": 3.32,
     "peak_annual_copper_loss_tonnes": 9.05,
-    "copper_budget_limit_tonnes": 339.7,
+    "copper_budget_limit_tonnes": 341.0,
     "timber_m3_required": 12916.0,
     "rope_wear_tonnes": 5153.2,
     "ramp_masonry_volume_m3": 433720.7,
     "earthworks_workers": 1800,
-    "daily_total_water_m3": 192.1,
+    "daily_total_water_m3": 192.0,
     "harbor_phyle_equivalents": 8.5,
-    "peak_total_headcount_required": 13502,
+    "peak_total_headcount_required": 13501,
     "quarry_and_dressing_workers": 5489,
     "stacking_workers": 1558,
-    "support_and_guard_workers": 4255,
-    "daily_human_food_mkcal": 51.31,
+    "support_and_guard_workers": 4254,
+    "daily_human_food_mkcal": 51.3,
     "daily_human_water_m3": 108.0,
     "daily_animal_forage_tonnes": 0.0,
     "daily_animal_water_m3": 0.0,
@@ -308,12 +308,12 @@
   },
   "subterranean_audit": null,
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -2.82,
-    "working_days_plus10pct": -3.0,
+    "shift_hours_plus10pct": -2.84,
+    "working_days_plus10pct": -3.01,
     "peak_workforce_plus10pct": -0.05,
-    "quarry_benches_plus1": -2.78,
+    "quarry_benches_plus1": -2.79,
     "phase0_lanes_up_plus1": 0.08,
-    "pessimistic_t3_corner": 29.46
+    "pessimistic_t3_corner": 29.47
   },
   "primitive_survival_fraction": 0.333,
   "engine_constant_pass_rate": null

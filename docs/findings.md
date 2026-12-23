@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.19` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.20` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,15 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.20`: Ten More Gaps Closed, and the Two Ramp Designs Hardly Move
+
+- **What was wrong.** Gemini found ten errors, and all ten were reproduced. The worst: a plan passed without a single condition by lifting blocks 1.3 m wide through water shafts 0.51 m wide. Two of the ten had made plans look worse than they were.
+- **Engineer:** 33.9 to 34.0 years, `P90` 43.4, 13,501 people, because filling its channels now counts rework and availability. It stays possible in 16% of 400 joint draws.
+- **Traditionalist:** unchanged, 27.0 years, `P90` 33.6, 11,740 people, 52%.
+- **Conditions added.** Tunnel roofs, water locks, and animals pulling round a bend have never been designed or tried in any plan here, so the plans now say so.
+- **A mistake of our own, caught before the commit.** The new check on granite going to a machine first charged two plans for Khafre's 400-tonne stones twice for the same trip. A machine with its own slope is already checked from the ground up.
+- **More.** [Decisions](ai-workflow/v4.20-decisions.md), [response to Gemini](ai-workflow/gemini-review-v4.19-response.md). Reproduce: `uv run pytest tests/test_v420_gemini_review.py`, `uv run pyramids phase5`, `scripts/deadline_limits.py`.
 
 ## 2026-12-23 — `v4.19`: Three Plans That Passed With a Granite Ramp Nobody Paid For
 
