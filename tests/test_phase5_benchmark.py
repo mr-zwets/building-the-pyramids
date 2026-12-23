@@ -59,11 +59,11 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-23-leaning-rubble-ramp": (BLOCKED, {"G2"}),  # v4.26: its road overlaps itself
     "2026-12-23-leaning-rubble-ramp-repaired": (OPEN, set()),
     "2026-12-23-levers-granite-ramp": (BLOCKED, {"G2", "G6", "G7"}),
-    "2026-12-23-mason-two-stone-ramps": (LATE, {"G7"}),  # v4.21: levers on the one side blocks reach
+    "2026-12-23-mason-two-stone-ramps": (LATE, {"G6", "G7"}),  # v4.21: levers on the one side blocks reach
     "2026-12-23-minimalist-one-rubble-ramp": (BLOCKED, {"G2"}),  # v4.26: its road overlaps itself
     "2026-12-23-minimalist-one-rubble-ramp-repaired": (OPEN, set()),
     "2026-12-23-sequencer-road-of-missing-stone": (BLOCKED, {"G2"}),  # v4.26: its road overlaps itself
-    "2026-12-23-sequencer-road-of-missing-stone-repaired": (OPEN, set()),
+    "2026-12-23-sequencer-road-of-missing-stone-repaired": (LATE, {"G6", "G7"}),  # v4.27
     "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
 }
 RUNS = repo_root() / "plans" / "agent-runs"

@@ -4,21 +4,23 @@ Written by Claude on 2026-12-23, engine `v4.26`. No agent designed this plan. It
 
 ## Why
 
-Sledges turn on level pads, so an open road climbs only between them. Seen that way, the original road cuts into itself at courses 127 to 157.
+Sledges turn on level pads, so an open road climbs only between them. Seen that way, the original road cuts into itself at courses 92 to 100 and 127 to 157.
 
 ## What changed
 
-- The original road ends at course 144.
-- One narrow road, 4.2 m wide with pads of 4.2 m, goes on over courses 145 to 198. Loaded and empty sledges use it in turn.
+- The original road ends at course 106.
+- One narrow road, 4.2 m wide with pads of 4.2 m, goes on over courses 107 to 198. Loaded and empty sledges use it in turn.
 - Levers do the rest. Everything else is as it was, and nothing was tuned.
 
 ## Result
 
-| | Original on `v4.25` | Repaired on `v4.26` |
-|---|---|---|
-| | 25.5 yr, slow case 31.5, 15,708 people, 14 conditions | 23.6 yr, slow case 30.8, 16,034 people, 13 conditions |
+| | Original on `v4.25` | First repair on `v4.26` | Repaired again on `v4.27` |
+|---|---|---|---|
+| | 25.5 yr, slow case 31.5, 15,708 people, 14 conditions | 23.6 yr, slow case 30.8, 16,034 people, 13 conditions | **32.7 yr, slow case 44.3, 15,275 people: too late** |
 
-It is done in time in 49% of 10,000 runs with setbacks. It is faster than the original because the narrow road leaves less stone to fill in at the end. Turns of 4 minutes give 35.3 years.
+The first repair rested on an error in the engine: where two roads become one, it let the road gain height it does not have. Gemini found the error, though not that it touches this plan. With the correct walk the same rule needs the narrow road from course 107, and that one lane is too slow.
+
+It is never done in time in 10,000 runs with setbacks. **This does not show that the method fails.** The rule was not tuned, and a plan designed with the correct walk could do better.
 
 ## Simulator Audit & Loophole Disclosure
 

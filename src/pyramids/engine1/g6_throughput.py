@@ -28,8 +28,8 @@ from pyramids.engine1.gate_common import (
 )
 from pyramids.engine1.winding_road import (
     RECESSED_ROADS,
+    SHORTEST_CLIMB_M,
     free_deck_m2,
-    level_pad_m,
     pads_notch_m3,
 )
 from pyramids.engine2.quarry import quarry_haul_distance_m
@@ -38,6 +38,7 @@ from pyramids.engine2.ramp_kinematics import (
     _effective_mu_k,
     _ramp_channels,
     _ramp_headway_parts_s,
+    corner_pad_m,
     face_track_headway_s,
     haul_trip,
     hauls_directly,
@@ -307,10 +308,15 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 if phase.edge_type == EdgeType.ZIGZAG_RAMP:
                     pads_m = 2.0 * phase.corner_turn_pad_m
                 elif phase.edge_type in RECESSED_ROADS:
-                    pads_m = 2.0 * level_pad_m(phase)  # level, so no height is gained there (v4.26)
+                    pads_m = 2.0 * corner_pad_m(phase)  # level, so no height is gained there (v4.26)
                 bends = (
                     sum(
-                        b.height_m / grade / max(12.0, b.side_length_m - pads_m)
+                        b.height_m
+                        / grade
+                        / max(
+                            SHORTEST_CLIMB_M if phase.edge_type in RECESSED_ROADS else 12.0,
+                            b.side_length_m - pads_m,
+                        )
                         for b in site.courses[phase.course_start - 1 : c.course]
                     )
                     if trip.turn_s > 0.0
@@ -569,9 +575,11 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             strip_m3 = channel_notch_m3(
                 path_m, lanes * phase.lane_width_m, g1.tan_pyr_site, n_ch
             ) - channel_notch_m3(path_m, (lanes - 1) * phase.lane_width_m, g1.tan_pyr_site, n_ch)
-            if lanes == max(1, phase.lanes_up + phase.lanes_down):
-                own_rise_m = c_top.z_top_m - site.courses[phase.course_start - 1].z_bottom_m
-                strip_m3 += pads_notch_m3(phase, site, g1.tan_pyr_site) * rise_m / own_rise_m
+            # The corner above a pad is filled with them, strip by strip (v4.27)
+            own_rise_m = c_top.z_top_m - site.courses[phase.course_start - 1].z_bottom_m
+            all_lanes = max(1, phase.lanes_up + phase.lanes_down)
+            strip_share = (lanes**3 - (lanes - 1) ** 3) / all_lanes**3
+            strip_m3 += pads_notch_m3(phase, site, g1.tan_pyr_site) * strip_share * rise_m / own_rise_m
             up = max(1, lanes - 2)
             down = 1 if lanes >= 3 else 0  # one lane left, or none: a single shared lane
             pad_m = min(phase.corner_turn_pad_m, max(1, lanes - 1) * phase.lane_width_m)  # v4.22

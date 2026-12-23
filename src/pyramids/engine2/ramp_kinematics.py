@@ -128,11 +128,56 @@ def pad_places(phase: LiftingPhase, course: CourseSpec, sledge_length_m: float, 
     """
     length_m = max(course.typical_block_length_m, sledge_length_m)
     box_m = min_corner_turn_pad_m(length_m, course.turning_width_m, margin_m)
-    return max(1, int(phase.corner_turn_pad_m / box_m + 1e-9))
+    return max(1, int(corner_pad_m(phase) / box_m + 1e-9))
+
+
+LANE_CLEARANCE_M = 0.2  # unsourced
+
+
+def wet_clay_grip(grade: float) -> float:
+    """Share of a hauler's pull that wet clay without steps can take on a slope above 12%."""
+    return max(0.45, 1.0 - 3.5 * (grade - 0.12)) if grade > 0.12 else 1.0
+
+
+@dataclass(frozen=True)
+class CrewRoom:
+    """Files of people side by side in one lane, and how well they stand on average."""
+
+    files: int
+    on_steps: int
+    grip: float
+
+
+def stepped_lane(width_m: float, load_width_m: float, grade: float, wet: bool, file_m: float) -> CrewRoom:
+    """A lane of a stepped ramp: a strip for the sledge, steps on the rest (v4.27)."""
+    strip_m = min(width_m, load_width_m + LANE_CLEARANCE_M)
+    files = max(1, int(width_m / file_m + 1e-9))  # they fill the lane, as on any other ramp
+    on_steps = min(files, int((width_m - strip_m) / file_m + 1e-9))  # a file only partly on the steps slips
+    grip = wet_clay_grip(grade) if wet else 1.0
+    return CrewRoom(files, on_steps, (on_steps + (files - on_steps) * grip) / files)
+
+
+def crew_room(phase: LiftingPhase, grade: float, load_width_m: float, file_m: float) -> CrewRoom:
+    if phase.edge_type == EdgeType.HATNUB_RAMP:
+        wet = phase.lubricant == "wetted_tafla_sleepers"
+        return stepped_lane(phase.lane_width_m, load_width_m, grade, wet, file_m)
+    return CrewRoom(max(1, int(phase.lane_width_m / file_m)), 0, footing_factor(phase, grade))
+
+
+def road_width_of(phase: LiftingPhase) -> float:
+    """One road with all its lanes."""
+    return max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+
+
+def corner_pad_m(phase: LiftingPhase) -> float:
+    """Side of the corner pad. In an open road or tunnel it is never narrower than the road (v4.26, v4.27)."""
+    if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.INTERNAL_RAMP):
+        return max(road_width_of(phase), phase.corner_turn_pad_m)
+    return phase.corner_turn_pad_m
 
 
 def footing_factor(phase: LiftingPhase, grade: float) -> float:
-    """Share of a hauler's pull that wet clay without steps can take on a slope above 12%."""
+    """Grip on ramps without steps; a stepped ramp is worked out per lane in ``crew_room``."""
     if (
         phase.edge_type
         in (
@@ -142,9 +187,8 @@ def footing_factor(phase: LiftingPhase, grade: float) -> float:
             EdgeType.INTEGRATED_EDGE_RAMP,
         )
         and phase.lubricant == "wetted_tafla_sleepers"
-        and grade > 0.12
     ):
-        return max(0.45, 1.0 - 3.5 * (grade - 0.12))
+        return wet_clay_grip(grade)
     return 1.0
 
 
@@ -187,8 +231,9 @@ def haul_trip(
     drag_n = block_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
     drag_n *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
     pull_n = primitives.human_sustained_pull_n.pick(corner)
+    room = crew_room(phase, phase.grade_tan_theta, course.turning_width_m, ec.hauler_file_pitch_m.central)
     n_firm = max(4, math.ceil(drag_n / max(pull_n, 50.0)))
-    n_crew = max(4, math.ceil(drag_n / max(pull_n * footing_factor(phase, phase.grade_tan_theta), 50.0)))
+    n_crew = max(4, math.ceil(drag_n / max(pull_n * room.grip, 50.0)))
     # Extra people against slipping do not make the sledge faster (v4.22)
     v_ms = min(
         ec.max_haul_speed_m_s.central,
@@ -197,8 +242,7 @@ def haul_trip(
     if "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers:
         v_ms = max(v_ms, 0.65)
     v_ms = max(v_ms, 0.08)
-    files = max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central))
-    team_len_m = ec.sledge_length_m.central + math.ceil(n_crew / files) * ec.hauler_rank_pitch_m.central
+    team_len_m = ec.sledge_length_m.central + math.ceil(n_crew / room.files) * ec.hauler_rank_pitch_m.central
     turn_s = 0.0
     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
         turn_s = ec.ramp_turn_90_dwell_s.central

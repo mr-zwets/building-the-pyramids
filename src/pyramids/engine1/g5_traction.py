@@ -20,9 +20,12 @@ from pyramids.engine1.gate_common import GateContext
 from pyramids.engine2.ramp_kinematics import (
     _effective_mu_k,
     _ramp_channels,
+    corner_pad_m,
+    crew_room,
     footing_factor,
     hauls_directly,
     redirection_force_factor,
+    stepped_lane,
 )
 
 BEND_ANGLE_RAD = {
@@ -161,6 +164,15 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                     f"grip they lose is charged by a figure nobody has measured)"
                 )
             )
+        if phase.haul_unit == "human_gang" and phase.edge_type == EdgeType.HATNUB_RAMP:
+            room = crew_room(phase, grade, c_end.turning_width_m, ec.hauler_file_pitch_m.central)
+            if room.grip < 1.0:
+                g5_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': of {room.files} files of people in a lane {room.on_steps} walk on "
+                        f"steps, the rest on the wet strip of the sledge (the grip they lose was never measured)"
+                    )
+                )
         # v3.2: Loose cylindrical wooden rollers are statically unstable (sin(theta) > mu_r*cos(theta))
         # and cannot stay seated under stones on inclines > 10% (let alone 51.84 deg flanks!)
         if phase.lubricant == "rolling_wood" and grade > 0.10 and not has_hardened_tech:
@@ -348,12 +360,11 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                             )
                         )
             # Wet-tafla barefoot traction degrades on unstepped straight, spiral, zigzag & IER ramps > 12% grade!
-            foot_mult = footing_factor(phase, grade)
+            room = crew_room(phase, grade, c_end.turning_width_m, ec.hauler_file_pitch_m.central)
+            foot_mult = room.grip
             req_team = max(4, math.ceil(hf.steady_pull_n * rope_turn / (f_hum_sus * foot_mult)))
             # Same packing as for the beams: files side by side, one documented file length per rope
-            files_in_lane = min(
-                max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central)), max(4, phase.rope_count)
-            )
+            files_in_lane = min(room.files, max(4, phase.rope_count))
             max_team_in_lane = max(8, int(files_in_lane * ec.megalith_haulers_per_file.central))
             traction_margin = (max_team_in_lane - req_team) / max(req_team, 1)
             if traction_margin < g5_min_margin:
@@ -392,7 +403,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 longest = max(team for _, team in trains)
                 sledge_m = ec.sledge_length_m.central
                 train_m = sledge_m + math.ceil(longest / files_in_lane) * rank_m  # with its sledge (v4.25)
-                if train_m > phase.corner_turn_pad_m:
+                if train_m > corner_pad_m(phase):
                     dwell = (
                         ec.ramp_turn_180_dwell_s
                         if phase.edge_type == EdgeType.ZIGZAG_RAMP
@@ -405,7 +416,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                     g5_violations.append(
                         soft(
                             f"Phase '{phase.name}': at each bend the crew of {longest} ({train_m:.0f} m long with its sledge) is longer than the "
-                            f"{phase.corner_turn_pad_m:.1f} m pad; pulling round a post would take {math.ceil(longest * post)} people "
+                            f"{corner_pad_m(phase):.1f} m pad; pulling round a post would take {math.ceil(longest * post)} people "
                             f"(room for {max_team_in_lane}), or levers must finish each turn. No extra people are charged, and "
                             f"the {turn_min:.1f} min allowed per turn was never measured"
                         )
@@ -685,6 +696,22 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 and m_grade > 0.12
             ):
                 f_per_hauler *= max(0.45, 1.0 - 3.5 * (m_grade - 0.12))
+            side_by_side = max(1, int(mp.corridor_width_m / ec.hauler_file_pitch_m.central))
+            if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP:
+                # A block ramp has a wet strip in every lane, a ramp for the beams alone has one (v4.27)
+                lane_m = next(
+                    (p.lane_width_m for p in plan.lifting_phases if p.edge_type == EdgeType.HATNUB_RAMP),
+                    mp.corridor_width_m,
+                )
+                lane = stepped_lane(
+                    lane_m,
+                    max(meg.width_m, site.courses[0].turning_width_m),
+                    m_grade,
+                    mp.lubricant == "wetted_tafla_sleepers",
+                    ec.hauler_file_pitch_m.central,
+                )
+                side_by_side = max(1, int(mp.corridor_width_m / lane_m + 1e-9)) * lane.files
+                f_per_hauler *= lane.grip
             # Every heave starts from rest on the chocks, so it must overcome static friction
             pull_n = breakaway_pull_n if mp.burst_heave_and_chock else steady_pull_n
             pull_n *= meg_rope_turn
@@ -692,7 +719,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             peak_meg_crew_workers = max(peak_meg_crew_workers, req_meg_haulers)
             # Parallel hauler files cannot exceed rope_count or extreme lateral rope splay (>9 m/side)!
             n_files = min(
-                max(1, int(mp.corridor_width_m / ec.hauler_file_pitch_m.central)),
+                side_by_side,
                 max(4, mp.rope_count),
                 max(12, int((meg.width_m + 18.0) / ec.hauler_file_pitch_m.central)),
             )

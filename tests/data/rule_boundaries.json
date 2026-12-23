@@ -297,7 +297,7 @@
   {
    "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m, first at Course {} (channels overlap)",
    "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-   "input": "lifting_phases/0/corner_turn_pad_m",
+   "input": "lifting_phases/1/corner_turn_pad_m",
    "passes": 14.91875,
    "fails": 15.071875
   },
@@ -625,10 +625,10 @@
   },
   {
    "rule": "G5: Megalith '{}' lift requires {} haulers on grade {}, exceeding {} m / {}-rope corridor capacity ({})",
-   "plan": "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 781,
-   "fails": 780
+   "passes": 804,
+   "fails": 803
   },
   {
    "rule": "G5: Megalith '{}' oxen lift requires {} linked oxen on grade {}, exceeding {}-ox multi-yoke harness coordination limit",
@@ -785,6 +785,13 @@
    "fails": "oxen_team"
   },
   {
+   "rule": "G5: Phase '{}': of {} files of people in a lane {} walk on steps, the rest on the wet strip of the sledge (the grip they lose was never measured)",
+   "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.11875,
+   "fails": 0.120312
+  },
+  {
    "rule": "G5: Phase '{}': oxen teams cannot climb Hatnub flanking rock-cut staircases",
    "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
    "input": "lifting_phases/0/haul_unit",
@@ -872,8 +879,8 @@
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
    "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 17041,
-   "fails": 17040
+   "passes": 20801,
+   "fails": 20800
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -907,15 +914,15 @@
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
    "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 47164,
-   "fails": 47166
+   "passes": 47238,
+   "fails": 47240
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 47414,
-   "fails": 47416
+   "passes": 47160,
+   "fails": 47162
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

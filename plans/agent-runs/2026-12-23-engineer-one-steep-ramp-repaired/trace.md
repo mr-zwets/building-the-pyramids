@@ -14,11 +14,13 @@ Sledges turn on level pads, so an open road climbs only between them. Seen that 
 
 ## Result
 
-| | Original on `v4.25` | Repaired on `v4.26` |
-|---|---|---|
-| | 19.0 yr, slow case 25.9, 17,588 people, 5 conditions | 19.1 yr, slow case 26.2, 17,563 people, 9 conditions |
+| | Original on `v4.25` | Repaired on `v4.26` | Repaired on `v4.27` |
+|---|---|---|---|
+| | 19.0 yr, slow case 25.9, 17,588 people, 5 conditions | 19.1 yr, slow case 26.2, 17,563 people, 9 conditions | **20.2 yr, slow case 28.0, 17,485 people, 10 conditions** |
 
-It is done in time in 94% of 10,000 runs with setbacks. With crews 25 m apart on the way back instead of 10 it takes 24.3 years, and turns of 4 minutes give 22.1.
+Until `v4.26` everyone on the stepped ramp was counted as walking on steps, although two of the five files in a lane walk on the wet strip under the sledge. Gemini found this. If nobody had steps it would take 22.9 years.
+
+It is done in time in 83% of 10,000 runs with setbacks (`v4.27`). With crews 25 m apart on the way back instead of 10 it takes 25.5 years, and turns of 4 minutes give 23.2.
 
 ## Simulator Audit & Loophole Disclosure
 

@@ -33,14 +33,14 @@ from pyramids.engine1.gate_common import (
     roads_reaching,
     roads_without_supply,
 )
-from pyramids.engine1.winding_road import level_pad_m, rise_below_m, road_gaps
+from pyramids.engine1.winding_road import rise_below_m, road_gaps
 from pyramids.engine2.quarry import (
     ramp_top_phase,
     road_width_m,
     separate_granite_ramp_top_m,
     stands_beside_granite_ramp,
 )
-from pyramids.engine2.ramp_kinematics import _ramp_channels, pad_places
+from pyramids.engine2.ramp_kinematics import LANE_CLEARANCE_M, _ramp_channels, corner_pad_m, pad_places
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,6 @@ def _ground_ramp_widths(
     return road_w + 2.0 * side, road_w + 2.0 * top_wall
 
 
-LANE_CLEARANCE_M = 0.2  # unsourced
 TURNING_RAMPS = (
     EdgeType.SPIRAL_RAMP,
     EdgeType.ZIGZAG_RAMP,
@@ -492,7 +491,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                 # wall w * tan(face slope) high and the next road above must clear it, at a corner the wall
                 # behind the pad. A tunnel only needs headroom (its roof is not checked). The road is followed
                 # from every course to where it passes above itself, level on its pads (v4.26).
-                clear_m = level_pad_m(phase) * tan_pyr_site
+                clear_m = corner_pad_m(phase) * tan_pyr_site
                 for above in gaps.get(phase.name, []):
                     pitch_margin = (above.rise_m - above.needed_m) / max(above.needed_m, 1.0)
                     if pitch_margin < g2_min_margin:

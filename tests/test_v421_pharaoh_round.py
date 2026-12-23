@@ -79,7 +79,7 @@ def test_poor_footing_sets_the_crew_and_the_pace() -> None:
     on_steps, on_clay = (
         haul_trip(PRIMS, STEEP, p, SITE.courses[60], 0.18, "central") for p in (steps, smooth)
     )
-    assert on_clay.crew > 1.4 * on_steps.crew
+    assert on_clay.crew > 1.3 * on_steps.crew  # 1.4 until part of the other crew slipped too (v4.27)
 
 
 def test_haul_from_the_quarry_ends_at_the_foot_of_the_ramp() -> None:

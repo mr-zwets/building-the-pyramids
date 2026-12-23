@@ -136,14 +136,14 @@ def test_slippery_clay_does_not_make_people_faster() -> None:
     steps = STEEP.lifting_phases[0]
     clay = steps.model_copy(update={"edge_type": EdgeType.STRAIGHT_RAMP})
     a, b = (haul_trip(PRIMS, STEEP, p, SITE.courses[49], 0.18, "central") for p in (steps, clay))
-    assert b.crew > 1.4 * a.crew
+    assert b.crew > 1.3 * a.crew  # 1.4 until part of the other crew slipped too (v4.27)
     assert b.speed_m_s == pytest.approx(a.speed_m_s)
 
 
 def test_corner_pads_shrink_while_a_channel_is_filled() -> None:
     assert float(_run(SEQUENCER).gates["G6"].details["channel_refill_years"]) == pytest.approx(
-        4.41, abs=0.05
-    )  # 4.87 until v4.25, 4.09 until level pads left out their whole corner (v4.26)
+        4.59, abs=0.05
+    )  # 4.09 until pads left out their whole corner (v4.26), 4.41 until that was filled in strips (v4.27)
 
 
 @pytest.mark.parametrize(("pad", "blocked"), [(3.25, True), (3.35, False)])

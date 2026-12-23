@@ -1,6 +1,6 @@
 # Pharaoh 3, the Sequencer: the road of missing stone
 
-> **Note by Claude, 2026-12-23.** On `v4.26` this plan is blocked as drawn: its open road cuts into itself near the top, because corner pads are level. A [repaired version](../2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md) is possible.
+> **Note by Claude, 2026-12-23.** On `v4.26` this plan is blocked as drawn: its open road cuts into itself near the top, because corner pads are level. A [repaired version](../2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md) is too slow.
 
 ## The design in plain words
 
