@@ -490,13 +490,13 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
 
 
 def exp6_viable_family_census() -> list[dict[str, Any]]:
-    """Evaluate all 11 distinct Khufu construction families under Simulator v2.5 (coupled + Micro-DES + 100 shocks)
+    """Evaluate all 11 distinct Khufu construction families under Simulator v2.5 (coupled + Micro-DES + 10,000 shock runs)
     with explicit historical concordance & surviving-family classification.
     """
     root = repo_root()
     khufu = load_site("giza-khufu", root)
     prims = load_primitives(root)
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=10_000, seed=42)
 
     families: list[tuple[str, str, str]] = [
         ("F01_full_straight_ramp", "plans/baselines/01-straight-ramp-full.yaml", "Bronze-Age (ATTESTED)"),
@@ -619,7 +619,7 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
     root = repo_root()
     khufu = load_site("giza-khufu", root)
     prims = load_primitives(root)
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=10_000, seed=42)
 
     targets = {
         "strict_w1a_v7": load_plan(root / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml"),
@@ -778,7 +778,7 @@ def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
     root = repo_root()
     khufu = load_site("giza-khufu", root)
     prims = load_primitives(root)
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=10_000, seed=42)
     rows: list[dict[str, Any]] = []
     for name, rel in (
         *KHUFU_PLANS[:1],

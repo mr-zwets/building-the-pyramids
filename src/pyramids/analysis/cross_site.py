@@ -2,7 +2,7 @@
 
 Zero site-specific hardcoding inside the physics engine: every monument plugs in purely via
 evidence/sites/<site_id>/site.yaml + courses.csv and is evaluated identically across 4
-canonical construction archetypes through Simulator v2 (Gates G1-G7 + Micro-DES + 100 shocks).
+canonical construction archetypes through Simulator v2 (Gates G1-G7 + Micro-DES + 10,000 shock runs).
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from pyramids.core.schemas import (
     SurveyingAndFinishing,
 )
 from pyramids.engine1.simulator import evaluate_plan
+from pyramids.micro_des.stochastic import DEFAULT_SHOCK_RUNS
 
 
 def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, ConstructionPlan]]:
@@ -374,7 +375,9 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     """Run Simulator v2 across all sites in evidence/sites/ and write Phase 6 reports."""
     root = base_dir or repo_root()
     prims = load_primitives(root)
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(
+        supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS, seed=42
+    )
 
     # Order chronologically: 7 Egyptian pyramids + Giza 200-400 t temples, then 3 non-Egyptian stress tests
     preferred_order = [
@@ -469,11 +472,11 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     json_path = reports_dir / "phase6-cross-site-results.json"
 
     md_lines = [
-        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.15)",
+        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.16)",
         "",
         "Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: "
         "every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and "
-        "is evaluated through Simulator v4.15 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
+        "is evaluated through Simulator v4.16 (Gates `G1–G7`, 2D Micro-DES, 10,000 correlated shock runs).",
         "",
         "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)",
         "",

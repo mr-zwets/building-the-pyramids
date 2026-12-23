@@ -286,16 +286,16 @@ temp_finish_serial_frac:
     Fraction of temp-works + finishing time on the critical path (G6, G7). Placeholder +/-25% band; [verify in E3].
 
 quarrymen_per_m_face:
-  low: 0.7875
-  central: 1.05
-  high: 1.3125
+  low: 1.05
+  central: 1.5
+  high: 2.5
   unit: "1/m"
-  source_id: "unsourced_engine_judgement_v3"
+  source_id: "bessac_puy_dissolud; dubray_choi_2026; burgos_laroze_2020"
   tier: "T4"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Quarrymen per metre of active quarry face per shift (G7). Sets the quarry-bound vs lift-bound switch. Placeholder +/-25% band; [verify in E3].
+    Quarrymen per metre of active quarry face per shift (G7). v4.16: median of Bessac (about 1.2), Dubray and Choi (1.5, an estimate) and the five people on about 2 m of front in Burgos and Laroze (2.5). Was 1.05 without a source. See docs/ai-workflow/v4.16-decisions.md.
 
 extra_bench_face_gain:
   low: 0.4125
@@ -440,3 +440,27 @@ lever_step_cycle_s:
   adverse_direction: "high"
   notes: >-
     Time to lever one block up one step (G6, Micro-DES). Low: Hodges and Keable 1989 as quoted by De Haan 2009, 0.81 m lift in 200 s plus 20 s sideways. High: Isler 2001 as quoted by Hussey-Pailos 2005, 90 min for 2 t, first try. Central: judgement kept from v4.6; no trial timed a practised crew's full cycle. Block mass and step height are not modelled. See docs/findings.md, v4.9.
+
+empty_turn_share:
+  low: 0.1
+  central: 0.25
+  high: 0.5
+  unit: "fraction"
+  source_id: "unsourced_engine_judgement_v416"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Time an empty sledge on its way down holds a corner, as a share of a loaded turn (G6). Never measured; an empty sledge can be slewed by a few people. [verify in E3].
+
+walk_back_speed_m_s:
+  low: 0.7
+  central: 1.0
+  high: 1.3
+  unit: "m/s"
+  source_id: "unsourced_engine_judgement_v416"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Speed of a hauling crew walking back down with the empty sledge; sets headcount only (G6, G7). [verify in E3].

@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from pyramids.analysis.sensitivity import with_face_seating, with_lever_top, with_step_staging
+from pyramids.analysis.sensitivity import (
+    with_face_seating,
+    with_lever_top,
+    with_step_staging,
+    with_time_limit,
+)
 from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
 from pyramids.core.schemas import (
@@ -197,8 +202,8 @@ def test_cross_site_zero_megalith_monument_runs_cleanly() -> None:
     assert rep.engine2_report is not None
     assert rep.engine2_report.granite_cutting_worker_years == 0.0
     assert rep.engine2_report.granite_prep_years == 0.0
-    # v4.1: the wrap-around ramp slides; v4.2 crew-scaled earthworks bring it back inside the time limit
-    assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3"}  # G2: bare levers, v4.14
+    # v4.1: the wrap-around ramp slides; v4.14: bare levers; v4.16: too slow (corners and quarry)
+    assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3", "G6", "G7"}
 
 
 def test_v24_whistleblower_and_round3_peer_review_closures() -> None:
@@ -285,7 +290,7 @@ def test_v25_final_whistleblower_and_giza_temple_site() -> None:
             delivery_mechanism=EdgeType.STRAIGHT_RAMP,
             handover_elevation_m=3.0,
             final_lift_mechanism=EdgeType.STRAIGHT_RAMP,
-            grade_tan_theta=0.0,
+            grade_tan_theta=0.025,  # v4.16: a level ramp cannot reach beams at 2.5 to 4.5 m
             corridor_width_m=30.0,
             has_90deg_turns=False,
             burst_heave_and_chock=True,
@@ -331,18 +336,20 @@ def test_v26_targeted_wildcards_and_untested_branches() -> None:
     # 2. Zero-Sheave 4-Open-Corner Strict W1a: ramps slide (v4.1) and its hairpin legs overlap (v4.2)
     open_w1a = load_plan(repo_root() / "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml")
     rep_open = evaluate_plan(khufu, prims, open_w1a, cfg, worldview=wvs["W1a"])
-    assert {g for g, r in rep_open.gates.items() if r.violations} == {"G2", "G3"}
+    # v4.16: crews counted from the round trip exceed its 12,000 cap (G7)
+    assert {g for g, r in rep_open.gates.items() if r.violations} == {"G2", "G3", "G7"}
     rep_seated = evaluate_plan(
         khufu, prims, with_step_staging(with_face_seating(open_w1a)), cfg, worldview=wvs["W1a"]
     )
-    assert {g for g, r in rep_seated.gates.items() if r.violations} == {"G2"}
+    assert {g for g, r in rep_seated.gates.items() if r.violations} == {"G2", "G7"}
     assert all("stacked legs overlap" in v for v in rep_seated.gates["G2"].violations)
     assert rep_open.overall_worldview_verdict == "PASS"
 
     # 3. Arid 2560 BCE Oxen ramp diagnostic passes G7 forage (<15 kt/yr) but FAILS G5 multi-yoke coordination!
     oxen = load_plan(repo_root() / "plans/wildcards/wildcard-arid-oxen-v1.yaml")
     rep_ox = evaluate_plan(khufu, prims, oxen, cfg, worldview=wvs["W1b"])
-    assert rep_ox.gates["G7"].status != GateStatus.HARD_FAIL
+    # v4.16: 27.1 of 27 years; forage itself is fine
+    assert not any("forage" in v for v in rep_ox.gates["G7"].violations + rep_ox.gates["G7"].conditions)
     assert rep_ox.gates["G5"].conditions
     assert any("multi-yoke" in v for v in rep_ox.gates["G5"].conditions)
 
@@ -503,8 +510,8 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
     )
     for rep_sub in (rep_sub_cen, rep_sub_pess):
         # v4.1 face sliding (G3); v4.2 overlapping hairpin legs (G2)
-        # v4.10: G7 passes; lever crews were counted on steps below the lever phase, which broke the 20,000 cap
-        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3"}
+        # v4.16: crews counted from the round trip exceed its 20,000 cap (G7)
+        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3", "G7"}
     assert rep_sub_cen.subterranean_audit is not None and rep_sub_pess.subterranean_audit is not None
     # Whistleblower fix: bedrock_corner="pessimistic" now maps to high subterranean volume (not central)!
     assert rep_sub_pess.subterranean_audit.tunnel_volume_m3 > rep_sub_cen.subterranean_audit.tunnel_volume_m3
@@ -718,8 +725,8 @@ def test_v32_cold_read_audit_physics_closures() -> None:
     # 2. Energy-consistent quarry haulers + realistic camp support raise strict W1a site HC into Heit el-Ghurab band
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
-    # v4.1 face sliding, v4.14 bare levers
-    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3"}
+    # v4.1 face sliding, v4.14 bare levers, v4.16 27.4 of 27 years
+    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3", "G7"}
     assert rep_a3.engine2_report is not None
     assert rep_a3.engine2_report.peak_total_headcount_required >= 14_000
 
@@ -856,7 +863,7 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, cfg)
     assert rep_a3.detailed_verdict == "PHYSICALLY_BLOCKED"
-    a3 = with_step_staging(with_face_seating(a3))
+    a3 = with_time_limit(with_step_staging(with_face_seating(a3)), 30.0)
     assert evaluate_plan(khufu, prims, a3, cfg).detailed_verdict == "CONDITIONAL"
     rob = compute_engine_constant_pass_rate(khufu, prims, a3, supply_mode="coupled", n_draws=50)
     assert 0.10 <= rob <= 0.95

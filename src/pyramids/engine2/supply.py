@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from pyramids.core.conditions import soft
 from pyramids.core.invariants import check_mass_conservation, check_non_negative
@@ -32,8 +33,12 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine2.quarry import check_quarry_stone
+from pyramids.engine2.schedule import BuildSchedule, stone_need_by_course
 
 Corner = CornerLiteral
+
+if TYPE_CHECKING:
+    from pyramids.engine1.gates import Engine1Metrics
 
 
 @dataclass(frozen=True)
@@ -77,27 +82,16 @@ def evaluate_engine2_supply(
     site: SiteDossier,
     primitives: PrimitiveSet,
     plan: ConstructionPlan,
-    engine1_bulk_years: float,
-    engine1_granite_years: float,
-    engine1_temp_finish_years: float,
-    engine1_transition_years: float,
-    engine1_total_temp_fill_m3: float,
-    engine1_ramp_masonry_volume_m3: float,
-    engine1_ramp_surface_area_m2: float,
-    engine1_rope_work_km_blocks: float,
-    engine1_peak_stack_workers: int,
-    engine1_earthwork_crew: int,
+    engine1: Engine1Metrics,
     corner: Corner = "central",
     bedrock_corner: Corner = "central",
     extra_copper_tonnes: float = 0.0,
     extra_biomass_fuel_kt: float = 0.0,
     extra_direct_workers: int = 0,
     reused_leveling_stone_m3: float = 0.0,
-    engine1_ramp_rubble_volume_m3: float = 0.0,
-    engine1_reused_ramp_stone_m3: float = 0.0,
     extra_schedule_delay_years: float = 0.0,
     extra_timber_m3: float = 0.0,
-) -> tuple[Engine2Report, GateResult]:
+) -> tuple[Engine2Report, GateResult, BuildSchedule]:
     """Evaluate coupled upstream quarry, barge, consumables, labor, and fauna closure (Gate G7)."""
     ec = primitives.engine  # uncited engine judgement constants (evidence/engine-constants.yaml)
     da = plan.disputed_assumptions
@@ -126,19 +120,19 @@ def evaluate_engine2_supply(
     )
     # Dressed-stone ramp retaining walls must also be quarried; reused leveling stone offsets local core extraction!
     # and so does ramp stone laid again as upper core (v4.5)
-    v_core_net_quarry = max(0.0, v_core - reused_leveling_stone_m3 - engine1_reused_ramp_stone_m3)
-    v_core_to_extract = (v_core_net_quarry + engine1_ramp_masonry_volume_m3) * rework_mult
+    v_core_net_quarry = max(0.0, v_core - reused_leveling_stone_m3 - engine1.reused_ramp_stone_m3)
+    v_core_to_extract = (v_core_net_quarry + engine1.ramp_masonry_volume_m3) * rework_mult
     # v2.7 Modeling Dissent fix (Wildcard #5): soft disaggregated marl/rubble for cast geopolymer digs ~2x faster than ashlar!
     v_core_ashlar_equiv = max(
         0.0,
-        (v_core_net_quarry * ((1.0 - cast_frac) + 0.50 * cast_frac) + engine1_ramp_masonry_volume_m3)
+        (v_core_net_quarry * ((1.0 - cast_frac) + 0.50 * cast_frac) + engine1.ramp_masonry_volume_m3)
         * rework_mult,
     )
     v_casing_to_extract = v_casing * rework_mult
     core_waste_m3 = v_core_to_extract * 0.12
     # Stone in a rubble ramp: quarry waste first, the rest is dug at half the labour of blocks (as soft rubble above)
     rubble_rock_m3 = (
-        engine1_ramp_rubble_volume_m3
+        engine1.ramp_rubble_volume_m3
         * primitives.rubble_ramp_stone_fraction.pick(corner)
         * primitives.ramp_fill_density_kg_m3.pick(corner)
         / rho_core
@@ -150,8 +144,8 @@ def evaluate_engine2_supply(
     check_mass_conservation(
         sourced_kg=(v_core_to_extract + core_waste_m3) * rho_core
         + (v_casing_to_extract + casing_waste_m3) * rho_casing,
-        placed_kg=(v_core_net_quarry + engine1_ramp_masonry_volume_m3) * rho_core + v_casing * rho_casing,
-        waste_kg=(core_waste_m3 + (v_core_to_extract - (v_core_net_quarry + engine1_ramp_masonry_volume_m3)))
+        placed_kg=(v_core_net_quarry + engine1.ramp_masonry_volume_m3) * rho_core + v_casing * rho_casing,
+        waste_kg=(core_waste_m3 + (v_core_to_extract - (v_core_net_quarry + engine1.ramp_masonry_volume_m3)))
         * rho_core
         + (casing_waste_m3 + (v_casing_to_extract - v_casing)) * rho_casing,
         recycled_kg=0.0,
@@ -174,7 +168,34 @@ def evaluate_engine2_supply(
         1.0, active_quarrymen_per_shift * daily_shift_mult * m3_per_worker_day * shift_scale
     )
     quarry_years = v_core_ashlar_equiv / (quarry_m3_per_day * work_days_yr)
-    is_quarry_bound = quarry_years > engine1_bulk_years
+
+    # Course order (v4.16): no course is finished before its own stone is cut
+    core_by_course = [w.core_m3 for w in engine1.course_work]
+    core_scale = v_core / max(sum(core_by_course), 1.0)
+    reusing = [
+        p.course_end
+        for p in plan.lifting_phases
+        if p.recycle_into_upper_core_fraction > 0.0 and p.course_end < len(site.courses)
+    ]
+    ramp_equiv_m3 = engine1.ramp_masonry_volume_m3 * rework_mult + 0.50 * rubble_dug_m3
+    core_equiv = rework_mult * ((1.0 - cast_frac) + 0.50 * cast_frac)
+    stone_need = stone_need_by_course(
+        [v * core_scale * core_equiv for v in core_by_course],
+        engine1.ramp_growth_m3,
+        ramp_equiv_m3,
+        engine1.reused_ramp_stone_m3 * core_equiv,
+        max(reusing, default=0) + 1,
+        reused_leveling_stone_m3 * core_equiv,
+    )
+    schedule = BuildSchedule(
+        lift_years=tuple(w.lift_days / work_days_yr for w in engine1.course_work),
+        stone_years=tuple(v / (quarry_m3_per_day * work_days_yr) for v in stone_need),
+        pause_years=engine1.pause_years,
+        head_start_years=engine1.serial_ramp_build_years,
+    )
+    bulk_in_order = float(schedule.bulk_years())
+    course_ends = [float(t) for t in schedule.course_ends()]
+    is_quarry_bound = bulk_in_order > engine1.bulk_stacking_years + 0.01
 
     # 3. Seasonal Nile Barge Network for Tura casing + Aswan granite (auto-scales to 0 if no casing)
     inundation_months = (
@@ -186,7 +207,7 @@ def evaluate_engine2_supply(
     )
     annual_m3_per_phyle = 220.0 * inundation_months
     max_harbor_phyles = 28 if da.nile_access == "khufu_branch_seasonal" else 45
-    target_barge_years = max(5.0, min(da.max_duration_years * 0.85, max(engine1_bulk_years, quarry_years)))
+    target_barge_years = max(5.0, min(da.max_duration_years * 0.85, bulk_in_order))
     if v_casing_to_extract > 1.0:
         req_phyles = max(
             1, math.ceil(v_casing_to_extract / max(annual_m3_per_phyle * target_barge_years, 1.0))
@@ -243,11 +264,11 @@ def evaluate_engine2_supply(
     granite_worker_years = granite_worker_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
     granite_post_worker_years = granite_post_place_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
 
-    eff_bulk_pre_stall = max(engine1_bulk_years, quarry_years, tura_barge_years)
+    eff_bulk_pre_stall = max(bulk_in_order, tura_barge_years)
     if has_granite:
         max_granite_specialists = 1200 if has_hardened_tech else 450
         # Derive specialist pool from active site scale (prevents free buffs from peak_workforce cap inflation!)
-        active_wf_basis = min(da.peak_workforce, max(int(engine1_peak_stack_workers * 1.8), 9000))
+        active_wf_basis = min(da.peak_workforce, max(int(engine1.peak_total_stacking_workers * 1.8), 9000))
         granite_specialists = min(max_granite_specialists, max(80, int(active_wf_basis * 0.05)))
         granite_prep_years = granite_worker_years / max(granite_specialists, 1)
         post_dress_years = granite_post_worker_years / max(granite_specialists, 1)
@@ -259,9 +280,8 @@ def evaluate_engine2_supply(
         for target_c, m_hrs in sorted(granite_pre_items, key=lambda item: item[0]):
             cum_hrs += m_hrs
             cum_yrs = cum_hrs / max(work_days_yr * da.effective_shift_hours * granite_specialists, 1.0)
-            vol_upto_g = sum(c.gross_volume_m3 for c in site.courses if c.course <= target_c)
-            vol_frac_g = min(0.95, max(0.05, vol_upto_g / max(site.gross_volume_m3, 1.0)))
-            deadline_yrs = 2.0 + vol_frac_g * eff_bulk_pre_stall
+            # Two years of preparation plus the time until laying reaches the course
+            deadline_yrs = 2.0 + (course_ends[target_c - 2] if target_c > 1 else 0.0)
             worst_pre_stall = max(worst_pre_stall, cum_yrs - deadline_yrs)
         granite_stall_years = worst_pre_stall + post_dress_years
     else:
@@ -272,16 +292,16 @@ def evaluate_engine2_supply(
     # Consistent unbundled transition_years + optional subterranean critical-path delay across G7 & report!
     coupled_total_years = (
         eff_bulk_pre_stall
-        + engine1_granite_years
+        + engine1.granite_campaign_years
         + granite_stall_years
-        + ec.temp_finish_serial_frac.central * engine1_temp_finish_years
-        + engine1_transition_years
+        + ec.temp_finish_serial_frac.central * engine1.temp_works_and_finishing_years
+        + engine1.transition_years
         + extra_schedule_delay_years
     )
 
     # 5. Copper Budget: Treasury Stockpile + Annual Smelting Inflow (reused leveling stone NOT double-charged!)
     quarried_limestone_m3 = (
-        v_core_net_quarry * (1.0 - cast_frac) + v_casing + engine1_ramp_masonry_volume_m3
+        v_core_net_quarry * (1.0 - cast_frac) + v_casing + engine1.ramp_masonry_volume_m3
     ) * rework_mult
     cu_granite_t = (granite_saw_cm3 * cu_loss_g_cm3) / 1e6
     cu_limestone_t = (quarried_limestone_m3 * 0.025) / 1e3
@@ -364,7 +384,7 @@ def evaluate_engine2_supply(
     rig_timber_scale = 0.65 if has_hardened_tech else 1.0
     timber_m3_required = (
         v_masonry * 0.004
-        + engine1_total_temp_fill_m3 * 0.005
+        + engine1.total_temp_fill_m3 * 0.005
         + extra_timber_m3
         + rig_timber_scale
         * (
@@ -381,7 +401,7 @@ def evaluate_engine2_supply(
 
     # 7. Rope Wear & Replacement Tonnage (plant-fiber fatigue; Roman rigs still wear hemp hawsers at 0.5x!)
     rope_wear_scale = 0.50 if has_hardened_tech else 1.0
-    rope_wear_tonnes = rope_wear_scale * (engine1_rope_work_km_blocks * 1000.0 * 2.0) / (750.0 * 1000.0)
+    rope_wear_tonnes = rope_wear_scale * (engine1.rope_work_km_blocks * 1000.0 * 2.0) / (750.0 * 1000.0)
     rope_maker_workers = int(math.ceil((rope_wear_tonnes / max(coupled_total_years, 1.0)) * 2.2))
 
     # 8. Workforce Closure: Quarry + Dressing + Granite + Earthworks + Quarry-Haul + Stacking + Barges + Support
@@ -392,7 +412,10 @@ def evaluate_engine2_supply(
     )
     # Dedicated quarry-to-base overland haulers (v3.2: billed by actual work-energy conservation with
     # 1.7x return-walk/rigging overhead — closes 4x under-billing artifact in Desert Minimalist!)
-    daily_q_vol = v_core_net_quarry / max(eff_bulk_pre_stall * work_days_yr, 1.0)
+    # Haulers keep up with the quarry: all core and ramp stone, for as long as it is being cut (v4.16)
+    daily_q_vol = (v_core_net_quarry + engine1.ramp_masonry_volume_m3 + rubble_rock_m3) / max(
+        quarry_years * work_days_yr, 1.0
+    )
     local_q_s = next((q for q in site.quarries if q.transport_mode == "overland"), None)
     q_dist_m = local_q_s.distance_m if local_q_s else 450.0
     q_rise_m = max(0.0, local_q_s.elevation_below_base_m if local_q_s else 15.0)
@@ -413,7 +436,7 @@ def evaluate_engine2_supply(
     quarry_haul_workers = max(int(math.ceil(daily_q_vol * 0.45)), energy_q_haulers)
     # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
     # The same crew that sets the build time in G6 is billed here at its peak
-    earthworks_workers = engine1_earthwork_crew
+    earthworks_workers = engine1.earthwork_crew
 
     quarry_and_dress_total = (
         active_quarrymen_total
@@ -422,13 +445,31 @@ def evaluate_engine2_supply(
         + quarry_haul_workers
         + int(active_quarrymen_total * 0.30)
     )
-    direct_workers = (
-        quarry_and_dress_total
-        + earthworks_workers
-        + engine1_peak_stack_workers
-        + barge_workers
-        + extra_direct_workers
-    )
+    # Peak headcount: the busiest course at the pace it is really built (v4.16). Quarry crews stay until
+    # the last stone is cut, ramp builders until the last ramp stone is laid.
+    quarry_people = int(active_quarrymen_total * 1.30) + quarry_haul_workers
+    quarry_end = quarry_years - schedule.head_start_years
+    last_ramp_course = max((i for i, v in enumerate(engine1.ramp_growth_m3) if v > 0.0), default=-1)
+    stack_pool = int(da.peak_workforce * ec.stack_workforce_frac.central)
+    granite_courses = {min(g.enclosing_course_min, len(site.courses)) - 1 for g in site.megaliths}
+    busiest = 0
+    stacking_at_peak = 0
+    peak_course = 1
+    start = 0.0
+    for i, (work, end) in enumerate(zip(engine1.course_work, course_ends, strict=True)):
+        laying_days = max((end - start - engine1.pause_years[i]) * work_days_yr, 1e-9)
+        stacking = work.people(work.n_blocks / laying_days, shifts, stack_pool) + engine1.ballast_people
+        if i in granite_courses:
+            stacking = max(stacking, engine1.granite_crew)
+        together = (
+            stacking
+            + (quarry_people if start < quarry_end else 0)
+            + (earthworks_workers if i <= last_ramp_course else 0)
+        )
+        if together > busiest:
+            busiest, stacking_at_peak, peak_course = together, stacking, work.course
+        start = end
+    direct_workers = busiest + dressing_workers + granite_specialists + barge_workers + extra_direct_workers
 
     # Draft animal forage & water (365-day upkeep)
     n_donk = da.draft_animals.donkeys
@@ -456,7 +497,7 @@ def evaluate_engine2_supply(
     daily_mortar_water_m3 = (mortar_kt * 1000.0 * 0.20) / max(eff_bulk_pre_stall * work_days_yr, 1.0)
     # Uphill tafla ramp wetting water (~4 L/m2/day arid evaporation vs ~1.5 L/m2/day wet)
     evap_l_m2 = 0.004 if da.climate_regime == "late_ahp_arid" else 0.0015
-    daily_tafla_water_m3 = engine1_ramp_surface_area_m2 * evap_l_m2
+    daily_tafla_water_m3 = engine1.ramp_surface_area_m2 * evap_l_m2
 
     # Preliminary support + uphill water carriers + rope makers
     water_l_per_day = primitives.human_water_l_per_day.pick(corner)
@@ -538,7 +579,7 @@ def evaluate_engine2_supply(
     if quarry_years > da.max_duration_years:
         g7_violations.append(
             f"Local quarry ({quarry_m3_per_day:.0f} m3/day across {da.quarry_active_benches} benches, "
-            f"incl. {engine1_ramp_masonry_volume_m3:,.0f} m3 ramp masonry) needs {quarry_years:.1f} yr "
+            f"incl. {engine1.ramp_masonry_volume_m3:,.0f} m3 ramp masonry) needs {quarry_years:.1f} yr "
             f"> {da.max_duration_years:.1f} yr limit"
         )
 
@@ -617,20 +658,20 @@ def evaluate_engine2_supply(
     if coupled_total_years > da.max_duration_years:
         g7_violations.append(
             f"Coupled schedule ({coupled_total_years:.1f} yr incl. {granite_stall_years:.1f} yr granite "
-            f"stall & {engine1_transition_years:.1f} yr transitions) exceeds {da.max_duration_years:.1f} yr limit"
+            f"stall & {engine1.transition_years:.1f} yr transitions) exceeds {da.max_duration_years:.1f} yr limit"
         )
 
     stone = check_quarry_stone(
         plan,
         site,
         v_core_net_quarry,
-        engine1_ramp_masonry_volume_m3,
+        engine1.ramp_masonry_volume_m3,
         rework_mult,
         corner,
         bedrock_corner,
         primitives,
         rubble_dug_m3,
-        engine1_reused_ramp_stone_m3,
+        engine1.reused_ramp_stone_m3,
     )
     if stone is not None:
         # Short of the central volume is a warning; short of the high end fails
@@ -666,6 +707,8 @@ def evaluate_engine2_supply(
             "quarry_m3_per_day": round(quarry_m3_per_day, 1),
             "quarry_years": round(quarry_years, 2),
             "is_quarry_bound": is_quarry_bound,
+            "bulk_years_in_course_order": round(bulk_in_order, 2),
+            "peak_headcount_course": peak_course,
             "tura_barge_years": round(tura_barge_years, 2),
             "granite_prep_years": round(granite_prep_years, 2),
             "granite_stall_years": round(granite_stall_years, 2),
@@ -700,6 +743,7 @@ def evaluate_engine2_supply(
         quarry_core_m3_per_day=round(quarry_m3_per_day, 1),
         quarry_constrained_years=round(quarry_years, 2),
         is_quarry_bound=is_quarry_bound,
+        bulk_years_in_course_order=round(bulk_in_order, 2),
         tura_barge_crews_required=deployed_phyles,
         tura_barge_years=round(tura_barge_years, 2),
         granite_cutting_worker_years=round(granite_worker_years, 1),
@@ -715,13 +759,13 @@ def evaluate_engine2_supply(
         copper_budget_limit_tonnes=round(copper_budget_limit_t, 1),
         timber_m3_required=round(timber_m3_required, 0),
         rope_wear_tonnes=round(rope_wear_tonnes, 1),
-        ramp_masonry_volume_m3=round(engine1_ramp_masonry_volume_m3, 1),
+        ramp_masonry_volume_m3=round(engine1.ramp_masonry_volume_m3, 1),
         earthworks_workers=earthworks_workers,
         daily_total_water_m3=round(daily_total_water_m3, 1),
         harbor_phyle_equivalents=round(harbor_phyle_equivalents, 1),
         peak_total_headcount_required=peak_headcount_required,
         quarry_and_dressing_workers=quarry_and_dress_total,
-        stacking_workers=engine1_peak_stack_workers,
+        stacking_workers=stacking_at_peak,
         support_and_guard_workers=total_support,
         daily_human_food_mkcal=round(daily_human_food_mkcal, 2),
         daily_human_water_m3=round(daily_human_water_m3, 1),
@@ -732,4 +776,4 @@ def evaluate_engine2_supply(
         shifts_per_day=shifts,
         governing_upstream_bottleneck=worst_driver,
     )
-    return report, gate_g7
+    return report, gate_g7, schedule

@@ -176,7 +176,7 @@ def _classify_concordance(plan: ConstructionPlan, rope_thickest_find_m: float) -
 def _check_worldview_compliance(
     plan: ConstructionPlan, worldview: WorldviewPreset | None
 ) -> Literal["PASS", "WORLDVIEW_FAIL", "N/A"]:
-    """Enforce ALL 13 disputed-assumption axes + EdgeType tech-tier discipline."""
+    """Enforce all disputed-assumption axes + EdgeType tech-tier discipline."""
     if worldview is None or plan.mode == "mode_a_sandbox":
         return "N/A"
     da = plan.disputed_assumptions
@@ -195,6 +195,8 @@ def _check_worldview_compliance(
     if plan.novel_assumptions:
         return "WORLDVIEW_FAIL"
     if abs(da.epoch_bce - wv.epoch_bce) > 600:
+        return "WORLDVIEW_FAIL"
+    if da.labor_regime != wv.labor_regime:
         return "WORLDVIEW_FAIL"
     if da.climate_regime != wv.climate_regime:
         return "WORLDVIEW_FAIL"
@@ -309,36 +311,21 @@ def evaluate_plan(
     engine2_rep = None
     effective_bulk_years = m.bulk_stacking_years
     effective_total_years = m.total_years
-    quarry_years_for_stoch = 0.0
+    schedule = None
     barge_years_for_stoch = 0.0
 
     # Evaluate Engine 2 (first pass) & optional Gate G8 (then couple G8 consumables/crew into G7 in v3.0!)
     sub_audit = None
     if cfg.supply_mode == "coupled":
-        engine2_rep, gate_g7 = evaluate_engine2_supply(
+        engine2_rep, gate_g7, schedule = evaluate_engine2_supply(
             site,
             primitives,
             plan,
-            engine1_bulk_years=m.bulk_stacking_years,
-            engine1_granite_years=m.granite_campaign_years,
-            engine1_temp_finish_years=m.temp_works_and_finishing_years,
-            engine1_transition_years=m.transition_years,
-            engine1_total_temp_fill_m3=m.total_temp_fill_m3,
-            engine1_ramp_masonry_volume_m3=m.ramp_masonry_volume_m3,
-            engine1_ramp_rubble_volume_m3=m.ramp_rubble_volume_m3,
-            engine1_reused_ramp_stone_m3=m.reused_ramp_stone_m3,
-            engine1_ramp_surface_area_m2=m.ramp_surface_area_m2,
-            engine1_rope_work_km_blocks=m.rope_work_km_blocks,
-            engine1_peak_stack_workers=m.peak_total_stacking_workers,
-            engine1_earthwork_crew=m.earthwork_crew,
+            m,
             corner=cfg.primitive_corner,
             bedrock_corner=cfg.bedrock_corner,
         )
-        effective_bulk_years = max(
-            m.bulk_stacking_years,
-            engine2_rep.quarry_constrained_years,
-            engine2_rep.tura_barge_years,
-        )
+        effective_bulk_years = max(engine2_rep.bulk_years_in_course_order, engine2_rep.tura_barge_years)
         effective_total_years = (
             effective_bulk_years
             + m.granite_campaign_years
@@ -363,22 +350,11 @@ def evaluate_plan(
                 sub_audit, gate_g8 = sub_res
                 gates_out["G8"] = gate_g8
                 # Two-way v3.1 coupling: Pass-2 G7 receives subterranean copper, fuel, crew, timber, reused stone & delay!
-                engine2_rep, gate_g7 = evaluate_engine2_supply(
+                engine2_rep, gate_g7, schedule = evaluate_engine2_supply(
                     site,
                     primitives,
                     plan,
-                    engine1_bulk_years=m.bulk_stacking_years,
-                    engine1_granite_years=m.granite_campaign_years,
-                    engine1_temp_finish_years=m.temp_works_and_finishing_years,
-                    engine1_transition_years=m.transition_years,
-                    engine1_total_temp_fill_m3=m.total_temp_fill_m3,
-                    engine1_ramp_masonry_volume_m3=m.ramp_masonry_volume_m3,
-                    engine1_ramp_rubble_volume_m3=m.ramp_rubble_volume_m3,
-                    engine1_reused_ramp_stone_m3=m.reused_ramp_stone_m3,
-                    engine1_ramp_surface_area_m2=m.ramp_surface_area_m2,
-                    engine1_rope_work_km_blocks=m.rope_work_km_blocks,
-                    engine1_peak_stack_workers=m.peak_total_stacking_workers,
-                    engine1_earthwork_crew=m.earthwork_crew,
+                    m,
                     corner=cfg.primitive_corner,
                     bedrock_corner=cfg.bedrock_corner,
                     extra_copper_tonnes=sub_audit.subterranean_copper_tonnes,
@@ -391,13 +367,8 @@ def evaluate_plan(
                     extra_timber_m3=sub_audit.subterranean_timber_m3,
                 )
         gates_out["G7"] = gate_g7
-        quarry_years_for_stoch = engine2_rep.quarry_constrained_years
         barge_years_for_stoch = engine2_rep.tura_barge_years
-        effective_bulk_years = max(
-            m.bulk_stacking_years,
-            engine2_rep.quarry_constrained_years,
-            engine2_rep.tura_barge_years,
-        )
+        effective_bulk_years = max(engine2_rep.bulk_years_in_course_order, engine2_rep.tura_barge_years)
         effective_total_years = (
             effective_bulk_years
             + m.granite_campaign_years
@@ -442,7 +413,7 @@ def evaluate_plan(
             primitives,
             plan,
             base_stack_years=m.bulk_stacking_years,
-            base_quarry_years=quarry_years_for_stoch,
+            schedule=schedule,
             base_barge_years=barge_years_for_stoch,
             base_granite_years=m.granite_campaign_years + granite_stall_yr,
             base_temp_finish_years=m.temp_works_and_finishing_years,

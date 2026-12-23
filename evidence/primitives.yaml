@@ -412,11 +412,11 @@ dolerite_pound_granite_cm3_per_hr:
   adverse_direction: "low"
 
 limestone_quarry_m3_per_worker_day:
-  low: 0.20
-  central: 0.35
-  high: 0.55
+  low: 0.07
+  central: 0.19
+  high: 0.35
   unit: "m3/(worker*day)"
-  source_id: "lehner_nova_1997_dubray_2026"
+  source_id: "burgos_laroze_2020; lehner_nova_1997"
   tier: "T3"
   adverse_direction: "low"
 

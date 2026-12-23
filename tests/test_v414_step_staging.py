@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-from pyramids.analysis.sensitivity import with_face_seating, with_step_staging
+from pyramids.analysis.sensitivity import with_face_seating, with_step_staging, with_time_limit
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, EdgeType, FeasibilityReport, SimulatorConfig, SiteDossier
 from pyramids.engine1.simulator import evaluate_plan
@@ -80,4 +80,4 @@ def test_each_course_uses_its_own_slope() -> None:
 def test_seated_ramps_do_not_stage_the_levers() -> None:
     plan = load_plan(RUNS / "2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     assert any(TIPS in v for v in _run(with_face_seating(plan)).gates["G2"].violations)
-    assert _run(with_step_staging(with_face_seating(plan))).possible
+    assert _run(with_time_limit(with_step_staging(with_face_seating(plan)), 40.0)).possible

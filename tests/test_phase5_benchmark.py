@@ -8,7 +8,7 @@ from pyramids.benchmark.harness import (
     run_tightening_ratchet,
 )
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
-from pyramids.core.schemas import SimulatorConfig
+from pyramids.core.schemas import GateStatus, SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
 
 
@@ -34,10 +34,8 @@ def test_tightening_ratchet_exposes_minimal_assumptions() -> None:
 
 
 PASSING_V42 = {
-    "2026-12-22-mode-a-engineer",
     "2026-12-22-strict-w1a-traditionalist",
     "2026-12-22-w6-wildcard-resonant-swings",
-    "2026-12-23-engineer-staged",
     "2026-12-23-traditionalist-staged",
 }
 
@@ -73,6 +71,11 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G7"}
             assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
             continue
+        if "engineer" in rdir.name:
+            # v4.16: only one 3.0 m sledge fits its 8 m corner pads, and empty sledges turn there too
+            assert {g for g, r in rep.gates.items() if r.violations} == {"G7"}
+            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
+            continue
         if rdir.name in PASSING_V42:
             if "resonant-swings" in rdir.name:  # v4.14: bare levers at the tip
                 assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
@@ -94,10 +97,14 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             quick = prims.engine.lever_step_cycle_s.model_copy(update={"central": 1200.0})
             engine = prims.engine.model_copy(update={"lever_step_cycle_s": quick})
             fast = evaluate_plan(site, prims.model_copy(update={"engine": engine}), plan, cfg, worldview=wv)
-            assert fast.detailed_verdict == "CONDITIONAL"
+            # v4.16: the quarry then sets the pace, 28.1 years for a limit of 27
+            assert {g for g, r in fast.gates.items() if r.violations} == {"G7"}
+            assert fast.gates["G6"].status != GateStatus.HARD_FAIL
+            assert fast.estimated_years_total < 29.0
             continue
         # v4.1: its wrap-around ramps declare no seating on the face; v4.14: nor do its levers declare staging
-        assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3"}, rep.bottleneck_summary
+        # v4.16: with stone cut course by course it also needs 27.4 of 27 years (G7)
+        assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3", "G7"}, rep.bottleneck_summary
         assert all("slides on the" in v for v in rep.gates["G3"].violations)
         assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
         if plan.worldview_id == "W1a":

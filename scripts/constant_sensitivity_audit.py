@@ -129,6 +129,8 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("hauler_body_mass_kg", [(ENGINE, "hauler_body_mass_kg", None)]),
     ("sledge_length_m", [(ENGINE, "sledge_length_m", None)]),
     ("max_haul_speed_m_s", [(ENGINE, "max_haul_speed_m_s", None)]),
+    ("empty_turn_share", [(ENGINE, "empty_turn_share", None)]),  # added at v4.16
+    ("walk_back_speed_m_s", [(ENGINE, "walk_back_speed_m_s", None)]),
 ]
 
 # Worker globals (populated before fork).

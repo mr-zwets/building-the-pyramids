@@ -7,7 +7,7 @@ import re
 from enum import StrEnum
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from pyramids.core.conditions import Condition
 
@@ -312,6 +312,8 @@ class EngineConstantSet(BaseModel):
     hauler_rank_pitch_m: BoundedValue
     hauler_body_mass_kg: BoundedValue
     sledge_length_m: BoundedValue
+    empty_turn_share: BoundedValue
+    walk_back_speed_m_s: BoundedValue
     max_haul_speed_m_s: BoundedValue
 
 
@@ -457,6 +459,16 @@ class NovelAssumption(BaseModel):
     reconciliation_notes: list[str] = Field(default_factory=list)
 
 
+def _check_haul_unit(where: str, haul_unit: str, edge_type: EdgeType) -> None:
+    """Water or a counterweight can only move blocks where the plan has such a device."""
+    allowed = {
+        "buoyancy": (EdgeType.WATER_LOCK, EdgeType.NOVEL_EDGE),
+        "counterweight": (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE),
+    }.get(haul_unit)
+    if allowed is not None and edge_type not in allowed:
+        raise ValueError(f"{where}: haul_unit {haul_unit} cannot move blocks on a {edge_type.value}")
+
+
 class LiftingPhase(BaseModel):
     """One elevation-band lifting regime using the unified TransportEdge contract."""
 
@@ -491,7 +503,7 @@ class LiftingPhase(BaseModel):
         "bollard_chock_stations"
     )
     recycle_into_upper_core_fraction: float = Field(default=0.0, ge=0.0, le=0.95)
-    spoil_sink: str = "giza_main_quarry_depression"
+    spoil_sink: str | None = None  # empty: the largest one of the site
     water_shaft_lined: bool = False
     water_source: Literal["nile_manual_lift", "green_sahara_catchment"] = "nile_manual_lift"
     parallel_tracks_per_face: int = Field(default=1, ge=1)
@@ -512,6 +524,7 @@ class LiftingPhase(BaseModel):
             )
         if self.edge_type == EdgeType.NOVEL_EDGE and not self.novel_assumption_ref:
             raise ValueError(f"LiftingPhase {self.name}: novel_edge requires novel_assumption_ref")
+        _check_haul_unit(f"LiftingPhase {self.name}", self.haul_unit, self.edge_type)
         if self.face_interface_cohesion_pa > 0.0 and not self.face_interface_mechanism.strip():
             raise ValueError(
                 f"LiftingPhase {self.name}: face_interface_cohesion_pa requires face_interface_mechanism"
@@ -551,6 +564,13 @@ class MegalithPlan(BaseModel):
     )
     bridging_over_grand_gallery: bool = True
     novel_assumption_ref: str | None = None
+
+    @model_validator(mode="after")
+    def _validate_lift(self) -> MegalithPlan:
+        if self.final_lift_mechanism == EdgeType.NOVEL_EDGE and not self.novel_assumption_ref:
+            raise ValueError("MegalithPlan: novel_edge requires novel_assumption_ref")
+        _check_haul_unit("MegalithPlan", self.haul_unit, self.final_lift_mechanism)
+        return self
 
 
 class SurveyingAndFinishing(BaseModel):
@@ -598,6 +618,25 @@ class ConstructionPlan(BaseModel):
     megalith_plan: MegalithPlan = Field(default_factory=MegalithPlan)
     surveying_and_finishing: SurveyingAndFinishing = Field(default_factory=SurveyingAndFinishing)
     subterranean_plan: SubterraneanPlan = Field(default_factory=SubterraneanPlan)
+
+    @field_validator("lifting_phases")
+    @classmethod
+    def _sort_phases(cls, phases: list[LiftingPhase]) -> list[LiftingPhase]:
+        names = [p.name for p in phases]
+        if len(set(names)) < len(names):
+            raise ValueError("lifting_phases: every phase needs its own name")
+        return sorted(phases, key=lambda p: p.course_start)
+
+    @model_validator(mode="after")
+    def _validate_refs(self) -> ConstructionPlan:
+        known = {na.id for na in self.novel_assumptions}
+        refs = {p.novel_assumption_ref for p in self.lifting_phases} | {
+            self.megalith_plan.novel_assumption_ref
+        }
+        unknown = sorted(r for r in refs if r is not None and r not in known)
+        if unknown:
+            raise ValueError(f"unknown novel_assumption_ref: {', '.join(unknown)}")
+        return self
 
     def get_novel_assumption(self, ref_id: str) -> NovelAssumption:
         for na in self.novel_assumptions:
@@ -719,6 +758,7 @@ class Engine2Report(BaseModel):
     quarry_core_m3_per_day: float
     quarry_constrained_years: float
     is_quarry_bound: bool
+    bulk_years_in_course_order: float = 0.0
     tura_barge_crews_required: int
     tura_barge_years: float
     granite_cutting_worker_years: float

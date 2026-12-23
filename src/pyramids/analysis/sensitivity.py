@@ -258,6 +258,12 @@ def with_step_staging(plan: ConstructionPlan) -> ConstructionPlan:
     return plan.model_copy(update={"lifting_phases": phases})
 
 
+def with_time_limit(plan: ConstructionPlan, years: float) -> ConstructionPlan:
+    """The same plan with another time limit, to look at its other limits apart from its speed."""
+    da = plan.disputed_assumptions.model_copy(update={"max_duration_years": years})
+    return plan.model_copy(update={"disputed_assumptions": da})
+
+
 def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> ConstructionPlan:
     """Copy of a plan whose wrap-around ramps are declared as keyed to the face (what-if only).
 

@@ -15,9 +15,11 @@ from pyramids.bounds.ground_ramp import (
 )
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
+    ConstructionPlan,
     EdgeType,
     GateResult,
     GateStatus,
+    SiteDossier,
 )
 from pyramids.engine1.g1_mass import G1Result
 from pyramids.engine1.gate_common import (
@@ -47,6 +49,39 @@ def _ground_ramp_widths(
     side = side_width_m(peak, wall_type, False, ctx.site, ctx.primitives, ctx.corner)
     top_wall = 0.25 * side if wall_type == "tafla_mudbrick_cellular" else 0.0  # wall tops are 1/4 of the base
     return road_w + 2.0 * side, road_w + 2.0 * top_wall
+
+
+LANE_CLEARANCE_M = 0.2  # unsourced
+
+
+def _granite_route_gap(plan: ConstructionPlan, site: SiteDossier) -> str:
+    """Why the declared way up cannot bring the granite to its place, or an empty string."""
+    mp = plan.megalith_plan
+    lift = mp.final_lift_mechanism
+    top = max((m.elevation_z_m for m in site.megaliths), default=0.0)
+    if top <= 1.0 or lift in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE, EdgeType.LEVER_TIER):
+        return ""
+    if lift in ABUTTING_RAMPS:
+        if mp.grade_tan_theta <= 0.0:
+            return (
+                f"Granite at z={top:.1f} m: a {lift.value} with grade {mp.grade_tan_theta:.3f} does not climb"
+            )
+        return ""
+    route = [p for p in plan.lifting_phases if p.edge_type == lift]
+    reach = max((site.courses[p.course_end - 1].z_top_m for p in route), default=0.0)
+    # A beam is brought in over the course it stands on
+    if reach < top - 1.0:
+        return (
+            f"Granite at z={top:.1f} m: the plan has no {lift.value} that reaches it (highest {reach:.1f} m)"
+        )
+    if lift != EdgeType.WATER_LOCK:
+        steepest = max(p.grade_tan_theta for p in route if site.courses[p.course_start - 1].z_bottom_m < top)
+        if mp.grade_tan_theta < steepest - 0.005:
+            return (
+                f"Granite uses the {lift.value} at grade {mp.grade_tan_theta:.3f}, but that ramp is built at "
+                f"{steepest:.3f}"
+            )
+    return ""
 
 
 def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
@@ -102,7 +137,8 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
             EdgeType.INTERNAL_RAMP,
             EdgeType.INTEGRATED_EDGE_RAMP,
         ):
-            req_pad = min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.45)
+            sledge_l = max(blk_l, ec.sledge_length_m.central)
+            req_pad = min_corner_turn_pad_m(sledge_l, blk_w, margin_m=0.45)
             pad_margin = (phase.corner_turn_pad_m - req_pad) / req_pad
             if pad_margin < g2_min_margin:
                 g2_min_margin = pad_margin
@@ -112,8 +148,30 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                 g2_violations.append(
                     soft(
                         f"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m "
-                        f"< required {req_pad:.2f} m for {blk_l:.1f}x{blk_w:.1f} m sledge",
+                        f"< required {req_pad:.2f} m for {sledge_l:.1f}x{blk_w:.1f} m sledge",
                         hard_if=phase.corner_turn_pad_m < min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.0),
+                    )
+                )
+
+            if phase.corner_turn_pad_m > 0.5 * c_end.side_length_m:
+                g2_violations.append(
+                    f"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.1f} m takes more than half "
+                    f"the {c_end.side_length_m:.1f} m side at Course {c_end.course}"
+                )
+
+        # A block has to fit its lane
+        if phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK):
+            lane_margin = (phase.lane_width_m - blk_w - LANE_CLEARANCE_M) / blk_w
+            if lane_margin < g2_min_margin:
+                g2_min_margin = lane_margin
+                g2_worst_z = c_end.z_top_m
+                g2_worst_course = c_end.course
+            if lane_margin < 0.0:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': lane {phase.lane_width_m:.2f} m is too narrow for a "
+                        f"{blk_w:.2f} m block with {LANE_CLEARANCE_M:.1f} m to spare",
+                        hard_if=phase.lane_width_m < blk_w,
                     )
                 )
 
@@ -494,6 +552,11 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                             < min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.0),
                         )
                     )
+
+    route_gap = _granite_route_gap(plan, site)
+    if route_gap:
+        g2_min_margin = min(g2_min_margin, -1.0)
+        g2_violations.append(route_gap)
 
     # Bridging over Grand Gallery trench (only on sites that have one!)
     if site.has_grand_gallery and not mp.bridging_over_grand_gallery:

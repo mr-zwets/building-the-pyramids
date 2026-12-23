@@ -6,6 +6,7 @@ Kept apart from the gates so that both engines use one definition and neither im
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -118,28 +119,31 @@ def _ramp_channels(phase: LiftingPhase) -> int:
     return len(phase.active_faces) * phase.parallel_tracks_per_face
 
 
-def _turning_slots(phase: LiftingPhase, course: CourseSpec) -> int:
-    """Sledges that can turn at once on one channel's corner pad: at most one per up-lane."""
-    single_pad_m = max(3.5, course.typical_block_length_m + 1.5)
-    return min(phase.lanes_up, max(1, int(phase.corner_turn_pad_m / single_pad_m)))
+def _pad_places(phase: LiftingPhase, course: CourseSpec, sledge_length_m: float) -> int:
+    """Sledges that fit side by side on one channel's corner pad."""
+    single_pad_m = max(3.5, max(course.typical_block_length_m, sledge_length_m) + 1.5)
+    return max(1, int(phase.corner_turn_pad_m / single_pad_m))
 
 
-def _ramp_headway_parts_s(
+@dataclass(frozen=True)
+class HaulTrip:
+    """One loaded sledge on one ramp lane."""
+
+    crew: int
+    speed_m_s: float
+    team_length_m: float
+    turn_s: float  # one bend; 0 on a ramp without bends
+
+
+def haul_trip(
     primitives: PrimitiveSet,
     plan: ConstructionPlan,
     phase: LiftingPhase,
     course: CourseSpec,
     mu_k: float,
     corner: Corner,
-) -> tuple[float, float]:
-    """Seconds between sledges on one ramp lane: (on the straight, through the tightest corner).
-
-    On the straight, teams follow each other at sledge + rope train + safety buffer. A corner is held for
-    the turn plus the time to clear the sledge and its rope train; the buffer is not added again, because
-    the next team can close up behind a stopped one. A pad that holds fewer
-    sledges than there are lanes is shared between them. The slower of the two sets the lane's rate. Shared
-    by G6 and the Micro-DES.
-    """
+) -> HaulTrip:
+    """Crew, speed, length and turning time of a loaded sledge. Sets both the pace and the headcount."""
     block_kg = course.typical_block_mass_kg
     ec = primitives.engine
     g = primitives.gravity_m_s2.pick(corner)
@@ -161,7 +165,6 @@ def _ramp_headway_parts_s(
     v_ms = max(v_ms, 0.08)
     files = max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central))
     team_len_m = ec.sledge_length_m.central + math.ceil(n_crew / files) * ec.hauler_rank_pitch_m.central
-    straight_s = (team_len_m + ec.ramp_safety_buffer_m.central) / v_ms
     turn_s = 0.0
     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
         turn_s = ec.ramp_turn_90_dwell_s.central
@@ -169,7 +172,34 @@ def _ramp_headway_parts_s(
         turn_s = ec.ramp_turn_180_dwell_s.central
     elif phase.edge_type == EdgeType.INTERNAL_RAMP:
         turn_s = ec.ramp_turn_90_dwell_s.central + ec.internal_tunnel_dwell_s.central
-    if turn_s <= 0.0:
+    return HaulTrip(n_crew, v_ms, team_len_m, turn_s)
+
+
+def _ramp_headway_parts_s(
+    primitives: PrimitiveSet,
+    plan: ConstructionPlan,
+    phase: LiftingPhase,
+    course: CourseSpec,
+    mu_k: float,
+    corner: Corner,
+) -> tuple[float, float]:
+    """Seconds between sledges on one ramp lane: (on the straight, through the tightest corner).
+
+    On the straight, teams follow each other at sledge + rope train + safety buffer. A corner is held for
+    the turn plus the time to clear the sledge and its rope train; the buffer is not added again, because
+    the next team can close up behind a stopped one. A pad that holds fewer sledges than there are lanes is
+    shared between them, and without a place for the way down each empty sledge takes its turn there too.
+    (With no lane down at all, G6 and the Micro-DES already slow the whole lane for return traffic.)
+    The slower of the two sets the lane's rate. Shared by G6 and the Micro-DES.
+    """
+    ec = primitives.engine
+    trip = haul_trip(primitives, plan, phase, course, mu_k, corner)
+    straight_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / trip.speed_m_s
+    if trip.turn_s <= 0.0:
         return straight_s, 0.0
-    lanes_per_slot = phase.lanes_up / _turning_slots(phase, course)
-    return straight_s, (turn_s + team_len_m / v_ms) * lanes_per_slot
+    places = _pad_places(phase, course, ec.sledge_length_m.central)
+    turn_s = trip.turn_s
+    if phase.lanes_down > 0 and places <= phase.lanes_up:
+        turn_s *= 1.0 + ec.empty_turn_share.central
+    lanes_per_place = phase.lanes_up / min(phase.lanes_up, places)
+    return straight_s, (turn_s + trip.team_length_m / trip.speed_m_s) * lanes_per_place

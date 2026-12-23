@@ -106,6 +106,16 @@ def channel_notch_m3(path_m: float, channel_width_m: float, face_tan: float, n_c
     return path_m * 0.5 * channel_width_m**2 * face_tan * n_channels
 
 
+def corner_pad_extra_m3(phase: LiftingPhase, path_m: float, side_m: float, face_tan: float) -> float:
+    """Stone added (or left out, for a channel) where a corner pad is wider than the ramp itself."""
+    width = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+    pad = phase.corner_turn_pad_m
+    if pad <= width:
+        return 0.0
+    turns = path_m / max(side_m, 1.0)
+    return turns * pad * 0.5 * (pad**2 - width**2) * face_tan * _ramp_channels(phase)
+
+
 def ground_fed_channel_rise_m(plan: ConstructionPlan, site: SiteDossier) -> float:
     """Height an open channel must climb from the ground to replace a ramp that is taken down, else 0.
 
@@ -207,8 +217,9 @@ def _phase_temp_volume_and_masonry(
             if phase.retaining_wall_type in STONE_WALL_TYPES:
                 masonry_sec = wall_sec
         # Volume, masonry & wetted surface scale with n_helices (1 continuous 4-face wrap = 1 helix!)
-        vol = path_len * cross_sec * n_helices
-        masonry_v = path_len * masonry_sec * n_helices
+        pads = corner_pad_extra_m3(phase, path_len, avg_perim / 4.0, min(tan_pyr, 1.3))
+        vol = path_len * cross_sec * n_helices + pads
+        masonry_v = path_len * masonry_sec * n_helices + pads * masonry_sec / cross_sec
         return vol, masonry_v, path_len * single_w * n_helices, min(path_len, avg_perim), True
 
     if phase.edge_type in (EdgeType.INTERNAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
@@ -275,16 +286,30 @@ LEVER_CREW_PER_STEP = 14  # unsourced; timed trials used 6 to 10 (docs/findings.
 LEVER_LANE_SPACING_M = 16.0  # face length per lane, unsourced
 
 
+def lever_run_start(plan: ConstructionPlan, phase: LiftingPhase) -> int:
+    """First course of the unbroken run of lever phases that this phase belongs to."""
+    start = phase.course_start
+    for p in reversed(plan.lifting_phases):
+        if p.edge_type == EdgeType.LEVER_TIER and p.course_end == start - 1:
+            start = p.course_start
+    return start
+
+
 def lever_stations(
-    phase: LiftingPhase, course: int, side_length_m: float, crew_pool: int
+    phase: LiftingPhase,
+    course: int,
+    side_length_m: float,
+    crew_pool: int,
+    run_start: int | None = None,
 ) -> tuple[int, int, float]:
     """Lanes of levers at a course, the people a full lane needs, and the pace of a lane (1 = full crews).
 
-    Blocks pass from step to step, so every step from the start of the phase up to the course needs a crew
-    at the same time. Below the phase another method delivers the blocks. If there are too few people for even
+    Blocks pass from step to step, so every step from the start of the levers up to the course needs a crew
+    at the same time. Below ``run_start`` (default: this phase) another method delivers the blocks. If there are too few people for even
     one lane, the crews move between steps and that lane runs slower in proportion.
     """
-    people_per_lane = (course - phase.course_start + 1) * LEVER_CREW_PER_STEP
+    first = phase.course_start if run_start is None else run_start
+    people_per_lane = (course - first + 1) * LEVER_CREW_PER_STEP
     room = max(1, int(len(phase.active_faces) * side_length_m / LEVER_LANE_SPACING_M))
     lanes = min(room, max(1, crew_pool // people_per_lane))
     return lanes, people_per_lane, min(1.0, crew_pool / people_per_lane)

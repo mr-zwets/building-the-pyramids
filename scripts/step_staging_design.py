@@ -116,7 +116,7 @@ def design(site: SiteDossier, prims: PrimitiveSet, plan: ConstructionPlan) -> St
 
 
 def evaluate(site: SiteDossier, prims: PrimitiveSet, plan: ConstructionPlan) -> FeasibilityReport:
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=10_000, seed=42)
     worldview = load_worldviews().get(plan.worldview_id) if plan.worldview_id else None
     return evaluate_plan(site, prims, plan, cfg, worldview=worldview)
 

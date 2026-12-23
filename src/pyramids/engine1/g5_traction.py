@@ -194,9 +194,11 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             active_on_deck = n_animals * 2 + 16
         elif phase.haul_unit == "elephant_team":
             n_animals = max(1, math.ceil(hf.steady_pull_n * rope_turn / f_el))
-            if plan.disputed_assumptions.draft_animals.elephants < n_animals:
+            concurrent_el = n_animals * max(1, phase.lanes_up * _ramp_channels(phase))
+            if plan.disputed_assumptions.draft_animals.elephants < concurrent_el:
                 g5_violations.append(
-                    f"Phase '{phase.name}': requires {n_animals} elephants per team but plan allocates "
+                    f"Phase '{phase.name}': requires {concurrent_el} elephants ({n_animals}/team x "
+                    f"{phase.lanes_up * _ramp_channels(phase)} lanes) but plan allocates "
                     f"{plan.disputed_assumptions.draft_animals.elephants}"
                 )
             if phase.lane_width_m < 4.0 or phase.corner_turn_pad_m < 7.0:

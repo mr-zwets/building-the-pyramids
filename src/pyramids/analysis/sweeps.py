@@ -17,6 +17,7 @@ from pyramids.analysis.sensitivity import (
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, SimulatorConfig, SiteDossier
 from pyramids.engine1.simulator import evaluate_plan
+from pyramids.micro_des.stochastic import DEFAULT_SHOCK_RUNS
 
 
 @dataclass(frozen=True)
@@ -107,11 +108,13 @@ def run_pareto_sweep(
 
 
 def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, SweepResult]:
-    """Evaluate all baselines (coupled + Micro-DES + 100 shocks + shadow prices + survival) and write reports/."""
+    """Evaluate all baselines (coupled + Micro-DES + 10,000 shock runs + shadow prices + survival) and write reports/."""
     root = base_dir or repo_root()
     site = load_site("giza-khufu", root)
     prims = load_primitives(root)
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(
+        supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS, seed=42
+    )
 
     plans = sorted((root / "plans" / "baselines").glob("*.yaml"))
     rows_md: list[str] = []

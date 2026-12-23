@@ -6,6 +6,7 @@ import math
 
 import pytest
 
+from pyramids.analysis.sensitivity import with_time_limit
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import FeasibilityReport, GateStatus, SimulatorConfig, SiteDossier
 from pyramids.engine1.simulator import evaluate_plan
@@ -29,7 +30,7 @@ def _site(**central: float) -> SiteDossier:
 
 
 def _run(slug: str, site: SiteDossier = SITE) -> FeasibilityReport:
-    plan = load_plan(RUNS / slug / "plan.yaml")
+    plan = with_time_limit(load_plan(RUNS / slug / "plan.yaml"), 40.0)  # too slow since v4.16
     return evaluate_plan(site, load_primitives(), plan, SimulatorConfig(supply_mode="coupled"))
 
 

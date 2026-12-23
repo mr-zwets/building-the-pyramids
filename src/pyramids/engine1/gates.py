@@ -31,6 +31,7 @@ from pyramids.engine1.g4_rigging import evaluate_g4
 from pyramids.engine1.g5_traction import evaluate_g5
 from pyramids.engine1.g6_throughput import evaluate_g6
 from pyramids.engine1.gate_common import Corner, build_gate_context
+from pyramids.engine2.schedule import CourseWork
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,12 @@ class Engine1Metrics:
     peak_ballast_reset_workers: int
     earthwork_crew: int
     bottleneck_summary: list[str]
+    course_work: tuple[CourseWork, ...]
+    pause_years: tuple[float, ...]
+    serial_ramp_build_years: float
+    ramp_growth_m3: list[float]
+    granite_crew: int
+    ballast_people: int
 
 
 def evaluate_engine1_gates(
@@ -114,4 +121,10 @@ def evaluate_engine1_gates(
         peak_ballast_reset_workers=g6.peak_ballast_reset_workers + g5.meg_ballast_reset_workers,
         earthwork_crew=g6.earthwork_crew,
         bottleneck_summary=bottlenecks,
+        course_work=g6.course_work,
+        pause_years=g6.pause_years,
+        serial_ramp_build_years=g6.serial_ramp_build_years,
+        ramp_growth_m3=g1.ramp_growth_m3,
+        granite_crew=g5.peak_meg_crew_workers,
+        ballast_people=int(0.60 * g6.peak_ballast_reset_workers) + g5.meg_ballast_reset_workers,
     )

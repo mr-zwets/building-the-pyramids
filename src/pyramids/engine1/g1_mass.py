@@ -9,6 +9,7 @@ from pyramids.bounds.closed_form import compute_straight_ramp_volume
 from pyramids.bounds.ground_ramp import ABUTTING_RAMPS, STONE_WALL_TYPES, abutting_stone_section
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
+    ConstructionPlan,
     CornerLiteral,
     EdgeType,
     GateResult,
@@ -45,6 +46,7 @@ class G1Result:
     recycled_vol: float
     temp_lift_energy_j: float
     total_temp_vol: float
+    ramp_growth_m3: list[float]  # stone and rubble each course adds to the ramps
 
 
 def _rubble_fill_m3(
@@ -66,6 +68,40 @@ def _rubble_fill_m3(
         ).retained_volume_m3
         for face in phase.active_faces
     )
+
+
+def _same_ramp_below(plan: ConstructionPlan, phase: LiftingPhase) -> LiftingPhase | None:
+    """The highest earlier phase that is the lower part of the same ground ramp."""
+    if phase.edge_type not in ABUTTING_RAMPS:
+        return None
+
+    def shape(p: LiftingPhase) -> tuple[object, ...]:
+        road = max(1, p.lanes_up + p.lanes_down) * p.lane_width_m * p.parallel_tracks_per_face
+        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, road, p.retaining_wall_type
+
+    below = [p for p in plan.lifting_phases if p.course_end < phase.course_start and shape(p) == shape(phase)]
+    return max(below, key=lambda p: p.course_end, default=None)
+
+
+def _add_growth(
+    growth: list[float],
+    site: SiteDossier,
+    phase: LiftingPhase | None,
+    z_from: float,
+    stone_m3: float,
+    z_to: float | None = None,
+) -> None:
+    """Spread a ramp's stone over the courses it grows with: by height squared on the ground, else evenly."""
+    on_ground = phase is None or phase.edge_type in ABUTTING_RAMPS
+    top = z_to if z_to is not None else site.courses[phase.course_end - 1].z_top_m if phase else 0.0
+    parts = []
+    for c in site.courses:
+        lo, hi = max(z_from, min(top, c.z_bottom_m)), max(z_from, min(top, c.z_top_m))
+        parts.append(hi**2 - lo**2 if on_ground else hi - lo)
+    total = sum(parts)
+    if total > 0.0:
+        for i, part in enumerate(parts):
+            growth[i] += stone_m3 * part / total
 
 
 def evaluate_g1(ctx: GateContext) -> G1Result:
@@ -106,14 +142,30 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
                 lower_ramp_z_by_face[f] = max(lower_ramp_z_by_face.get(f, 0.0), z_p_top)
 
     phase_runs: dict[str, tuple[float, float, float, float, bool]] = {}
+    ramp_growth = [0.0] * len(site.courses)
     for phase in plan.lifting_phases:
         vol, mas_v, surf_a, run_m, fits_plateau = _phase_temp_volume_and_masonry(
             phase, site, primitives, corner, lower_ramp_z_by_face
         )
         phase_runs[phase.name] = (vol, mas_v, surf_a, run_m, fits_plateau)
+        rubble_v = _rubble_fill_m3(phase, vol - mas_v, site, primitives, corner)
+        z_from = 0.0 if phase.edge_type in ABUTTING_RAMPS else site.courses[phase.course_start - 1].z_bottom_m
+        # One ground ramp described in several phases: the taller one already contains the lower one
+        lower = _same_ramp_below(plan, phase)
+        if lower is not None:
+            low_vol, low_mas, low_area = phase_runs[lower.name][:3]
+            rubble_v -= _rubble_fill_m3(lower, low_vol - low_mas, site, primitives, corner)
+            vol, mas_v, surf_a = (
+                max(0.0, vol - low_vol),
+                max(0.0, mas_v - low_mas),
+                max(0.0, surf_a - low_area),
+            )
+            rubble_v = max(0.0, rubble_v)
+            z_from = site.courses[lower.course_end - 1].z_top_m
+        _add_growth(ramp_growth, site, phase, z_from, mas_v + rubble_v)
         total_temp_vol += vol
         ramp_masonry_vol += mas_v
-        ramp_rubble_vol += _rubble_fill_m3(phase, vol - mas_v, site, primitives, corner)
+        ramp_rubble_vol += rubble_v
         ramp_work_area_m2 += surf_a
         # v2.7 Modeling Dissent fix (Wildcard #7): dry wooden rollerways / dry sand do not evaporate wet tafla!
         if phase.lubricant in ("wetted_tafla_sleepers", "wetted_sand"):
@@ -134,9 +186,16 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         c_end = site.courses[phase.course_end - 1]
         temp_lift_energy_j += vol * rho_fill * g * (c_end.z_top_m / 3.0)
 
-        sink_cap = site.plateau.spoil_sinks_m3.get(
-            phase.spoil_sink, sum(site.plateau.spoil_sinks_m3.values())
-        )
+        sinks = site.plateau.spoil_sinks_m3
+        sink = phase.spoil_sink or max(sinks, key=lambda name: sinks[name], default="")
+        sink_cap = sinks.get(sink, 0.0)
+        if disp > 0.0 and sink not in sinks:
+            g1_min_margin = min(g1_min_margin, -1.0)
+            g1_violations.append(
+                f"Phase '{phase.name}': the site has no spoil sink '{sink}' "
+                f"(known: {', '.join(sorted(sinks))})"
+            )
+            continue
         if disp > 1000.0:
             margin = (sink_cap - disp) / max(sink_cap, 1.0)
             if margin < g1_min_margin:
@@ -147,7 +206,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
                 g1_violations.append(
                     soft(
                         f"Phase '{phase.name}': disposed temp fill {disp:,.0f} m3 exceeds "
-                        f"spoil sink '{phase.spoil_sink}' capacity ({sink_cap:,.0f} m3)"
+                        f"spoil sink '{sink}' capacity ({sink_cap:,.0f} m3)"
                     )
                 )
 
@@ -237,6 +296,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
                 ramp_surface_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
             ramp_work_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
             ramp_rubble_vol += extra_fill
+            _add_growth(ramp_growth, site, None, 0.0, extra_wall + extra_fill, z_ext_target)
             disposed_vol += extra_tot  # the plan declares no reuse for this ramp
         elif mp.corridor_width_m > bulk_w + 1.0:
             extra_w = mp.corridor_width_m - bulk_w
@@ -306,4 +366,5 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         recycled_vol=recycled_vol,
         temp_lift_energy_j=temp_lift_energy_j,
         total_temp_vol=total_temp_vol,
+        ramp_growth_m3=ramp_growth,
     )

@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import pytest
-
 from pyramids.core.conditions import Condition, soft
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, FeasibilityReport, GateResult, GateStatus, SimulatorConfig
@@ -65,16 +63,16 @@ def test_reused_ramp_stone_is_not_quarried_twice() -> None:
     reuse, keep = _run(ENGINEER), _run(_ramp(recycle_into_upper_core_fraction=0.0))
     saved = float(reuse.gates["G1"].details["reused_ramp_stone_m3"])
     need = [float(r.gates["G7"].details["quarry_stone_needed_total_m3"]) for r in (reuse, keep)]
-    assert saved > 100_000
+    assert saved > 50_000  # walls with fill since v4.16: slower quarrying makes solid stone the dearer choice
     assert 1.12 * saved < need[1] - need[0] < 1.3 * saved  # waste and breakage are saved as well
 
 
-@pytest.mark.parametrize(
-    ("wall", "has_rubble"), [("none_unretained", True), ("dressed_stone_retained", False)]
-)
-def test_loose_ramp_fill_counts_as_stone(wall: str, has_rubble: bool) -> None:
-    rep = _run(_ramp(retaining_wall_type=wall, recycle_into_upper_core_fraction=0.0))
-    assert (float(rep.gates["G1"].details["ramp_rubble_volume_m3"]) > 100_000) is has_rubble
+def test_loose_ramp_fill_counts_as_stone() -> None:
+    def rubble(wall: str) -> float:
+        rep = _run(_ramp(retaining_wall_type=wall, recycle_into_upper_core_fraction=0.0))
+        return float(rep.gates["G1"].details["ramp_rubble_volume_m3"])
+
+    assert rubble("none_unretained") > rubble("dressed_stone_retained") > 100_000
 
 
 def test_block_crews_are_packed_like_beam_crews() -> None:

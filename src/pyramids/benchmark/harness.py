@@ -24,6 +24,7 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine1.simulator import evaluate_plan
+from pyramids.micro_des.stochastic import DEFAULT_SHOCK_RUNS
 
 
 @dataclass(frozen=True)
@@ -88,7 +89,9 @@ def run_tightening_ratchet(
     Reveals each plan's Minimal Necessary Assumptions Frontier — which exact
     assumptions do the real physics work vs. which ones don't even matter.
     """
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=seed)
+    cfg = SimulatorConfig(
+        supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS, seed=seed
+    )
     da = plan.disputed_assumptions
 
     probes: list[tuple[str, str, ConstructionPlan]] = [
@@ -211,7 +214,9 @@ def archive_agent_run(
     wvs = load_worldviews(root)
     wv = wvs.get(plan.worldview_id) if plan.worldview_id else None
 
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(
+        supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS, seed=42
+    )
     rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
     sp = compute_shadow_prices(site, prims, plan, supply_mode="coupled")
     surv = compute_primitive_survival(site, prims, plan, supply_mode="coupled")
@@ -243,7 +248,9 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
     root = base_dir or repo_root()
     prims = load_primitives(root)
     wvs = load_worldviews(root)
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    cfg = SimulatorConfig(
+        supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS, seed=42
+    )
 
     runs_dir = root / "plans" / "agent-runs"
     agent_dirs = (
@@ -313,7 +320,7 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
         "",
         "Generated deterministically via `uv run pyramids phase5`. Every archived agent submission is",
         "verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`shapely` Micro-DES,",
-        "100-seed Monte Carlo shocks, 3×3 T3 primitive survival, and the Mode A Monotonic Tightening Ratchet.",
+        "10,000-run Monte Carlo shocks, 3×3 T3 primitive survival, and the Mode A Monotonic Tightening Ratchet.",
         "",
         "## 1. Archived Pharaoh Agent Runs",
         "",

@@ -9,6 +9,7 @@ from pyramids.core.schemas import (
     EdgeType,
     GateResult,
     GateStatus,
+    LiftingPhase,
 )
 from pyramids.engine1.g1_mass import G1Result
 from pyramids.engine1.g4_rigging import G4Result
@@ -18,7 +19,9 @@ from pyramids.engine1.gate_common import (
     _megalith_mass,
     _phase_for_course,
     channel_notch_m3,
+    corner_pad_extra_m3,
     ground_fed_channel_rise_m,
+    lever_run_start,
     lever_stations,
 )
 from pyramids.engine2.ramp_kinematics import (
@@ -26,9 +29,11 @@ from pyramids.engine2.ramp_kinematics import (
     _effective_mu_k,
     _ramp_channels,
     _ramp_headway_parts_s,
+    haul_trip,
     hauls_directly,
     redirection_force_factor,
 )
+from pyramids.engine2.schedule import CourseWork
 from pyramids.engine2.supply import labor_regime_factors
 
 
@@ -48,6 +53,20 @@ class G6Result:
     total_mech_energy_j: float
     total_years: float
     transition_years: float
+    course_work: tuple[CourseWork, ...]
+    pause_years: tuple[float, ...]  # granite and changes of method, by course
+    serial_ramp_build_years: float
+
+
+def _notch_share(phase: LiftingPhase, ctx: GateContext, face_tan: float) -> float:
+    """Share of a phase's stone left out for its open channel."""
+    if phase.edge_type != EdgeType.INTEGRATED_EDGE_RAMP:
+        return 0.0
+    courses = ctx.site.courses[phase.course_start - 1 : phase.course_end]
+    path_m = (courses[-1].z_top_m - courses[0].z_bottom_m) / phase.grade_tan_theta
+    width_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+    notch = channel_notch_m3(path_m, width_m, face_tan, _ramp_channels(phase))
+    return min(0.9, notch / max(sum(c.gross_volume_m3 for c in courses), 1.0))
 
 
 def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G6Result:
@@ -109,6 +128,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     q_dist_m = local_q.distance_m if local_q else 450.0
     q_depth_m = max(0.0, local_q.elevation_below_base_m) if local_q else 15.0
     q_mu = primitives.sledge_mu_k_tafla_sleepers.pick(corner)
+    course_work: list[CourseWork] = []
+    # Stone left out for an open channel is lifted later, as refill, not with its course
+    refilled_later = {p.name: _notch_share(p, ctx, g1.tan_pyr_site) for p in plan.lifting_phases}
 
     for c in site.courses:
         phase = _phase_for_course(plan, c.course)
@@ -202,6 +224,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         # Per-lane throughput with kinematic floor for NOVEL_EDGE!
         lanes = phase.lanes_up * _ramp_channels(phase)
         lever_relay_staff = 0
+        lever_one_lane = 0
+        haul_people_s = 0.0  # person-seconds per block, only where people pull directly up a ramp
         # Levers and water locks send no empty sledges back down the same lane
         returns_empty = phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
         bidir_factor = 0.42 if phase.lanes_down == 0 and returns_empty else 1.0
@@ -227,6 +251,18 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         elif is_kinematic_ramp:
             # v4.0 commit C: headway from hauling speed, rope-train spacing and corner occupancy
             headway_s = max(_ramp_headway_parts_s(primitives, plan, phase, c, mu_k, corner))
+            if phase.haul_unit == "human_gang":
+                trip = haul_trip(primitives, plan, phase, c, mu_k, corner)
+                leg_m = c.side_length_m
+                if phase.edge_type == EdgeType.ZIGZAG_RAMP:
+                    leg_m = max(12.0, leg_m - 2.0 * phase.corner_turn_pad_m)
+                climbed_m = z_mid - site.courses[phase.course_start - 1].z_bottom_m
+                bends = climbed_m / grade / leg_m if trip.turn_s > 0.0 else 0.0
+                haul_people_s = trip.crew * (
+                    path_len / trip.speed_m_s
+                    + bends * trip.turn_s
+                    + path_len / ec.walk_back_speed_m_s.central
+                )
         elif phase.edge_type == EdgeType.COUNTERWEIGHT:
             headway_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
         elif phase.edge_type == EdgeType.FLANK_TRACK:
@@ -244,8 +280,11 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 20,
                 int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts_day,
             )
-            lanes, people_per_lane, pace = lever_stations(phase, c.course, c.side_length_m, avail_stack_tmp)
+            lanes, people_per_lane, pace = lever_stations(
+                phase, c.course, c.side_length_m, avail_stack_tmp, lever_run_start(plan, phase)
+            )
             lever_relay_staff = min(avail_stack_tmp, lanes * people_per_lane)
+            lever_one_lane = min(avail_stack_tmp, people_per_lane)
             headway_s = ec.lever_step_cycle_s.central / pace
         else:  # ROLLING_CRADLE
             # v3.2: Enforce kinematic round-trip hoist floor on ROLLING_CRADLE!
@@ -293,28 +332,39 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         daily_mech_cap_j = (avail_per_shift * p_hum_w + animal_w) * net_daily_s
         work_per_block_j = course_work_j / n_blocks
         power_blocks_day = daily_mech_cap_j / max(work_per_block_j, 1.0)
+        if haul_people_s > 0.0:
+            haul_people_s += 1.70 * deck_drag_work_j / n_blocks / p_hum_w
+            power_blocks_day = avail_per_shift * net_daily_s / haul_people_s
 
         eff_blocks_day = max(0.5, min(lane_blocks_day, deck_cap_blocks_day, power_blocks_day))
-        c_days = n_blocks / eff_blocks_day
+        c_blocks = n_blocks * (1.0 - refilled_later[phase.name])
+        c_days = c_blocks / eff_blocks_day
         total_bulk_days += c_days
 
-        # True total stacking headcount across ALL shifts (incl. 1.7x return-walk/rigging + active deck setters;
-        # credit animal_w on oxen/elephant phases and bill simultaneous step-relay staffing on LEVER_TIER!)
-        active_deck_setters = (
-            min(max_deck_crews, max(1, math.ceil(eff_blocks_day * 1500.0 / max(net_daily_s, 1.0)))) * 6
-        )
+        # Stacking people over all shifts. Crews on ramps are counted from the round trip (loaded at the
+        # ramp's own speed, walking back); elsewhere from energy with 1.7x for the return and rigging.
+        # Animals are credited, levers are staffed on every step at once.
         animal_credit_j = animal_w * net_daily_s if phase.haul_unit in ("oxen_team", "elephant_team") else 0.0
         hum_work_j = max(0.0, eff_blocks_day * work_per_block_j - animal_credit_j)
-        per_shift_workers = max(
-            20,
-            max(
-                int((hum_work_j / max(p_hum_w * net_daily_s, 1.0)) * 1.70),
-                lever_relay_staff,
-            )
-            + active_deck_setters,
+        work = CourseWork(
+            course=c.course,
+            n_blocks=c_blocks,
+            lift_days=c_days,
+            core_m3=core_v,
+            haul_people_per_daily_block=(
+                haul_people_s / net_daily_s
+                if haul_people_s > 0.0
+                else 1.70 * hum_work_j / max(p_hum_w * net_daily_s, 1.0) / eff_blocks_day
+            ),
+            relay_people=lever_relay_staff,
+            relay_people_min=lever_one_lane,
+            max_deck_crews=max_deck_crews,
+            blocks_per_deck_crew_day=net_daily_s / 1500.0,
         )
-        total_course_workers = min(avail_stack_workers_total, per_shift_workers * shifts_day)
-        peak_stack_workers = max(peak_stack_workers, total_course_workers)
+        course_work.append(work)
+        peak_stack_workers = max(
+            peak_stack_workers, work.people(eff_blocks_day, shifts_day, avail_stack_workers_total)
+        )
 
         # Little's Law stair-climbing ballast-reset crew for human_reset_paid counterweights
         # (v2.9 Dissent fix: skip when drive_mode is direct capstan_winch/gantry_crane with ballast_mode=none!)
@@ -343,7 +393,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     # Megalith campaign duration: heavy monoliths (>=25 t) move serially; smaller granite casing
     # blocks (<25 t, e.g. Menkaure's ~3,500 7 t blocks) place concurrently along the perimeter!
     granite_days = 0.0
+    pause_days = [0.0] * len(site.courses)
     for meg in site.megaliths:
+        days_before = granite_days
         m_kg = _megalith_mass(meg, corner)
         if m_kg < 25_000.0:
             granite_days += meg.count * 0.08 * (1.2 if mp.has_90deg_turns else 1.0)
@@ -360,13 +412,17 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             base_d += 0.8 * extra_strokes
             mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
             granite_days += meg.count * base_d * mass_scale
+        pause_days[min(meg.enclosing_course_min, len(pause_days)) - 1] += granite_days - days_before
 
     # Temporary works: worker-days to lay the ramp stone, place the fill and clear it all away, divided by a
     # crew limited by the workforce share, by room on the ramps, and to at least one working year.
     loose_fill_v = max(0.0, total_temp_vol - ramp_masonry_vol)
-    earthwork_worker_days = (
+    build_worker_days = (
         ramp_masonry_vol / ec.earthwork_masonry_m3_per_worker_day.central
-        + (loose_fill_v + disposed_vol) / ec.earthwork_loose_m3_per_worker_day.central
+        + loose_fill_v / ec.earthwork_loose_m3_per_worker_day.central
+    ) / max(labor_prof.power_multiplier, 0.1)
+    earthwork_worker_days = build_worker_days + (
+        disposed_vol / ec.earthwork_loose_m3_per_worker_day.central
     ) / max(labor_prof.power_multiplier, 0.1)
     crew_limits = [
         plan.disputed_assumptions.peak_workforce * ec.earthwork_crew_frac.central,
@@ -380,6 +436,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     # Architectural phase transitions (unbundled — NEVER discounted by 0.65!)
     transition_years = 0.0
     for prev_p, next_p in zip(plan.lifting_phases, plan.lifting_phases[1:], strict=False):
+        years_before = transition_years
         if prev_p.edge_type != next_p.edge_type or prev_p.novel_assumption_ref != next_p.novel_assumption_ref:
             is_novel_rig = (next_p.edge_type == EdgeType.NOVEL_EDGE and not has_hardened_tech) or (
                 prev_p.edge_type == EdgeType.NOVEL_EDGE and not has_hardened_tech
@@ -389,6 +446,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             transition_years += 0.25
         elif prev_p.lanes_up != next_p.lanes_up:
             transition_years += 0.20
+        pause_days[next_p.course_start - 1] += (transition_years - years_before) * work_days_yr
 
     # Cross-site optical outer-casing dressing tail (scaled by actual site casing volume vs Khufu!)
     total_casing_v = sum(c.casing_volume_m3 for c in site.courses)
@@ -412,7 +470,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m,
             g1.tan_pyr_site,
             n_ch,
-        )
+        ) + corner_pad_extra_m3(phase, rise_m / phase.grade_tan_theta, c_top.side_length_m, g1.tan_pyr_site)
         mu_k = _effective_mu_k(phase.lubricant, phase.edge_type, plan, None, primitives, corner)
         gap_s = max(_ramp_headway_parts_s(primitives, plan, phase, c_top, mu_k, corner))
         per_day = phase.lanes_up * n_ch * phase.availability * net_daily_s / gap_s
@@ -477,4 +535,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         total_mech_energy_j=total_mech_energy_j,
         total_years=total_years,
         transition_years=transition_years,
+        course_work=tuple(course_work),
+        pause_years=tuple(d / work_days_yr for d in pause_days),
+        serial_ramp_build_years=(
+            ec.temp_finish_serial_frac.central * build_worker_days / earthwork_crew / work_days_yr
+        ),
     )

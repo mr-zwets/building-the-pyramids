@@ -93,10 +93,17 @@
   },
   {
    "rule": "G2: Phase '{}': corner turn pad {} m < required {} m for {}x{} m sledge",
-   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+   "plan": "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
+   "input": "lifting_phases/0/corner_turn_pad_m",
+   "passes": 4.210938,
+   "fails": 4.167969
+  },
+  {
+   "rule": "G2: Phase '{}': corner turn pad {} m takes more than half the {} m side at Course {}",
+   "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
    "input": "lifting_phases/2/corner_turn_pad_m",
-   "passes": 3.480468,
-   "fails": 3.445312
+   "passes": 13.36875,
+   "fails": 13.5125
   },
   {
    "rule": "G2: Phase '{}': hairpin legs rise {} m at Course {} < {} m ramp body height (stacked legs overlap)",
@@ -104,6 +111,13 @@
    "input": "lifting_phases/1/corner_turn_pad_m",
    "passes": 8.085,
    "fails": 8.174375
+  },
+  {
+   "rule": "G2: Phase '{}': lane {} m is too narrow for a {} m block with {} m to spare",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/1/lane_width_m",
+   "passes": 1.515625,
+   "fails": 1.5
   },
   {
    "rule": "G2: Phase '{}': levers work from steps only {} m deep near the top (the scaffolding this needs is not designed or charged)",
@@ -183,6 +197,13 @@
    "fails": 62.96875
   },
   {
+   "rule": "G2: {}",
+   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.129101,
+   "fails": 0.130468
+  },
+  {
    "rule": "G2: {}: ramp with side walls is {} m wide at its {}, wider than the usable face ({} m)",
    "plan": "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
    "input": "lifting_phases/0/lane_width_m",
@@ -191,24 +212,24 @@
   },
   {
    "rule": "G3: Granite ramp: a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
-   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "megalith_plan/grade_tan_theta",
-   "passes": 0.255468,
-   "fails": 0.252734
+   "passes": 0.254406,
+   "fails": 0.251563
   },
   {
    "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
-   "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+   "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
    "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.9125,
-   "fails": 0.921875
+   "passes": 0.379687,
+   "fails": 0.38375
   },
   {
    "rule": "G3: Phase '{}': a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
-   "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
-   "input": "lifting_phases/0/lane_width_m",
-   "passes": 4.35,
-   "fails": 4.30625
+   "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.38375,
+   "fails": 0.379687
   },
   {
    "rule": "G3: Phase '{}': gravity retaining wall fails sliding/overturning equilibrium (FoS={} < 1.20 at z={} m)",
@@ -235,7 +256,7 @@
    "rule": "G4: Granite beams: how '{}' works is taken from the plan (strength and labour are charged, the motion is not simulated)",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "megalith_plan/final_lift_mechanism",
-   "passes": "straight_ramp",
+   "passes": "counterweight",
    "fails": "novel_edge"
   },
   {
@@ -268,9 +289,9 @@
   },
   {
    "rule": "G4: Megalith '{}' uses water_lock: {} t monolith requires >{} m3 submerged pontoon displacement in sealed high-head lock",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
    "input": "megalith_plan/final_lift_mechanism",
-   "passes": "novel_edge",
+   "passes": "hatnub_ramp",
    "fails": "water_lock"
   },
   {
@@ -610,11 +631,11 @@
    "fails": 160
   },
   {
-   "rule": "G5: Phase '{}': requires {} elephants per team but plan allocates {}",
+   "rule": "G5: Phase '{}': requires {} elephants ({}/team x {} lanes) but plan allocates {}",
    "plan": "plans/baselines/09-green-sahara-elephants.yaml",
-   "input": "disputed_assumptions/draft_animals/elephants",
-   "passes": 5,
-   "fails": 4
+   "input": "lifting_phases/0/lanes_up",
+   "passes": 24,
+   "fails": 25
   },
   {
    "rule": "G5: Phase '{}': requires {} haulers per block, exceeding approach lane packing capacity ({})",
@@ -653,24 +674,24 @@
   },
   {
    "rule": "G7: Coupled headcount ({} incl. {} earthworks & {} support/water/guards) exceeds peak_workforce cap ({})",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 31809,
-   "fails": 31808
+   "passes": 33725,
+   "fails": 33724
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
-   "plan": "plans/baselines/07-herodotus-levers-only.yaml",
+   "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 58800,
-   "fails": 58799
+   "passes": 14487,
+   "fails": 14486
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
    "plan": "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 4734,
-   "fails": 4733
+   "passes": 8720,
+   "fails": 8719
   },
   {
    "rule": "G7: Main quarry too small: {} m3 needed while the south ramp blocks {} m3, {} m3 in total, exceeding {} m3",
@@ -690,22 +711,22 @@
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
    "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 45725,
-   "fails": 45727
+   "passes": 46528,
+   "fails": 46530
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
-   "input": "disputed_assumptions/peak_workforce",
-   "passes": 4759,
-   "fails": 4760
+   "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
+   "input": "disputed_assumptions/draft_animals/donkeys",
+   "passes": 47280,
+   "fails": 47282
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",
-   "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
-   "input": "config.subterranean_volume_scale",
-   "passes": 3.0,
-   "fails": 3.03125
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+   "input": "disputed_assumptions/working_days_per_year",
+   "passes": 131,
+   "fails": 130
   },
   {
    "rule": "G8: Fire-setting in sedimentary limestone calcines CaCO3 into caustic quicklime (CaO) + lethal CO2 (valid only in crystalline igneous rock)",
@@ -744,6 +765,7 @@
   }
  ],
  "uncovered": [
+  "G1: Phase '{}': the site has no spoil sink '{}' (known: {})",
   "G2: Megalith '{}' at z={} m cannot be lifted vertically above handover z={} m via grade={} lever-inching",
   "G2: Phase '{}': upper course step width {} m too narrow for summit lever staging",
   "G3: Megalith ramp wall at z={} m fails stability/toe bearing (wall FoS={}, toe FoS={})",

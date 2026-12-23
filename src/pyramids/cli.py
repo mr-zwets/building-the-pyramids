@@ -27,9 +27,10 @@ from pyramids.bounds.closed_form import (
     compute_straight_ramp_volume,
     min_corner_turn_pad_m,
 )
-from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
+from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
 from pyramids.core.schemas import SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
+from pyramids.micro_des.stochastic import DEFAULT_SHOCK_RUNS
 
 
 def cmd_bounds() -> None:
@@ -173,6 +174,7 @@ def cmd_eval(
             subterranean_volume_scale=subterranean_volume_scale,
             subterranean_depth_override_m=subterranean_depth_override_m,
         ),
+        worldview=load_worldviews().get(plan.worldview_id) if plan.worldview_id else None,
     )
     rob_str = ""
     partial = "" if supply_mode == "coupled" else " | PARTIAL: supply gate G7 not checked"
@@ -231,6 +233,7 @@ def cmd_eval(
             f"Stochastic ({ss.runs} seeds): P50={ss.p50_years:.1f} yr | P90={ss.p90_years:.1f} yr | "
             f"P99={ss.p99_years:.1f} yr | P(on-time)={ss.on_time_probability * 100:.0f}%"
         )
+    print(f"Worldview {plan.worldview_id or 'open'}: {rep.overall_worldview_verdict}")
     print(f"Concordance: {rep.concordance.category.value}")
     for item in rep.concordance.novel_unattested:
         print(f"  unattested: {item}")
@@ -296,7 +299,7 @@ def cmd_sensitivity(plan_path: Path | None = None) -> None:
 def cmd_coupled() -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS)
     plans = sorted((repo_root() / "plans" / "baselines").glob("*.yaml"))
 
     header = (
@@ -325,7 +328,7 @@ def cmd_labor_compare() -> None:
     site = load_site("giza-khufu")
     prims = load_primitives()
     base = load_plan(repo_root() / "plans" / "baselines" / "10-wildcard-novel-cradle.yaml")
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=DEFAULT_SHOCK_RUNS)
 
     print(f"=== Labor Regime & Shift Comparison ({base.plan_id}, Coupled Engine 1+2) ===")
     cases = [
@@ -417,7 +420,7 @@ def main() -> None:
     p_bench = sub.add_parser("benchmark", help="Run Engine 1 benchmark across plans/baselines/*.yaml")
     p_bench.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
     p_bench.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
-    sub.add_parser("audit", help="Run full Phase 2 Micro-DES + 100-seed Monte Carlo shock audit")
+    sub.add_parser("audit", help="Run full Phase 2 Micro-DES + 10,000-run Monte Carlo shock audit")
     sub.add_parser("coupled", help="Run Phase 3 Engine 1 + Engine 2 coupled supply audit")
     sub.add_parser("labor-compare", help="Compare slaves vs. corvee vs. professionals & 1 vs. 2 shifts")
     sub.add_parser("phase4", help="Generate Phase 4 full baseline matrix, shadow prices & 2,000-pt sweep")
@@ -460,7 +463,7 @@ def main() -> None:
     elif args.cmd == "benchmark":
         cmd_benchmark(run_micro_des=args.micro_des, shocks=args.shocks)
     elif args.cmd == "audit":
-        cmd_benchmark(run_micro_des=True, shocks=100)
+        cmd_benchmark(run_micro_des=True, shocks=DEFAULT_SHOCK_RUNS)
     elif args.cmd == "coupled":
         cmd_coupled()
     elif args.cmd == "labor-compare":

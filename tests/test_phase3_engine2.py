@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from pyramids.analysis.sensitivity import compute_minimum_workforce_cap, with_face_seating, with_step_staging
+from pyramids.analysis.sensitivity import (
+    compute_minimum_workforce_cap,
+    with_face_seating,
+    with_step_staging,
+    with_time_limit,
+)
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import DraftAnimalConfig, GateStatus, SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
@@ -149,13 +154,13 @@ def test_two_shift_multiplier_is_shared_by_lifting_and_quarrying() -> None:
 
 
 def test_reported_headcount_is_not_a_minimum() -> None:
-    """Strict W1a (ramps assumed to hold) uses ~15.7k people at its 35k cap but works with a lower cap, a little slower."""
+    """Strict W1a (ramps assumed to hold) uses ~14.3k people at its 35k cap but works with a lower cap."""
     prims = load_primitives()
     site = load_site("giza-khufu")
     plan = with_face_seating(
         load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     )
-    plan = with_step_staging(plan)
+    plan = with_time_limit(with_step_staging(plan), 35.0)  # needs 27.4 years since v4.16
     rep = evaluate_plan(site, prims, plan, SimulatorConfig(supply_mode="coupled"))
     found = compute_minimum_workforce_cap(site, prims, plan)
     assert rep.engine2_report is not None and found is not None

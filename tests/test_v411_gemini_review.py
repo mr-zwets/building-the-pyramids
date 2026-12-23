@@ -7,6 +7,7 @@ import re
 
 import pytest
 
+from pyramids.analysis.sensitivity import with_time_limit
 from pyramids.bounds.closed_form import compute_straight_ramp_volume
 from pyramids.bounds.ground_ramp import abutting_stone_section, ramp_peak_height_m, wall_base_width_m
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
@@ -20,7 +21,8 @@ RUNS = repo_root() / "plans/agent-runs"
 SITE = load_site("giza-khufu")
 PRIMS = load_primitives()
 LEVERS = load_plan(RUNS / "2026-12-23-levers-granite-ramp/plan.yaml")
-ENGINEER = load_plan(RUNS / "2026-12-22-mode-a-engineer/plan.yaml")
+# Too slow since v4.16; more time keeps the other limits visible
+ENGINEER = with_time_limit(load_plan(RUNS / "2026-12-22-mode-a-engineer/plan.yaml"), 40.0)
 TRADITIONALIST = load_plan(RUNS / "2026-12-22-strict-w1a-traditionalist/plan.yaml")
 FACE_TAN = math.tan(math.radians(SITE.slope_deg))
 

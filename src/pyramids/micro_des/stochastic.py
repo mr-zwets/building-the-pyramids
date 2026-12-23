@@ -19,6 +19,10 @@ from pyramids.core.schemas import (
     StochasticSummary,
 )
 from pyramids.engine2.ramp_kinematics import _ramp_channels
+from pyramids.engine2.schedule import BuildSchedule
+
+# P90 of 100 runs moved by about 0.7 years with the seed
+DEFAULT_SHOCK_RUNS = 10_000
 
 
 def run_stochastic_shocks(
@@ -26,13 +30,13 @@ def run_stochastic_shocks(
     primitives: PrimitiveSet,
     plan: ConstructionPlan,
     base_stack_years: float,
-    base_quarry_years: float,
+    schedule: BuildSchedule | None,
     base_barge_years: float,
     base_granite_years: float,
     base_temp_finish_years: float,
     base_transition_years: float = 0.0,
     congestion_penalty: float = 1.0,
-    n_runs: int = 100,
+    n_runs: int = DEFAULT_SHOCK_RUNS,
     seed: int = 42,
 ) -> StochasticSummary:
     """Compute P50 / P90 / P99 completion years under correlated operational & climate shocks."""
@@ -52,24 +56,20 @@ def run_stochastic_shocks(
     friction_shock = np.clip(rng.normal(1.03, 0.08 * brittleness, size=n_runs), 0.85, 1.45)
     breakdown_shock = np.clip(rng.lognormal(0.04 * brittleness, 0.09 * brittleness, size=n_runs), 0.90, 1.65)
     khamsin_drag = rng.uniform(1.03, 1.09, size=n_runs) if is_arid else rng.uniform(1.00, 1.03, size=n_runs)
-    stack_sim = (
-        base_stack_years
-        * congestion_penalty
-        * friction_shock
-        * breakdown_shock
-        * khamsin_drag
-        * (0.75 + 0.25 * nile_stress)
+    stack_factor = (
+        congestion_penalty * friction_shock * breakdown_shock * khamsin_drag * (0.75 + 0.25 * nile_stress)
     )
 
     # Quarry & barge subsystem draws (correlated with Nile flood, NOT ramp friction!)
-    quarry_sim = (
-        base_quarry_years
-        * np.clip(rng.normal(1.02, 0.08, size=n_runs), 0.85, 1.35)
-        * (0.80 + 0.20 * nile_stress)
-    )
+    quarry_factor = np.clip(rng.normal(1.02, 0.08, size=n_runs), 0.85, 1.35) * (0.80 + 0.20 * nile_stress)
     barge_sim = base_barge_years * np.clip(nile_stress**1.35, 0.85, 1.75)
 
-    eff_bulk_sim = np.maximum(stack_sim, np.maximum(quarry_sim, barge_sim))
+    laying_sim = (
+        base_stack_years * stack_factor
+        if schedule is None
+        else schedule.bulk_years(stack_factor, quarry_factor)
+    )
+    eff_bulk_sim = np.maximum(laying_sim, barge_sim)
 
     # Multi-year low-Nile drought & rare national famine/redesign crisis
     drought_prob = 0.28 if plan.disputed_assumptions.nile_access == "khufu_branch_seasonal" else 0.08

@@ -7,6 +7,7 @@ import math
 import pytest
 from pydantic import ValidationError
 
+from pyramids.analysis.sensitivity import with_time_limit
 from pyramids.bounds.slope_stability import critical_stability_number, side_slope_cot
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import FeasibilityReport, LiftingPhase, SimulatorConfig
@@ -17,7 +18,7 @@ PRIMS = load_primitives()
 
 
 def _rubble_engineer(cohesion_pa: float) -> FeasibilityReport:
-    plan = load_plan(RUNS / "2026-12-22-mode-a-engineer/plan.yaml")
+    plan = with_time_limit(load_plan(RUNS / "2026-12-22-mode-a-engineer/plan.yaml"), 40.0)
     ramp = plan.lifting_phases[0].model_copy(
         update={"retaining_wall_type": "rubble_clay_embankment", "recycle_into_upper_core_fraction": 0.0}
     )
@@ -60,7 +61,7 @@ def test_rubble_uses_quarry_waste_first_and_digs_the_rest() -> None:
 
 def test_verdict_depends_on_the_strength_of_the_rubble() -> None:
     strong = _rubble_engineer(50_000.0)
-    assert strong.possible and not strong.gates["G7"].conditions
+    assert not strong.gates["G7"].conditions
     assert _rubble_engineer(14_000.0).gates["G7"].conditions
 
 
