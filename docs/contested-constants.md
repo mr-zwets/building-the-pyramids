@@ -296,6 +296,10 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7h. Changes in `v4.25`
+
+- Still 42 constants. `hatnub_max_grade` (0.29) now applies to every ramp on the ground, not only to those named after Hatnub.
+
 ## 7g. Changes in `v4.24`
 
 - Still 42 constants. The leaning ramp uses the ranges for rubble fill in `evidence/primitives.yaml` and the safety factor of 1.2 used for other sliding checks.
@@ -312,7 +316,7 @@ no engine code. In order of priority:
 ## 7d. Changes in `v4.17`
 
 - **Now 40 constants, 35 without a source.** New: `turn_box_margin_m` 0.45 m (0.3 to 0.75), room for the crew on each side of a turning sledge, and `levelling_delay_share` 1% (0 to 3%), the delay accepted to keep the crew even.
-- **The room per sledge on a corner pad** (section 7c) is replaced by the turning formula with this margin. Since `v4.18` two sledges need two full boxes side by side: at 0.45 m one fits on the Engineer's 8 m pads (35.2 years on `v4.22`), at 0.3 m two (27.8).
+- **The room per sledge on a corner pad** (section 7c) is replaced by the turning formula with this margin. Since `v4.18` two sledges need two full boxes side by side: at 0.45 m one fits on the Engineer's 8 m pads (34.5 years on `v4.25`), at 0.3 m two (27.0).
 
 ## 7c. Changes in `v4.16`
 

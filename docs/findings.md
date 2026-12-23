@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.24` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.25` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,15 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.25`: The Red Pyramid Fits Its Dates, and a Simple Plan Does Best
+
+- **Red Pyramid.** Rules were fixed first. A stone ramp builds it in 13.1 years with 17,256 people and lays 72% of the stone in four years; with 12,161 people 17.2 years and 52%. Marks on its blocks are read as about 17 years or 10 to 11, and as some 30 courses in four years. The dates are possible in the engine. It was not blind, and the unknown workforce and quarry front (900 m, apparently copied from Giza) decide the result.
+- **Minimalist.** A rubble ramp to 65 m, one open channel and 683 blocks by lever: 19.0 years, `P90` 24.4, 19,954 people, 7 conditions, 90% of 400 joint draws, in time in 99% of shock runs. No earlier plan combines these.
+- **Ropes over the edge, pulled by oxen:** blocked as drawn (3,216 oxen needed, 3,000 kept).
+- **Fixes.** 17 errors, found by the four agents and Gemini. The leaning ramp needed its channel to end two courses lower: 25.9 years, `P90` 32.0, 39%, 18% in time.
+- **The stand-in for the sealed test moved a lot,** from 18.9 to 20.9 years and from a speed ratio of 0.92 to 0.22 near the top. The data are still unopened.
+- **More.** [Decisions](ai-workflow/v4.25-decisions.md), [Red Pyramid](ai-workflow/red-pyramid-test-rules.md). Reproduce: `uv run pytest tests/test_v425_third_pharaoh_round.py`, `uv run python scripts/red_pyramid_forward.py`, `uv run pyramids phase5`.
 
 ## 2026-12-23 — `v4.24`: A Ramp That Leans on the Pyramid Stands Up, but Saves No Time
 

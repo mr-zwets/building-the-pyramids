@@ -6,23 +6,25 @@ Made by Claude on 2026-12-23. This is not a blind design: it tests an idea ascri
 
 1. **To 65 m:** a stepped stone ramp on the south side, slope 22%, for the blocks and all granite (from the [Traditionalist](../2026-12-23-traditionalist-staged/trace.md)).
 2. **65 to 86 m:** a ramp of rubble and clay over the south and east faces, slope 14%, road 18 m wide. Its foot lies up to 83 m outside the base. It takes about 1.05 million m³.
-3. **86 to 131 m:** one channel left open in the pyramid's edge, two lanes up and one down.
+3. **86 to 130 m:** one channel left open in the pyramid's edge, two lanes up and one down.
 4. **The tip:** levers.
 
 ## Result
 
-25.6 years, slow case 31.6, 15,417 people, 12 conditions. **Possible, and no joint with the face is needed.** It is done within 27 years in 22% of runs with setbacks.
+25.9 years, slow case 32.0, 15,399 people, 13 conditions (`v4.25`). **Possible, and no joint with the face is needed.** It is done within 27 years in 18% of runs with setbacks.
 
 | Same number of quarry benches | 2 | 3 | 5 |
 |---|---:|---:|---:|
-| This plan | 30.1 yr | 25.6 yr | 22.2 yr |
-| The same without the leaning ramp (channel from 65 m) | 30.1 yr | 25.8 yr | 22.1 yr |
+| This plan | 30.4 yr | 25.9 yr | 22.5 yr |
+| The same without the leaning ramp (channel from 65 m) | 30.2 yr | 26.0 yr | 22.3 yr |
 | Traditionalist (ramps fixed to the face with 31 kPa) | 27.7 yr | 23.4 yr | 19.7 yr |
-| Engineer, one steep ramp | 28.9 yr | 23.1 yr | 19.0 yr |
+| Engineer, one steep ramp | 29.0 yr | 23.1 yr | 19.0 yr |
 
 **So the leaning ramp stands, but it does not save time.** It is faster to use than a channel, but its rubble has to be brought up the stone ramp, which costs about as much.
 
 ## How it was tuned
+
+On `v4.25` its corner pads overlapped near the top, so the channel was ended at course 188 instead of 190. The figures below are from `v4.24`.
 
 203 different variants were run, 59 of them twice because a rule changed in between. Without a channel, with levers above the leaning ramp, the best took 55 years. Once round the pyramid from the ground, the best took 37. The plan kept is the one with three benches and the smallest shortage of quarry stone; two others were up to 0.2 years faster.
 

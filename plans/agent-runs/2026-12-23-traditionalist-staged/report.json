@@ -62,6 +62,7 @@
       },
       "violations": [],
       "conditions": [
+        "Phase 'south-stepped-stone-ramp': a ramp 65 m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)",
         "Phase 'south-stepped-stone-ramp': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
         "Phase 'ledge-seated-hairpin-ramps': relies on a declared 31 kPa bond with the pyramid face (no measured value for such a joint)",
         "Phase 'ledge-seated-wrap-ramp': relies on a declared 31 kPa bond with the pyramid face (no measured value for such a joint)"
@@ -97,8 +98,8 @@
       },
       "violations": [],
       "conditions": [
-        "Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (36 m long) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn. No extra people are charged, and the 3.5 min allowed per turn was never measured",
-        "Phase 'ledge-seated-wrap-ramp': at each bend the crew of 54 (30 m long) is longer than the 4.4 m pad; pulling round a post would take 94 people (room for 86), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (39 m long with its sledge) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn. No extra people are charged, and the 3.5 min allowed per turn was never measured",
+        "Phase 'ledge-seated-wrap-ramp': at each bend the crew of 54 (33 m long with its sledge) is longer than the 4.4 m pad; pulling round a post would take 94 people (room for 86), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
         "Phase 'ledge-seated-wrap-ramp': from course 196 up the crew is longer than a whole side of the pyramid (17 m), so it would stretch round more than one bend"
       ]
     },
@@ -176,8 +177,8 @@
   "bottleneck_summary": [
     "G7 (HARD_FAIL, margin=-0.03 at z=0 m): Coupled schedule (27.7 yr incl. 0.0 yr granite stall & 1.0 yr transitions) exceeds 27.0 yr limit",
     "G2 (MARGINAL, margin=+0.06 at z=109 m): Phase 'ledge-seated-hairpin-ramps': 3 of its roads start on a side where no blocks arrive; the level road round the pyramid that this needs is not designed or charged",
-    "G5 (MARGINAL, margin=+0.07 at z=65 m): Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (36 m long) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn. No extra people are charged, and the 3.5 min allowed per turn was never measured",
-    "G3 (MARGINAL, margin=+0.28 at z=109 m): Phase 'south-stepped-stone-ramp': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure"
+    "G5 (MARGINAL, margin=+0.07 at z=65 m): Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (39 m long with its sledge) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn. No extra people are charged, and the 3.5 min allowed per turn was never measured",
+    "G3 (MARGINAL, margin=+0.28 at z=109 m): Phase 'south-stepped-stone-ramp': a ramp 65 m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",
@@ -263,10 +264,10 @@
   "stochastic_summary": {
     "runs": 10000,
     "seed": 42,
-    "p50_years": 31.18,
-    "p90_years": 35.02,
-    "p99_years": 38.85,
-    "on_time_probability": 0.039
+    "p50_years": 30.98,
+    "p90_years": 34.29,
+    "p99_years": 37.58,
+    "on_time_probability": 0.031
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 397.5,

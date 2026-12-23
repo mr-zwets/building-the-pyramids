@@ -34,3 +34,34 @@ Both are also given at other sizes of workforce. If no plan reaches the dates, w
 - **NOVA's 186 stones and the trial of Burgos and Laroze** set our quarry rate in `v4.16`. They cannot test it again.
 - **The Eupalinos tunnel:** the 12 to 15 cm a day are Kienast's calculation, not a record.
 - **The six-ton lever trial:** not found. A search gave only lighter trials (1.1 to 2.5 t), and the engine's lever time already rests on such trials.
+
+## Results
+
+Two fresh agents each designed a plan on `v4.24`. Both said afterwards that they remembered the published building times, and that the question about course 30 had reminded them. **So this was not blind.** Their errors were fixed in [`v4.25`](v4.25-decisions.md), and the plans were run again. The shares were recalculated with an own script.
+
+| Plan | People | Time | Stone laid after four years | Counts? |
+|---|---:|---:|---:|---|
+| [One stone ramp](../../plans/red-pyramid/2026-12-23-one-stone-ramp/trace.md), 97 m high | 17,256 | 13.1 yr | 72% | Yes, 4 conditions |
+| [Four open roads](../../plans/red-pyramid/2026-12-23-four-open-roads/trace.md) | 16,884 | 10.6 yr | 65% | No: on `v4.25` its pads cut into the road above |
+
+By the rules set beforehand, the stone ramp **fits the long reading (17 years) but not the short one (10 to 11)**, and **fits the four years** (at least 50%). My expectation was 12 to 16 years, which held, and about 40% after four years, which was too low.
+
+The same stone ramp with other numbers:
+
+| Changed | People | Time | After four years |
+|---|---:|---:|---:|
+| 2 quarry benches | 9,792 | 21.7 yr | 39% |
+| 3 quarry benches | 12,161 | 17.2 yr | 52% |
+| 4 quarry benches | 14,608 | 14.7 yr | 64% |
+| Quarry front of 450 m | 10,042 | 21.1 yr | 40% |
+| Quarry rate 0.13 instead of 0.19 m³ a day | 15,034 | 16.7 yr | 54% |
+| Quarry rate 0.26 | 18,734 | 12.5 yr | 73% |
+
+## What this means
+
+- **There is no sign any more that the engine is too slow.** That was our suspicion since `v4.18`.
+- **It does not confirm the engine.** The number of people and the length of the quarry front decide the outcome, and neither is known. The front of 900 m equals Giza's in our file and looks copied.
+- **The site file is weak.** Its courses are all 0.72 m, against 1.02 m measured by Perring at the bottom, and its block weights do not match their sizes. By the agents' runs, matching them saves 1.7 to 1.9 years.
+- **What would help most:** a measured quarry at Dahshur, and Stadelmann's own list of dated blocks with their heights.
+
+Reproduce: `uv run python scripts/red_pyramid_forward.py`.

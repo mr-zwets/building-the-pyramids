@@ -51,7 +51,7 @@
     "G3": {
       "gate_id": "G3",
       "name": "Geotechnical & Gravity-Wall Stability",
-      "status": "PASS",
+      "status": "MARGINAL",
       "min_margin": 0.5537,
       "governing_equation": "min(FoS_slide, FoS_overturn, FoS_toe_bear, FoS_runner) >= 1.20",
       "worst_elevation_m": 54.09,
@@ -62,7 +62,9 @@
         "granite_runner_stress_mpa": 0.47
       },
       "violations": [],
-      "conditions": []
+      "conditions": [
+        "Phase 'phase-1-lower-stone-retained-ramp': a ramp 54 m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)"
+      ]
     },
     "G4": {
       "gate_id": "G4",

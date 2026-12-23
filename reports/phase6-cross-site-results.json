@@ -11,8 +11,8 @@
       "A_attested_ramp": {
         "verdict": "CONDITIONAL",
         "years_base": 16.05,
-        "p90_years": 24.02,
-        "on_time_probability": 0.98,
+        "p90_years": 22.85,
+        "on_time_probability": 0.997,
         "headcount": 5758,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
@@ -24,7 +24,7 @@
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
         "years_base": 11.47,
-        "p90_years": 17.08,
+        "p90_years": 16.39,
         "on_time_probability": 1.0,
         "headcount": 9232,
         "granite_prep_years": 0.0,
@@ -36,10 +36,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 14.33,
-        "p90_years": 19.3,
-        "on_time_probability": 1.0,
-        "headcount": 4183,
+        "years_base": 17.92,
+        "p90_years": 24.33,
+        "on_time_probability": 0.986,
+        "headcount": 4113,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 6166.7,
@@ -60,7 +60,7 @@
         "temp_fill_m3": 17000.0,
         "energy_tj": 0.49,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.42 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.42 at z=0 m): Main quarry 'saqqara_dry_moat': its volume was never measured, so its stone was not checked"
       }
     }
   },
@@ -76,7 +76,7 @@
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
         "years_base": 14.9,
-        "p90_years": 20.88,
+        "p90_years": 20.48,
         "on_time_probability": 1.0,
         "headcount": 6929,
         "granite_prep_years": 0.0,
@@ -91,7 +91,7 @@
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
         "years_base": 12.31,
-        "p90_years": 17.98,
+        "p90_years": 17.68,
         "on_time_probability": 1.0,
         "headcount": 11023,
         "granite_prep_years": 0.0,
@@ -103,10 +103,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 9.6,
-        "p90_years": 12.74,
+        "years_base": 10.56,
+        "p90_years": 13.93,
         "on_time_probability": 1.0,
-        "headcount": 7237,
+        "headcount": 6920,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 8147.6,
@@ -127,7 +127,7 @@
         "temp_fill_m3": 17000.0,
         "energy_tj": 1.51,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.66 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.66 at z=0 m): Main quarry 'meidum_local_quarry': its volume was never measured, so its stone was not checked"
       }
     }
   },
@@ -159,22 +159,22 @@
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
         "years_base": 25.76,
-        "p90_years": 35.97,
-        "on_time_probability": 0.144,
+        "p90_years": 35.33,
+        "on_time_probability": 0.137,
         "headcount": 13726,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 239299.2,
         "energy_tj": 6.16,
         "failing_gates": [],
-        "top_bottleneck": "G7 (MARGINAL, margin=+0.05 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.05 at z=0 m): Main quarry 'dashur_local_quarry': its volume was never measured, so its stone was not checked"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 15.77,
-        "p90_years": 20.36,
+        "years_base": 15.44,
+        "p90_years": 20.04,
         "on_time_probability": 1.0,
-        "headcount": 8713,
+        "headcount": 8720,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9455.2,
@@ -195,7 +195,7 @@
         "temp_fill_m3": 17454.6,
         "energy_tj": 4.2,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.42 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.42 at z=0 m): Main quarry 'dashur_local_quarry': its volume was never measured, so its stone was not checked"
       }
     }
   },
@@ -227,8 +227,8 @@
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
         "years_base": 27.0,
-        "p90_years": 38.97,
-        "on_time_probability": 0.03,
+        "p90_years": 38.25,
+        "on_time_probability": 0.024,
         "headcount": 14508,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
@@ -239,10 +239,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 17.22,
-        "p90_years": 22.92,
+        "years_base": 16.95,
+        "p90_years": 22.65,
         "on_time_probability": 0.998,
-        "headcount": 8642,
+        "headcount": 8649,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9467.8,
@@ -263,7 +263,7 @@
         "temp_fill_m3": 17458.1,
         "energy_tj": 4.66,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.32 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.32 at z=0 m): Main quarry 'dashur_red_quarry': its volume was never measured, so its stone was not checked"
       }
     }
   },
@@ -297,7 +297,7 @@
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
         "years_base": 48.48,
-        "p90_years": 69.18,
+        "p90_years": 68.48,
         "on_time_probability": 0.0,
         "headcount": 15016,
         "granite_prep_years": 6.44,
@@ -312,10 +312,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 24.03,
-        "p90_years": 29.19,
-        "on_time_probability": 0.613,
-        "headcount": 11161,
+        "years_base": 23.35,
+        "p90_years": 28.63,
+        "on_time_probability": 0.713,
+        "headcount": 11093,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 12860.2,
@@ -372,7 +372,7 @@
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
         "years_base": 39.42,
-        "p90_years": 55.26,
+        "p90_years": 54.58,
         "on_time_probability": 0.0,
         "headcount": 15830,
         "granite_prep_years": 2.98,
@@ -387,10 +387,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 21.37,
-        "p90_years": 26.74,
-        "on_time_probability": 0.918,
-        "headcount": 11420,
+        "years_base": 20.88,
+        "p90_years": 26.26,
+        "on_time_probability": 0.939,
+        "headcount": 11393,
         "granite_prep_years": 3.28,
         "granite_stall_years": 1.11,
         "temp_fill_m3": 12618.5,
@@ -411,7 +411,7 @@
         "temp_fill_m3": 17993.8,
         "energy_tj": 5.51,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.27 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.27 at z=0 m): Main quarry 'khafre_giza_quarry': its volume was never measured, so its stone was not checked"
       }
     }
   },
@@ -427,8 +427,8 @@
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
         "years_base": 21.85,
-        "p90_years": 29.67,
-        "on_time_probability": 0.704,
+        "p90_years": 29.39,
+        "on_time_probability": 0.726,
         "headcount": 5713,
         "granite_prep_years": 17.06,
         "granite_stall_years": 12.93,
@@ -442,8 +442,8 @@
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
         "years_base": 18.32,
-        "p90_years": 25.2,
-        "on_time_probability": 0.964,
+        "p90_years": 25.06,
+        "on_time_probability": 0.967,
         "headcount": 8378,
         "granite_prep_years": 15.49,
         "granite_stall_years": 11.73,
@@ -454,10 +454,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 19.67,
-        "p90_years": 26.29,
-        "on_time_probability": 0.929,
-        "headcount": 5268,
+        "years_base": 19.54,
+        "p90_years": 26.45,
+        "on_time_probability": 0.923,
+        "headcount": 5026,
         "granite_prep_years": 17.06,
         "granite_stall_years": 13.55,
         "temp_fill_m3": 6366.7,
@@ -693,7 +693,7 @@
         "temp_fill_m3": 15000.0,
         "energy_tj": 1.19,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.68 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.68 at z=0 m): Main quarry 'kimsachata_sandstone_quarry': its volume was never measured, so its stone was not checked"
       }
     }
   },
@@ -760,7 +760,7 @@
         "temp_fill_m3": 15000.0,
         "energy_tj": 0.26,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.84 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.84 at z=0 m): Main quarry 'sacsayhuaman_local_outcrop': its volume was never measured, so its stone was not checked"
       }
     }
   }

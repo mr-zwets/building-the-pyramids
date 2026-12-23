@@ -45,7 +45,7 @@
         "Phase 'phase-3-4face-integrated-edge-ramp': corner turn pad 5.0 m takes more than half the 0.6 m side at Course 210",
         "Phase 'phase-3-4face-integrated-edge-ramp': track/ramp width 6.4 m exceeds Course 210 usable face width 0.6 m",
         "Phase 'phase-3-4face-integrated-edge-ramp': integrated_edge_ramp vertical pitch 0.07 m at Course 210 < required 8.15 m (channels overlap)",
-        "Phase 'phase-3-4face-integrated-edge-ramp': opposite-face channels (2 x 6.4 m = 12.8 m) collide across Course 210 core width (0.6 m)"
+        "Phase 'phase-3-4face-integrated-edge-ramp': opposite-face channels (6.4 + 6.4 m = 12.8 m) collide across Course 210 core width (0.6 m)"
       ],
       "conditions": [
         "Phase 'phase-3-4face-integrated-edge-ramp': 2 of its roads start on a side where no blocks arrive; the level road round the pyramid that this needs is not designed or charged"
@@ -66,6 +66,7 @@
       },
       "violations": [],
       "conditions": [
+        "Phase 'phase-1-south-straight-ramp-5lane-wide': a ramp 43 m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)",
         "Phase 'phase-3-4face-integrated-edge-ramp': the wall behind the open channel, up to 8.1 m high, is not checked for strength"
       ]
     },
@@ -102,7 +103,7 @@
       },
       "violations": [],
       "conditions": [
-        "Phase 'phase-3-4face-integrated-edge-ramp': at each bend the crew of 55 (21 m long) is longer than the 5.0 m pad; pulling round a post would take 96 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'phase-3-4face-integrated-edge-ramp': at each bend the crew of 55 (24 m long with its sledge) is longer than the 5.0 m pad; pulling round a post would take 96 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
         "Phase 'phase-3-4face-integrated-edge-ramp': from course 202 up the crew is longer than a whole side of the pyramid (12 m), so it would stretch round more than one bend",
         "On the way to the handover point: Megalith 'kings_chamber_ceiling' lift requires 1336 haulers on grade 0.094, exceeding 34.2 m / 22-rope corridor capacity (946)",
         "On the way to the handover point: Megalith 'davison_ceiling' lift requires 1002 haulers on grade 0.094, exceeding 34.2 m / 22-rope corridor capacity (946)",
@@ -113,19 +114,19 @@
       "gate_id": "G6",
       "name": "Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
       "status": "PASS",
-      "min_margin": 0.3677,
+      "min_margin": 0.3107,
       "governing_equation": "T_total = T_bulk + T_monolith + 0.65*T_temp_finish + T_transitions <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
       "details": {
-        "bulk_stacking_years": 11.95,
+        "bulk_stacking_years": 13.5,
         "granite_campaign_years": 0.59,
         "temp_works_and_finishing_years": 2.11,
-        "transition_years": 3.16,
-        "channel_refill_years": 1.96,
+        "transition_years": 3.15,
+        "channel_refill_years": 1.95,
         "ramp_stone_on_lanes_years": 0.54,
         "earthwork_crew": 2264,
-        "total_years": 17.07
+        "total_years": 18.61
       },
       "violations": [],
       "conditions": []
@@ -134,7 +135,7 @@
       "gate_id": "G7",
       "name": "Coupled Upstream Supply, Consumables & Macro-Logistics",
       "status": "HARD_FAIL",
-      "min_margin": -0.095,
+      "min_margin": -0.0834,
       "governing_equation": "Coupled schedule, quarry+ramp masonry, stockpile+smelting Cu, timber, fuel & harbor closure",
       "worst_elevation_m": 0.0,
       "worst_course": 1,
@@ -142,20 +143,20 @@
         "quarry_m3_per_day": 917.5,
         "quarry_years": 8.26,
         "is_quarry_bound": true,
-        "bulk_years_in_course_order": 13.69,
-        "peak_headcount_course": 43,
-        "tura_barge_years": 11.52,
+        "bulk_years_in_course_order": 15.26,
+        "peak_headcount_course": 42,
+        "tura_barge_years": 12.8,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "peak_headcount_required": 27375,
+        "peak_headcount_required": 27084,
         "earthworks_workers": 2264,
         "copper_loss_tonnes": 106.5,
-        "copper_budget_limit_tonnes": 211.9,
-        "peak_annual_copper_loss_tonnes": 11.01,
+        "copper_budget_limit_tonnes": 225.2,
+        "peak_annual_copper_loss_tonnes": 10.57,
         "timber_m3_required": 32561.0,
         "rope_wear_tonnes": 9405.6,
-        "total_biomass_fuel_kt": 128.2,
-        "harbor_phyle_equivalents": 16.5,
+        "total_biomass_fuel_kt": 134.7,
+        "harbor_phyle_equivalents": 15.7,
         "annual_animal_forage_kt": 0.0,
         "south_ramp_foot_from_base_m": 424.0,
         "rubble_dug_from_quarry_m3": 0.0,
@@ -166,13 +167,13 @@
         "quarry_stone_margin_central": 0.05
       },
       "violations": [
-        "Coupled headcount (27,375 incl. 2,264 earthworks & 8,945 support/water/guards) exceeds peak_workforce cap (25,000)"
+        "Coupled headcount (27,084 incl. 2,264 earthworks & 8,800 support/water/guards) exceeds peak_workforce cap (25,000)"
       ],
       "conditions": []
     }
   },
-  "estimated_years_total": 18.82,
-  "estimated_years_bulk_stacking": 13.69,
+  "estimated_years_total": 20.38,
+  "estimated_years_bulk_stacking": 15.26,
   "estimated_years_granite_campaign": 0.59,
   "estimated_years_temp_works_and_finishing": 2.11,
   "peak_deck_workers": 1920,
@@ -182,9 +183,9 @@
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
     "G2 (HARD_FAIL, margin=-0.99 at z=147 m): Phase 'phase-3-4face-integrated-edge-ramp': corner turn pad 5.0 m takes more than half the 0.6 m side at Course 210",
-    "G7 (HARD_FAIL, margin=-0.10 at z=0 m): Coupled headcount (27,375 incl. 2,264 earthworks & 8,945 support/water/guards) exceeds peak_workforce cap (25,000)",
-    "G5 (MARGINAL, margin=-0.29 at z=43 m): Phase 'phase-3-4face-integrated-edge-ramp': at each bend the crew of 55 (21 m long) is longer than the 5.0 m pad; pulling round a post would take 96 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
-    "G6 (PASS, margin=+0.37 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+    "G7 (HARD_FAIL, margin=-0.08 at z=0 m): Coupled headcount (27,084 incl. 2,264 earthworks & 8,800 support/water/guards) exceeds peak_workforce cap (25,000)",
+    "G5 (MARGINAL, margin=-0.29 at z=43 m): Phase 'phase-3-4face-integrated-edge-ramp': at each bend the crew of 55 (24 m long with its sledge) is longer than the 5.0 m pad; pulling round a post would take 96 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+    "G6 (PASS, margin=+0.31 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",
@@ -277,42 +278,42 @@
   "stochastic_summary": {
     "runs": 10000,
     "seed": 42,
-    "p50_years": 21.43,
-    "p90_years": 24.15,
-    "p99_years": 26.76,
-    "on_time_probability": 0.993
+    "p50_years": 23.26,
+    "p90_years": 26.2,
+    "p99_years": 29.01,
+    "on_time_probability": 0.943
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 917.5,
     "quarry_constrained_years": 8.26,
     "is_quarry_bound": true,
-    "bulk_years_in_course_order": 13.69,
-    "coupled_total_years": 18.8152,
-    "tura_barge_crews_required": 10,
-    "tura_barge_years": 11.52,
+    "bulk_years_in_course_order": 15.26,
+    "coupled_total_years": 20.3755,
+    "tura_barge_crews_required": 9,
+    "tura_barge_years": 12.8,
     "granite_cutting_worker_years": 3189.4,
     "granite_prep_years": 7.09,
     "granite_stall_years": 0.0,
     "mortar_total_kt": 220.5,
     "mortar_kiln_fuel_kt": 15.9,
-    "camp_and_forging_fuel_kt": 112.3,
-    "total_biomass_fuel_kt": 128.2,
+    "camp_and_forging_fuel_kt": 118.8,
+    "total_biomass_fuel_kt": 134.7,
     "copper_abrasion_loss_tonnes": 106.5,
-    "annual_copper_loss_tonnes": 5.66,
-    "peak_annual_copper_loss_tonnes": 11.01,
-    "copper_budget_limit_tonnes": 211.9,
+    "annual_copper_loss_tonnes": 5.23,
+    "peak_annual_copper_loss_tonnes": 10.57,
+    "copper_budget_limit_tonnes": 225.2,
     "timber_m3_required": 32561.0,
     "rope_wear_tonnes": 9405.6,
     "ramp_masonry_volume_m3": 214874.6,
     "earthworks_workers": 2264,
-    "daily_total_water_m3": 396.1,
-    "harbor_phyle_equivalents": 16.5,
-    "peak_total_headcount_required": 27375,
-    "quarry_and_dressing_workers": 11786,
-    "stacking_workers": 3820,
-    "support_and_guard_workers": 8945,
-    "daily_human_food_mkcal": 104.03,
-    "daily_human_water_m3": 219.0,
+    "daily_total_water_m3": 392.6,
+    "harbor_phyle_equivalents": 15.7,
+    "peak_total_headcount_required": 27084,
+    "quarry_and_dressing_workers": 11738,
+    "stacking_workers": 3762,
+    "support_and_guard_workers": 8800,
+    "daily_human_food_mkcal": 102.92,
+    "daily_human_water_m3": 216.7,
     "daily_animal_forage_tonnes": 0.0,
     "daily_animal_water_m3": 0.0,
     "annual_animal_forage_kt": 0.0,
@@ -322,12 +323,12 @@
   },
   "subterranean_audit": null,
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -1.47,
-    "working_days_plus10pct": -1.58,
+    "shift_hours_plus10pct": -1.61,
+    "working_days_plus10pct": -1.73,
     "peak_workforce_plus10pct": 0.0,
     "quarry_benches_plus1": -0.26,
-    "phase0_lanes_up_plus1": 0.02,
-    "pessimistic_t3_corner": 13.04
+    "phase0_lanes_up_plus1": 0.0,
+    "pessimistic_t3_corner": 13.06
   },
   "primitive_survival_fraction": 0.0,
   "engine_constant_pass_rate": null

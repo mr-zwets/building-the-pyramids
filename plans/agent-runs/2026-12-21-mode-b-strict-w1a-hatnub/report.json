@@ -66,7 +66,9 @@
         "Phase 'phase-2a-mid-spiral-ramp': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 76 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)",
         "Phase 'phase-2b-upper-spiral-ramp': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 30 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       ],
-      "conditions": []
+      "conditions": [
+        "Phase 'phase-1-lower-straight-ramp': a ramp 43 m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)"
+      ]
     },
     "G4": {
       "gate_id": "G4",
@@ -98,8 +100,8 @@
       },
       "violations": [],
       "conditions": [
-        "Phase 'phase-2a-mid-spiral-ramp': at each bend the crew of 81 (30 m long) is longer than the 15.0 m pad; pulling round a post would take 141 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
-        "Phase 'phase-2b-upper-spiral-ramp': at each bend the crew of 44 (16 m long) is longer than the 4.5 m pad; pulling round a post would take 77 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured"
+        "Phase 'phase-2a-mid-spiral-ramp': at each bend the crew of 81 (33 m long with its sledge) is longer than the 15.0 m pad; pulling round a post would take 141 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'phase-2b-upper-spiral-ramp': at each bend the crew of 44 (20 m long with its sledge) is longer than the 4.5 m pad; pulling round a post would take 77 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured"
       ]
     },
     "G6": {
@@ -263,10 +265,10 @@
   "stochastic_summary": {
     "runs": 10000,
     "seed": 42,
-    "p50_years": 33.54,
-    "p90_years": 37.97,
-    "p99_years": 42.46,
-    "on_time_probability": 0.005
+    "p50_years": 33.3,
+    "p90_years": 37.07,
+    "p99_years": 40.73,
+    "on_time_probability": 0.002
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 397.5,

@@ -9,8 +9,8 @@
       "tightened_to": "as_submitted",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
-      "on_time_probability": 0.005,
+      "p90_years": 37.07,
+      "on_time_probability": 0.002,
       "failing_gates": [
         "G2",
         "G3",
@@ -22,8 +22,8 @@
       "tightened_to": "<=27.0 yr (27 yr)",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
-      "on_time_probability": 0.005,
+      "p90_years": 37.07,
+      "on_time_probability": 0.002,
       "failing_gates": [
         "G2",
         "G3",
@@ -35,7 +35,7 @@
       "tightened_to": "<=20.0 yr (20 yr)",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
+      "p90_years": 37.07,
       "on_time_probability": 0.0,
       "failing_gates": [
         "G2",
@@ -48,8 +48,8 @@
       "tightened_to": "300 d/yr x 8.5 h",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
-      "on_time_probability": 0.005,
+      "p90_years": 37.07,
+      "on_time_probability": 0.002,
       "failing_gates": [
         "G2",
         "G3",
@@ -61,8 +61,8 @@
       "tightened_to": "1 shift",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
-      "on_time_probability": 0.005,
+      "p90_years": 37.07,
+      "on_time_probability": 0.002,
       "failing_gates": [
         "G2",
         "G3",
@@ -74,7 +74,7 @@
       "tightened_to": "1 bench (Dubray)",
       "physics_verdict": "HARD_FAIL",
       "years_base": 37.84,
-      "p90_years": 45.79,
+      "p90_years": 45.12,
       "on_time_probability": 0.0,
       "failing_gates": [
         "G2",
@@ -87,8 +87,8 @@
       "tightened_to": "arid + seasonal Nile",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
-      "on_time_probability": 0.005,
+      "p90_years": 37.07,
+      "on_time_probability": 0.002,
       "failing_gates": [
         "G2",
         "G3",
@@ -100,8 +100,8 @@
       "tightened_to": "zero oxen/elephants",
       "physics_verdict": "HARD_FAIL",
       "years_base": 29.89,
-      "p90_years": 37.97,
-      "on_time_probability": 0.005,
+      "p90_years": 37.07,
+      "on_time_probability": 0.002,
       "failing_gates": [
         "G2",
         "G3",
@@ -113,7 +113,7 @@
       "tightened_to": "coerced_slaves",
       "physics_verdict": "HARD_FAIL",
       "years_base": 39.87,
-      "p90_years": 50.86,
+      "p90_years": 49.49,
       "on_time_probability": 0.0,
       "failing_gates": [
         "G2",

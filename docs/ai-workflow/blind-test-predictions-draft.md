@@ -1,6 +1,6 @@
 # The Sealed Test: What We Expect and What Each Result Would Mean
 
-**Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The data have not been opened.** It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
+**Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The numbers were updated for `v4.25`. The data have not been opened.** It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
 
 ## What the test can and cannot show
 
@@ -31,14 +31,16 @@ If the data do not contain what a test needs, it is marked `NOT_IN_DATASET`. No 
 
 ## What we expect
 
-From our edge-ramp plan `06b`, supply left out, on `v4.24`. The final numbers will use his own inputs.
+From our edge-ramp plan `06b`, supply left out, on `v4.25`. The final numbers will use his own inputs.
+
+**These numbers changed a lot between two versions, before anything was opened.** `v4.25` no longer counts the open roads as room for setting blocks. `06b` has four roads 7.2 m wide up to the top, where they leave almost no room. On `v4.24` the upper part went at 376 blocks a day (ratio 0.92), and the whole took 18.9 years. Rosell Roig's own design has narrower roads and fewer of them near the top, so `06b` is a poor stand-in there.
 
 | | Our engine now | Chance of passing (Claude's judgement, not calculated) |
 |---|---|---:|
-| U1 | Middle fastest, then lower, then upper: 450, 409 and 376 blocks a day; upper-to-lower ratio 0.92 | 35% |
-| U1b | Slightly slower at the top | 50% |
-| U2 | 13.6 years of stacking, 17.0 with the channels filled in, 18.9 in all | 60% |
-| U2b, U2c | With filling, slope hardly matters: 17.0 to 17.5 years for slopes of 7% to 13%. Without filling, a gentler slope is faster: 12.0 years at 7%, 14.0 at 13% | 40% |
+| U1 | Middle fastest, then lower, then upper: 450, 409 and 92 blocks a day; upper-to-lower ratio 0.22 | 35% |
+| U1b | Much slower at the top | 30% |
+| U2 | 16.3 years of stacking, 19.0 with the channels filled in, 20.9 in all | 50% |
+| U2b, U2c | A steeper slope is faster up to about 12%: with filling 21.7 years at 7%, 19.0 at 12% and 19.1 at 13%; without filling 17.4, 16.3 and 16.5 | 35% |
 | U3 | Same formula | 85% |
 | U4 | Same pyramid | 95% |
 
@@ -78,7 +80,7 @@ From our edge-ramp plan `06b`, supply left out, on `v4.24`. The final numbers wi
 
 ## When we are ready
 
-- A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. Any later change to the engine needs a new review.
+- A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. `v4.25` changed the engine again, so it needs a new review.
 - This file has been reviewed too. **Done once;** the changes made after it have not been checked.
 - The other checks on real buildings that we still want have been done.
 - The owner says yes.

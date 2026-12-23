@@ -443,12 +443,12 @@
       "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 18.95,
-      "p50_t3_years": 22.62,
-      "p90_t3_years": 30.15,
+      "p10_t3_years": 21.02,
+      "p50_t3_years": 24.64,
+      "p90_t3_years": 32.18,
       "fail_gate_counts": {
         "G2": 200,
-        "G7": 40,
+        "G7": 55,
         "G4": 15
       }
     },
@@ -457,12 +457,12 @@
       "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 16.92,
-      "p50_t3_years": 18.6,
-      "p90_t3_years": 20.95,
+      "p10_t3_years": 18.48,
+      "p50_t3_years": 20.14,
+      "p90_t3_years": 22.49,
       "fail_gate_counts": {
         "G2": 200,
-        "G7": 167
+        "G7": 159
       }
     },
     "agent2-wildcard-v7-as-submitted": {
@@ -511,12 +511,12 @@
       "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 18.95,
-      "p50_t3_years": 22.62,
-      "p90_t3_years": 30.15,
+      "p10_t3_years": 21.02,
+      "p50_t3_years": 24.64,
+      "p90_t3_years": 32.18,
       "fail_gate_counts": {
         "G2": 200,
-        "G7": 40
+        "G7": 55
       }
     },
     "agent1-blind-v6-rope-equalized": {
@@ -524,12 +524,12 @@
       "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 16.92,
-      "p50_t3_years": 18.6,
-      "p90_t3_years": 20.95,
+      "p10_t3_years": 18.48,
+      "p50_t3_years": 20.14,
+      "p90_t3_years": 22.49,
       "fail_gate_counts": {
         "G2": 200,
-        "G7": 167
+        "G7": 159
       }
     },
     "agent2-wildcard-v7-rope-equalized": {
@@ -572,9 +572,9 @@
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
       "base_years": 29.89,
-      "p50_years": 33.54,
-      "p90_years": 37.97,
-      "on_time_pct": 0.5,
+      "p50_years": 33.3,
+      "p90_years": 37.07,
+      "on_time_pct": 0.2,
       "temp_fill_m3": 625814.0,
       "peak_workers": 13480,
       "failing_gates": [
@@ -590,8 +590,8 @@
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
       "base_years": 33.25,
-      "p50_years": 41.49,
-      "p90_years": 50.28,
+      "p50_years": 41.17,
+      "p90_years": 48.72,
       "on_time_pct": 0.0,
       "temp_fill_m3": 299347.0,
       "peak_workers": 11539,
@@ -609,8 +609,8 @@
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
       "base_years": 43.47,
-      "p50_years": 51.82,
-      "p90_years": 61.72,
+      "p50_years": 51.74,
+      "p90_years": 61.36,
       "on_time_pct": 0.0,
       "temp_fill_m3": 280856.0,
       "peak_workers": 15391,
@@ -644,12 +644,12 @@
       "era_class": "Bronze-Age (NOVEL_COMPATIBLE)",
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
-      "base_years": 23.18,
-      "p50_years": 25.29,
-      "p90_years": 27.82,
-      "on_time_pct": 81.4,
+      "base_years": 25.21,
+      "p50_years": 27.7,
+      "p90_years": 30.5,
+      "on_time_pct": 35.8,
       "temp_fill_m3": 13193.0,
-      "peak_workers": 11559,
+      "peak_workers": 11323,
       "failing_gates": [
         "G2"
       ]
@@ -716,9 +716,9 @@
       "verdict": "HARD_FAIL",
       "concordance": "ATTESTED",
       "base_years": 29.81,
-      "p50_years": 33.43,
-      "p90_years": 37.84,
-      "on_time_pct": 0.6,
+      "p50_years": 33.17,
+      "p90_years": 36.94,
+      "on_time_pct": 0.3,
       "temp_fill_m3": 627840.0,
       "peak_workers": 13249,
       "failing_gates": [
@@ -752,14 +752,15 @@
       "era_class": "Fringe Rescue (W2 Wet, z<=51m)",
       "verdict": "HARD_FAIL",
       "concordance": "TENSIONED",
-      "base_years": 25.2,
-      "p50_years": 26.64,
-      "p90_years": 28.81,
-      "on_time_pct": 59.2,
+      "base_years": 29.96,
+      "p50_years": 31.95,
+      "p90_years": 34.66,
+      "on_time_pct": 0.2,
       "temp_fill_m3": 222383.0,
-      "peak_workers": 10945,
+      "peak_workers": 10677,
       "failing_gates": [
-        "G2"
+        "G2",
+        "G7"
       ]
     },
     {
@@ -768,12 +769,12 @@
       "era_class": "Bronze-Age AI-Discovered (NOVEL_COMPATIBLE)",
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
-      "base_years": 18.82,
-      "p50_years": 21.43,
-      "p90_years": 24.15,
-      "on_time_pct": 99.3,
+      "base_years": 20.38,
+      "p50_years": 23.26,
+      "p90_years": 26.2,
+      "on_time_pct": 94.3,
       "temp_fill_m3": 553694.0,
-      "peak_workers": 27375,
+      "peak_workers": 27084,
       "failing_gates": [
         "G2",
         "G7"
@@ -785,12 +786,12 @@
       "era_class": "Bronze-Age 20yr x 1-Bench (W1b)",
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
-      "base_years": 21.32,
-      "p50_years": 23.08,
-      "p90_years": 25.45,
-      "on_time_pct": 0.9,
+      "base_years": 21.69,
+      "p50_years": 23.55,
+      "p90_years": 25.96,
+      "on_time_pct": 0.3,
       "temp_fill_m3": 64118.0,
-      "peak_workers": 14876,
+      "peak_workers": 14809,
       "failing_gates": [
         "G2",
         "G7"
@@ -802,12 +803,12 @@
       "era_class": "Bronze-Age Minimalist 4.4k HC (W1b)",
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
-      "base_years": 27.42,
-      "p50_years": 29.09,
-      "p90_years": 32.22,
-      "on_time_pct": 16.7,
+      "base_years": 28.36,
+      "p50_years": 30.21,
+      "p90_years": 33.36,
+      "on_time_pct": 6.6,
       "temp_fill_m3": 47004.0,
-      "peak_workers": 7332,
+      "peak_workers": 7309,
       "failing_gates": [
         "G2",
         "G7"
@@ -904,12 +905,12 @@
       "era_class": "Alternative Stone (W4 Arid)",
       "verdict": "HARD_FAIL",
       "concordance": "TENSIONED",
-      "base_years": 28.52,
-      "p50_years": 32.86,
-      "p90_years": 37.67,
-      "on_time_pct": 2.1,
+      "base_years": 28.48,
+      "p50_years": 32.83,
+      "p90_years": 37.63,
+      "on_time_pct": 2.2,
       "temp_fill_m3": 41989.0,
-      "peak_workers": 10647,
+      "peak_workers": 8509,
       "failing_gates": [
         "G2",
         "G6",
@@ -942,8 +943,8 @@
         "perturbation": "baseline",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.53,
-        "on_time_pct": 0.5,
+        "p50_years": 33.28,
+        "on_time_pct": 0.3,
         "failing_gates": [
           "G2",
           "G3",
@@ -956,8 +957,8 @@
         "perturbation": "nile_year_round_canal",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.24,
-        "on_time_pct": 0.8,
+        "p50_years": 32.98,
+        "on_time_pct": 0.4,
         "failing_gates": [
           "G2",
           "G3",
@@ -970,8 +971,8 @@
         "perturbation": "nile_green_sahara_catchment",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.24,
-        "on_time_pct": 0.8,
+        "p50_years": 32.98,
+        "on_time_pct": 0.4,
         "failing_gates": [
           "G2",
           "G3",
@@ -984,8 +985,8 @@
         "perturbation": "epoch_6500bce_green_sahara_wet",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 32.26,
-        "on_time_pct": 1.2,
+        "p50_years": 32.05,
+        "on_time_pct": 0.7,
         "failing_gates": [
           "G2",
           "G3",
@@ -998,7 +999,7 @@
         "perturbation": "quarry_1_bench",
         "verdict": "HARD_FAIL",
         "base_years": 37.84,
-        "p50_years": 41.35,
+        "p50_years": 41.1,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1012,8 +1013,8 @@
         "perturbation": "quarry_2_benches",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.53,
-        "on_time_pct": 0.5,
+        "p50_years": 33.28,
+        "on_time_pct": 0.3,
         "failing_gates": [
           "G2",
           "G3",
@@ -1026,8 +1027,8 @@
         "perturbation": "quarry_3_benches",
         "verdict": "HARD_FAIL",
         "base_years": 26.44,
-        "p50_years": 30.13,
-        "on_time_pct": 13.2,
+        "p50_years": 29.87,
+        "on_time_pct": 11.7,
         "failing_gates": [
           "G2",
           "G3"
@@ -1039,8 +1040,8 @@
         "perturbation": "quarry_4_benches",
         "verdict": "HARD_FAIL",
         "base_years": 24.53,
-        "p50_years": 28.3,
-        "on_time_pct": 34.0,
+        "p50_years": 28.04,
+        "on_time_pct": 34.5,
         "failing_gates": [
           "G2",
           "G3"
@@ -1052,8 +1053,8 @@
         "perturbation": "shifts_1",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.53,
-        "on_time_pct": 0.5,
+        "p50_years": 33.28,
+        "on_time_pct": 0.3,
         "failing_gates": [
           "G2",
           "G3",
@@ -1066,8 +1067,8 @@
         "perturbation": "shifts_2",
         "verdict": "HARD_FAIL",
         "base_years": 23.18,
-        "p50_years": 26.26,
-        "on_time_pct": 61.4,
+        "p50_years": 26.05,
+        "on_time_pct": 66.4,
         "failing_gates": [
           "G2",
           "G3"
@@ -1079,7 +1080,7 @@
         "perturbation": "labor_coerced_slaves",
         "verdict": "HARD_FAIL",
         "base_years": 39.87,
-        "p50_years": 44.52,
+        "p50_years": 44.21,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1094,8 +1095,8 @@
         "perturbation": "labor_permanent_pros",
         "verdict": "HARD_FAIL",
         "base_years": 27.95,
-        "p50_years": 31.39,
-        "on_time_pct": 4.1,
+        "p50_years": 31.16,
+        "on_time_pct": 3.3,
         "failing_gates": [
           "G2",
           "G3",
@@ -1108,7 +1109,7 @@
         "perturbation": "workdays_240_yr",
         "verdict": "HARD_FAIL",
         "base_years": 37.14,
-        "p50_years": 41.43,
+        "p50_years": 41.16,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1122,8 +1123,8 @@
         "perturbation": "workdays_340_yr",
         "verdict": "HARD_FAIL",
         "base_years": 26.48,
-        "p50_years": 29.8,
-        "on_time_pct": 13.8,
+        "p50_years": 29.57,
+        "on_time_pct": 12.7,
         "failing_gates": [
           "G2",
           "G3"
@@ -1135,8 +1136,8 @@
         "perturbation": "workforce_cap_12000",
         "verdict": "HARD_FAIL",
         "base_years": 30.21,
-        "p50_years": 33.89,
-        "on_time_pct": 0.2,
+        "p50_years": 33.63,
+        "on_time_pct": 0.1,
         "failing_gates": [
           "G2",
           "G3",
@@ -1149,8 +1150,8 @@
         "perturbation": "workforce_cap_50000",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.53,
-        "on_time_pct": 0.5,
+        "p50_years": 33.28,
+        "on_time_pct": 0.3,
         "failing_gates": [
           "G2",
           "G3",
@@ -1163,8 +1164,8 @@
         "perturbation": "animals_250_elephants_arid",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 33.53,
-        "on_time_pct": 0.5,
+        "p50_years": 33.28,
+        "on_time_pct": 0.3,
         "failing_gates": [
           "G2",
           "G3",
@@ -1177,8 +1178,8 @@
         "perturbation": "animals_120_elephants_wet",
         "verdict": "HARD_FAIL",
         "base_years": 29.89,
-        "p50_years": 32.56,
-        "on_time_pct": 0.8,
+        "p50_years": 32.36,
+        "on_time_pct": 0.4,
         "failing_gates": [
           "G2",
           "G3",
@@ -1193,7 +1194,7 @@
         "perturbation": "baseline",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 50.12,
+        "p50_years": 50.06,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1207,7 +1208,7 @@
         "perturbation": "nile_year_round_canal",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 49.8,
+        "p50_years": 49.73,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1221,7 +1222,7 @@
         "perturbation": "nile_green_sahara_catchment",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 49.8,
+        "p50_years": 49.73,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1235,7 +1236,7 @@
         "perturbation": "epoch_6500bce_green_sahara_wet",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 47.85,
+        "p50_years": 47.78,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1249,7 +1250,7 @@
         "perturbation": "quarry_1_bench",
         "verdict": "HARD_FAIL",
         "base_years": 49.14,
-        "p50_years": 56.07,
+        "p50_years": 56.0,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1263,7 +1264,7 @@
         "perturbation": "quarry_2_benches",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 50.12,
+        "p50_years": 50.06,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1277,7 +1278,7 @@
         "perturbation": "quarry_3_benches",
         "verdict": "HARD_FAIL",
         "base_years": 40.77,
-        "p50_years": 47.29,
+        "p50_years": 47.22,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1291,7 +1292,7 @@
         "perturbation": "quarry_4_benches",
         "verdict": "HARD_FAIL",
         "base_years": 39.19,
-        "p50_years": 45.65,
+        "p50_years": 45.57,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1305,7 +1306,7 @@
         "perturbation": "shifts_1",
         "verdict": "HARD_FAIL",
         "base_years": 56.12,
-        "p50_years": 63.77,
+        "p50_years": 63.68,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1319,7 +1320,7 @@
         "perturbation": "shifts_2",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 50.12,
+        "p50_years": 50.06,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1333,7 +1334,7 @@
         "perturbation": "labor_coerced_slaves",
         "verdict": "HARD_FAIL",
         "base_years": 61.41,
-        "p50_years": 70.48,
+        "p50_years": 70.3,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1347,7 +1348,7 @@
         "perturbation": "labor_permanent_pros",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 50.12,
+        "p50_years": 50.06,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1361,7 +1362,7 @@
         "perturbation": "workdays_240_yr",
         "verdict": "HARD_FAIL",
         "base_years": 54.25,
-        "p50_years": 62.32,
+        "p50_years": 62.22,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1375,7 +1376,7 @@
         "perturbation": "workdays_340_yr",
         "verdict": "HARD_FAIL",
         "base_years": 38.43,
-        "p50_years": 44.44,
+        "p50_years": 44.36,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1389,7 +1390,7 @@
         "perturbation": "workforce_cap_12000",
         "verdict": "HARD_FAIL",
         "base_years": 45.13,
-        "p50_years": 51.87,
+        "p50_years": 51.8,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1403,7 +1404,7 @@
         "perturbation": "workforce_cap_50000",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 50.12,
+        "p50_years": 50.06,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1417,7 +1418,7 @@
         "perturbation": "animals_250_elephants_arid",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 50.12,
+        "p50_years": 50.06,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1431,7 +1432,7 @@
         "perturbation": "animals_120_elephants_wet",
         "verdict": "HARD_FAIL",
         "base_years": 43.47,
-        "p50_years": 48.15,
+        "p50_years": 48.1,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
@@ -1446,453 +1447,455 @@
       {
         "perturbation": "baseline",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 25.29,
-        "on_time_pct": 81.4,
+        "base_years": 25.21,
+        "p50_years": 27.7,
+        "on_time_pct": 35.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11559
+        "headcount": 11323
       },
       {
         "perturbation": "nile_year_round_canal",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 24.94,
-        "on_time_pct": 86.3,
+        "base_years": 25.21,
+        "p50_years": 27.35,
+        "on_time_pct": 42.5,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11336
+        "headcount": 11156
       },
       {
         "perturbation": "nile_green_sahara_catchment",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 24.94,
-        "on_time_pct": 86.2,
+        "base_years": 25.21,
+        "p50_years": 27.35,
+        "on_time_pct": 42.5,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11336
+        "headcount": 11156
       },
       {
         "perturbation": "epoch_6500bce_green_sahara_wet",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 24.47,
-        "on_time_pct": 93.9,
+        "base_years": 25.21,
+        "p50_years": 26.75,
+        "on_time_pct": 55.7,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11043
+        "headcount": 10862
       },
       {
         "perturbation": "quarry_1_bench",
         "verdict": "HARD_FAIL",
-        "base_years": 32.66,
-        "p50_years": 34.55,
+        "base_years": 34.66,
+        "p50_years": 36.97,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 8425
+        "headcount": 8360
       },
       {
         "perturbation": "quarry_2_benches",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 25.29,
-        "on_time_pct": 81.4,
+        "base_years": 25.21,
+        "p50_years": 27.7,
+        "on_time_pct": 35.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11559
+        "headcount": 11323
       },
       {
         "perturbation": "quarry_3_benches",
         "verdict": "HARD_FAIL",
-        "base_years": 19.88,
-        "p50_years": 22.48,
-        "on_time_pct": 96.6,
+        "base_years": 21.88,
+        "p50_years": 24.82,
+        "on_time_pct": 80.7,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 13468
+        "headcount": 13208
       },
       {
         "perturbation": "quarry_4_benches",
         "verdict": "HARD_FAIL",
-        "base_years": 19.06,
-        "p50_years": 22.04,
-        "on_time_pct": 97.3,
+        "base_years": 21.06,
+        "p50_years": 24.42,
+        "on_time_pct": 82.4,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": false,
-        "headcount": 15091
+        "headcount": 14807
       },
       {
         "perturbation": "shifts_1",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 25.29,
-        "on_time_pct": 81.4,
+        "base_years": 25.21,
+        "p50_years": 27.7,
+        "on_time_pct": 35.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11559
+        "headcount": 11323
       },
       {
         "perturbation": "shifts_2",
         "verdict": "HARD_FAIL",
-        "base_years": 17.77,
-        "p50_years": 19.66,
-        "on_time_pct": 100.0,
+        "base_years": 19.3,
+        "p50_years": 21.48,
+        "on_time_pct": 99.3,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 19856
+        "headcount": 19574
       },
       {
         "perturbation": "labor_coerced_slaves",
         "verdict": "HARD_FAIL",
-        "base_years": 30.31,
-        "p50_years": 32.93,
+        "base_years": 32.04,
+        "p50_years": 35.04,
+        "on_time_pct": 0.0,
+        "failing_gates": [
+          "G2",
+          "G6",
+          "G7"
+        ],
+        "quarry_bound": true,
+        "headcount": 12173
+      },
+      {
+        "perturbation": "labor_permanent_pros",
+        "verdict": "HARD_FAIL",
+        "base_years": 23.85,
+        "p50_years": 26.29,
+        "on_time_pct": 64.6,
+        "failing_gates": [
+          "G2"
+        ],
+        "quarry_bound": true,
+        "headcount": 11311
+      },
+      {
+        "perturbation": "workdays_240_yr",
+        "verdict": "HARD_FAIL",
+        "base_years": 31.42,
+        "p50_years": 34.29,
         "on_time_pct": 0.0,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 12232
-      },
-      {
-        "perturbation": "labor_permanent_pros",
-        "verdict": "HARD_FAIL",
-        "base_years": 21.78,
-        "p50_years": 23.83,
-        "on_time_pct": 94.1,
-        "failing_gates": [
-          "G2"
-        ],
-        "quarry_bound": true,
-        "headcount": 11560
-      },
-      {
-        "perturbation": "workdays_240_yr",
-        "verdict": "HARD_FAIL",
-        "base_years": 28.9,
-        "p50_years": 31.28,
-        "on_time_pct": 0.7,
-        "failing_gates": [
-          "G2",
-          "G7"
-        ],
-        "quarry_bound": true,
-        "headcount": 11378
+        "headcount": 11262
       },
       {
         "perturbation": "workdays_340_yr",
         "verdict": "HARD_FAIL",
-        "base_years": 20.49,
-        "p50_years": 22.42,
-        "on_time_pct": 98.3,
+        "base_years": 22.27,
+        "p50_years": 24.57,
+        "on_time_pct": 88.6,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11699
+        "headcount": 11454
       },
       {
         "perturbation": "workforce_cap_12000",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 25.29,
-        "on_time_pct": 81.4,
+        "base_years": 25.21,
+        "p50_years": 27.7,
+        "on_time_pct": 35.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11559
+        "headcount": 11323
       },
       {
         "perturbation": "workforce_cap_50000",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 25.29,
-        "on_time_pct": 81.4,
+        "base_years": 25.21,
+        "p50_years": 27.7,
+        "on_time_pct": 35.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11559
+        "headcount": 11323
       },
       {
         "perturbation": "animals_250_elephants_arid",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 25.29,
-        "on_time_pct": 81.4,
+        "base_years": 25.21,
+        "p50_years": 27.7,
+        "on_time_pct": 35.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 12769
+        "headcount": 12533
       },
       {
         "perturbation": "animals_120_elephants_wet",
         "verdict": "HARD_FAIL",
-        "base_years": 23.18,
-        "p50_years": 24.78,
-        "on_time_pct": 90.8,
+        "base_years": 25.21,
+        "p50_years": 27.07,
+        "on_time_pct": 48.0,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 11825
+        "headcount": 11589
       }
     ],
     "blind_funicular_v6": [
       {
         "perturbation": "baseline",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 21.32,
-        "on_time_pct": 99.4,
+        "base_years": 20.38,
+        "p50_years": 23.13,
+        "on_time_pct": 94.8,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27375
+        "headcount": 27084
       },
       {
         "perturbation": "nile_year_round_canal",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 20.97,
-        "on_time_pct": 99.6,
+        "base_years": 20.38,
+        "p50_years": 22.79,
+        "on_time_pct": 96.5,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27096
+        "headcount": 26806
       },
       {
         "perturbation": "nile_green_sahara_catchment",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 20.97,
-        "on_time_pct": 99.6,
+        "base_years": 20.38,
+        "p50_years": 22.79,
+        "on_time_pct": 96.5,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27096
+        "headcount": 26861
       },
       {
         "perturbation": "epoch_6500bce_green_sahara_wet",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 20.28,
-        "on_time_pct": 99.9,
+        "base_years": 20.38,
+        "p50_years": 22.01,
+        "on_time_pct": 99.1,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 26750
+        "headcount": 26514
       },
       {
         "perturbation": "quarry_1_bench",
         "verdict": "HARD_FAIL",
-        "base_years": 27.97,
-        "p50_years": 30.83,
-        "on_time_pct": 2.5,
+        "base_years": 29.51,
+        "p50_years": 32.58,
+        "on_time_pct": 0.2,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 13947
+        "headcount": 13907
       },
       {
         "perturbation": "quarry_2_benches",
         "verdict": "HARD_FAIL",
-        "base_years": 22.77,
-        "p50_years": 25.45,
-        "on_time_pct": 77.0,
+        "base_years": 24.31,
+        "p50_years": 27.26,
+        "on_time_pct": 45.4,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 18484
+        "headcount": 18328
       },
       {
         "perturbation": "quarry_3_benches",
         "verdict": "HARD_FAIL",
-        "base_years": 20.28,
-        "p50_years": 22.86,
-        "on_time_pct": 96.4,
+        "base_years": 21.84,
+        "p50_years": 24.7,
+        "on_time_pct": 84.3,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 22959
+        "headcount": 22720
       },
       {
         "perturbation": "quarry_4_benches",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 21.32,
-        "on_time_pct": 99.4,
+        "base_years": 20.38,
+        "p50_years": 23.13,
+        "on_time_pct": 94.8,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27375
+        "headcount": 27084
       },
       {
         "perturbation": "shifts_1",
         "verdict": "HARD_FAIL",
-        "base_years": 23.97,
-        "p50_years": 26.93,
-        "on_time_pct": 51.3,
+        "base_years": 25.97,
+        "p50_years": 29.23,
+        "on_time_pct": 16.2,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 17042
+        "headcount": 16867
       },
       {
         "perturbation": "shifts_2",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 21.32,
-        "on_time_pct": 99.4,
+        "base_years": 20.38,
+        "p50_years": 23.13,
+        "on_time_pct": 94.8,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27375
+        "headcount": 27084
       },
       {
         "perturbation": "labor_coerced_slaves",
         "verdict": "HARD_FAIL",
-        "base_years": 28.92,
-        "p50_years": 32.61,
-        "on_time_pct": 0.7,
+        "base_years": 30.46,
+        "p50_years": 34.35,
+        "on_time_pct": 0.1,
         "failing_gates": [
           "G2",
+          "G6",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 29988
+        "headcount": 29849
       },
       {
         "perturbation": "labor_permanent_pros",
         "verdict": "HARD_FAIL",
-        "base_years": 17.37,
-        "p50_years": 19.69,
-        "on_time_pct": 99.9,
+        "base_years": 18.94,
+        "p50_years": 21.52,
+        "on_time_pct": 99.2,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 26937
+        "headcount": 26619
       },
       {
         "perturbation": "workdays_240_yr",
         "verdict": "HARD_FAIL",
-        "base_years": 23.19,
-        "p50_years": 26.12,
-        "on_time_pct": 65.4,
+        "base_years": 25.14,
+        "p50_years": 28.33,
+        "on_time_pct": 27.8,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27442
+        "headcount": 27230
       },
       {
         "perturbation": "workdays_340_yr",
         "verdict": "HARD_FAIL",
-        "base_years": 16.77,
-        "p50_years": 19.11,
-        "on_time_pct": 100.0,
+        "base_years": 18.15,
+        "p50_years": 20.69,
+        "on_time_pct": 99.7,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27105
+        "headcount": 26804
       },
       {
         "perturbation": "workforce_cap_12000",
         "verdict": "HARD_FAIL",
-        "base_years": 24.46,
-        "p50_years": 27.24,
-        "on_time_pct": 45.4,
+        "base_years": 26.04,
+        "p50_years": 29.07,
+        "on_time_pct": 16.1,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 14991
+        "headcount": 14805
       },
       {
         "perturbation": "workforce_cap_50000",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 21.32,
-        "on_time_pct": 99.4,
+        "base_years": 20.38,
+        "p50_years": 23.13,
+        "on_time_pct": 94.8,
         "failing_gates": [
           "G2"
         ],
         "quarry_bound": true,
-        "headcount": 27375
+        "headcount": 27084
       },
       {
         "perturbation": "animals_250_elephants_arid",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 21.32,
-        "on_time_pct": 99.4,
+        "base_years": 20.38,
+        "p50_years": 23.13,
+        "on_time_pct": 94.8,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 28585
+        "headcount": 28294
       },
       {
         "perturbation": "animals_120_elephants_wet",
         "verdict": "HARD_FAIL",
-        "base_years": 18.82,
-        "p50_years": 20.6,
-        "on_time_pct": 99.9,
+        "base_years": 20.38,
+        "p50_years": 22.32,
+        "on_time_pct": 98.6,
         "failing_gates": [
           "G2",
           "G7"
         ],
         "quarry_bound": true,
-        "headcount": 27588
+        "headcount": 27298
       }
     ]
   },
@@ -1915,16 +1918,16 @@
     },
     "rosell_06b": {
       "own_cap": 30000,
-      "headcount_at_own_cap": 11559,
-      "years_at_own_cap": 23.18,
+      "headcount_at_own_cap": 11323,
+      "years_at_own_cap": 25.21,
       "verdict_at_own_cap": "PHYSICALLY_BLOCKED",
       "minimum_passing_cap": null,
       "years_at_minimum": null
     },
     "blind_funicular_v6": {
       "own_cap": 25000,
-      "headcount_at_own_cap": 27375,
-      "years_at_own_cap": 18.82,
+      "headcount_at_own_cap": 27084,
+      "years_at_own_cap": 20.38,
       "verdict_at_own_cap": "PHYSICALLY_BLOCKED",
       "minimum_passing_cap": null,
       "years_at_minimum": null
@@ -2015,8 +2018,8 @@
         "G7"
       ],
       "years": 29.89,
-      "p90_years": 37.97,
-      "on_time": 0.005
+      "p90_years": 37.07,
+      "on_time": 0.002
     },
     {
       "plan": "strict_w1a_v7",
@@ -2028,8 +2031,8 @@
         "G7"
       ],
       "years": 29.89,
-      "p90_years": 37.97,
-      "on_time": 0.005
+      "p90_years": 37.07,
+      "on_time": 0.002
     },
     {
       "plan": "strict_w1a_v7",
@@ -2041,8 +2044,8 @@
         "G7"
       ],
       "years": 29.89,
-      "p90_years": 37.97,
-      "on_time": 0.005
+      "p90_years": 37.07,
+      "on_time": 0.002
     },
     {
       "plan": "strict_w1a_v7",
@@ -2053,8 +2056,8 @@
         "G7"
       ],
       "years": 29.89,
-      "p90_years": 37.97,
-      "on_time": 0.005
+      "p90_years": 37.07,
+      "on_time": 0.002
     },
     {
       "plan": "strict_w1a_v7",
@@ -2065,8 +2068,8 @@
         "G7"
       ],
       "years": 29.89,
-      "p90_years": 37.97,
-      "on_time": 0.005
+      "p90_years": 37.07,
+      "on_time": 0.002
     },
     {
       "plan": "zero_sheave",
@@ -2145,7 +2148,7 @@
         "G7"
       ],
       "years": 46.43,
-      "p90_years": 61.85,
+      "p90_years": 59.36,
       "on_time": 0.0
     },
     {
@@ -2159,7 +2162,7 @@
         "G7"
       ],
       "years": 46.43,
-      "p90_years": 61.85,
+      "p90_years": 59.36,
       "on_time": 0.0
     },
     {
@@ -2172,7 +2175,7 @@
         "G7"
       ],
       "years": 46.43,
-      "p90_years": 61.85,
+      "p90_years": 59.36,
       "on_time": 0.0
     },
     {
@@ -2185,7 +2188,7 @@
         "G7"
       ],
       "years": 46.43,
-      "p90_years": 61.85,
+      "p90_years": 59.36,
       "on_time": 0.0
     },
     {
@@ -2198,7 +2201,7 @@
         "G7"
       ],
       "years": 46.43,
-      "p90_years": 61.85,
+      "p90_years": 59.36,
       "on_time": 0.0
     }
   ]
