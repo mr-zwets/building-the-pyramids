@@ -1,5 +1,7 @@
 # Trace: the Minimalist (k3)
 
+> **Note by Claude, 2026-12-23.** On `v4.26` this plan is blocked as drawn: its open road cuts into itself near the top, because corner pads are level. A [repaired version](../2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md) is possible.
+
 > **Note by Claude, 2026-12-23.** Written by a design agent on engine `v4.24` and kept as delivered, apart from file paths. Test plans and scripts it names were not archived. The errors it reports were then fixed: on `v4.25` it is still possible, with 7 conditions instead of 4 (19.0 years) ([decisions](../../../docs/ai-workflow/v4.25-decisions.md)).
 
 Engine v4.24. Final plan: `plan.yaml`. Every evaluation is one line in `evals.log`.

@@ -38,6 +38,7 @@ def run_stochastic_shocks(
     base_granite_years: float,
     base_temp_finish_years: float,
     base_transition_years: float = 0.0,
+    base_refill_years: float = 0.0,
     congestion_penalty: float = 1.0,
     n_runs: int = DEFAULT_SHOCK_RUNS,
     seed: int = 42,
@@ -108,6 +109,7 @@ def run_stochastic_shocks(
         + beam_drop_years
         + primitives.engine.temp_finish_serial_frac.central * base_temp_finish_years * temp_shock
         + base_transition_years
+        + base_refill_years * stack_factor / congestion_penalty  # hauling like any other (v4.26)
         + drought_years
         + crisis_years
     )

@@ -55,7 +55,7 @@ def test_ramp_sides_and_walls_match_numerical_integration(grade: float) -> None:
 def test_a_channel_wider_than_the_tip_is_blocked() -> None:
     channel = ENGINEER.lifting_phases[-2]
     to_tip = channel.model_copy(update={"course_end": 210})
-    assert _run(ENGINEER).possible
+    assert not any("usable face width" in v for v in _run(ENGINEER).gates["G2"].violations)
     rep = _run(ENGINEER.model_copy(update={"lifting_phases": [*ENGINEER.lifting_phases[:-2], to_tip]}))
     assert any("Course 210 usable face width" in v for v in rep.gates["G2"].violations)
 

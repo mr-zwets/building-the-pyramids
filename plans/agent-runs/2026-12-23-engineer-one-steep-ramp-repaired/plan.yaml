@@ -1,0 +1,94 @@
+# engineer-one-steep-ramp, repaired by the fixed rule in docs/ai-workflow/v4.26-decisions.md
+plan_id: p2-engineer-steep-ramp-and-edge-channel-repaired
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: One steep, straight, stepped stone ramp on the south side for blocks and granite; levers for the tip.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 25000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 5
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+lifting_phases:
+- name: steep_south_ramp
+  course_start: 1
+  course_end: 137
+  edge_type: hatnub_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.2275
+  lanes_up: 5
+  lanes_down: 1
+  lane_width_m: 4.3
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  rope_count: 5
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+- name: edge_channel
+  course_start: 138
+  course_end: 182
+  edge_type: integrated_edge_ramp
+  active_faces: &id001
+  - south
+  grade_tan_theta: 0.155
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 3.2
+  corner_turn_pad_m: 5.7
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+- name: narrow_road
+  course_start: 183
+  course_end: 200
+  edge_type: integrated_edge_ramp
+  active_faces: *id001
+  grade_tan_theta: 0.155
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 4.2
+  corner_turn_pad_m: 4.2
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+- name: tip_levers
+  course_start: 201
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - south
+  grade_tan_theta: 1.273
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  retaining_wall_type: internal_masonry
+  step_staging: timber cribs wedged under the overhanging half of the block, one crib per step, carried up with
+    the crew
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.2275
+  corridor_width_m: 25.799999999999997
+  has_90deg_turns: false
+  rope_count: 22
+  rope_diameter_m: 0.08
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: false

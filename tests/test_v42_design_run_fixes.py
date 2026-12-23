@@ -106,7 +106,11 @@ def test_reusing_a_ramp_that_is_still_needed_is_caught() -> None:
     assert not _hits(rep, "channel cuts the ramp")
     # v4.3: kept standing, the ramp blocks too much of the quarry
     # v4.21: its top levers get blocks on one side only, so it is late too
-    assert all("exceeds" in v and "yr" in v for r in rep.gates.values() for v in r.violations)
+    assert all(
+        ("exceeds" in v and "yr" in v) or "channels overlap" in v
+        for r in rep.gates.values()
+        for v in r.violations
+    )
     assert _hits(rep, "Main quarry too small")
 
 

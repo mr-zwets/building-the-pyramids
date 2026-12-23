@@ -1,5 +1,7 @@
 # Trace: A Rubble Ramp That Leans on the Pyramid but Stands on the Ground
 
+> **Note by Claude, 2026-12-23.** On `v4.26` this plan is blocked as drawn: its open road cuts into itself near the top, because corner pads are level. A [repaired version](../2026-12-23-leaning-rubble-ramp-repaired/trace.md) is possible. The figures below are from `v4.25` and `v4.24`.
+
 Made by Claude on 2026-12-23. This is not a blind design: it tests an idea ascribed to Stadelmann, "a larger ramp leaning against the pyramid flank" (as summed up by [a critic](https://cheops-pyramide.ch/khufu-pyramid/ramp-models.html)). All sizes are ours. The rules were [written first](../../../docs/ai-workflow/v4.24-decisions.md).
 
 ## The plan

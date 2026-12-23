@@ -20,7 +20,8 @@ def _plan(name: str) -> ConstructionPlan:
     return load_plan(PLANS / name / "plan.yaml")
 
 
-MINIMALIST = _plan("agent-runs/2026-12-23-minimalist-one-rubble-ramp")
+MINIMALIST = _plan("agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired")
+DRAWN = _plan("agent-runs/2026-12-23-minimalist-one-rubble-ramp")
 ROPES = _plan("agent-runs/2026-12-23-dreamer-ropes-over-the-edge")
 RED = _plan("red-pyramid/2026-12-23-one-stone-ramp")
 RED_ROADS = _plan("red-pyramid/2026-12-23-four-open-roads")
@@ -53,8 +54,8 @@ def _messages(report: FeasibilityReport) -> list[str]:
 
 def test_the_agents_plans() -> None:
     few = _run(MINIMALIST)
-    assert (few.detailed_verdict, len(few.conditions)) == ("CONDITIONAL", 7)
-    assert few.estimated_years_total == pytest.approx(19.0, abs=0.1)
+    assert (few.detailed_verdict, len(few.conditions)) == ("CONDITIONAL", 11)
+    assert few.estimated_years_total == pytest.approx(22.0, abs=0.1)
     red = _run(RED)
     assert red.detailed_verdict == "CONDITIONAL"
     assert red.estimated_years_total == pytest.approx(13.1, abs=0.1)
@@ -63,16 +64,16 @@ def test_the_agents_plans() -> None:
 
 def test_pads_must_clear_the_channel_above() -> None:
     assert not any("channels overlap" in m for m in _messages(_run(MINIMALIST)))
-    wide = _run(_phase(MINIMALIST, 1, corner_turn_pad_m=18.2))
+    wide = _run(_phase(MINIMALIST, 1, corner_turn_pad_m=18.6))
     assert any("channels overlap" in v for v in wide.gates["G2"].violations)
 
 
 @pytest.mark.parametrize(("lane_m", "collides"), [(3.0, False), (5.0, True)])
 def test_opposite_roads_are_compared_with_one_side_named(lane_m: float, collides: bool) -> None:
-    top = MINIMALIST.lifting_phases[2]
+    top = DRAWN.lifting_phases[2]
     assert len(top.active_faces) == 1
     # A road of 15 m or 25 m at course 174, where a side is about 38 m
-    plan = _phase(MINIMALIST, 1, lane_width_m=lane_m, lanes_up=3, lanes_down=2)
+    plan = _phase(DRAWN, 1, lane_width_m=lane_m, lanes_up=3, lanes_down=2)
     assert any("opposite-face" in m for m in _messages(_run(plan))) is collides
 
 

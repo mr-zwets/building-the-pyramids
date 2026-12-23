@@ -33,6 +33,7 @@ from pyramids.engine1.gate_common import (
     roads_reaching,
     roads_without_supply,
 )
+from pyramids.engine1.winding_road import level_pad_m, rise_below_m, road_gaps
 from pyramids.engine2.quarry import (
     ramp_top_phase,
     road_width_m,
@@ -241,6 +242,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
     ramp_parts: dict[str, tuple[float, float, float]] = {}  # base width, top width, deck
     side_by_side: dict[str, list[tuple[LiftingPhase | None, float, float, float]]] = {}
     ground_ramps: list[tuple[str, float, float, float, int]] = []  # name, base, top width, top height, course
+    gaps = road_gaps(plan, site, tan_pyr_site, ec.ier_min_vertical_pitch_m.central)
     for phase in plan.lifting_phases:
         _, _, _, run_m, fits_plateau = phase_runs[phase.name]
         c_start = site.courses[phase.course_start - 1]
@@ -485,32 +487,28 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                         f"at Course {check_c.course} < required {req_pitch:.2f} m (helical wrap collision)"
                     )
             elif phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.INTERNAL_RAMP):
-                # Each channel climbs 4 * side * grade per turn and the helices share that rise.
                 # An edge ramp is an open-air channel (Rosell Roig, arXiv:2511.06112: "an open-air channel
                 # formed by temporarily omitting perimeter blocks"), so a channel of width w leaves a back
-                # wall w * tan(face slope) high and the next channel above must clear it. A tunnel only
-                # needs headroom (its roof is not checked).
-                vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / _ramp_channels(phase)
-                req_pitch = ec.ier_min_vertical_pitch_m.central
-                # At a corner the wall stands behind the pad, which may be wider than the road (v4.25)
-                channel_w = max(
-                    req_width / phase.parallel_tracks_per_face,
-                    phase.corner_turn_pad_m,
-                )
-                if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
-                    req_pitch = max(req_pitch, channel_w * tan_pyr_site)
-                pitch_margin = (vert_pitch - req_pitch) / max(req_pitch, 1.0)
-                if pitch_margin < g2_min_margin:
-                    g2_min_margin = pitch_margin
-                    g2_worst_z = check_c.z_top_m
-                    g2_worst_course = check_c.course
-                if vert_pitch < req_pitch:
+                # wall w * tan(face slope) high and the next road above must clear it, at a corner the wall
+                # behind the pad. A tunnel only needs headroom (its roof is not checked). The road is followed
+                # from every course to where it passes above itself, level on its pads (v4.26).
+                clear_m = level_pad_m(phase) * tan_pyr_site
+                for above in gaps.get(phase.name, []):
+                    pitch_margin = (above.rise_m - above.needed_m) / max(above.needed_m, 1.0)
+                    if pitch_margin < g2_min_margin:
+                        g2_min_margin = pitch_margin
+                        g2_worst_z = site.courses[above.course - 1].z_top_m
+                        g2_worst_course = above.course
+                close = [x for x in gaps.get(phase.name, []) if x.rise_m < x.needed_m]
+                if close:
+                    tightest = min(close, key=lambda x: x.rise_m - x.needed_m)
                     g2_violations.append(
                         soft(
-                            f"Phase '{phase.name}': {phase.edge_type.value} vertical pitch {vert_pitch:.2f} m "
-                            f"at Course {check_c.course} < required {req_pitch:.2f} m (channels overlap)",
+                            f"Phase '{phase.name}': {phase.edge_type.value} vertical pitch {tightest.rise_m:.2f} m "
+                            f"at Course {tightest.course} < required {tightest.needed_m:.2f} m, first at Course "
+                            f"{close[0].course} (channels overlap)",
                             hard_if=phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP
-                            and vert_pitch < channel_w * tan_pyr_site,
+                            and tightest.rise_m < clear_m,
                         )
                     )
                 # Opposite recessed channels cannot overlap across the pyramid core. With several channels the
@@ -518,7 +516,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                 # of an open channel at this height is narrower by that rise, a tunnel is out of the way (v4.25)
                 opposite_m = req_width
                 if _ramp_channels(phase) == 1:
-                    half_turn_m = 2.0 * check_c.side_length_m * phase.grade_tan_theta
+                    half_turn_m = rise_below_m(phase, check_c.side_length_m, 2, tan_pyr_site)
                     if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
                         opposite_m = max(0.0, req_width - half_turn_m / tan_pyr_site)
                     elif half_turn_m >= ec.ier_min_vertical_pitch_m.central:

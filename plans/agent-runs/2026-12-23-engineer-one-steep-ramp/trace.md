@@ -1,5 +1,7 @@
 # Pharaoh 2, the Engineer: one steep stone ramp, then an open channel round the top
 
+> **Note by Claude, 2026-12-23.** On `v4.26` this plan is blocked as drawn: its open road cuts into itself near the top, because corner pads are level. A [repaired version](../2026-12-23-engineer-one-steep-ramp-repaired/trace.md) is possible.
+
 Site giza-khufu, sandbox, 2560 BCE, dry climate, 27-year limit. Engine v4.20, commit 7f22376. Final plan: `plan.yaml` (test name `t16`).
 
 ## 1. What limits building at each height (`limits.py`, no plan evaluated)

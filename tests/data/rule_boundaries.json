@@ -219,10 +219,10 @@
   },
   {
    "rule": "G2: Phase '{}': opposite-face channels ({} + {} m = {} m) collide across Course {} core width ({} m)",
-   "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
-   "input": "lifting_phases/3/lane_width_m",
-   "passes": 10.4125,
-   "fails": 10.51875
+   "plan": "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml",
+   "input": "lifting_phases/1/lane_width_m",
+   "passes": 3.445,
+   "fails": 3.48
   },
   {
    "rule": "G2: Phase '{}': ramp/track run {} m overflows {} plateau boundary ({} m)",
@@ -295,11 +295,11 @@
    "fails": 8.35
   },
   {
-   "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m (channels overlap)",
-   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
-   "input": "lifting_phases/2/grade_tan_theta",
-   "passes": 0.091875,
-   "fails": 0.090938
+   "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m, first at Course {} (channels overlap)",
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
+   "input": "lifting_phases/0/corner_turn_pad_m",
+   "passes": 14.91875,
+   "fails": 15.071875
   },
   {
    "rule": "G2: Plan omits temporary bridging/shoring across open Grand Gallery trench",
@@ -792,6 +792,13 @@
    "fails": "oxen_team"
   },
   {
+   "rule": "G5: Phase '{}': people pull on wet clay without steps on a slope of {} (the grip they lose is charged by a figure nobody has measured)",
+   "plan": "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml",
+   "input": "lifting_phases/1/grade_tan_theta",
+   "passes": 0.119882,
+   "fails": 0.121093
+  },
+  {
    "rule": "G5: Phase '{}': people work on a slope of {} degrees (the steps or platforms they stand on are not checked)",
    "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
    "input": "lifting_phases/0/grade_tan_theta",
@@ -865,8 +872,8 @@
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
    "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 14721,
-   "fails": 14720
+   "passes": 17041,
+   "fails": 17040
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",

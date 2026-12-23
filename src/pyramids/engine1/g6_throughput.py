@@ -11,7 +11,6 @@ from pyramids.core.schemas import (
     GateResult,
     GateStatus,
     LiftingPhase,
-    SiteDossier,
 )
 from pyramids.engine1.g1_mass import G1Result
 from pyramids.engine1.g2_geometry import CARRYING_RAMPS
@@ -22,11 +21,16 @@ from pyramids.engine1.gate_common import (
     _megalith_mass,
     _phase_for_course,
     channel_notch_m3,
-    corner_pad_extra_m3,
     ground_fed_channel_rise_m,
     lever_faces,
     lever_run_start,
     lever_stations,
+)
+from pyramids.engine1.winding_road import (
+    RECESSED_ROADS,
+    free_deck_m2,
+    level_pad_m,
+    pads_notch_m3,
 )
 from pyramids.engine2.quarry import quarry_haul_distance_m
 from pyramids.engine2.ramp_kinematics import (
@@ -68,12 +72,6 @@ class G6Result:
     serial_ramp_build_years: float
 
 
-def _mean_side_m(phase: LiftingPhase, site: SiteDossier) -> float:
-    """Average side of the pyramid over a phase, weighted by height."""
-    courses = site.courses[phase.course_start - 1 : phase.course_end]
-    return sum(c.side_length_m * c.height_m for c in courses) / max(sum(c.height_m for c in courses), 1e-9)
-
-
 def _notch_share(phase: LiftingPhase, ctx: GateContext, face_tan: float) -> float:
     """Share of a phase's stone left out for its open channel."""
     if phase.edge_type != EdgeType.INTEGRATED_EDGE_RAMP:
@@ -82,7 +80,7 @@ def _notch_share(phase: LiftingPhase, ctx: GateContext, face_tan: float) -> floa
     path_m = (courses[-1].z_top_m - courses[0].z_bottom_m) / phase.grade_tan_theta
     width_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
     notch = channel_notch_m3(path_m, width_m, face_tan, _ramp_channels(phase))
-    notch += corner_pad_extra_m3(phase, path_m, _mean_side_m(phase, ctx.site), face_tan)
+    notch += pads_notch_m3(phase, ctx.site, face_tan)
     return min(0.9, notch / max(sum(c.gross_volume_m3 for c in courses), 1.0))
 
 
@@ -305,7 +303,11 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             if phase.haul_unit == "human_gang":
                 trip = haul_trip(primitives, plan, phase, c, mu_k, corner)
                 # Legs get shorter with height, so bends are added up course by course (v4.17)
-                pads_m = 2.0 * phase.corner_turn_pad_m if phase.edge_type == EdgeType.ZIGZAG_RAMP else 0.0
+                pads_m = 0.0
+                if phase.edge_type == EdgeType.ZIGZAG_RAMP:
+                    pads_m = 2.0 * phase.corner_turn_pad_m
+                elif phase.edge_type in RECESSED_ROADS:
+                    pads_m = 2.0 * level_pad_m(phase)  # level, so no height is gained there (v4.26)
                 bends = (
                     sum(
                         b.height_m / grade / max(12.0, b.side_length_m - pads_m)
@@ -361,13 +363,10 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             headway_s *= t3_pace_mult
 
         # Deck placement cap (realistic 25 min avg dwell incl. horizontal drag & mortar bedding)
-        # The open road takes room as well (v4.25)
+        # The open road takes room as well (v4.25); overlaps count once (v4.26)
         free_m2 = c.area_m2
         if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
-            road_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
-            free_m2 -= channel_notch_m3(
-                1.0 / phase.grade_tan_theta, road_w, g1.tan_pyr_site, _ramp_channels(phase)
-            )
+            free_m2 = free_deck_m2(phase, c.side_length_m, c.area_m2, g1.tan_pyr_site)
         max_deck_crews = max(
             1, min(int(free_m2 / 45.0), int(plan.disputed_assumptions.peak_workforce * 0.08))
         )
@@ -571,7 +570,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 path_m, lanes * phase.lane_width_m, g1.tan_pyr_site, n_ch
             ) - channel_notch_m3(path_m, (lanes - 1) * phase.lane_width_m, g1.tan_pyr_site, n_ch)
             if lanes == max(1, phase.lanes_up + phase.lanes_down):
-                strip_m3 += corner_pad_extra_m3(phase, path_m, _mean_side_m(phase, site), g1.tan_pyr_site)
+                own_rise_m = c_top.z_top_m - site.courses[phase.course_start - 1].z_bottom_m
+                strip_m3 += pads_notch_m3(phase, site, g1.tan_pyr_site) * rise_m / own_rise_m
             up = max(1, lanes - 2)
             down = 1 if lanes >= 3 else 0  # one lane left, or none: a single shared lane
             pad_m = min(phase.corner_turn_pad_m, max(1, lanes - 1) * phase.lane_width_m)  # v4.22

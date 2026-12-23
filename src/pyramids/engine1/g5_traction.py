@@ -154,6 +154,13 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                     f"{ec.hatnub_max_grade.central:.2f} (hatnub_max_grade, unsourced)"
                 )
             )
+        if phase.haul_unit == "human_gang" and footing_factor(phase, grade) < 1.0:
+            g5_violations.append(
+                soft(
+                    f"Phase '{phase.name}': people pull on wet clay without steps on a slope of {grade:.0%} (the "
+                    f"grip they lose is charged by a figure nobody has measured)"
+                )
+            )
         # v3.2: Loose cylindrical wooden rollers are statically unstable (sin(theta) > mu_r*cos(theta))
         # and cannot stay seated under stones on inclines > 10% (let alone 51.84 deg flanks!)
         if phase.lubricant == "rolling_wood" and grade > 0.10 and not has_hardened_tech:

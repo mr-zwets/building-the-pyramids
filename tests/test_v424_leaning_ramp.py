@@ -21,7 +21,9 @@ from pyramids.engine1.simulator import evaluate_plan
 
 SITE = load_site()
 PRIMS = load_primitives()
-PLAN = load_plan(repo_root() / "plans" / "agent-runs" / "2026-12-23-leaning-rubble-ramp" / "plan.yaml")
+PLAN = load_plan(
+    repo_root() / "plans" / "agent-runs" / "2026-12-23-leaning-rubble-ramp-repaired" / "plan.yaml"
+)
 RAMP = PLAN.lifting_phases[1]
 
 

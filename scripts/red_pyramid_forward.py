@@ -37,7 +37,6 @@ def run(job: tuple[str, int, float, float]) -> str:
     # Stone laid after so many years from the first course; what fills a channel later is left out
     engine1 = evaluate_engine1_gates(site, prims, plan)
     schedule = evaluate_engine2_supply(site, prims, plan, engine1)[2]
-    days = plan.disputed_assumptions.working_days_per_year
     laid = [
         w.n_blocks * c.typical_block_mass_kg for w, c in zip(engine1.course_work, site.courses, strict=True)
     ]
@@ -46,18 +45,21 @@ def run(job: tuple[str, int, float, float]) -> str:
         whole = [
             c.gross_volume_m3 * sum(laid) / sum(x.gross_volume_m3 for x in site.courses) for c in site.courses
         ]
-    shares = []
-    for t in YEARS:
+
+    def share(t: float) -> str:
         done = start = 0.0
         for kg, end, pause in zip(laid, schedule.plain_course_ends(), schedule.pause_years, strict=True):
             begin = start + pause
             done += kg * min(1.0, max(0.0, (t - begin) / max(end - begin, 1e-9)))
             start = end
-        shares.append(f"{done / sum(whole):.0%}")
+        return f"{done / sum(whole):.0%}"
+
+    ahead = schedule.head_start_years  # building the ramp comes first
     people = report.engine2_report.peak_total_headcount_required if report.engine2_report else 0
     return (
         f"{name:28s} benches {benches} front {face_m:.0f} m rate {rate}: {report.estimated_years_total:5.1f} yr "
-        f"{people:6d} people {report.detailed_verdict:18s} laid after {YEARS} yr: {', '.join(shares)} ({days} days a year)"
+        f"{people:6d} people {report.detailed_verdict:18s} laid after {YEARS} yr: {', '.join(share(t) for t in YEARS)}; "
+        f"4 yr from the start of the project, {ahead:.1f} yr of ramp building included: {share(4.0 - ahead)}"
     )
 
 

@@ -47,9 +47,10 @@ def test_one_helix_is_one_channel_however_many_faces_it_wraps() -> None:
 def test_open_edge_channels_need_their_back_wall_height() -> None:
     site, prims, plan = load_site("giza-khufu"), load_primitives(), load_plan(ROSELL)
     phase = plan.lifting_phases[0]
-    # Pitch of four channels = grade * side; back wall = channel width * tan(face slope)
-    width = (phase.lanes_up + phase.lanes_down) * phase.lane_width_m
-    side_min = width * math.tan(math.radians(site.slope_deg)) / phase.grade_tan_theta
+    # Four roads: the next one above has climbed one side, between two level pads (v4.26)
+    pad = max((phase.lanes_up + phase.lanes_down) * phase.lane_width_m, phase.corner_turn_pad_m)
+    tan, grade = math.tan(math.radians(site.slope_deg)), phase.grade_tan_theta
+    side_min = pad * tan * (1.0 + grade / tan) / grade + 2.0 * pad
     ok_course = max(c.course for c in site.courses if c.side_length_m > side_min)
     for course_end, overlaps in ((ok_course, False), (ok_course + 1, True)):
         lower = phase.model_copy(update={"course_end": course_end})

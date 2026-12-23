@@ -53,6 +53,7 @@ class Engine1Metrics:
     granite_campaign_years: float
     temp_works_and_finishing_years: float
     transition_years: float
+    channel_refill_years: float
     total_years: float
     peak_deck_workers: int
     peak_total_stacking_workers: int
@@ -164,6 +165,7 @@ def evaluate_engine1_gates(
         granite_campaign_years=g6.granite_years,
         temp_works_and_finishing_years=g6.temp_fin_years,
         transition_years=g6.transition_years,
+        channel_refill_years=g6.channel_refill_years,
         total_years=g6.total_years,
         peak_deck_workers=g5.peak_deck_workers,
         peak_total_stacking_workers=max(

@@ -1,5 +1,7 @@
 # Pharaoh 3, the Sequencer: the road of missing stone
 
+> **Note by Claude, 2026-12-23.** On `v4.26` this plan is blocked as drawn: its open road cuts into itself near the top, because corner pads are level. A [repaired version](../2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md) is possible.
+
 ## The design in plain words
 
 **The road is the stone that has not been laid yet.** Two open roads, each 14 m wide and rising 12 cm per metre, wind up inside the finished outline of the pyramid. They exist because the outer stones there are left out. No ramp stands outside.
