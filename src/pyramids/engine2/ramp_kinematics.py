@@ -64,6 +64,37 @@ def _effective_mu_k(
     return primitives.sledge_mu_k_tafla_sleepers.pick(corner)
 
 
+def _rope_capstan_multiplier(
+    redirection: str,
+    primitives: PrimitiveSet,
+    corner: Corner,
+    wrap_angle_rad: float = math.pi / 2.0,
+) -> float:
+    """Force loss factor T_in / T_out >= 1 due to rope redirection friction."""
+    if redirection == "none":
+        return 1.0
+    if redirection == "rotating_sheave":
+        eta = primitives.rope_sheave_efficiency.pick(corner)
+        return 1.0 / max(eta, 0.2)
+    # Fixed wooden/stone bollard or log: Euler-Eytelwein capstan equation T2 = T1 * exp(mu * theta)
+    mu_cap = primitives.rope_capstan_mu_fixed_wood.pick(corner)
+    return math.exp(mu_cap * wrap_angle_rad)
+
+
+def redirection_force_factor(
+    redirection: str, edge_type: EdgeType, primitives: PrimitiveSet, corner: Corner
+) -> float:
+    """How much harder a crew pulls because its rope turns round a post or sheave.
+
+    Half a turn over the crest for face tracks, a quarter turn elsewhere, as in the rope check. Counterweights
+    and novel machines already carry their own efficiency.
+    """
+    if redirection == "none" or edge_type in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE):
+        return 1.0
+    wrap = math.pi if edge_type == EdgeType.FLANK_TRACK else math.pi / 2.0
+    return _rope_capstan_multiplier(redirection, primitives, corner, wrap)
+
+
 def _ramp_channels(phase: LiftingPhase) -> int:
     """Independent ramp channels in a phase.
 
@@ -107,6 +138,7 @@ def _ramp_headway_parts_s(
     )
     # Worker power conservation: P_w = v_haul * (F_pull_per_worker + m_human * g * sin(theta))
     drag_n = block_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
+    drag_n *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
     n_crew = max(4, math.ceil(drag_n / max(primitives.human_sustained_pull_n.pick(corner), 50.0)))
     v_ms = min(
         ec.max_haul_speed_m_s.central,

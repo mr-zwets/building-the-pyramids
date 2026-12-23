@@ -10,13 +10,13 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.10` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
+> **Status `v4.11` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
 
 > **How to read robustness:** the share of 400 joint draws in which *this exact plan* still passes when all
-> 37 engine constants vary over their bands ([contested-constants.md](contested-constants.md)). Friction,
+> 36 engine constants vary over their bands ([contested-constants.md](contested-constants.md)). Friction,
 > pulling force and rope strength stay fixed, nobody re-rigs the plan after a draw, and sampling noise is
 > about ±5 points (95%). Where "with pull" is stated, pulling force, friction and rope strength vary too. It is not the probability that a method was used.
 
@@ -38,14 +38,14 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — Three New Designs Are Possible Under Stated Conditions; the Four Older Family Plans Are Not
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.10`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.11`:
 
 | Plan | Result | Base / `P90` | People | Stays possible / no new condition | Conditions |
 |---|---|---|---:|---:|---|
-| **Engineer** (Mode A) | **CONDITIONAL** | 16.7 / 23.0 yr | 16,016 | 94% / 83% | 65 m dry-stone ramp treated as one block; levers on 0.54 m steps near the top; crews longer than the turning pads on the channel |
-| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 20.2 / 25.3 yr | 12,565 | 100% / 60% | 31 kPa bond with the face for two ramps, unmeasured; levers on 0.64 m steps near the top; on the hairpins pulling round a post takes 196 people where 86 fit |
-| **Dreamer** (`W6`) | **CONDITIONAL** | 22.4 / 28.0 yr | 12,908 | 100% / 74% | Motion of three swing types not simulated; two crews exceed the room allowed; levers on 0.43 m steps. Set in 4500 BCE for its timber |
-| **Inheritor** (Mode A) | **Blocked** (`G2`) | 17.6 / 22.9 yr | 18,796 | 0% | Its new channels cut through the ramp whose stone it reuses |
+| **Engineer** (Mode A) | **CONDITIONAL** | 16.6 / 22.9 yr | 16,032 | 94% / 72% | 65 m dry-stone ramp treated as one block; levers on 0.54 m steps near the top; crews longer than the turning pads on the channel |
+| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 18.7 / 23.9 yr | 12,850 | 100% / 63% | 31 kPa bond with the face for two ramps, unmeasured; levers on 0.64 m steps near the top; on the hairpins pulling round a post takes 196 people where 86 fit |
+| **Dreamer** (`W6`) | **CONDITIONAL** | 22.4 / 28.0 yr | 12,907 | 100% / 66% | Motion of three swing types not simulated, and a separate calculation says they stall at 42 of the 45 degrees needed; two crews exceed the room allowed; levers on 0.43 m steps. Set in 4500 BCE for its timber |
+| **Inheritor** (Mode A) | **Blocked** (`G2`) | 17.5 / 22.9 yr | 18,796 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
 - **A weaker claim than before.** The plans did not improve; the meaning of the verdict changed (`v4.5`).
 - **The two percentages** come from the 400-draw joint audit (engine constants only) and from 100 draws in the leaderboard. They cannot be compared with earlier robustness figures.
@@ -54,17 +54,17 @@ numbers, is in [findings.md](findings.md).
 
 | Minutes per right angle (hairpins in proportion) | 0.5 | 1 | 2 (used) | 2.8 | 4 | 6 | Breaks 27 yr above |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Engineer | 16.3 | 16.3 | 16.7 | 18.9 | 22.4 | 28.2 | 5.6 min |
-| Traditionalist | 20.2 | 20.2 | 20.2 | 20.2 | 20.9 | 25.9 | 6.4 min |
+| Engineer | 16.2 | 16.2 | 16.6 | 18.8 | 22.3 | 28.2 | 5.6 min |
+| Traditionalist | 18.7 | 18.7 | 18.7 | 18.7 | 20.9 | 25.8 | 6.5 min |
 
   Extra people for pulling round a post are not charged. Reproduce: `uv run python scripts/turn_time_limits.py`.
 - **Lever speed hardly matters for these designs (`v4.9`), but decides a levers-only build.** Timed trials run from 3.7 to 90 min per step. Across that range the three designs
   above change by at most 1.1 years, because levers move under 0.2% of their stone. Levers alone go from 16 to 75 years, so their schedule failure rests on our choice of 45 min.
-  With a separate ramp for the granite (`2026-12-23-levers-granite-ramp`) nothing physical blocks a levers build. It fits 27 years up to 28 min per step, and takes 41.5 at 45.
+  With a separate ramp for the granite (`2026-12-23-levers-granite-ramp`) nothing physical blocks a levers build. It fits 27 years up to 28 min per step, and takes 41.6 at 45.
   Two caveats: it needs staging on every step, which is not charged, and it needs about 33,000 people.
   Reproduce: `uv run python scripts/lever_time_limits.py`.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers, the engine's author and the reviewers are all Claude models.
+- **Not independent evidence.** The designers and the engine's author are Claude models. So were all reviewers until Gemini reviewed `v4.10`; it found real errors, fixed in `v4.11`.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about
 2.76M m³ of rock ([AERA](https://aeraweb.org/great-pyramid-quarry/)). The pyramid alone needs about 2.39M m³ in this
@@ -72,8 +72,8 @@ model, waste included.
 
 | Plan | Ramp foot from the base | Over the quarry | Stone needed, total | Against 2.76M m³ |
 |---|---:|---:|---:|---:|
-| Engineer | 515 m | 247 m | 2.87M m³ | 4% more |
-| Traditionalist | 245 m | none | 2.90M m³ | 5% more |
+| Engineer | 515 m | 247 m | 2.85M m³ | 3% more |
+| Traditionalist | 245 m | none | 2.63M m³ | fits |
 | Dreamer | no ramp | none | 2.39M m³ | fits |
 
 - **A warning, not a failure.** The volume is approximate, and other quarries at Giza have not been measured. A larger shortage
@@ -110,7 +110,8 @@ ramp although they are set at ground level.
   plan has four two-way channels, 7.2 m wide, all the way up, so its failure does not carry over to his design. The Engineer plan above uses a single channel.
 - **Inside ramp.** A second or third lane speeds it up but widens the tunnel.
 
-Among the 16 baseline plans, only the one that assumes ancient high technology (`11-w3`) passes.
+Among the 16 baseline plans, only the one that assumes ancient high technology (`11-w3`) passed on `v4.4`. On `v4.11` none passes as written: `11-w3` and the
+elephant plan run 8 to 13.5 m wide machinery up to a 0.64 m wide tip. Both are conditional again if levers finish the last courses (`scripts/tip_finish_check.py`).
 
 ### Finding 2 — AI Review Rounds Added Rules That Mostly Blocked Unconventional Plans
 One automated review round (`v3.2`) added nine categorical rules, none with a citation. Those rules
@@ -143,8 +144,8 @@ shows what else changes. Shocks use 100 draws.
 10% of it, to the room on the ramps, and to one working year. Beyond about 20,000 people both new ramp plans stop
 getting faster, because quarry output is set per metre of rock face. That limit is an unsourced input.
 
-**Headcount is not a minimum.** The reference build reports ~18,100 people under its cap of 35,000. With its ramps assumed to hold, it works in 19.1 years
-with a cap of **16,500** (`v4.10`, steps of 500). The Traditionalist plan passes with a cap of 12,000, the Engineer with 16,000, the Dreamer with 13,000. The overlap with Lehner's 15,000–25,000 estimate for the
+**Headcount is not a minimum.** The reference build reports ~18,100 people under its cap of 35,000. With its ramps assumed to hold, it works in 18.7 years
+with a cap of **16,500** (`v4.11`, steps of 500). The Traditionalist plan passes with a cap of 12,000, the Engineer with 16,000, the Dreamer with 13,000. The overlap with Lehner's 15,000–25,000 estimate for the
 Giza workforce is not evidence either way: a `v3.2` parameter change produced it.
 
 **Quarry-bound or lift-bound depends on the plan.** The outside-ramp build stays quarry-bound up to three
@@ -431,6 +432,7 @@ broke every Wildcard below.
 - **`v4.4` (2026-12-22):** ground ramps can be built of rubble and clay (`rubble_clay_embankment`), with side slopes from a
   slip-surface calculation and their stone taken from quarry waste first.
 
+- **`v4.11` (2026-12-23):** fixes from the Gemini review: widths checked up to the tip, granite ramps counted everywhere, ramp sides and walls sized at their real height.
 - **`v4.10` (2026-12-23):** lever crews counted in full, and only on the steps where levers work.
 - **`v4.9` (2026-12-23):** lever-step range widened to five timed trials (3.7 to 90 min); centre kept at 45.
 - **`v4.8` (2026-12-23):** turn-time ranges widened to published assumptions; no measurement exists.

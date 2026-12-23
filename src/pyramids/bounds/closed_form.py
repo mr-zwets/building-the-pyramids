@@ -159,8 +159,7 @@ def compute_straight_ramp_volume(
       V_unretained = (1/s) * (0.5 * w * H^2 + (1 / (3 * tan(phi))) * H^3)
     Vertical retained ramp omits the side-slope prisms:
       V_retained = 0.5 * w * H^2 / s
-    Note: omits wedge overlap inside pyramid face (~small correction at low H,
-    conservative by ~H^3 / (6 * tan(51.8 deg)) * w / H).
+    Both leave out the part of the ramp's outline that lies inside the pyramid.
     """
     phi_rad = math.radians(primitives.ramp_angle_of_repose_deg.pick(primitive_corner))
     tan_phi = math.tan(phi_rad)
@@ -174,9 +173,9 @@ def compute_straight_ramp_volume(
     wedge_cut = 0.5 * top_width_m * h * h / tan_pyr
     v_retained = max(0.0, retained_raw - wedge_cut)
 
-    side_slopes = (h**3) / (3.0 * s * tan_phi)
-    side_wedge = (h**3) / (3.0 * tan_pyr * tan_phi)
-    v_unretained = v_retained + max(0.0, side_slopes - side_wedge)
+    # The body is highest at the pyramid's base edge, h * (1 - s / tan_pyr), and thins out up the face.
+    # Height squared integrated along the ramp gives h^3 * (1 - s / tan_pyr)^2 / (3 s) for both sides together.
+    v_unretained = v_retained + (h**3) * max(0.0, 1.0 - s / tan_pyr) ** 2 / (3.0 * s * tan_phi)
 
     max_run = site.plateau.max_ramp_run_by_face_m[face]
     return RampVolumeBound(

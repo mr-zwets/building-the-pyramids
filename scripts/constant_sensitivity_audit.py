@@ -100,7 +100,6 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("summit_cap_height_frac", [(ENGINE, "summit_cap_height_frac", None)]),
     ("summit_min_step_w_m", [(ENGINE, "summit_min_step_width_m", None)]),
     ("hatnub_max_grade", [(ENGINE, "hatnub_max_grade", None)]),
-    ("ier_check_height_frac", [(ENGINE, "upper_check_height_frac", None)]),
     ("ier_min_vert_pitch_m", [(ENGINE, "ier_min_vertical_pitch_m", None)]),
     ("meg_file_spacing_m", [(ENGINE, "hauler_file_pitch_m", None)]),
     ("meg_haulers_per_file", [(ENGINE, "megalith_haulers_per_file", None)]),

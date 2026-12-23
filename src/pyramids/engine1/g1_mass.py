@@ -5,10 +5,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from pyramids.bounds.closed_form import (
-    compute_gravity_wall_equilibrium,
-    compute_straight_ramp_volume,
-)
+from pyramids.bounds.closed_form import compute_straight_ramp_volume
+from pyramids.bounds.ground_ramp import ABUTTING_RAMPS, STONE_WALL_TYPES, abutting_stone_section
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     CornerLiteral,
@@ -20,13 +18,11 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine1.gate_common import (
-    ABUTTING_RAMPS,
-    STONE_WALL_TYPES,
     GateContext,
     _phase_for_course,
     _phase_temp_volume_and_masonry,
-    stone_ramp_section,
 )
+from pyramids.engine2.quarry import feeds_phase_above
 
 
 @dataclass(frozen=True)
@@ -83,9 +79,6 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
     g = ctx.g
     heaviest_meg = ctx.heaviest_meg
     mp = ctx.mp
-    mu_joint = ctx.mu_joint
-    phi_rad = ctx.phi_rad
-    rho_core = ctx.rho_core
     rho_fill = ctx.rho_fill
 
     # =========================================================================
@@ -129,12 +122,9 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         rem_upper_core = sum(c.core_volume_m3 for c in site.courses if c.course > phase.course_end) * (
             1.0 - f_void
         )
-        # A ramp that still feeds an outside ramp above it cannot be taken apart and reused up there
-        feeds_ramp_above = phase.edge_type in ABUTTING_RAMPS and any(
-            p.course_start > phase.course_end and p.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
-            for p in plan.lifting_phases
-        )
-        rec_frac = 0.0 if feeds_ramp_above else phase.recycle_into_upper_core_fraction
+        # A ramp that still feeds an outside ramp or levers above it cannot be taken apart and reused up there
+        still_needed = phase.edge_type in ABUTTING_RAMPS and feeds_phase_above(plan, phase)
+        rec_frac = 0.0 if still_needed else phase.recycle_into_upper_core_fraction
         rec = min(vol * rec_frac, rem_upper_core * 0.30)
         disp = vol - rec
         recycled_vol += rec
@@ -216,57 +206,39 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
                 else None
             )
             extra_fill = max(0.0, rv_hi.retained_volume_m3 - (rv_lo.retained_volume_m3 if rv_lo else 0.0))
-            # Charge real uncapped Rankine dressed-stone retaining walls for ALL projecting megalith ramps!
-            gw_hi = compute_gravity_wall_equilibrium(
-                z_ext_target, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
-            )
-            wall_hi = 2.0 * (1.0 / 3.0) * 0.625 * gw_hi.actual_wall_base_m * z_ext_target * rv_hi.run_length_m
-            sec_hi = stone_ramp_section(
+            # Retaining walls or solid stone, whichever is cheaper, as for every other ground ramp
+            sec_hi = abutting_stone_section(
                 z_ext_target,
+                mp.grade_tan_theta,
                 mp.corridor_width_m,
-                rv_hi.run_length_m,
-                rv_hi.retained_volume_m3,
-                gw_hi.actual_wall_base_m,
+                "dressed_stone_retained",
+                site,
                 primitives,
                 corner,
             )
+            wall_hi = sec_hi.masonry_m3
             if sec_hi.solid:
-                wall_hi = sec_hi.masonry_m3
                 extra_fill = 0.0
+            wall_lo = 0.0
             if stone_lo_z > 0.5:
-                rv_stone_lo = compute_straight_ramp_volume(
-                    site, primitives, stone_lo_z, stone_lo_grade, mp.corridor_width_m, "south", corner
-                )
-                gw_lo = compute_gravity_wall_equilibrium(
-                    stone_lo_z, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
-                )
-                wall_lo = min(
-                    rv_stone_lo.retained_volume_m3 + rv_stone_lo.run_length_m * 0.10 * stone_lo_z**2 / 3.0
-                    if sec_hi.solid
-                    else math.inf,
-                    2.0
-                    * (1.0 / 3.0)
-                    * 0.625
-                    * gw_lo.actual_wall_base_m
-                    * stone_lo_z
-                    * rv_stone_lo.run_length_m,
-                )
-            else:
-                wall_lo = 0.0
+                # Stone of the lower ramp under the same corridor does not have to be laid twice
+                wall_lo = abutting_stone_section(
+                    stone_lo_z,
+                    stone_lo_grade,
+                    mp.corridor_width_m,
+                    "dressed_stone_retained",
+                    site,
+                    primitives,
+                    corner,
+                ).masonry_m3
             extra_wall = max(0.0, wall_hi - wall_lo)
             extra_tot = extra_fill + extra_wall
             total_temp_vol += extra_tot
             ramp_masonry_vol += extra_wall
             ramp_surface_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
             ramp_work_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
-            rem_meg_core = sum(c.core_volume_m3 for c in site.courses if c.z_bottom_m >= z_ext_target) * (
-                1.0 - f_void
-            )
-            meg_rec = min(extra_tot * 0.30, rem_meg_core * 0.25)
-            recycled_vol += meg_rec
-            reused_ramp_stone += meg_rec * extra_wall / max(extra_tot, 1.0)
             ramp_rubble_vol += extra_fill
-            disposed_vol += extra_tot - meg_rec
+            disposed_vol += extra_tot  # the plan declares no reuse for this ramp
         elif mp.corridor_width_m > bulk_w + 1.0:
             extra_w = mp.corridor_width_m - bulk_w
             rv_extra = compute_straight_ramp_volume(

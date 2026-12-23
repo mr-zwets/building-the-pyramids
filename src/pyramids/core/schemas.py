@@ -273,7 +273,6 @@ class EngineConstantSet(BaseModel):
     summit_cap_height_frac: BoundedValue
     summit_min_step_width_m: BoundedValue
     hatnub_max_grade: BoundedValue
-    upper_check_height_frac: BoundedValue
     ier_min_vertical_pitch_m: BoundedValue
     hauler_file_pitch_m: BoundedValue
     megalith_haulers_per_file: BoundedValue

@@ -114,16 +114,19 @@ and exact elevation $z$ of violation.
   channel per active face per track. G1, G2, G5, G6 and the Micro-DES share this count.
 - **Open edge channels (`v4.1`):** the wall behind an open channel of width $w$ on a face of slope $\beta$ is
   $w \tan\beta$ high. The vertical pitch between channels must be at least $\max(2.5\text{ m}, w\tan\beta)$;
-  before, only the 2.5 m headroom was checked, which let channels cut into each other. The check stops at 88%
-  of the courses (`upper_check_height_frac`), so the tip above that is unchecked.
+  before, only the 2.5 m headroom was checked, which let channels cut into each other. Widths and pitches are checked at the
+  last course each phase reaches (`v4.11`); up to `v4.10` the check stopped at 88% of the courses, so the tip was unchecked.
 
 - **Ramp footprint (`v4.2`):** the outer width of a ground-standing ramp, side walls included, must stay within 90%
-  of the face at its base and at its top. Before, only the road was checked.
+  of the face at its base and at its top. Before, only the road was checked. Unretained ramps and separate granite ramps are included since `v4.11`.
+- **Ramp body (`v4.11`, `bounds/ground_ramp.py`):** a ground ramp of grade $s$ is highest at the base edge, $H(1 - s/\tan\beta)$, and thins out up the
+  face. Height squared summed along it is $H^3(1 - s/\tan\beta)^2/(3s)$. G1, G2, G3 and G7 now use this one section; before, sides and walls were
+  sized for the full $H$. The wall of a ramp on the face is $w\tan\beta$ high, not at least 12 m, and holds no more stone than the ramp itself.
 - **Hairpin legs (`v4.2`):** each zigzag leg must rise by at least the height of the ramp body below it
   ($w\tan\beta$), or stacked legs overlap.
 - **Reused ramps (`v4.2`):** if a lower ramp's stone is reused higher up, the ramp is gone by then. An open channel
   above it must then climb from the ground, and its path must fit around the pyramid beside the ramp. A ramp
-  that feeds a spiral or zigzag gets no reuse credit.
+  that feeds a spiral, a zigzag or levers directly above it gets no reuse credit. A separate granite ramp gets none either (`v4.11`).
 - **Machine width (`v4.2`):** parallel lines of a declared machine must be at least as far apart as the machine is wide.
 - **Ramps over the quarry (`v4.3`):** checked as a stone-supply question in `G7` (Section 4).
 
@@ -194,6 +197,9 @@ and exact elevation $z$ of violation.
   A turn takes 30 / 120 / 240 s per right angle and 30 / 210 / 480 s per hairpin (`v4.8`), plus the time for the crew to clear the pad. Nobody has measured a turn.
   One lever step takes 3.7 / 45 / 90 min (`v4.9`): the ends are timed trials, the centre is a judgement.
   Every step from the start of the lever phase up to the course being laid has a crew of 14 at the same time (`v4.10`); 14 people and one lane per 16 m of face have no source.
+  With too few people for one full lane, that lane runs proportionally slower (`v4.11`).
+- **Rope bends and heaving (`v4.11`):** friction where a rope turns loads the crew and its work as well as the rope. Counterweights and novel machines keep their own
+  efficiency. A heave-and-chock crew starts from rest each time, so it is sized for static friction. Levers and water locks are not checked for haul ropes.
 - **Rollers (`v4.6`):** carrying them forward is not charged. Plans that use rollers carry this as a condition.
 - **Course 1 (`v4.1`):** blocks of the first course are set at ground level and are left out of the up-ramp
   traction check. They were tested on the ramp grade before, which was too strict.
@@ -238,7 +244,7 @@ Once a plan passes Engine 1 (or in full `coupled` mode), Engine 2 closes five up
 loops feeding the $z = 0$ staging yard:
 
 0. **Quarry volume (`v4.3`, `engine2/quarry.py`):** core and ramp stone, with rework and 12% waste, must fit in the measured
-   volume of the main quarry: [2.21, 2.76, 3.31]M m³. While a south ramp stands, the rock under it (average width plus a
+   volume of the main quarry: [2.21, 2.76, 3.31]M m³. While a south ramp stands, including one built only for the granite (`v4.11`), the rock under it (average width with the sides of its own wall type, plus a
    setback of 13 m a side, times 26 m mean depth) is not available. The quarry's near edge is [240, 268, 314] m from the base.
    Needing more than the central volume gives `MARGINAL`, more than the high volume fails. The band and the setback have
    no source. Not counted: other quarry fields, credit for reused ramp stone, and the ground's slope under the ramp.

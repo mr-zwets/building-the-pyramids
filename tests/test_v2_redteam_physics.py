@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from pyramids.analysis.sensitivity import with_face_seating
+from pyramids.analysis.sensitivity import with_face_seating, with_lever_top
 from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
 from pyramids.core.schemas import (
@@ -81,7 +81,7 @@ def test_v21_peer_review_loophole_closures() -> None:
     strict = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_strict = evaluate_plan(khufu, prims, strict, SimulatorConfig(supply_mode="coupled"))
     assert rep_strict.engine2_report is not None
-    assert rep_strict.engine2_report.ramp_masonry_volume_m3 > 280_000.0  # Full 65 m Rankine walls charged!
+    assert rep_strict.engine2_report.ramp_masonry_volume_m3 > 200_000.0  # walls to 65 m, sized at the peak
 
     # 5. v2.3: Coerced slaves MUST genuinely slow lane-bound schedules (fixes power_multiplier cancellation!)
     pros = houdin
@@ -835,7 +835,8 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
         "plans/baselines/04b-houdin-steelman-2shift.yaml",
         "plans/baselines/05b-scheuring-steelman-4track.yaml",
     ):
-        rep = evaluate_plan(khufu, prims, load_plan(repo_root() / fname), cfg)
+        # Levers finish the tip: v4.11 blocks machinery wider than the last courses
+        rep = evaluate_plan(khufu, prims, with_lever_top(load_plan(repo_root() / fname), 190), cfg)
         assert rep.overall_physics_verdict == "HARD_FAIL"
         assert rep.detailed_verdict == "BUDGET_EXCEEDED", f"{fname}: got {rep.detailed_verdict}"
 

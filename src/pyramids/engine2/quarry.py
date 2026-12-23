@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, rubble_side_cot
+from pyramids.bounds.ground_ramp import STONE_WALL_TYPES, abutting_stone_section, side_width_m
 from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
@@ -22,7 +22,6 @@ from pyramids.core.schemas import (
 GROUND_RAMPS = (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
 FACE_RAMPS = (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
 WASTE_FRACTION = 0.12  # the same kerf and chip waste as the rest of G7
-RAMP_BATTER = 0.10  # the same side lean as a solid stone ramp in G3
 
 
 @dataclass(frozen=True)
@@ -60,12 +59,64 @@ def ramp_foot_m(top_m: float, grade: float, face_tan: float) -> float:
     return max(0.0, top_m / grade - top_m / face_tan)
 
 
-def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
-    """A ramp is taken down early only if its stone is reused and no ramp on the face still starts from it."""
+def feeds_phase_above(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
+    """True if a ramp on the face starts from this ramp, or levers directly above it get their blocks from it."""
     later = [p for p in plan.lifting_phases if p.course_start > ramp.course_end]
-    if not later:
+    return any(
+        p.edge_type in FACE_RAMPS
+        or (p.edge_type == EdgeType.LEVER_TIER and p.course_start == ramp.course_end + 1)
+        for p in later
+    )
+
+
+def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
+    """A ramp is taken down early only if its stone is reused and nothing above it still needs it."""
+    if not any(p.course_start > ramp.course_end for p in plan.lifting_phases):
         return True
-    return ramp.recycle_into_upper_core_fraction <= 0.0 or any(p.edge_type in FACE_RAMPS for p in later)
+    return ramp.recycle_into_upper_core_fraction <= 0.0 or feeds_phase_above(plan, ramp)
+
+
+def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> float:
+    """Top of a ground ramp built only for the granite, or 0 if a ramp for the blocks already reaches it."""
+    mp = plan.megalith_plan
+    if not site.megaliths or mp.final_lift_mechanism not in GROUND_RAMPS or mp.grade_tan_theta <= 0.0:
+        return 0.0
+    needed = max(m.elevation_z_m for m in site.megaliths)
+    have = max(
+        (site.courses[p.course_end - 1].z_top_m for p in plan.lifting_phases if p.edge_type in GROUND_RAMPS),
+        default=0.0,
+    )
+    return needed if needed > have + 1.0 else 0.0
+
+
+@dataclass(frozen=True)
+class _SouthRamp:
+    top_m: float
+    grade: float
+    road_m: float
+    wall_type: str
+    to_the_end: bool
+
+
+def _south_ramps(plan: ConstructionPlan, site: SiteDossier) -> list[_SouthRamp]:
+    ramps = [
+        _SouthRamp(
+            site.courses[p.course_end - 1].z_top_m,
+            p.grade_tan_theta,
+            max(1, p.lanes_up + p.lanes_down) * p.lane_width_m * p.parallel_tracks_per_face,
+            p.retaining_wall_type,
+            _stands_to_the_end(plan, p),
+        )
+        for p in plan.lifting_phases
+        if p.edge_type in GROUND_RAMPS and "south" in p.active_faces
+    ]
+    granite_top = separate_granite_ramp_top_m(plan, site)
+    if granite_top > 0.0:
+        mp = plan.megalith_plan
+        ramps.append(
+            _SouthRamp(granite_top, mp.grade_tan_theta, mp.corridor_width_m, "dressed_stone_retained", True)
+        )
+    return ramps
 
 
 def check_quarry_stone(
@@ -92,28 +143,27 @@ def check_quarry_stone(
     foot = overlap = blocked = 0.0
     standing_top_m = 0.0
     to_the_end = True
-    ramps = [p for p in plan.lifting_phases if p.edge_type in GROUND_RAMPS and "south" in p.active_faces]
-    for ramp in ramps:
-        top = site.courses[ramp.course_end - 1].z_top_m
-        ramp_foot = ramp_foot_m(top, ramp.grade_tan_theta, face_tan)
+    for ramp in _south_ramps(plan, site):
+        ramp_foot = ramp_foot_m(ramp.top_m, ramp.grade, face_tan)
         inside = min(max(0.0, ramp_foot - edge_m), quarry.north_south_extent_m)
-        road = max(1, ramp.lanes_up + ramp.lanes_down) * ramp.lane_width_m * ramp.parallel_tracks_per_face
-        rise = inside * ramp.grade_tan_theta  # ramp height at the quarry's edge; it falls to zero at the foot
-        heights = [rise * (i + 0.5) / 6 for i in range(6)]
-        rubble = ramp.retaining_wall_type == RUBBLE_RAMP
-        sides = (
-            sum(
-                2.0 * h * (rubble_side_cot(h, primitives, corner) if rubble else RAMP_BATTER) for h in heights
-            )
-            / 6
+        solid = (
+            ramp.wall_type in STONE_WALL_TYPES
+            and abutting_stone_section(
+                ramp.top_m, ramp.grade, ramp.road_m, ramp.wall_type, site, primitives, corner
+            ).solid
         )
-        width = road + sides + 2.0 * setback_m
+        # Ramp height above each sixth of the stretch over the quarry
+        heights = [(ramp_foot - edge_m - inside * (i + 0.5) / 6) * ramp.grade for i in range(6)]
+        sides = (
+            sum(2.0 * side_width_m(h, ramp.wall_type, solid, site, primitives, corner) for h in heights) / 6
+        )
+        width = ramp.road_m + sides + 2.0 * setback_m
         foot = max(foot, ramp_foot)
         if inside * width * quarry.mean_depth_m > blocked:
             overlap = inside
             blocked = inside * width * quarry.mean_depth_m
-            standing_top_m = top
-            to_the_end = _stands_to_the_end(plan, ramp)
+            standing_top_m = ramp.top_m
+            to_the_end = ramp.to_the_end
 
     need_total = (core_m3 + ramp_masonry_m3) * per_m3 + rubble_dug_m3
     need_standing = need_total

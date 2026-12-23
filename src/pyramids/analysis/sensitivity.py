@@ -8,6 +8,7 @@ from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
     EdgeType,
+    LiftingPhase,
     PrimitiveSet,
     SimulatorConfig,
     SiteDossier,
@@ -221,6 +222,28 @@ def compute_minimum_workforce_cap(
         if rep.possible:
             return cap, rep.estimated_years_total
     return None
+
+
+def with_lever_top(plan: ConstructionPlan, last_course: int) -> ConstructionPlan:
+    """The same plan with its last method stopped at a course and levers finishing the tip.
+
+    Tells a method that cannot work apart from a plan that only runs its machinery too far up.
+    """
+    last = plan.lifting_phases[-1]
+    top = LiftingPhase(
+        name="lever_top",
+        course_start=last_course + 1,
+        course_end=last.course_end,
+        edge_type=EdgeType.LEVER_TIER,
+        active_faces=["south", "east", "west", "north"],
+        lanes_up=1,
+        lanes_down=0,
+        parallel_tracks_per_face=1,
+        lane_width_m=2.0,
+        grade_tan_theta=1.0,
+    )
+    phases = [*plan.lifting_phases[:-1], last.model_copy(update={"course_end": last_course}), top]
+    return plan.model_copy(update={"lifting_phases": phases})
 
 
 def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> ConstructionPlan:

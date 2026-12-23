@@ -7,9 +7,10 @@ from typing import Any
 
 import pytest
 
+from pyramids.bounds.ground_ramp import stone_ramp_section
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, FeasibilityReport, PrimitiveSet, SimulatorConfig
-from pyramids.engine1.gate_common import channel_notch_m3, solid_ramp_stability, stone_ramp_section
+from pyramids.engine1.gate_common import channel_notch_m3, solid_ramp_stability
 from pyramids.engine1.simulator import evaluate_plan
 
 RUNS = repo_root() / "plans/agent-runs"
@@ -50,11 +51,11 @@ def test_ramp_side_walls_must_fit_on_the_face() -> None:
 def test_tall_stone_ramp_is_never_charged_more_than_a_solid_one() -> None:
     args = {"road_width_m": 20.0, "wall_base_m": 34.0, "primitives": PRIMS, "corner": "central"}
     run = 65.0 / 0.115
-    tall = stone_ramp_section(z_top_m=65.0, run_m=run, road_fill_m3=0.5 * 20 * 65 * run, **args)  # type: ignore[arg-type]
+    tall = stone_ramp_section(peak_m=65.0, run_m=run, road_fill_m3=0.5 * 20 * 65 * run, **args)  # type: ignore[arg-type]
     assert tall.solid and tall.fill_m3 == 0.0
     assert tall.masonry_m3 == pytest.approx(0.5 * 20 * 65 * run + run * 0.10 * 65**2 / 3)
     args["wall_base_m"] = 2.0
-    low = stone_ramp_section(z_top_m=5.0, run_m=50.0, road_fill_m3=0.5 * 20 * 5 * 50, **args)  # type: ignore[arg-type]
+    low = stone_ramp_section(peak_m=5.0, run_m=50.0, road_fill_m3=0.5 * 20 * 5 * 50, **args)  # type: ignore[arg-type]
     assert not low.solid and low.fill_m3 > low.masonry_m3
 
 

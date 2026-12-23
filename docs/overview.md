@@ -102,7 +102,7 @@ uv run pyramids eval plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.y
 ## Status
 
 - **Specification and evidence:** 11 specification documents, `evidence/sites/` covering 11 monuments,
-  35 cited physical primitives (`evidence/primitives.yaml`) and 37 engine constants
+  35 cited physical primitives (`evidence/primitives.yaml`) and 36 engine constants
   (`evidence/engine-constants.yaml`), most of which still have no published source.
 - **Code checks:** `ruff`, strict `mypy` and `pytest` run on every push (`.github/workflows/ci.yml`).
 - **Code layout:** `src/pyramids/engine1/` holds one module per gate (`g1_mass` … `g6_throughput`),

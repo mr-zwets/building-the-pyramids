@@ -12,7 +12,7 @@ The audit was first run on a clean, frozen checkout of commit `e02a15b` (Simulat
 for all 29 pre-existing Khufu plans (Section 3.5); the files in `reports/` hold the v3.3 run. No
 engine file was modified. **Line references below are to those commits:** `gates.py` has since been
 split into one module per gate (`engine1/g1_mass.py` … `g6_throughput.py`, shared helpers in
-`gate_common.py`), and most of these constants now live in `evidence/engine-constants.yaml` (4 of 37 sourced as of
+`gate_common.py`), and most of these constants now live in `evidence/engine-constants.yaml` (4 of 36 sourced as of
 2026-12-22). The verdicts and pass fractions below predate `v4.1` and `v4.2`; current ones are in [constant-sensitivity-audit-joint.md](../reports/constant-sensitivity-audit-joint.md). A companion rule-ablation audit (Section 3.6) asks the question this
 audit cannot: whether each categorical *rule* should exist at all.
 

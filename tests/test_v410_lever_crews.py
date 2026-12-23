@@ -14,8 +14,8 @@ ENGINEER = load_plan(RUNS / "2026-12-22-mode-a-engineer/plan.yaml")
 
 def test_each_step_of_the_phase_needs_one_crew() -> None:
     phase = LEVERS.lifting_phases[0]
-    assert lever_stations(phase, 100, 100.0, 10**9) == (18, 100 * LEVER_CREW_PER_STEP)  # 3 faces / 16 m
-    lanes, people = lever_stations(phase, 100, 100.0, 7_000)
+    assert lever_stations(phase, 100, 100.0, 10**9) == (18, 100 * LEVER_CREW_PER_STEP, 1.0)  # 3 faces / 16 m
+    lanes, people, _ = lever_stations(phase, 100, 100.0, 7_000)
     assert (lanes, lanes * people) == (5, 7_000)
 
 

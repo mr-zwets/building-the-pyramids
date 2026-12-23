@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+from pyramids.analysis.sensitivity import with_lever_top
 from pyramids.bounds.closed_form import compute_gravity_floor
 from pyramids.core.loaders import list_sites, load_primitives, load_site, repo_root
 from pyramids.core.schemas import (
@@ -352,6 +353,14 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
         ),
     )
 
+    # Since v4.11 widths are checked at the tip, so every template finishes it with levers, as A does
+    apex_c = max(ramp_cap_c + 1, int(n_c * 0.84))
+    if apex_c < n_c:
+        plan_b, plan_c, plan_d = (
+            with_lever_top(p, apex_c) if p.lifting_phases[-1].course_start < apex_c else p
+            for p in (plan_b, plan_c, plan_d)
+        )
+
     return [
         ("A_attested_ramp", plan_a),
         ("B_houdin_2shift", plan_b),
@@ -459,11 +468,11 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     json_path = reports_dir / "phase6-cross-site-results.json"
 
     md_lines = [
-        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.10)",
+        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.11)",
         "",
         "Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: "
         "every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and "
-        "is evaluated through Simulator v4.10 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
+        "is evaluated through Simulator v4.11 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
         "",
         "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)",
         "",

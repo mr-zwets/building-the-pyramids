@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.10` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.11` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1173,3 +1173,53 @@ The first change raises the headcount; the second lowers it and allows more lane
 - Not changed: the reported stacking crew is still capped at the pool, so the few deck setters who come on top of a full lever crew are not shown.
 
 Reproduce: `uv run pyramids phase5` and `uv run pytest tests/test_v410_lever_crews.py`. Not reviewed by another model or a human.
+
+---
+
+## 2026-12-23 — `v4.11`: Fixes From the First Review by a Non-Claude Model
+
+Google Gemini reviewed `v4.10` ([review](ai-workflow/gemini-review-v4.10.md)). The decision on each finding was written before any plan was run with the fixes
+([response](ai-workflow/gemini-review-v4.10-response.md)). The reasons are geometry, mechanics and consistency, not plan results.
+
+| | Before | Now |
+|---|---|---|
+| Widths and channel spacing | Checked at 88% of the courses | At the last course each phase reaches |
+| Ramp sides and walls | Sized for the ramp's top height | Sized for its height at the pyramid's base edge; checked against numerical integration |
+| Granite-only ramp | Missing from the quarry, width and solid-ramp checks; 30% reused without being declared | In all checks, no reuse |
+| Ramp over the quarry | Steep sides for every ramp | Sides of its own wall type |
+| Wall of a ramp on the face | At least 12 m high | Ramp width x face slope |
+| Ramp that feeds levers directly above it | Could be taken down for reuse | Stays |
+| Rope friction at a bend | Loads the rope | Also loads the crew and its work |
+| Heave-and-chock crews | Sized for sliding friction | Sized for static friction: 454 becomes 523 in the lever plan |
+| Too few people for one lever lane | Full speed | Slower in proportion |
+| Ropes for levers and water locks | Checked | Not checked, they do not haul by rope |
+
+**Results (Khufu):**
+
+| Plan | Years before | Years now | People now | Verdict |
+|---|---:|---:|---:|---|
+| Engineer | 16.7 | 16.6 | 16,032 | Conditional, unchanged |
+| Traditionalist | 20.2 | 18.7 | 12,850 | Conditional, unchanged |
+| Dreamer | 22.4 | 22.4 | 12,907 | Conditional, unchanged; see the swing below |
+| Inheritor | 17.6 | 17.5 | 18,796 | Physically blocked, unchanged |
+| Levers with a granite ramp | 41.5 | 41.6 | 32,991 | Over budget, unchanged |
+| Hydro-roll tower | 20.6 | 20.8 | 24,544 | Conditional, unchanged |
+
+- **Five baselines changed to physically blocked:** `04b`, `05b`, `09`, `11` and `12`. They run tracks or machines 4.4 to 13.5 m wide up to Course 210, which is 0.64 m wide.
+  With levers above Course 170, 180, 190 or 200, `09` (elephants) and `11` (ancient high technology) are conditional again and the other three are over budget, as before.
+  So the way these plans end is blocked, not their methods. The plan files are unchanged.
+- **Open point.** While planning the fix we noted that machines outside the pyramid might deserve a condition instead of a failure, because they could overhang. We did not make that
+  change: it would have loosened a limit after seeing which plans fail.
+- **Cross-site templates changed.** Only template A finished with levers. B, C and D now do too, from the same course. This was done after seeing that nearly all monuments failed at the tip.
+  Houdin's tunnel at Khafre's pyramid goes from conditional (26.7 years, 6% of shock runs) to over budget. No other cross-site verdict changed.
+- **The Dreamer's swing does not work as drawn.** A platform that stays level turns on joints at both ends of its hangers; the plan's own calculation counted one. A separate integration
+  of the motion stalls at 42.1 degrees with the plan's 190 N per person and at 20.0 degrees with 120 N; 45 is needed. It works from about 240 N, or with joint friction 0.1 instead of 0.2.
+  The simulator does not calculate the motion, so the verdict stays conditional and does not show this.
+- **Robustness (possible / possible without a new condition):** Engineer 94% / 72% (was 94% / 83%), Traditionalist 100% / 63% (100% / 60%), Dreamer 100% / 66% (100% / 74%).
+  The second figure uses 100 draws, and removing one constant changed the random draws, so part of the change is noise.
+- **Quarry:** the Traditionalist needs 2.63M m³ of stone instead of 2.90M, so it now fits the measured 2.76M. The Engineer is 3% over instead of 4%, still within the volume's uncertainty.
+- **Correction:** we wrote that 9 of 210 courses have a step under half the block's depth. That depends on the assumed block shape: 15 for cubes, 140 for a square footprint, 175 for the site
+  file's 1.30 m block width.
+
+Reproduce: `uv run pyramids phase5`, `uv run pyramids phase6`, `uv run python scripts/tip_finish_check.py`, `uv run python scripts/swing_two_joints.py` and
+`uv run pytest tests/test_v411_gemini_review.py`. Gemini has not checked these fixes yet.

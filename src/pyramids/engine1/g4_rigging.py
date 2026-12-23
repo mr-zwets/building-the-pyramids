@@ -22,10 +22,9 @@ from pyramids.core.schemas import (
 from pyramids.engine1.gate_common import (
     GateContext,
     _megalith_mass,
-    _rope_capstan_multiplier,
     _rope_derating_factor,
 )
-from pyramids.engine2.ramp_kinematics import _effective_mu_k
+from pyramids.engine2.ramp_kinematics import _effective_mu_k, _rope_capstan_multiplier
 
 
 @dataclass(frozen=True)
@@ -35,7 +34,7 @@ class G4Result:
     gate_g4: GateResult
     local_q_g4: QuarrySpec | None
     meg_hf: HaulForceBound | None
-    meg_hfs: list[tuple[MegalithElement, float, float]]
+    meg_hfs: list[tuple[MegalithElement, float, float, float]]
     meg_na_params: NovelAssumptionParams | None
     meg_rope_work_km_blocks: float
     water_lift_extra_j: float
@@ -135,11 +134,12 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
         total_rope_tension_n = (hf.design_pull_n + rope_self_weight_n) * cap_mult
         derate = _rope_derating_factor(phase.rope_count, phase.rope_redirection, has_hardened_tech, ec)
         rope_fos = (rope_ult_pa * derate * rope_area_m2) / max(total_rope_tension_n, 1.0)
-        if rope_fos < g4_min_fos:
+        hauls_by_rope = phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
+        if hauls_by_rope and rope_fos < g4_min_fos:
             g4_min_fos = rope_fos
             g4_worst_z = c_end.z_top_m
             g4_worst_course = c_end.course
-        if rope_fos < 1.5:
+        if hauls_by_rope and rope_fos < 1.5:
             g4_violations.append(
                 soft(
                     f"Phase '{phase.name}': derated rope FoS={rope_fos:.2f} < 1.50 "
@@ -149,12 +149,7 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
                 )
             )
         # v3.2 Single-rope failure redundancy on steep inclines (> 15%): N-1 ropes must hold static load!
-        if (
-            not has_hardened_tech
-            and grade > 0.15
-            and phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
-            and phase.rope_count >= 1
-        ):
+        if not has_hardened_tech and grade > 0.15 and hauls_by_rope and phase.rope_count >= 1:
             surviving_area = max(0, phase.rope_count - 1) * (math.pi * (phase.rope_diameter_m / 2.0) ** 2)
             n_minus_1_fos = (rope_ult_pa * derate * surviving_area) / max(
                 (hf.steady_pull_n + rope_self_weight_n) * cap_mult, 1.0
@@ -371,7 +366,7 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
     meg_rope_fos = 5.0
     meg_tension_n = 0.0
     meg_hf = None
-    meg_hfs: list[tuple[MegalithElement, float, float]] = []  # (meg, steady_pull_n, grade)
+    meg_hfs: list[tuple[MegalithElement, float, float, float]] = []  # (meg, steady, breakaway pull N, grade)
     meg_rope_work_km_blocks = 0.0
     meg_na_params = (
         plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params
@@ -413,7 +408,7 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
         )
         m_theta = math.atan(m_grade)
         m_hf = compute_haul_force_bound(meg_mass, m_grade, meg_mu, primitives, corner, meg_mu_s_override)
-        meg_hfs.append((meg, m_hf.steady_pull_n, m_grade))
+        meg_hfs.append((meg, m_hf.steady_pull_n, m_hf.breakaway_pull_n, m_grade))
         if abs(math.sin(m_theta)) >= 0.05:
             m_slope_len = min(max(meg.elevation_z_m, 10.0) / abs(math.sin(m_theta)), 250.0)
         else:

@@ -26,6 +26,7 @@ from pyramids.engine2.ramp_kinematics import (
     _effective_mu_k,
     _ramp_channels,
     _ramp_headway_parts_s,
+    redirection_force_factor,
 )
 from pyramids.engine2.supply import labor_regime_factors
 
@@ -134,10 +135,12 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         theta = math.atan(grade)
         path_len = max(z_mid / max(math.sin(theta), 0.05), 10.0)
         d_mass_scale = (phase.rope_diameter_m / 0.055) ** 2
-        rope_work_km_blocks += (n_blocks * path_len * phase.rope_count * d_mass_scale) / 1000.0
+        if phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK):  # these haul without ropes
+            rope_work_km_blocks += (n_blocks * path_len * phase.rope_count * d_mass_scale) / 1000.0
 
         # Physical mechanical work: slope lift + horizontal deck drag + quarry overland drag
         slope_work_j = course_mass_kg * g * (z_mid + mu_k * path_len * math.cos(theta))
+        slope_work_j *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
         n_faces = len(phase.active_faces)
         avg_deck_drag_m = c.side_length_m * (0.48 if n_faces == 1 else 0.28)
         deck_drag_work_j = course_mass_kg * g * (0.28 * avg_deck_drag_m)
@@ -232,9 +235,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 20,
                 int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts_day,
             )
-            lanes, people_per_lane = lever_stations(phase, c.course, c.side_length_m, avail_stack_tmp)
-            lever_relay_staff = lanes * people_per_lane
-            headway_s = ec.lever_step_cycle_s.central
+            lanes, people_per_lane, pace = lever_stations(phase, c.course, c.side_length_m, avail_stack_tmp)
+            lever_relay_staff = min(avail_stack_tmp, lanes * people_per_lane)
+            headway_s = ec.lever_step_cycle_s.central / pace
         else:  # ROLLING_CRADLE
             # v3.2: Enforce kinematic round-trip hoist floor on ROLLING_CRADLE!
             v_cradle_ms = (

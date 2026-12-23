@@ -40,7 +40,7 @@ def test_one_helix_is_one_channel_however_many_faces_it_wraps() -> None:
     site, prims = load_site("giza-khufu"), load_primitives()
     one = evaluate_plan(site, prims, houdin, COUPLED)
     four = evaluate_plan(site, prims, _with_phase(houdin, 1, parallel_tracks_per_face=4), COUPLED)
-    assert one.detailed_verdict == "BUDGET_EXCEEDED"
+    assert {k for k, g in one.gates.items() if g.violations} == {"G2", "G6", "G7"}
     assert one.estimated_years_bulk_stacking > 2.0 * four.estimated_years_bulk_stacking
 
 

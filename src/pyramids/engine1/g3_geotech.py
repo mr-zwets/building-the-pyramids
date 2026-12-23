@@ -9,6 +9,12 @@ from pyramids.bounds.closed_form import (
     compute_face_wedge_sliding,
     compute_gravity_wall_equilibrium,
 )
+from pyramids.bounds.ground_ramp import (
+    ABUTTING_RAMPS,
+    STONE_WALL_TYPES,
+    abutting_stone_section,
+    ramp_peak_height_m,
+)
 from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, RUBBLE_SLOPE_FOS
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
@@ -18,13 +24,10 @@ from pyramids.core.schemas import (
 )
 from pyramids.engine1.g1_mass import G1Result
 from pyramids.engine1.gate_common import (
-    ABUTTING_RAMPS,
-    STONE_WALL_TYPES,
     GateContext,
     _clinging_wall_height_m,
     _megalith_mass,
     solid_ramp_stability,
-    stone_ramp_section,
 )
 
 
@@ -86,9 +89,9 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                 # and so do stacked zigzags; straight/Hatnub ramps stand full H!
                 total_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
                 h_eff = (
-                    _clinging_wall_height_m(h_ramp, total_w)
+                    _clinging_wall_height_m(h_ramp, total_w, g1.tan_pyr_site)
                     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
-                    else h_ramp
+                    else ramp_peak_height_m(h_ramp, phase.grade_tan_theta, g1.tan_pyr_site)
                 )
                 gw = compute_gravity_wall_equilibrium(
                     h_eff, phase.retaining_wall_type, rho_fill, rho_core, phi_rad, mu_joint, g
@@ -97,18 +100,17 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                 toe_mpa = gw.toe_bearing_mpa
                 if phase.edge_type in ABUTTING_RAMPS and phase.retaining_wall_type in STONE_WALL_TYPES:
                     road_w = total_w * phase.parallel_tracks_per_face
-                    run_len = h_ramp / phase.grade_tan_theta
-                    sec = stone_ramp_section(
+                    sec = abutting_stone_section(
                         h_ramp,
+                        phase.grade_tan_theta,
                         road_w,
-                        run_len,
-                        0.5 * road_w * h_ramp * run_len,
-                        gw.actual_wall_base_m,
+                        phase.retaining_wall_type,
+                        site,
                         primitives,
                         ctx.corner,
                     )
                     if sec.solid:
-                        fos_wall, toe_mpa = solid_ramp_stability(h_ramp, road_w, rho_core, g)
+                        fos_wall, toe_mpa = solid_ramp_stability(h_eff, road_w, rho_core, g)
                         g3_violations.append(
                             soft(
                                 f"Phase '{phase.name}': a dry-laid stone ramp {h_ramp:.0f} m high is checked as one "
@@ -199,17 +201,38 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
             else max(m.elevation_z_m for m in site.megaliths)
         )
         if z_g3_meg > 1.0:
+            peak_meg = ramp_peak_height_m(z_g3_meg, mp.grade_tan_theta, g1.tan_pyr_site)
             gw_meg = compute_gravity_wall_equilibrium(
-                z_g3_meg, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
+                peak_meg, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
             )
-            fos_meg_bear = rockmass_allow_mpa / max(gw_meg.toe_bearing_mpa, 0.01)
-            g3_min_fos = min(g3_min_fos, gw_meg.min_fos, fos_meg_bear)
-            if gw_meg.min_fos < 1.2 or fos_meg_bear < 1.2:
+            fos_meg, toe_meg = gw_meg.min_fos, gw_meg.toe_bearing_mpa
+            if (
+                meg_ext_wall_z > 0.0
+                and abutting_stone_section(
+                    z_g3_meg,
+                    mp.grade_tan_theta,
+                    mp.corridor_width_m,
+                    "dressed_stone_retained",
+                    site,
+                    primitives,
+                    ctx.corner,
+                ).solid
+            ):
+                fos_meg, toe_meg = solid_ramp_stability(peak_meg, mp.corridor_width_m, rho_core, g)
+                g3_violations.append(
+                    soft(
+                        f"Granite ramp: a dry-laid stone ramp {z_g3_meg:.0f} m high is checked as one rigid block "
+                        f"(bulging, sliding between layers and settlement are not checked)"
+                    )
+                )
+            fos_meg_bear = rockmass_allow_mpa / max(toe_meg, 0.01)
+            g3_min_fos = min(g3_min_fos, fos_meg, fos_meg_bear)
+            if fos_meg < 1.2 or fos_meg_bear < 1.2:
                 g3_violations.append(
                     soft(
                         f"Megalith ramp wall at z={z_g3_meg:.1f} m fails stability/toe bearing "
-                        f"(wall FoS={gw_meg.min_fos:.2f}, toe FoS={fos_meg_bear:.2f})",
-                        hard_if=min(gw_meg.min_fos, fos_meg_bear) < 1.0,
+                        f"(wall FoS={fos_meg:.2f}, toe FoS={fos_meg_bear:.2f})",
+                        hard_if=min(fos_meg, fos_meg_bear) < 1.0,
                     )
                 )
 

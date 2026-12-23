@@ -98,9 +98,10 @@ def _simulate_single_course_des(
         avail_stack_workers = (
             int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts
         )
-        lanes_cap, _ = lever_stations(phase, course_num, c.side_length_m, avail_stack_workers)
+        lanes_cap, _, lever_pace = lever_stations(phase, course_num, c.side_length_m, avail_stack_workers)
     else:
         lanes_cap = raw_lanes
+        lever_pace = 1.0
 
     z_mid = 0.5 * (c.z_bottom_m + c.z_top_m)
     theta = math.atan(
@@ -141,7 +142,7 @@ def _simulate_single_course_des(
     elif phase.edge_type == EdgeType.WATER_LOCK:
         base_service_s = 900.0
     elif phase.edge_type == EdgeType.LEVER_TIER:
-        base_service_s = ec.lever_step_cycle_s.central
+        base_service_s = ec.lever_step_cycle_s.central / lever_pace
     else:
         base_service_s = 260.0
 

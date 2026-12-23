@@ -4,15 +4,15 @@
    "rule": "G1: Phase '{}': disposed temp fill {} m3 exceeds spoil sink '{}' capacity ({} m3)",
    "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
    "input": "lifting_phases/1/lanes_up",
-   "passes": 103,
-   "fails": 104
+   "passes": 105,
+   "fails": 106
   },
   {
    "rule": "G1: Total disposed spoil {} m3 exceeds all site sinks ({} m3)",
    "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
    "input": "lifting_phases/1/lanes_up",
-   "passes": 132,
-   "fails": 133
+   "passes": 134,
+   "fails": 135
   },
   {
    "rule": "G2: All 4 monument corners occluded with no notched or internal surveying sightline protocol",
@@ -79,10 +79,10 @@
   },
   {
    "rule": "G2: Phase '{}': clinging spiral vertical wrap pitch {} m at Course {} < required {} m (helical wrap collision)",
-   "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
    "input": "lifting_phases/2/grade_tan_theta",
-   "passes": 0.050859,
-   "fails": 0.050312
+   "passes": 0.085312,
+   "fails": 0.084375
   },
   {
    "rule": "G2: Phase '{}': continuous 90-deg spiral_ramp requires all 4 faces (got {}; use zigzag_ramp for open-face 180-deg switchbacks)",
@@ -121,17 +121,10 @@
   },
   {
    "rule": "G2: Phase '{}': opposite-face channels (2 x {} m = {} m) collide across Course {} core width ({} m)",
-   "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
-   "input": "lifting_phases/0/lane_width_m",
-   "passes": 6.9075,
-   "fails": 6.980625
-  },
-  {
-   "rule": "G2: Phase '{}': ramp with side walls is {} m wide at its {}, wider than the usable face ({} m)",
-   "plan": "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
-   "input": "lifting_phases/0/lane_width_m",
-   "passes": 42.11875,
-   "fails": 42.55
+   "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
+   "input": "lifting_phases/9/lane_width_m",
+   "passes": 3.84625,
+   "fails": 3.920625
   },
   {
    "rule": "G2: Phase '{}': ramp/track run {} m overflows {} plateau boundary ({} m)",
@@ -144,15 +137,15 @@
    "rule": "G2: Phase '{}': the reused lower ramp must be replaced by {} channel(s) from the ground, needing {} m of perimeter with {} m free (channel cuts the ramp)",
    "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
    "input": "lifting_phases/2/grade_tan_theta",
-   "passes": 0.09375,
-   "fails": 0.092812
+   "passes": 0.092812,
+   "fails": 0.091875
   },
   {
    "rule": "G2: Phase '{}': track/ramp width {} m exceeds Course {} usable face width {} m",
-   "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+   "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
    "input": "lifting_phases/2/lane_width_m",
-   "passes": 12.445312,
-   "fails": 12.571875
+   "passes": 36.625,
+   "fails": 37.0
   },
   {
    "rule": "G2: Phase '{}': zigzag hairpin collapse at Course {} (face {} m - 2x{} m pads = {} m < 12.0 m minimum straight ramp)",
@@ -163,10 +156,10 @@
   },
   {
    "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m (channels overlap)",
-   "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
-   "input": "lifting_phases/2/lane_width_m",
-   "passes": 1.301562,
-   "fails": 1.314844
+   "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+   "input": "lifting_phases/1/lane_width_m",
+   "passes": 4.96125,
+   "fails": 5.016094
   },
   {
    "rule": "G2: Plan omits temporary bridging/shoring across open Grand Gallery trench",
@@ -183,6 +176,20 @@
    "fails": 62.96875
   },
   {
+   "rule": "G2: {}: ramp with side walls is {} m wide at its {}, wider than the usable face ({} m)",
+   "plan": "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
+   "input": "lifting_phases/0/lane_width_m",
+   "passes": 42.11875,
+   "fails": 42.55
+  },
+  {
+   "rule": "G3: Granite ramp: a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
+   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+   "input": "megalith_plan/grade_tan_theta",
+   "passes": 0.255468,
+   "fails": 0.252734
+  },
+  {
    "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in earthen fill rather than dressed stone/bedrock risk pull-out shear failure",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "lifting_phases/1/edge_type",
@@ -191,17 +198,17 @@
   },
   {
    "rule": "G3: Phase '{}': a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
-   "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+   "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
    "input": "lifting_phases/0/lane_width_m",
-   "passes": 3.623125,
-   "fails": 3.585938
+   "passes": 4.35,
+   "fails": 4.30625
   },
   {
    "rule": "G3: Phase '{}': gravity retaining wall fails sliding/overturning equilibrium (FoS={} < 1.20 at z={} m)",
-   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-   "input": "lifting_phases/2/lane_width_m",
-   "passes": 7.875,
-   "fails": 7.96875
+   "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
+   "input": "lifting_phases/1/lane_width_m",
+   "passes": 4.644531,
+   "fails": 4.695312
   },
   {
    "rule": "G3: Phase '{}': ramp body slides on the {} deg pyramid face (FoS={} < 1.20); needs {} kPa of declared face_interface_cohesion_pa (stepped or keyed seating)",
@@ -443,10 +450,10 @@
   },
   {
    "rule": "G5: Megalith '{}' lift requires {} haulers on grade {}, exceeding {} m / {}-rope corridor capacity ({})",
-   "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
+   "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 605,
-   "fails": 604
+   "passes": 713,
+   "fails": 712
   },
   {
    "rule": "G5: Megalith '{}' oxen lift requires {} linked oxen on grade {}, exceeding {}-ox multi-yoke harness coordination limit",
@@ -527,10 +534,10 @@
   },
   {
    "rule": "G5: Phase '{}': crest-redirected hauling requires {} concurrent deck haulers ({} m rope train) exceeding Course {} deck capacity ({} workers, {} m side)",
-   "plan": "plans/baselines/09-green-sahara-elephants.yaml",
-   "input": "lifting_phases/1/rope_redirection",
-   "passes": "none",
-   "fails": "fixed_wood_bollard"
+   "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+   "input": "lifting_phases/0/edge_type",
+   "passes": "hatnub_ramp",
+   "fails": "flank_track"
   },
   {
    "rule": "G5: Phase '{}': from course {} up the crew is longer than a whole side of the pyramid ({} m), so it would stretch round more than one bend",
@@ -641,8 +648,8 @@
    "rule": "G7: Coupled headcount ({} incl. {} earthworks & {} support/water/guards) exceeds peak_workforce cap ({})",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 32030,
-   "fails": 32029
+   "passes": 31809,
+   "fails": 31808
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
@@ -662,29 +669,29 @@
    "rule": "G7: Main quarry too small: {} m3 needed while the south ramp blocks {} m3, {} m3 in total, exceeding {} m3",
    "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
    "input": "lifting_phases/1/lanes_up",
-   "passes": 151,
-   "fails": 152
+   "passes": 154,
+   "fails": 155
   },
   {
    "rule": "G7: Structural timber demand ({} m3) exceeds {} supply ceiling ({} m3)",
    "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
    "input": "lifting_phases/0/lanes_up",
-   "passes": 185,
-   "fails": 186
+   "passes": 187,
+   "fails": 188
   },
   {
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
-   "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 31399,
-   "fails": 31400
+   "passes": 45725,
+   "fails": 45727
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
    "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 4753,
-   "fails": 4754
+   "passes": 4759,
+   "fails": 4760
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

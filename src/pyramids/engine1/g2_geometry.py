@@ -5,8 +5,14 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium, min_corner_turn_pad_m
-from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, rubble_side_cot
+from pyramids.bounds.closed_form import min_corner_turn_pad_m
+from pyramids.bounds.ground_ramp import (
+    ABUTTING_RAMPS,
+    STONE_WALL_TYPES,
+    abutting_stone_section,
+    ramp_peak_height_m,
+    side_width_m,
+)
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     EdgeType,
@@ -15,13 +21,11 @@ from pyramids.core.schemas import (
 )
 from pyramids.engine1.g1_mass import G1Result
 from pyramids.engine1.gate_common import (
-    ABUTTING_RAMPS,
-    STONE_WALL_TYPES,
     GateContext,
     _phase_for_course,
     ground_fed_channel_rise_m,
-    stone_ramp_section,
 )
+from pyramids.engine2.quarry import separate_granite_ramp_top_m
 from pyramids.engine2.ramp_kinematics import _ramp_channels
 
 
@@ -30,6 +34,19 @@ class G2Result:
     """Gate verdict plus the values later gates or the report read."""
 
     gate_g2: GateResult
+
+
+def _ground_ramp_widths(
+    ctx: GateContext, top_m: float, grade: float, road_w: float, wall_type: str, face_tan: float
+) -> tuple[float, float]:
+    """Outer width of a ground ramp at its base and at its top, sides included."""
+    if wall_type in STONE_WALL_TYPES:
+        sec = abutting_stone_section(top_m, grade, road_w, wall_type, ctx.site, ctx.primitives, ctx.corner)
+        return sec.base_width_m, sec.top_width_m
+    peak = ramp_peak_height_m(top_m, grade, face_tan)
+    side = side_width_m(peak, wall_type, False, ctx.site, ctx.primitives, ctx.corner)
+    top_wall = 0.25 * side if wall_type == "tafla_mudbrick_cellular" else 0.0  # wall tops are 1/4 of the base
+    return road_w + 2.0 * side, road_w + 2.0 * top_wall
 
 
 def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
@@ -53,6 +70,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
     g2_worst_course = 1
 
     ramp_base_width_by_face: dict[str, float] = {}
+    ground_ramps: list[tuple[str, float, float, float, int]] = []  # name, base, top width, top height, course
     for phase in plan.lifting_phases:
         _, _, _, run_m, fits_plateau = phase_runs[phase.name]
         c_start = site.courses[phase.course_start - 1]
@@ -135,46 +153,19 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                             f"{c_end.course} < {leg_body:.2f} m ramp body height (stacked legs overlap)"
                         )
 
-        # Outer width of a ground-standing ramp, side walls included, against the face it leans on
-        if phase.edge_type in ABUTTING_RAMPS and phase.retaining_wall_type != "none_unretained":
+        # Outer width of a ground-standing ramp, sides included, against the face it leans on
+        if phase.edge_type in ABUTTING_RAMPS:
             road_w = (
                 max(1, phase.lanes_up + phase.lanes_down)
                 * phase.lane_width_m
                 * phase.parallel_tracks_per_face
             )
-            z_r = c_end.z_top_m
-            wall_b = compute_gravity_wall_equilibrium(
-                z_r, phase.retaining_wall_type, ctx.rho_fill, rho_core, ctx.phi_rad, ctx.mu_joint, ctx.g
-            ).actual_wall_base_m
-            base_w, top_w = road_w + 2.0 * wall_b, road_w + 0.5 * wall_b
-            if phase.retaining_wall_type in STONE_WALL_TYPES:
-                run_len = z_r / phase.grade_tan_theta
-                sec = stone_ramp_section(
-                    z_r, road_w, run_len, 0.5 * road_w * z_r * run_len, wall_b, ctx.primitives, ctx.corner
-                )
-                base_w, top_w = sec.base_width_m, sec.top_width_m
-            elif phase.retaining_wall_type == RUBBLE_RAMP:
-                base_w = road_w + 2.0 * z_r * rubble_side_cot(z_r, ctx.primitives, ctx.corner)
-                top_w = road_w
+            base_w, top_w = _ground_ramp_widths(
+                ctx, c_end.z_top_m, phase.grade_tan_theta, road_w, phase.retaining_wall_type, tan_pyr_site
+            )
             for face in phase.active_faces:
                 ramp_base_width_by_face[face] = max(ramp_base_width_by_face.get(face, 0.0), base_w)
-            for label, need, have, z_at in (
-                ("top", top_w, 0.90 * c_end.side_length_m, z_r),
-                ("base", base_w, 0.90 * site.courses[0].side_length_m, 0.0),
-            ):
-                fit_margin = (have - need) / max(need, 1.0)
-                if fit_margin < g2_min_margin:
-                    g2_min_margin = fit_margin
-                    g2_worst_z = z_at
-                    g2_worst_course = c_end.course if label == "top" else 1
-                if need > have:
-                    g2_violations.append(
-                        soft(
-                            f"Phase '{phase.name}': ramp with side walls is {need:.1f} m wide at its {label}, "
-                            f"wider than the usable face ({have:.1f} m)",
-                            hard_if=label == "top" and need > c_end.side_length_m,
-                        )
-                    )
+            ground_ramps.append((f"Phase '{phase.name}'", base_w, top_w, c_end.z_top_m, c_end.course))
 
         # SPIRAL_RAMP topology & multi-helix vertical clearance (v2.4):
         # Continuous 90-deg spiral MUST wrap all 4 faces (open-face requires zigzag_ramp 180-deg hairpins!)
@@ -189,21 +180,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
             max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m * phase.parallel_tracks_per_face
         )
         if phase.edge_type != EdgeType.LEVER_TIER:
-            is_abutting_ramp = phase.edge_type in (
-                EdgeType.STRAIGHT_RAMP,
-                EdgeType.HATNUB_RAMP,
-                EdgeType.ZIGZAG_RAMP,
-                EdgeType.WATER_LOCK,
-            )
-            check_course_idx = (
-                phase.course_end - 1
-                if is_abutting_ramp
-                else min(
-                    phase.course_end - 1,
-                    max(0, int(len(site.courses) * ec.upper_check_height_frac.central) - 1),
-                )
-            )
-            check_c = site.courses[check_course_idx]
+            check_c = c_end  # the narrowest course of the phase
             width_cap = check_c.side_length_m * 0.90
             width_margin = (width_cap - req_width) / max(req_width, 1.0)
             if width_margin < g2_min_margin:
@@ -312,6 +289,36 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     soft(
                         f"Phase '{phase.name}': upper course step width {min_step_w:.2f} m too narrow "
                         f"for summit lever staging"
+                    )
+                )
+
+    granite_top = separate_granite_ramp_top_m(plan, site)
+    if granite_top > 0.0 and heaviest_meg is not None:
+        base_w, top_w = _ground_ramp_widths(
+            ctx, granite_top, mp.grade_tan_theta, mp.corridor_width_m, "dressed_stone_retained", tan_pyr_site
+        )
+        ramp_base_width_by_face["south"] = max(ramp_base_width_by_face.get("south", 0.0), base_w)
+        top_course = min(
+            (c.course for c in site.courses if c.z_top_m >= granite_top), default=len(site.courses)
+        )
+        ground_ramps.append(("Granite ramp", base_w, top_w, granite_top, top_course))
+    for name, base_w, top_w, z_r, course in ground_ramps:
+        side = site.courses[course - 1].side_length_m
+        for label, need, have, z_at in (
+            ("top", top_w, 0.90 * side, z_r),
+            ("base", base_w, 0.90 * site.courses[0].side_length_m, 0.0),
+        ):
+            fit_margin = (have - need) / max(need, 1.0)
+            if fit_margin < g2_min_margin:
+                g2_min_margin = fit_margin
+                g2_worst_z = z_at
+                g2_worst_course = course if label == "top" else 1
+            if need > have:
+                g2_violations.append(
+                    soft(
+                        f"{name}: ramp with side walls is {need:.1f} m wide at its {label}, "
+                        f"wider than the usable face ({have:.1f} m)",
+                        hard_if=label == "top" and need > side,
                     )
                 )
 

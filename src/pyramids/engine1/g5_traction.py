@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pyramids.bounds.closed_form import (
     compute_haul_force_bound,
 )
+from pyramids.bounds.ground_ramp import ABUTTING_RAMPS
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     EdgeType,
@@ -16,7 +17,7 @@ from pyramids.core.schemas import (
 )
 from pyramids.engine1.g4_rigging import G4Result
 from pyramids.engine1.gate_common import GateContext
-from pyramids.engine2.ramp_kinematics import _effective_mu_k, _ramp_channels
+from pyramids.engine2.ramp_kinematics import _effective_mu_k, _ramp_channels, redirection_force_factor
 
 BEND_ANGLE_RAD = {
     EdgeType.SPIRAL_RAMP: math.pi / 2,
@@ -29,6 +30,11 @@ BEND_ANGLE_RAD = {
 def _cannot_stand(people: float, body_m2: float, area_m2: float) -> bool:
     """True if the crew does not fit in the area even standing shoulder to shoulder."""
     return people * body_m2 > area_m2
+
+
+def _crew_room_m(edge_type: EdgeType, top_m: float, grade: float, side_m: float) -> float:
+    """Length along which a crew can stand: a straight ramp's own length, elsewhere one side of the pyramid."""
+    return top_m / grade if edge_type in ABUTTING_RAMPS and grade > 0.0 and top_m > 0.0 else side_m
 
 
 @dataclass(frozen=True)
@@ -238,6 +244,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
+            rope_turn = redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
             # v3.2: Steep exterior FLANK_TRACK / ROLLING_CRADLE hauler footing & top-deck packing check!
             # Humans cannot walk/pull directly on a 51.84 deg cliff without crest redirection; with crest
             # redirection, ALL concurrent active-face hauling gangs must physically fit on the working deck!
@@ -251,12 +258,8 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                         )
                     )
                 else:
-                    req_flank_team = max(4, math.ceil(hf.steady_pull_n / f_hum_sus))
-                    chk_idx = min(
-                        phase.course_end - 1,
-                        max(0, int(len(site.courses) * ec.upper_check_height_frac.central) - 1),
-                    )
-                    chk_c = site.courses[chk_idx]
+                    req_flank_team = max(4, math.ceil(hf.steady_pull_n * rope_turn / f_hum_sus))
+                    chk_c = c_end  # the smallest deck of the phase
                     concurrent_deck_haulers = (
                         req_flank_team
                         * phase.lanes_up
@@ -298,10 +301,10 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 and grade > 0.12
                 else 1.0
             )
-            req_team = max(4, math.ceil(hf.steady_pull_n / (f_hum_sus * foot_mult)))
+            req_team = max(4, math.ceil(hf.steady_pull_n * rope_turn / (f_hum_sus * foot_mult)))
             # Same packing as for the beams: files side by side, one documented file length per rope
             files_in_lane = min(
-                int(phase.lane_width_m / ec.hauler_file_pitch_m.central), max(4, phase.rope_count)
+                max(1, int(phase.lane_width_m / ec.hauler_file_pitch_m.central)), max(4, phase.rope_count)
             )
             max_team_in_lane = max(8, int(files_in_lane * ec.megalith_haulers_per_file.central))
             traction_margin = (max_team_in_lane - req_team) / max(req_team, 1)
@@ -314,7 +317,12 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                     soft(
                         f"Phase '{phase.name}': requires {req_team} haulers per block, exceeding "
                         f"approach lane packing capacity ({max_team_in_lane})",
-                        hard_if=_cannot_stand(req_team, body_m2, phase.lane_width_m * c_end.side_length_m),
+                        hard_if=_cannot_stand(
+                            req_team,
+                            body_m2,
+                            phase.lane_width_m
+                            * _crew_room_m(phase.edge_type, c_end.z_top_m, grade, c_end.side_length_m),
+                        ),
                     )
                 )
             if phase.edge_type in BEND_ANGLE_RAD:
@@ -326,6 +334,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                             compute_haul_force_bound(
                                 c.typical_block_mass_kg, grade, mu_k, primitives, corner
                             ).steady_pull_n
+                            * rope_turn
                             / (f_hum_sus * foot_mult)
                         ),
                     )
@@ -369,7 +378,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
     gg_extra_strokes_per_meg: dict[str, int] = {}
     meg_ballast_reset_workers = 0
     peak_meg_crew_workers = 0
-    for meg, steady_pull_n, m_grade in meg_hfs:
+    for meg, steady_pull_n, breakaway_pull_n, m_grade in meg_hfs:
         # v3.3 Whistleblower fix: disallow negative (downhill) megalith grade when quarry sits below monolith!
         if (
             local_q_g4 is not None
@@ -613,15 +622,19 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             f_per_hauler = (
                 primitives.human_peak_pull_n.pick(corner) if mp.burst_heave_and_chock else f_hum_sus
             )
-            # Wet-tafla barefoot traction degrades on unstepped straight ramps > 12% without burst-chock!
+            # Wet-tafla barefoot traction degrades on unstepped straight ramps > 12%
             if (
                 mp.final_lift_mechanism == EdgeType.STRAIGHT_RAMP
                 and mp.lubricant == "wetted_tafla_sleepers"
                 and m_grade > 0.12
-                and not mp.burst_heave_and_chock
             ):
                 f_per_hauler *= max(0.45, 1.0 - 3.5 * (m_grade - 0.12))
-            req_meg_haulers = max(1, math.ceil(steady_pull_n / f_per_hauler))
+            # Every heave starts from rest on the chocks, so it must overcome static friction
+            pull_n = breakaway_pull_n if mp.burst_heave_and_chock else steady_pull_n
+            pull_n *= redirection_force_factor(
+                mp.rope_redirection, mp.final_lift_mechanism, primitives, corner
+            )
+            req_meg_haulers = max(1, math.ceil(pull_n / f_per_hauler))
             peak_meg_crew_workers = max(peak_meg_crew_workers, req_meg_haulers)
             # Parallel hauler files cannot exceed rope_count or extreme lateral rope splay (>9 m/side)!
             n_files = min(
@@ -647,7 +660,13 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                         or _cannot_stand(
                             req_meg_haulers,
                             body_m2,
-                            mp.corridor_width_m * site.courses[meg.enclosing_course_min - 1].side_length_m,
+                            mp.corridor_width_m
+                            * _crew_room_m(
+                                mp.final_lift_mechanism,
+                                meg.elevation_z_m,
+                                m_grade,
+                                site.courses[meg.enclosing_course_min - 1].side_length_m,
+                            ),
                         ),
                     )
                 )

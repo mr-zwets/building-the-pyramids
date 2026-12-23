@@ -105,18 +105,6 @@ hatnub_max_grade:
   notes: >-
     Grade cap for HATNUB_RAMP bulk phases and megalith lifts without hardened tech (G5). Phase 1 merge (amendment M1, limit field): Gourdon et al. (2020, BAEFE, Hatnoub 2019 report) give the Hatnub quarry ramp slope as ~29% (HIGH DIRECT); the 2018 preliminary report gave >= 20%. central = largest documented instance; band re-centred with the previous width (M2). The ramp is attested at the Hatnub travertine quarry (Khufu era), not at Giza. evidence/source-verification-log.md P1-12-01 (agent-relayed quote), P1-12-02.
 
-upper_check_height_frac:
-  low: 0.66
-  central: 0.88
-  high: 1.0
-  unit: "dimensionless"
-  source_id: "unsourced_engine_judgement_v3"
-  tier: "T4"
-  lock_status: "BOUNDED_ESTIMATE"
-  adverse_direction: "high"
-  notes: >-
-    Course (as fraction of course count) at which IER clearance and flank-deck crowding are checked instead of every course (G2/G5). Modelling shortcut flagged by Agent #1 whistleblower notes; should become a check over all courses. Placeholder +/-25% band; [verify in E3].
-
 ier_min_vertical_pitch_m:
   low: 1.875
   central: 2.5

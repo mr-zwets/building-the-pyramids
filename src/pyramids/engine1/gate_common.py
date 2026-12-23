@@ -9,6 +9,13 @@ from pyramids.bounds.closed_form import (
     compute_gravity_wall_equilibrium,
     compute_straight_ramp_volume,
 )
+from pyramids.bounds.ground_ramp import (
+    ABUTTING_RAMPS,
+    SOLID_RAMP_BATTER,
+    STONE_WALL_TYPES,
+    abutting_stone_section,
+    ramp_peak_height_m,
+)
 from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, rubble_side_volume_cot
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -49,23 +56,6 @@ class GateContext:
     heaviest_meg: MegalithElement | None
 
 
-def _rope_capstan_multiplier(
-    redirection: str,
-    primitives: PrimitiveSet,
-    corner: Corner,
-    wrap_angle_rad: float = math.pi / 2.0,
-) -> float:
-    """Force loss factor T_in / T_out >= 1 due to rope redirection friction."""
-    if redirection == "none":
-        return 1.0
-    if redirection == "rotating_sheave":
-        eta = primitives.rope_sheave_efficiency.pick(corner)
-        return 1.0 / max(eta, 0.2)
-    # Fixed wooden/stone bollard or log: Euler-Eytelwein capstan equation T2 = T1 * exp(mu * theta)
-    mu_cap = primitives.rope_capstan_mu_fixed_wood.pick(corner)
-    return math.exp(mu_cap * wrap_angle_rad)
-
-
 def _rope_derating_factor(
     n_ropes: int,
     redirection: str,
@@ -91,52 +81,7 @@ def _rope_derating_factor(
     return (k_splice * k_bend * k_wear) / k_uneven
 
 
-STONE_WALL_TYPES = ("dressed_stone_retained", "internal_masonry")
-ABUTTING_RAMPS = (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
-SOLID_RAMP_BATTER = 0.10  # each side of a solid stone ramp leans in 1:10
 SOLID_RAMP_LATERAL_G = 0.10  # sideways load used for its overturning check
-
-
-@dataclass(frozen=True)
-class AbuttingRampSection:
-    """Cheapest stable cross-section of a stone ramp standing on level ground against the pyramid."""
-
-    solid: bool
-    fill_m3: float
-    masonry_m3: float
-    base_width_m: float  # outer width at ground level, walls included
-    top_width_m: float  # outer width at the ramp's top, walls included
-
-
-def stone_ramp_section(
-    z_top_m: float,
-    road_width_m: float,
-    run_m: float,
-    road_fill_m3: float,
-    wall_base_m: float,
-    primitives: PrimitiveSet,
-    corner: Corner,
-) -> AbuttingRampSection:
-    """Choose between two retaining walls with fill and one solid stone ramp, by worker-days.
-
-    The gravity walls grow with the square of the height and can hold more stone than the ramp they retain.
-    Nobody would build that, so the walled section is used only while it takes less work than laying the
-    whole ramp in stone (quarrying, placing and clearing all counted).
-    """
-    ec = primitives.engine
-    wall_m3 = 2.0 * (1.0 / 3.0) * 0.625 * wall_base_m * z_top_m * run_m
-    solid_m3 = road_fill_m3 + run_m * SOLID_RAMP_BATTER * z_top_m**2 / 3.0
-    lay = 1.0 / ec.earthwork_masonry_m3_per_worker_day.central
-    move = 1.0 / ec.earthwork_loose_m3_per_worker_day.central
-    quarry = 1.0 / primitives.limestone_quarry_m3_per_worker_day.pick(corner)
-    walled_days = wall_m3 * (quarry + lay + move) + road_fill_m3 * 2.0 * move
-    solid_days = solid_m3 * (quarry + lay + move)
-    if solid_days < walled_days:
-        base = road_width_m + 2.0 * SOLID_RAMP_BATTER * z_top_m
-        return AbuttingRampSection(True, 0.0, solid_m3, base, road_width_m)
-    return AbuttingRampSection(
-        False, road_fill_m3, wall_m3, road_width_m + 2.0 * wall_base_m, road_width_m + 0.5 * wall_base_m
-    )
 
 
 def solid_ramp_stability(z_top_m: float, road_width_m: float, rho: float, g: float) -> tuple[float, float]:
@@ -202,8 +147,9 @@ def _phase_temp_volume_and_masonry(
         area_sum = 0.0
         max_run = 0.0
         fits_all = True
+        peak = ramp_peak_height_m(z_top, phase.grade_tan_theta, math.tan(math.radians(site.slope_deg)))
         gw = compute_gravity_wall_equilibrium(
-            z_top, phase.retaining_wall_type, rho_fill, rho_wall, phi_rad, mu_joint, g
+            peak, phase.retaining_wall_type, rho_fill, rho_wall, phi_rad, mu_joint, g
         )
         for face in phase.active_faces:
             rv = compute_straight_ramp_volume(
@@ -219,15 +165,15 @@ def _phase_temp_volume_and_masonry(
             elif phase.retaining_wall_type == RUBBLE_RAMP:
                 sides = rv.unretained_volume_m3 - rv.retained_volume_m3  # at the angle of repose
                 vol_sum += rv.retained_volume_m3 + sides * math.tan(phi_rad) * rubble_side_volume_cot(
-                    z_top, primitives, corner
+                    peak, primitives, corner
                 )
             elif phase.retaining_wall_type in STONE_WALL_TYPES:
-                sec = stone_ramp_section(
+                sec = abutting_stone_section(
                     z_top,
+                    phase.grade_tan_theta,
                     total_width,
-                    rv.run_length_m,
-                    rv.retained_volume_m3,
-                    gw.actual_wall_base_m,
+                    phase.retaining_wall_type,
+                    site,
                     primitives,
                     corner,
                 )
@@ -235,7 +181,7 @@ def _phase_temp_volume_and_masonry(
                 masonry_sum += sec.masonry_m3
             else:
                 # Cellular mudbrick/tafla walls coupled to Rankine base width gw.actual_wall_base_m (v3.2!)
-                mb_wall_vol = 2.0 * (1.0 / 3.0) * 0.625 * gw.actual_wall_base_m * z_top * rv.run_length_m
+                mb_wall_vol = 2.0 * (1.0 / 3.0) * 0.625 * gw.actual_wall_base_m * peak * rv.run_length_m
                 vol_sum += rv.retained_volume_m3 + mb_wall_vol
         return vol_sum, masonry_sum, area_sum, max_run, fits_all
 
@@ -250,12 +196,12 @@ def _phase_temp_volume_and_masonry(
         # Charge the same retaining wall that G3 checks (section factor 0.625 as for straight ramps)
         masonry_sec = 0.0
         if phase.retaining_wall_type != "none_unretained":
-            h_wall = _clinging_wall_height_m(z_top, single_w)
+            h_wall = _clinging_wall_height_m(z_top, single_w, tan_pyr)
             gw = compute_gravity_wall_equilibrium(
                 h_wall, phase.retaining_wall_type, rho_fill, rho_wall, phi_rad, mu_joint, g
             )
-            wall_sec = 0.625 * gw.actual_wall_base_m * h_wall
-            cross_sec = max(cross_sec, wall_sec)
+            # The wall is part of the wedge, so it cannot hold more than the wedge itself
+            wall_sec = min(cross_sec, 0.625 * gw.actual_wall_base_m * h_wall)
             if phase.retaining_wall_type in STONE_WALL_TYPES:
                 masonry_sec = wall_sec
         # Volume, masonry & wetted surface scale with n_helices (1 continuous 4-face wrap = 1 helix!)
@@ -311,9 +257,9 @@ def _phase_temp_volume_and_masonry(
     return crib_per_face * n_faces, 0.0, 0.0, 0.0, True
 
 
-def _clinging_wall_height_m(z_top_m: float, ramp_width_m: float) -> float:
-    """Outer wall height of a ramp that wraps around the pyramid; used by both G1 and G3."""
-    return min(z_top_m, max(12.0, ramp_width_m * 1.5))
+def _clinging_wall_height_m(z_top_m: float, ramp_width_m: float, face_tan: float) -> float:
+    """Outer wall height of a ramp that wraps around the pyramid: from its road down to the face."""
+    return min(z_top_m, ramp_width_m * face_tan)
 
 
 def _phase_for_course(plan: ConstructionPlan, course_num: int) -> LiftingPhase:
@@ -327,15 +273,19 @@ LEVER_CREW_PER_STEP = 14  # unsourced; timed trials used 6 to 10 (docs/findings.
 LEVER_LANE_SPACING_M = 16.0  # face length per lane, unsourced
 
 
-def lever_stations(phase: LiftingPhase, course: int, side_length_m: float, crew_pool: int) -> tuple[int, int]:
-    """Lanes of levers that fit and can be staffed at a course, and the people each lane needs.
+def lever_stations(
+    phase: LiftingPhase, course: int, side_length_m: float, crew_pool: int
+) -> tuple[int, int, float]:
+    """Lanes of levers at a course, the people a full lane needs, and the pace of a lane (1 = full crews).
 
     Blocks pass from step to step, so every step from the start of the phase up to the course needs a crew
-    at the same time. Below the phase another method delivers the blocks.
+    at the same time. Below the phase another method delivers the blocks. If there are too few people for even
+    one lane, the crews move between steps and that lane runs slower in proportion.
     """
     people_per_lane = (course - phase.course_start + 1) * LEVER_CREW_PER_STEP
     room = max(1, int(len(phase.active_faces) * side_length_m / LEVER_LANE_SPACING_M))
-    return min(room, max(1, crew_pool // people_per_lane)), people_per_lane
+    lanes = min(room, max(1, crew_pool // people_per_lane))
+    return lanes, people_per_lane, min(1.0, crew_pool / people_per_lane)
 
 
 def _megalith_mass(meg: MegalithElement, corner: Corner) -> float:
