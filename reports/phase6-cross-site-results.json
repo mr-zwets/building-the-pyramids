@@ -445,7 +445,7 @@
         "temp_fill_m3": 239374.5,
         "energy_tj": 0.64,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): Phase 'lever_top': levers work from steps only 0.55 m deep near the top (the scaffolding this needs is not designed or charged)"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): Phase 'lever_top': on 16 steps less than half of the block's depth is supported (worst 45% at Course 81), so it tips off without step_staging"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",

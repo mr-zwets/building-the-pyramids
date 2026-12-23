@@ -2,7 +2,7 @@
   "plan_id": "p3-inheritor-v3",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:7f43e3fadea6fceb",
+  "input_hash": "sha256:51e2173297f32290",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
@@ -35,13 +35,14 @@
       "min_margin": -0.1067,
       "governing_equation": "L_run <= L_plateau (all faces); W_req <= 0.9*L_side; zigzag_run >= 12 m",
       "worst_elevation_m": 65.73,
-      "worst_course": 186,
+      "worst_course": 196,
       "details": {
         "heaviest_megalith_length_m": 7.5,
         "megalith_has_turns": false,
         "corners_exposed": 0
       },
       "violations": [
+        "Phase 'apex-levers': on 5 steps less than half of the block's depth is supported (worst 46% at Course 196), so it tips off without step_staging",
         "Phase 'twin-mantle-channels': the reused lower ramp must be replaced by 2 channel(s) from the ground, needing 754 m of perimeter with 674 m free (channel cuts the ramp)"
       ],
       "conditions": [
@@ -168,7 +169,7 @@
   "embodied_mechanical_energy_tj": 11.02,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
-    "G2 (HARD_FAIL, margin=-0.11 at z=66 m): Phase 'twin-mantle-channels': the reused lower ramp must be replaced by 2 channel(s) from the ground, needing 754 m of perimeter with 674 m free (channel cuts the ramp)",
+    "G2 (HARD_FAIL, margin=-0.11 at z=66 m): Phase 'apex-levers': on 5 steps less than half of the block's depth is supported (worst 46% at Course 196), so it tips off without step_staging",
     "G7 (MARGINAL, margin=+0.00 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
     "G6 (PASS, margin=+0.39 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
     "G5 (MARGINAL, margin=+0.46 at z=66 m): Phase 'twin-mantle-channels': at each bend the crew of 57 (16 m long) is longer than the 5.0 m pad; pulling round a post would take 99 people (room for 172), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured"

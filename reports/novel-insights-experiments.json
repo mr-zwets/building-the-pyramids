@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v4.12 (fixes from two Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+  "simulator_version": "v4.14 (step staging, fixes from three Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -467,12 +467,14 @@
     "agent2-wildcard-v7-as-submitted": {
       "n_draws": 200,
       "varying_primitives": 44,
-      "pass_count": 200,
-      "survival_pct": 100.0,
+      "pass_count": 0,
+      "survival_pct": 0.0,
       "p10_t3_years": 20.72,
       "p50_t3_years": 20.99,
       "p90_t3_years": 21.23,
-      "fail_gate_counts": {}
+      "fail_gate_counts": {
+        "G2": 200
+      }
     },
     "agent3-strict-w1a-v7-as-submitted": {
       "n_draws": 200,
@@ -483,6 +485,7 @@
       "p50_t3_years": 17.92,
       "p90_t3_years": 22.23,
       "fail_gate_counts": {
+        "G2": 200,
         "G3": 200,
         "G7": 1
       }
@@ -529,12 +532,14 @@
     "agent2-wildcard-v7-rope-equalized": {
       "n_draws": 200,
       "varying_primitives": 44,
-      "pass_count": 200,
-      "survival_pct": 100.0,
+      "pass_count": 0,
+      "survival_pct": 0.0,
       "p10_t3_years": 20.72,
       "p50_t3_years": 20.99,
       "p90_t3_years": 21.23,
-      "fail_gate_counts": {}
+      "fail_gate_counts": {
+        "G2": 200
+      }
     }
   },
   "exp6_viable_family_census": [
@@ -569,6 +574,7 @@
       "temp_fill_m3": 535681.0,
       "peak_workers": 17732,
       "failing_gates": [
+        "G2",
         "G3"
       ]
     },
@@ -656,6 +662,7 @@
       "temp_fill_m3": 20000.0,
       "peak_workers": 31682,
       "failing_gates": [
+        "G2",
         "G5",
         "G6",
         "G7"
@@ -674,6 +681,7 @@
       "temp_fill_m3": 197543.0,
       "peak_workers": 32215,
       "failing_gates": [
+        "G2",
         "G6",
         "G7"
       ]
@@ -708,6 +716,7 @@
       "temp_fill_m3": 509920.0,
       "peak_workers": 13890,
       "failing_gates": [
+        "G2",
         "G3"
       ]
     },
@@ -826,6 +835,7 @@
       "temp_fill_m3": 107074.0,
       "peak_workers": 13950,
       "failing_gates": [
+        "G2",
         "G6",
         "G7"
       ]
@@ -843,6 +853,7 @@
       "temp_fill_m3": 37354.0,
       "peak_workers": 7434,
       "failing_gates": [
+        "G2",
         "G6",
         "G7"
       ]
@@ -910,6 +921,7 @@
       "temp_fill_m3": 186881.0,
       "peak_workers": 8812,
       "failing_gates": [
+        "G2",
         "G3",
         "G6",
         "G7"
@@ -925,6 +937,7 @@
         "p50_years": 20.18,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -937,6 +950,7 @@
         "p50_years": 19.98,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -949,6 +963,7 @@
         "p50_years": 19.43,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -961,6 +976,7 @@
         "p50_years": 19.16,
         "on_time_pct": 100.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -973,6 +989,7 @@
         "p50_years": 28.47,
         "on_time_pct": 22.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -985,6 +1002,7 @@
         "p50_years": 20.18,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -997,6 +1015,7 @@
         "p50_years": 17.22,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1009,6 +1028,7 @@
         "p50_years": 17.11,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": false,
@@ -1021,6 +1041,7 @@
         "p50_years": 20.18,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1033,6 +1054,7 @@
         "p50_years": 15.79,
         "on_time_pct": 100.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1045,6 +1067,7 @@
         "p50_years": 25.58,
         "on_time_pct": 72.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1057,6 +1080,7 @@
         "p50_years": 19.32,
         "on_time_pct": 100.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1069,6 +1093,7 @@
         "p50_years": 24.32,
         "on_time_pct": 85.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1081,6 +1106,7 @@
         "p50_years": 18.05,
         "on_time_pct": 100.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1093,6 +1119,7 @@
         "p50_years": 21.04,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3",
           "G7"
         ],
@@ -1106,6 +1133,7 @@
         "p50_years": 20.18,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1118,6 +1146,7 @@
         "p50_years": 20.18,
         "on_time_pct": 98.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1130,6 +1159,7 @@
         "p50_years": 19.65,
         "on_time_pct": 100.0,
         "failing_gates": [
+          "G2",
           "G3"
         ],
         "quarry_bound": true,
@@ -1956,6 +1986,7 @@
       "declared_seating_kpa": 0,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
+        "G2",
         "G3"
       ],
       "years": 18.3,
@@ -2063,6 +2094,7 @@
       "declared_seating_kpa": 0,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
+        "G2",
         "G3",
         "G6",
         "G7"

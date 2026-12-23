@@ -2,9 +2,9 @@
   "plan_id": "levers-granite-ramp",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:a4f3069b587fc1d6",
+  "input_hash": "sha256:2bf1c0e3e115881c",
   "overall_physics_verdict": "HARD_FAIL",
-  "detailed_verdict": "BUDGET_EXCEEDED",
+  "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",
   "gates": {
     "G1": {
@@ -31,17 +31,19 @@
     "G2": {
       "gate_id": "G2",
       "name": "3D Geometric Clearance, Taper Crunch & Sightlines",
-      "status": "MARGINAL",
-      "min_margin": 5.0,
+      "status": "HARD_FAIL",
+      "min_margin": -0.283,
       "governing_equation": "L_run <= L_plateau (all faces); W_req <= 0.9*L_side; zigzag_run >= 12 m",
-      "worst_elevation_m": 0.0,
-      "worst_course": 1,
+      "worst_elevation_m": 54.09,
+      "worst_course": 66,
       "details": {
         "heaviest_megalith_length_m": 7.5,
         "megalith_has_turns": false,
         "corners_exposed": 4
       },
-      "violations": [],
+      "violations": [
+        "Phase 'all_course_levers': on 140 steps less than half of the block's depth is supported (worst 36% at Course 66), so it tips off without step_staging"
+      ],
       "conditions": [
         "Phase 'all_course_levers': bulk step-lever tread width 0.43 m < 1.26 m required for 1.40 m block + lever crew footing (unshored step-levering requires wide-stepped faces, not 51.8 deg slope)"
       ]
@@ -170,8 +172,8 @@
   "bottleneck_summary": [
     "G7 (HARD_FAIL, margin=-0.65 at z=0 m): Coupled schedule (41.6 yr incl. 0.0 yr granite stall & 0.0 yr transitions) exceeds 27.0 yr limit",
     "G6 (HARD_FAIL, margin=-0.54 at z=1 m): Total stacking + monolith + temp-works + transition duration (41.6 yr) exceeds plan limit (27.0 yr)",
-    "G5 (PASS, margin=+0.48 at z=49 m): Traction, Crew/Animal Density & Runaway Safety",
-    "G1 (PASS, margin=+0.99 at z=147 m): Mass, Volume & Spoil-Sink Closure"
+    "G2 (HARD_FAIL, margin=-0.28 at z=54 m): Phase 'all_course_levers': on 140 steps less than half of the block's depth is supported (worst 36% at Course 66), so it tips off without step_staging",
+    "G5 (PASS, margin=+0.48 at z=49 m): Traction, Crew/Animal Density & Runaway Safety"
   ],
   "concordance": {
     "category": "ATTESTED",

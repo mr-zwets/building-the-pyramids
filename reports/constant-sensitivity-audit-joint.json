@@ -132,16 +132,18 @@
    "years_p50": 19.16,
    "years_p90": 22.6,
    "fail_gate_counts": {
+    "G2": 400,
     "G3": 400
    }
   },
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
-   "baseline": "CONDITIONAL",
-   "pass_fraction": 0.8725,
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.0,
    "years_p10": 16.78,
    "years_p50": 21.5,
    "years_p90": 27.3,
    "fail_gate_counts": {
+    "G2": 400,
     "G6": 51,
     "G7": 51
    }
@@ -166,12 +168,14 @@
    "fail_gate_counts": {}
   },
   "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": {
-   "baseline": "CONDITIONAL",
-   "pass_fraction": 1.0,
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.0,
    "years_p10": 20.27,
    "years_p50": 23.15,
    "years_p90": 27.3,
-   "fail_gate_counts": {}
+   "fail_gate_counts": {
+    "G2": 400
+   }
   },
   "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": {
    "baseline": "HARD_FAIL",
@@ -187,11 +191,12 @@
   },
   "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
    "baseline": "HARD_FAIL",
-   "pass_fraction": 0.1375,
+   "pass_fraction": 0.0,
    "years_p10": 19.92,
    "years_p50": 43.62,
    "years_p90": 81.79,
    "fail_gate_counts": {
+    "G2": 400,
     "G6": 292,
     "G7": 345
    }
@@ -215,6 +220,7 @@
    "years_p50": 30.57,
    "years_p90": 42.61,
    "fail_gate_counts": {
+    "G2": 400,
     "G3": 400,
     "G6": 247,
     "G7": 249
@@ -336,6 +342,7 @@
    "years_p50": 40.08,
    "years_p90": 76.99,
    "fail_gate_counts": {
+    "G2": 400,
     "G4": 173,
     "G5": 400,
     "G6": 284,
@@ -422,6 +429,7 @@
    "years_p50": 19.08,
    "years_p90": 22.45,
    "fail_gate_counts": {
+    "G2": 400,
     "G3": 400
    }
   },
@@ -445,6 +453,7 @@
    "years_p50": 35.75,
    "years_p90": 48.75,
    "fail_gate_counts": {
+    "G2": 400,
     "G3": 400,
     "G6": 328,
     "G7": 328
@@ -457,6 +466,7 @@
    "years_p50": 45.09,
    "years_p90": 59.34,
    "fail_gate_counts": {
+    "G2": 400,
     "G6": 400,
     "G7": 400
    }
@@ -480,6 +490,7 @@
    "years_p50": 50.59,
    "years_p90": 66.88,
    "fail_gate_counts": {
+    "G2": 400,
     "G6": 400,
     "G7": 400
    }
@@ -515,6 +526,7 @@
    "years_p50": 41.53,
    "years_p90": 54.4,
    "fail_gate_counts": {
+    "G2": 400,
     "G6": 400,
     "G7": 400
    }
@@ -533,28 +545,6 @@
   }
  },
  "drivers": {
-  "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": [
-   [
-    "shift_heat_factor_2shift",
-    -0.1806
-   ],
-   [
-    "two_shift_daily_mult",
-    -0.1788
-   ],
-   [
-    "lever_step_cycle_s",
-    0.0858
-   ],
-   [
-    "pace_ref_mu",
-    0.0472
-   ],
-   [
-    "shift_heat_factor_1shift",
-    -0.0396
-   ]
-  ],
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": [
    [
     "quarrymen_per_m_face",

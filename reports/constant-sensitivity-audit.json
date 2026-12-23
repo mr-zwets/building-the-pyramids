@@ -18,14 +18,17 @@
    "verdict": "HARD_FAIL",
    "years": 18.3,
    "fails": [
+    "G2",
     "G3"
    ],
    "headcount": 17732.0
   },
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
-   "verdict": "CONDITIONAL",
+   "verdict": "HARD_FAIL",
    "years": 20.82,
-   "fails": [],
+   "fails": [
+    "G2"
+   ],
    "headcount": 24544.0
   },
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": {
@@ -41,9 +44,11 @@
    "headcount": 12850.0
   },
   "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": {
-   "verdict": "CONDITIONAL",
+   "verdict": "HARD_FAIL",
    "years": 22.44,
-   "fails": [],
+   "fails": [
+    "G2"
+   ],
    "headcount": 12907.0
   },
   "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": {
@@ -58,6 +63,7 @@
    "verdict": "HARD_FAIL",
    "years": 41.59,
    "fails": [
+    "G2",
     "G6",
     "G7"
    ],
@@ -77,6 +83,7 @@
    "verdict": "HARD_FAIL",
    "years": 27.73,
    "fails": [
+    "G2",
     "G3",
     "G6",
     "G7"
@@ -167,6 +174,7 @@
    "verdict": "HARD_FAIL",
    "years": 38.19,
    "fails": [
+    "G2",
     "G5",
     "G6",
     "G7"
@@ -233,6 +241,7 @@
    "verdict": "HARD_FAIL",
    "years": 18.2,
    "fails": [
+    "G2",
     "G3"
    ],
    "headcount": 13890.0
@@ -250,6 +259,7 @@
    "verdict": "HARD_FAIL",
    "years": 35.12,
    "fails": [
+    "G2",
     "G3",
     "G6",
     "G7"
@@ -260,6 +270,7 @@
    "verdict": "HARD_FAIL",
    "years": 43.94,
    "fails": [
+    "G2",
     "G6",
     "G7"
    ],
@@ -277,6 +288,7 @@
    "verdict": "HARD_FAIL",
    "years": 49.15,
    "fails": [
+    "G2",
     "G6",
     "G7"
    ],
@@ -303,6 +315,7 @@
    "verdict": "HARD_FAIL",
    "years": 40.79,
    "fails": [
+    "G2",
     "G6",
     "G7"
    ],
@@ -2832,56 +2845,7 @@
        ]
       }
      ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-       "from": [
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      },
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": [
-        "G3",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G6",
-        "G7"
-       ]
-      },
-      {
-       "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
-       "from": [
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      },
-      {
-       "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
-       "from": [
-        "G3",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
@@ -2941,22 +2905,7 @@
        ]
       }
      ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
-       "from": [
-        "G3",
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -3157,7 +3106,230 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 266,
+   "line": 271,
+   "col": 23,
+   "end_col": 26,
+   "value": 0.5,
+   "code": "if share < 0.5:",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.75": {
+     "new_value": 0.375,
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": "HARD_FAIL",
+       "to": "CONDITIONAL",
+       "fails": []
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+       "from": "HARD_FAIL",
+       "to": "CONDITIONAL",
+       "fails": []
+      }
+     ],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G3"
+       ]
+      },
+      {
+       "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+       "from": [
+        "G2",
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G3"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
+       "from": [
+        "G2",
+        "G3",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G3",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G6",
+        "G7"
+       ]
+      }
+     ],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.25": {
+     "new_value": 0.625,
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G2"
+       ]
+      }
+     ],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 3,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "line": 272,
+   "col": 32,
+   "end_col": 35,
+   "value": 0.5,
+   "code": "n_tip = sum(s < 0.5 for s, _ in shares)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.75": {
+     "new_value": 0.375,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.25": {
+     "new_value": 0.625,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "line": 274,
+   "col": 63,
+   "end_col": 66,
+   "value": 0.5,
+   "code": "g2_min_margin = min(g2_min_margin, share / 0.5 - 1.0)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.75": {
+     "new_value": 0.375,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.25": {
+     "new_value": 0.625,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "line": 280,
+   "col": 42,
+   "end_col": 45,
+   "value": 100,
+   "code": "f\"(worst {share * 100:.0f}% at Course {worst}), so it tips off without step_staging\",",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.75": {
+     "new_value": 75,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    },
+    "1.25": {
+     "new_value": 125,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.0,
+     "max_rel_delta_headcount": 0.0
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.0,
+   "max_rel_delta_headcount": 0.0
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "line": 286,
    "col": 46,
    "end_col": 50,
    "value": 1.05,
@@ -3186,7 +3358,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 275,
+   "line": 295,
    "col": 85,
    "end_col": 88,
    "value": 3.0,
@@ -3215,7 +3387,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 278,
+   "line": 298,
    "col": 34,
    "end_col": 38,
    "value": 1.05,
@@ -3244,7 +3416,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 278,
+   "line": 298,
    "col": 52,
    "end_col": 56,
    "value": 0.9,
@@ -3273,7 +3445,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 308,
+   "line": 328,
    "col": 27,
    "end_col": 31,
    "value": 0.9,
@@ -3302,7 +3474,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 309,
+   "line": 329,
    "col": 29,
    "end_col": 33,
    "value": 0.9,
@@ -3331,7 +3503,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 329,
+   "line": 349,
    "col": 20,
    "end_col": 23,
    "value": 0.5,
@@ -3357,26 +3529,19 @@
     },
     "1.25": {
      "new_value": 0.625,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
-       "from": "HARD_FAIL",
-       "to": "CONDITIONAL",
-       "fails": []
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 335,
+   "line": 355,
    "col": 19,
    "end_col": 22,
    "value": 4.0,
@@ -3402,26 +3567,19 @@
     },
     "1.25": {
      "new_value": 5.0,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
-       "from": "HARD_FAIL",
-       "to": "CONDITIONAL",
-       "fails": []
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 349,
+   "line": 369,
    "col": 75,
    "end_col": 79,
    "value": 0.75,
@@ -3450,7 +3608,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 372,
+   "line": 392,
    "col": 67,
    "end_col": 71,
    "value": 0.85,
@@ -3479,7 +3637,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 376,
+   "line": 396,
    "col": 42,
    "end_col": 46,
    "value": 0.85,
@@ -3508,7 +3666,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 420,
+   "line": 440,
    "col": 62,
    "end_col": 66,
    "value": 45.0,
@@ -3537,7 +3695,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 420,
+   "line": 440,
    "col": 97,
    "end_col": 101,
    "value": 41.5,
@@ -3566,7 +3724,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 429,
+   "line": 449,
    "col": 26,
    "end_col": 29,
    "value": 0.5,
@@ -3576,30 +3734,8 @@
    "effects": {
     "0.75": {
      "new_value": 0.375,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G2"
-       ]
-      }
-     ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
-       "from": [
-        "G6",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -3611,13 +3747,13 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 431,
+   "line": 451,
    "col": 50,
    "end_col": 53,
    "value": 0.5,
@@ -3646,7 +3782,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 453,
+   "line": 473,
    "col": 57,
    "end_col": 60,
    "value": 1.5,
@@ -3675,7 +3811,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 464,
+   "line": 484,
    "col": 79,
    "end_col": 83,
    "value": 0.75,
@@ -3704,7 +3840,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 491,
+   "line": 511,
    "col": 27,
    "end_col": 31,
    "value": 0.12,
@@ -4589,11 +4725,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -4977,16 +5115,7 @@
    "effects": {
     "0.75": {
      "new_value": 1,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
@@ -4998,6 +5127,16 @@
         "G2",
         "G4",
         "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
        ]
       },
       {
@@ -5017,10 +5156,12 @@
       {
        "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -5034,14 +5175,6 @@
      "new_value": 3,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
        "from": "CONDITIONAL",
        "to": "HARD_FAIL",
@@ -5051,14 +5184,6 @@
       },
       {
        "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
-       "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
        "from": "CONDITIONAL",
        "to": "HARD_FAIL",
        "fails": [
@@ -5082,10 +5207,32 @@
       {
        "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
        "from": [
+        "G2",
         "G3"
        ],
        "to": [
+        "G2",
         "G3",
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
         "G4"
        ]
       },
@@ -5116,11 +5263,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3",
         "G4",
         "G6",
@@ -5270,9 +5419,11 @@
       {
        "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
        "from": [
+        "G2",
         "G3"
        ],
        "to": [
+        "G2",
         "G3",
         "G4"
        ]
@@ -5292,11 +5443,13 @@
       {
        "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3",
         "G4",
         "G6",
@@ -5306,10 +5459,12 @@
       {
        "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -5328,10 +5483,12 @@
       {
        "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -5362,10 +5519,12 @@
       {
        "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -5388,7 +5547,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 5,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -6897,10 +7056,12 @@
       {
        "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -7229,10 +7390,12 @@
       {
        "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -7241,11 +7404,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -7255,10 +7420,12 @@
       {
        "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -8617,11 +8784,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -8687,14 +8856,6 @@
      "new_value": 3,
      "verdict_flips": [
       {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
        "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
        "from": "CONDITIONAL",
        "to": "HARD_FAIL",
@@ -8704,14 +8865,6 @@
       },
       {
        "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G4"
-       ]
-      },
-      {
-       "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
        "from": "CONDITIONAL",
        "to": "HARD_FAIL",
        "fails": [
@@ -8735,10 +8888,32 @@
       {
        "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
        "from": [
+        "G2",
         "G3"
        ],
        "to": [
+        "G2",
         "G3",
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
         "G4"
        ]
       },
@@ -8755,10 +8930,12 @@
       {
        "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -8781,11 +8958,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3",
         "G4",
         "G6",
@@ -8891,11 +9070,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -8949,9 +9130,11 @@
       {
        "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
        "from": [
+        "G2",
         "G3"
        ],
        "to": [
+        "G2",
         "G3",
         "G4"
        ]
@@ -8971,11 +9154,13 @@
       {
        "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3",
         "G4",
         "G6",
@@ -8985,10 +9170,12 @@
       {
        "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -9007,10 +9194,12 @@
       {
        "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -9041,10 +9230,12 @@
       {
        "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -9067,7 +9258,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 4,
+   "n_flips": 2,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -10026,10 +10217,12 @@
       {
        "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
        "from": [
+        "G2",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G6",
         "G7"
@@ -12007,7 +12200,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 396,
+   "line": 403,
    "col": 72,
    "end_col": 75,
    "value": 0.5,
@@ -12036,7 +12229,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 404,
+   "line": 411,
    "col": 56,
    "end_col": 60,
    "value": 0.1,
@@ -12065,7 +12258,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 405,
+   "line": 412,
    "col": 48,
    "end_col": 52,
    "value": 0.1,
@@ -12094,7 +12287,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 405,
+   "line": 412,
    "col": 79,
    "end_col": 83,
    "value": 0.1,
@@ -12123,7 +12316,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 415,
+   "line": 422,
    "col": 37,
    "end_col": 41,
    "value": 26.2,
@@ -12164,7 +12357,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 416,
+   "line": 423,
    "col": 28,
    "end_col": 32,
    "value": 0.12,
@@ -12193,7 +12386,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 416,
+   "line": 423,
    "col": 87,
    "end_col": 91,
    "value": 0.85,
@@ -12234,7 +12427,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 420,
+   "line": 427,
    "col": 25,
    "end_col": 29,
    "value": 0.65,
@@ -12263,7 +12456,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 422,
+   "line": 429,
    "col": 43,
    "end_col": 47,
    "value": 1.15,
@@ -12304,7 +12497,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 422,
+   "line": 429,
    "col": 62,
    "end_col": 66,
    "value": 0.35,
@@ -12333,7 +12526,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 423,
+   "line": 430,
    "col": 71,
    "end_col": 75,
    "value": 0.05,
@@ -12362,7 +12555,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 426,
+   "line": 433,
    "col": 43,
    "end_col": 49,
    "value": 2400.0,
@@ -12403,7 +12596,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 426,
+   "line": 433,
    "col": 52,
    "end_col": 55,
    "value": 3.8,
@@ -12444,7 +12637,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 427,
+   "line": 434,
    "col": 32,
    "end_col": 36,
    "value": 0.65,
@@ -12473,7 +12666,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 436,
+   "line": 443,
    "col": 90,
    "end_col": 93,
    "value": 1000.0,
@@ -12502,7 +12695,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 438,
+   "line": 445,
    "col": 68,
    "end_col": 72,
    "value": 0.65,
@@ -12531,7 +12724,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 441,
+   "line": 448,
    "col": 31,
    "end_col": 34,
    "value": 8.0,
@@ -12560,7 +12753,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 441,
+   "line": 448,
    "col": 82,
    "end_col": 85,
    "value": 4.0,
@@ -12601,7 +12794,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 443,
+   "line": 450,
    "col": 70,
    "end_col": 74,
    "value": 0.05,
@@ -12630,7 +12823,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 443,
+   "line": 450,
    "col": 79,
    "end_col": 83,
    "value": 0.1,
@@ -12659,7 +12852,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 445,
+   "line": 452,
    "col": 79,
    "end_col": 81,
    "value": 20,
@@ -12688,7 +12881,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 445,
+   "line": 452,
    "col": 97,
    "end_col": 103,
    "value": 1500.0,
@@ -12717,7 +12910,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 453,
+   "line": 460,
    "col": 29,
    "end_col": 33,
    "value": 0.04,
@@ -12746,7 +12939,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 454,
+   "line": 461,
    "col": 56,
    "end_col": 60,
    "value": 0.04,
@@ -12775,7 +12968,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 454,
+   "line": 461,
    "col": 87,
    "end_col": 91,
    "value": 0.04,
@@ -12804,7 +12997,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 463,
+   "line": 470,
    "col": 55,
    "end_col": 58,
    "value": 8.0,
@@ -12833,7 +13026,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 467,
+   "line": 474,
    "col": 45,
    "end_col": 48,
    "value": 8.0,
@@ -12862,7 +13055,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 471,
+   "line": 478,
    "col": 31,
    "end_col": 32,
    "value": 4,
@@ -12891,7 +13084,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 471,
+   "line": 478,
    "col": 39,
    "end_col": 42,
    "value": 2.0,
@@ -12920,7 +13113,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 472,
+   "line": 479,
    "col": 66,
    "end_col": 69,
    "value": 8.0,
@@ -12949,7 +13142,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 473,
+   "line": 480,
    "col": 86,
    "end_col": 90,
    "value": 0.85,
@@ -12978,7 +13171,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 475,
+   "line": 482,
    "col": 90,
    "end_col": 92,
    "value": 10,
@@ -13007,7 +13200,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 476,
+   "line": 483,
    "col": 36,
    "end_col": 37,
    "value": 8,
@@ -13036,7 +13229,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 496,
+   "line": 503,
    "col": 55,
    "end_col": 59,
    "value": 0.1,
@@ -13065,7 +13258,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 496,
+   "line": 503,
    "col": 76,
    "end_col": 80,
    "value": 26.2,
@@ -13094,7 +13287,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 497,
+   "line": 504,
    "col": 34,
    "end_col": 38,
    "value": 0.12,
@@ -13123,7 +13316,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 497,
+   "line": 504,
    "col": 93,
    "end_col": 97,
    "value": 0.85,
@@ -13152,7 +13345,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 501,
+   "line": 508,
    "col": 29,
    "end_col": 33,
    "value": 0.65,
@@ -13181,7 +13374,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 503,
+   "line": 510,
    "col": 47,
    "end_col": 51,
    "value": 1.15,
@@ -13210,7 +13403,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 503,
+   "line": 510,
    "col": 66,
    "end_col": 70,
    "value": 0.35,
@@ -13239,7 +13432,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 504,
+   "line": 511,
    "col": 77,
    "end_col": 81,
    "value": 0.05,
@@ -13268,7 +13461,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 508,
+   "line": 515,
    "col": 24,
    "end_col": 27,
    "value": 3.8,
@@ -13297,7 +13490,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 509,
+   "line": 516,
    "col": 78,
    "end_col": 81,
    "value": 4.0,
@@ -13326,7 +13519,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 510,
+   "line": 517,
    "col": 33,
    "end_col": 36,
    "value": 8.0,
@@ -13355,7 +13548,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 510,
+   "line": 517,
    "col": 42,
    "end_col": 45,
    "value": 3.5,
@@ -13384,7 +13577,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 510,
+   "line": 517,
    "col": 69,
    "end_col": 73,
    "value": 0.45,
@@ -13413,7 +13606,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 510,
+   "line": 517,
    "col": 76,
    "end_col": 79,
    "value": 2.0,
@@ -13442,7 +13635,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 512,
+   "line": 519,
    "col": 47,
    "end_col": 53,
    "value": 2400.0,
@@ -13471,7 +13664,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 514,
+   "line": 521,
    "col": 83,
    "end_col": 87,
    "value": 35.0,
@@ -13500,7 +13693,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 515,
+   "line": 522,
    "col": 28,
    "end_col": 32,
    "value": 80.0,
@@ -13529,7 +13722,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 515,
+   "line": 522,
    "col": 76,
    "end_col": 80,
    "value": 0.15,
@@ -13558,7 +13751,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 515,
+   "line": 522,
    "col": 85,
    "end_col": 89,
    "value": 0.65,
@@ -13587,7 +13780,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 517,
+   "line": 524,
    "col": 36,
    "end_col": 40,
    "value": 0.65,
@@ -13616,7 +13809,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 526,
+   "line": 533,
    "col": 86,
    "end_col": 89,
    "value": 1000.0,
@@ -13645,7 +13838,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 528,
+   "line": 535,
    "col": 72,
    "end_col": 76,
    "value": 0.65,
@@ -13674,7 +13867,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 531,
+   "line": 538,
    "col": 35,
    "end_col": 38,
    "value": 8.0,
@@ -13703,7 +13896,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 531,
+   "line": 538,
    "col": 71,
    "end_col": 74,
    "value": 4.0,
@@ -13732,7 +13925,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 533,
+   "line": 540,
    "col": 74,
    "end_col": 78,
    "value": 0.05,
@@ -13761,7 +13954,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 533,
+   "line": 540,
    "col": 83,
    "end_col": 87,
    "value": 0.1,
@@ -13790,7 +13983,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 535,
+   "line": 542,
    "col": 83,
    "end_col": 85,
    "value": 20,
@@ -13819,7 +14012,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 535,
+   "line": 542,
    "col": 101,
    "end_col": 107,
    "value": 1500.0,
@@ -13848,7 +14041,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 541,
+   "line": 548,
    "col": 61,
    "end_col": 64,
    "value": 2.5,
@@ -13877,11 +14070,11 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 549,
+   "line": 556,
    "col": 34,
    "end_col": 35,
    "value": 8,
-   "code": "req_capstan_men = max(8, math.ceil(steady_pull_n / (f_hum_sus * eff_ma)))",
+   "code": "req_capstan_men = max(8, math.ceil(steady_pull_n * meg_rope_turn / (f_hum_sus * eff_ma)))",
    "cited_nearby": true,
    "identity": false,
    "effects": {
@@ -13906,7 +14099,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 557,
+   "line": 564,
    "col": 24,
    "end_col": 27,
    "value": 256,
@@ -13935,7 +14128,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 557,
+   "line": 564,
    "col": 55,
    "end_col": 58,
    "value": 3.0,
@@ -13964,7 +14157,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 557,
+   "line": 564,
    "col": 62,
    "end_col": 65,
    "value": 160,
@@ -13993,7 +14186,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 562,
+   "line": 569,
    "col": 24,
    "end_col": 26,
    "value": 64,
@@ -14022,7 +14215,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 562,
+   "line": 569,
    "col": 54,
    "end_col": 57,
    "value": 4.5,
@@ -14051,7 +14244,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 562,
+   "line": 569,
    "col": 61,
    "end_col": 63,
    "value": 96,
@@ -14131,9 +14324,11 @@
       {
        "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
        "from": [
+        "G2",
         "G3"
        ],
        "to": [
+        "G2",
         "G3",
         "G5"
        ]
@@ -14164,9 +14359,11 @@
       {
        "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
        "from": [
+        "G2",
         "G3"
        ],
        "to": [
+        "G2",
         "G3",
         "G5"
        ]
@@ -14617,11 +14814,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },
@@ -18504,11 +18703,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },
@@ -22369,11 +22570,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -22442,11 +22645,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -22486,11 +22691,13 @@
       {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
+        "G2",
         "G5",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G4",
         "G5",
         "G6",
@@ -22646,11 +22853,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },
@@ -22844,11 +23053,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },
@@ -23521,11 +23732,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },
@@ -23633,11 +23846,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },
@@ -23687,11 +23902,13 @@
       {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
+        "G2",
         "G3",
         "G6",
         "G7"
        ],
        "to": [
+        "G2",
         "G3"
        ]
       },

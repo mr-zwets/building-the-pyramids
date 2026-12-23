@@ -2,9 +2,9 @@
   "plan_id": "p4-dreamer-resonant-swing-stair",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:253bf8687255953b",
-  "overall_physics_verdict": "CONDITIONAL",
-  "detailed_verdict": "CONDITIONAL",
+  "input_hash": "sha256:53db0fd15ee9b539",
+  "overall_physics_verdict": "HARD_FAIL",
+  "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",
   "gates": {
     "G1": {
@@ -31,17 +31,19 @@
     "G2": {
       "gate_id": "G2",
       "name": "3D Geometric Clearance, Taper Crunch & Sightlines",
-      "status": "MARGINAL",
-      "min_margin": 0.2304,
+      "status": "HARD_FAIL",
+      "min_margin": -0.0942,
       "governing_equation": "L_run <= L_plateau (all faces); W_req <= 0.9*L_side; zigzag_run >= 12 m",
       "worst_elevation_m": 130.34,
-      "worst_course": 186,
+      "worst_course": 187,
       "details": {
         "heaviest_megalith_length_m": 7.5,
         "megalith_has_turns": false,
         "corners_exposed": 4
       },
-      "violations": [],
+      "violations": [
+        "Phase 'summit-levers': on 14 steps less than half of the block's depth is supported (worst 45% at Course 187), so it tips off without step_staging"
+      ],
       "conditions": [
         "Phase 'summit-levers': levers work from steps only 0.43 m deep near the top (the scaffolding this needs is not designed or charged)"
       ]
@@ -168,9 +170,9 @@
   "embodied_mechanical_energy_tj": 12.75,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
+    "G2 (HARD_FAIL, margin=-0.09 at z=130 m): Phase 'summit-levers': on 14 steps less than half of the block's depth is supported (worst 45% at Course 187), so it tips off without step_staging",
     "G5 (MARGINAL, margin=-0.17 at z=49 m): Phase 'swing-stair-lower': requires 367 haulers per block, exceeding approach lane packing capacity (344)",
     "G7 (PASS, margin=+0.16 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
-    "G2 (MARGINAL, margin=+0.23 at z=130 m): Phase 'summit-levers': levers work from steps only 0.43 m deep near the top (the scaffolding this needs is not designed or charged)",
     "G6 (PASS, margin=+0.25 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
   ],
   "concordance": {
@@ -319,6 +321,6 @@
     "phase0_lanes_up_plus1": -2.74,
     "pessimistic_t3_corner": 2.82
   },
-  "primitive_survival_fraction": 0.667,
+  "primitive_survival_fraction": 0.0,
   "engine_constant_pass_rate": null
 }

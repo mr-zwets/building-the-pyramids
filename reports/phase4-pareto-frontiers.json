@@ -47,6 +47,7 @@
       "quarry_bound": false,
       "des_penalty": 1.008,
       "failing_gates": [
+        "G2",
         "G3",
         "G6",
         "G7"
@@ -317,6 +318,7 @@
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
+        "G2",
         "G5",
         "G6",
         "G7"
