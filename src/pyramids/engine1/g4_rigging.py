@@ -639,6 +639,15 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
             sig_flex = m_span / max(z_sec, 1e-3)
             flex_fos = gran_flex_pa / max(sig_flex, 1.0)
             g4_min_fos = min(g4_min_fos, flex_fos)
+            if flex_fos < 1.5:
+                g4_violations.append(
+                    soft(
+                        f"Megalith '{meg.id}': its own weight bends it to {sig_flex / 1e6:.1f} MPa over "
+                        f"{meg.clear_span_m:.1f} m, against a strength of {gran_flex_pa / 1e6:.1f} MPa "
+                        f"(FoS={flex_fos:.2f} < 1.50)",
+                        hard_if=flex_fos < 1.0,
+                    )
+                )
 
         if mp.final_lift_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE) or (
             meg_mass >= 25_000.0 and mp.delivery_mechanism in (EdgeType.LEVER_TIER, EdgeType.ROLLING_CRADLE)

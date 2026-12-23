@@ -80,7 +80,7 @@ lifting_phases:
   stands_on_ground: true
 - name: edge_channel
   course_start: 113
-  course_end: 190
+  course_end: 188
   edge_type: integrated_edge_ramp
   active_faces:
   - east
@@ -104,7 +104,7 @@ lifting_phases:
   face_interface_cohesion_pa: 0.0
   stands_on_ground: false
 - name: apex-levers
-  course_start: 191
+  course_start: 189
   course_end: 210
   edge_type: lever_tier
   active_faces:

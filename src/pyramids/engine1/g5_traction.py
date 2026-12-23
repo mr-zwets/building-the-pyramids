@@ -95,6 +95,19 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 soft(f"Phase '{phase.name}': inclined haulage lacks physical runaway-arrest hardware")
             )
 
+        # Face tracks, and invented lines that are pulled directly without a rope turn above (v4.25)
+        shifts = plan.disputed_assumptions.shifts_per_day
+        on_face = phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
+        if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
+            drive = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.drive_mode
+            on_face = drive == "direct_haul" and phase.rope_redirection == "none"
+        if phase.edge_type == EdgeType.FLANK_TRACK and not has_hardened_tech:
+            g5_violations.append(
+                soft(
+                    f"Phase '{phase.name}': no trial of hauling blocks straight up a pyramid's face is known"
+                )
+            )
+
         # Check G5 traction against HEAVIEST block in the phase (closes c_end lightest-course loophole!)
         # Geopolymer slurry baskets carry <=300 kg payloads, matching G4!
         # Course 1 is set at z = 0 and never climbs the ramp, so the ramp starts at the next course
@@ -122,14 +135,22 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
             else phase.grade_tan_theta
         )
+        slips = grade > primitives.masonry_joint_mu.pick(corner)  # nobody stands on a bare slope this steep
+        if on_face and slips and phase.edge_type == EdgeType.NOVEL_EDGE and phase.haul_unit == "human_gang":
+            g5_violations.append(
+                soft(
+                    f"Phase '{phase.name}': people work on a slope of {math.degrees(math.atan(grade)):.0f} degrees "
+                    f"(the steps or platforms they stand on are not checked)"
+                )
+            )
         if (
-            phase.edge_type == EdgeType.HATNUB_RAMP
+            phase.edge_type in ABUTTING_RAMPS
             and grade > ec.hatnub_max_grade.central
             and not has_hardened_tech
         ):
             g5_violations.append(
                 soft(
-                    f"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds engine cap "
+                    f"Phase '{phase.name}': ground ramp grade {grade:.2f} exceeds engine cap "
                     f"{ec.hatnub_max_grade.central:.2f} (hatnub_max_grade, unsourced)"
                 )
             )
@@ -172,11 +193,11 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 else 1.0
             )
             n_animals = max(1, math.ceil(hf.steady_pull_n * rope_turn / (f_ox * ox_foot)))
-            concurrent_ox = n_animals * max(1, phase.lanes_up * _ramp_channels(phase))
+            concurrent_ox = n_animals * max(1, phase.lanes_up * _ramp_channels(phase)) * shifts
             if plan.disputed_assumptions.draft_animals.oxen < concurrent_ox:
                 g5_violations.append(
                     f"Phase '{phase.name}': requires {concurrent_ox} concurrent oxen "
-                    f"({n_animals}/team x {phase.lanes_up * _ramp_channels(phase)} lanes) > "
+                    f"({n_animals}/team x {phase.lanes_up * _ramp_channels(phase)} lanes x {shifts} shifts) > "
                     f"{plan.disputed_assumptions.draft_animals.oxen} allocated"
                 )
             if n_animals > 24 and grade > 0.05:
@@ -195,7 +216,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             active_on_deck = n_animals * 2 + 16
         elif phase.haul_unit == "elephant_team":
             n_animals = max(1, math.ceil(hf.steady_pull_n * rope_turn / f_el))
-            concurrent_el = n_animals * max(1, phase.lanes_up * _ramp_channels(phase))
+            concurrent_el = n_animals * max(1, phase.lanes_up * _ramp_channels(phase)) * shifts
             if plan.disputed_assumptions.draft_animals.elephants < concurrent_el:
                 g5_violations.append(
                     f"Phase '{phase.name}': requires {concurrent_el} elephants ({n_animals}/team x "
@@ -223,12 +244,12 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                         f"{phase.corner_turn_pad_m:.1f} m pad is known"
                     )
                 )
-            if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE) and grade > 0.25:
+            if on_face and grade > 0.25:
                 g5_violations.append(
                     soft(
                         f"Phase '{phase.name}': {animals} would have to pull on a face of "
                         f"{math.degrees(math.atan(grade)):.0f} degrees, or fit on the deck above it (not checked)",
-                        hard_if=phase.rope_redirection == "none" and grade > 1.0,
+                        hard_if=phase.rope_redirection == "none" and slips,
                     )
                 )
 
@@ -362,7 +383,8 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 ]
                 rank_m = ec.hauler_rank_pitch_m.central
                 longest = max(team for _, team in trains)
-                train_m = math.ceil(longest / files_in_lane) * rank_m
+                sledge_m = ec.sledge_length_m.central
+                train_m = sledge_m + math.ceil(longest / files_in_lane) * rank_m  # with its sledge (v4.25)
                 if train_m > phase.corner_turn_pad_m:
                     dwell = (
                         ec.ramp_turn_180_dwell_s
@@ -375,7 +397,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                     )
                     g5_violations.append(
                         soft(
-                            f"Phase '{phase.name}': at each bend the crew of {longest} ({train_m:.0f} m long) is longer than the "
+                            f"Phase '{phase.name}': at each bend the crew of {longest} ({train_m:.0f} m long with its sledge) is longer than the "
                             f"{phase.corner_turn_pad_m:.1f} m pad; pulling round a post would take {math.ceil(longest * post)} people "
                             f"(room for {max_team_in_lane}), or levers must finish each turn. No extra people are charged, and "
                             f"the {turn_min:.1f} min allowed per turn was never measured"

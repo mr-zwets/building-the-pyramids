@@ -72,7 +72,9 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
         h_ramp = c_end.z_top_m
 
         if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:  # v4.21
-            road_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+            road_m = max(
+                max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m, phase.corner_turn_pad_m
+            )
             g3_violations.append(
                 soft(
                     f"Phase '{phase.name}': the wall behind the open channel, up to "
@@ -100,6 +102,13 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
             elif phase.retaining_wall_type == RUBBLE_RAMP:
                 fos_wall = RUBBLE_SLOPE_FOS  # the side slope is sized for it (gate_common.rubble_side_cot)
                 toe_mpa = (rho_fill * g * h_body) / 1e6
+                if not phase.stands_on_ground:  # a leaning one says so below
+                    g3_violations.append(
+                        soft(
+                            f"Phase '{phase.name}': only the side slope of a rubble ramp {h_ramp:.0f} m high is checked "
+                            f"(settlement, rain and shaking by the crews are not checked)"
+                        )
+                    )
             else:
                 # Clinging spiral ramps lean against the 51.84 deg masonry face (local fill depth ~12-18 m),
                 # and so do stacked zigzags; straight/Hatnub ramps stand full H!
@@ -134,6 +143,13 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                             soft(
                                 f"Phase '{phase.name}': a dry-laid stone ramp {h_ramp:.0f} m high is checked as one "
                                 f"rigid block (bulging, sliding between layers and settlement are not checked)"
+                            )
+                        )
+                    else:
+                        g3_violations.append(
+                            soft(
+                                f"Phase '{phase.name}': a ramp {h_ramp:.0f} m high of fill between stone walls is checked "
+                                f"as two rigid walls (bulging, sliding between layers and settlement are not checked)"
                             )
                         )
 

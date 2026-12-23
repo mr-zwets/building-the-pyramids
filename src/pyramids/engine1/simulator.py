@@ -408,6 +408,7 @@ def evaluate_plan(
             congestion_penalty=congestion_pen,
             n_runs=cfg.stochastic_runs,
             seed=cfg.seed,
+            lift_days=[w.lift_days for w in m.course_work],
         )
         if cfg.stochastic_runs > 0
         else None

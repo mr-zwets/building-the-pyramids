@@ -1,0 +1,212 @@
+plan_id: k4-dreamer-arris-oxen-swelling-jacks
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: No ramp. Oxen walk away over the level ground west and east of the pyramid; their ropes cross the arrises
+  over log rollers and pull sledges up tracks laid along the arrises of the south and north faces. The granite beams
+  ride up on the rising deck on stacks of dry wood that swell when wetted. Levers set the tip.
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 36000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 2
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 5
+  draft_animals:
+    donkeys: 500
+    oxen: 3000
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+novel_assumptions:
+- id: arris_ox_line
+  category: lifting
+  summary: Oxen on the level plain pull sledges up the pyramid's edges; the edge itself is the rope's turning point.
+  physical_mechanism: A track of greased timber rails runs up the stepped stone parallel to the arris (42 degrees
+    instead of 52). The haul ropes pass over a log roller at the rim of the working deck, turn onto the neighbouring
+    face, come down it, turn at a foot roller and end at ox teams that walk away over level ground. Energy comes
+    only from the oxen; there is no ballast. The empty sledge slides back by its own weight while the team walks
+    back. A pawl bar trails behind the sledge and falls behind each stone step.
+  quantitative_params:
+    max_payload_kg: 6500.0
+    effective_friction_mu_k: 0.18
+    breakaway_friction_mu_s: 0.25
+    cycle_time_s: 420
+    lane_width_m: 3.0
+    turn_pad_min_m: 4.5
+    mechanical_efficiency: 0.6
+    safety_factor_min: 1.5
+    rope_count: 5
+    rope_diameter_m: 0.06
+    timber_beam_section_m2: 0.16
+    timber_m3_per_line: 200.0
+    drive_mode: direct_haul
+    ballast_mode: none
+    contact_type: flat_sledge
+    mechanical_advantage: 1.0
+    energy_reset_mode: human_reset_paid
+  predicted_traces:
+  - Polished or grease-stained bands on core steps beside the four arrises, none in the middle of the faces
+  - Rope-burnished or socketed blocks at the arrises at every working level
+  - Trampled ox ground, dung and hoof-worn lanes west and east of the base, below the later cemeteries
+  - No remains of a large ramp
+  reconciliation_notes:
+  - Cattle bones at Heit el-Ghurab are mostly of young males eaten as beef, not of worn draught animals
+- id: swelling_wood_jack
+  category: lifting
+  summary: Granite beams ride up with the building on stacks of dry wood that swell when wetted.
+  physical_mechanism: Each beam lies on two stone piers with a stack of sun-dried planks beside each. Wetted planks
+    swell across the grain and lift the beam a few centimetres; stone shims are pushed into the piers, the wet planks
+    are drawn and dried in the sun, dry ones go in. The dryness of the desert air supplies the energy. The strokes
+    run while the course around the beam is laid; one declared cycle is one course of rise, and its time is only
+    the pause of the deck to close the bay under the beam.
+  quantitative_params:
+    max_payload_kg: 75000.0
+    effective_friction_mu_k: 0.055
+    breakaway_friction_mu_s: 0.08
+    cycle_time_s: 900.0
+    cycle_rise_m: 0.7
+    lane_width_m: 4.0
+    turn_pad_min_m: 10.0
+    mechanical_efficiency: 0.5
+    safety_factor_min: 2.0
+    rope_count: 40
+    rope_diameter_m: 0.08
+    timber_beam_section_m2: 0.36
+    timber_m3_per_line: 600.0
+    drive_mode: gantry_crane
+    ballast_mode: none
+    contact_type: flat_sledge
+    mechanical_advantage: 2.5
+    energy_reset_mode: human_reset_paid
+  predicted_traces:
+  - Stacked thin limestone shims and water stains in the core beside the King's Chamber
+  - Two bearing zones near the ends of each beam's underside, crushed or stained by wet wood
+  reconciliation_notes:
+  - Stone shims and gypsum are common in the core; their use as jacking piers is not reported
+lifting_phases:
+- name: arris_1_12_lines
+  course_start: 1
+  course_end: 75
+  edge_type: novel_edge
+  novel_assumption_ref: arris_ox_line
+  active_faces: &id001
+  - south
+  - north
+  grade_tan_theta: 0.9
+  lanes_up: 12
+  lanes_down: 0
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_sand
+  haul_unit: oxen_team
+  rope_redirection: rotating_sheave
+  rope_count: 5
+  rope_diameter_m: 0.06
+  runaway_arrest: ratchet_timber_posts
+  availability: 0.9
+- name: arris_2_8_lines
+  course_start: 76
+  course_end: 100
+  edge_type: novel_edge
+  novel_assumption_ref: arris_ox_line
+  active_faces: *id001
+  grade_tan_theta: 0.9
+  lanes_up: 8
+  lanes_down: 0
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_sand
+  haul_unit: oxen_team
+  rope_redirection: rotating_sheave
+  rope_count: 5
+  rope_diameter_m: 0.06
+  runaway_arrest: ratchet_timber_posts
+  availability: 0.9
+- name: arris_3_6_lines
+  course_start: 101
+  course_end: 120
+  edge_type: novel_edge
+  novel_assumption_ref: arris_ox_line
+  active_faces: *id001
+  grade_tan_theta: 0.9
+  lanes_up: 6
+  lanes_down: 0
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_sand
+  haul_unit: oxen_team
+  rope_redirection: rotating_sheave
+  rope_count: 5
+  rope_diameter_m: 0.06
+  runaway_arrest: ratchet_timber_posts
+  availability: 0.9
+- name: arris_4_4_lines
+  course_start: 121
+  course_end: 140
+  edge_type: novel_edge
+  novel_assumption_ref: arris_ox_line
+  active_faces: *id001
+  grade_tan_theta: 0.9
+  lanes_up: 4
+  lanes_down: 0
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_sand
+  haul_unit: oxen_team
+  rope_redirection: rotating_sheave
+  rope_count: 5
+  rope_diameter_m: 0.06
+  runaway_arrest: ratchet_timber_posts
+  availability: 0.9
+- name: arris_5_2_lines
+  course_start: 141
+  course_end: 175
+  edge_type: novel_edge
+  novel_assumption_ref: arris_ox_line
+  active_faces: *id001
+  grade_tan_theta: 0.9
+  lanes_up: 2
+  lanes_down: 0
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_sand
+  haul_unit: oxen_team
+  rope_redirection: rotating_sheave
+  rope_count: 5
+  rope_diameter_m: 0.06
+  runaway_arrest: ratchet_timber_posts
+  availability: 0.9
+- name: tip_levers
+  course_start: 176
+  course_end: 210
+  edge_type: lever_tier
+  active_faces: *id001
+  grade_tan_theta: 1.0
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  corner_turn_pad_m: 4.0
+  retaining_wall_type: internal_masonry
+  runaway_arrest: ratchet_timber_posts
+  step_staging: timber cribs lashed to the bosses of the course below hold each block on the narrow steps
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 0.0
+  final_lift_mechanism: novel_edge
+  novel_assumption_ref: swelling_wood_jack
+  grade_tan_theta: 1.5
+  corridor_width_m: 12.0
+  has_90deg_turns: false
+  rope_count: 40
+  rope_diameter_m: 0.08
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true

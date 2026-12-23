@@ -1,0 +1,82 @@
+plan_id: k3-minimalist
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: One rubble-and-clay ramp on the south side for blocks and granite, then one open channel left in the
+  outer courses where at most two sledges turn side by side, then levers only on the ten deep steps of the tip.
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 30000
+  labor_regime: permanent_professionals
+  quarry_active_benches: 5
+lifting_phases:
+- name: south_ramp
+  course_start: 1
+  course_end: 80
+  edge_type: straight_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.18
+  lanes_up: 6
+  lanes_down: 2
+  lane_width_m: 4.26
+  retaining_wall_type: rubble_clay_embankment
+  rope_count: 5
+  rope_diameter_m: 0.05
+- name: open_channel
+  course_start: 81
+  course_end: 174
+  edge_type: integrated_edge_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.145
+  lanes_up: 2
+  lanes_down: 1
+  lane_width_m: 4.26
+  corner_turn_pad_m: 16.6
+  retaining_wall_type: internal_masonry
+  rope_count: 5
+  rope_diameter_m: 0.05
+- name: open_channel_top
+  course_start: 175
+  course_end: 200
+  edge_type: integrated_edge_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.158
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 6.82
+  corner_turn_pad_m: 6.8
+  retaining_wall_type: internal_masonry
+  rope_count: 8
+  rope_diameter_m: 0.05
+- name: tip_levers
+  course_start: 201
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - south
+  - east
+  - north
+  - west
+  grade_tan_theta: 1.0
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  retaining_wall_type: internal_masonry
+  runaway_arrest: ratchet_timber_posts
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: straight_ramp
+  grade_tan_theta: 0.18
+  corridor_width_m: 21.3
+  has_90deg_turns: false
+  burst_heave_and_chock: true
+  rope_count: 24
+  rope_diameter_m: 0.07
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true

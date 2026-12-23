@@ -691,6 +691,11 @@ def evaluate_engine2_supply(
         rubble_dug_m3,
         engine1.reused_ramp_stone_m3,
     )
+    local = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    if stone is None and local is not None:  # v4.25
+        g7_violations.append(
+            soft(f"Main quarry '{local.id}': its volume was never measured, so its stone was not checked")
+        )
     if stone is not None:
         # Short of the central volume is a warning; short of the high end fails
         stone_margin = stone.central_margin if stone.central_margin >= 0.0 else min(stone.high_margin, 0.0)

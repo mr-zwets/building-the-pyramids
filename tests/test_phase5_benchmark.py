@@ -52,11 +52,13 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-22-w6-wildcard-resonant-swings": (BLOCKED, {"G2"}),  # v4.14: bare levers at the tip
     "2026-12-22-wildcard-inheritor": (BLOCKED, {"G2", "G7"}),  # reuses a ramp its channels still need
     "2026-12-23-dreamer-hide-cushions": (OPEN, set()),
+    "2026-12-23-dreamer-ropes-over-the-edge": (BLOCKED, {"G5"}),  # too few oxen for two shifts
     "2026-12-23-engineer-one-steep-ramp": (OPEN, set()),
     "2026-12-23-engineer-staged": (LATE, {"G6", "G7"}),
     "2026-12-23-leaning-rubble-ramp": (OPEN, set()),
     "2026-12-23-levers-granite-ramp": (BLOCKED, {"G2", "G6", "G7"}),
     "2026-12-23-mason-two-stone-ramps": (LATE, {"G7"}),  # v4.21: levers on the one side blocks reach
+    "2026-12-23-minimalist-one-rubble-ramp": (OPEN, set()),
     "2026-12-23-sequencer-road-of-missing-stone": (OPEN, set()),
     "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
 }
@@ -119,11 +121,11 @@ def test_staged_levers_lift_the_geometry_failure() -> None:
 
 
 def test_two_teams_on_the_engineers_corner_pads() -> None:
-    """v4.18: one team turns at a time. With two it was on time until v4.21; now it is 0.6 years late."""
+    """v4.18: one team turns at a time. With two it takes almost exactly its 27 years since v4.25."""
     one = _archived("2026-12-23-engineer-staged")
     two = _archived("2026-12-23-engineer-staged", turn_box_margin_m=0.3)
     assert one.estimated_years_total - two.estimated_years_total > 6.0
-    assert 27.0 < two.estimated_years_total < 28.0
+    assert two.estimated_years_total == pytest.approx(27.0, abs=0.1)
 
 
 def test_hard_realism_stress_pack_mechanisms() -> None:

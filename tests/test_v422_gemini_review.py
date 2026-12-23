@@ -141,7 +141,9 @@ def test_slippery_clay_does_not_make_people_faster() -> None:
 
 
 def test_corner_pads_shrink_while_a_channel_is_filled() -> None:
-    assert float(_run(SEQUENCER).gates["G6"].details["channel_refill_years"]) == pytest.approx(4.87, abs=0.05)
+    assert float(_run(SEQUENCER).gates["G6"].details["channel_refill_years"]) == pytest.approx(
+        4.09, abs=0.05
+    )  # 4.87 until v4.25
 
 
 @pytest.mark.parametrize(("pad", "blocked"), [(3.25, True), (3.35, False)])

@@ -240,10 +240,10 @@ def cmd_eval(
 
 
 def cmd_sensitivity(plan_path: Path | None = None) -> None:
-    site = load_site("giza-khufu")
     prims = load_primitives()
     target = plan_path or (repo_root() / "plans" / "baselines" / "02-hybrid-external-ramp.yaml")
     base = load_plan(target)
+    site = load_site(base.site_id)
     cfg = SimulatorConfig(supply_mode="infinite_base")
 
     print(f"=== Engine 1 Labor & Schedule Sensitivity ({base.plan_id}) ===")

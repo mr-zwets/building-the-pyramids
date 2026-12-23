@@ -42,6 +42,9 @@ from pyramids.engine2.ramp_kinematics import (
 from pyramids.engine2.schedule import CourseWork
 from pyramids.engine2.supply import labor_regime_factors
 
+# Machines and crews that pull directly, when the plan declares no ballast (direct haul since v4.25)
+UNBALLASTED_DRIVES = ("capstan_winch", "gantry_crane", "direct_haul")
+
 
 @dataclass(frozen=True)
 class G6Result:
@@ -153,7 +156,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     ) / max(labor_prof.power_multiplier, 0.1)
     crew_limits = [
         plan.disputed_assumptions.peak_workforce * ec.earthwork_crew_frac.central,
-        earthwork_worker_days / work_days_yr,
+        earthwork_worker_days
+        / work_days_yr,  # a small job is spread over a year instead of hiring a big crew
     ]
     if g1.ramp_work_area_m2 > 0.0:
         crew_limits.append(g1.ramp_work_area_m2 / ec.earthwork_m2_per_worker.central)
@@ -238,7 +242,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             elif na.energy_reset_mode == "human_reset_paid":
                 # v2.9 Modeling Dissent fix (Wildcard #9): continuous capstan/treadwheel crews (ballast_mode=none)
                 # walk inside drums without hauling stone ballast up stairs!
-                if na.drive_mode in ("capstan_winch", "gantry_crane") and na.ballast_mode == "none":
+                if na.drive_mode in UNBALLASTED_DRIVES and na.ballast_mode == "none":
                     eta_phys_max = min(na.mechanical_efficiency, 0.72)
                 else:
                     # Typed ballast_mode check (ZERO prose substring matching!)
@@ -357,8 +361,15 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             headway_s *= t3_pace_mult
 
         # Deck placement cap (realistic 25 min avg dwell incl. horizontal drag & mortar bedding)
+        # The open road takes room as well (v4.25)
+        free_m2 = c.area_m2
+        if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
+            road_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+            free_m2 -= channel_notch_m3(
+                1.0 / phase.grade_tan_theta, road_w, g1.tan_pyr_site, _ramp_channels(phase)
+            )
         max_deck_crews = max(
-            1, min(int(c.area_m2 / 45.0), int(plan.disputed_assumptions.peak_workforce * 0.08))
+            1, min(int(free_m2 / 45.0), int(plan.disputed_assumptions.peak_workforce * 0.08))
         )
         deck_cap_blocks_day = max_deck_crews * (net_daily_s / 1500.0)
 
@@ -383,7 +394,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         animal_w = (
             plan.disputed_assumptions.draft_animals.oxen * 450.0
             + plan.disputed_assumptions.draft_animals.elephants * 1800.0
-        )
+        ) / shifts_day  # each animal works one shift (v4.25)
         # Mechanical power delivered across all shifts (each worker works 1 shift = single_shift_net_s!)
         uses_animals = phase.haul_unit in ("oxen_team", "elephant_team")
         daily_mech_cap_j = (avail_per_shift * p_hum_w + (animal_w if uses_animals else 0.0)) * net_daily_s
@@ -401,7 +412,10 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         if ramp_blocks > 0.0:
             # The ramp's own stone comes up its lanes: half the way on the ground, all the way on the face, where
             # the ramp grows at its end. The years charged for ramp building in series already hold part (v4.21)
-            way = 0.5 if phase.edge_type in ABUTTING_RAMPS or phase.stands_on_ground else 1.0
+            half_way = phase.edge_type in ABUTTING_RAMPS or (
+                phase.stands_on_ground and phase.course_start == 1
+            )
+            way = 0.5 if half_way else 1.0
             with_ramp = max(
                 (c_blocks + ramp_blocks) / lane_blocks_day,
                 c_blocks / deck_cap_blocks_day,
@@ -458,7 +472,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         elif phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
             na_b = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
             if na_b.energy_reset_mode == "human_reset_paid" and not (
-                na_b.drive_mode in ("capstan_winch", "gantry_crane") and na_b.ballast_mode == "none"
+                na_b.drive_mode in UNBALLASTED_DRIVES and na_b.ballast_mode == "none"
             ):
                 needs_ballast_reset = True
         if needs_ballast_reset and not has_hardened_tech:
@@ -546,6 +560,10 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         path_m = rise_m / phase.grade_tan_theta
         mu_k = _effective_mu_k(phase.lubricant, phase.edge_type, plan, None, primitives, corner)
         works = min(1.0, phase.availability * labor_prof.availability_multiplier)
+        # The channel is filled over its whole height, so with the average block (v4.25)
+        rows = site.courses[phase.course_start - 1 : phase.course_end]
+        loads_per_kg = sum(c.height_m / c.typical_block_mass_kg for c in rows) / sum(c.height_m for c in rows)
+        c_fill = c_top.model_copy(update={"typical_block_mass_kg": 1.0 / loads_per_kg})
         # From the inside outward, one lane width at a time. A fill of full width would stand higher than the
         # road it is fed from and close it. Only the lanes outside the strip still carry stone (v4.21)
         for lanes in range(max(1, phase.lanes_up + phase.lanes_down), 0, -1):
@@ -560,10 +578,10 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             still_open = phase.model_copy(
                 update={"lanes_up": up, "lanes_down": down, "corner_turn_pad_m": pad_m}
             )
-            gap_s = max(_ramp_headway_parts_s(primitives, plan, still_open, c_top, mu_k, corner))
+            gap_s = max(_ramp_headway_parts_s(primitives, plan, still_open, c_fill, mu_k, corner))
             per_day = up * n_ch * (1.0 if down else 0.42) * works * net_daily_s / gap_s
             per_day /= 1.0 + labor_prof.breakage_rework_rate
-            refill_days += strip_m3 * rho_core / c_top.typical_block_mass_kg / max(per_day, 1.0)
+            refill_days += strip_m3 * rho_core / c_fill.typical_block_mass_kg / max(per_day, 1.0)
     channel_refill_years = refill_days / work_days_yr
 
     bulk_years = total_bulk_days / work_days_yr

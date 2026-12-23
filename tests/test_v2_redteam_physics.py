@@ -379,7 +379,10 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     # 2. Wildcard #5A: Lower-band z<=51 m lined low-head water-lock hybrid PASSES; arid or z>60 m FAILS G4!
     wlock = load_plan(repo_root() / "plans/wildcards/wildcard-water-lock-rescue-v1.yaml")
     rep_wl = evaluate_plan(khufu, prims, wlock, cfg)
-    assert {g for g, r in rep_wl.gates.items() if r.violations} == {"G2"}  # v4.1 edge channels overlap
+    assert {g for g, r in rep_wl.gates.items() if r.violations} == {
+        "G2",
+        "G7",
+    }  # v4.1 edge channels overlap; v4.25 late
     arid_wlock = wlock.model_copy(
         update={
             "disputed_assumptions": wlock.disputed_assumptions.model_copy(
@@ -887,13 +890,10 @@ def _edge_ramp_run(deg: float) -> FeasibilityReport:
 
 
 def test_v40_commit_c_physics_derived_ramp_headways() -> None:
-    """Steeper edge ramps haul more slowly, but their shorter channels are filled in sooner (v4.2)."""
+    """Steeper edge ramps are shorter: filled in sooner (v4.2), and more room to set blocks (v4.25)."""
     r4, r7, r10 = (_edge_ramp_run(d) for d in (4.0, 7.0, 10.0))
-    assert (
-        r4.estimated_years_bulk_stacking
-        < r7.estimated_years_bulk_stacking
-        < r10.estimated_years_bulk_stacking
-    )
+    assert r4.estimated_years_bulk_stacking > r7.estimated_years_bulk_stacking
+    assert r10.estimated_years_bulk_stacking > r7.estimated_years_bulk_stacking  # slower hauling wins here
     refill = [float(r.gates["G6"].details["channel_refill_years"]) for r in (r4, r7, r10)]
     assert refill[0] > refill[1] > refill[2]
 

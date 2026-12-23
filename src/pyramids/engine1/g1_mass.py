@@ -184,7 +184,11 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             )
             leaning_ramps[phase.name] = leaning_ramp(phase, site, primitives, corner, fed_mid_face)
         leaning_body = leaning_ramps.get(phase.name)
-        below = [p for p in plan.lifting_phases if p.course_end < phase.course_start]
+        below = [
+            p
+            for p in plan.lifting_phases
+            if p.course_end < phase.course_start and p.edge_type in ABUTTING_RAMPS
+        ]
         if leaning_body is not None and below:
             # What lies below the start of its road comes along the ramp that is already there (v4.24)
             low_v = rubble_v - leaning_body.above_start_m3

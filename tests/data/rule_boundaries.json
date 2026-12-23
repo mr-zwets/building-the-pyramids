@@ -218,11 +218,11 @@
    "fails": 1.25875
   },
   {
-   "rule": "G2: Phase '{}': opposite-face channels (2 x {} m = {} m) collide across Course {} core width ({} m)",
-   "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
-   "input": "lifting_phases/9/lane_width_m",
-   "passes": 3.84625,
-   "fails": 3.920625
+   "rule": "G2: Phase '{}': opposite-face channels ({} + {} m = {} m) collide across Course {} core width ({} m)",
+   "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+   "input": "lifting_phases/3/lane_width_m",
+   "passes": 10.4125,
+   "fails": 10.51875
   },
   {
    "rule": "G2: Phase '{}': ramp/track run {} m overflows {} plateau boundary ({} m)",
@@ -261,10 +261,10 @@
   },
   {
    "rule": "G2: Phase '{}': track/ramp width {} m exceeds Course {} usable face width {} m",
-   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
    "input": "lifting_phases/2/lane_width_m",
-   "passes": 6.7375,
-   "fails": 6.80625
+   "passes": 36.625,
+   "fails": 37.0
   },
   {
    "rule": "G2: Phase '{}': zigzag hairpin collapse at Course {} (face {} m - 2x{} m pads = {} m < 12.0 m minimum straight ramp)",
@@ -296,10 +296,10 @@
   },
   {
    "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m (channels overlap)",
-   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
    "input": "lifting_phases/2/grade_tan_theta",
-   "passes": 0.09375,
-   "fails": 0.092812
+   "passes": 0.091875,
+   "fails": 0.090938
   },
   {
    "rule": "G2: Plan omits temporary bridging/shoring across open Grand Gallery trench",
@@ -351,11 +351,25 @@
    "fails": 0.379687
   },
   {
+   "rule": "G3: Phase '{}': a ramp {} m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)",
+   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+   "input": "lifting_phases/2/grade_tan_theta",
+   "passes": 0.881719,
+   "fails": 0.890625
+  },
+  {
    "rule": "G3: Phase '{}': gravity retaining wall fails sliding/overturning equilibrium (FoS={} < 1.20 at z={} m)",
    "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
    "input": "lifting_phases/1/lane_width_m",
    "passes": 4.644531,
    "fails": 4.695312
+  },
+  {
+   "rule": "G3: Phase '{}': only the side slope of a rubble ramp {} m high is checked (settlement, rain and shaking by the crews are not checked)",
+   "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
+   "input": "lifting_phases/0/retaining_wall_type",
+   "passes": "dressed_stone_retained",
+   "fails": "rubble_clay_embankment"
   },
   {
    "rule": "G3: Phase '{}': ramp body slides on the {} deg pyramid face (FoS={} < 1.20); needs {} kPa of declared face_interface_cohesion_pa (stepped or keyed seating)",
@@ -527,10 +541,10 @@
   },
   {
    "rule": "G4: Phase '{}': external crest headframe outward pull ({} kN across {} track(s), {}x wrap) exceeds top-course masonry anchor resistance ({} kN, FoS={} < 1.50)",
-   "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-   "input": "lifting_phases/1/rope_diameter_m",
-   "passes": 0.118594,
-   "fails": 0.119934
+   "plan": "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
+   "input": "lifting_phases/4/rope_diameter_m",
+   "passes": 0.063938,
+   "fails": 0.064594
   },
   {
    "rule": "G4: Phase '{}': green_sahara_catchment water lock requires green_sahara_wet climate regime (got {})",
@@ -555,10 +569,10 @@
   },
   {
    "rule": "G4: Phase '{}': sheave cross-beam (A={} m2, span={} m) fails cedar bending (FoS={} < 1.50)",
-   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
    "input": "lifting_phases/0/rope_count",
-   "passes": 119,
-   "fails": 120
+   "passes": 161,
+   "fails": 162
   },
   {
    "rule": "G4: Phase '{}': steep incline ({}) with {} ropes lacks N-1 single-line snap redundancy (surviving static FoS={} < 1.00)",
@@ -590,10 +604,10 @@
   },
   {
    "rule": "G5: Megalith '{}' capstan/gantry requires {} operators (MA={}x), exceeding workyard/workforce capacity ({})",
-   "plan": "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml",
+   "plan": "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
    "input": "megalith_plan/grade_tan_theta",
-   "passes": 0.59375,
-   "fails": 0.6000000000000001
+   "passes": 0.023204,
+   "fails": 0.023438
   },
   {
    "rule": "G5: Megalith '{}' elephant lift requires {} elephants, exceeding {}",
@@ -611,10 +625,10 @@
   },
   {
    "rule": "G5: Megalith '{}' lift requires {} haulers on grade {}, exceeding {} m / {}-rope corridor capacity ({})",
-   "plan": "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 713,
-   "fails": 712
+   "passes": 781,
+   "fails": 780
   },
   {
    "rule": "G5: Megalith '{}' oxen lift requires {} linked oxen on grade {}, exceeding {}-ox multi-yoke harness coordination limit",
@@ -680,18 +694,11 @@
    "fails": "none"
   },
   {
-   "rule": "G5: Phase '{}': Hatnub stepped ramp grade {} exceeds engine cap {} (hatnub_max_grade, unsourced)",
-   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
-   "input": "lifting_phases/1/grade_tan_theta",
-   "passes": 0.288117,
-   "fails": 0.291234
-  },
-  {
-   "rule": "G5: Phase '{}': at each bend the crew of {} ({} m long) is longer than the {} m pad; pulling round a post would take {} people (room for {}), or levers must finish each turn. No extra people are charged, and the {} min allowed per turn was never measured",
-   "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+   "rule": "G5: Phase '{}': at each bend the crew of {} ({} m long with its sledge) is longer than the {} m pad; pulling round a post would take {} people (room for {}), or levers must finish each turn. No extra people are charged, and the {} min allowed per turn was never measured",
+   "plan": "plans/baselines/04-houdin-internal-spiral.yaml",
    "input": "lifting_phases/1/corner_turn_pad_m",
-   "passes": 19.86875,
-   "fails": 19.6625
+   "passes": 35.15,
+   "fails": 34.79375
   },
   {
    "rule": "G5: Phase '{}': carrying rollers forward is not charged in time or people (in one measured trial this kept a 4 t block to about 1 m per minute)",
@@ -713,6 +720,13 @@
    "input": "lifting_phases/3/grade_tan_theta",
    "passes": 0.088945,
    "fails": 0.089844
+  },
+  {
+   "rule": "G5: Phase '{}': ground ramp grade {} exceeds engine cap {} (hatnub_max_grade, unsourced)",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.287875,
+   "fails": 0.290813
   },
   {
    "rule": "G5: Phase '{}': human gang cannot walk/haul directly on {} ({} deg) face without crest rope redirection",
@@ -757,6 +771,13 @@
    "fails": "rolling_wood"
   },
   {
+   "rule": "G5: Phase '{}': no trial of hauling blocks straight up a pyramid's face is known",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/edge_type",
+   "passes": "straight_ramp",
+   "fails": "flank_track"
+  },
+  {
    "rule": "G5: Phase '{}': no trial of {} {} pulling a sledge round a bend on a {} m pad is known",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "lifting_phases/2/haul_unit",
@@ -771,11 +792,18 @@
    "fails": "oxen_team"
   },
   {
-   "rule": "G5: Phase '{}': requires {} concurrent oxen ({}/team x {} lanes) > {} allocated",
-   "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
+   "rule": "G5: Phase '{}': people work on a slope of {} degrees (the steps or platforms they stand on are not checked)",
+   "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.597656,
+   "fails": 0.604297
+  },
+  {
+   "rule": "G5: Phase '{}': requires {} concurrent oxen ({}/team x {} lanes x {} shifts) > {} allocated",
+   "plan": "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
    "input": "disputed_assumptions/draft_animals/oxen",
-   "passes": 161,
-   "fails": 160
+   "passes": 3216,
+   "fails": 3215
   },
   {
    "rule": "G5: Phase '{}': requires {} elephants ({}/team x {} lanes) but plan allocates {}",
@@ -800,10 +828,10 @@
   },
   {
    "rule": "G5: Phase '{}': {} would have to pull on a face of {} degrees, or fit on the deck above it (not checked)",
-   "plan": "plans/baselines/09-green-sahara-elephants.yaml",
-   "input": "lifting_phases/0/edge_type",
-   "passes": "straight_ramp",
-   "fails": "flank_track"
+   "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+   "input": "lifting_phases/0/haul_unit",
+   "passes": "human_gang",
+   "fails": "oxen_team"
   },
   {
    "rule": "G6: Total stacking + monolith + temp-works + transition duration ({} yr) exceeds plan limit ({} yr)",
@@ -837,8 +865,8 @@
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
    "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 12201,
-   "fails": 12200
+   "passes": 14721,
+   "fails": 14720
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -935,10 +963,12 @@
   "G3: Phase '{}': eccentric ramp toe bearing {} MPa exceeds fractured rock-mass limit {} MPa (FoS={})",
   "G3: Phase '{}': relies on a declared {} kPa bond with the pyramid face (no measured value for such a joint)",
   "G4: Megalith '{}' lever-inching fulcrum bearing FoS={} < 1.20",
+  "G4: Megalith '{}': its own weight bends it to {} MPa over {} m, against a strength of {} MPa (FoS={} < 1.50)",
   "G4: Phase '{}': gravity-fed watershed catchment cannot supply locks above z=60.0 m (phase reaches z={} m, >120 m ASL with no higher natural basin near Giza)",
   "G5: Megalith '{}' novel counterweight ({} t -> {} m trolley) exceeds 65% of ballast track ({} m)",
   "G5: Megalith '{}': negative haul grade ({}) contradicts uphill quarry-to-monolith rise (+{} m)",
   "G7: Irrecoverable copper wear ({} t, peak {} t/yr) exceeds stockpile+smelting budget ({} t)",
+  "G7: Main quarry '{}': its volume was never measured, so its stone was not checked",
   "G8: Bedded limestone roof delamination FoS={} < 1.05 (bending {} MPa across {} m unpropped span)",
   "G8: Declared {} extra ventilation shafts along {} m tunnel exceeds minimum 40 m surface-portal spacing ({} max)",
   "G8: Shaduf counterweighted poles cannot operate inside a {} m deep vertical shaft (> 15 m ceiling)",

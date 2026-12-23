@@ -492,8 +492,12 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                 # needs headroom (its roof is not checked).
                 vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / _ramp_channels(phase)
                 req_pitch = ec.ier_min_vertical_pitch_m.central
+                # At a corner the wall stands behind the pad, which may be wider than the road (v4.25)
+                channel_w = max(
+                    req_width / phase.parallel_tracks_per_face,
+                    phase.corner_turn_pad_m,
+                )
                 if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
-                    channel_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
                     req_pitch = max(req_pitch, channel_w * tan_pyr_site)
                 pitch_margin = (vert_pitch - req_pitch) / max(req_pitch, 1.0)
                 if pitch_margin < g2_min_margin:
@@ -506,14 +510,23 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                             f"Phase '{phase.name}': {phase.edge_type.value} vertical pitch {vert_pitch:.2f} m "
                             f"at Course {check_c.course} < required {req_pitch:.2f} m (channels overlap)",
                             hard_if=phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP
-                            and vert_pitch < req_width / phase.parallel_tracks_per_face * tan_pyr_site,
+                            and vert_pitch < channel_w * tan_pyr_site,
                         )
                     )
-                # Opposite recessed channels cannot overlap across the pyramid core
-                if len(phase.active_faces) >= 3 and 2.0 * req_width > check_c.side_length_m:
+                # Opposite recessed channels cannot overlap across the pyramid core. With several channels the
+                # opposite road is at the same height. A single one passes there half a turn lower: what is left
+                # of an open channel at this height is narrower by that rise, a tunnel is out of the way (v4.25)
+                opposite_m = req_width
+                if _ramp_channels(phase) == 1:
+                    half_turn_m = 2.0 * check_c.side_length_m * phase.grade_tan_theta
+                    if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
+                        opposite_m = max(0.0, req_width - half_turn_m / tan_pyr_site)
+                    elif half_turn_m >= ec.ier_min_vertical_pitch_m.central:
+                        opposite_m = 0.0
+                if req_width + opposite_m > check_c.side_length_m:
                     g2_violations.append(
-                        f"Phase '{phase.name}': opposite-face channels (2 x {req_width:.1f} m = "
-                        f"{2.0 * req_width:.1f} m) collide across Course {check_c.course} core width "
+                        f"Phase '{phase.name}': opposite-face channels ({req_width:.1f} + {opposite_m:.1f} m = "
+                        f"{req_width + opposite_m:.1f} m) collide across Course {check_c.course} core width "
                         f"({check_c.side_length_m:.1f} m)"
                     )
 

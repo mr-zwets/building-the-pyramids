@@ -10,6 +10,8 @@ Upgrades from red-team audit:
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
 
 from pyramids.core.schemas import (
@@ -39,6 +41,7 @@ def run_stochastic_shocks(
     congestion_penalty: float = 1.0,
     n_runs: int = DEFAULT_SHOCK_RUNS,
     seed: int = 42,
+    lift_days: Sequence[float] | None = None,
 ) -> StochasticSummary:
     """Compute P50 / P90 / P99 completion years under correlated operational & climate shocks."""
     rng = np.random.default_rng(seed)
@@ -48,9 +51,13 @@ def run_stochastic_shocks(
         p for p in plan.lifting_phases if p.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
     ]
     shared = [p for p in hauling if p.edge_type in KINEMATIC_RAMPS]  # tracks pay for up and back (v4.23)
-    min_lanes = min((p.lanes_up * _ramp_channels(p) for p in hauling), default=2)
-    has_single_lane_bidir = any(p.lanes_down == 0 for p in shared)
-    brittleness = 1.35 if (min_lanes == 1 or has_single_lane_bidir) else 1.0
+    one_lane = [
+        p for p in hauling if p.lanes_up * _ramp_channels(p) == 1 or (p in shared and not p.lanes_down)
+    ]
+    # Only for the share of the lifting that depends on such lanes (v4.25)
+    work = lift_days or [c.gross_volume_m3 for c in site.courses]
+    on_one_lane = sum(sum(work[p.course_start - 1 : p.course_end]) for p in one_lane)
+    brittleness = 1.0 + 0.35 * min(1.0, on_one_lane / max(sum(work), 1e-9))
 
     is_arid = plan.disputed_assumptions.climate_regime == "late_ahp_arid"
 
