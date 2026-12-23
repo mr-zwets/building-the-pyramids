@@ -90,6 +90,9 @@ From our edge-ramp plan `06b`, supply left out, on `v4.27`. The final numbers wi
 ## When we are ready
 
 - A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`, which needs a new review.
+- **How the reviews end (agreed with the owner on 2026-12-23, before the review of `v4.27`).** That review answers one question: is there anything left that would change the edge-ramp numbers of this test?
+  - **No:** the engine is frozen and the test goes ahead. Errors in other parts are written down and do not hold it up. This is narrower than the rule above, which asked for no material error anywhere.
+  - **Yes:** that one thing is fixed, the reviewer checks only the fix, and then the test goes ahead.
 - This file has been reviewed too. **Done.** Gemini checked the numbers of `v4.26` and called the draft fair and ready to freeze. Only the numbers were updated since, by at most 0.3 years.
 - The other checks on real buildings that we still want have been done.
 - The owner says yes.
