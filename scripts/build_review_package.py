@@ -31,6 +31,10 @@ def _code_files() -> list[Path]:
     data = [ROOT / "evidence" / f for f in ("primitives.yaml", "engine-constants.yaml")]
     data.append(ROOT / "evidence" / "sites" / "giza-khufu" / "site.yaml")
     plans = [ROOT / "plans" / "agent-runs" / f"2026-12-22-{n}" / "plan.yaml" for n in PASSING]
+    plans += [
+        ROOT / "plans" / "agent-runs" / f"2026-12-23-{n}-staged" / "plan.yaml"
+        for n in ("engineer", "traditionalist")
+    ]
     return [src / "core" / "schemas.py", *code, *data, *plans]
 
 

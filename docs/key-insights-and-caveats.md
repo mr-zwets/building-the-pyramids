@@ -49,6 +49,8 @@ numbers, is in [findings.md](findings.md).
 
 - **The two possible designs rest on assumed heights for the lost top courses.** Courses 202 to 210 are gone; the model makes them about 0.87 m high. If they were as thin as those just below (0.55 m), blocks
   would tip off there too, and both plans would need staging.
+- **Versions with staging do not depend on those heights** (`2026-12-23-engineer-staged`, `2026-12-23-traditionalist-staged`). Timber cribs need 116 to 155 m³ and add 0.6 to 0.8 years at worst, giving at most
+  17.3 / 23.7 and 19.5 / 24.8 years (base / `P90`). The simulator does not charge this. Sideways stability of the cribs is not checked ([design](ai-workflow/staged-levers-design.md)).
 - **A weaker claim than before.** The plans did not improve; the meaning of the verdict changed (`v4.5`).
 - **The two percentages** come from the 400-draw joint audit (engine constants only) and from 100 draws in the leaderboard. They cannot be compared with earlier robustness figures.
 - **Pulling force** no longer decides these plans. Between 118 and 190 N their time changes by at most 0.4 years, because crowding is a condition.
@@ -66,7 +68,7 @@ numbers, is in [findings.md](findings.md).
   Two caveats: the staging is not designed or charged, and it needs about 33,000 people.
   Reproduce: `uv run python scripts/lever_time_limits.py`.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. So were all reviewers until Gemini reviewed `v4.10` and `v4.11`; it found real errors, now fixed.
+- **Not independent evidence.** The designers and the engine's author are Claude models. So were all reviewers until Gemini reviewed `v4.10` to `v4.15`; it found real errors, now fixed, and none in `v4.15`.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about
 2.76M m³ of rock ([AERA](https://aeraweb.org/great-pyramid-quarry/)). The pyramid alone needs about 2.39M m³ in this

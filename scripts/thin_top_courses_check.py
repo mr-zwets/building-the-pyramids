@@ -7,6 +7,8 @@ Run: uv run python scripts/thin_top_courses_check.py
 
 from __future__ import annotations
 
+from step_staging_design import thin_top
+
 from pyramids.analysis.sensitivity import with_step_staging
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import SimulatorConfig
@@ -17,16 +19,7 @@ PLANS = ("2026-12-22-mode-a-engineer", "2026-12-22-strict-w1a-traditionalist")
 
 def main() -> None:
     site, prims = load_site("giza-khufu"), load_primitives()
-    thin = site.courses[199].height_m
-    courses = [
-        c
-        if c.course <= 200
-        else c.model_copy(
-            update={"height_m": thin, "typical_block_mass_kg": c.typical_block_mass_kg * thin / c.height_m}
-        )
-        for c in site.courses
-    ]
-    lower = site.model_copy(update={"courses": courses})
+    lower = thin_top(site)
     for name in PLANS:
         plan = load_plan(repo_root() / "plans/agent-runs" / name / "plan.yaml")
         for label, s, p in (

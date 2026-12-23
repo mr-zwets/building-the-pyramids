@@ -1284,4 +1284,25 @@ Gemini found `v4.13` right and two errors in `v4.14` ([check](ai-workflow/gemini
 - **The two possible designs rest on assumed heights.** Courses 202 to 210 are lost, and the model makes them about 0.87 m high. With the 0.55 m of the courses just below, blocks would tip off the top
   steps of both the Engineer's and the Traditionalist's plan, and both would be blocked without staging. With staging they are not.
 
-Reproduce: `uv run python scripts/thin_top_courses_check.py` and `uv run pytest tests/test_v414_step_staging.py`. Not reviewed by another model or a human yet.
+Reproduce: `uv run python scripts/thin_top_courses_check.py` and `uv run pytest tests/test_v414_step_staging.py`. Gemini then checked `v4.15` and found
+no material error ([check](ai-workflow/gemini-review-v4.15.md)). No human has reviewed it.
+
+---
+
+## 2026-12-23 — Scaffolded Versions of the Two Possible Plans
+
+The Engineer's and the Traditionalist's plans were possible only with the heights assumed for the lost top courses. Two new plans add timber cribs on the steps below each lever step. Nothing else in the plans changed, and
+neither did the engine. The [design and limits](ai-workflow/staged-levers-design.md) were written before the calculation.
+
+| Plan | Top courses | Platform | Timber | Extra time | Base / `P90` with it | Verdict |
+|---|---|---:|---:|---:|---:|---|
+| Engineer | assumed | 1.28 m | 116 m³ | 0.58 yr | 17.2 / 23.5 yr | Conditional |
+| Engineer | thin | 1.30 m | 123 m³ | 0.61 yr | 17.3 / 23.7 yr | Conditional |
+| Traditionalist | assumed | 1.28 m | 144 m³ | 0.72 yr | 19.4 / 24.6 yr | Conditional |
+| Traditionalist | thin | 1.30 m | 155 m³ | 0.78 yr | 19.5 / 24.8 yr | Conditional |
+
+- **What changes:** the two ramp designs no longer rest on the assumed heights. All their other conditions remain.
+- **What is not shown:** the cribs' sideways stability, how they are tied to the face, and whether the Engineer's open channel cuts through steps the cribs need. Labour and timber shares have no source.
+- **Loophole:** the staging rule accepts any text. These plans have a calculation behind the text; the rule does not require one.
+
+Reproduce: `uv run python scripts/step_staging_design.py` and `uv run pytest tests/test_staged_levers.py`. Not reviewed by another model or a human yet.

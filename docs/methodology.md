@@ -202,7 +202,8 @@ cold-read domain engineering scrutiny**.
    ([response](ai-workflow/gemini-review-v4.10-response.md)); it then checked the `v4.11` fixes
    ([response](ai-workflow/gemini-review-v4.11-response.md)). Its check of `v4.12` found one error
    ([response](ai-workflow/gemini-review-v4.12-response.md)). It then found two in `v4.14`
-   ([response](ai-workflow/gemini-review-v4.14-response.md)). `v4.15` is not yet reviewed. The review diff starts at the tag
+   ([response](ai-workflow/gemini-review-v4.14-response.md)). Gemini checked
+   `v4.15` and found no material error ([check](ai-workflow/gemini-review-v4.15.md)). The review diff starts at the tag
    `review-base-v4.0`. `v4.1` to `v4.6` are in one commit because the per-version snapshots were lost.
 8. **Log enablers next to bans.** Every new plan option or mechanism (e.g. `lever_inching`, v3.3)
    appears in the enabling-options ledger of `reports/rule-ablation-audit.md` with the verdicts of

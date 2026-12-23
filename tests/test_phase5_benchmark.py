@@ -37,6 +37,8 @@ PASSING_V42 = {
     "2026-12-22-mode-a-engineer",
     "2026-12-22-strict-w1a-traditionalist",
     "2026-12-22-w6-wildcard-resonant-swings",
+    "2026-12-23-engineer-staged",
+    "2026-12-23-traditionalist-staged",
 }
 
 

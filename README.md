@@ -40,7 +40,7 @@ are blocked as drawn, because their levers at the tip have no scaffolding:
 
 | Design | How it works | Time (slow case) | People | Only if |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding nobody has designed. Crews must also get round the bends in the channel (below) |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding (simple version designed, below). Crews must also get round the bends in the channel (below) |
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 19 yr (24) | ~12,900 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. On the hairpins, pulling a block round a post takes about 196 people where 86 fit, so levers must finish each turn. Levers near the top, as above |
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~12,900 | Its levers at the tip get scaffolding, and the swings get stronger: as drawn they probably stall at 42 of the 45 degrees they need. Nobody has built one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
 
@@ -48,7 +48,8 @@ are blocked as drawn, because their levers at the tip have no scaffolding:
 minute to 4 minutes. At 4 minutes the first design takes 22 years instead of 17, and above about 5½ it breaks its 27-year limit. The second design holds until about 6½.
 The crew is also longer than the turning space, so it has to pull round a post, which needs extra people we do not count, or finish the turn with levers.
 
-Both ramp designs also rest on heights we assumed for the lost top courses. If those were as thin as the courses below them, their levers would need designed scaffolding too.
+Both ramp designs as first drawn also rest on heights we assumed for the lost top courses. We therefore added versions with timber scaffolding for the levers.
+They stay possible even if those courses were as thin as the ones below them. The scaffolding takes about 120 to 160 m³ of timber and at most 0.8 years, on top of the times above.
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it stays impossible as drawn.
 
