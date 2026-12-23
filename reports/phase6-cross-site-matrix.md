@@ -1,6 +1,6 @@
-# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.6)
+# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.7)
 
-Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and is evaluated through Simulator v4.6 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).
+Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and is evaluated through Simulator v4.7 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).
 
 ## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)
 
@@ -14,7 +14,7 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 | `giza-khafre` | 143.5 m | 2,216k m³ | 20 t | 2.171 TJ | FAIL (G3) | **CONDITIONAL** (26.7y / 6%) | FAIL (G2) | **CONDITIONAL** (17.5y / 98%) |
 | `giza-menkaure` | 65.5 m | 233k m³ | 7 t | 0.147 TJ | FAIL (G3) | **CONDITIONAL** (17.6y / 99%) | FAIL (G2) | **CONDITIONAL** (5.8y / 100%) |
 | `giza-khafre-temple` | 12.0 m | 38k m³ | 400 t | 0.006 TJ | FAIL (G4) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (2.0y / 100%) |
-| `baalbek-trilithon` | 13.5 m | 57k m³ | 800 t | 0.009 TJ | FAIL (G4) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (1.7y / 100%) |
+| `baalbek-trilithon` | 13.5 m | 57k m³ | 800 t | 0.009 TJ | FAIL (G4,G5) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (1.7y / 100%) |
 | `tiwanaku-puma-punku` | 5.0 m | 45k m³ | 131 t | 0.002 TJ | **CONDITIONAL** (0.5y / 100%) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (1.1y / 100%) |
 | `cusco-sacsayhuaman` | 12.0 m | 52k m³ | 120 t | 0.007 TJ | **CONDITIONAL** (1.6y / 100%) | **CONDITIONAL** (1.3y / 100%) | FAIL (G2) | **CONDITIONAL** (1.4y / 100%) |
 

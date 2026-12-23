@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "f0c8707 + uncommitted src/ or evidence/ edits",
+ "source": "f87892d + uncommitted src/ or evidence/ edits",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -16,13 +16,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g1_mass.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -38,13 +38,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g1_mass.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -82,13 +82,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -104,13 +104,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -126,13 +126,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -148,13 +148,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -192,13 +192,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -236,13 +236,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -258,13 +258,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "b6b3cfc",
+   "version": "v2.7",
+   "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -280,13 +280,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -302,13 +302,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -324,13 +324,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -346,13 +346,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "c0bdb29",
+   "version": "v4.0",
+   "summary": "v4.0 commit A: move 27 uncited engine constants into evidence/engine-constants.yaml (no be"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -368,13 +368,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -390,13 +390,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -412,13 +412,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -434,13 +434,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -500,13 +500,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -566,13 +566,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -588,13 +588,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
@@ -610,13 +610,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -632,13 +632,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -654,13 +654,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -676,13 +676,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -698,13 +698,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -720,13 +720,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -742,13 +742,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -764,13 +764,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -786,13 +786,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -808,13 +808,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -874,13 +874,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -896,13 +896,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -918,13 +918,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -940,13 +940,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "c0bdb29",
+   "version": "v4.0",
+   "summary": "v4.0 commit A: move 27 uncited engine constants into evidence/engine-constants.yaml (no be"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -962,13 +962,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "02bdac1",
+   "version": "v2.9",
+   "summary": "Simulator v2.9: Wave-3 Targeted Wildcards (#8-#11), G8 Hardening & Two-Sided Feedback Fixe"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -984,13 +984,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1006,13 +1006,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1028,13 +1028,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1050,13 +1050,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1072,13 +1072,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1094,13 +1094,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1138,13 +1138,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "b6b3cfc",
+   "version": "v2.7",
+   "summary": "Simulator v2.7: Wave-2 Targeted Wildcards (#4-#7), Methodology & Two-Sided Feedback Harden"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1204,13 +1204,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1226,13 +1226,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1248,13 +1248,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1270,13 +1270,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "3155e38",
+   "version": "v2.2",
+   "summary": "Simulator v2.2: Round 4 Pharaoh agents + Round 2 peer-review loophole closures"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1292,13 +1292,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "c0bdb29",
+   "version": "v4.0",
+   "summary": "v4.0 commit A: move 27 uncited engine constants into evidence/engine-constants.yaml (no be"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1314,13 +1314,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1336,13 +1336,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1358,13 +1358,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1380,13 +1380,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1402,13 +1402,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1424,13 +1424,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1446,13 +1446,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -1468,167 +1468,123 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 69,
+   "line": 82,
    "col": 12,
-   "end_line": 71,
+   "end_line": 84,
    "end_col": 13,
-   "cond_line": 65,
+   "cond_line": 78,
    "condition": "phase.runaway_arrest == \"none\" and phase.edge_type not in ( EdgeType.WATER_LOCK, EdgeType.LEVER_TIER, )",
    "message": "g5_violations.append( soft(f\"Phase '{phase.name}': inclined haulage lacks physical runaway-arrest hardware\") )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 105,
+   "line": 118,
    "col": 12,
-   "end_line": 110,
+   "end_line": 123,
    "end_col": 13,
-   "cond_line": 100,
+   "cond_line": 113,
    "condition": "phase.edge_type == EdgeType.HATNUB_RAMP and grade > ec.hatnub_max_grade.central and not has_hardened_tech",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': Hatnub stepped ramp grade {grade:.2f} exceeds engine cap \" f\"{ec.hatnub_max_grade.central:.2f} (hatnub_max_grade, unsourced)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 117,
+   "line": 130,
    "col": 12,
-   "end_line": 122,
+   "end_line": 135,
    "end_col": 13,
-   "cond_line": 113,
+   "cond_line": 126,
    "condition": "phase.lubricant == \"rolling_wood\" and grade > 0.10 and not has_hardened_tech",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': loose rolling_wood rollers are statically unstable on grade {grade:.2f} \" f\"(> 0.10 rolling-resistance threshold; downhill runaway without captive braked axles)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 124,
+   "line": 137,
    "col": 12,
-   "end_line": 129,
+   "end_line": 142,
    "end_col": 13,
-   "cond_line": 123,
+   "cond_line": 136,
    "condition": "phase.lubricant == \"rolling_wood\"",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': carrying rollers forward is not charged in time or people \" f\"(in one measured trial this kept a 4 t block to about 1 m per minute)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 134,
+   "line": 147,
    "col": 16,
-   "end_line": 136,
+   "end_line": 149,
    "end_col": 17,
-   "cond_line": 133,
+   "cond_line": 146,
    "condition": "phase.edge_type == EdgeType.HATNUB_RAMP",
    "message": "g5_violations.append( soft(f\"Phase '{phase.name}': oxen teams cannot climb Hatnub flanking rock-cut staircases\") )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
-  },
-  {
-   "module": "pyramids.engine1.g5_traction",
-   "list": "g5_violations",
-   "line": 145,
-   "col": 16,
-   "end_line": 149,
-   "end_col": 17,
-   "cond_line": 144,
-   "condition": "plan.disputed_assumptions.draft_animals.oxen < concurrent_ox",
-   "message": "g5_violations.append( f\"Phase '{phase.name}': requires {concurrent_ox} concurrent oxen \" f\"({n_animals}/team x {phase.lanes_up * _ramp_channels(phase)} lanes) > \" f\"{plan.disputed_assumptions.draft_animals.oxen} allocate",
-   "cited_nearby": false,
-   "kind": "categorical",
-   "file": "src/pyramids/engine1/g5_traction.py",
-   "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
-   },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
-  },
-  {
-   "module": "pyramids.engine1.g5_traction",
-   "list": "g5_violations",
-   "line": 151,
-   "col": 16,
-   "end_line": 156,
-   "end_col": 17,
-   "cond_line": 150,
-   "condition": "n_animals > 24 and grade > 0.05",
-   "message": "g5_violations.append( soft( f\"Phase '{phase.name}': {n_animals} oxen hitched in tandem on {grade:.2f} ramp \" f\"exceeds 24-ox (12-yoke) multi-yoke coordination limit\" ) )",
-   "cited_nearby": false,
-   "kind": "categorical",
-   "file": "src/pyramids/engine1/g5_traction.py",
-   "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
-   },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
   },
   {
    "module": "pyramids.engine1.g5_traction",
@@ -1638,28 +1594,72 @@
    "end_line": 162,
    "end_col": 17,
    "cond_line": 157,
+   "condition": "plan.disputed_assumptions.draft_animals.oxen < concurrent_ox",
+   "message": "g5_violations.append( f\"Phase '{phase.name}': requires {concurrent_ox} concurrent oxen \" f\"({n_animals}/team x {phase.lanes_up * _ramp_channels(phase)} lanes) > \" f\"{plan.disputed_assumptions.draft_animals.oxen} allocate",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g5_traction.py",
+   "last_changed": {
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.g5_traction",
+   "list": "g5_violations",
+   "line": 164,
+   "col": 16,
+   "end_line": 169,
+   "end_col": 17,
+   "cond_line": 163,
+   "condition": "n_animals > 24 and grade > 0.05",
+   "message": "g5_violations.append( soft( f\"Phase '{phase.name}': {n_animals} oxen hitched in tandem on {grade:.2f} ramp \" f\"exceeds 24-ox (12-yoke) multi-yoke coordination limit\" ) )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g5_traction.py",
+   "last_changed": {
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
+   },
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
+  },
+  {
+   "module": "pyramids.engine1.g5_traction",
+   "list": "g5_violations",
+   "line": 171,
+   "col": 16,
+   "end_line": 175,
+   "end_col": 17,
+   "cond_line": 170,
    "condition": "phase.lane_width_m < 2.8",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': lane width {phase.lane_width_m:.1f} m too narrow for oxen team\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 167,
+   "line": 180,
    "col": 16,
-   "end_line": 170,
+   "end_line": 183,
    "end_col": 17,
-   "cond_line": 166,
+   "cond_line": 179,
    "condition": "plan.disputed_assumptions.draft_animals.elephants < n_animals",
    "message": "g5_violations.append( f\"Phase '{phase.name}': requires {n_animals} elephants per team but plan allocates \" f\"{plan.disputed_assumptions.draft_animals.elephants}\" )",
    "cited_nearby": false,
@@ -1677,83 +1677,127 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 172,
+   "line": 185,
    "col": 16,
-   "end_line": 174,
+   "end_line": 187,
    "end_col": 17,
-   "cond_line": 171,
+   "cond_line": 184,
    "condition": "phase.lane_width_m < 4.0 or phase.corner_turn_pad_m < 7.0",
    "message": "g5_violations.append( soft(f\"Phase '{phase.name}': lane/turn pad too tight for elephant haul team\") )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 209,
+   "line": 222,
    "col": 16,
-   "end_line": 214,
+   "end_line": 227,
    "end_col": 17,
-   "cond_line": 208,
+   "cond_line": 221,
    "condition": "req_riders > max_riders",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': living-climber ballast needs {req_riders} riders on one \" f\"{phase.lane_width_m:.1f} m wide sled for {blk_kg / 1e3:.1f} t block (max {max_riders})\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 234,
+   "line": 247,
    "col": 20,
-   "end_line": 239,
+   "end_line": 252,
    "end_col": 21,
-   "cond_line": 232,
+   "cond_line": 245,
    "condition": "phase.rope_redirection == \"none\"",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': human gang cannot walk/haul directly on {grade:.2f} \" f\"({math.degrees(math.atan(grade)):.1f} deg) face without crest rope redirection\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 266,
+   "line": 279,
    "col": 24,
-   "end_line": 272,
+   "end_line": 286,
    "end_col": 25,
-   "cond_line": 265,
+   "cond_line": 278,
    "condition": "concurrent_deck_haulers > max_deck_pullers or train_len_m > chk_c.side_length_m * 0.85",
    "message": "g5_violations.append( soft( f\"Phase '{phase.name}': crest-redirected hauling requires {concurrent_deck_haulers} \" f\"concurrent deck haulers ({train_len_m:.1f} m rope train) exceeding Course \" f\"{chk_c.course} deck capaci",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
+   },
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
+  },
+  {
+   "module": "pyramids.engine1.g5_traction",
+   "list": "g5_violations",
+   "line": 313,
+   "col": 16,
+   "end_line": 319,
+   "end_col": 17,
+   "cond_line": 312,
+   "condition": "req_team > max_team_in_lane",
+   "message": "g5_violations.append( soft( f\"Phase '{phase.name}': requires {req_team} haulers per block, exceeding \" f\"approach lane packing capacity ({max_team_in_lane})\", hard_if=_cannot_stand(req_team, body_m2, phase.lane_width_m *",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g5_traction.py",
+   "last_changed": {
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
+   },
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+  },
+  {
+   "module": "pyramids.engine1.g5_traction",
+   "list": "g5_violations",
+   "line": 341,
+   "col": 20,
+   "end_line": 347,
+   "end_col": 21,
+   "cond_line": 337,
+   "condition": "train_m > phase.corner_turn_pad_m",
+   "message": "g5_violations.append( soft( f\"Phase '{phase.name}': at each bend the crew of {longest} ({train_m:.0f} m long) is longer than the \" f\"{phase.corner_turn_pad_m:.1f} m pad; pulling round a post would take {math.ceil(longest",
+   "cited_nearby": true,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g5_traction.py",
+   "last_changed": {
     "commit": "uncommitted",
     "version": "uncommitted",
     "summary": ""
@@ -1765,13 +1809,13 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 299,
-   "col": 16,
-   "end_line": 304,
-   "end_col": 17,
-   "cond_line": 298,
-   "condition": "req_team > max_team_in_lane",
-   "message": "g5_violations.append( soft( f\"Phase '{phase.name}': requires {req_team} haulers per block, exceeding \" f\"approach lane packing capacity ({max_team_in_lane})\" ) )",
+   "line": 352,
+   "col": 20,
+   "end_line": 357,
+   "end_col": 21,
+   "cond_line": 351,
+   "condition": "wrapped",
+   "message": "g5_violations.append( soft( f\"Phase '{phase.name}': from course {wrapped[0].course} up the crew is longer than a whole side of the \" f\"pyramid ({wrapped[0].side_length_m:.0f} m), so it would stretch round more than one b",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
@@ -1787,33 +1831,33 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 307,
+   "line": 360,
    "col": 8,
-   "end_line": 307,
+   "end_line": 360,
    "end_col": 96,
-   "cond_line": 306,
+   "cond_line": 359,
    "condition": "heaviest_meg is not None and mp.runaway_arrest == \"none\"",
    "message": "g5_violations.append(soft(\"Megalith heavy-lift lacks physical runaway-arrest hardware\"))",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "dd9a8bd",
+   "version": "v2",
+   "summary": "Simulator v2: red-team physics overhaul (G3 gravity walls, G4 rope/roller/anchor, Engine 2"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 320,
+   "line": 373,
    "col": 12,
-   "end_line": 323,
+   "end_line": 376,
    "end_col": 13,
-   "cond_line": 314,
+   "cond_line": 367,
    "condition": "local_q_g4 is not None and meg.elevation_z_m + local_q_g4.elevation_below_base_m > 0.5 and m_grade < 0.0",
    "message": "g5_violations.append( f\"Megalith '{meg.id}': negative haul grade ({m_grade:.3f}) contradicts uphill quarry-to-monolith \" f\"rise (+{meg.elevation_z_m + local_q_g4.elevation_below_base_m:.1f} m)\" )",
    "cited_nearby": false,
@@ -1831,165 +1875,165 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 326,
+   "line": 379,
    "col": 12,
-   "end_line": 330,
+   "end_line": 383,
    "end_col": 13,
-   "cond_line": 324,
+   "cond_line": 377,
    "condition": "mp.lubricant == \"rolling_wood\" and m_grade > 0.10 and not has_hardened_tech",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}': loose rolling_wood rollers are statically unstable on grade {m_grade:.2f} (> 0.10)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "e02a15b",
+   "version": "v3.2",
+   "summary": "v3.2: cold-read physics audit fixes & honest editorial reframing"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 354,
+   "line": 407,
    "col": 20,
-   "end_line": 360,
+   "end_line": 413,
    "end_col": 21,
-   "cond_line": 353,
+   "cond_line": 406,
    "condition": "trolley_len_m > max_trolley_m",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' Grand Gallery counterweight ({m_cw_kg / 1e3:.0f} t -> \" f\"{trolley_len_m:.1f} m trolley) exceeds 65% of gallery length ({max_trolley_m:.1f} m)\", hard_if=trolley_len_m > m",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 377,
+   "line": 430,
    "col": 20,
-   "end_line": 382,
+   "end_line": 435,
    "end_col": 21,
-   "cond_line": 373,
+   "cond_line": 426,
    "condition": "m_grade > 0.04 and not has_hardened_tech",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}': short-stroke lever-inching unstable on grade {m_grade:.3f} \" f\"(exceeds 0.04 level/gentle-apron slip-back limit)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 384,
+   "line": 437,
    "col": 20,
-   "end_line": 390,
+   "end_line": 443,
    "end_col": 21,
-   "cond_line": 383,
+   "cond_line": 436,
    "condition": "mp.corridor_width_m < meg.width_m + 8.0",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}': lever-inching corridor {mp.corridor_width_m:.1f} m < \" f\"{meg.width_m + 8.0:.1f} m needed for 4 m pry-beam swing clearance on both flanks\", hard_if=mp.corridor_width_m <",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 404,
+   "line": 457,
    "col": 20,
-   "end_line": 411,
+   "end_line": 464,
    "end_col": 21,
-   "cond_line": 403,
+   "cond_line": 456,
    "condition": "req_lever_men > max_lever_crew",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' lever-inching requires {req_lever_men} crew \" f\"(MA_eff={eff_lma:.1f}x), exceeding perimeter slot capacity ({max_lever_crew} across \" f\"{n_levers} levers)\", hard_if=req_l",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cadedb2",
+   "version": "v3.3",
+   "summary": "v3.3: lever-inching physics, constant-sensitivity audit, citation check & blind external v"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 444,
+   "line": 497,
    "col": 24,
-   "end_line": 450,
+   "end_line": 503,
    "end_col": 25,
-   "cond_line": 443,
+   "cond_line": 496,
    "condition": "trolley_len_m > max_trolley_m",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' novel counterweight ({m_cw_kg / 1e3:.0f} t -> \" f\"{trolley_len_m:.1f} m trolley) exceeds 65% of ballast track ({max_trolley_m:.1f} m)\", hard_if=trolley_len_m > max_trolle",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "50647cf",
+   "version": "v2.3",
+   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 490,
+   "line": 543,
    "col": 16,
-   "end_line": 496,
+   "end_line": 549,
    "end_col": 17,
-   "cond_line": 489,
+   "cond_line": 542,
    "condition": "req_capstan_men > max_capstan_men",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' capstan/gantry requires {req_capstan_men} operators \" f\"(MA={eff_ma:.1f}x), exceeding workyard/workforce capacity ({max_capstan_men})\", hard_if=req_capstan_men > plan.dis",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "2e19ef4",
+   "version": "v2.1",
+   "summary": "Simulator v2.1: peer-review physics hardening, site fixes & controlled counterfactuals"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 508,
+   "line": 561,
    "col": 16,
-   "end_line": 510,
+   "end_line": 563,
    "end_col": 17,
-   "cond_line": 507,
+   "cond_line": 560,
    "condition": "req_el > avail_el",
    "message": "g5_violations.append( f\"Megalith '{meg.id}' elephant lift requires {req_el} elephants, exceeding {avail_el}\" )",
    "cited_nearby": false,
@@ -2007,33 +2051,33 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 513,
+   "line": 566,
    "col": 16,
-   "end_line": 515,
+   "end_line": 568,
    "end_col": 17,
-   "cond_line": 512,
+   "cond_line": 565,
    "condition": "mp.final_lift_mechanism == EdgeType.HATNUB_RAMP",
    "message": "g5_violations.append( soft(f\"Megalith '{meg.id}': oxen teams cannot climb Hatnub flanking staircases\") )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 531,
+   "line": 584,
    "col": 16,
-   "end_line": 533,
+   "end_line": 586,
    "end_col": 17,
-   "cond_line": 530,
+   "cond_line": 583,
    "condition": "req_ox > avail_ox",
    "message": "g5_violations.append( f\"Megalith '{meg.id}' oxen lift requires {req_ox} oxen, exceeding {avail_ox}\" )",
    "cited_nearby": false,
@@ -2051,68 +2095,68 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 535,
+   "line": 588,
    "col": 16,
-   "end_line": 540,
+   "end_line": 593,
    "end_col": 17,
-   "cond_line": 534,
+   "cond_line": 587,
    "condition": "req_ox > max_yoke_ox",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' oxen lift requires {req_ox} linked oxen on grade {m_grade:.2f}, \" f\"exceeding {max_yoke_ox}-ox multi-yoke harness coordination limit\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "b6b6aa3",
+   "version": "v2.6",
+   "summary": "Simulator v2.6: Targeted Wildcard Wave 1 (Herodotus Family #5, 412k zero-sheave floor, oxe"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 547,
+   "line": 600,
    "col": 16,
-   "end_line": 552,
+   "end_line": 605,
    "end_col": 17,
-   "cond_line": 542,
+   "cond_line": 595,
    "condition": "mp.final_lift_mechanism == EdgeType.HATNUB_RAMP and m_grade > ec.hatnub_max_grade.central and not has_hardened_tech",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}': Hatnub stepped ramp grade {m_grade:.2f} exceeds engine cap \" f\"{ec.hatnub_max_grade.central:.2f} (hatnub_max_grade, unsourced)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 582,
+   "line": 635,
    "col": 16,
-   "end_line": 588,
+   "end_line": 646,
    "end_col": 17,
-   "cond_line": 581,
+   "cond_line": 634,
    "condition": "req_meg_haulers > max_meg_haulers",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' lift requires {req_meg_haulers} haulers on grade {m_grade:.3f}, \" f\"exceeding {mp.corridor_width_m:.1f} m / {mp.rope_count}-rope corridor capacity ({max_meg_haulers})\", h",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g5_traction.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1bb08e",
+   "version": "v1",
+   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -2348,13 +2392,13 @@
    "kind": "budget",
    "file": "src/pyramids/engine2/supply.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "cd5acd7",
+    "version": "v4.1",
+    "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "cd5acd7",
+   "version": "v4.1",
+   "summary": "Simulator v4.1-v4.6: conditions, quarry and rubble checks, real-case tests (UNREVIEWED)"
   }
  ],
  "plans": {
@@ -2366,14 +2410,16 @@
     10,
     36,
     66,
-    100
+    81,
+    82,
+    102
    ],
    "fired_budget": [
-    100
+    102
    ],
    "rescue_set": [
     10,
-    100
+    102
    ],
    "categorical_rescue_set": [
     10
@@ -2386,7 +2432,8 @@
    "years": 18.61,
    "fired": [
     13,
-    29
+    29,
+    81
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2405,10 +2452,10 @@
     14,
     28,
     36,
-    102
+    104
    ],
    "fired_budget": [
-    102
+    104
    ]
   },
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": {
@@ -2417,7 +2464,9 @@
    "years": 16.7,
    "fired": [
     13,
-    28
+    28,
+    81,
+    82
    ],
    "fired_budget": []
   },
@@ -2427,7 +2476,9 @@
    "years": 20.25,
    "fired": [
     13,
-    30
+    30,
+    81,
+    82
    ],
    "fired_budget": []
   },
@@ -2440,7 +2491,7 @@
     36,
     66,
     80,
-    89
+    91
    ],
    "fired_budget": []
   },
@@ -2451,7 +2502,8 @@
    "fired": [
     13,
     16,
-    28
+    28,
+    81
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2472,29 +2524,29 @@
     2,
     8,
     20,
-    95,
-    96,
     97,
-    102,
+    98,
+    99,
     104,
-    105,
-    106
+    106,
+    107,
+    108
    ],
    "fired_budget": [
-    96,
-    97,
-    102,
+    98,
+    99,
     104,
-    105,
-    106
+    106,
+    107,
+    108
    ],
    "rescue_set": [
     2,
     8,
     20,
-    96,
-    97,
-    105
+    98,
+    99,
+    107
    ],
    "categorical_rescue_set": [
     2,
@@ -2511,19 +2563,20 @@
     13,
     28,
     29,
-    96,
-    105,
-    106
+    81,
+    98,
+    107,
+    108
    ],
    "fired_budget": [
-    96,
-    105,
-    106
+    98,
+    107,
+    108
    ],
    "rescue_set": [
     29,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     29
@@ -2537,18 +2590,20 @@
    "fired": [
     28,
     29,
-    95,
-    96,
-    105
+    81,
+    82,
+    97,
+    98,
+    107
    ],
    "fired_budget": [
-    96,
-    105
+    98,
+    107
    ],
    "rescue_set": [
     29,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     29
@@ -2561,7 +2616,9 @@
    "years": 24.43,
    "fired": [
     28,
-    29
+    29,
+    81,
+    82
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2578,19 +2635,21 @@
    "years": 94.41,
    "fired": [
     32,
-    96,
-    102,
-    105
+    81,
+    82,
+    98,
+    104,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
-    105
+    98,
+    104,
+    107
    ],
    "rescue_set": [
     32,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     32
@@ -2603,18 +2662,20 @@
    "years": 31.79,
    "fired": [
     28,
-    96,
-    102,
-    105
+    81,
+    82,
+    98,
+    104,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
-    105
+    98,
+    104,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -2625,17 +2686,17 @@
    "years": 68.82,
    "fired": [
     59,
-    96,
-    105
+    98,
+    107
    ],
    "fired_budget": [
-    96,
-    105
+    98,
+    107
    ],
    "rescue_set": [
     59,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     59
@@ -2647,20 +2708,20 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 38.7,
    "fired": [
-    96,
-    102,
+    98,
     104,
-    105
+    106,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
+    98,
     104,
-    105
+    106,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -2671,7 +2732,9 @@
    "years": 17.24,
    "fired": [
     10,
-    95
+    81,
+    82,
+    97
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2687,7 +2750,9 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 17.13,
    "fired": [
-    10
+    10,
+    81,
+    82
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2706,20 +2771,23 @@
     14,
     59,
     64,
-    95,
-    96,
-    105
+    97,
+    98,
+    107
    ],
    "fired_budget": [
-    96,
-    105
+    98,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    97,
+    98,
+    107
    ],
-   "categorical_rescue_set": [],
-   "fails_on_budgets_only": true
+   "categorical_rescue_set": [
+    97
+   ],
+   "fails_on_budgets_only": false
   },
   "plans/baselines/08-water-lock-elevator.yaml": {
    "baseline_fail": true,
@@ -2731,21 +2799,21 @@
     49,
     59,
     65,
-    95,
-    96,
-    102,
-    105
+    97,
+    98,
+    104,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
-    105
+    98,
+    104,
+    107
    ],
    "rescue_set": [
     8,
     48,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     8,
@@ -2773,17 +2841,17 @@
     28,
     36,
     44,
-    96,
-    105
+    98,
+    107
    ],
    "fired_budget": [
-    96,
-    105
+    98,
+    107
    ],
    "rescue_set": [
     44,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     44
@@ -2797,7 +2865,7 @@
    "fired": [
     36,
     66,
-    89
+    91
    ],
    "fired_budget": []
   },
@@ -2808,20 +2876,20 @@
    "fired": [
     22,
     36,
-    96,
-    102,
+    98,
     104,
-    105
+    106,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
+    98,
     104,
-    105
+    106,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -2832,7 +2900,9 @@
    "years": 16.93,
    "fired": [
     10,
-    66
+    66,
+    81,
+    82
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2850,7 +2920,8 @@
    "fired": [
     13,
     29,
-    93
+    81,
+    95
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2871,14 +2942,16 @@
     41,
     69,
     70,
-    100
+    81,
+    82,
+    102
    ],
    "fired_budget": [
-    100
+    102
    ],
    "rescue_set": [
     10,
-    100
+    102
    ],
    "categorical_rescue_set": [
     10
@@ -2893,17 +2966,18 @@
     13,
     28,
     29,
-    96,
-    105
+    81,
+    98,
+    107
    ],
    "fired_budget": [
-    96,
-    105
+    98,
+    107
    ],
    "rescue_set": [
     29,
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [
     29
@@ -2921,18 +2995,18 @@
     70,
     78,
     80,
-    96,
-    102,
-    105
+    98,
+    104,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
-    105
+    98,
+    104,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -2942,7 +3016,9 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 18.02,
    "fired": [
-    10
+    10,
+    81,
+    82
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -2965,16 +3041,16 @@
     70,
     79,
     80,
-    96,
-    105
+    98,
+    107
    ],
    "fired_budget": [
-    96,
-    105
+    98,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -2988,15 +3064,16 @@
     13,
     28,
     29,
-    100
+    81,
+    102
    ],
    "fired_budget": [
-    100
+    102
    ],
    "rescue_set": [
     5,
     29,
-    100
+    102
    ],
    "categorical_rescue_set": [
     5,
@@ -3010,7 +3087,8 @@
    "years": 19.48,
    "fired": [
     10,
-    13
+    13,
+    81
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -3034,19 +3112,19 @@
     70,
     78,
     80,
-    89,
-    96,
-    102,
-    105
+    91,
+    98,
+    104,
+    107
    ],
    "fired_budget": [
-    96,
-    102,
-    105
+    98,
+    104,
+    107
    ],
    "rescue_set": [
-    96,
-    105
+    98,
+    107
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -3059,7 +3137,8 @@
     5,
     13,
     28,
-    29
+    29,
+    81
    ],
    "fired_budget": [],
    "rescue_set": [
@@ -3075,53 +3154,22 @@
  },
  "version_counterfactual": {
   "uncommitted": {
-   "n_categorical_rules": 80,
-   "rescued_with_budgets": [
-    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-    "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
-    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
-    "plans/baselines/06-rosell-roig-edge-ramp.yaml",
-    "plans/baselines/06b-rosell-roig-steelman.yaml",
-    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
-    "plans/wildcards/wildcard-arid-oxen-v1.yaml",
-    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
-    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
-    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"
-   ],
+   "n_categorical_rules": 2,
+   "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
-    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-    "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
-    "plans/baselines/02-hybrid-external-ramp.yaml",
-    "plans/baselines/03-hatnub-steep-ramp.yaml",
-    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
-    "plans/baselines/04-houdin-internal-spiral.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
-    "plans/baselines/05-scheuring-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/06-rosell-roig-edge-ramp.yaml",
-    "plans/baselines/06b-rosell-roig-steelman.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
-    "plans/baselines/08-water-lock-elevator.yaml",
-    "plans/baselines/10-wildcard-novel-cradle.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
-    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
-    "plans/wildcards/wildcard-arid-oxen-v1.yaml",
-    "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
-    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
-    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
-    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
-    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
-    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
    ]
   },
   "v1": {
-   "n_categorical_rules": 7,
+   "n_categorical_rules": 28,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/baselines/04-houdin-internal-spiral.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/07-herodotus-levers-only.yaml",
@@ -3132,12 +3180,12 @@
    ]
   },
   "v2": {
-   "n_categorical_rules": 1,
+   "n_categorical_rules": 11,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
+    "plans/baselines/10-wildcard-novel-cradle.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
@@ -3145,12 +3193,12 @@
    ]
   },
   "v2.1": {
-   "n_categorical_rules": 2,
+   "n_categorical_rules": 8,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05-scheuring-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
@@ -3158,12 +3206,11 @@
    ]
   },
   "v2.2": {
-   "n_categorical_rules": 1,
+   "n_categorical_rules": 2,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
@@ -3171,15 +3218,27 @@
    ]
   },
   "v2.3": {
-   "n_categorical_rules": 3,
-   "rescued_with_budgets": [],
+   "n_categorical_rules": 10,
+   "rescued_with_budgets": [
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+    "plans/baselines/06b-rosell-roig-steelman.yaml",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml"
+   ],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
+    "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+    "plans/baselines/06b-rosell-roig-steelman.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
+    "plans/wildcards/wildcard-desert-minimalist-v1.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
     "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
    ]
   },
@@ -3189,7 +3248,18 @@
    "rescued_if_budgets_lifted": [
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
+   ]
+  },
+  "v2.6": {
+   "n_categorical_rules": 6,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
@@ -3197,16 +3267,90 @@
    ]
   },
   "v2.7": {
+   "n_categorical_rules": 3,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
+   ]
+  },
+  "v2.9": {
    "n_categorical_rules": 1,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
-    "plans/baselines/07-herodotus-levers-only.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
     "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
+   ]
+  },
+  "v3.2": {
+   "n_categorical_rules": 8,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
+   ]
+  },
+  "v3.3": {
+   "n_categorical_rules": 6,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
+   ]
+  },
+  "v4.0": {
+   "n_categorical_rules": 3,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
+   ]
+  },
+  "v4.1": {
+   "n_categorical_rules": 9,
+   "rescued_with_budgets": [
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+    "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"
+   ],
+   "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+    "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+    "plans/baselines/02-hybrid-external-ramp.yaml",
+    "plans/baselines/03-hatnub-steep-ramp.yaml",
+    "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+    "plans/baselines/04b-houdin-steelman-2shift.yaml",
+    "plans/baselines/05b-scheuring-steelman-4track.yaml",
+    "plans/baselines/12-w4-cast-geopolymer-core.yaml",
+    "plans/wildcards/wildcard-arid-oxen-v1.yaml",
+    "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+    "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"
    ]
   }
  },
@@ -3429,7 +3573,7 @@
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
-    "plans/baselines/07-herodotus-levers-only.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": "BUDGET_EXCEEDED",
@@ -3706,7 +3850,7 @@
     "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/06b-rosell-roig-steelman.yaml": "PHYSICALLY_BLOCKED",
-    "plans/baselines/07-herodotus-levers-only.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/09-green-sahara-elephants.yaml": "CONDITIONAL",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3847,7 +3991,7 @@
     "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/05b-scheuring-steelman-4track.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/06b-rosell-roig-steelman.yaml": "PHYSICALLY_BLOCKED",
-    "plans/baselines/07-herodotus-levers-only.yaml": "BUDGET_EXCEEDED",
+    "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/09-green-sahara-elephants.yaml": "CONDITIONAL",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "CONDITIONAL",

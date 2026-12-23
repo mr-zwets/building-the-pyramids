@@ -11,8 +11,8 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 14.7 yr | 17.7 / 19.8 yr | 100% | 0% | 0.53M m³ | 10.2 TJ | 31,972 | 5 | G2, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PHYSICALLY_BLOCKED** (PASS) | 18.6 yr | 20.4 / 23.0 yr | 98% | 0% | 0.60M m³ | 10.5 TJ | 19,701 | 0 | G3 | `NOVEL_COMPATIBLE` |
 | `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **CONDITIONAL** (11%, 4 conditions) (PASS) | 26.2 yr | 30.6 / 34.8 yr | 13% | 56% | 0.39M m³ | 9.5 TJ | 23,376 | 6 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **CONDITIONAL** (84%, 2 conditions) (N/A) | 16.7 yr | 20.3 / 23.0 yr | 98% | 67% | 0.53M m³ | 10.8 TJ | 16,016 | 3 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (60%, 3 conditions) (PASS) | 20.2 yr | 22.5 / 25.3 yr | 95% | 67% | 0.44M m³ | 9.7 TJ | 12,589 | 0 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **CONDITIONAL** (84%, 6 conditions) (N/A) | 16.7 yr | 20.3 / 23.0 yr | 98% | 67% | 0.53M m³ | 10.8 TJ | 16,016 | 3 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (60%, 6 conditions) (PASS) | 20.2 yr | 22.5 / 25.3 yr | 95% | 67% | 0.44M m³ | 9.7 TJ | 12,589 | 0 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **CONDITIONAL** (74%, 7 conditions) (PASS) | 22.4 yr | 25.1 / 28.0 yr | 98% | 67% | 0.06M m³ | 12.8 TJ | 17,314 | 11 | — | `TENSIONED` |
 | `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 17.6 yr | 20.5 / 22.9 yr | 98% | 0% | 0.59M m³ | 11.0 TJ | 18,796 | 2 | G2 | `NOVEL_COMPATIBLE` |
 

@@ -564,7 +564,8 @@
         "temp_fill_m3": 24966.0,
         "energy_tj": 0.24,
         "failing_gates": [
-          "G4"
+          "G4",
+          "G5"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.10 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.40 < 1.50 (tension=3033 kN, derate=0.35x across 20 ropes)"
       },

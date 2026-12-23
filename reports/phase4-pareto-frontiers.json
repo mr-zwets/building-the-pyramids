@@ -296,8 +296,8 @@
     {
       "plan_id": "07-herodotus-levers-only",
       "verdict": "HARD_FAIL",
-      "detailed_verdict": "BUDGET_EXCEEDED",
-      "engine_constant_pass_rate": 0.02,
+      "detailed_verdict": "PHYSICALLY_BLOCKED",
+      "engine_constant_pass_rate": 0.0,
       "years_base": 38.19,
       "p50_years": 44.42,
       "p90_years": 51.04,
@@ -309,6 +309,7 @@
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [
+        "G5",
         "G6",
         "G7"
       ],

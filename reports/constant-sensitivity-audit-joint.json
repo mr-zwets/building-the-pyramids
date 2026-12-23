@@ -195,6 +195,7 @@
    "years_p90": 89.31,
    "fail_gate_counts": {
     "G2": 400,
+    "G5": 18,
     "G6": 217,
     "G7": 400
    }
@@ -249,6 +250,7 @@
     "G2": 8,
     "G3": 400,
     "G4": 53,
+    "G5": 46,
     "G6": 400,
     "G7": 400
    }
@@ -294,12 +296,13 @@
   },
   "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
    "baseline": "HARD_FAIL",
-   "pass_fraction": 0.0875,
+   "pass_fraction": 0.065,
    "years_p10": 15.61,
    "years_p50": 18.8,
    "years_p90": 21.94,
    "fail_gate_counts": {
-    "G2": 365
+    "G2": 365,
+    "G5": 96
    }
   },
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
@@ -310,17 +313,19 @@
    "years_p90": 21.6,
    "fail_gate_counts": {
     "G2": 400,
-    "G4": 53
+    "G4": 53,
+    "G5": 53
    }
   },
   "plans/baselines/07-herodotus-levers-only.yaml": {
    "baseline": "HARD_FAIL",
-   "pass_fraction": 0.04,
+   "pass_fraction": 0.0,
    "years_p10": 28.21,
    "years_p50": 39.22,
    "years_p90": 56.96,
    "fail_gate_counts": {
     "G4": 182,
+    "G5": 400,
     "G6": 373,
     "G7": 373
    }
@@ -340,12 +345,13 @@
   },
   "plans/baselines/09-green-sahara-elephants.yaml": {
    "baseline": "CONDITIONAL",
-   "pass_fraction": 0.8775,
+   "pass_fraction": 0.495,
    "years_p10": 28.52,
    "years_p50": 33.5,
    "years_p90": 40.39,
    "fail_gate_counts": {
-    "G2": 49
+    "G2": 49,
+    "G5": 175
    }
   },
   "plans/baselines/10-wildcard-novel-cradle.yaml": {
@@ -414,6 +420,7 @@
    "years_p90": 27.03,
    "fail_gate_counts": {
     "G2": 228,
+    "G5": 59,
     "G7": 400
    }
   },
@@ -576,24 +583,24 @@
   ],
   "plans/baselines/09-green-sahara-elephants.yaml": [
    [
-    "ier_check_height_frac",
-    0.2412
+    "meg_haulers_per_file",
+    -0.2169
    ],
    [
-    "rope_diameter_cap_m",
-    0.0371
+    "ier_check_height_frac",
+    0.0434
    ],
    [
     "internal_tunnel_dwell_s",
-    -0.0344
+    0.031
    ],
    [
-    "pace_ref_mu",
-    -0.0284
+    "rope_derate_splice",
+    0.0243
    ],
    [
-    "gallery_sheave_width_frac",
-    -0.0269
+    "max_haul_speed_m_s",
+    0.0236
    ]
   ],
   "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": [

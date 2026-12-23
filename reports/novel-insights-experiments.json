@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v4.6 (conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+  "simulator_version": "v4.7 (crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -396,8 +396,8 @@
       "lubricant": "wetted_tafla_sleepers",
       "max_monolith_t": 800.0,
       "total_grid_cells": 56,
-      "passing_cells": 42,
-      "min_passing_width_m": 12.0,
+      "passing_cells": 35,
+      "min_passing_width_m": 16.0,
       "max_passing_grade_pct": 8.5,
       "fastest_years": 2.57,
       "sample_level_30m_failure": ""
@@ -407,7 +407,7 @@
       "lubricant": "rolling_wood",
       "max_monolith_t": 800.0,
       "total_grid_cells": 56,
-      "passing_cells": 42,
+      "passing_cells": 41,
       "min_passing_width_m": 12.0,
       "max_passing_grade_pct": 8.5,
       "fastest_years": 2.57,
@@ -425,39 +425,39 @@
   "exp5_200draw_t3_mc_with_rope_control": {
     "04b-houdin-as-submitted": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 31.04,
-      "p50_t3_years": 31.9,
-      "p90_t3_years": 32.77,
+      "p10_t3_years": 30.99,
+      "p50_t3_years": 31.78,
+      "p90_t3_years": 32.72,
       "fail_gate_counts": {
         "G6": 200,
         "G7": 200,
-        "G4": 6
+        "G4": 15
       }
     },
     "06b-rosell-as-submitted": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 15.35,
-      "p50_t3_years": 16.56,
-      "p90_t3_years": 20.15,
+      "p10_t3_years": 15.1,
+      "p50_t3_years": 16.79,
+      "p90_t3_years": 20.58,
       "fail_gate_counts": {
         "G2": 200,
-        "G4": 6
+        "G4": 15
       }
     },
     "agent1-blind-v6-as-submitted": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 14.6,
-      "p50_t3_years": 14.84,
-      "p90_t3_years": 15.04,
+      "p10_t3_years": 14.58,
+      "p50_t3_years": 14.8,
+      "p90_t3_years": 15.08,
       "fail_gate_counts": {
         "G2": 200,
         "G7": 200
@@ -465,35 +465,35 @@
     },
     "agent2-wildcard-v7-as-submitted": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 26.17,
-      "p50_t3_years": 26.39,
-      "p90_t3_years": 26.58,
+      "p10_t3_years": 26.14,
+      "p50_t3_years": 26.37,
+      "p90_t3_years": 26.63,
       "fail_gate_counts": {}
     },
     "agent3-strict-w1a-v7-as-submitted": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 14.74,
-      "p50_t3_years": 17.98,
-      "p90_t3_years": 22.07,
+      "p10_t3_years": 14.49,
+      "p50_t3_years": 18.24,
+      "p90_t3_years": 22.49,
       "fail_gate_counts": {
         "G3": 200,
-        "G7": 2
+        "G7": 1
       }
     },
     "04b-houdin-rope-equalized": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 31.04,
-      "p50_t3_years": 31.9,
-      "p90_t3_years": 32.77,
+      "p10_t3_years": 30.99,
+      "p50_t3_years": 31.78,
+      "p90_t3_years": 32.72,
       "fail_gate_counts": {
         "G6": 200,
         "G7": 200
@@ -501,24 +501,24 @@
     },
     "06b-rosell-rope-equalized": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 15.35,
-      "p50_t3_years": 16.56,
-      "p90_t3_years": 20.15,
+      "p10_t3_years": 15.1,
+      "p50_t3_years": 16.79,
+      "p90_t3_years": 20.58,
       "fail_gate_counts": {
         "G2": 200
       }
     },
     "agent1-blind-v6-rope-equalized": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 0,
       "survival_pct": 0.0,
-      "p10_t3_years": 14.6,
-      "p50_t3_years": 14.84,
-      "p90_t3_years": 15.04,
+      "p10_t3_years": 14.58,
+      "p50_t3_years": 14.8,
+      "p90_t3_years": 15.08,
       "fail_gate_counts": {
         "G2": 200,
         "G7": 200
@@ -526,12 +526,12 @@
     },
     "agent2-wildcard-v7-rope-equalized": {
       "n_draws": 200,
-      "varying_primitives": 43,
+      "varying_primitives": 44,
       "pass_count": 200,
       "survival_pct": 100.0,
-      "p10_t3_years": 26.17,
-      "p50_t3_years": 26.39,
-      "p90_t3_years": 26.58,
+      "p10_t3_years": 26.14,
+      "p50_t3_years": 26.37,
+      "p90_t3_years": 26.63,
       "fail_gate_counts": {}
     }
   },
@@ -649,6 +649,7 @@
       "temp_fill_m3": 20000.0,
       "peak_workers": 17091,
       "failing_gates": [
+        "G5",
         "G6",
         "G7"
       ]
