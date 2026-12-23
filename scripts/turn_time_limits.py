@@ -20,6 +20,7 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine1.simulator import evaluate_plan
+from pyramids.engine1.winding_road import RECESSED_ROADS, turns_in_phase
 
 PLANS = ("2026-12-22-mode-a-engineer", "2026-12-22-strict-w1a-traditionalist")
 TURNING = (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP)
@@ -46,7 +47,9 @@ def bends(site: SiteDossier, plan: ConstructionPlan) -> int:
     """Bends one block passes on its way up: ramp length in each phase over the length of a side."""
     return sum(
         round(
-            sum(
+            turns_in_phase(phase, site)
+            if phase.edge_type in RECESSED_ROADS
+            else sum(
                 c.height_m / phase.grade_tan_theta / c.side_length_m
                 for c in site.courses[phase.course_start - 1 : phase.course_end]
             )
@@ -67,11 +70,13 @@ def main() -> None:
     for name in PLANS:
         plan = load_plan(repo_root() / f"plans/agent-runs/{name}/plan.yaml")
         years = [run(site, prims, plan, m).estimated_years_total for m in MINUTES]
+        cap = plan.disputed_assumptions.max_duration_years
         low, high = 0.5, 30.0
         while high - low > 0.05:
             mid = (low + high) / 2.0
-            low, high = (mid, high) if run(site, prims, plan, mid).possible else (low, mid)
-        cap = plan.disputed_assumptions.max_duration_years
+            low, high = (
+                (mid, high) if run(site, prims, plan, mid).estimated_years_total <= cap else (low, mid)
+            )
         print(
             f"| {name[11:]} | "
             + " | ".join(f"{y:.1f}" for y in years)

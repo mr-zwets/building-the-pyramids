@@ -115,7 +115,7 @@ and exact elevation $z$ of violation.
 - **Open edge channels (`v4.1`):** the wall behind an open channel of width $w$ on a face of slope $\beta$ is
   $w \tan\beta$ high. The vertical pitch between channels must be at least $\max(2.5\text{ m}, w\tan\beta)$;
   before, only the 2.5 m headroom was checked, which let channels cut into each other. Widths and pitches are checked at the
-  last course each phase reaches (`v4.11`); up to `v4.10` the check stopped at 88% of the courses, so the tip was unchecked.
+  last course each phase reaches (`v4.11`); up to `v4.10` the check stopped at 88% of the courses, so the tip was unchecked. Since `v4.26` the road is followed from every course instead, see below.
 
 - **Ramp footprint (`v4.2`):** the outer width of a ground-standing ramp, side walls included, must stay within 90%
   of the face at its base and at its top. Before, only the road was checked. Unretained ramps and separate granite ramps are included since `v4.11`.
@@ -224,6 +224,8 @@ and exact elevation $z$ of violation.
 - **Closed gaps (`v4.25`):** the height between turns of an open channel must clear the wall behind its corner pad. Opposite roads are compared for any number of channels; a single one passes half a turn lower. The crew on a pad includes its sledge. The open road leaves no room to set blocks. Each shift needs its own animals, and animals cannot pull on a bare slope steeper than friction holds (0.6). Granite bent beyond its strength fails, below 1.5 times it is a condition.
   Now also conditions: rubble ramps (settlement, rain, shaking), ramps between stone walls (bulging), any ground ramp steeper than 0.29, people on steep invented lines, blocks hauled straight up the face, and a quarry whose volume was never measured.
   A narrow lane adds uncertainty only for the lifting that uses it, and channels are filled with the average block ([decisions](ai-workflow/v4.25-decisions.md)).
+- **Open roads between level pads (`v4.26`, `engine1/winding_road.py`):** a sledge turns on a level pad, so a road of grade $g$ climbs only between the pads. Walking up one side of length $L$ it gains $\Delta z = g\,(L - 2p) / (1 + g/\tan\beta)$, with $p$ the larger of pad and road width; the sides get shorter by $2\Delta z/\tan\beta$. From every course the road is walked up, also into the next phase, to where it passes above itself: $4/n$ sides for $n$ roads. That rise must be at least $\max(h_{\min}, p\tan\beta)$ for an open road, and $h_{\min}$ for a tunnel. Until `v4.25` the road climbed straight through its pads, $4Lg/n$, which let six archived designs overlap themselves.
+  A pad leaves out $p^3\tan\beta/3$ of stone. Room to set blocks is the square deck minus the open roads that have just reached it, drawn on a grid of 80 by 80; overlaps count once. Filling the roads at the end gets the same setbacks as other hauling. People pulling on wet clay without steps above 12% are a condition. Ramps that cling to the outside keep $4Lg$, because their pads lie outside the corner ([decisions](ai-workflow/v4.26-decisions.md)).
 - **Tipping of a solid stone ramp** cannot decide a plan: with sides leaning in 1:10 the safety factor stays above 2 at any height under a sideways load of 0.10 g. Bulging and settlement are the open risks.
 - **Rollers (`v4.6`):** carrying them forward is not charged. Plans that use rollers carry this as a condition.
 - **Course 1 (`v4.1`):** blocks of the first course are set at ground level and are left out of the up-ramp

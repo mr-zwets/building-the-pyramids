@@ -36,10 +36,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 17.92,
-        "p90_years": 24.33,
-        "on_time_probability": 0.986,
-        "headcount": 4113,
+        "years_base": 15.34,
+        "p90_years": 21.77,
+        "on_time_probability": 0.999,
+        "headcount": 4169,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 6166.7,
@@ -47,7 +47,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.66 at z=52 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 2.36 m at Course 90 < required 6.96 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.86 at z=51 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 0.97 m at Course 88 < required 6.96 m, first at Course 36 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -103,10 +103,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 10.56,
-        "p90_years": 13.93,
+        "years_base": 9.59,
+        "p90_years": 13.03,
         "on_time_probability": 1.0,
-        "headcount": 6920,
+        "headcount": 7200,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 8147.6,
@@ -114,7 +114,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.65 at z=77 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 2.86 m at Course 109 < required 8.15 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.81 at z=75 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 1.58 m at Course 106 < required 8.15 m, first at Course 53 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -171,10 +171,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 15.44,
-        "p90_years": 20.04,
+        "years_base": 15.49,
+        "p90_years": 20.43,
         "on_time_probability": 1.0,
-        "headcount": 8720,
+        "headcount": 8773,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9455.2,
@@ -182,7 +182,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.37 at z=88 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.48 m at Course 117 < required 7.11 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.51 at z=84 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.51 m at Course 112 < required 7.11 m, first at Course 92 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -239,10 +239,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 16.95,
-        "p90_years": 22.65,
-        "on_time_probability": 0.998,
-        "headcount": 8649,
+        "years_base": 16.98,
+        "p90_years": 23.01,
+        "on_time_probability": 0.996,
+        "headcount": 8700,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9467.8,
@@ -250,7 +250,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.26 at z=88 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.46 m at Course 121 < required 6.05 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.44 at z=84 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.40 m at Course 116 < required 6.05 m, first at Course 100 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -312,10 +312,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 23.35,
-        "p90_years": 28.63,
-        "on_time_probability": 0.713,
-        "headcount": 11093,
+        "years_base": 23.38,
+        "p90_years": 29.05,
+        "on_time_probability": 0.664,
+        "headcount": 11213,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 12860.2,
@@ -323,7 +323,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=124 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.26 m at Course 176 < required 8.15 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=121 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.03 m at Course 171 < required 8.15 m, first at Course 121 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "HARD_FAIL",
@@ -387,10 +387,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 20.88,
-        "p90_years": 26.26,
-        "on_time_probability": 0.939,
-        "headcount": 11393,
+        "years_base": 20.9,
+        "p90_years": 26.76,
+        "on_time_probability": 0.915,
+        "headcount": 11491,
         "granite_prep_years": 3.28,
         "granite_stall_years": 1.11,
         "temp_fill_m3": 12618.5,
@@ -398,7 +398,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=120 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.24 m at Course 166 < required 8.53 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=117 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.08 m at Course 161 < required 8.53 m, first at Course 116 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -455,17 +455,17 @@
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
         "years_base": 19.54,
-        "p90_years": 26.45,
-        "on_time_probability": 0.923,
-        "headcount": 5026,
+        "p90_years": 26.34,
+        "on_time_probability": 0.927,
+        "headcount": 5145,
         "granite_prep_years": 17.06,
-        "granite_stall_years": 13.55,
+        "granite_stall_years": 13.57,
         "temp_fill_m3": 6366.7,
         "energy_tj": 0.5,
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.73 at z=55 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 2.13 m at Course 80 < required 8.00 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.92 at z=54 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 0.66 m at Course 79 < required 8.00 m, first at Course 17 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -525,8 +525,8 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.27,
-        "p90_years": 4.13,
+        "years_base": 1.29,
+        "p90_years": 4.22,
         "on_time_probability": 1.0,
         "headcount": 17128,
         "granite_prep_years": 0.62,
@@ -598,8 +598,8 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.36,
-        "p90_years": 4.17,
+        "years_base": 1.39,
+        "p90_years": 4.28,
         "on_time_probability": 1.0,
         "headcount": 29703,
         "granite_prep_years": 0.0,
@@ -668,8 +668,8 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.46,
-        "p90_years": 3.24,
+        "years_base": 0.47,
+        "p90_years": 3.26,
         "on_time_probability": 1.0,
         "headcount": 12247,
         "granite_prep_years": 0.0,
@@ -680,7 +680,7 @@
           "G2",
           "G4"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=5 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 16.29 m at Course 5 < required 17.58 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=4 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 14.22 m at Course 4 < required 17.58 m, first at Course 1 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
@@ -736,8 +736,8 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.9,
-        "p90_years": 3.7,
+        "years_base": 0.91,
+        "p90_years": 3.76,
         "on_time_probability": 1.0,
         "headcount": 7634,
         "granite_prep_years": 0.0,
@@ -747,7 +747,7 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=12 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 13.67 m at Course 9 < required 24.63 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=11 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 11.79 m at Course 8 < required 24.63 m, first at Course 1 (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",

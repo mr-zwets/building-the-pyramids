@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.25` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.26` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,15 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.26`: Open Roads Cut into Themselves Near the Top, and Need a Narrow Lane There
+
+- **Error found by Gemini.** Corner pads are level, but the engine let open roads climb through them. All six archived designs with an open road overlap themselves near the top.
+- **The methods survive.** One rule, fixed beforehand, replaced the road near the top by a single lane 4.2 m wide: one steep ramp 19.1 years (`P90` 26.2, in time in 94%), Minimalist 22.0 (29.6, 69%), Sequencer 23.6 (30.8, 49%), leaning ramp 25.4 (31.9, 21%). None was tuned.
+- **What changes in our view.** The plan with one steep stone ramp is now the fastest with simple means; the Minimalist loses its lead. Above roughly 105 to 130 m, depending on the plan, an open road has room for only one narrow lane.
+- **Room beside open roads** was subtracted twice where they overlap. No archived verdict depended on it, but the prediction for the sealed test did.
+- **Entry below:** its figures for the Minimalist and the leaning ramp are from `v4.25`.
+- **More.** [Decisions](ai-workflow/v4.26-decisions.md), [review](ai-workflow/gemini-review-v4.25.md), [response](ai-workflow/gemini-review-v4.25-response.md). Reproduce: `uv run pytest tests/test_v426_winding_road.py`, `uv run pyramids phase5`.
 
 ## 2026-12-23 — `v4.25`: The Red Pyramid Fits Its Dates, and a Simple Plan Does Best
 

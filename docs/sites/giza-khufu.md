@@ -160,7 +160,7 @@ The plans use 27 years. Nobody knows how long Khufu reigned, and building may ha
 
 All but the first and fourth assume a count every two years, which is not certain for Khufu. Wikipedia sums it up as about 23 to 29 years.
 
-**Chance that each design is done in time**, setbacks included (`scripts/deadline_limits.py`, engine `v4.25`; scaffolding and the uncertainty of the engine's own constants left out):
+**Chance that each design is done in time**, setbacks included (`scripts/deadline_limits.py`, engine `v4.26`; scaffolding and the uncertainty of the engine's own constants left out):
 
 | Limit | Engineer | Traditionalist |
 |---|---:|---:|
@@ -168,6 +168,6 @@ All but the first and fourth assume a count every two years, which is not certai
 | 27 years | 0% | 3% |
 | 30 years | 0% | 34% |
 | 34 years | 4% | 88% |
-| 40 years | 70% | 100% |
+| 40 years | 62% | 100% |
 
 **27 years stays the reference.** Raising it because a design misses it would be fitting the test to the plan. But missing it is not the same as being physically impossible.

@@ -10,29 +10,34 @@
     {
       "axis": "baseline",
       "tightened_to": "as_submitted",
-      "physics_verdict": "CONDITIONAL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
-      "on_time_probability": 0.241,
-      "failing_gates": []
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 25.71,
+      "p90_years": 32.93,
+      "on_time_probability": 0.182,
+      "failing_gates": [
+        "G2"
+      ]
     },
     {
       "axis": "duration_cap",
       "tightened_to": "<=27.0 yr (27 yr)",
-      "physics_verdict": "CONDITIONAL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
-      "on_time_probability": 0.241,
-      "failing_gates": []
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 25.71,
+      "p90_years": 32.93,
+      "on_time_probability": 0.182,
+      "failing_gates": [
+        "G2"
+      ]
     },
     {
       "axis": "duration_cap",
       "tightened_to": "<=20.0 yr (20 yr)",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
+      "years_base": 25.71,
+      "p90_years": 32.93,
       "on_time_probability": 0.0,
       "failing_gates": [
+        "G2",
         "G6",
         "G7"
       ]
@@ -40,58 +45,68 @@
     {
       "axis": "calendar_and_shift",
       "tightened_to": "300 d/yr x 8.5 h",
-      "physics_verdict": "CONDITIONAL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
-      "on_time_probability": 0.241,
-      "failing_gates": []
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 25.71,
+      "p90_years": 32.93,
+      "on_time_probability": 0.182,
+      "failing_gates": [
+        "G2"
+      ]
     },
     {
       "axis": "shifts_per_day",
       "tightened_to": "1 shift",
-      "physics_verdict": "CONDITIONAL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
-      "on_time_probability": 0.241,
-      "failing_gates": []
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 25.71,
+      "p90_years": 32.93,
+      "on_time_probability": 0.182,
+      "failing_gates": [
+        "G2"
+      ]
     },
     {
       "axis": "quarry_benches",
       "tightened_to": "1 bench (Dubray)",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 39.65,
-      "p90_years": 46.58,
+      "years_base": 39.93,
+      "p90_years": 48.03,
       "on_time_probability": 0.0,
       "failing_gates": [
+        "G2",
         "G7"
       ]
     },
     {
       "axis": "climate_and_nile",
       "tightened_to": "arid + seasonal Nile",
-      "physics_verdict": "CONDITIONAL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
-      "on_time_probability": 0.241,
-      "failing_gates": []
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 25.71,
+      "p90_years": 32.93,
+      "on_time_probability": 0.182,
+      "failing_gates": [
+        "G2"
+      ]
     },
     {
       "axis": "draft_animals",
       "tightened_to": "zero oxen/elephants",
-      "physics_verdict": "CONDITIONAL",
-      "years_base": 25.53,
-      "p90_years": 31.47,
-      "on_time_probability": 0.241,
-      "failing_gates": []
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 25.71,
+      "p90_years": 32.93,
+      "on_time_probability": 0.182,
+      "failing_gates": [
+        "G2"
+      ]
     },
     {
       "axis": "labor_regime",
       "tightened_to": "coerced_slaves",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 34.12,
-      "p90_years": 42.77,
+      "years_base": 34.37,
+      "p90_years": 44.87,
       "on_time_probability": 0.0,
       "failing_gates": [
+        "G2",
         "G6",
         "G7"
       ]

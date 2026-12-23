@@ -251,26 +251,26 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 24.76,
-      "p50_years": 27.35,
-      "p90_years": 30.24,
-      "on_time_probability": 0.429,
+      "years_base": 23.86,
+      "p50_years": 26.61,
+      "p90_years": 29.67,
+      "on_time_probability": 0.571,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 11258.1,
       "embodied_energy_tj": 11.31,
-      "headcount_required": 10973,
+      "headcount_required": 11144,
       "quarry_bound": true,
       "des_penalty": 1.0,
       "failing_gates": [
         "G2"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.06,
-        "working_days_plus10pct": -2.25,
+        "shift_hours_plus10pct": -1.99,
+        "working_days_plus10pct": -2.17,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": -3.02,
-        "phase0_lanes_up_plus1": 4.44,
-        "pessimistic_t3_corner": 33.8
+        "quarry_benches_plus1": -3.06,
+        "phase0_lanes_up_plus1": 2.0,
+        "pessimistic_t3_corner": 33.85
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
@@ -279,26 +279,26 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 25.21,
-      "p50_years": 27.7,
-      "p90_years": 30.5,
-      "on_time_probability": 0.358,
+      "years_base": 23.82,
+      "p50_years": 26.5,
+      "p90_years": 29.43,
+      "on_time_probability": 0.596,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 13193.1,
       "embodied_energy_tj": 11.43,
-      "headcount_required": 11323,
+      "headcount_required": 11549,
       "quarry_bound": true,
       "des_penalty": 1.0,
       "failing_gates": [
         "G2"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.17,
-        "working_days_plus10pct": -2.27,
+        "shift_hours_plus10pct": -2.05,
+        "working_days_plus10pct": -2.14,
         "peak_workforce_plus10pct": 0.0,
         "quarry_benches_plus1": -3.33,
-        "phase0_lanes_up_plus1": 6.23,
-        "pessimistic_t3_corner": 34.56
+        "phase0_lanes_up_plus1": 2.61,
+        "pessimistic_t3_corner": 34.64
       },
       "concordance": "NOVEL_COMPATIBLE"
     },

@@ -3,8 +3,8 @@
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
   "input_hash": "sha256:2a48d78471ff9d57",
-  "overall_physics_verdict": "CONDITIONAL",
-  "detailed_verdict": "CONDITIONAL",
+  "overall_physics_verdict": "HARD_FAIL",
+  "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
   "gates": {
     "G1": {
@@ -34,17 +34,19 @@
     "G2": {
       "gate_id": "G2",
       "name": "3D Geometric Clearance, Taper Crunch & Sightlines",
-      "status": "MARGINAL",
-      "min_margin": 0.0508,
+      "status": "HARD_FAIL",
+      "min_margin": -0.5309,
       "governing_equation": "L_run <= L_plateau (all faces); W_req <= 0.9*L_side; zigzag_run >= 12 m",
-      "worst_elevation_m": 131.44,
-      "worst_course": 188,
+      "worst_elevation_m": 126.02,
+      "worst_course": 179,
       "details": {
         "heaviest_megalith_length_m": 7.5,
         "megalith_has_turns": false,
         "corners_exposed": 0
       },
-      "violations": [],
+      "violations": [
+        "Phase 'edge_channel': integrated_edge_ramp vertical pitch 5.19 m at Course 179 < required 11.07 m, first at Course 160 (channels overlap)"
+      ],
       "conditions": [
         "Phase 'leaning-ramp': 4 sledges with their rope teams turn at the same time on one corner pad (18.0 m); no trial of this is known",
         "Phase 'edge_channel': 2 sledges with their rope teams turn at the same time on one corner pad (8.7 m); no trial of this is known",
@@ -103,6 +105,7 @@
       },
       "violations": [],
       "conditions": [
+        "Phase 'leaning-ramp': people pull on wet clay without steps on a slope of 14% (the grip they lose is charged by a figure nobody has measured)",
         "Phase 'leaning-ramp': at each bend the crew of 69 (28 m long with its sledge) is longer than the 18.0 m pad; pulling round a post would take 120 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
         "Phase 'edge_channel': at each bend the crew of 52 (32 m long with its sledge) is longer than the 8.7 m pad; pulling round a post would take 91 people (room for 86), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured"
       ]
@@ -111,19 +114,19 @@
       "gate_id": "G6",
       "name": "Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
       "status": "PASS",
-      "min_margin": 0.1709,
+      "min_margin": 0.1645,
       "governing_equation": "T_total = T_bulk + T_monolith + 0.65*T_temp_finish + T_transitions <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
       "details": {
-        "bulk_stacking_years": 17.32,
+        "bulk_stacking_years": 17.38,
         "granite_campaign_years": 0.69,
         "temp_works_and_finishing_years": 3.86,
-        "transition_years": 1.86,
-        "channel_refill_years": 0.81,
+        "transition_years": 1.98,
+        "channel_refill_years": 0.93,
         "ramp_stone_on_lanes_years": 3.66,
         "earthwork_crew": 2500,
-        "total_years": 22.39
+        "total_years": 22.56
       },
       "violations": [],
       "conditions": []
@@ -140,19 +143,19 @@
         "quarry_m3_per_day": 538.6,
         "quarry_years": 15.89,
         "is_quarry_bound": true,
-        "bulk_years_in_course_order": 20.83,
+        "bulk_years_in_course_order": 20.89,
         "peak_headcount_course": 73,
         "tura_barge_years": 16.46,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "peak_headcount_required": 15399,
+        "peak_headcount_required": 15394,
         "earthworks_workers": 2500,
         "copper_loss_tonnes": 107.9,
-        "copper_budget_limit_tonnes": 272.1,
-        "peak_annual_copper_loss_tonnes": 9.6,
+        "copper_budget_limit_tonnes": 273.6,
+        "peak_annual_copper_loss_tonnes": 9.59,
         "timber_m3_required": 16271.0,
         "rope_wear_tonnes": 6286.1,
-        "total_biomass_fuel_kt": 93.5,
+        "total_biomass_fuel_kt": 93.8,
         "harbor_phyle_equivalents": 11.0,
         "annual_animal_forage_kt": 1.75,
         "south_ramp_foot_from_base_m": 245.0,
@@ -169,8 +172,8 @@
       ]
     }
   },
-  "estimated_years_total": 25.89,
-  "estimated_years_bulk_stacking": 20.83,
+  "estimated_years_total": 26.07,
+  "estimated_years_bulk_stacking": 20.89,
   "estimated_years_granite_campaign": 0.69,
   "estimated_years_temp_works_and_finishing": 3.86,
   "peak_deck_workers": 984,
@@ -179,9 +182,9 @@
   "embodied_mechanical_energy_tj": 9.27,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
+    "G2 (HARD_FAIL, margin=-0.53 at z=126 m): Phase 'edge_channel': integrated_edge_ramp vertical pitch 5.19 m at Course 179 < required 11.07 m, first at Course 160 (channels overlap)",
     "G1 (MARGINAL, margin=-0.29 at z=147 m): Phase 'leaning-ramp': disposed temp fill brings it to 1,550,176 m3, over spoil sink 'giza_main_quarry_depression' capacity (1,200,000 m3)",
     "G7 (MARGINAL, margin=+0.00 at z=0 m): Main quarry: the stone needed is 11% more than the measured volume can give; it fits only within the uncertainty of that measurement",
-    "G2 (MARGINAL, margin=+0.05 at z=131 m): Phase 'leaning-ramp': 4 sledges with their rope teams turn at the same time on one corner pad (18.0 m); no trial of this is known",
     "G3 (MARGINAL, margin=+0.06 at z=86 m): Phase 'south-stepped-stone-ramp': a ramp 65 m high of fill between stone walls is checked as two rigid walls (bulging, sliding between layers and settlement are not checked)"
   ],
   "concordance": {
@@ -268,17 +271,17 @@
   "stochastic_summary": {
     "runs": 10000,
     "seed": 42,
-    "p50_years": 28.9,
-    "p90_years": 32.04,
-    "p99_years": 35.06,
-    "on_time_probability": 0.177
+    "p50_years": 29.21,
+    "p90_years": 32.5,
+    "p99_years": 35.66,
+    "on_time_probability": 0.15
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 538.6,
     "quarry_constrained_years": 15.89,
     "is_quarry_bound": true,
-    "bulk_years_in_course_order": 20.83,
-    "coupled_total_years": 25.8924,
+    "bulk_years_in_course_order": 20.89,
+    "coupled_total_years": 26.0657,
     "tura_barge_crews_required": 7,
     "tura_barge_years": 16.46,
     "granite_cutting_worker_years": 3189.4,
@@ -286,23 +289,23 @@
     "granite_stall_years": 0.0,
     "mortar_total_kt": 220.5,
     "mortar_kiln_fuel_kt": 15.9,
-    "camp_and_forging_fuel_kt": 77.6,
-    "total_biomass_fuel_kt": 93.5,
+    "camp_and_forging_fuel_kt": 78.0,
+    "total_biomass_fuel_kt": 93.8,
     "copper_abrasion_loss_tonnes": 107.9,
-    "annual_copper_loss_tonnes": 4.17,
-    "peak_annual_copper_loss_tonnes": 9.6,
-    "copper_budget_limit_tonnes": 272.1,
+    "annual_copper_loss_tonnes": 4.14,
+    "peak_annual_copper_loss_tonnes": 9.59,
+    "copper_budget_limit_tonnes": 273.6,
     "timber_m3_required": 16271.0,
     "rope_wear_tonnes": 6286.1,
     "ramp_masonry_volume_m3": 187836.7,
     "earthworks_workers": 2500,
-    "daily_total_water_m3": 215.5,
+    "daily_total_water_m3": 215.4,
     "harbor_phyle_equivalents": 11.0,
-    "peak_total_headcount_required": 15399,
-    "quarry_and_dressing_workers": 5364,
+    "peak_total_headcount_required": 15394,
+    "quarry_and_dressing_workers": 5363,
     "stacking_workers": 2270,
-    "support_and_guard_workers": 4825,
-    "daily_human_food_mkcal": 58.52,
+    "support_and_guard_workers": 4821,
+    "daily_human_food_mkcal": 58.5,
     "daily_human_water_m3": 123.2,
     "daily_animal_forage_tonnes": 4.8,
     "daily_animal_water_m3": 18.0,
@@ -313,13 +316,13 @@
   },
   "subterranean_audit": null,
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -2.07,
-    "working_days_plus10pct": -2.26,
-    "peak_workforce_plus10pct": -0.03,
-    "quarry_benches_plus1": -2.21,
-    "phase0_lanes_up_plus1": -0.11,
+    "shift_hours_plus10pct": -2.1,
+    "working_days_plus10pct": -2.28,
+    "peak_workforce_plus10pct": -0.04,
+    "quarry_benches_plus1": -2.18,
+    "phase0_lanes_up_plus1": -0.12,
     "pessimistic_t3_corner": 36.07
   },
-  "primitive_survival_fraction": 0.667,
+  "primitive_survival_fraction": 0.0,
   "engine_constant_pass_rate": null
 }

@@ -296,6 +296,10 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7i. Changes in `v4.26`
+
+- Still 42 constants. Two figures without a source were in the code before and are now named in a condition or here: the grip people lose on wet clay above a slope of 12%, and the shortest climb of 12 m between two pads that is used to count turns on plans that already fail.
+
 ## 7h. Changes in `v4.25`
 
 - Still 42 constants. `hatnub_max_grade` (0.29) now applies to every ramp on the ground, not only to those named after Hatnub.

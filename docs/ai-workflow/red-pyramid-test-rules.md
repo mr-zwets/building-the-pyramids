@@ -41,8 +41,8 @@ Two fresh agents each designed a plan on `v4.24`. Both said afterwards that they
 
 | Plan | People | Time | Stone laid after four years | Counts? |
 |---|---:|---:|---:|---|
-| [One stone ramp](../../plans/red-pyramid/2026-12-23-one-stone-ramp/trace.md), 97 m high | 17,256 | 13.1 yr | 72% | Yes, 4 conditions |
-| [Four open roads](../../plans/red-pyramid/2026-12-23-four-open-roads/trace.md) | 16,884 | 10.6 yr | 65% | No: on `v4.25` its pads cut into the road above |
+| [One stone ramp](../../plans/red-pyramid/2026-12-23-one-stone-ramp/trace.md), 97 m high | 17,256 | 13.1 yr | 72% | Yes, 4 conditions (6 since `v4.26`) |
+| [Four open roads](../../plans/red-pyramid/2026-12-23-four-open-roads/trace.md) | 16,992 | 10.7 yr | 65% | No: on `v4.25` its pads cut into the road above |
 
 By the rules set beforehand, the stone ramp **fits the long reading (17 years) but not the short one (10 to 11)**, and **fits the four years** (at least 50%). My expectation was 12 to 16 years, which held, and about 40% after four years, which was too low.
 
@@ -59,7 +59,8 @@ The same stone ramp with other numbers:
 
 ## What this means
 
-- **There is no sign any more that the engine is too slow.** That was our suspicion since `v4.18`.
+- **With a quarry as large as Giza's** (a front of 900 m, 4 to 5 benches) the engine fits the long reading and the four years. That removes our earlier concern that it is too slow everywhere. **It still does not reach the short reading** of 10 to 11 years with a possible plan. (Wording changed after Gemini's review of `v4.25`; it first said that there was no sign any more that the engine is too slow.)
+- **Four years from when?** The 72% counts from the first course, as the rules say. Counted from the start of the project, with 1.3 years of ramp building included, it is 51%. The mark on the casing does not tell us which is right. The 72% is no evidence that the engine is too fast.
 - **It does not confirm the engine.** The number of people and the length of the quarry front decide the outcome, and neither is known. The front of 900 m equals Giza's in our file and looks copied.
 - **The site file is weak.** Its courses are all 0.72 m, against 1.02 m measured by Perring at the bottom, and its block weights do not match their sizes. By the agents' runs, matching them saves 1.7 to 1.9 years.
 - **What would help most:** a measured quarry at Dahshur, and Stadelmann's own list of dated blocks with their heights.

@@ -14,8 +14,8 @@ Generated deterministically via `uv run pyramids phase4`.
 | `04b-houdin-steelman-2shift` | **PHYSICALLY_BLOCKED** | 43.5 yr | 51.7 / 61.4 yr | 0% | 0% | 0.28M m³ | 10.9 TJ | 15,391 | G2, G6, G7 | `working_days_plus10pct` (-3.89 yr) | `NOVEL_COMPATIBLE` |
 | `05-scheuring-counterweight` | **PHYSICALLY_BLOCKED** | 69.5 yr | 81.5 / 95.2 yr | 0% | 0% | 0.02M m³ | 9.6 TJ | 7,642 | G2, G4, G6, G7 | `phase0_lanes_up_plus1` (-9.17 yr) | `NOVEL_COMPATIBLE` |
 | `05b-scheuring-steelman-4track` | **PHYSICALLY_BLOCKED** | 40.9 yr | 46.7 / 53.5 yr | 0% | 0% | 0.02M m³ | 9.6 TJ | 13,378 | G2, G6, G7 | `working_days_plus10pct` (-3.67 yr) | `NOVEL_COMPATIBLE` |
-| `06-rosell-roig-edge-ramp` | **PHYSICALLY_BLOCKED** | 24.8 yr | 27.4 / 30.2 yr | 43% | 0% | 0.01M m³ | 11.3 TJ | 10,973 | G2 | `quarry_benches_plus1` (-3.02 yr) | `NOVEL_COMPATIBLE` |
-| `06b-rosell-roig-steelman` | **PHYSICALLY_BLOCKED** | 25.2 yr | 27.7 / 30.5 yr | 36% | 0% | 0.01M m³ | 11.4 TJ | 11,323 | G2 | `quarry_benches_plus1` (-3.33 yr) | `NOVEL_COMPATIBLE` |
+| `06-rosell-roig-edge-ramp` | **PHYSICALLY_BLOCKED** | 23.9 yr | 26.6 / 29.7 yr | 57% | 0% | 0.01M m³ | 11.3 TJ | 11,144 | G2 | `quarry_benches_plus1` (-3.06 yr) | `NOVEL_COMPATIBLE` |
+| `06b-rosell-roig-steelman` | **PHYSICALLY_BLOCKED** | 23.8 yr | 26.5 / 29.4 yr | 60% | 0% | 0.01M m³ | 11.4 TJ | 11,549 | G2 | `quarry_benches_plus1` (-3.33 yr) | `NOVEL_COMPATIBLE` |
 | `07-herodotus-levers-only` | **PHYSICALLY_BLOCKED** | 40.9 yr | 46.5 / 53.2 yr | 0% | 0% | 0.02M m³ | 8.9 TJ | 32,139 | G2, G5, G6, G7 | `working_days_plus10pct` (-3.68 yr) | `ATTESTED` |
 | `08-water-lock-elevator` | **PHYSICALLY_BLOCKED** | 66.0 yr | 76.2 / 89.0 yr | 0% | 0% | 0.04M m³ | 154.3 TJ | 15,368 | G2, G4, G6, G7 | `phase0_lanes_up_plus1` (-21.34 yr) | `TENSIONED` |
 | `09-green-sahara-elephants` | **PHYSICALLY_BLOCKED** | 38.6 yr | 44.1 / 50.6 yr | 100% | 0% | 0.45M m³ | 9.2 TJ | 8,569 | G2 | `quarry_benches_plus1` (-4.25 yr) | `TENSIONED` |
