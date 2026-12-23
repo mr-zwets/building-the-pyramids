@@ -197,7 +197,7 @@ cold-read domain engineering scrutiny**.
    (or a human), in a fresh session, has reviewed its diff together with the re-run
    `constant_sensitivity_audit.py` and `rule_ablation_audit.py` reports. Chained engine commits
    minutes apart cannot be reviewed; batch them instead.
-   **Exception, 2026-12-23:** `v4.1` to `v4.20` were committed to `main` **before** such a review, with the owner's agreement, so
+   **Exception, 2026-12-23:** `v4.1` to `v4.21` were committed to `main` **before** such a review, with the owner's agreement, so
    that the work was not only on one disk. Only Claude models reviewed them until Gemini reviewed `v4.10`
    ([response](ai-workflow/gemini-review-v4.10-response.md)); it then checked the `v4.11` fixes
    ([response](ai-workflow/gemini-review-v4.11-response.md)). Its check of `v4.12` found one error

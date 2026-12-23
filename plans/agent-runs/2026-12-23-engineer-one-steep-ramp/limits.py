@@ -1,6 +1,6 @@
 """One-page closed-form limits by height. Reads only the site's course table; no plan is evaluated."""
 import csv, math
-C=[{k:float(v) for k,v in r.items()} for r in csv.DictReader(open('/home/mrzwets/Projects/building-the-pyramids/evidence/sites/giza-khufu/courses.csv'))]
+C=[{k:float(v) for k,v in r.items()} for r in csv.DictReader(open('evidence/sites/giza-khufu/courses.csv'))]
 G=9.793; MU=.18; F=120.; P=80.; DAY=8.5*3600*.85; D=300; AV=.9*.98/1.045; TB=14/11
 KN=2593039*.10/sum(c['core_volume_m3'] for c in C if c['z_top_m']<=14)
 def blocks(c):

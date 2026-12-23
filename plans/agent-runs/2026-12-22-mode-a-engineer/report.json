@@ -44,13 +44,13 @@
       "violations": [],
       "conditions": [
         "Phase 'edge_summit': corner turn pad 4.00 m < required 4.17 m for 3.0x1.3 m sledge",
-        "Phase 'apex_levers': levers work from steps only 0.54 m deep near the top (the scaffolding this needs is not designed or charged)"
+        "Phase 'apex_levers': levers work from steps only 0.54 m deep (the scaffolding this needs is not designed or charged)"
       ]
     },
     "G3": {
       "gate_id": "G3",
       "name": "Geotechnical & Gravity-Wall Stability",
-      "status": "PASS",
+      "status": "MARGINAL",
       "min_margin": 0.5561,
       "governing_equation": "min(FoS_slide, FoS_overturn, FoS_toe_bear, FoS_runner) >= 1.20",
       "worst_elevation_m": 65.09,
@@ -61,7 +61,11 @@
         "granite_runner_stress_mpa": 0.47
       },
       "violations": [],
-      "conditions": []
+      "conditions": [
+        "Phase 'edge_lower': the wall behind the open channel, up to 10.3 m high, is not checked for strength",
+        "Phase 'edge_upper': the wall behind the open channel, up to 6.9 m high, is not checked for strength",
+        "Phase 'edge_summit': the wall behind the open channel, up to 5.1 m high, is not checked for strength"
+      ]
     },
     "G4": {
       "gate_id": "G4",
@@ -102,28 +106,31 @@
     "G6": {
       "gate_id": "G6",
       "name": "Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
-      "status": "MARGINAL",
-      "min_margin": 0.0183,
+      "status": "HARD_FAIL",
+      "min_margin": -0.077,
       "governing_equation": "T_total = T_bulk + T_monolith + 0.65*T_temp_finish + T_transitions <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
       "details": {
-        "bulk_stacking_years": 20.23,
+        "bulk_stacking_years": 21.67,
         "granite_campaign_years": 0.69,
         "temp_works_and_finishing_years": 3.52,
-        "transition_years": 3.3,
-        "channel_refill_years": 2.4,
+        "transition_years": 4.43,
+        "channel_refill_years": 3.53,
+        "ramp_stone_on_lanes_years": 1.38,
         "earthwork_crew": 1800,
-        "total_years": 26.51
+        "total_years": 29.08
       },
-      "violations": [],
+      "violations": [
+        "Total stacking + monolith + temp-works + transition duration (29.1 yr) exceeds plan limit (27.0 yr)"
+      ],
       "conditions": []
     },
     "G7": {
       "gate_id": "G7",
       "name": "Coupled Upstream Supply, Consumables & Macro-Logistics",
       "status": "HARD_FAIL",
-      "min_margin": -0.2592,
+      "min_margin": -0.3032,
       "governing_equation": "Coupled schedule, quarry+ramp masonry, stockpile+smelting Cu, timber, fuel & harbor closure",
       "worst_elevation_m": 0.0,
       "worst_course": 1,
@@ -131,20 +138,20 @@
         "quarry_m3_per_day": 538.6,
         "quarry_years": 15.63,
         "is_quarry_bound": true,
-        "bulk_years_in_course_order": 27.72,
+        "bulk_years_in_course_order": 27.78,
         "peak_headcount_course": 64,
-        "tura_barge_years": 19.2,
+        "tura_barge_years": 16.46,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "peak_headcount_required": 13501,
+        "peak_headcount_required": 13765,
         "earthworks_workers": 1800,
         "copper_loss_tonnes": 112.8,
-        "copper_budget_limit_tonnes": 341.0,
+        "copper_budget_limit_tonnes": 351.1,
         "peak_annual_copper_loss_tonnes": 9.05,
         "timber_m3_required": 12916.0,
         "rope_wear_tonnes": 5153.2,
-        "total_biomass_fuel_kt": 102.9,
-        "harbor_phyle_equivalents": 8.5,
+        "total_biomass_fuel_kt": 106.5,
+        "harbor_phyle_equivalents": 8.3,
         "annual_animal_forage_kt": 0.0,
         "south_ramp_foot_from_base_m": 515.0,
         "rubble_dug_from_quarry_m3": 0.0,
@@ -155,24 +162,26 @@
         "quarry_stone_margin_central": -0.05
       },
       "violations": [
-        "Coupled schedule (34.0 yr incl. 0.0 yr granite stall & 3.3 yr transitions) exceeds 27.0 yr limit"
+        "Coupled schedule (35.2 yr incl. 0.0 yr granite stall & 4.4 yr transitions) exceeds 27.0 yr limit"
       ],
-      "conditions": []
+      "conditions": [
+        "Main quarry: the stone needed is 5% more than the measured volume can give; it fits only within the uncertainty of that measurement"
+      ]
     }
   },
-  "estimated_years_total": 34.0,
-  "estimated_years_bulk_stacking": 27.72,
+  "estimated_years_total": 35.19,
+  "estimated_years_bulk_stacking": 27.78,
   "estimated_years_granite_campaign": 0.69,
   "estimated_years_temp_works_and_finishing": 3.52,
   "peak_deck_workers": 624,
-  "peak_total_stacking_workers": 5070,
+  "peak_total_stacking_workers": 3827,
   "total_temp_fill_m3": 882125.0,
-  "embodied_mechanical_energy_tj": 10.91,
+  "embodied_mechanical_energy_tj": 9.55,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
-    "G7 (HARD_FAIL, margin=-0.26 at z=0 m): Coupled schedule (34.0 yr incl. 0.0 yr granite stall & 3.3 yr transitions) exceeds 27.0 yr limit",
+    "G7 (HARD_FAIL, margin=-0.30 at z=0 m): Coupled schedule (35.2 yr incl. 0.0 yr granite stall & 4.4 yr transitions) exceeds 27.0 yr limit",
+    "G6 (HARD_FAIL, margin=-0.08 at z=1 m): Total stacking + monolith + temp-works + transition duration (29.1 yr) exceeds plan limit (27.0 yr)",
     "G2 (MARGINAL, margin=-0.04 at z=138 m): Phase 'edge_summit': corner turn pad 4.00 m < required 4.17 m for 3.0x1.3 m sledge",
-    "G6 (MARGINAL, margin=+0.02 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
     "G1 (PASS, margin=+0.36 at z=121 m): Mass, Volume & Spoil-Sink Closure"
   ],
   "concordance": {
@@ -202,19 +211,19 @@
       195
     ],
     "deadlocks_detected": 0,
-    "max_queue_utilization": 0.926,
-    "worst_course": 195,
-    "mean_wait_to_service_ratio": 0.102,
-    "congestion_penalty_applied": 1.001,
+    "max_queue_utilization": 0.934,
+    "worst_course": 76,
+    "mean_wait_to_service_ratio": 0.123,
+    "congestion_penalty_applied": 1.006,
     "min_corner_clearance_m": 0.378,
     "course_details": [
       {
         "course": 1,
         "elevation_m": 0.74,
         "edge_type": "straight_ramp",
-        "blocks_placed_2d": 1149,
-        "queue_utilization": 0.908,
-        "mean_wait_to_service_ratio": 0.062,
+        "blocks_placed_2d": 1142,
+        "queue_utilization": 0.911,
+        "mean_wait_to_service_ratio": 0.066,
         "corner_clearance_m": 3.8,
         "deadlocked": false
       },
@@ -222,9 +231,9 @@
         "course": 51,
         "elevation_m": 43.47,
         "edge_type": "straight_ramp",
-        "blocks_placed_2d": 1641,
-        "queue_utilization": 0.889,
-        "mean_wait_to_service_ratio": 0.024,
+        "blocks_placed_2d": 1616,
+        "queue_utilization": 0.893,
+        "mean_wait_to_service_ratio": 0.023,
         "corner_clearance_m": 3.8,
         "deadlocked": false
       },
@@ -232,9 +241,9 @@
         "course": 76,
         "elevation_m": 61.9,
         "edge_type": "straight_ramp",
-        "blocks_placed_2d": 1832,
-        "queue_utilization": 0.926,
-        "mean_wait_to_service_ratio": 0.143,
+        "blocks_placed_2d": 1778,
+        "queue_utilization": 0.934,
+        "mean_wait_to_service_ratio": 0.242,
         "corner_clearance_m": 3.8,
         "deadlocked": false
       },
@@ -263,42 +272,42 @@
   "stochastic_summary": {
     "runs": 10000,
     "seed": 42,
-    "p50_years": 38.22,
-    "p90_years": 43.41,
-    "p99_years": 48.78,
+    "p50_years": 39.52,
+    "p90_years": 44.75,
+    "p99_years": 50.17,
     "on_time_probability": 0.0
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 538.6,
     "quarry_constrained_years": 15.63,
     "is_quarry_bound": true,
-    "bulk_years_in_course_order": 27.72,
-    "coupled_total_years": 33.9985,
-    "tura_barge_crews_required": 6,
-    "tura_barge_years": 19.2,
+    "bulk_years_in_course_order": 27.78,
+    "coupled_total_years": 35.1875,
+    "tura_barge_crews_required": 7,
+    "tura_barge_years": 16.46,
     "granite_cutting_worker_years": 3189.4,
     "granite_prep_years": 7.09,
     "granite_stall_years": 0.0,
     "mortar_total_kt": 220.5,
     "mortar_kiln_fuel_kt": 15.9,
-    "camp_and_forging_fuel_kt": 87.1,
-    "total_biomass_fuel_kt": 102.9,
+    "camp_and_forging_fuel_kt": 90.6,
+    "total_biomass_fuel_kt": 106.5,
     "copper_abrasion_loss_tonnes": 112.8,
-    "annual_copper_loss_tonnes": 3.32,
+    "annual_copper_loss_tonnes": 3.21,
     "peak_annual_copper_loss_tonnes": 9.05,
-    "copper_budget_limit_tonnes": 341.0,
+    "copper_budget_limit_tonnes": 351.1,
     "timber_m3_required": 12916.0,
     "rope_wear_tonnes": 5153.2,
     "ramp_masonry_volume_m3": 433720.7,
     "earthworks_workers": 1800,
-    "daily_total_water_m3": 192.0,
-    "harbor_phyle_equivalents": 8.5,
-    "peak_total_headcount_required": 13501,
-    "quarry_and_dressing_workers": 5489,
-    "stacking_workers": 1558,
-    "support_and_guard_workers": 4254,
-    "daily_human_food_mkcal": 51.3,
-    "daily_human_water_m3": 108.0,
+    "daily_total_water_m3": 194.1,
+    "harbor_phyle_equivalents": 8.3,
+    "peak_total_headcount_required": 13765,
+    "quarry_and_dressing_workers": 5163,
+    "stacking_workers": 2041,
+    "support_and_guard_workers": 4321,
+    "daily_human_food_mkcal": 52.31,
+    "daily_human_water_m3": 110.1,
     "daily_animal_forage_tonnes": 0.0,
     "daily_animal_water_m3": 0.0,
     "annual_animal_forage_kt": 0.0,
@@ -308,13 +317,13 @@
   },
   "subterranean_audit": null,
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -2.84,
-    "working_days_plus10pct": -3.01,
-    "peak_workforce_plus10pct": -0.05,
-    "quarry_benches_plus1": -2.79,
-    "phase0_lanes_up_plus1": 0.08,
-    "pessimistic_t3_corner": 29.47
+    "shift_hours_plus10pct": -2.98,
+    "working_days_plus10pct": -3.12,
+    "peak_workforce_plus10pct": -0.06,
+    "quarry_benches_plus1": -2.81,
+    "phase0_lanes_up_plus1": 0.07,
+    "pessimistic_t3_corner": 29.59
   },
-  "primitive_survival_fraction": 0.333,
+  "primitive_survival_fraction": 0.111,
   "engine_constant_pass_rate": null
 }

@@ -155,6 +155,6 @@ Suspected, not tested:
 
 ## Reproduce
 
-`cd /home/mrzwets/Projects/building-the-pyramids && nice uv run pyramids eval plan.yaml --micro-des --shocks 100`
+`nice uv run pyramids eval plan.yaml --micro-des --shocks 100`
 
 Hand figures: `nice uv run python <folder>/hand.py`, `errs.py` and `orders.py`. Robustness: `rob.py`.

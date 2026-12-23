@@ -33,28 +33,37 @@ final test, with the predictions written down first. Seven of the 8 could be sco
 
 All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
-## Two newer ramp designs: the time is tight
+## Newer designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.20`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.21`) builds the courses in order,
 so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 34 yr (43) | ~13,500 | Too slow for its 27 years, because one sledge team at a time can turn in its corners. If two could, on slightly larger corners, it would take 25.5 years (32.5), but nobody has tried that |
-| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 27 yr (34) | ~11,700 | Only just fits, and not once 0.7 years for the scaffolding are added. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
-| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~11,900 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35 yr (45) | ~13,800 | Too slow for its 27 years, because one sledge team at a time can turn in its corners. If two could, on slightly larger corners, it would take 27.6 years (34), still just too slow, and nobody has tried that |
+| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 27.6 yr (35) | ~11,800 | Just too slow, before 0.7 years for the scaffolding are added. The stone for its own ramp now takes up room on that ramp, which costs 0.6 years. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
+| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~12,000 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 
-The fourth reused the stone of its lower ramp while it still needed that ramp, so it is impossible as drawn. None of the plans has been redesigned since.
+The fourth reused the stone of its lower ramp while it still needed that ramp, so it is impossible as drawn. None of these plans has been redesigned since.
 
-**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 8% of runs with setbacks for 27 years, 36% for 30 and 84% for 34.
-The first reaches 9% at 34 years and 67% at 40 ([details](docs/sites/giza-khufu.md)).
+**On 23 December four more agents designed plans on `v4.20`.** Their work led to 22 fixes in the simulator (`v4.21`). These are their plans as drawn, on the fixed engine:
+
+| Design | How it works | Time (slow case) | People | Result |
+|---|---|---:|---:|---|
+| **One steep ramp** | A 22.75% stepped stone ramp to 101 m carries almost everything; one channel in the edge; levers at the tip | 24 yr (36) | ~15,700 | Possible under 5 conditions. A 101 m dry-stone ramp has never been shown to stand |
+| **Roads of missing stone** | Two 14 m wide roads are left open in the pyramid itself and filled at the end; almost no ramp | 21 yr (26) | ~15,700 | Possible under 14 conditions. Up to three sledges must turn at once, and no filled roads have been found |
+| **Two stone ramps on the ground** | Strictly attested methods only: two solid stone ramps on the south side, then levers | 31 yr (39) | ~10,800 | Too slow for its 27 years: its levers can work only on the side where blocks arrive |
+| **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 17 yr (22) | ~21,300 | Possible under 15 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
+
+**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 4% of runs with setbacks for 27 years, 35% for 30 and 84% for 34.
+The first reaches 3% at 34 years and 55% at 40 ([details](docs/sites/giza-khufu.md)).
 
 **This does not show that ramps could not do it.** The time hangs on numbers nobody knows well:
 
 - **How fast people cut stone with copper tools.** Two trials exist. Between 0.13 and 0.35 m³ per person per day, the second design takes 35 to 20 years.
 - **How long a turn takes.** We assume 2 minutes per right angle, without a source. Published guesses run from half a minute to 4 minutes.
 
-When our own engineering assumptions vary together, the second design stays possible in 52% of the draws and the first in 16%. Quarry speed, friction, pull and rope strength are kept fixed in that test.
+When our own engineering assumptions vary together, the second design stays possible in 46% of the draws and the first in 12%. Quarry speed, friction, pull and rope strength are kept fixed in that test.
 
 **The white casing is included; the rest of the complex is not.** The queens' pyramids, causeway, temple, court and wall add about two more years. A golden tip hardly matters,
 and there is no evidence that Khufu's had one. See [the finished monument](docs/finished-complex.md).

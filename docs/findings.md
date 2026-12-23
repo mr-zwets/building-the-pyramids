@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.20` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.21` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,16 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.21`: Ramps Must Carry Their Own Stone, and Both First-Round Ramp Designs Miss 27 Years
+
+- **How it was found.** Four new design agents built plans on `v4.20` and reported errors, which led to 22 fixes. All were reproduced first. Sixteen of the errors had made plans look better than they were.
+- **The biggest error.** The stone for a ramp never took up room on that ramp. For one straight ramp to the top, whose fill is over eight times the pyramid, that turns 79 years into 129.
+- **Traditionalist:** 27.0 to 27.6 years, `P90` 34.8, 11,760 people. It no longer fits its 27 years. It stays possible in 46% of 400 joint draws, and is done in time in 4% of the runs with setbacks (35% for a limit of 30 years, 84% for 34).
+- **Engineer:** 34.0 to 35.2 years, `P90` 44.8, 13,765 people, 12%. With two teams turning at once 27.6 years.
+- **The new designs, as drawn:** Engineer with one steep ramp 24.1 years (5 conditions), Sequencer 21.1 (14), Dreamer with air cushions 17.4 (15), Mason 31.2 and over its limit.
+- **Reading.** Three plans fit 27 years, but each rests on something nobody has shown: a 101 m dry-stone ramp, three sledges turning at once, or air cushions. The engine does not say which method was used.
+- **More.** [Decisions and results](ai-workflow/v4.21-decisions.md). Reproduce: `uv run pytest tests/test_v421_pharaoh_round.py`, `uv run pyramids phase5`, `uv run pyramids phase4`, `scripts/deadline_limits.py`.
 
 ## 2026-12-23 — `v4.20`: Ten More Gaps Closed, and the Two Ramp Designs Hardly Move
 

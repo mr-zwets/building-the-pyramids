@@ -57,7 +57,7 @@
       "physics_verdict": "HARD_FAIL",
       "years_base": 28.26,
       "p90_years": 34.25,
-      "on_time_probability": 0.402,
+      "on_time_probability": 0.407,
       "failing_gates": [
         "G2"
       ]
@@ -90,8 +90,8 @@
       "tightened_to": "arid + seasonal Nile",
       "physics_verdict": "HARD_FAIL",
       "years_base": 25.28,
-      "p90_years": 32.66,
-      "on_time_probability": 0.654,
+      "p90_years": 32.53,
+      "on_time_probability": 0.666,
       "failing_gates": [
         "G2"
       ]

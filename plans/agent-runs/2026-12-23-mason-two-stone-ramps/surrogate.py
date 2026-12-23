@@ -1,7 +1,7 @@
 """Own hand model of a plan made only of ground ramps (hatnub, solid stone) plus levers. Not the judge.
 phases: (c0,c1,ramp,lanes_up,lane_w). ramps: name->(H,grade,road,reuse_fraction)."""
 import csv,math,sys
-sys.path.insert(0,'/home/mrzwets/Projects/building-the-pyramids/src')
+sys.path.insert(0,'src')
 from pyramids.core import loaders
 S=loaders.load_site("giza-khufu"); C=S.courses
 TB=math.tan(math.radians(S.slope_deg)); G=9.793; RHO=2300.
