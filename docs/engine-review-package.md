@@ -1,7 +1,7 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-23, engine `v4.14`):** Google Gemini reviewed `v4.10` to `v4.12`, and the fixes are in. No human outside this project has reviewed it.
+**Status (2026-12-23, engine `v4.15`):** Google Gemini reviewed `v4.10` to `v4.14`, and the fixes are in. No human outside this project has reviewed it.
 Claude models wrote the engine, the plans and all earlier reviews.
 
 ## What we need from you

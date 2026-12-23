@@ -6,14 +6,16 @@ import math
 
 import pytest
 
+from pyramids.analysis.sensitivity import with_face_seating, with_step_staging
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
-from pyramids.core.schemas import ConstructionPlan, EdgeType, FeasibilityReport, SimulatorConfig
+from pyramids.core.schemas import ConstructionPlan, EdgeType, FeasibilityReport, SimulatorConfig, SiteDossier
 from pyramids.engine1.simulator import evaluate_plan
 
 RUNS = repo_root() / "plans/agent-runs"
 SITE = load_site("giza-khufu")
 PRIMS = load_primitives()
 RHO = SITE.core_density_kg_m3.central
+LEVERS = load_plan(RUNS / "2026-12-23-levers-granite-ramp/plan.yaml")
 TIPS = "of the block's depth is supported"
 
 
@@ -59,3 +61,23 @@ def test_bare_levers_fail_only_where_blocks_tip(run: str, first: int, last: int,
     gate = _run(plan.model_copy(update={"lifting_phases": staged})).gates["G2"]
     assert not any(TIPS in v for v in gate.violations)
     assert any(TIPS in v for v in gate.conditions) is (tipping > 0)
+
+
+def test_reloaded_site_keeps_its_square_blocks() -> None:
+    again = SiteDossier.model_validate(SITE.model_dump())
+    assert [c.block_depth_m(RHO) for c in again.courses] == [c.block_depth_m(RHO) for c in SITE.courses]
+
+
+def test_each_course_uses_its_own_slope() -> None:
+    """Gemini's example: the steep lower part of the Bent Pyramid (54.45 degrees) has 62 shallow steps."""
+    bent = load_site("dashur-bent")
+    levers = LEVERS.lifting_phases[0].model_copy(update={"course_end": len(bent.courses)})
+    plan = LEVERS.model_copy(update={"site_id": "dashur-bent", "lifting_phases": [levers]})
+    gate = evaluate_plan(bent, PRIMS, plan, SimulatorConfig(supply_mode="coupled")).gates["G2"]
+    assert any("on 62 steps" in v for v in gate.violations)
+
+
+def test_seated_ramps_do_not_stage_the_levers() -> None:
+    plan = load_plan(RUNS / "2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    assert any(TIPS in v for v in _run(with_face_seating(plan)).gates["G2"].violations)
+    assert _run(with_step_staging(with_face_seating(plan))).possible

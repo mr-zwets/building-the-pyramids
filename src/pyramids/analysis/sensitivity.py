@@ -259,9 +259,10 @@ def with_step_staging(plan: ConstructionPlan) -> ConstructionPlan:
 
 
 def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> ConstructionPlan:
-    """Copy of a plan whose wrap-around ramps are keyed to the face and whose lever steps are staged (what-if only).
+    """Copy of a plan whose wrap-around ramps are declared as keyed to the face (what-if only).
 
-    No archived plan declares this. It answers "what else would stop the plan if its ramps and lever steps held?".
+    No archived plan declares this. It answers "what else would stop the plan if its ramps held?".
+    Bare levers on shallow steps still fail; combine with with_step_staging to assume both.
     """
     phases = [
         p.model_copy(
@@ -272,6 +273,6 @@ def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> Con
         )
         if p.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
         else p
-        for p in with_step_staging(plan).lifting_phases
+        for p in plan.lifting_phases
     ]
     return plan.model_copy(update={"lifting_phases": phases})

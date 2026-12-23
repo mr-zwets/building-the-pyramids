@@ -114,12 +114,17 @@ class CourseSpec(BaseModel):
     core_volume_m3: float = Field(ge=0)
     typical_block_mass_kg: float = Field(gt=0)
     typical_block_length_m: float = Field(default=2.2, gt=0)
-    typical_block_width_m: float = Field(default=1.3, gt=0)
+    typical_block_width_m: float | None = Field(default=None, gt=0)  # empty unless the site gives one
     course_slope_deg: float | None = Field(default=None, gt=0, le=90)
+
+    @property
+    def turning_width_m(self) -> float:
+        """Block width used for turning space; 1.30 m (no source) where the site gives none."""
+        return self.typical_block_width_m or 1.3
 
     def block_depth_m(self, density_kg_m3: float) -> float:
         """Depth of a block into the step: the site's own width, else a square block of this mass and height."""
-        if "typical_block_width_m" in self.model_fields_set:
+        if self.typical_block_width_m is not None:
             return self.typical_block_width_m
         return math.sqrt(self.typical_block_mass_kg / (density_kg_m3 * self.height_m))
 

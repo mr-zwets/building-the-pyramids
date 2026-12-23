@@ -48,6 +48,8 @@ are blocked as drawn, because their levers at the tip have no scaffolding:
 minute to 4 minutes. At 4 minutes the first design takes 22 years instead of 17, and above about 5½ it breaks its 27-year limit. The second design holds until about 6½.
 The crew is also longer than the turning space, so it has to pull round a post, which needs extra people we do not count, or finish the turn with levers.
 
+Both ramp designs also rest on heights we assumed for the lost top courses. If those were as thin as the courses below them, their levers would need designed scaffolding too.
+
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it stays impossible as drawn.
 
 Excavators found rubble and clay ramps, not cut stone. With those, the ramps grow two to three times larger. The two ramp designs stay

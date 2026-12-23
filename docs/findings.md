@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.14` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.15` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1270,3 +1270,18 @@ Reproduce: `uv run pyramids phase5`, `uv run pyramids phase6`, `uv run python sc
 - **Checked for other sites:** the cross-site templates declare staging, so they still compare lifting methods.
 
 Reproduce: `uv run pyramids phase5`, `uv run python scripts/lever_time_limits.py` and `uv run pytest tests/test_v414_step_staging.py`. Not reviewed by another model or a human yet.
+
+---
+
+## 2026-12-23 — `v4.15`: Two Errors Gemini Found in `v4.14`
+
+Gemini found `v4.13` right and two errors in `v4.14` ([check](ai-workflow/gemini-review-v4.14.md), [response](ai-workflow/gemini-review-v4.14-response.md)).
+
+- **The "ramps keyed to the face" what-if also assumed staging.** Experiment 10 therefore showed seating alone unblocking two plans. The assumptions are separate again; the experiment now assumes staging
+  at every strength and says so.
+- **Lever steps now use each course's own slope.** The steep lower part of the Bent Pyramid has 62 shallow steps that were missed.
+- **Results:** no verdict, time or headcount changed for any of the 38 plans.
+- **The two possible designs rest on assumed heights.** Courses 202 to 210 are lost, and the model makes them about 0.87 m high. With the 0.55 m of the courses just below, blocks would tip off the top
+  steps of both the Engineer's and the Traditionalist's plan, and both would be blocked without staging. With staging they are not.
+
+Reproduce: `uv run python scripts/thin_top_courses_check.py` and `uv run pytest tests/test_v414_step_staging.py`. Not reviewed by another model or a human yet.

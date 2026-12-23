@@ -7,6 +7,7 @@ from pyramids.analysis.sensitivity import (
     compute_shadow_prices,
     with_face_seating,
     with_lever_top,
+    with_step_staging,
 )
 from pyramids.analysis.sweeps import run_pareto_sweep
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
@@ -67,7 +68,7 @@ def test_pareto_sweep_fast_and_informative() -> None:
     houdin = load_plan(repo_root() / "plans" / "baselines" / "04b-houdin-steelman-2shift.yaml")
     assert run_pareto_sweep(site, houdin, n_points=200).pass_fraction < 0.2
     w1a = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
-    plan = with_face_seating(w1a)
+    plan = with_step_staging(with_face_seating(w1a))
     res = run_pareto_sweep(site, plan, n_points=200)
     assert 150 <= res.n_points <= 200
     assert res.elapsed_s < 5.0

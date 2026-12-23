@@ -95,7 +95,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
 
         # Swept-path 90-deg/180-deg corner clearance using site course block dimensions
         blk_l = c_start.typical_block_length_m
-        blk_w = c_start.typical_block_width_m
+        blk_w = c_start.turning_width_m
         if phase.edge_type in (
             EdgeType.SPIRAL_RAMP,
             EdgeType.ZIGZAG_RAMP,
@@ -256,15 +256,16 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
         # Ledge depth check for step-by-step levers (v3.2: enforce real step-tread width vs block depth
         # + crew footing below the top 20% summit cap; short summit caps allow temporary apex cribbing!)
         if phase.edge_type == EdgeType.LEVER_TIER:
-            tan_pyr = math.tan(math.radians(min(site.slope_deg, 80.0)))
-            min_step_w = min(
-                site.courses[c - 1].height_m / tan_pyr
-                for c in range(phase.course_start, phase.course_end + 1)
-            )
+            # Each course's own slope, for monuments whose slope changes (Bent Pyramid)
+            steps = {
+                c.course: c.height_m / math.tan(math.radians(min(c.course_slope_deg or site.slope_deg, 80.0)))
+                for c in site.courses[phase.course_start - 1 : phase.course_end]
+            }
+            min_step_w = min(steps.values())
             # A block resting on less than half its depth tips off the step unless something holds it
             rho_block = site.core_density_kg_m3.central
             shares = [
-                (c.height_m / tan_pyr / c.block_depth_m(rho_block), c.course)
+                (steps[c.course] / c.block_depth_m(rho_block), c.course)
                 for c in site.courses[phase.course_start - 1 : phase.course_end]
             ]
             share, worst = min(shares)

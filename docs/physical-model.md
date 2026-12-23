@@ -127,7 +127,7 @@ and exact elevation $z$ of violation.
 - **Reused ramps (`v4.2`):** if a lower ramp's stone is reused higher up, the ramp is gone by then. An open channel
   above it must then climb from the ground, and its path must fit around the pyramid beside the ramp. A ramp
   that feeds a spiral, a zigzag or levers directly above it gets no reuse credit. A separate granite ramp gets none either (`v4.11`).
-- **Lever steps (`v4.14`):** a block resting on less than half its depth tips off. The step is the course height divided by $\tan\beta$. The block depth is the site's own block width, or for
+- **Lever steps (`v4.14`):** a block resting on less than half its depth tips off. The step is the course height divided by $\tan\beta$, with each course's own slope (`v4.15`). The block depth is the site's own block width, or for
   Khufu, whose data has none, a square block of the course's mass and height. Steps under 1.05 m are a condition either way.
 - **Machine width (`v4.2`):** parallel lines of a declared machine must be at least as far apart as the machine is wide.
 - **Ramps over the quarry (`v4.3`):** checked as a stone-supply question in `G7` (Section 4).

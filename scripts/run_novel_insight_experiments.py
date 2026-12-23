@@ -22,7 +22,7 @@ import time
 from typing import Any
 
 from pyramids.analysis.cross_site import build_site_archetype_plans
-from pyramids.analysis.sensitivity import compute_minimum_workforce_cap, with_face_seating
+from pyramids.analysis.sensitivity import compute_minimum_workforce_cap, with_face_seating, with_step_staging
 from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import (
@@ -771,7 +771,10 @@ def exp9_rope_thickness() -> list[dict[str, Any]]:
 
 
 def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
-    """What-if: verdicts if every wrap-around ramp were keyed to the pyramid face, at several strengths."""
+    """What-if: verdicts if every wrap-around ramp were keyed to the pyramid face, at several strengths.
+
+    Staging for the levers is assumed at every strength, 0 included, so only the seating varies.
+    """
     root = repo_root()
     khufu = load_site("giza-khufu", root)
     prims = load_primitives(root)
@@ -783,7 +786,7 @@ def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
         ("hybrid_02", "plans/baselines/02-hybrid-external-ramp.yaml"),
     ):
         for kpa in (0, 25, 50, 75, 100):
-            plan = load_plan(root / rel)
+            plan = with_step_staging(load_plan(root / rel))
             plan = with_face_seating(plan, kpa * 1e3) if kpa else plan
             rep = evaluate_plan(khufu, prims, plan, cfg)
             assert rep.stochastic_summary is not None
@@ -791,6 +794,7 @@ def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
                 {
                     "plan": name,
                     "declared_seating_kpa": kpa,
+                    "lever_steps_staged": True,
                     "verdict": rep.detailed_verdict,
                     "failing_gates": [g for g, r in rep.gates.items() if r.violations],
                     "years": rep.estimated_years_total,
@@ -804,7 +808,7 @@ def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v4.14 (step staging, fixes from three Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+        "simulator_version": "v4.15 (step staging, fixes from four Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp1b_menkaure_pounding_rate_sweep": exp1b_menkaure_pounding_rate_sweep(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),

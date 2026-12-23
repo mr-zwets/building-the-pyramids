@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from pyramids.analysis.sensitivity import with_face_seating, with_lever_top
+from pyramids.analysis.sensitivity import with_face_seating, with_lever_top, with_step_staging
 from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
 from pyramids.core.schemas import (
@@ -332,7 +332,9 @@ def test_v26_targeted_wildcards_and_untested_branches() -> None:
     open_w1a = load_plan(repo_root() / "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml")
     rep_open = evaluate_plan(khufu, prims, open_w1a, cfg, worldview=wvs["W1a"])
     assert {g for g, r in rep_open.gates.items() if r.violations} == {"G2", "G3"}
-    rep_seated = evaluate_plan(khufu, prims, with_face_seating(open_w1a), cfg, worldview=wvs["W1a"])
+    rep_seated = evaluate_plan(
+        khufu, prims, with_step_staging(with_face_seating(open_w1a)), cfg, worldview=wvs["W1a"]
+    )
     assert {g for g, r in rep_seated.gates.items() if r.violations} == {"G2"}
     assert all("stacked legs overlap" in v for v in rep_seated.gates["G2"].violations)
     assert rep_open.overall_worldview_verdict == "PASS"
@@ -854,7 +856,7 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, cfg)
     assert rep_a3.detailed_verdict == "PHYSICALLY_BLOCKED"
-    a3 = with_face_seating(a3)
+    a3 = with_step_staging(with_face_seating(a3))
     assert evaluate_plan(khufu, prims, a3, cfg).detailed_verdict == "CONDITIONAL"
     rob = compute_engine_constant_pass_rate(khufu, prims, a3, supply_mode="coupled", n_draws=50)
     assert 0.10 <= rob <= 0.95

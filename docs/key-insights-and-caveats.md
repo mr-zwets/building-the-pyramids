@@ -10,7 +10,7 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.14` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
+> **Status `v4.15` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
@@ -38,7 +38,7 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — Two New Ramp Designs Are Possible Under Stated Conditions; the Four Older Family Plans Are Not
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.14`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.15`:
 
 | Plan | Result | Base / `P90` | People | Stays possible / no new condition | Conditions |
 |---|---|---|---:|---:|---|
@@ -47,6 +47,8 @@ numbers, is in [findings.md](findings.md).
 | **Dreamer** (`W6`) | **Blocked** (`G2`) | 22.4 / 28.0 yr | 12,907 | 0% | Its levers at the tip stand on steps too shallow for the block, without staging (`v4.14`); with staging it is conditional. Motion of three swing types not simulated, and a separate calculation says they stall at 42 of the 45 degrees needed; two crews exceed the room allowed; levers on 0.43 m steps. Set in 4500 BCE for its timber |
 | **Inheritor** (Mode A) | **Blocked** (`G2`) | 17.5 / 22.9 yr | 18,796 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
+- **The two possible designs rest on assumed heights for the lost top courses.** Courses 202 to 210 are gone; the model makes them about 0.87 m high. If they were as thin as those just below (0.55 m), blocks
+  would tip off there too, and both plans would need staging.
 - **A weaker claim than before.** The plans did not improve; the meaning of the verdict changed (`v4.5`).
 - **The two percentages** come from the 400-draw joint audit (engine constants only) and from 100 draws in the leaderboard. They cannot be compared with earlier robustness figures.
 - **Pulling force** no longer decides these plans. Between 118 and 190 N their time changes by at most 0.4 years, because crowding is a condition.
@@ -110,7 +112,7 @@ ramp although they are set at ground level.
   plan has four two-way channels, 7.2 m wide, all the way up, so its failure does not carry over to his design. The Engineer plan above uses a single channel.
 - **Inside ramp.** A second or third lane speeds it up but widens the tunnel.
 
-Among the 16 baseline plans, only the one that assumes ancient high technology (`11-w3`) passed on `v4.4`. On `v4.14` none passes as written: `11-w3` and the
+Among the 16 baseline plans, only the one that assumes ancient high technology (`11-w3`) passed on `v4.4`. On `v4.15` none passes as written: `11-w3` and the
 elephant plan run 8 to 13.5 m wide machinery up to a 0.64 m wide tip. Both are conditional again if levers finish the last courses (`scripts/tip_finish_check.py`).
 
 ### Finding 2 — AI Review Rounds Added Rules That Mostly Blocked Unconventional Plans
@@ -432,6 +434,7 @@ broke every Wildcard below.
 - **`v4.4` (2026-12-22):** ground ramps can be built of rubble and clay (`rubble_clay_embankment`), with side slopes from a
   slip-surface calculation and their stone taken from quarry waste first.
 
+- **`v4.15` (2026-12-23):** lever steps use each course's own slope; the "ramps keyed to the face" what-if no longer assumes staging as well.
 - **`v4.14` (2026-12-23):** levers on steps under half the block's depth fail unless the plan declares staging. The Dreamer, the lever plan and four older plans become blocked.
 - **`v4.13` (2026-12-23):** directly pulled novel machines for the granite pay rope friction; no plan affected.
 - **`v4.12` (2026-12-23):** gaps Gemini found in those fixes: levers no longer need a return lane, rope friction also loads animals, rope posts in loose fill are a condition.

@@ -28,4 +28,4 @@ conditional again and the lever plan is only over budget.
 **Decided after seeing results, so please check these:**
 
 1. The first version blocked the Engineer and Traditionalist too. The loader filled in the default 1.30 m block width, so it looked like Khufu's own data, against the rule above. The loader now leaves defaults out.
-2. The what-if helper "ramps keyed to the face" now also assumes staging. Otherwise the reference build used in several findings would fail on its levers, which those tests are not about.
+2. **Undone in `v4.15`, see the [next response](gemini-review-v4.14-response.md).** The what-if helper "ramps keyed to the face" now also assumes staging. Otherwise the reference build used in several findings would fail on its levers, which those tests are not about.

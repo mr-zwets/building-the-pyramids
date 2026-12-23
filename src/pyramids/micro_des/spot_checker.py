@@ -72,7 +72,7 @@ def _simulate_single_course_des(
         turn_deg = 180 if phase.edge_type == EdgeType.ZIGZAG_RAMP else 90
         sp = check_corner_swept_path(
             block_length_m=c.typical_block_length_m,
-            block_width_m=c.typical_block_width_m,
+            block_width_m=c.turning_width_m,
             corridor_width_m=phase.lane_width_m,
             turn_pad_m=phase.corner_turn_pad_m,
             turn_deg=turn_deg,

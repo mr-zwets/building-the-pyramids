@@ -43,7 +43,7 @@ def build_site_archetype_plans(site: SiteDossier) -> list[tuple[str, Constructio
     max_meg_kg = max((m.unit_mass_high_kg for m in site.megaliths), default=max_blk_kg)
     # Realistic wide straight haul corridor capped by site geometry
     corridor_w = min(max(12.0, max_meg_w + 4.0), max(6.0, site.base_side_m * 0.45))
-    lane_w = max(3.2, max((c.typical_block_width_m for c in site.courses), default=1.3) + 1.5)
+    lane_w = max(3.2, max((c.turning_width_m for c in site.courses), default=1.3) + 1.5)
     pad_w = max(4.5, max((c.typical_block_length_m for c in site.courses), default=2.2) * 1.8)
     has_upper = ramp_cap_c < n_c
 
@@ -469,11 +469,11 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     json_path = reports_dir / "phase6-cross-site-results.json"
 
     md_lines = [
-        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.14)",
+        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.15)",
         "",
         "Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: "
         "every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and "
-        "is evaluated through Simulator v4.14 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
+        "is evaluated through Simulator v4.15 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
         "",
         "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)",
         "",
