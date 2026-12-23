@@ -3045,11 +3045,11 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 259,
-   "col": 64,
-   "end_col": 68,
+   "line": 261,
+   "col": 103,
+   "end_col": 107,
    "value": 80.0,
-   "code": "tan_pyr = math.tan(math.radians(min(site.slope_deg, 80.0)))",
+   "code": "c.course: c.height_m / math.tan(math.radians(min(c.course_slope_deg or site.slope_deg, 80.0)))",
    "cited_nearby": false,
    "identity": false,
    "effects": {
@@ -3074,7 +3074,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 271,
+   "line": 272,
    "col": 23,
    "end_col": 26,
    "value": 0.5,
@@ -3171,7 +3171,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 272,
+   "line": 273,
    "col": 32,
    "end_col": 35,
    "value": 0.5,
@@ -3200,7 +3200,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 274,
+   "line": 275,
    "col": 63,
    "end_col": 66,
    "value": 0.5,
@@ -3229,7 +3229,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 280,
+   "line": 281,
    "col": 42,
    "end_col": 45,
    "value": 100,
@@ -3258,7 +3258,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 286,
+   "line": 287,
    "col": 46,
    "end_col": 50,
    "value": 1.05,
@@ -3287,7 +3287,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 295,
+   "line": 296,
    "col": 85,
    "end_col": 88,
    "value": 3.0,
@@ -3316,7 +3316,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 298,
+   "line": 299,
    "col": 34,
    "end_col": 38,
    "value": 1.05,
@@ -3345,7 +3345,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 298,
+   "line": 299,
    "col": 52,
    "end_col": 56,
    "value": 0.9,
@@ -3374,7 +3374,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 328,
+   "line": 329,
    "col": 27,
    "end_col": 31,
    "value": 0.9,
@@ -3403,7 +3403,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 329,
+   "line": 330,
    "col": 29,
    "end_col": 33,
    "value": 0.9,
@@ -3432,7 +3432,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 349,
+   "line": 350,
    "col": 20,
    "end_col": 23,
    "value": 0.5,
@@ -3461,7 +3461,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 355,
+   "line": 356,
    "col": 19,
    "end_col": 22,
    "value": 4.0,
@@ -3490,7 +3490,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 369,
+   "line": 370,
    "col": 75,
    "end_col": 79,
    "value": 0.75,
@@ -3519,7 +3519,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 392,
+   "line": 393,
    "col": 67,
    "end_col": 71,
    "value": 0.85,
@@ -3548,7 +3548,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 396,
+   "line": 397,
    "col": 42,
    "end_col": 46,
    "value": 0.85,
@@ -3577,7 +3577,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 440,
+   "line": 441,
    "col": 62,
    "end_col": 66,
    "value": 45.0,
@@ -3606,7 +3606,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 440,
+   "line": 441,
    "col": 97,
    "end_col": 101,
    "value": 41.5,
@@ -3635,7 +3635,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 449,
+   "line": 450,
    "col": 26,
    "end_col": 29,
    "value": 0.5,
@@ -3664,7 +3664,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 451,
+   "line": 452,
    "col": 50,
    "end_col": 53,
    "value": 0.5,
@@ -3693,7 +3693,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 473,
+   "line": 474,
    "col": 57,
    "end_col": 60,
    "value": 1.5,
@@ -3722,7 +3722,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 484,
+   "line": 485,
    "col": 79,
    "end_col": 83,
    "value": 0.75,
@@ -3751,7 +3751,7 @@
   },
   {
    "module": "pyramids.engine1.g2_geometry",
-   "line": 511,
+   "line": 512,
    "col": 27,
    "end_col": 31,
    "value": 0.12,

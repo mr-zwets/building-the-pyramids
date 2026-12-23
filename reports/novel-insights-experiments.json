@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v4.14 (step staging, fixes from three Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+  "simulator_version": "v4.15 (step staging, fixes from four Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -1984,9 +1984,9 @@
     {
       "plan": "strict_w1a_v7",
       "declared_seating_kpa": 0,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
-        "G2",
         "G3"
       ],
       "years": 18.3,
@@ -1996,6 +1996,7 @@
     {
       "plan": "strict_w1a_v7",
       "declared_seating_kpa": 25,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G3"
@@ -2007,6 +2008,7 @@
     {
       "plan": "strict_w1a_v7",
       "declared_seating_kpa": 50,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G3"
@@ -2018,6 +2020,7 @@
     {
       "plan": "strict_w1a_v7",
       "declared_seating_kpa": 75,
+      "lever_steps_staged": true,
       "verdict": "CONDITIONAL",
       "failing_gates": [],
       "years": 18.3,
@@ -2027,6 +2030,7 @@
     {
       "plan": "strict_w1a_v7",
       "declared_seating_kpa": 100,
+      "lever_steps_staged": true,
       "verdict": "CONDITIONAL",
       "failing_gates": [],
       "years": 18.3,
@@ -2036,6 +2040,7 @@
     {
       "plan": "zero_sheave",
       "declared_seating_kpa": 0,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G2",
@@ -2048,6 +2053,7 @@
     {
       "plan": "zero_sheave",
       "declared_seating_kpa": 25,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G2"
@@ -2059,6 +2065,7 @@
     {
       "plan": "zero_sheave",
       "declared_seating_kpa": 50,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G2"
@@ -2070,6 +2077,7 @@
     {
       "plan": "zero_sheave",
       "declared_seating_kpa": 75,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G2"
@@ -2081,6 +2089,7 @@
     {
       "plan": "zero_sheave",
       "declared_seating_kpa": 100,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G2"
@@ -2092,9 +2101,9 @@
     {
       "plan": "hybrid_02",
       "declared_seating_kpa": 0,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
-        "G2",
         "G3",
         "G6",
         "G7"
@@ -2106,6 +2115,7 @@
     {
       "plan": "hybrid_02",
       "declared_seating_kpa": 25,
+      "lever_steps_staged": true,
       "verdict": "PHYSICALLY_BLOCKED",
       "failing_gates": [
         "G3",
@@ -2119,6 +2129,7 @@
     {
       "plan": "hybrid_02",
       "declared_seating_kpa": 50,
+      "lever_steps_staged": true,
       "verdict": "BUDGET_EXCEEDED",
       "failing_gates": [
         "G6",
@@ -2131,6 +2142,7 @@
     {
       "plan": "hybrid_02",
       "declared_seating_kpa": 75,
+      "lever_steps_staged": true,
       "verdict": "BUDGET_EXCEEDED",
       "failing_gates": [
         "G6",
@@ -2143,6 +2155,7 @@
     {
       "plan": "hybrid_02",
       "declared_seating_kpa": 100,
+      "lever_steps_staged": true,
       "verdict": "BUDGET_EXCEEDED",
       "failing_gates": [
         "G6",

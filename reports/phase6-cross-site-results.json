@@ -166,7 +166,7 @@
         "temp_fill_m3": 239299.2,
         "energy_tj": 6.16,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.30 at z=48 m): Phase 'lever_top': levers work from steps only 0.67 m deep near the top (the scaffolding this needs is not designed or charged)"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.30 at z=48 m): Phase 'lever_top': levers work from steps only 0.79 m deep near the top (the scaffolding this needs is not designed or charged)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
