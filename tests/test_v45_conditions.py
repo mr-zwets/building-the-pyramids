@@ -83,3 +83,22 @@ def test_block_crews_are_packed_like_beam_crews() -> None:
         return [c for c in gate.conditions if "haulers per block, exceeding" in c]
 
     assert messages(0.9) and not messages(3.8)
+
+
+def test_a_crew_that_cannot_stand_in_its_corridor_fails_the_plan() -> None:
+    levers = load_plan(repo_root() / "plans/baselines/07-herodotus-levers-only.yaml")
+    assert any("4086 haulers" in v for v in _run(levers).gates["G5"].violations)
+    wide = levers.megalith_plan.model_copy(update={"corridor_width_m": 12.0})
+    roomy = _run(levers.model_copy(update={"megalith_plan": wide})).gates["G5"]
+    assert not any("4086 haulers" in v for v in roomy.violations)
+    assert any("4086 haulers" in c for c in roomy.conditions)
+
+
+def test_a_crew_longer_than_the_turning_pad_is_a_condition() -> None:
+    def bends(pad: float) -> list[str]:
+        first, lower, *rest = ENGINEER.lifting_phases
+        phases = [first, lower.model_copy(update={"corner_turn_pad_m": pad}), *rest]
+        conditions = _run(ENGINEER.model_copy(update={"lifting_phases": phases})).gates["G5"].conditions
+        return [c for c in conditions if "at each bend" in c and lower.name in c]
+
+    assert bends(8.0) and not bends(40.0)

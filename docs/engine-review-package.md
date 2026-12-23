@@ -1,7 +1,7 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-22, engine `v4.6`):** not reviewed by anyone outside this project. Claude models wrote the engine, the plans and
+**Status (2026-12-22, engine `v4.7`):** not reviewed by anyone outside this project. Claude models wrote the engine, the plans and
 all earlier reviews.
 
 ## What we need from you
@@ -27,6 +27,13 @@ add a condition, mostly pulling, friction, quarry output, crew spacing and the r
 they concern the **method**, where a wrong choice matters more than a wrong number.
 
 ## Questions
+
+### 0. How many people can haul on one rope, and how do they get round a bend? (new in `v4.7`)
+- **Decides:** crew room for both ramp plans. At 120 N per person their main ramps need 120 and 160 people.
+- **What we do:** 43 people per rope file, from one Egyptian scene of a statue being hauled. Until `v4.5` we used 28 per metre of lane, without a source;
+  that limit (106 and 137) would have been exceeded. Crews longer than a turning pad are only reported.
+- **Our doubt:** one picture of a level haul may not apply to a 22% ramp. We do not charge extra people or time at bends.
+- **Code:** `src/pyramids/engine1/g5_traction.py`, search for `files_in_lane` and `BEND_ANGLE_RAD`.
 
 ### 1. Can a dry-laid stone ramp stand 65 m high with sides leaning only 1:10?
 - **Decides:** Engineer and Traditionalist. No tested alternative rescues both (question 2).

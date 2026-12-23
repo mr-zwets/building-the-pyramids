@@ -83,7 +83,7 @@
     "G5": {
       "gate_id": "G5",
       "name": "Traction, Crew/Animal Density & Runaway Safety",
-      "status": "PASS",
+      "status": "MARGINAL",
       "min_margin": 0.4333,
       "governing_equation": "F_pull = k_dyn*m*g*(sin(theta)+mu*cos(theta)) <= F_lane_capacity",
       "worst_elevation_m": 65.09,
@@ -93,7 +93,12 @@
         "megalith_steady_pull_kn": 172.2
       },
       "violations": [],
-      "conditions": []
+      "conditions": [
+        "Phase 'edge_lower': at each bend the crew of 60 (22 m long) is longer than the 8.0 m pad; pulling round a post would take 104 people (room for 129), or levers must finish each turn (neither is charged)",
+        "Phase 'edge_upper': at each bend the crew of 37 (14 m long) is longer than the 5.4 m pad; pulling round a post would take 65 people (room for 129), or levers must finish each turn (neither is charged)",
+        "Phase 'edge_summit': at each bend the crew of 28 (15 m long) is longer than the 4.0 m pad; pulling round a post would take 49 people (room for 86), or levers must finish each turn (neither is charged)",
+        "Phase 'edge_summit': from course 199 up the crew is longer than a whole side of the pyramid (15 m), so it would stretch round more than one bend"
+      ]
     },
     "G6": {
       "gate_id": "G6",
@@ -165,7 +170,7 @@
     "G7 (MARGINAL, margin=+0.00 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
     "G2 (MARGINAL, margin=+0.16 at z=138 m): Phase 'apex_levers': levers work from steps only 0.54 m deep near the top (the scaffolding this needs is not designed or charged)",
     "G6 (PASS, margin=+0.39 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
-    "G5 (PASS, margin=+0.43 at z=65 m): Traction, Crew/Animal Density & Runaway Safety"
+    "G5 (MARGINAL, margin=+0.43 at z=65 m): Phase 'edge_lower': at each bend the crew of 60 (22 m long) is longer than the 8.0 m pad; pulling round a post would take 104 people (room for 129), or levers must finish each turn (neither is charged)"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",

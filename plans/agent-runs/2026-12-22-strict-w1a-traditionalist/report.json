@@ -94,7 +94,11 @@
         "megalith_steady_pull_kn": 229.5
       },
       "violations": [],
-      "conditions": []
+      "conditions": [
+        "Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (36 m long) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn (neither is charged)",
+        "Phase 'ledge-seated-wrap-ramp': at each bend the crew of 54 (30 m long) is longer than the 4.4 m pad; pulling round a post would take 94 people (room for 86), or levers must finish each turn (neither is charged)",
+        "Phase 'ledge-seated-wrap-ramp': from course 196 up the crew is longer than a whole side of the pyramid (17 m), so it would stretch round more than one bend"
+      ]
     },
     "G6": {
       "gate_id": "G6",
@@ -164,7 +168,7 @@
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
     "G7 (MARGINAL, margin=+0.00 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
-    "G5 (MARGINAL, margin=+0.07 at z=65 m): Traction, Crew/Animal Density & Runaway Safety",
+    "G5 (MARGINAL, margin=+0.07 at z=65 m): Phase 'ledge-seated-hairpin-ramps': at each bend the crew of 65 (36 m long) is longer than the 4.4 m pad; pulling round a post would take 196 people (room for 86), or levers must finish each turn (neither is charged)",
     "G2 (MARGINAL, margin=+0.17 at z=109 m): Phase 'apex-levers': levers work from steps only 0.64 m deep near the top (the scaffolding this needs is not designed or charged)",
     "G3 (MARGINAL, margin=+0.28 at z=109 m): Phase 'ledge-seated-hairpin-ramps': relies on a declared 31 kPa bond with the pyramid face (no measured value for such a joint)"
   ],

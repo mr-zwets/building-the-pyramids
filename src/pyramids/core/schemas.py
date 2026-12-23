@@ -325,6 +325,7 @@ class PrimitiveSet(BaseModel):
     dynamic_surge_factor: BoundedValue
     human_sustained_pull_n: BoundedValue
     human_peak_pull_n: BoundedValue
+    human_body_space_m2: BoundedValue
     human_sustained_power_w: BoundedValue
     human_kcal_per_day: BoundedValue
     human_water_l_per_day: BoundedValue

@@ -10,7 +10,7 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.6` (22 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
+> **Status `v4.7` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
@@ -38,18 +38,19 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — Three New Designs Are Possible Under Stated Conditions; the Four Older Family Plans Are Not
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.6`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.7`:
 
 | Plan | Result | Base / `P90` | People | Stays possible / no new condition | Conditions |
 |---|---|---|---:|---:|---|
-| **Engineer** (Mode A) | **CONDITIONAL** | 16.7 / 23.0 yr | 16,016 | 95% / 84% | 65 m dry-stone ramp treated as one block; levers on 0.54 m steps near the top |
-| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 20.2 / 25.3 yr | 12,589 | 100% / 60% | 31 kPa bond with the face for two ramps, unmeasured; levers on 0.64 m steps near the top |
+| **Engineer** (Mode A) | **CONDITIONAL** | 16.7 / 23.0 yr | 16,016 | 95% / 84% | 65 m dry-stone ramp treated as one block; levers on 0.54 m steps near the top; crews longer than the turning pads on the channel |
+| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 20.2 / 25.3 yr | 12,589 | 100% / 60% | 31 kPa bond with the face for two ramps, unmeasured; levers on 0.64 m steps near the top; on the hairpins pulling round a post takes 196 people where 86 fit |
 | **Dreamer** (`W6`) | **CONDITIONAL** | 22.4 / 28.0 yr | 17,314 | 100% / 74% | Motion of three swing types not simulated; two crews exceed the room allowed; levers on 0.43 m steps. Set in 4500 BCE for its timber |
 | **Inheritor** (Mode A) | **Blocked** (`G2`) | 17.6 / 22.9 yr | 18,796 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
 - **A weaker claim than before.** The plans did not improve; the meaning of the verdict changed (`v4.5`).
 - **The two percentages** come from the 400-draw joint audit (engine constants only) and from 100 draws in the leaderboard. They cannot be compared with earlier robustness figures.
 - **Pulling force** no longer decides these plans. Between 118 and 190 N their time changes by at most 0.4 years, because crowding is a condition.
+- **Bends (`v4.7`)** are not charged in time or people, so the times of the two ramp plans may be too low.
 - **Times are untested.** The engine missed most measured times.
 - **Not independent evidence.** The designers, the engine's author and the reviewers are all Claude models.
 
@@ -419,5 +420,6 @@ broke every Wildcard below.
 - **`v4.4` (2026-12-22):** ground ramps can be built of rubble and clay (`rubble_clay_embankment`), with side slopes from a
   slip-surface calculation and their stone taken from quarry waste first.
 
+- **`v4.7` (2026-12-23):** a crew that cannot stand in its declared space fails the plan; crews longer than a turning pad are a condition.
 - **`v4.5` and `v4.6` (2026-12-22):** limits without a source set conditions; reused stone credited; pull, friction, earthwork and lever rates revised from
   measurements; engine compared with 24 real jobs.

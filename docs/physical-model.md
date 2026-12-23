@@ -129,7 +129,7 @@ and exact elevation $z$ of violation.
 
 ### What fails a plan and what is a condition (`v4.5`, `core/conditions.py`)
 - **Fails:** impossible geometry, a calculated load above the calculated strength (safety factor below 1), or contradicting the plan's
-  own declared limits.
+  own declared limits, such as a crew that cannot stand in the corridor it declares (`v4.7`).
 - **Condition:** any limit that rests on a chosen number, such as a safety factor between 1 and its target, crowding and
   spacing allowances, supply ceilings, spoil capacity, the quarry margin and grade caps. So are things no gate checks:
   a tall dry-stone ramp as one rigid block, a declared bond with the face, summit scaffolding, and the motion of a novel machine.
@@ -187,6 +187,10 @@ and exact elevation $z$ of violation.
   $$F_{\text{pull}} = k_{\text{dyn}} \, m g (\sin\theta + \mu \cos\theta)$$
 - **Sustained pull (`v4.6`):** 110 / 120 / 196 N. The centre is the median of nine published values for pulls kept up for hours; the high
   end was measured only at 0.17 m/s. It was 190 N before, without a source. No instrumented full-day haul was found.
+- **Room to stand (`v4.7`):** a crew fails the plan if people x 0.21 m2 exceeds lane or corridor width x the side length at that height (or the whole deck
+  for crews on it). That is a shoulder-to-shoulder crowd, so it only catches the impossible. Working spacing stays a condition.
+- **Bends (`v4.7`):** where the crew is longer than the turning pad, pulling round a post multiplies the force by exp(mu x angle). This, and a crew longer than a whole
+  side, are conditions; the extra people and time are not charged.
 - **Rollers (`v4.6`):** carrying them forward is not charged. Plans that use rollers carry this as a condition.
 - **Course 1 (`v4.1`):** blocks of the first course are set at ground level and are left out of the up-ramp
   traction check. They were tested on the ramp grade before, which was too strict.

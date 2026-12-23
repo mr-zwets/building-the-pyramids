@@ -165,6 +165,18 @@ human_peak_pull_n:
   adverse_direction: "low"
   notes: "Pull of seconds. v4.6 check: 383 N per added line handler (Gallagher and Unger), 438-462 N (Schulze, 20 men). Trained tug-of-war athletes pull far more."
 
+human_body_space_m2:
+  low: 0.21
+  central: 0.21
+  high: 0.22
+  unit: "m2"
+  source_id: "fruin_1971_fhwa_98107_still_wembley"
+  tier: "T3"
+  adverse_direction: "high"
+  notes: >-
+    Floor space one standing person takes in a dense crowd. High: Fruin's body ellipse, 0.457 x 0.610 m, quoted by FHWA-RD-98-107.
+    Low and central: 4.7 people per m2 observed around Wembley Stadium (Still, PhD thesis, ch. 3). Used only as a hard limit; working crews need more.
+
 human_sustained_power_w:
   low: 65.0
   central: 80.0

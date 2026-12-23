@@ -18,6 +18,18 @@ from pyramids.engine1.g4_rigging import G4Result
 from pyramids.engine1.gate_common import GateContext
 from pyramids.engine2.ramp_kinematics import _effective_mu_k, _ramp_channels
 
+BEND_ANGLE_RAD = {
+    EdgeType.SPIRAL_RAMP: math.pi / 2,
+    EdgeType.INTEGRATED_EDGE_RAMP: math.pi / 2,
+    EdgeType.INTERNAL_RAMP: math.pi / 2,
+    EdgeType.ZIGZAG_RAMP: math.pi,
+}
+
+
+def _cannot_stand(people: float, body_m2: float, area_m2: float) -> bool:
+    """True if the crew does not fit in the area even standing shoulder to shoulder."""
+    return people * body_m2 > area_m2
+
 
 @dataclass(frozen=True)
 class G5Result:
@@ -55,6 +67,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
     g5_worst_z = 0.0
     g5_worst_course = 1
     peak_deck_workers = 0
+    body_m2 = primitives.human_body_space_m2.pick(corner)
 
     f_hum_sus = primitives.human_sustained_pull_n.pick(corner)
     f_ox = primitives.ox_sustained_pull_n.pick(corner)
@@ -267,7 +280,8 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                             soft(
                                 f"Phase '{phase.name}': crest-redirected hauling requires {concurrent_deck_haulers} "
                                 f"concurrent deck haulers ({train_len_m:.1f} m rope train) exceeding Course "
-                                f"{chk_c.course} deck capacity ({max_deck_pullers} workers, {chk_c.side_length_m:.1f} m side)"
+                                f"{chk_c.course} deck capacity ({max_deck_pullers} workers, {chk_c.side_length_m:.1f} m side)",
+                                hard_if=_cannot_stand(concurrent_deck_haulers, body_m2, chk_c.area_m2),
                             )
                         )
             # Wet-tafla barefoot traction degrades on unstepped straight, spiral, zigzag & IER ramps > 12% grade!
@@ -299,9 +313,48 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 g5_violations.append(
                     soft(
                         f"Phase '{phase.name}': requires {req_team} haulers per block, exceeding "
-                        f"approach lane packing capacity ({max_team_in_lane})"
+                        f"approach lane packing capacity ({max_team_in_lane})",
+                        hard_if=_cannot_stand(req_team, body_m2, phase.lane_width_m * c_end.side_length_m),
                     )
                 )
+            if phase.edge_type in BEND_ANGLE_RAD:
+                # Crew length per course: the crew walks ahead of the sledge, so it reaches a bend first
+                trains = [
+                    (
+                        c,
+                        math.ceil(
+                            compute_haul_force_bound(
+                                c.typical_block_mass_kg, grade, mu_k, primitives, corner
+                            ).steady_pull_n
+                            / (f_hum_sus * foot_mult)
+                        ),
+                    )
+                    for c in site.courses[phase.course_start - 1 : phase.course_end]
+                ]
+                rank_m = ec.hauler_rank_pitch_m.central
+                longest = max(team for _, team in trains)
+                train_m = math.ceil(longest / files_in_lane) * rank_m
+                if train_m > phase.corner_turn_pad_m:
+                    post = math.exp(
+                        primitives.rope_capstan_mu_fixed_wood.pick(corner) * BEND_ANGLE_RAD[phase.edge_type]
+                    )
+                    g5_violations.append(
+                        soft(
+                            f"Phase '{phase.name}': at each bend the crew of {longest} ({train_m:.0f} m long) is longer than the "
+                            f"{phase.corner_turn_pad_m:.1f} m pad; pulling round a post would take {math.ceil(longest * post)} people "
+                            f"(room for {max_team_in_lane}), or levers must finish each turn (neither is charged)"
+                        )
+                    )
+                wrapped = [
+                    c for c, team in trains if math.ceil(team / files_in_lane) * rank_m > c.side_length_m
+                ]
+                if wrapped:
+                    g5_violations.append(
+                        soft(
+                            f"Phase '{phase.name}': from course {wrapped[0].course} up the crew is longer than a whole side of the "
+                            f"pyramid ({wrapped[0].side_length_m:.0f} m), so it would stretch round more than one bend"
+                        )
+                    )
 
     if heaviest_meg is not None and mp.runaway_arrest == "none":
         g5_violations.append(soft("Megalith heavy-lift lacks physical runaway-arrest hardware"))
@@ -583,7 +636,12 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                     soft(
                         f"Megalith '{meg.id}' lift requires {req_meg_haulers} haulers on grade {m_grade:.3f}, "
                         f"exceeding {mp.corridor_width_m:.1f} m / {mp.rope_count}-rope corridor capacity ({max_meg_haulers})",
-                        hard_if=req_meg_haulers > plan.disputed_assumptions.peak_workforce,
+                        hard_if=req_meg_haulers > plan.disputed_assumptions.peak_workforce
+                        or _cannot_stand(
+                            req_meg_haulers,
+                            body_m2,
+                            mp.corridor_width_m * site.courses[meg.enclosing_course_min - 1].side_length_m,
+                        ),
                     )
                 )
 

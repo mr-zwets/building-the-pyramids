@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.6` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.7` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1030,3 +1030,29 @@ suggested: those were mostly short pulls. Pulls of seconds (300 / 380 / 480 N) a
 
 Reproduce: `uv run python scripts/predict_real_cases.py`, `uv run pyramids phase4`, `phase5`, `phase6`, `scripts/verdict_tipping_points.py`,
 `scripts/rubble_ramp_variants.py`, `scripts/constant_sensitivity_audit.py --joint 400`.
+
+## 2026-12-23 — `v4.7`: Crews Must Physically Fit, and Crews Must Get Round Bends
+
+An outside commenter pointed out that a crew far too big for its space was only a condition. Rules written before coding:
+
+1. **Hard limit.** A plan fails if its crew cannot stand in the space the plan itself declares, even shoulder to shoulder: people x 0.21 m2 is more
+   than lane or corridor width x the pyramid's side length at that height. For crews on the open deck: more than the whole deck. 0.21 m2 comes from
+   Fruin's body ellipse (0.46 x 0.61 m, 0.22 m2) and crowds observed at 4.7 people per m2. A fixed multiple of the packing
+   limit ("twice") was considered and rejected, because that number has no source. The packing limits stay conditions.
+   Known in advance: plan `07` (4,086 people, 5 m corridor, about 133 m side) will fail this. The passing plans are far from it.
+2. **Bends (condition).** On ramps that turn, the hauling crew walks ahead of the sledge. If the crew is longer than the turning pad, it must pull round a post, where rope
+   friction (`rope_capstan_mu_fixed_wood`) raises the force by exp(mu x angle), or move the sledge the last metres with levers. Neither is charged, so
+   the plan carries a condition with the numbers. A second condition applies where the crew is longer than a whole side.
+
+**Correction to the comment:** softening did not hide the lower pull. The two ramp plans have no crowding condition at 120 N. The packing limit itself changed
+in `v4.5`, from 28 people per metre of lane (no source) to 43 per rope file (one Egyptian scene). Under the old limit both main ramps would be
+over: 120 people against 106, and 160 against 137. The new limit rests on one picture and needs outside review.
+
+**Result (`v4.7`):** `07-herodotus-levers-only` goes from over budget to blocked. No other verdict in the Khufu baselines or archived runs changed; times did not change.
+
+- The Engineer has six conditions, the Traditionalist six. On the Traditionalist's hairpins the crew of 65 is 36 m long against a 4.4 m pad. Pulling round a post
+  would take 196 people where 86 fit, so its crews need levers or another way to turn. From course 196 (Engineer: 199) a crew is longer than a whole side.
+- **Open:** bends should cost people and time. No measured time for turning a loaded sledge with levers was looked for yet.
+- Not reviewed by another model or a human.
+
+Reproduce: `uv run pyramids eval plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml`.

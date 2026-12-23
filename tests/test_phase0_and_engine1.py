@@ -128,7 +128,7 @@ def test_engine1_catches_physical_failures_and_passes_viable_hybrids() -> None:
 
     # Pure levers: far over time since a step takes 45 min (v4.6), and G4 lists the 60 t beams
     rep_levers = evaluate_plan(site, prims, load_plan(bdir / "07-herodotus-levers-only.yaml"))
-    assert rep_levers.detailed_verdict == "BUDGET_EXCEEDED"
+    assert rep_levers.detailed_verdict == "PHYSICALLY_BLOCKED"  # v4.7: crew cannot stand in its corridor
     assert rep_levers.gates["G4"].conditions
 
     # v4.1: the wrap-around ramp slides on the face, and two-way 7.2 m edge channels overlap near the top

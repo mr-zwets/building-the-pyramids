@@ -39,9 +39,12 @@ We fixed those and ran the same plans again, unchanged. Three of the four are po
 
 | Design | How it works | Time (slow case) | People | Only if |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding nobody has designed |
-| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 20 yr (25) | ~12,600 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. Levers near the top, as above |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding nobody has designed. Crews must also get round the bends in the channel (below) |
+| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 20 yr (25) | ~12,600 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. On the hairpins, pulling a block round a post takes about 196 people where 86 fit, so levers must finish each turn. Levers near the top, as above |
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~17,300 | The swings work as described: nobody has built or simulated one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
+
+**Bends are an open problem for ramps that turn.** The hauling crew is longer than the turning space, so it has to pull round a post or finish the turn with
+levers. The simulator does not charge the extra people or time, so the years above may be too low.
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it stays impossible as drawn.
 

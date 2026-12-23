@@ -96,4 +96,4 @@ def test_lever_tier_multi_tier_crew_cap_prevents_unrealistic_speed() -> None:
     )
     # With honest simultaneous multi-tier crew staffing, pure levers are far slower than naive 4.1 yr
     assert rep_lev.estimated_years_bulk_stacking > 5.0
-    assert rep_lev.detailed_verdict == "BUDGET_EXCEEDED"
+    assert rep_lev.detailed_verdict == "PHYSICALLY_BLOCKED"

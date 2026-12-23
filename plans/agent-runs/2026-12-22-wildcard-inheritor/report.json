@@ -85,7 +85,7 @@
     "G5": {
       "gate_id": "G5",
       "name": "Traction, Crew/Animal Density & Runaway Safety",
-      "status": "PASS",
+      "status": "MARGINAL",
       "min_margin": 0.4576,
       "governing_equation": "F_pull = k_dyn*m*g*(sin(theta)+mu*cos(theta)) <= F_lane_capacity",
       "worst_elevation_m": 65.73,
@@ -95,7 +95,11 @@
         "megalith_steady_pull_kn": 169.4
       },
       "violations": [],
-      "conditions": []
+      "conditions": [
+        "Phase 'twin-mantle-channels': at each bend the crew of 57 (16 m long) is longer than the 5.0 m pad; pulling round a post would take 99 people (room for 172), or levers must finish each turn (neither is charged)",
+        "Phase 'single-mantle-channel': at each bend the crew of 42 (12 m long) is longer than the 4.5 m pad; pulling round a post would take 73 people (room for 172), or levers must finish each turn (neither is charged)",
+        "Phase 'top-one-way-channel': at each bend the crew of 27 (8 m long) is longer than the 4.5 m pad; pulling round a post would take 47 people (room for 172), or levers must finish each turn (neither is charged)"
+      ]
     },
     "G6": {
       "gate_id": "G6",
@@ -167,7 +171,7 @@
     "G2 (HARD_FAIL, margin=-0.11 at z=66 m): Phase 'twin-mantle-channels': the reused lower ramp must be replaced by 2 channel(s) from the ground, needing 754 m of perimeter with 672 m free (channel cuts the ramp)",
     "G7 (MARGINAL, margin=+0.00 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
     "G6 (PASS, margin=+0.39 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
-    "G5 (PASS, margin=+0.46 at z=66 m): Traction, Crew/Animal Density & Runaway Safety"
+    "G5 (MARGINAL, margin=+0.46 at z=66 m): Phase 'twin-mantle-channels': at each bend the crew of 57 (16 m long) is longer than the 5.0 m pad; pulling round a post would take 99 people (room for 172), or levers must finish each turn (neither is charged)"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",
