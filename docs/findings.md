@@ -1318,3 +1318,14 @@ Reproduce: `uv run python scripts/step_staging_design.py` and `uv run pytest tes
 - **Method:** amounts and limit written first; separate calculation, engine unchanged ([details](finished-complex.md)).
 
 Reproduce: `uv run python scripts/finished_complex.py`. Not reviewed by another model or a human yet.
+
+---
+
+## 2026-12-23 — Tunnels Under the Plateau
+
+- **No evidence found for one connected network.** The followed tunnels mostly stop or become too narrow after a short distance. The extent of the cliff caves is open, and not all of the rock has been surveyed.
+- **Digging one was possible:** Djoser's nearly 6 km of galleries are older than Khufu's pyramid.
+- **Times:** Khufu's known works take about 6.4 years at one rock face. An imagined 2 km link takes at least 34 years from its two ends, or about 2 years with a shaft every 50 m.
+- **Method:** separate calculation with the G8 rate, engine unchanged ([sources and limits](underground.md)).
+
+Reproduce: `uv run python scripts/tunnel_link_times.py`. Not reviewed by another model or a human yet.
