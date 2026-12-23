@@ -31,8 +31,8 @@ The extra works are 4 to 11% of the pyramid's own masonry (91,000 to 236,000 m³
 
 | Plan | Without | All works afterwards, central | Largest estimate | Alongside, extra people and quarry time |
 |---|---:|---:|---:|---:|
-| Engineer, base / `P90` | 35.8 / 45.3 yr | 38.1 / 48.2 yr | 39.7 / 50.4 yr | about 580 to 1,500 and 0.7 to 1.7 yr |
-| Traditionalist, base / `P90` | 28.3 / 35.5 yr | 30.1 / 37.8 yr | 31.5 / 39.5 yr | about 500 to 1,300 and 0.8 to 2.2 yr |
+| Engineer, base / `P90` | 35.8 / 45.2 yr | 38.1 / 48.1 yr | 39.8 / 50.2 yr | about 580 to 1,500 and 0.7 to 1.7 yr |
+| Traditionalist, base / `P90` | 28.4 / 35.7 yr | 30.2 / 38.0 yr | 31.6 / 39.7 yr | about 500 to 1,300 and 0.8 to 2.2 yr |
 
 Both plans are already over 27 years without these works.
 

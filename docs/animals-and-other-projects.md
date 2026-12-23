@@ -18,17 +18,17 @@ A 2.5 t block on the Engineer's 11.5% ramp needs about 60 people, 11 oxen or 3 e
 
 | Plan | People only | 200 oxen | 1,000 oxen | 3,000 oxen |
 |---|---:|---:|---:|---:|
-| Engineer | 13,765 people, 35.2 yr | 12,208, 35.2 yr | 12,238, 34.9 yr | 13,383, 34.9 yr |
-| Traditionalist | 11,760 people, 27.6 yr | Blocked | 11,748, 27.6 yr | 12,893, 27.6 yr |
+| Engineer | 13,759 people, 35.2 yr | 12,214, 35.2 yr | 12,258, 34.9 yr | 13,403, 34.9 yr |
+| Traditionalist | 11,758 people, 27.7 yr | Blocked | 11,759, 27.7 yr | 12,904, 27.7 yr |
 
-The Traditionalist's stepped ramp does not suit oxen: 47 per block, and they cannot use its stairs. On the lower ramp the quarry sets the pace, so animals save the Engineer some people and almost no time, and the Traditionalist nothing (`v4.21`).
+The Traditionalist's stepped ramp does not suit oxen: 47 per block, and they cannot use its stairs. On the lower ramp the quarry sets the pace, so animals save the Engineer some people and almost no time, and the Traditionalist nothing (`v4.22`).
 
 ## Other projects
 
 | Project | Known from | Figures |
 |---|---|---|
 | [Red Pyramid](https://en.wikipedia.org/wiki/Red_Pyramid) | Dates on its blocks | 1.694M m³ in about 17 years, or 10 to 11: 100,000 to 161,000 m³ a year |
-| Khufu, our two designs | This model | 2.593M m³ in 35.2 and 27.6 years (`v4.21`): 74,000 and 94,000 m³ a year |
+| Khufu, our two designs | This model | 2.593M m³ in 35.2 and 27.7 years (`v4.22`): 74,000 and 94,000 m³ a year |
 | [Baths of Caracalla](https://bmcr.brynmawr.edu/1998/1998.11.41) | Modern estimate (DeLaine) | 7,200 people plus 1,800 with ox teams, 13,100 at the peak, about 4 years |
 | [Beaumaris Castle](https://en.wikipedia.org/wiki/Beaumaris_Castle) | Wage accounts | 1,800 workmen, 450 masons and 375 quarriers in summer 1295 |
 | [Vale Royal Abbey](https://en.wikipedia.org/wiki/Vale_Royal_Abbey) | Wage accounts | 135 people in an average month |

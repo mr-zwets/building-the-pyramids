@@ -38,40 +38,40 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — The First Two New Ramp Designs Miss 27 Years as Drawn; Three Later Designs Fit Under Conditions; the Four Older Family Plans Fail
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.21`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.22`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer** (Mode A) | **Over budget** (`G7`) | 35.2 / 44.8 yr | 13,765 | 12% | One sledge team at a time can turn on its 8 m corner pads. With 8.4 m pads and two teams at once, which nobody has tried: 27.6 / 34.2 yr. The 65 m dry-stone ramp is treated as one block |
-| **Traditionalist** (strict `W1a`) | **Over budget** (`G7`) | 27.6 / 34.8 yr | 11,760 | 46% | 0.6 years too slow since ramp stone uses the ramp; 31 kPa bond with the face, unmeasured; rope posts in loose fill; on the hairpins pulling round a post takes 196 people where 86 fit |
-| **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.3 / 30.7 yr | 11,950 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
-| **Inheritor** (Mode A) | **Blocked** (`G2`) | 30.5 / 41.5 yr | 14,387 | 0% | Its new channels cut through the ramp whose stone it reuses |
+| **Engineer** (Mode A) | **Over budget** (`G7`) | 35.2 / 44.6 yr | 13,759 | 12% | One sledge team at a time can turn on its 8 m corner pads. With 8.4 m pads and two teams at once, which nobody has tried: 27.8 / 34.5 yr. The 65 m dry-stone ramp is treated as one block |
+| **Traditionalist** (strict `W1a`) | **Over budget** (`G7`) | 27.7 / 35.0 yr | 11,758 | 45% | 0.7 years too slow since ramp stone uses the ramp; 31 kPa bond with the face, unmeasured; rope posts in loose fill; on the hairpins pulling round a post takes 196 people where 86 fit |
+| **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.3 / 30.7 yr | 12,287 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
+| **Inheritor** (Mode A) | **Blocked** (`G2`) | 29.4 / 36.7 yr | 15,321 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
-**1A-2. Second round (`plans/agent-runs/2026-12-23-*`)**, drawn on `v4.20`, shown here on `v4.21`:
+**1A-2. Second round (`plans/agent-runs/2026-12-23-*`)**, drawn on `v4.20`, shown here on `v4.22`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer, one steep ramp** (Mode A) | **CONDITIONAL** (5) | 24.1 / 35.6 yr | 15,712 | 57% | 101 m dry-stone ramp treated as one block; 14% more stone than the central quarry volume. One lane down costs it 5.5 years |
-| **Sequencer, roads of missing stone** (Mode A) | **CONDITIONAL** (14) | 21.1 / 26.0 yr | 15,680 | 69% | Three sledges turn at once on one pad; a 17.8 m wall behind the road is unchecked; no filled roads have been identified |
-| **Mason, two stone ramps** (strict `W1a`) | **Over budget** (`G6`, `G7`) | 31.2 / 39.2 yr | 10,824 | 14% | Its levers work only on the south side, where blocks arrive: 5.4 years |
-| **Dreamer, air cushions** (Mode A) | **CONDITIONAL** (15) | 17.4 / 21.8 yr | 21,334 | 100% | The motion is not simulated; the steps support too little of the block. The six messages about operators for the beams come from a rope-tackle rule that does not suit cushions. No find supports it |
+| **Engineer, one steep ramp** (Mode A) | **CONDITIONAL** (5) | 19.0 / 26.6 yr | 17,652 | 74% | 101 m dry-stone ramp treated as one block; 14% more stone than the central quarry volume. At a 25 m gap between empty sledges, instead of our unsourced 10 m, it takes 24.2 years |
+| **Sequencer, roads of missing stone** (Mode A) | **CONDITIONAL** (14) | 26.3 / 32.2 yr | 15,512 | 37% | Done in time in 12% of the shock runs. Its levers work on one side, where its last road ends. Three sledges turn at once on one pad; a 17.8 m wall behind the road is unchecked; no filled roads have been identified |
+| **Mason, two stone ramps** (strict `W1a`) | **Over budget** (`G7`) | 31.2 / 38.0 yr | 10,870 | 17% | Its levers work only on the south side, where blocks arrive: 5.4 years |
+| **Dreamer, air cushions** (Mode A) | **CONDITIONAL** (16) | 17.4 / 21.8 yr | 21,685 | 100% | The motion is not simulated; the steps support too little of the block. The six messages about operators for the beams come from a rope-tackle rule that does not suit cushions. No find supports it |
 
 "Stays possible" varies only the engine's own constants. It does not say that a plan is likely.
 
-- **Scaffolding for the levers** is designed separately and not charged by the simulator: 116 to 155 m³ of timber and 0.6 to 0.8 years ([design](ai-workflow/staged-levers-design.md)). It takes the Traditionalist to 28.3 years.
+- **Scaffolding for the levers** is designed separately and not charged by the simulator: 116 to 155 m³ of timber and 0.6 to 0.8 years ([design](ai-workflow/staged-levers-design.md)). It takes the Traditionalist to 28.4 years.
 - **The rest of the complex** adds 4 to 11% masonry on top ([calculation](finished-complex.md)).
-- **Quarry rate:** at 0.13 / 0.19 (used) / 0.26 / 0.35 m³ per worker-day the Traditionalist takes 35.1 / 27.6 / 23.2 / 20.4 years and the Engineer 41.4 / 35.2 / 31.6 / 29.0.
+- **Quarry rate:** at 0.13 / 0.19 (used) / 0.26 / 0.35 m³ per worker-day the Traditionalist takes 35.2 / 27.7 / 23.3 / 20.5 years and the Engineer 41.4 / 35.2 / 31.6 / 29.0.
 - **Turn time (`v4.8`)** has no measurement. The engine uses 2 min per right angle and 3.5 per hairpin:
 
 | Minutes per right angle (hairpins in proportion) | 0.5 | 1 | 2 (used) | 2.8 | 4 | 6 | Breaks 27 yr above |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Engineer | 25.1 | 28.0 | 35.2 | 40.9 | 49.6 | 63.9 | 0.8 min |
-| Traditionalist | 23.0 | 24.3 | 27.6 | 30.2 | 34.1 | 40.8 | 1.9 min |
+| Engineer | 25.1 | 28.0 | 35.2 | 40.9 | 49.6 | 64.0 | 0.8 min |
+| Traditionalist | 23.1 | 24.4 | 27.7 | 30.3 | 34.2 | 40.9 | 1.9 min |
 
-- **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 35 / 84 / 99% of the shock runs and the Engineer in 0 / 3 / 55% ([details](sites/giza-khufu.md)).
+- **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 33 / 83 / 99% of the shock runs and the Engineer in 0 / 4 / 56% ([details](sites/giza-khufu.md)).
 - **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 31,000 people.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.19`; `v4.20` and `v4.21` have not been reviewed yet.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.21`; `v4.22` has not been reviewed yet.
 - **Missing plan:** a ramp that leans on the pyramid but stands on the ground, as Lehner and Stadelmann propose, has not been tested.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about
@@ -80,7 +80,7 @@ model, waste included.
 
 | Plan | Ramp foot from the base | Over the quarry | Stone needed, total | Against 2.76M m³ |
 |---|---:|---:|---:|---:|
-| Engineer | 515 m | 247 m | 2.83M m³ | 3% more |
+| Engineer | 515 m | 247 m | 2.83M m³ | 5% more |
 | Traditionalist | 245 m | none | 2.63M m³ | fits |
 | Dreamer | no ramp | none | 2.39M m³ | fits |
 

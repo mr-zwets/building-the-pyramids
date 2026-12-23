@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.21` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.22` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,16 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.22`: One Unsourced Gap Is Worth Five Years, and the Sequencer Only Just Fits
+
+- **What was wrong.** Gemini reported eleven findings on `v4.21`. Ten were accepted in full or in part and one was rejected, with the reasons written down. Some errors made plans look better, others worse.
+- **Engineer with one steep ramp:** 24.1 to 19.0 years, `P90` 26.6, 17,652 people, 74% of 400 joint draws. Crews walking back with empty sledges had to keep the 25 m gap meant for a loaded sledge that breaks loose. They now keep 10 m (5 to 25). Nobody has measured this; at 25 m the plan still takes 24.2 years.
+- **Sequencer:** 21.1 to 26.3 years, `P90` 32.2, 37%. Its levers work on the one side where its last road ends (4.8 years), and its corner pads shrink while the roads are filled (0.4). It is done within 27 years in 12% of the runs with setbacks.
+- **Unchanged in outcome:** Engineer 35.2 years, Traditionalist 27.7 and Mason 31.2 (all over 27), Dreamer with air cushions 17.4 (16 conditions).
+- **A loophole closed.** One course of tunnel below the levers opened all four sides to them and brought the Mason to 26.2 years. It now takes 31.6.
+- **Reading.** Three plans still fit 27 years under conditions, but only two with room for setbacks, and one of those is invented.
+- **More.** [Decisions and results](ai-workflow/v4.22-decisions.md), [response](ai-workflow/gemini-review-v4.21-response.md). Reproduce: `uv run pytest tests/test_v422_gemini_review.py`, `uv run pyramids phase5`, `scripts/deadline_limits.py`.
 
 ## 2026-12-23 — `v4.21`: Ramps Must Carry Their Own Stone, and Both First-Round Ramp Designs Miss 27 Years
 
