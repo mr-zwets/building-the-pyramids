@@ -296,6 +296,12 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7c. Changes in `v4.16`
+
+- **Now 38 constants, 33 without a source.** New: `empty_turn_share` 0.25 (0.1 to 0.5) and `walk_back_speed_m_s` 1.0 (0.7 to 1.3), both judgements.
+- **`quarrymen_per_m_face`** went from 1.05 to 1.5 (1.05 to 2.5) together with the quarry rate ([why](ai-workflow/v4.16-decisions.md)). It is now the strongest driver of the Traditionalist's verdict.
+- **Room per sledge on a corner pad** (longest of block and sledge plus 1.5 m, at least 3.5 m) and **0.2 m of spare lane** are hardcoded and have no source. The first doubles the Engineer's time on its channel.
+
 ## 7b. Status after v4.0 Commits A–C and Phase 0 (`c66be5e`)
 
 - `evidence/engine-constants.yaml` now holds **35** uncited fields: 27 from Commit A, 4 derived-headway

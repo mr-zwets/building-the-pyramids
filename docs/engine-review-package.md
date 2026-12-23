@@ -1,20 +1,20 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-23, engine `v4.15`):** Google Gemini reviewed `v4.10` to `v4.15`, and the fixes are in. No human outside this project has reviewed it.
+**Status (2026-12-23, engine `v4.16`):** Google Gemini reviewed `v4.10` to `v4.15`. Four Claude reviews then found more, fixed in `v4.16` ([what to check](ai-workflow/claude-review-v4.15-response.md)). No human outside this project has reviewed it.
 Claude models wrote the engine, the plans and all earlier reviews.
 
 ## What we need from you
 
-The simulator checks whether a building plan for Khufu's pyramid is physically possible. Two plans are possible if stated conditions hold, and each also has a version with [designed scaffolding](ai-workflow/staged-levers-design.md) for its levers; the third, the Dreamer, also needs staging for its levers that it does not declare. We want to know
+The simulator checks whether a building plan for Khufu's pyramid is physically possible. One ramp plan only just fits its 27 years if stated conditions hold, and another is too slow as drawn. Each also has a version with [designed scaffolding](ai-workflow/staged-levers-design.md) for its levers; the third, the Dreamer, also needs staging for its levers that it does not declare. We want to know
 whether those conditions, and the checks behind them, are reasonable. For each question, please say: **agree, too strict, too lenient, or wrong method**, and
 give a better number or formula if you have one. A short answer to questions 1 to 3 helps more than a full review of the rest.
 
-| Plan | How it lifts | Years | Stays possible / without a new condition, when 36 engine constants vary |
+| Plan | How it lifts | Years | Stays possible when 38 engine constants vary |
 |---|---|---:|---:|
-| Engineer | 11.5% stone ramp to 65 m, then a channel left open in the pyramid's edge | 17 | 94% / 72% |
-| Traditionalist | 22% stone ramp to 65 m, then narrow ramps clinging to the faces | 19 | 100% / 63% |
-| Dreamer | Chains of large timber swings, no ramp; needs a wetter climate for the timber | 22 | Blocked as drawn |
+| Engineer | 11.5% stone ramp to 65 m, then a channel left open in the pyramid's edge | 34 (25 with 9 m pads) | 2% |
+| Traditionalist | 22% stone ramp to 65 m, then narrow ramps clinging to the faces | 27 | 52% |
+| Dreamer | Chains of large timber swings, no ramp; needs a wetter climate for the timber | 25 | Blocked as drawn |
 
 **Changed since `v4.4`:** limits without a source no longer fail a plan; they are conditions (questions 1, 3, 4, 6 and 7). The engine was compared with 24
 real jobs and missed most measured times ([real-cases.md](real-cases.md)). Where a question below says a plan "fails", read: it gets a condition. Numbers
@@ -32,8 +32,8 @@ they concern the **method**, where a wrong choice matters more than a wrong numb
 - **Decides:** crew room for both ramp plans. At 120 N per person their main ramps need 120 and 160 people.
 - **What we do:** 43 people per rope file, from one Egyptian scene of a statue being hauled. Until `v4.5` we used 28 per metre of lane, without a source;
   that limit (106 and 137) would have been exceeded. Crews longer than a turning pad only get a condition.
-- **Our doubt:** one picture of a level haul may not apply to a 22% ramp. We charge 2 minutes per right-angle turn, which nobody has measured; the first plan breaks its limit
-  above 5.6 minutes. We do not charge the extra people. How long would you allow?
+- **Our doubt:** one picture of a level haul may not apply to a 22% ramp. We charge 2 minutes per right-angle turn, which nobody has measured; the plans break their limit
+  above 1.0 and 2.0 minutes. We do not charge the extra people. How long would you allow?
 - **Code:** `src/pyramids/engine1/g5_traction.py`, search for `files_in_lane` and `BEND_ANGLE_RAD`.
 
 ### 1. Can a dry-laid stone ramp stand 65 m high with sides leaning only 1:10?

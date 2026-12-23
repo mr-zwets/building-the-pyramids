@@ -129,6 +129,8 @@ and exact elevation $z$ of violation.
   that feeds a spiral, a zigzag or levers directly above it gets no reuse credit. A separate granite ramp gets none either (`v4.11`).
 - **Lever steps (`v4.14`):** a block resting on less than half its depth tips off. The step is the course height divided by $\tan\beta$, with each course's own slope (`v4.15`). The block depth is the site's own block width, or for
   Khufu, whose data has none, a square block of the course's mass and height. Steps under 1.05 m are a condition either way.
+- **Granite route, pads, lanes (`v4.16`):** the ramp or machine named for the granite must climb, exist in the plan, reach the beams and have the declared slope. A corner pad may take at most half the narrowest side it
+  serves; a pad wider than the ramp is charged for its stone. A lane narrower than the block fails; less than 0.2 m to spare is a condition.
 - **Machine width (`v4.2`):** parallel lines of a declared machine must be at least as far apart as the machine is wide.
 - **Ramps over the quarry (`v4.3`):** checked as a stone-supply question in `G7` (Section 4).
 
@@ -191,6 +193,7 @@ and exact elevation $z$ of violation.
 - **Static breakaway vs. kinetic friction & dynamic surge:** Evaluates both start-up breakaway
   ($\mu_s$) and continuous haul ($\mu_k$) with a $1.2\text{--}1.5\times$ dynamic load factor:
   $$F_{\text{pull}} = k_{\text{dyn}} \, m g (\sin\theta + \mu \cos\theta)$$
+  $k_{\text{dyn}}$ is a surge on ropes and anchors. Crews, also for the granite, are sized without it.
 - **Sustained pull (`v4.6`):** 110 / 120 / 196 N. The centre is the median of nine published values for pulls kept up for hours; the high
   end was measured only at 0.17 m/s. It was 190 N before, without a source. No instrumented full-day haul was found.
 - **Room to stand (`v4.7`):** a crew fails the plan if people x 0.21 m2 exceeds lane or corridor width x the side length at that height (or the whole deck
@@ -215,6 +218,10 @@ and exact elevation $z$ of violation.
   snapped-rope load.
 
 ### Gate G6 — Discrete-Event Throughput & The 80-Tonne Granite Gauntlet
+- **Course order (`v4.16`, `engine2/schedule.py`):** with $L_i$ the lifting time of course $i$, $Q_i$ the time to cut its stone (with its share of ramp stone) and $E_i$ pauses for granite or a change of method,
+  $t_i = \max(t_{i-1} + E_i + L_i,\ \sum_{j \le i} Q_j - h)$. The head start $h$ is the part of ramp building charged in series. The stockpile has no limit. Before, only the totals were compared, which let late stone be used early.
+- **Ramp crews (`v4.16`):** where people pull, people = blocks per second × (loaded trip + turns + walk back) × crew. Before, the haulers' own climb was left out.
+- **Empty sledges (`v4.16`):** if the pad has no separate place for the way down, each loaded turn also carries an empty turn of 25% of its time.
 - **Ramp building (`v4.2`):** worker-days are ramp stone / 0.8 m³ plus loose fill and clearing / 1.6 m³ per worker-day.
   The crew is the smallest of 10% of the workforce cap, the ramp surface / 10 m², and the crew that would finish in
   one working year. `G7` bills that same crew. Before, `G6` used fixed site-wide rates and `G7` a different crew.
@@ -251,7 +258,8 @@ loops feeding the $z = 0$ staging yard:
    setback of 13 m a side, times 26 m mean depth) is not available. The quarry's near edge is [240, 268, 314] m from the base.
    Needing more than the central volume gives `MARGINAL`, more than the high volume fails. The band and the setback have
    no source. Not counted: other quarry fields, credit for reused ramp stone, and the ground's slope under the ramp.
-1. **Quarrying & Linear Working-Face Concurrency:** Local Giza Main Quarry (capped by active linear
+   **Peak headcount (`v4.16`):** the busiest course at its real pace. Quarry crews count until the last stone is cut, ramp builders until the last ramp stone.
+1. **Quarrying & Linear Working-Face Concurrency:** 0.19 m³ per worker-day (0.07 to 0.35) and 1.5 workers per metre of face (1.05 to 2.5), changed together in `v4.16` ([why](ai-workflow/v4.16-decisions.md)). Local Giza Main Quarry (capped by active linear
    meters of working face and chip-clearing, not raw headcount), Tura/Maasara gallery quarries
    ($\sim 13\text{--}15\text{ km}$ SE), Aswan granite quarries ($\sim 850\text{--}900\text{ km}$ S),
    and Widan el-Faras basalt ($\sim 65\text{--}70\text{ km}$ SW).

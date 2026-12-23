@@ -1,6 +1,6 @@
 # Four Claude Reviews of `v4.15`
 
-Written on 2026-12-23. Four Claude agents worked separately, read-only, on commit `de10759`: mechanics, supply and schedule, breaking the simulator, and evidence. They did not open the reserved blind-test data. **Status: findings recorded; the engine is not fixed yet.** Unless marked "reproduced", a point is the reviewer's claim and still has to be checked.
+Written on 2026-12-23. Four Claude agents worked separately, read-only, on commit `de10759`: mechanics, supply and schedule, breaking the simulator, and evidence. They did not open the reserved blind-test data. **Status: handled in `v4.16`; see [the response](claude-review-v4.15-response.md).** Unless marked "reproduced", a point is the reviewer's claim and still has to be checked.
 
 ## Must fix first
 

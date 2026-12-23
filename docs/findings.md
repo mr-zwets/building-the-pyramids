@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.15` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.16` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -8,6 +8,21 @@
 
 Dated findings from closed-form bounds and simulation runs that refine what we believe about
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
+
+---
+
+## 2026-12-23 — `v4.16`: In Course Order, Neither Ramp Design Fits 27 Years Comfortably
+
+- **What was wrong.** The engine compared total quarry time with total lifting time. Low courses wait for stone and high courses for the ramp, so the delays add up.
+- **Result.** Traditionalist 18.7 to 26.9 years (27.6 with scaffolding), `P90` 33.2. Engineer 16.6 to 33.6, because only one sledge fits its corner pads; with 9 m pads 25.3, `P90` 31.8.
+- **Robustness.** In 400 joint draws of the engine constants the Traditionalist stays possible in 52% and the Engineer in 2%. Before, 100 and 94%. The quarry rate, friction, pull and rope strength stay fixed in these draws.
+- **The quarry rate decides.** From 0.13 to 0.35 m³ per worker-day the Traditionalist takes 34.4 to 19.5 years. The rate rests on two trials.
+- **Turning time.** The Engineer breaks 27 years above 1.0 minute per right angle, the Traditionalist above 2.0, exactly the value we assume.
+- **A hint that the model may now be too slow.** It lays 77,000 to 96,000 m³ a year. The Red Pyramid, about 1.7M m³, is dated by marks on its blocks to about 17 years, or 10 to 11 in a shorter reading: 100,000 to 161,000 m³ a year. It is lower and less steep, so this is a rough comparison; running it through the engine is still to do.
+- **What it does not show.** That ramps could not do it. These are two fixed plans, and a one-metre change moves one of them by eight years.
+- **More.** [Decisions](ai-workflow/v4.16-decisions.md), [effects and open points](ai-workflow/claude-review-v4.15-response.md).
+
+Reproduce: `uv run pyramids phase5`, `uv run python scripts/turn_time_limits.py`, `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
 
 ---
 

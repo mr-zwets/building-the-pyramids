@@ -1,148 +1,184 @@
 {
-  "plan_id": "agent1-blind-balanced-funicular-v3",
+  "plan_id": "agent1-blind-balanced-funicular-v6",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:0141177ebe84f5cb",
-  "overall_physics_verdict": "PASS",
+  "input_hash": "sha256:ac6af5bee6257cbc",
+  "overall_physics_verdict": "HARD_FAIL",
+  "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
   "gates": {
     "G1": {
       "gate_id": "G1",
       "name": "Mass, Volume & Spoil-Sink Closure",
       "status": "PASS",
-      "min_margin": 0.8206,
+      "min_margin": 0.8035,
       "governing_equation": "V_disposed = V_temp * (1 - f_recycle) <= V_spoil_sink",
       "worst_elevation_m": 43.0,
       "worst_course": 50,
       "details": {
         "net_masonry_volume_m3": 2126292.0,
-        "total_temp_fill_m3": 455678.2,
-        "ramp_masonry_volume_m3": 187075.3,
-        "recycled_temp_fill_m3": 215339.1,
-        "disposed_temp_fill_m3": 240339.1,
-        "temp_to_masonry_ratio": 0.214
+        "total_temp_fill_m3": 497219.5,
+        "ramp_masonry_volume_m3": 168796.2,
+        "ramp_rubble_volume_m3": 311519.5,
+        "reused_ramp_stone_m3": 80076.6,
+        "recycled_temp_fill_m3": 235836.4,
+        "disposed_temp_fill_m3": 261383.2,
+        "temp_to_masonry_ratio": 0.234
       },
-      "violations": []
+      "violations": [],
+      "conditions": []
     },
     "G2": {
       "gate_id": "G2",
       "name": "3D Geometric Clearance, Taper Crunch & Sightlines",
-      "status": "PASS",
-      "min_margin": 0.3255,
+      "status": "HARD_FAIL",
+      "min_margin": -0.9917,
       "governing_equation": "L_run <= L_plateau (all faces); W_req <= 0.9*L_side; zigzag_run >= 12 m",
-      "worst_elevation_m": 43.0,
-      "worst_course": 50,
+      "worst_elevation_m": 146.59,
+      "worst_course": 210,
       "details": {
         "heaviest_megalith_length_m": 7.5,
         "megalith_has_turns": false,
         "corners_exposed": 4
       },
-      "violations": []
+      "violations": [
+        "Phase 'phase-3-4face-integrated-edge-ramp': corner turn pad 5.0 m takes more than half the 0.6 m side at Course 210",
+        "Phase 'phase-3-4face-integrated-edge-ramp': track/ramp width 6.4 m exceeds Course 210 usable face width 0.6 m",
+        "Phase 'phase-3-4face-integrated-edge-ramp': integrated_edge_ramp vertical pitch 0.07 m at Course 210 < required 8.15 m (channels overlap)",
+        "Phase 'phase-3-4face-integrated-edge-ramp': opposite-face channels (2 x 6.4 m = 12.8 m) collide across Course 210 core width (0.6 m)"
+      ],
+      "conditions": []
     },
     "G3": {
       "gate_id": "G3",
       "name": "Geotechnical & Gravity-Wall Stability",
-      "status": "PASS",
-      "min_margin": 0.3904,
+      "status": "MARGINAL",
+      "min_margin": 0.5502,
       "governing_equation": "min(FoS_slide, FoS_overturn, FoS_toe_bear, FoS_runner) >= 1.20",
       "worst_elevation_m": 43.0,
       "worst_course": 50,
       "details": {
-        "min_fos": 1.59,
+        "min_fos": 1.75,
         "rankine_ka": 0.271,
         "granite_runner_stress_mpa": 0.47
       },
-      "violations": []
+      "violations": [],
+      "conditions": [
+        "Granite ramp: a dry-laid stone ramp 54 m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)"
+      ]
     },
     "G4": {
       "gate_id": "G4",
       "name": "Structural, Rigging, Wood-Bearing & Anchor Integrity",
-      "status": "PASS",
-      "min_margin": 0.4416,
+      "status": "MARGINAL",
+      "min_margin": 2.6674,
       "governing_equation": "Derated rope/anchor/roller/timber FoS >= 1.50 (incl. rope weight & wood perp bearing)",
-      "worst_elevation_m": 48.86,
-      "worst_course": 59,
+      "worst_elevation_m": 71.08,
+      "worst_course": 90,
       "details": {
-        "min_fos": 1.942,
-        "megalith_rope_fos": 1.942,
-        "megalith_design_tension_kn": 310.0
+        "min_fos": 4.167,
+        "megalith_rope_fos": 4.864,
+        "megalith_design_tension_kn": 341.1
       },
-      "violations": []
+      "violations": [],
+      "conditions": [
+        "Phase 'phase-2-2face-8track-flank-funiculars': how 'living_weight_counterweight_funicular_v6' works is taken from the plan (strength and labour are charged, the motion is not simulated)",
+        "Granite beams: how 'recessed_south_core_megalith_spine_v6' works is taken from the plan (strength and labour are charged, the motion is not simulated)"
+      ]
     },
     "G5": {
       "gate_id": "G5",
       "name": "Traction, Crew/Animal Density & Runaway Safety",
-      "status": "PASS",
-      "min_margin": 1.3333,
+      "status": "MARGINAL",
+      "min_margin": 0.3333,
       "governing_equation": "F_pull = k_dyn*m*g*(sin(theta)+mu*cos(theta)) <= F_lane_capacity",
       "worst_elevation_m": 43.0,
-      "worst_course": 50,
+      "worst_course": 51,
       "details": {
-        "peak_deck_workers": 354,
-        "megalith_steady_pull_kn": 156.4
+        "peak_deck_workers": 1920,
+        "megalith_steady_pull_kn": 162.9
       },
-      "violations": []
+      "violations": [],
+      "conditions": [
+        "Phase 'phase-3-4face-integrated-edge-ramp': at each bend the crew of 55 (21 m long) is longer than the 5.0 m pad; pulling round a post would take 96 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'phase-3-4face-integrated-edge-ramp': from course 202 up the crew is longer than a whole side of the pyramid (12 m), so it would stretch round more than one bend"
+      ]
     },
     "G6": {
       "gate_id": "G6",
       "name": "Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
       "status": "PASS",
-      "min_margin": 0.3811,
+      "min_margin": 0.4571,
       "governing_equation": "T_total = T_bulk + T_monolith + 0.65*T_temp_finish + T_transitions <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
       "details": {
-        "bulk_stacking_years": 12.66,
-        "granite_campaign_years": 0.4,
-        "temp_works_and_finishing_years": 2.82,
-        "transition_years": 1.2,
-        "total_years": 16.09
+        "bulk_stacking_years": 10.58,
+        "granite_campaign_years": 0.59,
+        "temp_works_and_finishing_years": 2.11,
+        "transition_years": 2.12,
+        "channel_refill_years": 0.92,
+        "earthwork_crew": 1933,
+        "total_years": 14.66
       },
-      "violations": []
+      "violations": [],
+      "conditions": []
     },
     "G7": {
       "gate_id": "G7",
       "name": "Coupled Upstream Supply, Consumables & Macro-Logistics",
-      "status": "PASS",
-      "min_margin": 0.2119,
+      "status": "HARD_FAIL",
+      "min_margin": -0.1572,
       "governing_equation": "Coupled schedule, quarry+ramp masonry, stockpile+smelting Cu, timber, fuel & harbor closure",
       "worst_elevation_m": 0.0,
       "worst_course": 1,
       "details": {
-        "quarry_m3_per_day": 1640.5,
-        "quarry_years": 4.38,
-        "is_quarry_bound": false,
-        "tura_barge_years": 11.52,
-        "granite_prep_years": 6.56,
+        "quarry_m3_per_day": 917.5,
+        "quarry_years": 8.09,
+        "is_quarry_bound": true,
+        "bulk_years_in_course_order": 13.42,
+        "peak_headcount_course": 5,
+        "tura_barge_years": 12.8,
+        "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "peak_headcount_required": 20018,
-        "earthworks_workers": 162,
-        "copper_loss_tonnes": 107.9,
-        "copper_budget_limit_tonnes": 188.8,
-        "peak_annual_copper_loss_tonnes": 12.01,
-        "timber_m3_required": 27584.0,
-        "rope_wear_tonnes": 3547.8,
-        "total_biomass_fuel_kt": 82.7,
-        "harbor_phyle_equivalents": 16.1,
-        "annual_animal_forage_kt": 0.0
+        "peak_headcount_required": 28929,
+        "earthworks_workers": 1933,
+        "copper_loss_tonnes": 105.3,
+        "copper_budget_limit_tonnes": 200.8,
+        "peak_annual_copper_loss_tonnes": 11.01,
+        "timber_m3_required": 32279.0,
+        "rope_wear_tonnes": 9405.6,
+        "total_biomass_fuel_kt": 126.4,
+        "harbor_phyle_equivalents": 17.6,
+        "annual_animal_forage_kt": 0.0,
+        "south_ramp_foot_from_base_m": 424.0,
+        "rubble_dug_from_quarry_m3": 0.0,
+        "ramp_over_quarry_m": 156.0,
+        "quarry_rock_under_ramp_m3": 280683.0,
+        "quarry_stone_needed_with_ramp_m3": 1642116.0,
+        "quarry_stone_needed_total_m3": 2493111.0,
+        "quarry_stone_margin_central": 0.107
       },
-      "violations": []
+      "violations": [
+        "Coupled headcount (28,929 incl. 1,933 earthworks & 9,444 support/water/guards) exceeds peak_workforce cap (25,000)"
+      ],
+      "conditions": []
     }
   },
-  "estimated_years_total": 16.09,
-  "estimated_years_bulk_stacking": 12.66,
-  "estimated_years_granite_campaign": 0.4,
-  "estimated_years_temp_works_and_finishing": 2.82,
-  "peak_deck_workers": 354,
-  "peak_total_stacking_workers": 5446,
-  "total_temp_fill_m3": 455678.2,
-  "embodied_mechanical_energy_tj": 9.35,
+  "estimated_years_total": 17.5,
+  "estimated_years_bulk_stacking": 13.42,
+  "estimated_years_granite_campaign": 0.59,
+  "estimated_years_temp_works_and_finishing": 2.11,
+  "peak_deck_workers": 1920,
+  "peak_total_stacking_workers": 12220,
+  "total_temp_fill_m3": 497219.5,
+  "embodied_mechanical_energy_tj": 10.21,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
-    "G7 (PASS, margin=+0.21 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
-    "G2 (PASS, margin=+0.33 at z=43 m): 3D Geometric Clearance, Taper Crunch & Sightlines",
-    "G6 (PASS, margin=+0.38 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
-    "G3 (PASS, margin=+0.39 at z=43 m): Geotechnical & Gravity-Wall Stability"
+    "G2 (HARD_FAIL, margin=-0.99 at z=147 m): Phase 'phase-3-4face-integrated-edge-ramp': corner turn pad 5.0 m takes more than half the 0.6 m side at Course 210",
+    "G7 (HARD_FAIL, margin=-0.16 at z=0 m): Coupled headcount (28,929 incl. 1,933 earthworks & 9,444 support/water/guards) exceeds peak_workforce cap (25,000)",
+    "G5 (MARGINAL, margin=+0.33 at z=43 m): Phase 'phase-3-4face-integrated-edge-ramp': at each bend the crew of 55 (21 m long) is longer than the 5.0 m pad; pulling round a post would take 96 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+    "G6 (PASS, margin=+0.46 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",
@@ -150,14 +186,17 @@
       "External earthen/tafla ramp methods match Old Kingdom ramp archaeology (Lisht/Meidum/Giza)"
     ],
     "novel_unattested": [
-      "NovelAssumption 'living_weight_counterweight_funicular_v3': Ground-fed 3-face (E/W/N, 6-track) 3.6 t living-weight lubricated 51.84-deg cedar flank funicular powered by alternating stair-climbing worker crews over rotating hardwood sheaves",
-      "NovelAssumption 'recessed_south_core_megalith_spine_v3': Recessed 7 m-wide 17% straight South core stone incline + 45 t ballast counterweight + 2:1 rotating-sheave tackle (14x65 mm hawsers) for 43 granite beams"
+      "Integrated 4-channel helical edge-ramp (Rosell Roig 2025/2026; unattested in texts, structurally compatible)",
+      "Rope 100 mm thick (megalith plan): unattested, thicker than the thickest reported Egyptian rope (80 mm)",
+      "NovelAssumption 'living_weight_counterweight_funicular_v6': Two-face (South perched at z=43 m + East ground-fed, 8-track) 3.6 t living-weight lubricated 51.84-deg cedar flank funicular capped at Course 90 (z=71.1 m, L=118.6 m) with 4.0 m 80-rider carriages, 0.16 m2 cedar sheave cross-beams, and 4x75 mm braided flax ropes.",
+      "NovelAssumption 'recessed_south_core_megalith_spine_v6': Recessed 9.0 m-wide 14% straight South core stone incline equipped with a stone-ballast counterweight trolley over paired 0.40 m2 cedar cross-beam rotating hardwood sheaves (22x100 mm flax hawsers) for all 43 granite beams and 24 gable rafters."
     ],
     "t1_t2_tensions": [],
     "predicted_testable_traces": [
-      "Mid-face stepped timber anchor sockets on E/W/N faces along Courses 51-170 while all 4 corner arrises stay undisturbed",
-      "Ground-level E/W/N apron postholes (<=15 m north projection << 70 m North cliff)",
-      "Low net ramp spoil (~0.20M m3 after 50% South ramp recycling into upper core)",
+      "Check perimeter backing courses for backfilled helical channel seams",
+      "Mid-face stepped timber anchor sockets on South (z=43-71 m) and East (z=0-71 m) faces while all 4 corner arrises stay undisturbed",
+      "Ground-level East apron postholes and South z=43 m transfer terrace staging sockets",
+      "Low net ramp spoil (~0.28M m3 after 50% South ramp recycling into upper core)",
       "Subtle vertical masonry discontinuity/backfill seam along South midline below z=65 m (testable by muography)",
       "Dry sand-box lowering pockets beneath King's Chamber relieving beam bearings"
     ]
@@ -171,115 +210,118 @@
       195
     ],
     "deadlocks_detected": 0,
-    "max_queue_utilization": 0.885,
-    "worst_course": 1,
-    "mean_wait_to_service_ratio": 0.073,
-    "congestion_penalty_applied": 1.0,
-    "min_corner_clearance_m": 3.0,
+    "max_queue_utilization": 0.953,
+    "worst_course": 195,
+    "mean_wait_to_service_ratio": 0.132,
+    "congestion_penalty_applied": 1.008,
+    "min_corner_clearance_m": 0.878,
     "course_details": [
       {
         "course": 1,
         "elevation_m": 0.74,
         "edge_type": "straight_ramp",
-        "blocks_placed_2d": 1592,
-        "queue_utilization": 0.885,
-        "mean_wait_to_service_ratio": 0.096,
-        "corner_clearance_m": 3.0,
+        "blocks_placed_2d": 2071,
+        "queue_utilization": 0.872,
+        "mean_wait_to_service_ratio": 0.035,
+        "corner_clearance_m": 5.7,
         "deadlocked": false
       },
       {
         "course": 51,
         "elevation_m": 43.47,
         "edge_type": "novel_edge",
-        "blocks_placed_2d": 614,
-        "queue_utilization": 0.854,
-        "mean_wait_to_service_ratio": 0.086,
-        "corner_clearance_m": 3.2,
+        "blocks_placed_2d": 547,
+        "queue_utilization": 0.912,
+        "mean_wait_to_service_ratio": 0.079,
+        "corner_clearance_m": 4.0,
         "deadlocked": false
       },
       {
         "course": 76,
         "elevation_m": 61.9,
         "edge_type": "novel_edge",
-        "blocks_placed_2d": 611,
-        "queue_utilization": 0.84,
-        "mean_wait_to_service_ratio": 0.086,
-        "corner_clearance_m": 3.2,
+        "blocks_placed_2d": 441,
+        "queue_utilization": 0.953,
+        "mean_wait_to_service_ratio": 0.219,
+        "corner_clearance_m": 4.0,
         "deadlocked": false
       },
       {
         "course": 131,
         "elevation_m": 97.63,
-        "edge_type": "novel_edge",
-        "blocks_placed_2d": 451,
-        "queue_utilization": 0.839,
-        "mean_wait_to_service_ratio": 0.062,
-        "corner_clearance_m": 3.2,
+        "edge_type": "integrated_edge_ramp",
+        "blocks_placed_2d": 1262,
+        "queue_utilization": 0.521,
+        "mean_wait_to_service_ratio": 0.058,
+        "corner_clearance_m": 0.878,
         "deadlocked": false
       },
       {
         "course": 195,
         "elevation_m": 135.03,
-        "edge_type": "lever_tier",
-        "blocks_placed_2d": 124,
-        "queue_utilization": 0.807,
-        "mean_wait_to_service_ratio": 0.034,
-        "corner_clearance_m": 3.0,
+        "edge_type": "integrated_edge_ramp",
+        "blocks_placed_2d": 287,
+        "queue_utilization": 0.103,
+        "mean_wait_to_service_ratio": 0.271,
+        "corner_clearance_m": 0.878,
         "deadlocked": false
       }
     ]
   },
   "stochastic_summary": {
-    "runs": 100,
+    "runs": 10000,
     "seed": 42,
-    "p50_years": 19.36,
-    "p90_years": 21.61,
-    "p99_years": 28.35,
-    "on_time_probability": 0.98
+    "p50_years": 20.09,
+    "p90_years": 22.68,
+    "p99_years": 26.19,
+    "on_time_probability": 0.995
   },
   "engine2_report": {
-    "quarry_core_m3_per_day": 1640.5,
-    "quarry_constrained_years": 4.38,
-    "is_quarry_bound": false,
-    "tura_barge_crews_required": 10,
-    "tura_barge_years": 11.52,
-    "granite_cutting_worker_years": 2953.2,
-    "granite_prep_years": 6.56,
+    "quarry_core_m3_per_day": 917.5,
+    "quarry_constrained_years": 8.09,
+    "is_quarry_bound": true,
+    "bulk_years_in_course_order": 13.42,
+    "tura_barge_crews_required": 9,
+    "tura_barge_years": 12.8,
+    "granite_cutting_worker_years": 3189.4,
+    "granite_prep_years": 7.09,
     "granite_stall_years": 0.0,
     "mortar_total_kt": 220.5,
     "mortar_kiln_fuel_kt": 15.9,
-    "camp_and_forging_fuel_kt": 66.8,
-    "total_biomass_fuel_kt": 82.7,
-    "copper_abrasion_loss_tonnes": 107.9,
-    "annual_copper_loss_tonnes": 6.71,
-    "peak_annual_copper_loss_tonnes": 12.01,
-    "copper_budget_limit_tonnes": 188.8,
-    "timber_m3_required": 27584.0,
-    "rope_wear_tonnes": 3547.8,
-    "ramp_masonry_volume_m3": 187075.3,
-    "earthworks_workers": 162,
-    "daily_total_water_m3": 219.5,
-    "harbor_phyle_equivalents": 16.1,
-    "peak_total_headcount_required": 20018,
-    "quarry_and_dressing_workers": 9012,
-    "stacking_workers": 5446,
-    "support_and_guard_workers": 4838,
-    "daily_human_food_mkcal": 76.07,
-    "daily_human_water_m3": 160.1,
+    "camp_and_forging_fuel_kt": 110.5,
+    "total_biomass_fuel_kt": 126.4,
+    "copper_abrasion_loss_tonnes": 105.3,
+    "annual_copper_loss_tonnes": 6.02,
+    "peak_annual_copper_loss_tonnes": 11.01,
+    "copper_budget_limit_tonnes": 200.8,
+    "timber_m3_required": 32279.0,
+    "rope_wear_tonnes": 9405.6,
+    "ramp_masonry_volume_m3": 168796.2,
+    "earthworks_workers": 1933,
+    "daily_total_water_m3": 408.7,
+    "harbor_phyle_equivalents": 17.6,
+    "peak_total_headcount_required": 28929,
+    "quarry_and_dressing_workers": 12088,
+    "stacking_workers": 4944,
+    "support_and_guard_workers": 9444,
+    "daily_human_food_mkcal": 109.93,
+    "daily_human_water_m3": 231.4,
     "daily_animal_forage_tonnes": 0.0,
     "daily_animal_water_m3": 0.0,
     "annual_animal_forage_kt": 0.0,
     "labor_regime": "rotating_corvee_plus_pros",
     "shifts_per_day": 2,
-    "governing_upstream_bottleneck": "structural_timber_supply"
+    "governing_upstream_bottleneck": "total_site_workforce_cap"
   },
+  "subterranean_audit": null,
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -1.15,
-    "working_days_plus10pct": -1.34,
-    "peak_workforce_plus10pct": -0.06,
-    "quarry_benches_plus1": 0.0,
-    "phase0_lanes_up_plus1": -0.44,
-    "pessimistic_t3_corner": 8.28
+    "shift_hours_plus10pct": -1.35,
+    "working_days_plus10pct": -1.46,
+    "peak_workforce_plus10pct": 0.0,
+    "quarry_benches_plus1": -0.24,
+    "phase0_lanes_up_plus1": 0.02,
+    "pessimistic_t3_corner": 12.55
   },
-  "primitive_survival_fraction": 0.667
+  "primitive_survival_fraction": 0.0,
+  "engine_constant_pass_rate": null
 }

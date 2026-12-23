@@ -1,6 +1,6 @@
 # The Finished Monument: White Casing, Golden Tip and the Rest of the Complex
 
-Written on 2026-12-23. **The amounts, method and limit were set before the calculation was run.** It is a separate, optional calculation; the engine (`v4.15`) is unchanged.
+Written on 2026-12-23. **The amounts, method and limit were set before the calculation was run.** It is a separate, optional calculation; the engine is unchanged by it. **Results updated for `v4.16`.**
 
 ## What is plausible
 
@@ -29,14 +29,15 @@ Sources: [Great Pyramid](https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza), [
 
 The extra works are 4 to 11% of the pyramid's own masonry (91,000 to 236,000 m³, central 136,500). Times include the scaffolding.
 
-| Plan | Without | All works afterwards, central | Largest estimate | Or alongside, extra people |
+| Plan | Without | All works afterwards, central | Largest estimate | Alongside, extra people and quarry time |
 |---|---:|---:|---:|---:|
-| Engineer, base / `P90` | 17.2 / 23.5 yr | 18.3 / 25.0 yr | 19.1 / 26.1 yr | about 700 to 1,800 |
-| Traditionalist, base / `P90` | 19.4 / 24.6 yr | 20.6 / 26.2 yr | 21.5 / **27.3 yr, over the limit** | about 550 to 1,400 |
+| Engineer, base / `P90` | 34.2 / 42.7 yr | 36.4 / 45.5 yr | 38.0 / 47.5 yr | about 760 to 2,000 and 0.7 to 1.7 yr |
+| Traditionalist, base / `P90` | 27.6 / 33.9 yr | 29.4 / 36.1 yr | 30.7 / 37.7 yr | about 640 to 1,700 and 0.8 to 2.2 yr |
+
+Both plans are already over 27 years without these works.
 
 - **The white casing costs little extra**, because its stone, shipping and lifting were already counted.
-- **Smoothing it is the open question.** With the central extra works, the Engineer stays within the limit up to 8.6 person-days per m² and the Traditionalist up to 4.9. The engine charges the equivalent of about 3.4, partly
-  overlapping other work. We found no measured rate.
+- **Smoothing it is an open question.** The engine charges the equivalent of about 3.4 person-days per m², partly overlapping other work. We found no measured rate. No time is left in either plan for slower work.
 - **A golden tip hardly matters:** about 8 kg of gold on a 2.1 t block.
 - **The limit is strict here.** Slabs over the boat pits carry the name of Khufu's successor, so parts of the complex were probably finished after his reign.
 

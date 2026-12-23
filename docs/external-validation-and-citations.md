@@ -1,4 +1,6 @@
-# Citation Verification & Blind Out-of-Sample External Validation
+# Citation Verification & External Validation
+
+> **Correction (2026-12-23):** this page called its comparison "strictly blind". It was not: the published results had been seen before. Read it as a comparison without tuning, on an old engine version.
 
 This document records two concrete checks requested during our independent cross-model audit
 ([docs/contested-constants.md](contested-constants.md)):
