@@ -55,7 +55,7 @@
       "axis": "calendar_and_shift",
       "tightened_to": "300 d/yr x 8.5 h",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 28.27,
+      "years_base": 28.28,
       "p90_years": 34.27,
       "on_time_probability": 0.4,
       "failing_gates": [

@@ -14,10 +14,10 @@ assumptions, and what each one would have cost.
 
 | | How it works | Time | People on site | Temporary ramp | What stops it today |
 |---|---|---:|---:|---:|---|
-| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~27 yr | ~14,400 | 0.57M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
-| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~43 yr, two shifts | ~25,100 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
-| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~21 yr | ~13,600 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
-| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~17 yr | ~28,900 | 0.50M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
+| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~28 yr | ~13,800 | 0.65M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
+| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~43 yr, two shifts | ~15,700 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
+| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~21 yr | ~11,400 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
+| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~18 yr | ~27,900 | 0.58M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
 
 None of these four plans works as drawn. They were drawn before a review in December 2026 corrected the simulator, and
 they have not been redesigned.
@@ -35,7 +35,7 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Two newer ramp designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.18`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.19`) builds the courses in order,
 so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
@@ -45,6 +45,9 @@ so stone that is cut late can no longer be used early. That made both ramp desig
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~12,800 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it is impossible as drawn. None of the plans has been redesigned since.
+
+**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 8% of runs with setbacks for 27 years, 36% for 30 and 84% for 34.
+The first reaches 10% at 34 years and 68% at 40 ([details](docs/sites/giza-khufu.md)).
 
 **This does not show that ramps could not do it.** The time hangs on numbers nobody knows well:
 
@@ -84,7 +87,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.15`. Four later Claude reviews found errors Gemini had missed. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.18`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the last fixes have not been checked again yet. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

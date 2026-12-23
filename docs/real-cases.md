@@ -1,7 +1,7 @@
 # Testing the simulator on real, measured jobs
 
 **What it can and cannot show:** 24 cases were collected and the engine can express 21. Of the 8 reserved ones, 7 were scored; D1 was not blind, because its source had been used earlier. No case has long ramps with bends or
-years of work, so the result says little about the two ramp designs. The scores below are for the engine versions named, not for `v4.18`.
+years of work, so the result says little about the two ramp designs. The scores below are for the engine versions named, not for `v4.19`.
 
 The protocol is in `docs/findings.md` (entry `v4.5`, "How the real cases will be used"). Conditions are in `evidence/real-cases/`.
 

@@ -273,6 +273,7 @@
     "quarry_constrained_years": 15.63,
     "is_quarry_bound": true,
     "bulk_years_in_course_order": 27.72,
+    "coupled_total_years": 33.8495,
     "tura_barge_crews_required": 6,
     "tura_barge_years": 19.2,
     "granite_cutting_worker_years": 3189.4,
@@ -312,7 +313,7 @@
     "peak_workforce_plus10pct": -0.05,
     "quarry_benches_plus1": -2.78,
     "phase0_lanes_up_plus1": 0.08,
-    "pessimistic_t3_corner": 29.45
+    "pessimistic_t3_corner": 29.46
   },
   "primitive_survival_fraction": 0.333,
   "engine_constant_pass_rate": null

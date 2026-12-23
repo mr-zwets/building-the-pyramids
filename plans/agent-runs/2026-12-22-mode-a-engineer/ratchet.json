@@ -68,7 +68,7 @@
       "axis": "quarry_benches",
       "tightened_to": "1 bench (Dubray)",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 48.81,
+      "years_base": 48.8,
       "p90_years": 60.17,
       "on_time_probability": 0.0,
       "failing_gates": [

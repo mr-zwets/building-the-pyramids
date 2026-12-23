@@ -1,15 +1,15 @@
 {
  "site": "giza-khufu",
- "source": "d10efed",
+ "source": "3bb2e89",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
    "list": "g1_violations",
-   "line": 199,
+   "line": 196,
    "col": 12,
-   "end_line": 202,
+   "end_line": 199,
    "end_col": 13,
-   "cond_line": 197,
+   "cond_line": 194,
    "condition": "disp > 0.0 and sink not in sinks",
    "message": "g1_violations.append( f\"Phase '{phase.name}': the site has no spoil sink '{sink}' \" f\"(known: {', '.join(sorted(sinks))})\" )",
    "cited_nearby": false,
@@ -27,11 +27,11 @@
   {
    "module": "pyramids.engine1.g1_mass",
    "list": "g1_violations",
-   "line": 211,
+   "line": 208,
    "col": 16,
-   "end_line": 216,
+   "end_line": 213,
    "end_col": 17,
-   "cond_line": 210,
+   "cond_line": 207,
    "condition": "disp > sink_cap",
    "message": "g1_violations.append( soft( f\"Phase '{phase.name}': disposed temp fill {disp:,.0f} m3 exceeds \" f\"spoil sink '{sink}' capacity ({sink_cap:,.0f} m3)\" ) )",
    "cited_nearby": false,
@@ -49,11 +49,11 @@
   {
    "module": "pyramids.engine1.g1_mass",
    "list": "g1_violations",
-   "line": 339,
+   "line": 265,
    "col": 8,
-   "end_line": 343,
+   "end_line": 269,
    "end_col": 9,
-   "cond_line": 336,
+   "cond_line": 262,
    "condition": "disposed_vol > total_sink_cap",
    "message": "g1_violations.append( soft( f\"Total disposed spoil {disposed_vol:,.0f} m3 exceeds all site sinks ({total_sink_cap:,.0f} m3)\" ) )",
    "cited_nearby": false,
@@ -121,7 +121,7 @@
    "end_col": 13,
    "cond_line": 104,
    "condition": "top < up_to_m - 1.0",
-   "message": "g2_violations.append( f\"Granite is handed over at z={up_to_m:.1f} m, but the ground ramps end at {top:.1f} m\" )",
+   "message": "g2_violations.append( f\"Granite is handed over at z={up_to_m:.1f} m, but the ground ramps wide enough for it end at {top:.1f} m\" )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
@@ -643,11 +643,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 487,
+   "line": 485,
    "col": 16,
-   "end_line": 493,
+   "end_line": 491,
    "end_col": 17,
-   "cond_line": 486,
+   "cond_line": 484,
    "condition": "need > have",
    "message": "g2_violations.append( soft( f\"{name}: ramp with side walls is {need:.1f} m wide at its {label}, \" f\"wider than the usable face ({have:.1f} m)\", hard_if=label == \"top\" and need > side, ) )",
    "cited_nearby": false,
@@ -665,11 +665,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 511,
+   "line": 509,
    "col": 12,
-   "end_line": 514,
+   "end_line": 512,
    "end_col": 13,
-   "cond_line": 510,
+   "cond_line": 508,
    "condition": "arc_need > arc_free",
    "message": "g2_violations.append( f\"Phase '{first.name}': the reused lower ramp must be replaced by {n_ch} channel(s) from the \" f\"ground, needing {arc_need:.0f} m of perimeter with {arc_free:.0f} m free (channel cuts the ramp)\" )",
    "cited_nearby": false,
@@ -687,11 +687,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 526,
+   "line": 524,
    "col": 16,
-   "end_line": 532,
+   "end_line": 530,
    "end_col": 17,
-   "cond_line": 525,
+   "cond_line": 523,
    "condition": "mp.turn_pad_width_m < req_meg_pad",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' 90-deg turn pad {mp.turn_pad_width_m:.2f} m < required \" f\"{req_meg_pad:.2f} m for {meg.length_m:.1f} m monolith\", hard_if=mp.turn_pad_width_m < min_corner_turn_pad_m(meg",
    "cited_nearby": false,
@@ -709,11 +709,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 534,
+   "line": 532,
    "col": 12,
-   "end_line": 540,
+   "end_line": 538,
    "end_col": 13,
-   "cond_line": 533,
+   "cond_line": 531,
    "condition": "mp.corridor_width_m < meg.width_m + 1.0",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.2f} m too tight for \" f\"{meg.width_m:.2f} m wide monolith + clearance\", hard_if=mp.corridor_width_m < meg.width_m, ) )",
    "cited_nearby": false,
@@ -731,11 +731,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 543,
+   "line": 541,
    "col": 12,
-   "end_line": 549,
+   "end_line": 547,
    "end_col": 13,
-   "cond_line": 542,
+   "cond_line": 540,
    "condition": "meg_face_w > 0.0 and mp.corridor_width_m > meg_face_w * 0.85",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.1f} m exceeds usable face \" f\"width {meg_face_w * 0.85:.1f} m at z={meg.elevation_z_m:.1f} m\", hard_if=mp.corridor_width_m > meg_face",
    "cited_nearby": false,
@@ -753,11 +753,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 555,
+   "line": 553,
    "col": 16,
-   "end_line": 558,
+   "end_line": 556,
    "end_col": 17,
-   "cond_line": 554,
+   "cond_line": 552,
    "condition": "meg_run_m > south_cap",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' incline run ({meg_run_m:.0f} m at z={meg.elevation_z_m:.1f} m) \" f\"overflows south plateau boundary ({south_cap:.0f} m)\" )",
    "cited_nearby": false,
@@ -775,11 +775,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 576,
+   "line": 574,
    "col": 16,
-   "end_line": 579,
+   "end_line": 577,
    "end_col": 17,
-   "cond_line": 575,
+   "cond_line": 573,
    "condition": "mp.handover_elevation_m > deliv_max_z + 1.0",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' counterweight handover z={mp.handover_elevation_m:.1f} m \" f\"exceeds delivering straight/Hatnub ramp top (z={deliv_max_z:.1f} m)\" )",
    "cited_nearby": false,
@@ -797,11 +797,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 591,
+   "line": 589,
    "col": 16,
-   "end_line": 598,
+   "end_line": 596,
    "end_col": 17,
-   "cond_line": 590,
+   "cond_line": 588,
    "condition": "site.has_grand_gallery and meg.elevation_z_m > 45.0 and mp.handover_elevation_m < 41.5",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' Grand Gallery counterweight handover z={mp.handover_elevation_m:.1f} m \" f\"< 41.5 m: real Grand Gallery begins north of center (z=21.3 m), rises southward at 26.2 deg, \" ",
    "cited_nearby": false,
@@ -819,11 +819,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 603,
+   "line": 601,
    "col": 16,
-   "end_line": 607,
+   "end_line": 605,
    "end_col": 17,
-   "cond_line": 601,
+   "cond_line": 599,
    "condition": "z_center_max < meg.elevation_z_m - 0.5",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' internal counterweight slipway (grade={mp.grade_tan_theta:.2f} \" f\"from handover z={mp.handover_elevation_m:.1f} m) reaches only z={z_center_max:.1f} m \" f\"at pyramid center (<",
    "cited_nearby": false,
@@ -841,11 +841,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 617,
+   "line": 615,
    "col": 12,
-   "end_line": 620,
+   "end_line": 618,
    "end_col": 13,
-   "cond_line": 609,
+   "cond_line": 607,
    "condition": "mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref is not None and plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_param",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' at z={meg.elevation_z_m:.1f} m cannot be lifted vertically above \" f\"handover z={mp.handover_elevation_m:.1f} m via grade={mp.grade_tan_theta:.3f} lever-inching\" )",
    "cited_nearby": false,
@@ -863,11 +863,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 636,
+   "line": 634,
    "col": 20,
-   "end_line": 645,
+   "end_line": 643,
    "end_col": 21,
-   "cond_line": 635,
+   "cond_line": 633,
    "condition": "cov_phase.corner_turn_pad_m < req_cov_pad",
    "message": "g2_violations.append( soft( f\"Upper monolith '{meg.id}' at z={meg.elevation_z_m:.1f} m sits above \" f\"megalith handover ({mp.handover_elevation_m:.1f} m) and cannot navigate \" f\"phase '{cov_phase.name}' turn pad ({cov_ph",
    "cited_nearby": false,
@@ -885,11 +885,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 654,
+   "line": 652,
    "col": 8,
-   "end_line": 654,
+   "end_line": 652,
    "end_col": 108,
-   "cond_line": 653,
+   "cond_line": 651,
    "condition": "site.has_grand_gallery and not mp.bridging_over_grand_gallery",
    "message": "g2_violations.append(soft(\"Plan omits temporary bridging/shoring across open Grand Gallery trench\"))",
    "cited_nearby": false,
@@ -907,11 +907,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 658,
+   "line": 656,
    "col": 8,
-   "end_line": 660,
+   "end_line": 658,
    "end_col": 9,
-   "cond_line": 657,
+   "cond_line": 655,
    "condition": "sf.corners_kept_exposed == 0 and not sf.has_internal_or_notched_sightlines",
    "message": "g2_violations.append( soft(\"All 4 monument corners occluded with no notched or internal surveying sightline protocol\") )",
    "cited_nearby": false,
@@ -1061,33 +1061,33 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 228,
+   "line": 217,
    "col": 16,
-   "end_line": 233,
+   "end_line": 222,
    "end_col": 17,
    "cond_line": 215,
-   "condition": "meg_ext_wall_z > 0.0 and abutting_stone_section( z_g3_meg, mp.grade_tan_theta, mp.corridor_width_m, \"dressed_stone_retained\", site, primitives, ctx.corner, ).so",
+   "condition": "g1.granite_ramp is not None and g1.granite_ramp.section.solid",
    "message": "g3_violations.append( soft( f\"Granite ramp: a dry-laid stone ramp {z_g3_meg:.0f} m high is checked as one rigid block \" f\"(bulging, sliding between layers and settlement are not checked)\" ) )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "a1716e6",
-    "version": "v4.11",
-    "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
+    "commit": "3bb2e89",
+    "version": "v4.19",
+    "summary": "v4.19: one description of the granite's ramp, charged and checked everywhere; total time c"
    },
-   "commit": "a1bb08e",
-   "version": "v1",
-   "summary": "Phase 1: Engine 1 ('Just Stack the Blocks') MVP with G1-G6 gates, 10 baselines & findings"
+   "commit": "3bb2e89",
+   "version": "v4.19",
+   "summary": "v4.19: one description of the granite's ramp, charged and checked everywhere; total time c"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 237,
+   "line": 226,
    "col": 16,
-   "end_line": 243,
+   "end_line": 232,
    "end_col": 17,
-   "cond_line": 236,
+   "cond_line": 225,
    "condition": "fos_meg < 1.2 or fos_meg_bear < 1.2",
    "message": "g3_violations.append( soft( f\"Megalith ramp wall at z={z_g3_meg:.1f} m fails stability/toe bearing \" f\"(wall FoS={fos_meg:.2f}, toe FoS={fos_meg_bear:.2f})\", hard_if=min(fos_meg, fos_meg_bear) < 1.0, ) )",
    "cited_nearby": false,
@@ -1105,11 +1105,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 260,
+   "line": 249,
    "col": 12,
-   "end_line": 266,
+   "end_line": 255,
    "end_col": 13,
-   "cond_line": 259,
+   "cond_line": 248,
    "condition": "fos_runner < 1.2",
    "message": "g3_violations.append( soft( f\"Monolith '{meg.id}' non-uniform runner contact stress {m_runner_mpa:.2f} MPa \" f\"exceeds sleeper/tafla track limit {allow_runner_mpa:.1f} MPa (FoS={fos_runner:.2f})\", hard_if=fos_runner < 1.",
    "cited_nearby": false,
@@ -2735,7 +2735,7 @@
   "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 17.62,
+   "years": 17.88,
    "fired": [
     15,
     20,
@@ -2769,7 +2769,7 @@
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 27.62,
+   "years": 28.09,
    "fired": [
     14,
     25,
@@ -2993,7 +2993,7 @@
   "plans/baselines/02-hybrid-external-ramp.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 43.13,
+   "years": 43.99,
    "fired": [
     25,
     26,
@@ -3024,7 +3024,7 @@
   "plans/baselines/03-hatnub-steep-ramp.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 39.47,
+   "years": 39.46,
    "fired": [
     15,
     20,
@@ -3135,7 +3135,7 @@
   "plans/baselines/04b-houdin-steelman-2shift.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 43.49,
+   "years": 43.5,
    "fired": [
     13,
     15,
@@ -3171,7 +3171,7 @@
   "plans/baselines/05-scheuring-counterweight.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 69.47,
+   "years": 69.46,
    "fired": [
     20,
     74,
@@ -3255,7 +3255,7 @@
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 21.37,
+   "years": 21.38,
    "fired": [
     11,
     15,
@@ -3319,7 +3319,7 @@
   "plans/baselines/08-water-lock-elevator.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 65.53,
+   "years": 65.54,
    "fired": [
     20,
     63,
@@ -3371,7 +3371,7 @@
   "plans/baselines/10-wildcard-novel-cradle.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 41.95,
+   "years": 41.94,
    "fired": [
     20,
     42,
@@ -3447,7 +3447,7 @@
   "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 19.89,
+   "years": 19.88,
    "fired": [
     15,
     20,
@@ -3476,7 +3476,7 @@
   "plans/wildcards/wildcard-arid-oxen-v1.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 27.3,
+   "years": 27.75,
    "fired": [
     14,
     25,
@@ -3539,7 +3539,7 @@
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 39.63,
+   "years": 39.72,
    "fired": [
     25,
     26,
@@ -3601,7 +3601,7 @@
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 21.07,
+   "years": 21.08,
    "fired": [
     15,
     20,
@@ -3738,7 +3738,7 @@
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 25.81,
+   "years": 25.82,
    "fired": [
     18,
     25,
@@ -3763,7 +3763,7 @@
  },
  "version_counterfactual": {
   "v1": {
-   "n_categorical_rules": 26,
+   "n_categorical_rules": 25,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
@@ -3924,6 +3924,14 @@
    ]
   },
   "v4.18": {
+   "n_categorical_rules": 1,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+    "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml"
+   ]
+  },
+  "v4.19": {
    "n_categorical_rules": 1,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [

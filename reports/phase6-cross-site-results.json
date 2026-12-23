@@ -10,7 +10,7 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "CONDITIONAL",
-        "years_base": 9.44,
+        "years_base": 9.45,
         "p90_years": 14.49,
         "on_time_probability": 1.0,
         "headcount": 6187,
@@ -23,7 +23,7 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 7.26,
+        "years_base": 7.27,
         "p90_years": 11.38,
         "on_time_probability": 1.0,
         "headcount": 9930,
@@ -142,7 +142,7 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 24.13,
+        "years_base": 24.14,
         "p90_years": 30.83,
         "on_time_probability": 0.431,
         "headcount": 8703,
@@ -157,7 +157,7 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 23.22,
+        "years_base": 23.21,
         "p90_years": 32.3,
         "on_time_probability": 0.436,
         "headcount": 13633,
@@ -170,7 +170,7 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 14.91,
+        "years_base": 14.92,
         "p90_years": 20.47,
         "on_time_probability": 1.0,
         "headcount": 8683,
@@ -209,7 +209,7 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 25.67,
+        "years_base": 25.66,
         "p90_years": 32.71,
         "on_time_probability": 0.185,
         "headcount": 9034,
@@ -237,7 +237,7 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 16.5,
+        "years_base": 16.49,
         "p90_years": 23.51,
         "on_time_probability": 0.985,
         "headcount": 8606,
@@ -276,13 +276,13 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 43.61,
-        "p90_years": 57.24,
+        "years_base": 43.83,
+        "p90_years": 57.5,
         "on_time_probability": 0.0,
-        "headcount": 11928,
+        "headcount": 11896,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 459200.4,
+        "temp_fill_m3": 495508.3,
         "energy_tj": 11.3,
         "failing_gates": [
           "G2",
@@ -294,7 +294,7 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 45.26,
+        "years_base": 45.27,
         "p90_years": 64.11,
         "on_time_probability": 0.0,
         "headcount": 15416,
@@ -325,7 +325,7 @@
       },
       "D_iron_capstan": {
         "verdict": "HARD_FAIL",
-        "years_base": 27.55,
+        "years_base": 27.56,
         "p90_years": 35.01,
         "on_time_probability": 0.04,
         "headcount": 11083,
@@ -400,7 +400,7 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 19.18,
+        "years_base": 19.17,
         "p90_years": 27.5,
         "on_time_probability": 0.875,
         "headcount": 8613,
@@ -439,7 +439,7 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 18.38,
+        "years_base": 18.37,
         "p90_years": 24.78,
         "on_time_probability": 0.973,
         "headcount": 8177,
@@ -467,7 +467,7 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 6.15,
+        "years_base": 6.14,
         "p90_years": 9.24,
         "on_time_probability": 1.0,
         "headcount": 4783,
@@ -507,7 +507,7 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.58,
+        "years_base": 1.59,
         "p90_years": 4.48,
         "on_time_probability": 1.0,
         "headcount": 6158,
@@ -609,7 +609,7 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 1.22,
+        "years_base": 1.23,
         "p90_years": 4.07,
         "on_time_probability": 1.0,
         "headcount": 3519,
@@ -714,7 +714,7 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 0.97,
+        "years_base": 0.96,
         "p90_years": 3.79,
         "on_time_probability": 1.0,
         "headcount": 7929,

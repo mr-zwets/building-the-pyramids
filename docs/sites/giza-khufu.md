@@ -144,3 +144,30 @@ Planned expansion sequence (Phase 6 / E5):
   Menkaure (including Menkaure's ~200 t temple blocks).
 - **Cross-Cultural Megalithic Sites:** Baalbek (Trilithon / Stone of the Pregnant Woman), Puma
   Punku / Tiwanaku, Sacsayhuamán, and Göbekli Tepe.
+
+## 8. How Long Was There to Build? (`T4`, added 2026-12-23)
+
+The plans use 27 years. Nobody knows how long Khufu reigned, and building may have started after his first year or ended after his death. The table rests on [Wikipedia](https://en.wikipedia.org/wiki/Khufu) ([cattle counts](https://en.wikipedia.org/wiki/Cattle_count)) and an [encyclopedia](https://www.encyclopedia.com/people/history/ancient-history-egypt-biographies/khufu), not on the original studies `[verify]`.
+
+| Reign | Based on |
+|---|---|
+| 23 years | Turin Canon, a king list written about 1,300 years later |
+| 26 to 27 | Papyri and a rock inscription from the year after the 13th cattle count |
+| 28 to 29 | Marks in a boat pit that name a 14th count |
+| 32 | Stadelmann: the 23 is 32 with its digits swapped |
+| 34 or more | A 17th count in marks inside the pyramid; several Egyptologists reject the calculation |
+| 46 | Schneider's alternative: 23 counts, two years apart |
+
+All but the first and fourth assume a count every two years, which is not certain for Khufu. Wikipedia sums it up as about 23 to 29 years.
+
+**Chance that each design is done in time**, setbacks included (`scripts/deadline_limits.py`, engine `v4.19`; scaffolding and the uncertainty of the engine's own constants left out):
+
+| Limit | Engineer | Traditionalist |
+|---|---:|---:|
+| 23 years | 0% | 0% |
+| 27 years | 0% | 8% |
+| 30 years | 0% | 36% |
+| 34 years | 10% | 84% |
+| 40 years | 68% | 99% |
+
+**27 years stays the reference.** Raising it because a design misses it would be fitting the test to the plan. But missing it is not the same as being physically impossible.

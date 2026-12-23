@@ -10,7 +10,7 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.18` (23 December 2026).** Since `v4.16` courses are built in order, which made both ramp designs much slower; `v4.17` and `v4.18` fixed the errors Gemini then found ([latest changes](ai-workflow/gemini-review-v4.17-response.md)). Limits without a decisive basis are mostly conditions. The engine was then compared
+> **Status `v4.19` (23 December 2026).** Since `v4.16` courses are built in order, which made both ramp designs much slower; `v4.17` to `v4.19` fixed the errors Gemini then found ([latest changes](ai-workflow/gemini-review-v4.18-response.md)). Limits without a decisive basis are mostly conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
@@ -38,7 +38,7 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — One of Two New Ramp Designs Only Just Fits 27 Years; the Other Is Too Slow as Drawn; the Four Older Family Plans Fail
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.18`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.19`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
@@ -57,9 +57,10 @@ numbers, is in [findings.md](findings.md).
 | Engineer | 23.9 | 27.0 | 33.9 | 39.2 | 47.3 | 60.8 | 1.0 min |
 | Traditionalist | 22.9 | 24.0 | 27.0 | 29.6 | 33.4 | 39.6 | 2.0 min |
 
+- **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 36 / 84 / 99% of the shock runs and the Engineer in 0 / 10 / 68% ([details](sites/giza-khufu.md)).
 - **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 33,000 people.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.17`.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.18`.
 - **Missing plan:** a ramp that leans on the pyramid but stands on the ground, as Lehner and Stadelmann propose, has not been tested.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about

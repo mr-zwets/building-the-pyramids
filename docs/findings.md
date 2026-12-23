@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.18` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.19` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,13 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.19`: Three Plans That Passed With a Granite Ramp Nobody Paid For
+
+- **What was wrong.** Gemini built three plans that passed because the granite used a ramp that was too narrow, or got credit for stone in the wrong place. One error came from a correction made in `v4.18`. All three plans now fail, at 27.2 to 28.3 years for a limit of 27.
+- **What it means.** The two ramp designs do not change. The granite's ramp had an error in three versions in a row, each time after a patch for one case. It is now calculated in one place.
+- **The deadline has a margin too.** Khufu's reign is usually put at 23 to 29 years, with readings up to 46. At 34 years the Traditionalist is done in time in 84% of the shock runs and the Engineer in 10% ([table](sites/giza-khufu.md), `scripts/deadline_limits.py`). The reference stays 27.
+- **More.** [Decisions](ai-workflow/v4.19-decisions.md), [response to Gemini](ai-workflow/gemini-review-v4.18-response.md). Reproduce: `uv run pytest tests/test_v419_gemini_review.py`.
 
 ## 2026-12-23 — `v4.18`: With One Sledge Team per Corner, the Engineer Is Too Slow Again
 
