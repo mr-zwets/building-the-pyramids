@@ -9,7 +9,17 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from pyramids.bounds.ground_ramp import STONE_WALL_TYPES, abutting_stone_section, side_width_m
+from pyramids.bounds.ground_ramp import (
+    STONE_WALL_TYPES,
+    AbuttingRampSection,
+    abutting_stone_section,
+    ramp_peak_height_m,
+    ramp_worker_days,
+    shared_outline_m2,
+    side_width_m,
+    stone_ramp_options,
+    wall_base_width_m,
+)
 from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
@@ -65,8 +75,7 @@ def same_ramp_below(plan: ConstructionPlan, phase: LiftingPhase) -> LiftingPhase
         return None
 
     def shape(p: LiftingPhase) -> tuple[object, ...]:
-        road = max(1, p.lanes_up + p.lanes_down) * p.lane_width_m * p.parallel_tracks_per_face
-        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, road, p.retaining_wall_type
+        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, road_width_m(p), p.retaining_wall_type
 
     below = [p for p in plan.lifting_phases if p.course_end < phase.course_start and shape(p) == shape(phase)]
     return max(below, key=lambda p: p.course_end, default=None)
@@ -99,10 +108,15 @@ def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
     return ramp.recycle_into_upper_core_fraction <= 0.0 or feeds_phase_above(plan, ramp)
 
 
+def road_width_m(ramp: LiftingPhase) -> float:
+    """Width of a ground ramp's road, all lanes and tracks."""
+    return max(1, ramp.lanes_up + ramp.lanes_down) * ramp.lane_width_m * ramp.parallel_tracks_per_face
+
+
 def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> float:
     """Top of a south ramp built only for the granite, or 0 if a south ramp for the blocks can carry it.
 
-    That ramp must reach the granite and be no steeper than the granite's declared slope (v4.18).
+    One ramp must reach the granite, be no steeper than its declared slope and no narrower than its road (v4.19).
 
     An inclined novel ramp that ends inside the pyramid stands on the ground only up to where it enters the face.
     """
@@ -120,11 +134,63 @@ def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> fl
         (
             site.courses[p.course_end - 1].z_top_m
             for p in south_block_ramps(plan)
-            if p.grade_tan_theta <= grade + 0.005
+            if p.grade_tan_theta <= grade + 0.005 and road_width_m(p) >= mp.corridor_width_m - 1e-6
         ),
         default=0.0,
     )
     return needed if needed > have + 1.0 else 0.0
+
+
+@dataclass(frozen=True)
+class GraniteRamp:
+    """A south ramp built for the granite: its section, and what must be added to the blocks' ramp for it."""
+
+    top_m: float
+    section: AbuttingRampSection
+    extra_stone_m3: float
+    extra_fill_m3: float
+
+
+def separate_granite_ramp(
+    plan: ConstructionPlan, site: SiteDossier, primitives: PrimitiveSet, corner: CornerLiteral
+) -> GraniteRamp | None:
+    """The granite's own ramp, extended from the blocks' ramp where that helps; None if it needs none (v4.19).
+
+    The blocks' ramp with the largest overlap counts. Ramps are not added up, because they can overlap each other.
+    The ramp is built with side walls or in solid stone, whichever takes less extra work.
+    """
+    top_m = separate_granite_ramp_top_m(plan, site)
+    if top_m <= 0.0:
+        return None
+    mp = plan.megalith_plan
+    road_m, grade = mp.corridor_width_m, mp.grade_tan_theta
+    face_tan = math.tan(math.radians(site.slope_deg))
+    there = there_stone = 0.0
+    narrower = False
+    for ramp in south_block_ramps(plan):
+        ramp_top, ramp_road = site.courses[ramp.course_end - 1].z_top_m, road_width_m(ramp)
+        outline = shared_outline_m2((ramp_top, ramp.grade_tan_theta), (top_m, grade), face_tan)
+        shared = min(ramp_road, road_m) * outline
+        if shared <= there:
+            continue
+        there, there_stone, narrower = shared, 0.0, ramp_road < road_m - 1e-6
+        if ramp.retaining_wall_type in STONE_WALL_TYPES:
+            built = abutting_stone_section(
+                ramp_top, ramp.grade_tan_theta, ramp_road, ramp.retaining_wall_type, site, primitives, corner
+            )
+            there_stone = shared * built.masonry_m3 / max(built.masonry_m3 + built.fill_m3, 1.0)
+    peak_m = ramp_peak_height_m(top_m, grade, face_tan)
+    fill_m3 = max(0.0, 0.5 * road_m * top_m**2 * (1.0 / grade - 1.0 / face_tan))
+    wall_base_m = wall_base_width_m(peak_m, "dressed_stone_retained", site, primitives, corner)
+    walled, solid = stone_ramp_options(peak_m, road_m, top_m / grade, fill_m3, wall_base_m)
+    # Stone already there serves as wall only up to the overlap, and on one side if that ramp is narrower
+    covered = min(1.0, there / max(fill_m3, 1.0)) * (0.5 if narrower else 1.0)
+    walls = min(there_stone, walled.masonry_m3 * covered)
+    options = [
+        GraniteRamp(top_m, walled, walled.masonry_m3 - walls, max(0.0, walled.fill_m3 - (there - walls))),
+        GraniteRamp(top_m, solid, max(0.0, solid.masonry_m3 - there_stone), 0.0),
+    ]
+    return min(options, key=lambda r: ramp_worker_days(r.extra_stone_m3, r.extra_fill_m3, primitives, corner))
 
 
 def south_block_ramps(plan: ConstructionPlan) -> list[LiftingPhase]:
@@ -139,24 +205,34 @@ class _SouthRamp:
     road_m: float
     wall_type: str
     to_the_end: bool
+    solid: bool
 
 
-def _south_ramps(plan: ConstructionPlan, site: SiteDossier) -> list[_SouthRamp]:
-    ramps = [
-        _SouthRamp(
-            site.courses[p.course_end - 1].z_top_m,
-            p.grade_tan_theta,
-            max(1, p.lanes_up + p.lanes_down) * p.lane_width_m * p.parallel_tracks_per_face,
-            p.retaining_wall_type,
-            _stands_to_the_end(plan, p),
+def _south_ramps(
+    plan: ConstructionPlan, site: SiteDossier, primitives: PrimitiveSet, corner: CornerLiteral
+) -> list[_SouthRamp]:
+    ramps = []
+    for p in south_block_ramps(plan):
+        top_m, road_m, walls = site.courses[p.course_end - 1].z_top_m, road_width_m(p), p.retaining_wall_type
+        solid = (
+            walls in STONE_WALL_TYPES
+            and abutting_stone_section(
+                top_m, p.grade_tan_theta, road_m, walls, site, primitives, corner
+            ).solid
         )
-        for p in south_block_ramps(plan)
-    ]
-    granite_top = separate_granite_ramp_top_m(plan, site)
-    if granite_top > 0.0:
+        ramps.append(_SouthRamp(top_m, p.grade_tan_theta, road_m, walls, _stands_to_the_end(plan, p), solid))
+    granite = separate_granite_ramp(plan, site, primitives, corner)
+    if granite is not None:
         mp = plan.megalith_plan
         ramps.append(
-            _SouthRamp(granite_top, mp.grade_tan_theta, mp.corridor_width_m, "dressed_stone_retained", True)
+            _SouthRamp(
+                granite.top_m,
+                mp.grade_tan_theta,
+                mp.corridor_width_m,
+                "dressed_stone_retained",
+                True,
+                granite.section.solid,
+            )
         )
     return ramps
 
@@ -185,19 +261,14 @@ def check_quarry_stone(
     foot = overlap = blocked = 0.0
     standing_top_m = 0.0
     to_the_end = True
-    for ramp in _south_ramps(plan, site):
+    for ramp in _south_ramps(plan, site, primitives, corner):
         ramp_foot = ramp_foot_m(ramp.top_m, ramp.grade, face_tan)
         inside = min(max(0.0, ramp_foot - edge_m), quarry.north_south_extent_m)
-        solid = (
-            ramp.wall_type in STONE_WALL_TYPES
-            and abutting_stone_section(
-                ramp.top_m, ramp.grade, ramp.road_m, ramp.wall_type, site, primitives, corner
-            ).solid
-        )
         # Ramp height above each sixth of the stretch over the quarry
         heights = [(ramp_foot - edge_m - inside * (i + 0.5) / 6) * ramp.grade for i in range(6)]
         sides = (
-            sum(2.0 * side_width_m(h, ramp.wall_type, solid, site, primitives, corner) for h in heights) / 6
+            sum(2.0 * side_width_m(h, ramp.wall_type, ramp.solid, site, primitives, corner) for h in heights)
+            / 6
         )
         width = ramp.road_m + sides + 2.0 * setback_m
         foot = max(foot, ramp_foot)

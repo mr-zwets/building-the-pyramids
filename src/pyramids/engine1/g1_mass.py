@@ -6,7 +6,9 @@ import math
 from dataclasses import dataclass
 
 from pyramids.bounds.closed_form import compute_straight_ramp_volume
-from pyramids.bounds.ground_ramp import ABUTTING_RAMPS, STONE_WALL_TYPES, abutting_stone_section
+from pyramids.bounds.ground_ramp import (
+    ABUTTING_RAMPS,
+)
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     CornerLiteral,
@@ -19,15 +21,14 @@ from pyramids.core.schemas import (
 )
 from pyramids.engine1.gate_common import (
     GateContext,
-    _phase_for_course,
     _phase_temp_volume_and_masonry,
 )
 from pyramids.engine2.quarry import (
+    GraniteRamp,
     feeds_phase_above,
     ramp_top_phase,
     same_ramp_below,
-    separate_granite_ramp_top_m,
-    south_block_ramps,
+    separate_granite_ramp,
 )
 
 
@@ -40,6 +41,7 @@ class G1Result:
     phase_runs: dict[str, tuple[float, float, float, float, bool]]
     tan_pyr_site: float
     meg_ext_wall_z: float
+    granite_ramp: GraniteRamp | None  # built only for the granite
     disposed_vol: float
     ramp_masonry_vol: float
     ramp_rubble_vol: (
@@ -74,11 +76,6 @@ def _rubble_fill_m3(
         ).retained_volume_m3
         for face in phase.active_faces
     )
-
-
-def _road_m(ramp: LiftingPhase) -> float:
-    """Width of a ground ramp's road, all lanes and tracks."""
-    return max(1, ramp.lanes_up + ramp.lanes_down) * ramp.lane_width_m * ramp.parallel_tracks_per_face
 
 
 def _add_growth(
@@ -230,29 +227,9 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.grade_tan_theta < tan_pyr_site - 0.02
     )
     meg_ext_wall_z = 0.0
+    granite_ramp = None
     if heaviest_meg is not None and is_meg_incline and mp.grade_tan_theta > 0.0:
         max_meg_z_g1 = max(m.elevation_z_m for m in site.megaliths)
-        meg_phase = _phase_for_course(plan, heaviest_meg.enclosing_course_min)
-        bulk_w = (
-            max(1, meg_phase.lanes_up + meg_phase.lanes_down)
-            * meg_phase.lane_width_m
-            * meg_phase.parallel_tracks_per_face
-        )
-        straight_phases = south_block_ramps(plan)
-        straight_max_z = max(
-            (site.courses[p.course_end - 1].z_top_m for p in straight_phases),
-            default=0.0,
-        )
-        # Only subtract existing dressed-stone wall volume from phases that ACTUALLY built stone walls!
-        stone_straight = [p for p in straight_phases if p.retaining_wall_type in STONE_WALL_TYPES]
-        stone_lo_p = (
-            max(stone_straight, key=lambda p: site.courses[p.course_end - 1].z_top_m)
-            if stone_straight
-            else None
-        )
-        stone_lo_z = site.courses[stone_lo_p.course_end - 1].z_top_m if stone_lo_p is not None else 0.0
-        stone_lo_grade = stone_lo_p.grade_tan_theta if stone_lo_p is not None else mp.grade_tan_theta
-
         # For NOVEL_EDGE recessed core spines, compute exact elevation where spine exits the pyramid face
         if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE:
             x_int = max(
@@ -263,51 +240,13 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         else:
             z_ext_target = max_meg_z_g1
 
-        if separate_granite_ramp_top_m(plan, site) > 0.0:
+        granite_ramp = separate_granite_ramp(plan, site, primitives, corner)
+        if granite_ramp is not None:
             meg_ext_wall_z = z_ext_target
             rv_hi = compute_straight_ramp_volume(
                 site, primitives, z_ext_target, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
             )
-            # What the blocks' ramp already fills of it: at its own slope, no wider than either (v4.18)
-            rv_lo = None
-            if straight_max_z > 0.5:
-                low = max(straight_phases, key=lambda p: site.courses[p.course_end - 1].z_top_m)
-                rv_lo = compute_straight_ramp_volume(
-                    site,
-                    primitives,
-                    min(straight_max_z, z_ext_target),
-                    low.grade_tan_theta,
-                    min(mp.corridor_width_m, _road_m(low)),
-                    "south",
-                    corner,
-                )
-            extra_fill = max(0.0, rv_hi.retained_volume_m3 - (rv_lo.retained_volume_m3 if rv_lo else 0.0))
-            # Retaining walls or solid stone, whichever is cheaper, as for every other ground ramp
-            sec_hi = abutting_stone_section(
-                z_ext_target,
-                mp.grade_tan_theta,
-                mp.corridor_width_m,
-                "dressed_stone_retained",
-                site,
-                primitives,
-                corner,
-            )
-            wall_hi = sec_hi.masonry_m3
-            if sec_hi.solid:
-                extra_fill = 0.0
-            wall_lo = 0.0
-            if stone_lo_z > 0.5:
-                # Stone of the lower ramp under the same corridor does not have to be laid twice
-                wall_lo = abutting_stone_section(
-                    min(stone_lo_z, z_ext_target),
-                    stone_lo_grade,
-                    min(mp.corridor_width_m, _road_m(stone_lo_p) if stone_lo_p else mp.corridor_width_m),
-                    "dressed_stone_retained",
-                    site,
-                    primitives,
-                    corner,
-                ).masonry_m3
-            extra_wall = max(0.0, wall_hi - wall_lo)
+            extra_wall, extra_fill = granite_ramp.extra_stone_m3, granite_ramp.extra_fill_m3
             extra_tot = extra_fill + extra_wall
             total_temp_vol += extra_tot
             ramp_masonry_vol += extra_wall
@@ -317,19 +256,6 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             ramp_rubble_vol += extra_fill
             _add_growth(ramp_growth, site, None, 0.0, extra_wall + extra_fill, z_ext_target)
             disposed_vol += extra_tot  # the plan declares no reuse for this ramp
-        elif mp.corridor_width_m > bulk_w + 1.0:
-            extra_w = mp.corridor_width_m - bulk_w
-            rv_extra = compute_straight_ramp_volume(
-                site,
-                primitives,
-                z_ext_target,
-                mp.grade_tan_theta,
-                extra_w,
-                "south",
-                corner,
-            )
-            total_temp_vol += rv_extra.retained_volume_m3
-            disposed_vol += rv_extra.retained_volume_m3
 
     net_masonry_v = site.net_masonry_volume_m3(bedrock_corner, bedrock_corner)
     total_sink_cap = sum(site.plateau.spoil_sinks_m3.values())
@@ -376,6 +302,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         phase_runs=phase_runs,
         tan_pyr_site=tan_pyr_site,
         meg_ext_wall_z=meg_ext_wall_z,
+        granite_ramp=granite_ramp,
         disposed_vol=disposed_vol,
         ramp_masonry_vol=ramp_masonry_vol,
         ramp_rubble_vol=ramp_rubble_vol,

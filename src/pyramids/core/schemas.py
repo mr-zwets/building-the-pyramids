@@ -772,6 +772,7 @@ class Engine2Report(BaseModel):
     quarry_constrained_years: float
     is_quarry_bound: bool
     bulk_years_in_course_order: float = 0.0
+    coupled_total_years: float = 0.0
     tura_barge_crews_required: int
     tura_barge_years: float
     granite_cutting_worker_years: float

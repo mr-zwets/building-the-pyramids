@@ -212,18 +212,7 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                 peak_meg, "dressed_stone_retained", rho_fill, rho_core, phi_rad, mu_joint, g
             )
             fos_meg, toe_meg = gw_meg.min_fos, gw_meg.toe_bearing_mpa
-            if (
-                meg_ext_wall_z > 0.0
-                and abutting_stone_section(
-                    z_g3_meg,
-                    mp.grade_tan_theta,
-                    mp.corridor_width_m,
-                    "dressed_stone_retained",
-                    site,
-                    primitives,
-                    ctx.corner,
-                ).solid
-            ):
+            if g1.granite_ramp is not None and g1.granite_ramp.section.solid:
                 fos_meg, toe_meg = solid_ramp_stability(peak_meg, mp.corridor_width_m, rho_core, g)
                 g3_violations.append(
                     soft(

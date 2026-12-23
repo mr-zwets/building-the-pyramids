@@ -326,13 +326,7 @@ def evaluate_plan(
             bedrock_corner=cfg.bedrock_corner,
         )
         effective_bulk_years = max(engine2_rep.bulk_years_in_course_order, engine2_rep.tura_barge_years)
-        effective_total_years = (
-            effective_bulk_years
-            + m.granite_campaign_years
-            + engine2_rep.granite_stall_years
-            + 0.65 * m.temp_works_and_finishing_years
-            + m.transition_years
-        )
+        effective_total_years = engine2_rep.coupled_total_years
         if cfg.include_subterranean_works:
             sub_res = evaluate_subterranean_works(
                 site,
@@ -369,14 +363,7 @@ def evaluate_plan(
         gates_out["G7"] = gate_g7
         barge_years_for_stoch = engine2_rep.tura_barge_years
         effective_bulk_years = max(engine2_rep.bulk_years_in_course_order, engine2_rep.tura_barge_years)
-        effective_total_years = (
-            effective_bulk_years
-            + m.granite_campaign_years
-            + engine2_rep.granite_stall_years
-            + 0.65 * m.temp_works_and_finishing_years
-            + m.transition_years
-            + (sub_audit.critical_path_delay_years if sub_audit else 0.0)
-        )
+        effective_total_years = engine2_rep.coupled_total_years
     elif cfg.include_subterranean_works:
         sub_res = evaluate_subterranean_works(
             site,

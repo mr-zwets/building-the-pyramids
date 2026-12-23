@@ -40,7 +40,6 @@ def run_stochastic_shocks(
     seed: int = 42,
 ) -> StochasticSummary:
     """Compute P50 / P90 / P99 completion years under correlated operational & climate shocks."""
-    del primitives
     rng = np.random.default_rng(seed)
 
     min_lanes = min(p.lanes_up * _ramp_channels(p) for p in plan.lifting_phases)
@@ -94,7 +93,7 @@ def run_stochastic_shocks(
         eff_bulk_sim
         + base_granite_years * granite_shock
         + beam_drop_years
-        + 0.65 * base_temp_finish_years * temp_shock
+        + primitives.engine.temp_finish_serial_frac.central * base_temp_finish_years * temp_shock
         + base_transition_years
         + drought_years
         + crisis_years

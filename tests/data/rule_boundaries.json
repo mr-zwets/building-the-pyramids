@@ -43,7 +43,7 @@
    "fails": "rolling_cradle"
   },
   {
-   "rule": "G2: Granite is handed over at z={} m, but the ground ramps end at {} m",
+   "rule": "G2: Granite is handed over at z={} m, but the ground ramps wide enough for it end at {} m",
    "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
    "input": "megalith_plan/handover_elevation_m",
    "passes": 22.263188,
@@ -275,10 +275,10 @@
   },
   {
    "rule": "G3: Granite ramp: a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
-   "plan": "plans/baselines/01-straight-ramp-full.yaml",
-   "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.089649,
-   "fails": 0.090579
+   "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+   "input": "lifting_phases/0/lane_width_m",
+   "passes": 2.679688,
+   "fails": 2.652344
   },
   {
    "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
@@ -767,8 +767,8 @@
    "rule": "G7: Structural timber demand ({} m3) exceeds {} supply ceiling ({} m3)",
    "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
    "input": "lifting_phases/0/lanes_up",
-   "passes": 187,
-   "fails": 188
+   "passes": 183,
+   "fails": 184
   },
   {
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
@@ -779,10 +779,10 @@
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 9480,
-   "fails": 9481
+   "passes": 47565,
+   "fails": 47568
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

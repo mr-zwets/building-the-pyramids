@@ -27,7 +27,7 @@ from pyramids.engine1.gate_common import (
     _phase_for_course,
     ground_fed_channel_rise_m,
 )
-from pyramids.engine2.quarry import separate_granite_ramp_top_m
+from pyramids.engine2.quarry import road_width_m
 from pyramids.engine2.ramp_kinematics import _ramp_channels, pad_places
 
 
@@ -97,13 +97,13 @@ def _granite_way_up(
             (
                 site.courses[p.course_end - 1].z_top_m
                 for p in plan.lifting_phases
-                if p.edge_type in ABUTTING_RAMPS
+                if p.edge_type in ABUTTING_RAMPS and road_width_m(p) >= max(m.width_m for m in raised)
             ),
             default=0.0,
         )
         if top < up_to_m - 1.0:
             g2_violations.append(
-                f"Granite is handed over at z={up_to_m:.1f} m, but the ground ramps end at {top:.1f} m"
+                f"Granite is handed over at z={up_to_m:.1f} m, but the ground ramps wide enough for it end at {top:.1f} m"
             )
         return g2_violations
     # A beam is brought in over the course it stands on
@@ -462,11 +462,9 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     )
                 )
 
-    granite_top = separate_granite_ramp_top_m(plan, site)
-    if granite_top > 0.0 and heaviest_meg is not None:
-        base_w, top_w = _ground_ramp_widths(
-            ctx, granite_top, mp.grade_tan_theta, mp.corridor_width_m, "dressed_stone_retained", tan_pyr_site
-        )
+    if g1.granite_ramp is not None:
+        granite_top, section = g1.granite_ramp.top_m, g1.granite_ramp.section
+        base_w, top_w = section.base_width_m, section.top_width_m
         ramp_base_width_by_face["south"] = max(ramp_base_width_by_face.get("south", 0.0), base_w)
         top_course = min(
             (c.course for c in site.courses if c.z_top_m >= granite_top), default=len(site.courses)

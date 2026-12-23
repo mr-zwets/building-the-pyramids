@@ -754,6 +754,7 @@ def evaluate_engine2_supply(
         quarry_constrained_years=round(quarry_years, 2),
         is_quarry_bound=is_quarry_bound,
         bulk_years_in_course_order=round(bulk_in_order, 2),
+        coupled_total_years=round(coupled_total_years, 4),
         tura_barge_crews_required=deployed_phyles,
         tura_barge_years=round(tura_barge_years, 2),
         granite_cutting_worker_years=round(granite_worker_years, 1),
