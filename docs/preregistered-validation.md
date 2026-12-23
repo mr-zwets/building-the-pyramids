@@ -1,6 +1,7 @@
 # Pre-Registered External Validation Specification (Locked Prior to Simulator `v4.0`)
 
 > **Note (2026-12-23):** this was tied to the `v4.0` freeze. The engine has changed since, so a new frozen version and new predictions are needed before it is used.
+> A [draft](ai-workflow/blind-test-predictions-draft.md) adds harder tests and says in advance what each result would mean. The limits below are unchanged.
 
 **Pre-registration baseline:** Locked on Simulator `v3.3.1` **prior to any `v4.0` engine changes**
 (before constant migration to `evidence/primitives.yaml`, verdict split, or physics-derived ramp

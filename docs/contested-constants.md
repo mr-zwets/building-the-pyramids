@@ -296,6 +296,10 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7g. Changes in `v4.24`
+
+- Still 42 constants. The leaning ramp uses the ranges for rubble fill in `evidence/primitives.yaml` and the safety factor of 1.2 used for other sliding checks.
+
 ## 7f. Changes in `v4.22`
 
 - **Now 42 constants, 37 without a source.** New: `empty_return_gap_m` 10 m (5 to 25), the free road between crews walking back down with an empty sledge. `v4.21` used the 25 m gap meant for a loaded sledge that breaks loose.

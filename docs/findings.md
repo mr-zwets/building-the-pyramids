@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.22` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.24` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,21 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.24`: A Ramp That Leans on the Pyramid Stands Up, but Saves No Time
+
+- **Question.** Can a ramp that leans on the pyramid but stands on the ground replace the ledge ramps, which need a joint nobody has found?
+- **It stands.** Two sliding wedges give a safety factor of at least 1.2 without any joint, if the foot is wide enough: up to 83 m outside the base for a road at 86 m.
+- **It costs too much stone.** It takes 1.05 million m³ (1.55 million with the other temporary works). At equal quarry benches the same plan takes 25.6 years with it and 25.8 without. The Traditionalist takes 23.4.
+- **Best plan:** 25.6 years, `P90` 31.6, 15,417 people, 12 conditions, 43% of 400 joint draws, in time in 22% of shock runs. Once round from the ground (37 years) and with levers above the leaning ramp (55) are far too slow. 203 variants were run.
+- **A rule changed after the first runs, in this plan's favour:** fill below the start of its road now comes up the stone ramp. Before, the best plan of this kind took 44 years.
+- **Expectation that failed.** I expected levers above the leaning ramp to work and the time to land near 27.7 years. Levers there take 32 years.
+- **More.** [Decisions and results](ai-workflow/v4.24-decisions.md). Reproduce: `uv run pytest tests/test_v424_leaning_ramp.py`, `uv run pyramids phase5`.
+
+## 2026-12-23 — `v4.23`: Six More Errors Fixed, No Design Changes Its Outcome
+
+- Gemini's review of `v4.22` found six errors. All were reproduced and accepted; one reopened a finding we had rejected. No design of the agents moves by more than 0.04 years. The Sequencer needs 15,692 people instead of 15,512.
+- **More.** [Decisions and results](ai-workflow/v4.23-decisions.md), [response](ai-workflow/gemini-review-v4.22-response.md). Reproduce: `uv run pytest tests/test_v423_gemini_review.py`.
 
 ## 2026-12-23 — `v4.22`: One Unsourced Gap Is Worth Five Years, and the Sequencer Only Just Fits
 

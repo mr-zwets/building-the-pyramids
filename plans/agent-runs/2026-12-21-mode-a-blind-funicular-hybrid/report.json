@@ -2,7 +2,7 @@
   "plan_id": "agent1-blind-balanced-funicular-v6",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:452fbc4539e2aa9d",
+  "input_hash": "sha256:273efbb8b0a78744",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
@@ -160,10 +160,10 @@
         "south_ramp_foot_from_base_m": 424.0,
         "rubble_dug_from_quarry_m3": 0.0,
         "ramp_over_quarry_m": 156.0,
-        "quarry_rock_under_ramp_m3": 0,
+        "quarry_rock_under_ramp_m3": 85506.0,
         "quarry_stone_needed_with_ramp_m3": 2547041.0,
         "quarry_stone_needed_total_m3": 2547041.0,
-        "quarry_stone_margin_central": 0.084
+        "quarry_stone_margin_central": 0.05
       },
       "violations": [
         "Coupled headcount (27,375 incl. 2,264 earthworks & 8,945 support/water/guards) exceeds peak_workforce cap (25,000)"

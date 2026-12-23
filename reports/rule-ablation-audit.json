@@ -1,15 +1,15 @@
 {
  "site": "giza-khufu",
- "source": "74675e4",
+ "source": "7452e81",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
    "list": "g1_violations",
-   "line": 217,
+   "line": 250,
    "col": 12,
-   "end_line": 220,
+   "end_line": 253,
    "end_col": 13,
-   "cond_line": 215,
+   "cond_line": 248,
    "condition": "disp > 0.0 and sink not in sinks",
    "message": "g1_violations.append( f\"Phase '{phase.name}': the site has no spoil sink '{sink}' \" f\"(known: {', '.join(sorted(sinks))})\" )",
    "cited_nearby": false,
@@ -27,11 +27,11 @@
   {
    "module": "pyramids.engine1.g1_mass",
    "list": "g1_violations",
-   "line": 230,
+   "line": 263,
    "col": 16,
-   "end_line": 235,
+   "end_line": 268,
    "end_col": 17,
-   "cond_line": 229,
+   "cond_line": 262,
    "condition": "in_sink[sink] > sink_cap",
    "message": "g1_violations.append( soft( f\"Phase '{phase.name}': disposed temp fill brings it to {in_sink[sink]:,.0f} m3, over \" f\"spoil sink '{sink}' capacity ({sink_cap:,.0f} m3)\" ) )",
    "cited_nearby": false,
@@ -49,11 +49,11 @@
   {
    "module": "pyramids.engine1.g1_mass",
    "list": "g1_violations",
-   "line": 287,
+   "line": 320,
    "col": 8,
-   "end_line": 291,
+   "end_line": 324,
    "end_col": 9,
-   "cond_line": 284,
+   "cond_line": 317,
    "condition": "disposed_vol > total_sink_cap",
    "message": "g1_violations.append( soft( f\"Total disposed spoil {disposed_vol:,.0f} m3 exceeds all site sinks ({total_sink_cap:,.0f} m3)\" ) )",
    "cited_nearby": false,
@@ -71,11 +71,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 91,
+   "line": 97,
    "col": 16,
-   "end_line": 94,
+   "end_line": 100,
    "end_col": 17,
-   "cond_line": 90,
+   "cond_line": 96,
    "condition": "step_m < 0.5 * m.width_m",
    "message": "g2_violations.append( f\"Megalith '{m.id}': levers cannot bring a {m.width_m:.2f} m wide beam up steps of \" f\"{step_m:.2f} m; less than half of it is supported\" )",
    "cited_nearby": false,
@@ -93,11 +93,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 99,
+   "line": 105,
    "col": 16,
-   "end_line": 99,
+   "end_line": 105,
    "end_col": 103,
-   "cond_line": 98,
+   "cond_line": 104,
    "condition": "mp.grade_tan_theta <= 0.0",
    "message": "g2_violations.append(f\"Granite at z={up_to_m:.1f} m: a flat {by.value} does not climb\")",
    "cited_nearby": false,
@@ -115,11 +115,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 110,
+   "line": 116,
    "col": 12,
-   "end_line": 112,
+   "end_line": 118,
    "end_col": 13,
-   "cond_line": 109,
+   "cond_line": 115,
    "condition": "top < up_to_m - 1.0",
    "message": "g2_violations.append( f\"Granite is handed over at z={up_to_m:.1f} m, but the ground ramps wide enough for it end at {top:.1f} m\" )",
    "cited_nearby": false,
@@ -137,11 +137,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 118,
+   "line": 124,
    "col": 8,
-   "end_line": 118,
+   "end_line": 124,
    "end_col": 105,
-   "cond_line": 117,
+   "cond_line": 123,
    "condition": "way[-1].edge_type != by or reach < up_to_m - 1.0",
    "message": "g2_violations.append(f\"Granite at z={up_to_m:.1f} m: the plan has no {by.value} that reaches it\")",
    "cited_nearby": false,
@@ -159,11 +159,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 122,
+   "line": 128,
    "col": 12,
-   "end_line": 124,
+   "end_line": 130,
    "end_col": 13,
-   "cond_line": 121,
+   "cond_line": 127,
    "condition": "p.edge_type != by and p.edge_type not in CARRYING_RAMPS",
    "message": "g2_violations.append( f\"Granite cannot pass phase '{p.name}': a {p.edge_type.value} does not carry the beams\" )",
    "cited_nearby": false,
@@ -181,11 +181,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 134,
+   "line": 140,
    "col": 12,
-   "end_line": 136,
+   "end_line": 142,
    "end_col": 13,
-   "cond_line": 133,
+   "cond_line": 139,
    "condition": "need_road_m > road_m + 1e-6",
    "message": "g2_violations.append( f\"Granite needs {need_road_m:.1f} m of width on phase '{p.name}', which is {road_m:.1f} m wide\" )",
    "cited_nearby": false,
@@ -203,11 +203,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 138,
+   "line": 144,
    "col": 12,
-   "end_line": 141,
+   "end_line": 147,
    "end_col": 13,
-   "cond_line": 137,
+   "cond_line": 143,
    "condition": "own_ramp and mp.grade_tan_theta < p.grade_tan_theta - 0.005",
    "message": "g2_violations.append( f\"Granite uses phase '{p.name}' at grade {mp.grade_tan_theta:.3f}, but that ramp is built at \" f\"{p.grade_tan_theta:.3f}\" )",
    "cited_nearby": false,
@@ -225,11 +225,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 145,
+   "line": 151,
    "col": 12,
-   "end_line": 145,
+   "end_line": 151,
    "end_col": 108,
-   "cond_line": 144,
+   "cond_line": 150,
    "condition": "own_ramp and not mp.has_90deg_turns",
    "message": "g2_violations.append(f\"Granite turns corners on phase '{p.name}', but has_90deg_turns is false\")",
    "cited_nearby": false,
@@ -247,11 +247,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 152,
+   "line": 158,
    "col": 16,
-   "end_line": 158,
+   "end_line": 164,
    "end_col": 17,
-   "cond_line": 151,
+   "cond_line": 157,
    "condition": "p.corner_turn_pad_m < need_m",
    "message": "g2_violations.append( soft( f\"Megalith '{m.id}' needs {need_m:.1f} m to turn on phase '{p.name}', whose corner pads \" f\"are {p.corner_turn_pad_m:.1f} m\", hard_if=p.corner_turn_pad_m < min_corner_turn_pad_m(m.length_m, m.",
    "cited_nearby": false,
@@ -269,11 +269,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 254,
+   "line": 261,
    "col": 20,
-   "end_line": 257,
+   "end_line": 264,
    "end_col": 21,
-   "cond_line": 253,
+   "cond_line": 260,
    "condition": "run_m > max_run",
    "message": "g2_violations.append( f\"Phase '{phase.name}': ramp/track run {run_m:.0f} m overflows \" f\"{face} plateau boundary ({max_run:.0f} m)\" )",
    "cited_nearby": false,
@@ -291,11 +291,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 276,
+   "line": 283,
    "col": 16,
-   "end_line": 283,
+   "end_line": 290,
    "end_col": 17,
-   "cond_line": 275,
+   "cond_line": 282,
    "condition": "phase.corner_turn_pad_m < req_pad",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m \" f\"< required {req_pad:.2f} m for {sledge_l:.1f}x{blk_w:.1f} m sledge\", hard_if=phase.corner_turn_pad_m < min_corner_tu",
    "cited_nearby": false,
@@ -313,11 +313,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 290,
+   "line": 297,
    "col": 16,
-   "end_line": 295,
+   "end_line": 302,
    "end_col": 17,
-   "cond_line": 289,
+   "cond_line": 296,
    "condition": "teams > 1",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': {teams} sledges with their rope teams turn at the same time on one \" f\"corner pad ({phase.corner_turn_pad_m:.1f} m); no trial of this is known\" ) )",
    "cited_nearby": false,
@@ -335,11 +335,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 298,
+   "line": 305,
    "col": 16,
-   "end_line": 301,
+   "end_line": 308,
    "end_col": 17,
-   "cond_line": 297,
+   "cond_line": 304,
    "condition": "phase.corner_turn_pad_m > 0.5 * c_end.side_length_m",
    "message": "g2_violations.append( f\"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.1f} m takes more than half \" f\"the {c_end.side_length_m:.1f} m side at Course {c_end.course}\" )",
    "cited_nearby": false,
@@ -357,11 +357,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 304,
+   "line": 311,
    "col": 12,
-   "end_line": 309,
+   "end_line": 316,
    "end_col": 13,
-   "cond_line": 303,
+   "cond_line": 310,
    "condition": "phase.edge_type in TURNING_RAMPS and (short := roads_without_supply(plan, phase))",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': {short} of its roads start on a side where no blocks arrive; the level \" f\"road round the pyramid that this needs is not designed or charged\" ) )",
    "cited_nearby": false,
@@ -379,11 +379,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 313,
+   "line": 320,
    "col": 16,
-   "end_line": 318,
+   "end_line": 325,
    "end_col": 17,
-   "cond_line": 312,
+   "cond_line": 319,
    "condition": "not set(phase.active_faces) & arrive",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': no blocks arrive on the sides of these levers; the level road round \" f\"the pyramid that this needs is not designed or charged\" ) )",
    "cited_nearby": false,
@@ -401,11 +401,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 321,
+   "line": 328,
    "col": 12,
-   "end_line": 326,
+   "end_line": 333,
    "end_col": 13,
-   "cond_line": 319,
+   "cond_line": 326,
    "condition": "phase.edge_type == EdgeType.INTERNAL_RAMP",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': the roof over the {tunnel_m:.1f} m wide tunnel and its \" f\"{phase.corner_turn_pad_m:.1f} m corner rooms is not designed or checked\" ) )",
    "cited_nearby": false,
@@ -423,11 +423,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 328,
+   "line": 335,
    "col": 12,
-   "end_line": 333,
+   "end_line": 340,
    "end_col": 13,
-   "cond_line": 327,
+   "cond_line": 334,
    "condition": "phase.edge_type == EdgeType.WATER_LOCK",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': no trial of lifting building stone in water locks is known; \" f\"gates, floats and leakage are not designed or checked\" ) )",
    "cited_nearby": false,
@@ -445,11 +445,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 343,
+   "line": 350,
    "col": 16,
-   "end_line": 349,
+   "end_line": 356,
    "end_col": 17,
-   "cond_line": 342,
+   "cond_line": 349,
    "condition": "lane_margin < 0.0",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': lane {phase.lane_width_m:.2f} m is too narrow for a \" f\"{blk_w:.2f} m block with {LANE_CLEARANCE_M:.1f} m to spare\", hard_if=phase.lane_width_m < blk_w, ) )",
    "cited_nearby": false,
@@ -467,11 +467,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 361,
+   "line": 368,
    "col": 16,
-   "end_line": 368,
+   "end_line": 375,
    "end_col": 17,
-   "cond_line": 360,
+   "cond_line": 367,
    "condition": "avail_straight < 12.0",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': zigzag hairpin collapse at Course {c_end.course} \" f\"(face {top_side:.1f} m - 2x{phase.corner_turn_pad_m:.1f} m pads = \" f\"{avail_straight:.1f} m < 12.0 m minimum strai",
    "cited_nearby": false,
@@ -489,11 +489,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 382,
+   "line": 389,
    "col": 24,
-   "end_line": 385,
+   "end_line": 392,
    "end_col": 25,
-   "cond_line": 381,
+   "cond_line": 388,
    "condition": "leg_rise < leg_body",
    "message": "g2_violations.append( f\"Phase '{phase.name}': hairpin legs rise {leg_rise:.2f} m at Course \" f\"{c_end.course} < {leg_body:.2f} m ramp body height (stacked legs overlap)\" )",
    "cited_nearby": false,
@@ -511,33 +511,121 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 414,
+   "line": 423,
+   "col": 16,
+   "end_line": 425,
+   "end_col": 17,
+   "cond_line": 422,
+   "condition": "not is_round_trip_order(list(phase.active_faces))",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': the sides of a leaning ramp must follow each other round the pyramid\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g2_geometry.py",
+   "last_changed": {
+    "commit": "7452e81",
+    "version": "v4.24",
+    "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+   },
+   "commit": "7452e81",
+   "version": "v4.24",
+   "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "list": "g2_violations",
+   "line": 427,
+   "col": 16,
+   "end_line": 429,
+   "end_col": 17,
+   "cond_line": 426,
+   "condition": "body.missing_m > 0.0",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': {body.missing_m:.0f} m of its road do not fit on the sides given\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g2_geometry.py",
+   "last_changed": {
+    "commit": "7452e81",
+    "version": "v4.24",
+    "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+   },
+   "commit": "7452e81",
+   "version": "v4.24",
+   "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "list": "g2_violations",
+   "line": 434,
+   "col": 20,
+   "end_line": 437,
+   "end_col": 21,
+   "cond_line": 433,
+   "condition": "foot_m > room_m",
+   "message": "g2_violations.append( f\"Phase '{phase.name}': its foot lies {foot_m:.0f} m out on the {side_name} side, \" f\"past the edge of the plateau ({room_m:.0f} m)\" )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g2_geometry.py",
+   "last_changed": {
+    "commit": "7452e81",
+    "version": "v4.24",
+    "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+   },
+   "commit": "7452e81",
+   "version": "v4.24",
+   "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "list": "g2_violations",
+   "line": 440,
+   "col": 16,
+   "end_line": 445,
+   "end_col": 17,
+   "cond_line": 439,
+   "condition": "phase.active_faces[0] not in arrive",
+   "message": "g2_violations.append( soft( f\"Phase '{phase.name}': starts on the {phase.active_faces[0]} side, where no blocks arrive; \" f\"the level road round the pyramid that this needs is not designed or charged\" ) )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g2_geometry.py",
+   "last_changed": {
+    "commit": "7452e81",
+    "version": "v4.24",
+    "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+   },
+   "commit": "7452e81",
+   "version": "v4.24",
+   "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+  },
+  {
+   "module": "pyramids.engine1.g2_geometry",
+   "list": "g2_violations",
+   "line": 447,
    "col": 12,
-   "end_line": 417,
+   "end_line": 450,
    "end_col": 13,
-   "cond_line": 413,
+   "cond_line": 446,
    "condition": "phase.edge_type == EdgeType.SPIRAL_RAMP and len(phase.active_faces) < 4",
    "message": "g2_violations.append( f\"Phase '{phase.name}': continuous 90-deg spiral_ramp requires all 4 faces \" f\"(got {len(phase.active_faces)}; use zigzag_ramp for open-face 180-deg switchbacks)\" )",
    "cited_nearby": false,
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "50647cf",
-    "version": "v2.3",
-    "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+    "commit": "7452e81",
+    "version": "v4.24",
+    "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
    },
-   "commit": "50647cf",
-   "version": "v2.3",
-   "summary": "Simulator v2.3-v2.4: whistleblower hardening, Round 3 peer-review fixes & Round 6 Pharaoh "
+   "commit": "7452e81",
+   "version": "v4.24",
+   "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
   },
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 432,
+   "line": 465,
    "col": 16,
-   "end_line": 438,
+   "end_line": 471,
    "end_col": 17,
-   "cond_line": 431,
+   "cond_line": 464,
    "condition": "req_width > width_cap",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': track/ramp width {req_width:.1f} m exceeds \" f\"Course {check_c.course} usable face width {width_cap:.1f} m\", hard_if=req_width > check_c.side_length_m, ) )",
    "cited_nearby": false,
@@ -555,11 +643,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 450,
+   "line": 483,
    "col": 20,
-   "end_line": 453,
+   "end_line": 486,
    "end_col": 21,
-   "cond_line": 449,
+   "cond_line": 482,
    "condition": "vert_pitch < req_pitch",
    "message": "g2_violations.append( f\"Phase '{phase.name}': clinging spiral vertical wrap pitch {vert_pitch:.2f} m \" f\"at Course {check_c.course} < required {req_pitch:.2f} m (helical wrap collision)\" )",
    "cited_nearby": false,
@@ -577,11 +665,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 471,
+   "line": 504,
    "col": 20,
-   "end_line": 478,
+   "end_line": 511,
    "end_col": 21,
-   "cond_line": 470,
+   "cond_line": 503,
    "condition": "vert_pitch < req_pitch",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': {phase.edge_type.value} vertical pitch {vert_pitch:.2f} m \" f\"at Course {check_c.course} < required {req_pitch:.2f} m (channels overlap)\", hard_if=phase.edge_type == Ed",
    "cited_nearby": false,
@@ -599,11 +687,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 481,
+   "line": 514,
    "col": 20,
-   "end_line": 485,
+   "end_line": 518,
    "end_col": 21,
-   "cond_line": 480,
+   "cond_line": 513,
    "condition": "len(phase.active_faces) >= 3 and 2.0 * req_width > check_c.side_length_m",
    "message": "g2_violations.append( f\"Phase '{phase.name}': opposite-face channels (2 x {req_width:.1f} m = \" f\"{2.0 * req_width:.1f} m) collide across Course {check_c.course} core width \" f\"({check_c.side_length_m:.1f} m)\" )",
    "cited_nearby": false,
@@ -621,11 +709,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 492,
+   "line": 525,
    "col": 16,
-   "end_line": 495,
+   "end_line": 528,
    "end_col": 17,
-   "cond_line": 490,
+   "cond_line": 523,
    "condition": "phase.lanes_up * phase.parallel_tracks_per_face > 1 and phase.lane_width_m < device_w - 1e-6",
    "message": "g2_violations.append( f\"Phase '{phase.name}': lines are {phase.lane_width_m:.1f} m apart but the declared device \" f\"is {device_w:.1f} m wide (neighbouring stations collide)\" )",
    "cited_nearby": false,
@@ -643,11 +731,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 526,
+   "line": 559,
    "col": 16,
-   "end_line": 532,
+   "end_line": 565,
    "end_col": 17,
-   "cond_line": 520,
+   "cond_line": 553,
    "condition": "share < 0.5",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': on {n_tip} steps less than half of the block's depth is supported \" f\"(worst {share * 100:.0f}% at Course {worst}), so it tips off without step_staging\", hard_if=phase.",
    "cited_nearby": false,
@@ -665,11 +753,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 538,
+   "line": 571,
    "col": 16,
-   "end_line": 543,
+   "end_line": 576,
    "end_col": 17,
-   "cond_line": 537,
+   "cond_line": 570,
    "condition": "is_summit_cap and min_step_w < 1.05",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': levers work from steps only {min_step_w:.2f} m deep \" f\"(the scaffolding this needs is not designed or charged)\" ) )",
    "cited_nearby": false,
@@ -687,11 +775,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 551,
+   "line": 584,
    "col": 20,
-   "end_line": 556,
+   "end_line": 589,
    "end_col": 21,
-   "cond_line": 550,
+   "cond_line": 583,
    "condition": "min_step_w < req_ledge_m",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': levers work from steps only {min_step_w:.2f} m deep \" f\"(the scaffolding this needs is not designed or charged)\" ) )",
    "cited_nearby": false,
@@ -709,11 +797,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 558,
+   "line": 591,
    "col": 16,
-   "end_line": 563,
+   "end_line": 596,
    "end_col": 17,
-   "cond_line": 557,
+   "cond_line": 590,
    "condition": "min_step_w < ec.summit_min_step_width_m.central",
    "message": "g2_violations.append( soft( f\"Phase '{phase.name}': upper course step width {min_step_w:.2f} m too narrow \" f\"for summit lever staging\" ) )",
    "cited_nearby": false,
@@ -731,11 +819,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 585,
+   "line": 618,
    "col": 16,
-   "end_line": 590,
+   "end_line": 623,
    "end_col": 17,
-   "cond_line": 583,
+   "cond_line": 616,
    "condition": "0.5 * (base_1 + base_2) > apart_m",
    "message": "g2_violations.append( soft( f\"Ramps {names} on the {side_name} side overlap by \" f\"{0.5 * (base_1 + base_2) - apart_m:.0f} m at the ground\" ) )",
    "cited_nearby": false,
@@ -753,11 +841,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 603,
+   "line": 636,
    "col": 16,
-   "end_line": 609,
+   "end_line": 642,
    "end_col": 17,
-   "cond_line": 602,
+   "cond_line": 635,
    "condition": "need > have",
    "message": "g2_violations.append( soft( f\"{name}: ramp with side walls is {need:.1f} m wide at its {label}, \" f\"wider than the usable face ({have:.1f} m)\", hard_if=label == \"top\" and need > side, ) )",
    "cited_nearby": false,
@@ -775,11 +863,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 627,
+   "line": 660,
    "col": 12,
-   "end_line": 630,
+   "end_line": 663,
    "end_col": 13,
-   "cond_line": 626,
+   "cond_line": 659,
    "condition": "arc_need > arc_free",
    "message": "g2_violations.append( f\"Phase '{first.name}': the reused lower ramp must be replaced by {n_ch} channel(s) from the \" f\"ground, needing {arc_need:.0f} m of perimeter with {arc_free:.0f} m free (channel cuts the ramp)\" )",
    "cited_nearby": false,
@@ -797,11 +885,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 642,
+   "line": 675,
    "col": 16,
-   "end_line": 648,
+   "end_line": 681,
    "end_col": 17,
-   "cond_line": 641,
+   "cond_line": 674,
    "condition": "mp.turn_pad_width_m < req_meg_pad",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' 90-deg turn pad {mp.turn_pad_width_m:.2f} m < required \" f\"{req_meg_pad:.2f} m for {meg.length_m:.1f} m monolith\", hard_if=mp.turn_pad_width_m < min_corner_turn_pad_m(meg",
    "cited_nearby": false,
@@ -819,11 +907,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 650,
+   "line": 683,
    "col": 12,
-   "end_line": 656,
+   "end_line": 689,
    "end_col": 13,
-   "cond_line": 649,
+   "cond_line": 682,
    "condition": "mp.corridor_width_m < meg.width_m + 1.0",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.2f} m too tight for \" f\"{meg.width_m:.2f} m wide monolith + clearance\", hard_if=mp.corridor_width_m < meg.width_m, ) )",
    "cited_nearby": false,
@@ -841,11 +929,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 659,
+   "line": 692,
    "col": 12,
-   "end_line": 665,
+   "end_line": 698,
    "end_col": 13,
-   "cond_line": 658,
+   "cond_line": 691,
    "condition": "meg_face_w > 0.0 and mp.corridor_width_m > meg_face_w * 0.85",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.1f} m exceeds usable face \" f\"width {meg_face_w * 0.85:.1f} m at z={meg.elevation_z_m:.1f} m\", hard_if=mp.corridor_width_m > meg_face",
    "cited_nearby": false,
@@ -863,11 +951,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 671,
+   "line": 704,
    "col": 16,
-   "end_line": 674,
+   "end_line": 707,
    "end_col": 17,
-   "cond_line": 670,
+   "cond_line": 703,
    "condition": "meg_run_m > south_cap",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' incline run ({meg_run_m:.0f} m at z={meg.elevation_z_m:.1f} m) \" f\"overflows south plateau boundary ({south_cap:.0f} m)\" )",
    "cited_nearby": false,
@@ -885,11 +973,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 692,
+   "line": 725,
    "col": 16,
-   "end_line": 695,
+   "end_line": 728,
    "end_col": 17,
-   "cond_line": 691,
+   "cond_line": 724,
    "condition": "mp.handover_elevation_m > deliv_max_z + 1.0",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' counterweight handover z={mp.handover_elevation_m:.1f} m \" f\"exceeds delivering straight/Hatnub ramp top (z={deliv_max_z:.1f} m)\" )",
    "cited_nearby": false,
@@ -907,11 +995,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 707,
+   "line": 740,
    "col": 16,
-   "end_line": 714,
+   "end_line": 747,
    "end_col": 17,
-   "cond_line": 706,
+   "cond_line": 739,
    "condition": "site.has_grand_gallery and meg.elevation_z_m > 45.0 and mp.handover_elevation_m < 41.5",
    "message": "g2_violations.append( soft( f\"Megalith '{meg.id}' Grand Gallery counterweight handover z={mp.handover_elevation_m:.1f} m \" f\"< 41.5 m: real Grand Gallery begins north of center (z=21.3 m), rises southward at 26.2 deg, \" ",
    "cited_nearby": false,
@@ -929,11 +1017,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 719,
+   "line": 752,
    "col": 16,
-   "end_line": 723,
+   "end_line": 756,
    "end_col": 17,
-   "cond_line": 717,
+   "cond_line": 750,
    "condition": "z_center_max < meg.elevation_z_m - 0.5",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' internal counterweight slipway (grade={mp.grade_tan_theta:.2f} \" f\"from handover z={mp.handover_elevation_m:.1f} m) reaches only z={z_center_max:.1f} m \" f\"at pyramid center (<",
    "cited_nearby": false,
@@ -951,11 +1039,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 733,
+   "line": 766,
    "col": 12,
-   "end_line": 736,
+   "end_line": 769,
    "end_col": 13,
-   "cond_line": 725,
+   "cond_line": 758,
    "condition": "mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and mp.novel_assumption_ref is not None and plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_param",
    "message": "g2_violations.append( f\"Megalith '{meg.id}' at z={meg.elevation_z_m:.1f} m cannot be lifted vertically above \" f\"handover z={mp.handover_elevation_m:.1f} m via grade={mp.grade_tan_theta:.3f} lever-inching\" )",
    "cited_nearby": false,
@@ -973,11 +1061,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 752,
+   "line": 785,
    "col": 20,
-   "end_line": 761,
+   "end_line": 794,
    "end_col": 21,
-   "cond_line": 751,
+   "cond_line": 784,
    "condition": "cov_phase.corner_turn_pad_m < req_cov_pad",
    "message": "g2_violations.append( soft( f\"Upper monolith '{meg.id}' at z={meg.elevation_z_m:.1f} m sits above \" f\"megalith handover ({mp.handover_elevation_m:.1f} m) and cannot navigate \" f\"phase '{cov_phase.name}' turn pad ({cov_ph",
    "cited_nearby": false,
@@ -995,11 +1083,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 770,
+   "line": 803,
    "col": 8,
-   "end_line": 770,
+   "end_line": 803,
    "end_col": 108,
-   "cond_line": 769,
+   "cond_line": 802,
    "condition": "site.has_grand_gallery and not mp.bridging_over_grand_gallery",
    "message": "g2_violations.append(soft(\"Plan omits temporary bridging/shoring across open Grand Gallery trench\"))",
    "cited_nearby": false,
@@ -1017,11 +1105,11 @@
   {
    "module": "pyramids.engine1.g2_geometry",
    "list": "g2_violations",
-   "line": 774,
+   "line": 807,
    "col": 8,
-   "end_line": 776,
+   "end_line": 809,
    "end_col": 9,
-   "cond_line": 773,
+   "cond_line": 806,
    "condition": "sf.corners_kept_exposed == 0 and not sf.has_internal_or_notched_sightlines",
    "message": "g2_violations.append( soft(\"All 4 monument corners occluded with no notched or internal surveying sightline protocol\") )",
    "cited_nearby": false,
@@ -1083,11 +1171,33 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 158,
+   "line": 145,
+   "col": 16,
+   "end_line": 150,
+   "end_col": 17,
+   "cond_line": 143,
+   "condition": "leaning is not None",
+   "message": "g3_violations.append( soft( f\"Phase '{phase.name}': a rubble ramp {h_ramp:.0f} m high that leans on the pyramid is checked \" f\"as two sliding wedges (settlement, rain and shaking by the crews are not checked)\" ) )",
+   "cited_nearby": false,
+   "kind": "categorical",
+   "file": "src/pyramids/engine1/g3_geotech.py",
+   "last_changed": {
+    "commit": "7452e81",
+    "version": "v4.24",
+    "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+   },
+   "commit": "7452e81",
+   "version": "v4.24",
+   "summary": "v4.24: add a rubble ramp that leans on the pyramid but stands on the ground"
+  },
+  {
+   "module": "pyramids.engine1.g3_geotech",
+   "list": "g3_violations",
+   "line": 170,
    "col": 20,
-   "end_line": 165,
+   "end_line": 177,
    "end_col": 21,
-   "cond_line": 157,
+   "cond_line": 169,
    "condition": "fos_face < 1.2",
    "message": "g3_violations.append( soft( f\"Phase '{phase.name}': ramp body slides on the {site.slope_deg:.1f} deg pyramid face \" f\"(FoS={fos_face:.2f} < 1.20); needs {cohesion_req_pa / 1e3:.0f} kPa of declared \" f\"face_interface_cohe",
    "cited_nearby": false,
@@ -1105,11 +1215,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 168,
+   "line": 180,
    "col": 16,
-   "end_line": 173,
+   "end_line": 185,
    "end_col": 17,
-   "cond_line": 167,
+   "cond_line": 179,
    "condition": "phase.face_interface_cohesion_pa > 0.0",
    "message": "g3_violations.append( soft( f\"Phase '{phase.name}': relies on a declared {phase.face_interface_cohesion_pa / 1e3:.0f} kPa \" f\"bond with the pyramid face (no measured value for such a joint)\" ) )",
    "cited_nearby": false,
@@ -1127,11 +1237,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 178,
+   "line": 190,
    "col": 16,
-   "end_line": 183,
+   "end_line": 195,
    "end_col": 17,
-   "cond_line": 177,
+   "cond_line": 189,
    "condition": "phase.edge_type == EdgeType.HATNUB_RAMP and not in_solid_stone",
    "message": "g3_violations.append( soft( f\"Phase '{phase.name}': Hatnub steep-ramp bollards anchored in loose fill \" f\"rather than dressed stone/bedrock risk pull-out shear failure\" ) )",
    "cited_nearby": false,
@@ -1149,11 +1259,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 190,
+   "line": 202,
    "col": 16,
-   "end_line": 196,
+   "end_line": 208,
    "end_col": 17,
-   "cond_line": 189,
+   "cond_line": 201,
    "condition": "fos_wall < 1.2",
    "message": "g3_violations.append( soft( f\"Phase '{phase.name}': gravity retaining wall fails sliding/overturning \" f\"equilibrium (FoS={fos_wall:.2f} < 1.20 at z={h_ramp:.1f} m)\", hard_if=fos_wall < 1.0, ) )",
    "cited_nearby": false,
@@ -1171,11 +1281,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 205,
+   "line": 217,
    "col": 16,
-   "end_line": 211,
+   "end_line": 223,
    "end_col": 17,
-   "cond_line": 204,
+   "cond_line": 216,
    "condition": "fos_bear < 1.2",
    "message": "g3_violations.append( soft( f\"Phase '{phase.name}': eccentric ramp toe bearing {toe_mpa:.2f} MPa exceeds \" f\"fractured rock-mass limit {rockmass_allow_mpa:.1f} MPa (FoS={fos_bear:.2f})\", hard_if=fos_bear < 1.0, ) )",
    "cited_nearby": false,
@@ -1193,11 +1303,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 230,
+   "line": 242,
    "col": 16,
-   "end_line": 235,
+   "end_line": 247,
    "end_col": 17,
-   "cond_line": 226,
+   "cond_line": 238,
    "condition": "g1.granite_ramp is not None and g1.granite_ramp.section.solid",
    "message": "g3_violations.append( soft( f\"Granite ramp: a dry-laid stone ramp {z_g3_meg:.0f} m high is checked as one rigid block \" f\"(bulging, sliding between layers and settlement are not checked)\" ) )",
    "cited_nearby": true,
@@ -1215,11 +1325,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 239,
+   "line": 251,
    "col": 16,
-   "end_line": 245,
+   "end_line": 257,
    "end_col": 17,
-   "cond_line": 238,
+   "cond_line": 250,
    "condition": "fos_meg < 1.2 or fos_meg_bear < 1.2",
    "message": "g3_violations.append( soft( f\"Megalith ramp wall at z={z_g3_meg:.1f} m fails stability/toe bearing \" f\"(wall FoS={fos_meg:.2f}, toe FoS={fos_meg_bear:.2f})\", hard_if=min(fos_meg, fos_meg_bear) < 1.0, ) )",
    "cited_nearby": false,
@@ -1237,11 +1347,11 @@
   {
    "module": "pyramids.engine1.g3_geotech",
    "list": "g3_violations",
-   "line": 262,
+   "line": 274,
    "col": 12,
-   "end_line": 268,
+   "end_line": 280,
    "end_col": 13,
-   "cond_line": 261,
+   "cond_line": 273,
    "condition": "fos_runner < 1.2",
    "message": "g3_violations.append( soft( f\"Monolith '{meg.id}' non-uniform runner contact stress {m_runner_mpa:.2f} MPa \" f\"exceeds sleeper/tafla track limit {allow_runner_mpa:.1f} MPa (FoS={fos_runner:.2f})\", hard_if=fos_runner < 1.",
    "cited_nearby": false,
@@ -2711,11 +2821,11 @@
   {
    "module": "pyramids.engine1.g6_throughput",
    "list": "g6_violations",
-   "line": 568,
+   "line": 582,
    "col": 8,
-   "end_line": 571,
+   "end_line": 585,
    "end_col": 9,
-   "cond_line": 567,
+   "cond_line": 581,
    "condition": "total_years > max_years",
    "message": "g6_violations.append( f\"Total stacking + monolith + temp-works + transition duration ({total_years:.1f} yr) \" f\"exceeds plan limit ({max_years:.1f} yr)\" )",
    "cited_nearby": false,
@@ -2981,32 +3091,32 @@
    "fired": [
     15,
     16,
-    24,
-    26,
-    27,
-    47,
-    57,
-    87,
-    105,
-    106,
-    121,
-    127
+    28,
+    30,
+    31,
+    51,
+    62,
+    92,
+    110,
+    111,
+    126,
+    132
    ],
    "fired_budget": [
-    127
+    132
    ],
    "rescue_set": [
     15,
-    24,
-    26,
-    27,
-    127
+    28,
+    30,
+    31,
+    132
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "fails_on_budgets_only": false
   },
@@ -3016,25 +3126,25 @@
    "years": 29.89,
    "fired": [
     14,
-    29,
-    30,
-    49,
-    105,
-    132,
-    133
+    33,
+    34,
+    54,
+    110,
+    137,
+    138
    ],
    "fired_budget": [
-    132,
-    133
+    137,
+    138
    ],
    "rescue_set": [
-    29,
-    49,
-    132
+    33,
+    54,
+    137
    ],
    "categorical_rescue_set": [
-    29,
-    49
+    33,
+    54
    ],
    "fails_on_budgets_only": false
   },
@@ -3043,21 +3153,21 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 27.43,
    "fired": [
-    29,
-    31,
-    57,
-    121,
-    132
+    33,
+    35,
+    62,
+    126,
+    137
    ],
    "fired_budget": [
-    132
+    137
    ],
    "rescue_set": [
-    29,
-    132
+    33,
+    137
    ],
    "categorical_rescue_set": [
-    29
+    33
    ],
    "fails_on_budgets_only": false
   },
@@ -3067,22 +3177,22 @@
    "years": 35.2,
    "fired": [
     13,
-    30,
-    47,
-    105,
-    106,
-    123,
-    132,
-    133
+    34,
+    51,
+    110,
+    111,
+    128,
+    137,
+    138
    ],
    "fired_budget": [
-    123,
-    132,
-    133
+    128,
+    137,
+    138
    ],
    "rescue_set": [
-    123,
-    132
+    128,
+    137
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -3093,18 +3203,18 @@
    "years": 27.68,
    "fired": [
     16,
-    30,
-    50,
-    51,
-    105,
-    106,
-    132
+    34,
+    55,
+    56,
+    110,
+    111,
+    137
    ],
    "fired_budget": [
-    132
+    137
    ],
    "rescue_set": [
-    132
+    137
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -3112,65 +3222,65 @@
   "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 25.29,
+   "years": 25.28,
    "fired": [
-    29,
-    30,
-    57,
-    87,
-    88,
-    104,
-    115
+    33,
+    34,
+    62,
+    92,
+    93,
+    109,
+    120
    ],
    "fired_budget": [],
    "rescue_set": [
-    29
+    33
    ],
    "categorical_rescue_set": [
-    29
+    33
    ],
    "fails_on_budgets_only": false
   },
   "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 29.45,
+   "years": 29.46,
    "fired": [
     16,
-    29,
-    30,
-    35,
-    47,
-    105,
-    132,
-    133
+    33,
+    34,
+    39,
+    51,
+    110,
+    137,
+    138
    ],
    "fired_budget": [
-    132,
-    133
+    137,
+    138
    ],
    "rescue_set": [
-    29,
-    35,
-    132
+    33,
+    39,
+    137
    ],
    "categorical_rescue_set": [
-    29,
-    35
+    33,
+    39
    ],
    "fails_on_budgets_only": false
   },
   "plans/agent-runs/2026-12-23-dreamer-hide-cushions/plan.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 17.35,
+   "years": 17.36,
    "fired": [
-    29,
-    30,
-    57,
-    87,
-    88,
-    115
+    33,
+    34,
+    62,
+    92,
+    93,
+    120
    ],
    "fired_budget": []
   },
@@ -3179,14 +3289,14 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 18.99,
    "fired": [
-    30,
-    47,
-    48,
-    105,
-    133
+    34,
+    51,
+    52,
+    110,
+    138
    ],
    "fired_budget": [
-    133
+    138
    ]
   },
   "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": {
@@ -3195,52 +3305,71 @@
    "years": 35.2,
    "fired": [
     13,
-    30,
-    47,
-    105,
-    106,
-    123,
-    132,
-    133
+    34,
+    51,
+    110,
+    111,
+    128,
+    137,
+    138
    ],
    "fired_budget": [
-    123,
-    132,
-    133
+    128,
+    137,
+    138
    ],
    "rescue_set": [
-    123,
-    132
+    128,
+    137
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
   },
+  "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 25.62,
+   "fired": [
+    1,
+    14,
+    33,
+    34,
+    51,
+    53,
+    56,
+    110,
+    138
+   ],
+   "fired_budget": [
+    138
+   ]
+  },
   "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
-   "years": 42.83,
+   "years": 42.79,
    "fired": [
-    29,
-    31,
-    54,
-    123,
-    129,
-    132,
-    133
+    33,
+    35,
+    59,
+    128,
+    134,
+    137,
+    138
    ],
    "fired_budget": [
-    123,
-    129,
-    132,
-    133
+    128,
+    134,
+    137,
+    138
    ],
    "rescue_set": [
-    29,
-    123,
-    132
+    33,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    29
+    33
    ],
    "fails_on_budgets_only": false
   },
@@ -3249,18 +3378,18 @@
    "concordance": "ATTESTED",
    "years": 31.18,
    "fired": [
-    29,
-    30,
-    48,
-    132,
-    133
+    33,
+    34,
+    52,
+    137,
+    138
    ],
    "fired_budget": [
-    132,
-    133
+    137,
+    138
    ],
    "rescue_set": [
-    132
+    137
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -3271,11 +3400,11 @@
    "years": 26.3,
    "fired": [
     14,
-    29,
-    30,
-    47,
-    105,
-    122
+    33,
+    34,
+    51,
+    110,
+    127
    ],
    "fired_budget": []
   },
@@ -3285,18 +3414,18 @@
    "years": 27.68,
    "fired": [
     16,
-    30,
-    50,
-    51,
-    105,
-    106,
-    132
+    34,
+    55,
+    56,
+    110,
+    111,
+    137
    ],
    "fired_budget": [
-    132
+    137
    ],
    "rescue_set": [
-    132
+    137
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
@@ -3309,39 +3438,39 @@
     1,
     2,
     12,
-    24,
-    34,
-    39,
-    121,
-    123,
-    124,
+    28,
+    38,
+    43,
+    126,
+    128,
     129,
-    131,
-    132,
-    134
+    134,
+    136,
+    137,
+    139
    ],
    "fired_budget": [
-    123,
-    124,
+    128,
     129,
-    131,
-    132,
-    134
+    134,
+    136,
+    137,
+    139
    ],
    "rescue_set": [
     12,
-    24,
-    34,
-    39,
-    123,
-    124,
-    132
+    28,
+    38,
+    43,
+    128,
+    129,
+    137
    ],
    "categorical_rescue_set": [
     12,
-    24,
-    34,
-    39
+    28,
+    38,
+    43
    ],
    "fails_on_budgets_only": false
   },
@@ -3350,28 +3479,28 @@
    "concordance": "ATTESTED",
    "years": 46.43,
    "fired": [
-    29,
-    30,
-    49,
-    105,
-    123,
-    132,
-    134
+    33,
+    34,
+    54,
+    110,
+    128,
+    137,
+    139
    ],
    "fired_budget": [
-    123,
-    132,
-    134
+    128,
+    137,
+    139
    ],
    "rescue_set": [
-    29,
-    49,
-    123,
-    132
+    33,
+    54,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    29,
-    49
+    33,
+    54
    ],
    "fails_on_budgets_only": false
   },
@@ -3381,34 +3510,34 @@
    "years": 41.78,
    "fired": [
     15,
-    24,
-    25,
-    48,
-    49,
-    104,
-    105,
-    106,
-    121,
-    123,
-    132
+    28,
+    29,
+    52,
+    54,
+    109,
+    110,
+    111,
+    126,
+    128,
+    137
    ],
    "fired_budget": [
-    123,
-    132
+    128,
+    137
    ],
    "rescue_set": [
     15,
-    24,
-    25,
-    49,
-    123,
-    132
+    28,
+    29,
+    54,
+    128,
+    137
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    25,
-    49
+    28,
+    29,
+    54
    ],
    "fails_on_budgets_only": false
   },
@@ -3418,36 +3547,36 @@
    "years": 33.25,
    "fired": [
     15,
-    24,
-    25,
-    48,
-    49,
-    104,
-    105,
-    106,
-    121,
-    123,
-    132,
-    133
+    28,
+    29,
+    52,
+    54,
+    109,
+    110,
+    111,
+    126,
+    128,
+    137,
+    138
    ],
    "fired_budget": [
-    123,
-    132,
-    133
+    128,
+    137,
+    138
    ],
    "rescue_set": [
     15,
-    24,
-    25,
-    49,
-    123,
-    132
+    28,
+    29,
+    54,
+    128,
+    137
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    25,
-    49
+    28,
+    29,
+    54
    ],
    "fails_on_budgets_only": false
   },
@@ -3459,35 +3588,35 @@
     13,
     15,
     18,
-    24,
-    26,
-    27,
-    52,
-    105,
-    106,
-    121,
-    123,
-    129,
-    132
+    28,
+    30,
+    31,
+    57,
+    110,
+    111,
+    126,
+    128,
+    134,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    132
+    128,
+    134,
+    137
    ],
    "rescue_set": [
     15,
-    24,
-    27,
-    52,
-    123,
-    132
+    28,
+    31,
+    57,
+    128,
+    137
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    27,
-    52
+    28,
+    31,
+    57
    ],
    "fails_on_budgets_only": false
   },
@@ -3499,151 +3628,151 @@
     13,
     15,
     18,
-    24,
-    26,
-    27,
-    48,
-    105,
-    106,
-    121,
-    123,
-    129,
-    132
+    28,
+    30,
+    31,
+    52,
+    110,
+    111,
+    126,
+    128,
+    134,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    132
+    128,
+    134,
+    137
    ],
    "rescue_set": [
     15,
-    24,
-    27,
-    123,
-    132
+    28,
+    31,
+    128,
+    137
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    27
+    28,
+    31
    ],
    "fails_on_budgets_only": false
   },
   "plans/baselines/05-scheuring-counterweight.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 69.42,
+   "years": 69.48,
    "fired": [
-    24,
-    80,
-    123,
-    132
+    28,
+    85,
+    128,
+    137
    ],
    "fired_budget": [
-    123,
-    132
+    128,
+    137
    ],
    "rescue_set": [
-    24,
-    80,
-    123,
-    132
+    28,
+    85,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    24,
-    80
+    28,
+    85
    ],
    "fails_on_budgets_only": false
   },
   "plans/baselines/05b-scheuring-steelman-4track.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 41.0,
+   "years": 40.93,
    "fired": [
-    24,
-    123,
-    129,
-    131,
-    132
+    28,
+    128,
+    134,
+    136,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    131,
-    132
+    128,
+    134,
+    136,
+    137
    ],
    "rescue_set": [
-    24,
-    123,
-    132
+    28,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    24
+    28
    ],
    "fails_on_budgets_only": false
   },
   "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 23.3,
+   "years": 23.31,
    "fired": [
     11,
     15,
-    24,
-    26,
-    27,
-    47,
-    105,
-    106,
-    121,
-    122
+    28,
+    30,
+    31,
+    51,
+    110,
+    111,
+    126,
+    127
    ],
    "fired_budget": [],
    "rescue_set": [
     11,
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "categorical_rescue_set": [
     11,
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "fails_on_budgets_only": false
   },
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 23.2,
+   "years": 23.18,
    "fired": [
     11,
     15,
-    24,
-    26,
-    27,
-    47,
-    105,
-    106,
-    121
+    28,
+    30,
+    31,
+    51,
+    110,
+    111,
+    126
    ],
    "fired_budget": [],
    "rescue_set": [
     11,
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "categorical_rescue_set": [
     11,
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "fails_on_budgets_only": false
   },
@@ -3653,31 +3782,31 @@
    "years": 40.86,
    "fired": [
     3,
-    29,
-    31,
-    80,
+    33,
+    35,
     85,
-    121,
-    123,
-    129,
-    132
+    90,
+    126,
+    128,
+    134,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    132
+    128,
+    134,
+    137
    ],
    "rescue_set": [
     3,
-    29,
-    121,
-    123,
-    132
+    33,
+    126,
+    128,
+    137
    ],
    "categorical_rescue_set": [
     3,
-    29,
-    121
+    33,
+    126
    ],
    "fails_on_budgets_only": false
   },
@@ -3687,30 +3816,30 @@
    "years": 66.01,
    "fired": [
     19,
-    24,
-    69,
-    70,
-    80,
-    86,
-    121,
-    123,
-    129,
-    132
+    28,
+    74,
+    75,
+    85,
+    91,
+    126,
+    128,
+    134,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    132
+    128,
+    134,
+    137
    ],
    "rescue_set": [
-    24,
-    69,
-    123,
-    132
+    28,
+    74,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    24,
-    69
+    28,
+    74
    ],
    "fails_on_budgets_only": false
   },
@@ -3719,21 +3848,21 @@
    "concordance": "TENSIONED",
    "years": 38.63,
    "fired": [
-    24,
-    48,
-    91,
-    92,
-    102,
-    133
+    28,
+    52,
+    96,
+    97,
+    107,
+    138
    ],
    "fired_budget": [
-    133
+    138
    ],
    "rescue_set": [
-    24
+    28
    ],
    "categorical_rescue_set": [
-    24
+    28
    ],
    "fails_on_budgets_only": false
   },
@@ -3742,112 +3871,112 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 41.91,
    "fired": [
-    24,
-    48,
-    57,
-    65,
-    121,
-    123,
-    132,
-    133
+    28,
+    52,
+    62,
+    70,
+    126,
+    128,
+    137,
+    138
    ],
    "fired_budget": [
-    123,
-    132,
-    133
+    128,
+    137,
+    138
    ],
    "rescue_set": [
-    24,
-    65,
-    123,
-    132
+    28,
+    70,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    24,
-    65
+    28,
+    70
    ],
    "fails_on_budgets_only": false
   },
   "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 15.82,
+   "years": 15.83,
    "fired": [
-    24,
-    57,
-    87,
-    88,
-    115
+    28,
+    62,
+    92,
+    93,
+    120
    ],
    "fired_budget": [],
    "rescue_set": [
-    24
+    28
    ],
    "categorical_rescue_set": [
-    24
+    28
    ],
    "fails_on_budgets_only": false
   },
   "plans/baselines/12-w4-cast-geopolymer-core.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 28.51,
+   "years": 28.52,
    "fired": [
-    24,
-    41,
-    57,
-    123,
-    129,
-    131,
-    132
+    28,
+    45,
+    62,
+    128,
+    134,
+    136,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    131,
-    132
+    128,
+    134,
+    136,
+    137
    ],
    "rescue_set": [
-    24,
-    123,
-    132
+    28,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    24
+    28
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 21.33,
+   "years": 21.32,
    "fired": [
     15,
-    24,
-    26,
-    27,
-    47,
-    54,
-    87,
-    105,
-    106,
-    132
+    28,
+    30,
+    31,
+    51,
+    59,
+    92,
+    110,
+    111,
+    137
    ],
    "fired_budget": [
-    132
+    137
    ],
    "rescue_set": [
     15,
-    24,
-    26,
-    27,
-    132
+    28,
+    30,
+    31,
+    137
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "fails_on_budgets_only": false
   },
@@ -3857,26 +3986,26 @@
    "years": 29.81,
    "fired": [
     14,
-    29,
-    30,
-    49,
-    105,
-    119,
-    132,
-    133
+    33,
+    34,
+    54,
+    110,
+    124,
+    137,
+    138
    ],
    "fired_budget": [
-    132,
-    133
+    137,
+    138
    ],
    "rescue_set": [
-    29,
-    49,
-    132
+    33,
+    54,
+    137
    ],
    "categorical_rescue_set": [
-    29,
-    49
+    33,
+    54
    ],
    "fails_on_budgets_only": false
   },
@@ -3887,37 +4016,37 @@
    "fired": [
     15,
     16,
-    24,
-    26,
-    27,
-    41,
-    47,
-    62,
-    91,
-    92,
-    105,
-    106,
-    121,
-    127,
-    132
+    28,
+    30,
+    31,
+    45,
+    51,
+    67,
+    96,
+    97,
+    110,
+    111,
+    126,
+    132,
+    137
    ],
    "fired_budget": [
-    127,
-    132
+    132,
+    137
    ],
    "rescue_set": [
     15,
-    24,
-    26,
-    27,
-    127,
-    132
+    28,
+    30,
+    31,
+    132,
+    137
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "fails_on_budgets_only": false
   },
@@ -3926,91 +4055,91 @@
    "concordance": "TENSIONED",
    "years": 43.09,
    "fired": [
-    29,
-    30,
-    48,
-    49,
+    33,
+    34,
+    52,
     54,
-    105,
-    123,
-    132
+    59,
+    110,
+    128,
+    137
    ],
    "fired_budget": [
-    123,
-    132
+    128,
+    137
    ],
    "rescue_set": [
-    29,
-    49,
-    123,
-    132
+    33,
+    54,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    29,
-    49
+    33,
+    54
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 46.44,
+   "years": 46.67,
    "fired": [
-    29,
-    31,
-    54,
-    62,
-    91,
-    92,
-    102,
-    104,
-    123,
-    129,
-    132
+    33,
+    35,
+    59,
+    67,
+    96,
+    97,
+    107,
+    109,
+    128,
+    134,
+    137
    ],
    "fired_budget": [
-    123,
-    129,
-    132
+    128,
+    134,
+    137
    ],
    "rescue_set": [
-    29,
-    123,
-    132
+    33,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    29
+    33
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 22.7,
+   "years": 22.71,
    "fired": [
     15,
     16,
-    24,
-    26,
-    27,
-    47,
+    28,
+    30,
+    31,
     51,
-    105,
-    106,
-    121
+    56,
+    110,
+    111,
+    126
    ],
    "fired_budget": [],
    "rescue_set": [
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "categorical_rescue_set": [
     15,
-    24,
-    26,
-    27
+    28,
+    30,
+    31
    ],
    "fails_on_budgets_only": false
   },
@@ -4019,140 +4148,144 @@
    "concordance": "NOVEL_COMPATIBLE",
    "years": 51.37,
    "fired": [
-    29,
-    30,
-    41,
-    62,
-    91,
-    92,
-    103,
-    104,
-    121,
-    123,
-    127,
-    132
+    33,
+    34,
+    45,
+    67,
+    96,
+    97,
+    108,
+    109,
+    126,
+    128,
+    132,
+    137
    ],
    "fired_budget": [
-    123,
-    127,
-    132
+    128,
+    132,
+    137
    ],
    "rescue_set": [
-    29,
-    123,
-    127,
-    132
+    33,
+    128,
+    132,
+    137
    ],
    "categorical_rescue_set": [
-    29
+    33
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 20.17,
+   "years": 21.38,
    "fired": [
     16,
     22,
-    29,
-    30,
-    49,
-    51,
-    105
+    33,
+    34,
+    54,
+    56,
+    110
    ],
    "fired_budget": [],
    "rescue_set": [
     22,
-    29,
-    49
+    33,
+    54
    ],
    "categorical_rescue_set": [
     22,
-    29,
-    49
+    33,
+    54
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 25.23,
+   "years": 25.2,
    "fired": [
     19,
-    26,
-    29,
     30,
-    47,
-    54,
-    105
+    33,
+    34,
+    51,
+    59,
+    110
    ],
    "fired_budget": [],
    "rescue_set": [
-    26,
-    29
+    30,
+    33
    ],
    "categorical_rescue_set": [
-    26,
-    29
+    30,
+    33
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 41.7,
+   "years": 41.9,
    "fired": [
-    29,
-    31,
-    57,
+    33,
+    35,
     62,
-    87,
-    91,
+    67,
     92,
-    102,
-    104,
-    115,
-    123,
-    132
+    96,
+    97,
+    107,
+    109,
+    120,
+    128,
+    137
    ],
    "fired_budget": [
-    123,
-    132
+    128,
+    137
    ],
    "rescue_set": [
-    29,
-    123,
-    132
+    33,
+    128,
+    137
    ],
    "categorical_rescue_set": [
-    29
+    33
    ],
    "fails_on_budgets_only": false
   },
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 26.43,
+   "years": 27.98,
    "fired": [
     16,
     22,
-    29,
-    30,
-    49,
-    51,
-    105
+    33,
+    34,
+    54,
+    56,
+    110,
+    137
    ],
-   "fired_budget": [],
+   "fired_budget": [
+    137
+   ],
    "rescue_set": [
     22,
-    29,
-    49
+    33,
+    54,
+    137
    ],
    "categorical_rescue_set": [
     22,
-    29,
-    49
+    33,
+    54
    ],
    "fails_on_budgets_only": false
   }
@@ -4211,7 +4344,7 @@
    ]
   },
   "v2.3": {
-   "n_categorical_rules": 9,
+   "n_categorical_rules": 8,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
@@ -4418,6 +4551,17 @@
   },
   "v4.22": {
    "n_categorical_rules": 3,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+    "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
+    "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml",
+    "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+   ]
+  },
+  "v4.24": {
+   "n_categorical_rules": 6,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
     "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
@@ -4647,6 +4791,7 @@
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t02.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t20.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t1_reuse_before_chevrons.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t2_overlapping_south_ramps.yaml": "BUDGET_EXCEEDED",
@@ -4693,6 +4838,7 @@
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/e9_narrowing_ramp.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t20.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/e6_45m_high_back_wall.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/order_wide_screw.yaml": "BUDGET_EXCEEDED",
@@ -4750,6 +4896,7 @@
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t20.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t1_reuse_before_chevrons.yaml": "CONDITIONAL",
@@ -4845,6 +4992,7 @@
    "plans": {
     "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t5_stepped_core_proxy.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -5037,6 +5185,7 @@
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_thin_rope.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timber50.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timberflat.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
@@ -5124,6 +5273,7 @@
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t02.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t20.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t1_reuse_before_chevrons.yaml": "CONDITIONAL",
@@ -5208,6 +5358,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t1_reuse_before_chevrons.yaml": "CONDITIONAL",
@@ -5278,6 +5429,7 @@
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t02.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/tests/t20.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t1_reuse_before_chevrons.yaml": "CONDITIONAL",
@@ -5445,6 +5597,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/t1_reuse_before_chevrons.yaml": "CONDITIONAL",

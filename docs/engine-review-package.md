@@ -1,12 +1,12 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-23, engine `v4.22`):** Google Gemini reviewed `v4.10` to `v4.21`. Not reviewed yet: `v4.22`, which fixes its last findings ([what to check](ai-workflow/gemini-review-v4.21-response.md)). No human outside this project has reviewed it.
+**Status (2026-12-23, engine `v4.24`):** Google Gemini reviewed `v4.10` to `v4.22`. Not reviewed yet: `v4.23`, which fixes its last findings, and `v4.24`, which adds a leaning ramp ([what to check](ai-workflow/gemini-review-v4.22-response.md)). No human outside this project has reviewed it.
 Claude models wrote the engine, the plans and all earlier reviews.
 
 ## What we need from you
 
-The simulator checks whether a building plan for Khufu's pyramid is physically possible. The two ramp plans below miss their 27 years as drawn, one of them by 0.7 years. Three later plans fit under conditions ([results](key-insights-and-caveats.md)). Each also has a version with [designed scaffolding](ai-workflow/staged-levers-design.md) for its levers; the third, the Dreamer, also needs staging for its levers that it does not declare. We want to know
+The simulator checks whether a building plan for Khufu's pyramid is physically possible. The two ramp plans below miss their 27 years as drawn, one of them by 0.7 years. Four later plans fit under conditions ([results](key-insights-and-caveats.md)). Each also has a version with [designed scaffolding](ai-workflow/staged-levers-design.md) for its levers; the third, the Dreamer, also needs staging for its levers that it does not declare. We want to know
 whether those conditions, and the checks behind them, are reasonable. For each question, please say: **agree, too strict, too lenient, or wrong method**, and
 give a better number or formula if you have one. A short answer to questions 1 to 3 helps more than a full review of the rest.
 

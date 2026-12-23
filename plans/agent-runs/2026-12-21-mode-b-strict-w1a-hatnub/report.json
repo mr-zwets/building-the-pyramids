@@ -2,7 +2,7 @@
   "plan_id": "agent3-strict-w1a-v7",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:7562745f25688a82",
+  "input_hash": "sha256:990443bc1e6268be",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",

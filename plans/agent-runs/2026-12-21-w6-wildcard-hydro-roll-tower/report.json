@@ -2,7 +2,7 @@
   "plan_id": "agent2-wildcard-v7",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:db70e8518fb4502d",
+  "input_hash": "sha256:38aa31bad9699614",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",

@@ -2,7 +2,7 @@
   "plan_id": "p1-traditionalist-staged-levers",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:4185cd0c755d89e9",
+  "input_hash": "sha256:3a2fe0d405cc29dc",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "PASS",

@@ -2,7 +2,7 @@
   "plan_id": "p1-mason-two-stepped-ground-ramps",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:042f6e9d2cbc5f97",
+  "input_hash": "sha256:b2a2c3751d2fadb5",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "PASS",

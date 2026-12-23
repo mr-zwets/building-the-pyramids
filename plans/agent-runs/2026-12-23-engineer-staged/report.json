@@ -2,7 +2,7 @@
   "plan_id": "p2-engineer-staged-levers",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:84b15080c7bb861a",
+  "input_hash": "sha256:6162a19d61ce03df",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "N/A",

@@ -2,7 +2,7 @@
   "plan_id": "p1-traditionalist-ledge-ramps",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:9e1f02412d4acccb",
+  "input_hash": "sha256:4cdadc569f6f252d",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "PASS",

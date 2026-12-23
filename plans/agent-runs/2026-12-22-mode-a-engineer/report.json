@@ -2,7 +2,7 @@
   "plan_id": "p2-engineer-ramp-into-summit",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:6008881a3915b887",
+  "input_hash": "sha256:b2b1a41aae8b7a53",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "N/A",

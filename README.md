@@ -35,7 +35,7 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Newer designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.22`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.24`) builds the courses in order,
 so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
@@ -46,14 +46,16 @@ so stone that is cut late can no longer be used early. That made both ramp desig
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it is impossible as drawn. None of these plans has been redesigned since.
 
-**On 23 December four more agents designed plans on `v4.20`.** Their work led to 22 fixes in the simulator (`v4.21`), and a review by Gemini to more (`v4.22`). These are their plans as drawn, on the fixed engine:
+**On 23 December four more agents designed plans on `v4.20`.** Their work led to 22 fixes in the simulator (`v4.21`), and two reviews by Gemini to more (`v4.22`, `v4.23`). These are their plans as drawn, on the fixed engine:
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
 | **One steep ramp** | A 22.75% stepped stone ramp to 101 m carries almost everything; one channel in the edge; levers at the tip | 19 yr (27) | ~17,700 | Possible under 5 conditions. A 101 m dry-stone ramp has never been shown to stand. The time rests on a guess: if crews walking back with empty sledges keep 25 m apart instead of 10, it takes 24 years |
-| **Roads of missing stone** | Two 14 m wide roads are left open in the pyramid itself and filled at the end; almost no ramp | 26 yr (32) | ~15,500 | Only just in time, and in 12% of runs with setbacks. Possible under 14 conditions. Up to three sledges must turn at once, and no filled roads have been found |
+| **Roads of missing stone** | Two 14 m wide roads are left open in the pyramid itself and filled at the end; almost no ramp | 26 yr (32) | ~15,700 | Only just in time, and in 12% of runs with setbacks. Possible under 14 conditions. Up to three sledges must turn at once, and no filled roads have been found |
 | **Two stone ramps on the ground** | Strictly attested methods only: two solid stone ramps on the south side, then levers | 31 yr (38) | ~10,900 | Too slow for its 27 years: its levers can work only on the side where blocks arrive |
-| **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 17 yr (22) | ~21,700 | Possible under 16 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
+| **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 17 yr (22) | ~21,800 | Possible under 16 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
+
+**A ramp that leans on the pyramid but stands on the ground** (an idea ascribed to Stadelmann, sizes ours) was added in `v4.24`. It stays up without a joint with the face, but takes over a million m³ of rubble and saves no time: 26 years (slow case 32) with it, 26 without. It is possible under 12 conditions ([plan](plans/agent-runs/2026-12-23-leaning-rubble-ramp/trace.md)).
 
 **27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 3% of runs with setbacks for 27 years, 33% for 30 and 83% for 34.
 The first reaches 4% at 34 years and 56% at 40 ([details](docs/sites/giza-khufu.md)).
@@ -96,7 +98,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.18`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the last fixes have not been checked again yet. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.22`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the last fixes have not been checked again yet. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

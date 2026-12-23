@@ -13,14 +13,15 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 27.4 yr | 31.3 / 35.4 yr | 5% | 0% | 0.59M m³ | 8.6 TJ | 21,032 | 6 | G2, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 35.2 yr | 39.4 / 44.6 yr | 0% | 11% | 0.88M m³ | 9.6 TJ | 13,759 | 3 | G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 27.7 yr | 31.2 / 35.0 yr | 4% | 33% | 0.52M m³ | 8.7 TJ | 11,758 | 0 | G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 25.3 yr | 27.5 / 30.7 yr | 84% | 0% | 0.06M m³ | 13.9 TJ | 12,287 | 11 | G2 | `TENSIONED` |
-| `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 29.4 yr | 32.8 / 36.7 yr | 0% | 0% | 0.98M m³ | 10.0 TJ | 15,321 | 2 | G2, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-dreamer-hide-cushions` | `mode_a_sandbox` / `open` | **CONDITIONAL** (91%, 16 conditions) (N/A) | 17.4 yr | 19.4 / 21.8 yr | 100% | 67% | 0.06M m³ | 29.2 TJ | 21,685 | 4 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 25.3 yr | 27.4 / 30.7 yr | 85% | 0% | 0.06M m³ | 14.2 TJ | 12,389 | 11 | G2 | `TENSIONED` |
+| `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 29.5 yr | 32.8 / 36.7 yr | 0% | 0% | 0.98M m³ | 10.1 TJ | 15,353 | 2 | G2, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-dreamer-hide-cushions` | `mode_a_sandbox` / `open` | **CONDITIONAL** (91%, 16 conditions) (N/A) | 17.4 yr | 19.4 / 21.8 yr | 100% | 67% | 0.06M m³ | 29.5 TJ | 21,750 | 4 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-23-engineer-one-steep-ramp` | `mode_a_sandbox` / `open` | **CONDITIONAL** (34%, 5 conditions) (N/A) | 19.0 yr | 22.5 / 26.6 yr | 92% | 44% | 0.58M m³ | 8.4 TJ | 17,652 | 2 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-23-engineer-staged` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 35.2 yr | 39.4 / 44.6 yr | 0% | 11% | 0.88M m³ | 9.6 TJ | 13,759 | 3 | G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 42.8 yr | 48.9 / 56.4 yr | 0% | 0% | 0.36M m³ | 8.9 TJ | 33,551 | 1 | G2, G6, G7 | `ATTESTED` |
+| `2026-12-23-leaning-rubble-ramp` | `mode_a_sandbox` / `open` | **CONDITIONAL** (26%, 12 conditions) (N/A) | 25.6 yr | 28.6 / 31.6 yr | 22% | 67% | 1.55M m³ | 9.3 TJ | 15,417 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 42.8 yr | 48.8 / 56.3 yr | 0% | 0% | 0.36M m³ | 9.3 TJ | 33,738 | 1 | G2, G6, G7 | `ATTESTED` |
 | `2026-12-23-mason-two-stone-ramps` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 31.2 yr | 34.5 / 38.0 yr | 0% | 33% | 0.64M m³ | 8.3 TJ | 10,870 | 0 | G7 | `ATTESTED` |
-| `2026-12-23-sequencer-road-of-missing-stone` | `mode_a_sandbox` / `open` | **CONDITIONAL** (19%, 14 conditions) (N/A) | 26.3 yr | 29.1 / 32.2 yr | 12% | 56% | 0.01M m³ | 11.1 TJ | 15,512 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-23-sequencer-road-of-missing-stone` | `mode_a_sandbox` / `open` | **CONDITIONAL** (19%, 14 conditions) (N/A) | 26.3 yr | 29.2 / 32.2 yr | 12% | 56% | 0.01M m³ | 11.6 TJ | 15,692 | 2 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-23-traditionalist-staged` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 27.7 yr | 31.2 / 35.0 yr | 4% | 33% | 0.52M m³ | 8.7 TJ | 11,758 | 0 | G7 | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
@@ -71,7 +72,7 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 ### `2026-12-23-dreamer-hide-cushions` (`p4-dreamer-skin-bag-stairs`)
 - **Description:** Air-filled ox-hide cushions lift blocks up stairs on all four faces; levers finish the tip.
 - **Assumption Deviations from strict W1a (4):** quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:skin_bag_stair, novel:skin_bag_beam_lift
-- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (100%), duration_cap→`<=20.0 yr (20 yr)` (65%), calendar_and_shift→`300 d/yr x 8.5 h` (100%), shifts_per_day→`1 shift` (100%), climate_and_nile→`arid + seasonal Nile` (100%), draft_animals→`zero oxen/elephants` (100%)
+- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (100%), duration_cap→`<=20.0 yr (20 yr)` (64%), calendar_and_shift→`300 d/yr x 8.5 h` (100%), shifts_per_day→`1 shift` (100%), climate_and_nile→`arid + seasonal Nile` (100%), draft_animals→`zero oxen/elephants` (100%)
 - **Tightening Ratchet — Breaks or Drops <50%:** quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (slow)
 
 ### `2026-12-23-engineer-one-steep-ramp` (`p2-engineer-steep-ramp-and-edge-channel`)
@@ -85,6 +86,12 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Assumption Deviations from strict W1a (3):** quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:ramp_stone_becomes_upper_core
 - **Tightening Ratchet — Survives (≥50% on-time):** None
 - **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (G6,G7), climate_and_nile→`arid + seasonal Nile` (G6,G7), draft_animals→`zero oxen/elephants` (G6,G7), labor_regime→`coerced_slaves` (G6,G7)
+
+### `2026-12-23-leaning-rubble-ramp` (`p3-leaning-rubble-ramp`)
+- **Description:** Stone ramp on the south side to 65 m for blocks and all granite; then a rubble ramp that leans on the south and east faces but stands on the ground, to 86 m; then one open channel in the edge; levers for the tip. No joint with the face is needed.
+- **Assumption Deviations from strict W1a (2):** quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (slow), duration_cap→`<=27.0 yr (27 yr)` (slow), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (slow), shifts_per_day→`1 shift` (slow), quarry_benches→`1 bench (Dubray)` (G7), climate_and_nile→`arid + seasonal Nile` (slow), draft_animals→`zero oxen/elephants` (slow), labor_regime→`coerced_slaves` (G6,G7)
 
 ### `2026-12-23-levers-granite-ramp` (`levers-granite-ramp`)
 - **Description:** Every ordinary block goes up step by step with levers on three faces; a straight south ramp to 65 m carries only the granite. Baseline 07 with two changes: the granite route, and no levers on the face the ramp covers.

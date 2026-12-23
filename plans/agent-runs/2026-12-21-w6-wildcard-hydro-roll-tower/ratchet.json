@@ -114,8 +114,8 @@
       "axis": "labor_regime",
       "tightened_to": "coerced_slaves",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 45.11,
-      "p90_years": 58.53,
+      "years_base": 45.12,
+      "p90_years": 58.54,
       "on_time_probability": 0.0,
       "failing_gates": [
         "G2",
