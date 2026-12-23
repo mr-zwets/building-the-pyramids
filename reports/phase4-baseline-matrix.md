@@ -6,26 +6,25 @@ Generated deterministically via `uv run pyramids phase4`.
 
 | Plan | Physics | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Headcount | Failing Gates | Top Shadow-Price Lever | Concordance |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
-| `01-straight-ramp-full` | **PHYSICALLY_BLOCKED** | 96.8 yr | 103.9 / 111.5 yr | 0% | 0% | 22.64M m³ | 31.7 TJ | 19,763 | G1, G2, G5, G6, G7 | `working_days_plus10pct` (-8.79 yr) | `ATTESTED` |
-| `02-hybrid-external-ramp` | **BUDGET_EXCEEDED** | 27.4 yr | 32.0 / 35.6 yr | 2% | 44% | 1.04M m³ | 11.3 TJ | 14,993 | G6, G7 | `working_days_plus10pct` (-2.41 yr) | `ATTESTED` |
-| `03-hatnub-steep-ramp` | **PHYSICALLY_BLOCKED** | 38.9 yr | 47.8 / 54.7 yr | 0% | 0% | 0.52M m³ | 10.1 TJ | 7,020 | G5, G6, G7 | `phase0_lanes_up_plus1` (-6.27 yr) | `ATTESTED` |
-| `03b-hatnub-plus-counterweight` | **BUDGET_EXCEEDED** | 32.2 yr | 39.3 / 45.0 yr | 0% | 0% | 0.65M m³ | 10.1 TJ | 7,852 | G6, G7 | `working_days_plus10pct` (-2.89 yr) | `NOVEL_COMPATIBLE` |
-| `04-houdin-internal-spiral` | **PHYSICALLY_BLOCKED** | 36.8 yr | 45.5 / 53.5 yr | 0% | 0% | 0.60M m³ | 12.2 TJ | 9,258 | G3, G6, G7 | `working_days_plus10pct` (-3.32 yr) | `NOVEL_COMPATIBLE` |
-| `04b-houdin-steelman-2shift` | **PASS** (27%) | 16.0 yr | 22.6 / 25.4 yr | 96% | 67% | 0.56M m³ | 12.2 TJ | 18,077 | — | `working_days_plus10pct` (-1.42 yr) | `NOVEL_COMPATIBLE` |
-| `05-scheuring-counterweight` | **PHYSICALLY_BLOCKED** | 68.2 yr | 80.5 / 92.7 yr | 0% | 0% | 0.02M m³ | 8.0 TJ | 5,898 | G4, G6, G7 | `phase0_lanes_up_plus1` (-9.80 yr) | `NOVEL_COMPATIBLE` |
-| `05b-scheuring-steelman-4track` | **BUDGET_EXCEEDED** | 38.1 yr | 44.4 / 51.0 yr | 0% | 0% | 0.02M m³ | 8.0 TJ | 11,765 | G6, G7 | `working_days_plus10pct` (-3.45 yr) | `NOVEL_COMPATIBLE` |
-| `06-rosell-roig-edge-ramp` | **PHYSICALLY_BLOCKED** | 20.8 yr | 24.9 / 28.2 yr | 76% | 0% | 0.01M m³ | 9.9 TJ | 8,444 | G5 | `phase0_lanes_up_plus1` (-5.17 yr) | `NOVEL_COMPATIBLE` |
-| `06b-rosell-roig-steelman` | **PASS** (21%) | 19.3 yr | 23.4 / 26.4 yr | 94% | 67% | 0.01M m³ | 10.0 TJ | 8,945 | — | `phase0_lanes_up_plus1` (-4.09 yr) | `NOVEL_COMPATIBLE` |
-| `07-herodotus-levers-only` | **PHYSICALLY_BLOCKED** | 25.5 yr | 29.9 / 34.3 yr | 21% | 0% | 0.02M m³ | 7.4 TJ | 17,342 | G2, G4, G5 | `working_days_plus10pct` (-2.32 yr) | `ATTESTED` |
-| `08-water-lock-elevator` | **PHYSICALLY_BLOCKED** | 64.4 yr | 74.6 / 86.0 yr | 0% | 0% | 0.02M m³ | 152.6 TJ | 21,910 | G2, G4, G5, G6, G7 | `phase0_lanes_up_plus1` (-21.00 yr) | `TENSIONED` |
-| `09-green-sahara-elephants` | **PHYSICALLY_BLOCKED** | 38.3 yr | 45.6 / 51.0 yr | 100% | 0% | 1.17M m³ | 11.0 TJ | 6,076 | G5 | `phase0_lanes_up_plus1` (-4.04 yr) | `TENSIONED` |
-| `10-wildcard-novel-cradle` | **PHYSICALLY_BLOCKED** | 37.9 yr | 45.5 / 51.8 yr | 0% | 0% | 1.24M m³ | 11.0 TJ | 9,177 | G4, G5, G6, G7 | `working_days_plus10pct` (-3.39 yr) | `NOVEL_COMPATIBLE` |
-| `11-w3-ancient-high-tech-hybrid` | **PASS** (81%) | 11.5 yr | 14.7 / 16.8 yr | 98% | 67% | 0.04M m³ | 7.4 TJ | 13,179 | — | `phase0_lanes_up_plus1` (-1.80 yr) | `TENSIONED` |
-| `12-w4-cast-geopolymer-core` | **PHYSICALLY_BLOCKED** | 26.6 yr | 30.9 / 35.5 yr | 11% | 0% | 0.04M m³ | 13.1 TJ | 9,819 | G2, G7 | `phase0_lanes_up_plus1` (-8.15 yr) | `TENSIONED` |
+| `01-straight-ramp-full` | **PHYSICALLY_BLOCKED** | 75.4 yr | 79.1 / 84.4 yr | 0% | 0% | 22.64M m³ | 31.7 TJ | 14,982 | G2, G6, G7 | `quarry_benches_plus1` (-14.13 yr) | `ATTESTED` |
+| `02-hybrid-external-ramp` | **PHYSICALLY_BLOCKED** | 27.6 yr | 32.7 / 38.8 yr | 7% | 0% | 0.53M m³ | 11.2 TJ | 18,335 | G3, G6, G7 | `working_days_plus10pct` (-2.42 yr) | `ATTESTED` |
+| `03-hatnub-steep-ramp` | **PHYSICALLY_BLOCKED** | 31.5 yr | 41.0 / 48.4 yr | 0% | 0% | 0.21M m³ | 9.9 TJ | 9,201 | G3, G6, G7 | `phase0_lanes_up_plus1` (-6.05 yr) | `ATTESTED` |
+| `03b-hatnub-plus-counterweight` | **PHYSICALLY_BLOCKED** | 24.4 yr | 30.1 / 35.6 yr | 24% | 0% | 0.34M m³ | 10.0 TJ | 9,961 | G3 | `phase0_lanes_up_plus1` (-2.74 yr) | `NOVEL_COMPATIBLE` |
+| `04-houdin-internal-spiral` | **PHYSICALLY_BLOCKED** | 94.4 yr | 116.3 / 138.4 yr | 0% | 0% | 0.59M m³ | 12.2 TJ | 10,743 | G3, G6, G7 | `working_days_plus10pct` (-8.55 yr) | `NOVEL_COMPATIBLE` |
+| `04b-houdin-steelman-2shift` | **BUDGET_EXCEEDED** | 31.8 yr | 39.3 / 46.4 yr | 0% | 0% | 0.29M m³ | 12.2 TJ | 18,414 | G6, G7 | `working_days_plus10pct` (-2.80 yr) | `NOVEL_COMPATIBLE` |
+| `05-scheuring-counterweight` | **PHYSICALLY_BLOCKED** | 68.8 yr | 81.1 / 93.3 yr | 0% | 0% | 0.02M m³ | 8.0 TJ | 6,012 | G4, G6, G7 | `phase0_lanes_up_plus1` (-9.80 yr) | `NOVEL_COMPATIBLE` |
+| `05b-scheuring-steelman-4track` | **BUDGET_EXCEEDED** | 38.7 yr | 45.0 / 51.6 yr | 0% | 0% | 0.02M m³ | 8.0 TJ | 11,863 | G6, G7 | `phase0_lanes_up_plus1` (-3.46 yr) | `NOVEL_COMPATIBLE` |
+| `06-rosell-roig-edge-ramp` | **PHYSICALLY_BLOCKED** | 17.2 yr | 20.6 / 22.9 yr | 98% | 0% | 0.01M m³ | 9.9 TJ | 10,287 | G2 | `working_days_plus10pct` (-1.56 yr) | `NOVEL_COMPATIBLE` |
+| `06b-rosell-roig-steelman` | **PHYSICALLY_BLOCKED** | 17.1 yr | 19.5 / 21.8 yr | 98% | 0% | 0.01M m³ | 10.0 TJ | 10,799 | G2 | `working_days_plus10pct` (-1.49 yr) | `NOVEL_COMPATIBLE` |
+| `07-herodotus-levers-only` | **BUDGET_EXCEEDED** | 38.2 yr | 44.4 / 51.0 yr | 0% | 0% | 0.02M m³ | 7.4 TJ | 17,091 | G6, G7 | `working_days_plus10pct` (-3.41 yr) | `ATTESTED` |
+| `08-water-lock-elevator` | **PHYSICALLY_BLOCKED** | 64.9 yr | 75.2 / 86.7 yr | 0% | 0% | 0.02M m³ | 152.6 TJ | 22,035 | G2, G4, G6, G7 | `phase0_lanes_up_plus1` (-21.00 yr) | `TENSIONED` |
+| `09-green-sahara-elephants` | **CONDITIONAL** (43%, 4 conditions) | 32.4 yr | 39.0 / 43.8 yr | 100% | 67% | 0.47M m³ | 10.7 TJ | 7,285 | — | `phase0_lanes_up_plus1` (-3.63 yr) | `TENSIONED` |
+| `10-wildcard-novel-cradle` | **PHYSICALLY_BLOCKED** | 32.1 yr | 39.0 / 44.7 yr | 0% | 0% | 0.54M m³ | 10.7 TJ | 11,759 | G4, G6, G7 | `working_days_plus10pct` (-2.86 yr) | `NOVEL_COMPATIBLE` |
+| `11-w3-ancient-high-tech-hybrid` | **CONDITIONAL** (79%, 3 conditions) | 12.0 yr | 15.2 / 17.3 yr | 98% | 67% | 0.04M m³ | 7.4 TJ | 13,355 | — | `working_days_plus10pct` (-1.03 yr) | `TENSIONED` |
+| `12-w4-cast-geopolymer-core` | **BUDGET_EXCEEDED** | 27.1 yr | 31.4 / 36.1 yr | 6% | 44% | 0.04M m³ | 13.1 TJ | 10,053 | G6, G7 | `phase0_lanes_up_plus1` (-8.19 yr) | `TENSIONED` |
 
 ## 2. 2,000-Point Coupled Phase-Diagram Sweep (`04b-houdin-steelman-2shift`)
 
 - **Points evaluated:** `2,000` (`workforce × shift_hours × working_days × quarry_benches`)
-- **Wall-clock time:** **`2.20 s`** (1.10 ms/point single-threaded)
-- **Feasible region:** `606 / 2,000` points pass (`30.3%`)
-- **Fastest passing build in sweep:** `11.33` yr
+- **Feasible region:** `210 / 2,000` points pass (`10.5%`)
+- **Fastest passing build in sweep:** `21.35` yr

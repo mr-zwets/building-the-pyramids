@@ -9,37 +9,37 @@
     "max_megalith_t": 0.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "PASS",
-        "years_base": 11.28,
-        "p90_years": 16.02,
+        "verdict": "CONDITIONAL",
+        "years_base": 9.07,
+        "p90_years": 13.83,
         "on_time_probability": 1.0,
-        "headcount": 6662,
+        "headcount": 7713,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 477460.9,
-        "energy_tj": 0.81,
+        "temp_fill_m3": 241783.2,
+        "energy_tj": 0.74,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): Phase 'apex_lever_tier': levers work from steps only 0.53 m deep near the top (the scaffolding this needs is not designed or charged)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 7.72,
-        "p90_years": 11.92,
+        "verdict": "CONDITIONAL",
+        "years_base": 5.96,
+        "p90_years": 10.28,
         "on_time_probability": 1.0,
-        "headcount": 7288,
+        "headcount": 8699,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 476177.6,
-        "energy_tj": 0.81,
+        "temp_fill_m3": 237666.0,
+        "energy_tj": 0.74,
         "failing_gates": [],
         "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 13.0,
-        "p90_years": 18.83,
+        "years_base": 10.93,
+        "p90_years": 15.47,
         "on_time_probability": 1.0,
-        "headcount": 3122,
+        "headcount": 3499,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 5000.0,
@@ -47,14 +47,14 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=+1.02 at z=55 m): Phase 'ier_4channel_helical': recessed IER vertical pitch 1.72 m at Course 95 < 2.50 m minimum headroom"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.75 at z=55 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 1.72 m at Course 95 < required 6.96 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 13.37,
-        "p90_years": 21.3,
+        "verdict": "CONDITIONAL",
+        "years_base": 13.96,
+        "p90_years": 21.89,
         "on_time_probability": 0.98,
-        "headcount": 3053,
+        "headcount": 3104,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
@@ -74,37 +74,39 @@
     "max_megalith_t": 0.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "PASS",
-        "years_base": 10.89,
-        "p90_years": 15.59,
+        "verdict": "HARD_FAIL",
+        "years_base": 9.07,
+        "p90_years": 13.04,
         "on_time_probability": 1.0,
-        "headcount": 9455,
+        "headcount": 10612,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 497789.6,
-        "energy_tj": 2.25,
-        "failing_gates": [],
-        "top_bottleneck": "G2 (PASS, margin=+0.25 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "temp_fill_m3": 262701.6,
+        "energy_tj": 2.19,
+        "failing_gates": [
+          "G3"
+        ],
+        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.73 at z=77 m): Phase 'upper_spiral_wrap': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 28 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 7.58,
-        "p90_years": 11.16,
+        "verdict": "CONDITIONAL",
+        "years_base": 6.67,
+        "p90_years": 10.97,
         "on_time_probability": 1.0,
-        "headcount": 11849,
+        "headcount": 13548,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 494213.2,
-        "energy_tj": 2.32,
+        "temp_fill_m3": 246191.0,
+        "energy_tj": 2.25,
         "failing_gates": [],
         "top_bottleneck": "G2 (PASS, margin=+0.25 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 7.38,
-        "p90_years": 11.81,
+        "years_base": 6.61,
+        "p90_years": 10.59,
         "on_time_probability": 1.0,
-        "headcount": 5449,
+        "headcount": 6698,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 7332.0,
@@ -112,20 +114,20 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=+0.50 at z=92 m): Phase 'ier_4channel_helical': recessed IER vertical pitch 2.20 m at Course 114 < 2.50 m minimum headroom"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.73 at z=80 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 2.20 m at Course 114 < required 8.15 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 6.79,
-        "p90_years": 11.08,
+        "verdict": "CONDITIONAL",
+        "years_base": 7.39,
+        "p90_years": 11.69,
         "on_time_probability": 1.0,
-        "headcount": 5054,
+        "headcount": 5060,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
         "energy_tj": 1.51,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.60 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (PASS, margin=+0.63 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   },
@@ -139,56 +141,60 @@
     "max_megalith_t": 0.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "PASS",
-        "years_base": 17.02,
-        "p90_years": 23.42,
+        "verdict": "HARD_FAIL",
+        "years_base": 17.03,
+        "p90_years": 22.87,
         "on_time_probability": 0.98,
-        "headcount": 13788,
+        "headcount": 15146,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 506931.3,
-        "energy_tj": 6.01,
-        "failing_gates": [],
-        "top_bottleneck": "G2 (PASS, margin=+0.30 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "temp_fill_m3": 271488.4,
+        "energy_tj": 5.94,
+        "failing_gates": [
+          "G3"
+        ],
+        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.66 at z=88 m): Phase 'upper_spiral_wrap': ramp body slides on the 48.0 deg pyramid face (FoS=0.54 < 1.20); needs 36 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 10.85,
-        "p90_years": 16.04,
-        "on_time_probability": 1.0,
-        "headcount": 14400,
+        "verdict": "CONDITIONAL",
+        "years_base": 16.31,
+        "p90_years": 24.36,
+        "on_time_probability": 0.98,
+        "headcount": 14825,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 491554.8,
-        "energy_tj": 6.27,
+        "temp_fill_m3": 243618.6,
+        "energy_tj": 6.2,
         "failing_gates": [],
         "top_bottleneck": "G2 (PASS, margin=+0.30 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
       },
       "C_rosell_roig_ier": {
-        "verdict": "PASS",
-        "years_base": 14.76,
-        "p90_years": 20.31,
-        "on_time_probability": 0.99,
-        "headcount": 6429,
+        "verdict": "HARD_FAIL",
+        "years_base": 11.71,
+        "p90_years": 16.24,
+        "on_time_probability": 1.0,
+        "headcount": 8088,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 8376.8,
         "energy_tj": 5.23,
-        "failing_gates": [],
-        "top_bottleneck": "G2 (PASS, margin=+0.39 at z=105 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "failing_gates": [
+          "G2"
+        ],
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.53 at z=92 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.34 m at Course 123 < required 7.11 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 13.61,
-        "p90_years": 19.05,
+        "verdict": "CONDITIONAL",
+        "years_base": 14.2,
+        "p90_years": 19.69,
         "on_time_probability": 1.0,
-        "headcount": 5893,
+        "headcount": 5928,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
         "energy_tj": 4.2,
         "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.50 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "top_bottleneck": "G6 (PASS, margin=+0.47 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
       }
     }
   },
@@ -202,56 +208,60 @@
     "max_megalith_t": 0.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "PASS",
-        "years_base": 18.76,
-        "p90_years": 25.46,
-        "on_time_probability": 0.94,
-        "headcount": 14133,
+        "verdict": "HARD_FAIL",
+        "years_base": 18.58,
+        "p90_years": 25.08,
+        "on_time_probability": 0.97,
+        "headcount": 15568,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 499376.2,
-        "energy_tj": 6.69,
-        "failing_gates": [],
-        "top_bottleneck": "G2 (PASS, margin=+0.30 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "temp_fill_m3": 267910.8,
+        "energy_tj": 6.62,
+        "failing_gates": [
+          "G3"
+        ],
+        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.56 at z=88 m): Phase 'upper_spiral_wrap': ramp body slides on the 43.4 deg pyramid face (FoS=0.64 < 1.20); needs 26 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 12.02,
-        "p90_years": 17.56,
-        "on_time_probability": 1.0,
-        "headcount": 14298,
+        "verdict": "CONDITIONAL",
+        "years_base": 17.5,
+        "p90_years": 26.67,
+        "on_time_probability": 0.92,
+        "headcount": 14979,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 486762.7,
-        "energy_tj": 6.95,
+        "temp_fill_m3": 239919.8,
+        "energy_tj": 6.88,
         "failing_gates": [],
-        "top_bottleneck": "G2 (PASS, margin=+0.30 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "top_bottleneck": "G7 (PASS, margin=+0.25 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       },
       "C_rosell_roig_ier": {
-        "verdict": "PASS",
-        "years_base": 17.45,
-        "p90_years": 23.82,
-        "on_time_probability": 0.98,
-        "headcount": 6363,
+        "verdict": "HARD_FAIL",
+        "years_base": 13.43,
+        "p90_years": 18.27,
+        "on_time_probability": 1.0,
+        "headcount": 7982,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 8400.0,
         "energy_tj": 5.79,
-        "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.35 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "failing_gates": [
+          "G2"
+        ],
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.44 at z=92 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.37 m at Course 127 < required 6.05 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 16.06,
-        "p90_years": 22.37,
+        "verdict": "CONDITIONAL",
+        "years_base": 16.65,
+        "p90_years": 22.96,
         "on_time_probability": 0.98,
-        "headcount": 5857,
+        "headcount": 5900,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
         "energy_tj": 4.66,
         "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.41 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "top_bottleneck": "G6 (PASS, margin=+0.38 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
       }
     }
   },
@@ -266,58 +276,62 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 29.99,
-        "p90_years": 40.63,
+        "years_base": 31.39,
+        "p90_years": 43.0,
         "on_time_probability": 0.01,
-        "headcount": 17604,
+        "headcount": 20577,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 1056566.6,
-        "energy_tj": 11.37,
+        "temp_fill_m3": 482530.0,
+        "energy_tj": 11.31,
         "failing_gates": [
           "G2",
+          "G3",
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G6 (HARD_FAIL, margin=-0.11 at z=1 m): Total stacking + monolith + temp-works + transition duration (30.0 yr) exceeds plan limit (27.0 yr)"
+        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.73 at z=124 m): Phase 'upper_spiral_wrap': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 46 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 16.37,
-        "p90_years": 26.07,
-        "on_time_probability": 0.94,
-        "headcount": 17159,
+        "verdict": "HARD_FAIL",
+        "years_base": 33.59,
+        "p90_years": 49.05,
+        "on_time_probability": 0.0,
+        "headcount": 17088,
         "granite_prep_years": 6.44,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 482125.1,
-        "energy_tj": 12.23,
-        "failing_gates": [],
-        "top_bottleneck": "G5 (MARGINAL, margin=+0.02 at z=47 m): Traction, Crew/Animal Density & Runaway Safety"
+        "temp_fill_m3": 241355.5,
+        "energy_tj": 12.16,
+        "failing_gates": [
+          "G6",
+          "G7"
+        ],
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.58 at z=0 m): Coupled schedule (33.6 yr incl. 0.0 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 20.17,
-        "p90_years": 27.53,
-        "on_time_probability": 0.84,
-        "headcount": 8714,
+        "years_base": 16.89,
+        "p90_years": 22.52,
+        "on_time_probability": 0.98,
+        "headcount": 10585,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 11727.2,
         "energy_tj": 10.0,
         "failing_gates": [
-          "G5"
+          "G2"
         ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.09 at z=147 m): Phase 'ier_4channel_helical': requires 98 haulers per block, exceeding approach lane packing capacity (89)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.59 at z=129 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.33 m at Course 184 < required 8.15 m (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "HARD_FAIL",
-        "years_base": 23.51,
-        "p90_years": 31.69,
-        "on_time_probability": 0.27,
-        "headcount": 8172,
+        "years_base": 20.06,
+        "p90_years": 27.89,
+        "on_time_probability": 0.79,
+        "headcount": 11162,
         "granite_prep_years": 0.91,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 1067628.4,
+        "temp_fill_m3": 592057.8,
         "energy_tj": 7.63,
         "failing_gates": [
           "G2"
@@ -336,56 +350,60 @@
     "max_megalith_t": 20.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "PASS",
-        "years_base": 23.54,
-        "p90_years": 32.13,
-        "on_time_probability": 0.27,
-        "headcount": 18253,
+        "verdict": "HARD_FAIL",
+        "years_base": 25.91,
+        "p90_years": 36.57,
+        "on_time_probability": 0.03,
+        "headcount": 19894,
         "granite_prep_years": 3.28,
-        "granite_stall_years": 0.31,
-        "temp_fill_m3": 528722.3,
-        "energy_tj": 8.61,
-        "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.13 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "granite_stall_years": 0.11,
+        "temp_fill_m3": 294210.6,
+        "energy_tj": 8.54,
+        "failing_gates": [
+          "G3"
+        ],
+        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.75 at z=120 m): Phase 'upper_spiral_wrap': ramp body slides on the 53.1 deg pyramid face (FoS=0.45 < 1.20); needs 48 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 14.57,
-        "p90_years": 23.29,
-        "on_time_probability": 0.98,
-        "headcount": 16992,
+        "verdict": "CONDITIONAL",
+        "years_base": 26.66,
+        "p90_years": 39.69,
+        "on_time_probability": 0.06,
+        "headcount": 16822,
         "granite_prep_years": 2.98,
-        "granite_stall_years": 0.43,
-        "temp_fill_m3": 497410.5,
-        "energy_tj": 9.38,
+        "granite_stall_years": 0.0,
+        "temp_fill_m3": 246994.4,
+        "energy_tj": 9.31,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.25 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=-0.21 at z=0 m): Total biomass fuel (168.9 kt: 13.8 kt mortar + 155.1 kt camp/forging) exceeds late_ahp_arid ceiling (140.0 kt)"
       },
       "C_rosell_roig_ier": {
-        "verdict": "PASS",
-        "years_base": 18.39,
-        "p90_years": 25.08,
+        "verdict": "HARD_FAIL",
+        "years_base": 15.66,
+        "p90_years": 21.01,
         "on_time_probability": 0.98,
-        "headcount": 8635,
+        "headcount": 10609,
         "granite_prep_years": 3.28,
-        "granite_stall_years": 0.44,
+        "granite_stall_years": 0.68,
         "temp_fill_m3": 11480.0,
         "energy_tj": 7.5,
-        "failing_gates": [],
-        "top_bottleneck": "G2 (PASS, margin=+0.30 at z=144 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "failing_gates": [
+          "G2"
+        ],
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.63 at z=126 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 3.20 m at Course 174 < required 8.53 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 16.91,
-        "p90_years": 23.53,
+        "verdict": "CONDITIONAL",
+        "years_base": 17.49,
+        "p90_years": 24.13,
         "on_time_probability": 0.98,
-        "headcount": 7682,
+        "headcount": 7741,
         "granite_prep_years": 0.56,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 19305.0,
         "energy_tj": 5.52,
         "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.37 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "top_bottleneck": "G6 (PASS, margin=+0.35 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
       }
     }
   },
@@ -399,37 +417,39 @@
     "max_megalith_t": 7.2,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "PASS",
-        "years_base": 21.77,
-        "p90_years": 28.64,
-        "on_time_probability": 0.76,
-        "headcount": 6606,
+        "verdict": "HARD_FAIL",
+        "years_base": 20.37,
+        "p90_years": 27.24,
+        "on_time_probability": 0.89,
+        "headcount": 7369,
         "granite_prep_years": 17.06,
-        "granite_stall_years": 11.85,
-        "temp_fill_m3": 487932.7,
-        "energy_tj": 0.71,
-        "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
+        "granite_stall_years": 12.12,
+        "temp_fill_m3": 247914.6,
+        "energy_tj": 0.64,
+        "failing_gates": [
+          "G3"
+        ],
+        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.72 at z=55 m): Phase 'upper_spiral_wrap': ramp body slides on the 51.3 deg pyramid face (FoS=0.48 < 1.20); needs 27 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
-        "verdict": "PASS",
-        "years_base": 18.86,
-        "p90_years": 25.36,
+        "verdict": "CONDITIONAL",
+        "years_base": 17.65,
+        "p90_years": 24.15,
         "on_time_probability": 0.99,
-        "headcount": 9498,
+        "headcount": 10596,
         "granite_prep_years": 15.49,
         "granite_stall_years": 11.26,
-        "temp_fill_m3": 486573.9,
-        "energy_tj": 0.71,
+        "temp_fill_m3": 243268.1,
+        "energy_tj": 0.64,
         "failing_gates": [],
         "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): 3D Geometric Clearance, Taper Crunch & Sightlines"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 18.04,
-        "p90_years": 24.76,
+        "years_base": 18.88,
+        "p90_years": 25.63,
         "on_time_probability": 0.99,
-        "headcount": 4300,
+        "headcount": 4789,
         "granite_prep_years": 17.06,
         "granite_stall_years": 12.78,
         "temp_fill_m3": 5240.0,
@@ -437,14 +457,14 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=+0.39 at z=66 m): Phase 'ier_4channel_helical': recessed IER vertical pitch 1.62 m at Course 84 < 2.50 m minimum headroom"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.80 at z=57 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 1.62 m at Course 84 < required 8.00 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 5.28,
-        "p90_years": 8.9,
+        "verdict": "CONDITIONAL",
+        "years_base": 5.8,
+        "p90_years": 9.43,
         "on_time_probability": 1.0,
-        "headcount": 4221,
+        "headcount": 4334,
         "granite_prep_years": 2.91,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 40732.5,
@@ -465,66 +485,62 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 2.07,
-        "p90_years": 5.47,
+        "years_base": 2.65,
+        "p90_years": 6.07,
         "on_time_probability": 1.0,
-        "headcount": 6251,
+        "headcount": 6161,
         "granite_prep_years": 0.62,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18708.8,
         "energy_tj": 0.05,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G4"
         ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.78 at z=3 m): Phase 'lower_straight_ramp': requires 205 haulers per block, exceeding approach lane packing capacity (92)"
+        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.70 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.80 < 1.50 (tension=1520 kN, derate=0.35x across 20 ropes)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.31,
-        "p90_years": 4.57,
+        "years_base": 1.95,
+        "p90_years": 5.23,
         "on_time_probability": 1.0,
-        "headcount": 7259,
+        "headcount": 6941,
         "granite_prep_years": 0.56,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18708.8,
         "energy_tj": 0.05,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G4"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.20 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.30 < 1.50 (tension=3687 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.38,
-        "p90_years": 4.65,
+        "years_base": 1.56,
+        "p90_years": 4.82,
         "on_time_probability": 1.0,
-        "headcount": 3375,
+        "headcount": 3510,
         "granite_prep_years": 0.62,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 990.0,
         "energy_tj": 0.04,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G2",
+          "G4"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.20 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.30 < 1.50 (tension=3687 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
-        "verdict": "HARD_FAIL",
-        "years_base": 1.42,
-        "p90_years": 4.68,
+        "verdict": "CONDITIONAL",
+        "years_base": 2.0,
+        "p90_years": 5.29,
         "on_time_probability": 1.0,
-        "headcount": 3835,
+        "headcount": 3719,
         "granite_prep_years": 0.11,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18280.9,
         "energy_tj": 0.04,
-        "failing_gates": [
-          "G5"
-        ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.16 at z=3 m): Megalith 'khafre_temple_400t_monoliths' capstan/gantry requires 571 operators (MA=4.7x), exceeding workyard/workforce capacity (480)"
+        "failing_gates": [],
+        "top_bottleneck": "G5 (MARGINAL, margin=-0.47 at z=3 m): Megalith 'khafre_temple_400t_monoliths' capstan/gantry requires 904 operators (MA=4.7x), exceeding workyard/workforce capacity (480)"
       }
     }
   },
@@ -539,64 +555,62 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.46,
-        "p90_years": 4.79,
+        "years_base": 2.02,
+        "p90_years": 5.37,
         "on_time_probability": 1.0,
-        "headcount": 9978,
+        "headcount": 9935,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 24966.0,
         "energy_tj": 0.24,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G4"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.10 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.40 < 1.50 (tension=3033 kN, derate=0.35x across 20 ropes)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.93,
-        "p90_years": 4.26,
+        "years_base": 1.57,
+        "p90_years": 4.94,
         "on_time_probability": 1.0,
-        "headcount": 8907,
+        "headcount": 8507,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 24966.0,
         "energy_tj": 0.24,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G4"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.35 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.15 < 1.50 (tension=7363 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.07,
-        "p90_years": 4.41,
+        "years_base": 1.27,
+        "p90_years": 4.62,
         "on_time_probability": 1.0,
-        "headcount": 3801,
+        "headcount": 4007,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 1181.2,
         "energy_tj": 0.23,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G2",
+          "G4"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.35 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.15 < 1.50 (tension=7363 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 1.08,
-        "p90_years": 4.42,
+        "verdict": "CONDITIONAL",
+        "years_base": 1.67,
+        "p90_years": 5.05,
         "on_time_probability": 1.0,
-        "headcount": 4079,
+        "headcount": 4038,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
         "energy_tj": 0.22,
         "failing_gates": [],
-        "top_bottleneck": "G5 (MARGINAL, margin=+0.09 at z=7 m): Traction, Crew/Animal Density & Runaway Safety"
+        "top_bottleneck": "G5 (MARGINAL, margin=-0.31 at z=7 m): Megalith 'baalbek_trilithon' capstan/gantry requires 698 operators (MA=4.7x), exceeding workyard/workforce capacity (480)"
       }
     }
   },
@@ -610,26 +624,24 @@
     "max_megalith_t": 131.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "HARD_FAIL",
-        "years_base": 0.39,
-        "p90_years": 3.75,
+        "verdict": "CONDITIONAL",
+        "years_base": 0.54,
+        "p90_years": 3.89,
         "on_time_probability": 1.0,
-        "headcount": 10389,
+        "headcount": 10402,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 2657.4,
         "energy_tj": 1.2,
-        "failing_gates": [
-          "G5"
-        ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.33 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (602)"
+        "failing_gates": [],
+        "top_bottleneck": "G5 (MARGINAL, margin=-0.33 at z=3 m): Megalith 'puma_punku_sandstone_slabs' lift requires 892 haulers on grade 0.085, exceeding 12.0 m / 20-rope corridor capacity (602)"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.25,
-        "p90_years": 3.62,
+        "years_base": 0.41,
+        "p90_years": 3.78,
         "on_time_probability": 1.0,
-        "headcount": 16527,
+        "headcount": 15033,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 2657.4,
@@ -641,25 +653,26 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.35,
-        "p90_years": 3.71,
+        "years_base": 0.41,
+        "p90_years": 3.77,
         "on_time_probability": 1.0,
-        "headcount": 9810,
+        "headcount": 10014,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 400.0,
         "energy_tj": 1.2,
         "failing_gates": [
+          "G2",
           "G4"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-0.58 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=0.92 < 1.50 (tension=1215 kN, derate=0.26x across 24 ropes)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 0.38,
-        "p90_years": 3.74,
+        "verdict": "CONDITIONAL",
+        "years_base": 1.08,
+        "p90_years": 4.46,
         "on_time_probability": 1.0,
-        "headcount": 9871,
+        "headcount": 9633,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
@@ -679,64 +692,58 @@
     "max_megalith_t": 120.0,
     "archetypes": {
       "A_attested_ramp": {
-        "verdict": "HARD_FAIL",
-        "years_base": 0.99,
-        "p90_years": 4.32,
+        "verdict": "CONDITIONAL",
+        "years_base": 1.58,
+        "p90_years": 4.93,
         "on_time_probability": 1.0,
-        "headcount": 5095,
+        "headcount": 4982,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18139.9,
         "energy_tj": 0.28,
-        "failing_gates": [
-          "G5"
-        ],
-        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.33 at z=12 m): Phase 'lower_straight_ramp': requires 137 haulers per block, exceeding approach lane packing capacity (92)"
+        "failing_gates": [],
+        "top_bottleneck": "G5 (MARGINAL, margin=-0.40 at z=12 m): Phase 'lower_straight_ramp': requires 216 haulers per block, exceeding approach lane packing capacity (129)"
       },
       "B_houdin_2shift": {
-        "verdict": "HARD_FAIL",
-        "years_base": 0.63,
-        "p90_years": 3.97,
+        "verdict": "CONDITIONAL",
+        "years_base": 1.27,
+        "p90_years": 4.63,
         "on_time_probability": 1.0,
-        "headcount": 9369,
+        "headcount": 8776,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18139.9,
         "energy_tj": 0.28,
-        "failing_gates": [
-          "G4",
-          "G5"
-        ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.50 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.00 < 1.50 (tension=1114 kN, derate=0.26x across 24 ropes)"
+        "failing_gates": [],
+        "top_bottleneck": "G4 (MARGINAL, margin=-0.50 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.00 < 1.50 (tension=1114 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.72,
-        "p90_years": 4.05,
+        "years_base": 0.87,
+        "p90_years": 4.21,
         "on_time_probability": 1.0,
-        "headcount": 4466,
+        "headcount": 4678,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 990.0,
         "energy_tj": 0.27,
         "failing_gates": [
-          "G4",
-          "G5"
+          "G2"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.50 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.00 < 1.50 (tension=1114 kN, derate=0.26x across 24 ropes)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.44 at z=9 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 13.84 m at Course 7 < required 24.63 m (channels overlap)"
       },
       "D_iron_capstan": {
-        "verdict": "PASS",
-        "years_base": 0.73,
-        "p90_years": 4.07,
+        "verdict": "CONDITIONAL",
+        "years_base": 1.42,
+        "p90_years": 4.79,
         "on_time_probability": 1.0,
-        "headcount": 4652,
+        "headcount": 4533,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
         "energy_tj": 0.26,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.81 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (PASS, margin=+0.82 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   }
