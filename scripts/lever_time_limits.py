@@ -25,6 +25,7 @@ PLANS = (
     "agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
     "agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
     "baselines/07-herodotus-levers-only.yaml",
+    "agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
 )
 MINUTES = (3.7, 7.0, 15.0, 30.0, 45.0, 60.0, 90.0)
 SEARCH_TO_MIN = 600.0

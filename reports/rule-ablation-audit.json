@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "f66b8a4 + uncommitted src/ or evidence/ edits",
+ "source": "187e0b3",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2514,6 +2514,28 @@
    ],
    "fails_on_budgets_only": false
   },
+  "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
+   "baseline_fail": true,
+   "concordance": "ATTESTED",
+   "years": 41.51,
+   "fired": [
+    14,
+    98,
+    104,
+    107
+   ],
+   "fired_budget": [
+    98,
+    104,
+    107
+   ],
+   "rescue_set": [
+    98,
+    107
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
+  },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline_fail": true,
    "concordance": "ATTESTED",
@@ -3157,6 +3179,7 @@
    "n_categorical_rules": 28,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04-houdin-internal-spiral.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
@@ -3171,6 +3194,7 @@
    "n_categorical_rules": 11,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/10-wildcard-novel-cradle.yaml",
@@ -3184,6 +3208,7 @@
    "n_categorical_rules": 8,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05-scheuring-counterweight.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
@@ -3197,6 +3222,7 @@
    "n_categorical_rules": 2,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3216,6 +3242,7 @@
    ],
    "rescued_if_budgets_lifted": [
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/06-rosell-roig-edge-ramp.yaml",
@@ -3234,6 +3261,7 @@
    "n_categorical_rules": 1,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3246,6 +3274,7 @@
    "n_categorical_rules": 6,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3258,6 +3287,7 @@
    "n_categorical_rules": 3,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3270,6 +3300,7 @@
    "n_categorical_rules": 1,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3282,6 +3313,7 @@
    "n_categorical_rules": 8,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3294,6 +3326,7 @@
    "n_categorical_rules": 6,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3306,6 +3339,7 @@
    "n_categorical_rules": 3,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3326,6 +3360,7 @@
    "rescued_if_budgets_lifted": [
     "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/02-hybrid-external-ramp.yaml",
     "plans/baselines/03-hatnub-steep-ramp.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
@@ -3345,6 +3380,7 @@
    "n_categorical_rules": 2,
    "rescued_with_budgets": [],
    "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
     "plans/baselines/04b-houdin-steelman-2shift.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml",
@@ -3572,6 +3608,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3640,6 +3677,7 @@
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
@@ -3774,6 +3812,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/09-green-sahara-elephants.yaml": "CONDITIONAL",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3840,6 +3879,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -3891,6 +3931,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -3942,6 +3983,7 @@
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -3984,6 +4026,7 @@
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
@@ -4034,6 +4077,7 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "BUDGET_EXCEEDED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "CONDITIONAL",

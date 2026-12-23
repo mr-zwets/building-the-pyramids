@@ -191,6 +191,18 @@
     "G7": 13
    }
   },
+  "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.2525,
+   "years_p10": 19.58,
+   "years_p50": 45.15,
+   "years_p90": 81.78,
+   "fail_gate_counts": {
+    "G4": 31,
+    "G6": 287,
+    "G7": 287
+   }
+  },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,

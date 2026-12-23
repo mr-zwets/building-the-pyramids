@@ -15,6 +15,7 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (60%, 6 conditions) (PASS) | 20.2 yr | 22.5 / 25.3 yr | 95% | 67% | 0.44M m³ | 9.7 TJ | 12,589 | 0 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **CONDITIONAL** (74%, 7 conditions) (PASS) | 22.4 yr | 25.1 / 28.0 yr | 98% | 67% | 0.06M m³ | 12.8 TJ | 17,314 | 11 | — | `TENSIONED` |
 | `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 17.6 yr | 20.5 / 22.9 yr | 98% | 0% | 0.59M m³ | 11.0 TJ | 18,796 | 2 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (PASS) | 41.5 yr | 48.2 / 55.1 yr | 0% | 0% | 0.37M m³ | 7.4 TJ | 18,373 | 1 | G6, G7 | `ATTESTED` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -60,3 +61,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Assumption Deviations from strict W1a (2):** quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope
 - **Tightening Ratchet — Survives (≥50% on-time):** None
 - **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G2), duration_cap→`<=27.0 yr (27 yr)` (G2), duration_cap→`<=20.0 yr (20 yr)` (G2), calendar_and_shift→`300 d/yr x 8.5 h` (G2), shifts_per_day→`1 shift` (G2), quarry_benches→`1 bench (Dubray)` (G2,G7), climate_and_nile→`arid + seasonal Nile` (G2), draft_animals→`zero oxen/elephants` (G2), labor_regime→`coerced_slaves` (G2)
+
+### `2026-12-23-levers-granite-ramp` (`levers-granite-ramp`)
+- **Description:** Every ordinary block goes up step by step with levers on three faces; a straight south ramp to 65 m carries only the granite. Baseline 07 with two changes: the granite route, and no levers on the face the ramp covers.
+- **Assumption Deviations from strict W1a (1):** extra_tech=unpreserved_bronze_age_wood_rope
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (G6,G7), climate_and_nile→`arid + seasonal Nile` (G6,G7), draft_animals→`zero oxen/elephants` (G6,G7), labor_regime→`coerced_slaves` (G6,G7)

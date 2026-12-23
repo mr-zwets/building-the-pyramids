@@ -1,0 +1,85 @@
+plan_id: levers-granite-ramp
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1b
+description: 'Every ordinary block goes up step by step with levers on three faces;
+  a straight south ramp to 65 m carries only the granite. Baseline 07 with two changes:
+  the granite route, and no levers on the face the ramp covers.'
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 0
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+novel_assumptions: []
+lifting_phases:
+- name: all_course_levers
+  course_start: 1
+  course_end: 210
+  edge_type: lever_tier
+  novel_assumption_ref: null
+  active_faces:
+  - north
+  - east
+  - west
+  grade_tan_theta: 1.0
+  lanes_up: 4
+  lanes_down: 1
+  lane_width_m: 2.5
+  corner_turn_pad_m: 5.0
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: ratchet_timber_posts
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: straight_ramp
+  grade_tan_theta: 0.115
+  corridor_width_m: 17.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 18
+  rope_diameter_m: 0.07
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress
+subterranean_plan:
+  excavation_method: blind_tunnel
+  ventilation_strategy: natural_draft
+  extra_vent_shafts: 0
+  drifts_per_shaft: 1
+  dewatering_method: bucket_brigade
+  reuse_leveling_spoil_fraction: 0.0

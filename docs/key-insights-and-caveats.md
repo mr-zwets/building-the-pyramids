@@ -60,6 +60,8 @@ numbers, is in [findings.md](findings.md).
   Extra people for pulling round a post are not charged. Reproduce: `uv run python scripts/turn_time_limits.py`.
 - **Lever speed hardly matters for these designs (`v4.9`), but decides a levers-only build.** Timed trials run from 3.7 to 90 min per step. Across that range the three designs
   above change by at most 1.1 years, because levers move under 0.2% of their stone. Levers alone go from 16 to 75 years, so their schedule failure rests on our choice of 45 min.
+  With a separate ramp for the granite (`2026-12-23-levers-granite-ramp`) nothing physical blocks a levers build. It fits 27 years up to 28 min per step, and takes 41.5 at 45.
+  Two caveats: it needs staging on every step, which is not charged, and the engine undercounts lever crews.
   Reproduce: `uv run python scripts/lever_time_limits.py`.
 - **Times are untested.** The engine missed most measured times.
 - **Not independent evidence.** The designers, the engine's author and the reviewers are all Claude models.

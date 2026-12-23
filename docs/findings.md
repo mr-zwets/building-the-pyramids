@@ -1121,6 +1121,23 @@ Not changed: 14 people per lever station, although the trials used 6 to 10. Bloc
 - For levers alone it decides the schedule: the 27-year limit is crossed at about 31 minutes per step. A separate
   [2026 preprint](https://www.preprints.org/manuscript/202609.1287) (not peer reviewed) puts its own threshold between 25 and 30 minutes. Its text was read before our plans were run.
 - So "levers alone take 38 years" is **not** a finding: it follows from a centre value that is a judgement. That plan is blocked at every speed
-  because its heaviest beams need 4,086 people in a corridor that cannot hold them. A levers-only plan with another route for the granite has not been tested.
+  because its heaviest beams need 4,086 people in a corridor that cannot hold them. A levers plan with another route for the granite is tested in the next entry.
 
 Reproduce: `uv run python scripts/lever_time_limits.py`. Not reviewed by another model or a human.
+
+## 2026-12-23 — Levers for the Blocks, a Ramp for the Granite (`v4.9`, engine unchanged)
+
+New plan `plans/agent-runs/2026-12-23-levers-granite-ramp`: baseline 07 with the Engineer's 65 m granite ramp, and levers on the three faces it leaves free.
+Both changes were fixed before the first run, and nothing was tuned afterwards.
+
+- **Nothing physical blocks it any more.** The old plan failed on its granite beams, not on the ordinary blocks.
+- **Lever speed decides it.** 41.5 years at the central 45 minutes per step (`BUDGET_EXCEEDED`), 28.6 at 30, 20.0 at 20, and 18.5 at 15 or less, where the quarry sets the pace.
+  It fits the 27-year limit up to **28.1 minutes**. The timed trials fall on both sides: 3.7 minutes and 60 to 90.
+- With random delays, 98% of runs finish in time at 15 minutes, 93% at 20 and 27% at 25.
+- When all constants vary together, 25% of draws are possible.
+- **Largest open condition:** every step is shallower than the block it carries, taking blocks as cubes, so staging is needed all the way up. It is neither designed nor charged.
+- **Engine error found, not fixed:** for levers the engine reserves full crews (14 per course per lane) but reports 45% of them. This plan's 18,373 people should be
+  nearer 29,000; food, water and fuel are undercounted too. The same applies to baseline 07 and to every plan with levers at the tip.
+
+Reproduce: `uv run python scripts/lever_time_limits.py` and
+`uv run pyramids eval plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml --micro-des --shocks 100`. Not reviewed by another model or a human.

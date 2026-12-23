@@ -75,6 +75,15 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
             assert "channel cuts the ramp" in rep.gates["G2"].violations[0]
             continue
+        if rdir.name == "2026-12-23-levers-granite-ramp":
+            # Too slow at the central 45 min per lever step, which is a judgement; nothing physical blocks it
+            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
+            assert {g for g, r in rep.gates.items() if r.violations} == {"G6", "G7"}
+            quick = prims.engine.lever_step_cycle_s.model_copy(update={"central": 1200.0})
+            engine = prims.engine.model_copy(update={"lever_step_cycle_s": quick})
+            fast = evaluate_plan(site, prims.model_copy(update={"engine": engine}), plan, cfg, worldview=wv)
+            assert fast.detailed_verdict == "CONDITIONAL"
+            continue
         # v4.1: blocked only because its wrap-around ramps declare no seating on the face
         assert {g for g, r in rep.gates.items() if r.violations} == {"G3"}, rep.bottleneck_summary
         assert all("slides on the" in v for v in rep.gates["G3"].violations)

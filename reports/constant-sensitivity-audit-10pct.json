@@ -54,6 +54,15 @@
    ],
    "headcount": 18796.0
   },
+  "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
+   "verdict": "HARD_FAIL",
+   "years": 41.51,
+   "fails": [
+    "G6",
+    "G7"
+   ],
+   "headcount": 18373.0
+  },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
    "years": 75.39,
@@ -3013,20 +3022,20 @@
      "new_value": 0.225,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_abs_delta_years": 0.01,
+     "max_rel_delta_headcount": 0.0002
     },
     "1.1": {
      "new_value": 0.275,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_abs_delta_years": 0.02,
+     "max_rel_delta_headcount": 0.0001
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0
+   "max_abs_delta_years": 0.02,
+   "max_rel_delta_headcount": 0.0002
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -5671,6 +5680,18 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/01-straight-ramp-full.yaml",
        "from": [
         "G2",
@@ -7744,6 +7765,18 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/07-herodotus-levers-only.yaml",
        "from": [
         "G5",
@@ -9237,6 +9270,18 @@
        "to": [
         "G2",
         "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
        ]
       },
       {
@@ -16798,19 +16843,19 @@
      "new_value": 14.4,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.49,
+     "max_abs_delta_years": 1.07,
      "max_rel_delta_headcount": 0.0984
     },
     "1.1": {
      "new_value": 17.6,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.58,
+     "max_abs_delta_years": 1.28,
      "max_rel_delta_headcount": 0.0925
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.58,
+   "max_abs_delta_years": 1.28,
    "max_rel_delta_headcount": 0.0984
   },
   {
@@ -17227,19 +17272,19 @@
      "new_value": 0.5850000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 2.37,
+     "max_abs_delta_years": 2.52,
      "max_rel_delta_headcount": 0.0027
     },
     "1.1": {
      "new_value": 0.7150000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 2.36,
+     "max_abs_delta_years": 2.51,
      "max_rel_delta_headcount": 0.002
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 2.37,
+   "max_abs_delta_years": 2.52,
    "max_rel_delta_headcount": 0.0027
   },
   {
@@ -17256,19 +17301,19 @@
      "new_value": 0.315,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 1.28,
+     "max_abs_delta_years": 1.36,
      "max_rel_delta_headcount": 0.0017
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 1.27,
+     "max_abs_delta_years": 1.35,
      "max_rel_delta_headcount": 0.0011
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 1.28,
+   "max_abs_delta_years": 1.36,
    "max_rel_delta_headcount": 0.0017
   },
   {
@@ -23682,19 +23727,19 @@
      "new_value": 2430.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 3.64,
+     "max_abs_delta_years": 3.87,
      "max_rel_delta_headcount": 0.0046
     },
     "1.1": {
      "new_value": 2970.0000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 3.64,
+     "max_abs_delta_years": 3.86,
      "max_rel_delta_headcount": 0.0035
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 3.64,
+   "max_abs_delta_years": 3.87,
    "max_rel_delta_headcount": 0.0046
   },
   {
