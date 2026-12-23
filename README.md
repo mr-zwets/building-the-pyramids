@@ -98,7 +98,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.22`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the last fixes have not been checked again yet. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.24`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the last review was the first without a material one. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

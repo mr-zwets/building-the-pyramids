@@ -33,4 +33,4 @@ Both are also given at other sizes of workforce. If no plan reaches the dates, w
 
 - **NOVA's 186 stones and the trial of Burgos and Laroze** set our quarry rate in `v4.16`. They cannot test it again.
 - **The Eupalinos tunnel:** the 12 to 15 cm a day are Kienast's calculation, not a record.
-- **The six-ton lever trial:** still to be looked up.
+- **The six-ton lever trial:** not found. A search gave only lighter trials (1.1 to 2.5 t), and the engine's lever time already rests on such trials.

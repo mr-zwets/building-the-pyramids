@@ -1,7 +1,7 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-23, engine `v4.24`):** Google Gemini reviewed `v4.10` to `v4.22`. Not reviewed yet: `v4.23`, which fixes its last findings, and `v4.24`, which adds a leaning ramp ([what to check](ai-workflow/gemini-review-v4.22-response.md)). No human outside this project has reviewed it.
+**Status (2026-12-23, engine `v4.24`):** Google Gemini reviewed `v4.10` to `v4.24` and found no material error in the last two ([review](ai-workflow/gemini-review-v4.24.md)). No human outside this project has reviewed it.
 Claude models wrote the engine, the plans and all earlier reviews.
 
 ## What we need from you
