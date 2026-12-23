@@ -230,9 +230,10 @@ def _phase_temp_volume_and_masonry(
         return vol, 0.0, path_len * single_w * n_channels, 0.0, True
 
     if phase.edge_type == EdgeType.WATER_LOCK:
-        shaft_area = 25.0
-        wall_vol = (z_top - z_bot) * 4.0 * 5.0 * 3.0 * n_faces
-        return wall_vol + shaft_area * 2.0, wall_vol * 0.5, 0.0, 0.0, True
+        # A row of 5 x 5 m shafts with 3 m walls; neighbours share a wall (v4.20)
+        shafts = max(1, phase.lanes_up + phase.lanes_down) * phase.parallel_tracks_per_face
+        wall_vol = (z_top - z_bot) * 5.0 * 3.0 * (3 * shafts + 1) * n_faces
+        return wall_vol + 25.0 * 2.0 * shafts * n_faces, wall_vol * 0.5, 0.0, 0.0, True
 
     if phase.edge_type == EdgeType.NOVEL_EDGE:
         # Any novel incline flatter than the monument face projects outward & needs real cribbing/trestle!

@@ -36,6 +36,13 @@ from pyramids.engine2.ramp_kinematics import (
 from pyramids.engine2.supply import labor_regime_factors
 from pyramids.micro_des.geometry import check_corner_swept_path
 
+TURNING = (
+    EdgeType.SPIRAL_RAMP,
+    EdgeType.ZIGZAG_RAMP,
+    EdgeType.INTERNAL_RAMP,
+    EdgeType.INTEGRATED_EDGE_RAMP,
+)
+
 
 def _phase_for_course(plan: ConstructionPlan, course_num: int) -> LiftingPhase:
     for p in plan.lifting_phases:
@@ -62,12 +69,7 @@ def _simulate_single_course_des(
     )
 
     # 1. Cached 2D shapely swept-path corner clearance check (using site block dimensions!)
-    has_corners = phase.edge_type in (
-        EdgeType.SPIRAL_RAMP,
-        EdgeType.ZIGZAG_RAMP,
-        EdgeType.INTERNAL_RAMP,
-        EdgeType.INTEGRATED_EDGE_RAMP,
-    )
+    has_corners = phase.edge_type in TURNING
     if has_corners:
         turn_deg = 180 if phase.edge_type == EdgeType.ZIGZAG_RAMP else 90
         sp = check_corner_swept_path(
@@ -276,6 +278,22 @@ def run_micro_des_audit(
     mp = plan.megalith_plan
     deadlocks = sum(1 for d in details if d.deadlocked)
     min_clearance = min(d.corner_clearance_m for d in details)
+    # The corners of phases without a sampled course (v4.20)
+    for phase in plan.lifting_phases:
+        if phase.edge_type not in TURNING or any(
+            phase.course_start <= c <= phase.course_end for c in valid_courses
+        ):
+            continue
+        block = site.courses[phase.course_start - 1]
+        corner = check_corner_swept_path(
+            block_length_m=block.typical_block_length_m,
+            block_width_m=block.turning_width_m,
+            corridor_width_m=phase.lane_width_m,
+            turn_pad_m=phase.corner_turn_pad_m,
+            turn_deg=180 if phase.edge_type == EdgeType.ZIGZAG_RAMP else 90,
+        )
+        min_clearance = min(min_clearance, corner.min_clearance_m)
+        deadlocks += int(corner.collides)
 
     if site.megaliths and mp.has_90deg_turns:
         heaviest = max(site.megaliths, key=lambda m: m.unit_mass_central_kg)

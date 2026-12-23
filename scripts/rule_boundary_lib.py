@@ -19,6 +19,7 @@ import pyramids.engine2.supply as supply
 from pyramids.core.invariants import InvariantError
 from pyramids.core.loaders import load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, EdgeType, SimulatorConfig
+from pyramids.engine1.gates import DELIVERY_PREFIX
 from pyramids.engine1.simulator import evaluate_plan
 
 ROOT = repo_root()
@@ -157,6 +158,7 @@ def fired_rules(rel: str, changes: dict[str, Any], base: dict[str, Any] | None =
         return None
     fired = set()
     for gate, res in rep.gates.items():
-        for v in [*res.violations, *res.conditions]:
+        for message in [*res.violations, *res.conditions]:
+            v = message.removeprefix(DELIVERY_PREFIX)  # the same rules, applied to another stretch
             fired.add(next((name for name, rx in _rules() if rx.match(f"{gate}|{v}")), f"UNKNOWN {gate}|{v}"))
     return fired

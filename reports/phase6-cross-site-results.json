@@ -32,14 +32,14 @@
         "temp_fill_m3": 233103.4,
         "energy_tj": 0.74,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): Phase 'lever_top': levers work from steps only 0.53 m deep near the top (the scaffolding this needs is not designed or charged)"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): Phase 'upper_internal_spiral': the roof over the 4.8 m wide tunnel and its 4.5 m corner rooms is not designed or checked"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 12.38,
-        "p90_years": 18.11,
+        "years_base": 12.5,
+        "p90_years": 18.23,
         "on_time_probability": 1.0,
-        "headcount": 4172,
+        "headcount": 4169,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 6166.7,
@@ -99,14 +99,14 @@
         "temp_fill_m3": 242232.1,
         "energy_tj": 2.23,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.10 at z=77 m): Phase 'lever_top': levers work from steps only 0.55 m deep near the top (the scaffolding this needs is not designed or charged)"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.10 at z=77 m): Phase 'upper_internal_spiral': the roof over the 4.8 m wide tunnel and its 4.5 m corner rooms is not designed or checked"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 8.67,
-        "p90_years": 12.07,
+        "years_base": 8.73,
+        "p90_years": 12.12,
         "on_time_probability": 1.0,
-        "headcount": 7214,
+        "headcount": 7212,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 8147.6,
@@ -166,14 +166,14 @@
         "temp_fill_m3": 239299.2,
         "energy_tj": 6.16,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.09 at z=88 m): Phase 'lever_top': levers work from steps only 0.79 m deep near the top (the scaffolding this needs is not designed or charged)"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.09 at z=88 m): Phase 'upper_internal_spiral': the roof over the 4.8 m wide tunnel and its 4.5 m corner rooms is not designed or checked"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 14.92,
-        "p90_years": 20.47,
+        "years_base": 14.97,
+        "p90_years": 20.52,
         "on_time_probability": 1.0,
-        "headcount": 8683,
+        "headcount": 8681,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9455.2,
@@ -237,10 +237,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 16.49,
-        "p90_years": 23.51,
-        "on_time_probability": 0.985,
-        "headcount": 8606,
+        "years_base": 16.54,
+        "p90_years": 23.55,
+        "on_time_probability": 0.984,
+        "headcount": 8605,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9467.8,
@@ -276,13 +276,13 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 43.83,
-        "p90_years": 57.5,
+        "years_base": 43.66,
+        "p90_years": 57.31,
         "on_time_probability": 0.0,
-        "headcount": 11896,
+        "headcount": 11921,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
-        "temp_fill_m3": 495508.3,
+        "temp_fill_m3": 468276.2,
         "energy_tj": 11.3,
         "failing_gates": [
           "G2",
@@ -294,10 +294,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 45.27,
-        "p90_years": 64.11,
+        "years_base": 45.29,
+        "p90_years": 64.15,
         "on_time_probability": 0.0,
-        "headcount": 15416,
+        "headcount": 15260,
         "granite_prep_years": 6.44,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 238315.8,
@@ -306,14 +306,14 @@
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.86 at z=0 m): Coupled schedule (45.3 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.85 at z=0 m): Coupled schedule (45.3 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 22.64,
-        "p90_years": 28.67,
-        "on_time_probability": 0.753,
-        "headcount": 10951,
+        "years_base": 22.73,
+        "p90_years": 28.76,
+        "on_time_probability": 0.743,
+        "headcount": 10800,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 12860.2,
@@ -369,10 +369,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 36.56,
-        "p90_years": 51.21,
+        "years_base": 36.59,
+        "p90_years": 51.32,
         "on_time_probability": 0.0,
-        "headcount": 15702,
+        "headcount": 15677,
         "granite_prep_years": 2.98,
         "granite_stall_years": 0.86,
         "temp_fill_m3": 244094.1,
@@ -385,10 +385,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 20.1,
-        "p90_years": 26.61,
-        "on_time_probability": 0.918,
-        "headcount": 11393,
+        "years_base": 20.17,
+        "p90_years": 26.68,
+        "on_time_probability": 0.915,
+        "headcount": 11396,
         "granite_prep_years": 3.28,
         "granite_stall_years": 1.11,
         "temp_fill_m3": 12618.5,
@@ -440,21 +440,21 @@
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
         "years_base": 18.37,
-        "p90_years": 24.78,
-        "on_time_probability": 0.973,
-        "headcount": 8177,
+        "p90_years": 24.8,
+        "on_time_probability": 0.972,
+        "headcount": 8171,
         "granite_prep_years": 15.49,
-        "granite_stall_years": 11.58,
+        "granite_stall_years": 11.57,
         "temp_fill_m3": 239374.5,
         "energy_tj": 0.64,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): Phase 'lever_top': on 16 steps less than half of the block's depth is supported (worst 45% at Course 81), so it tips off without step_staging"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.06 at z=48 m): Phase 'upper_internal_spiral': the roof over the 4.8 m wide tunnel and its 4.5 m corner rooms is not designed or checked"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 19.96,
-        "p90_years": 26.65,
-        "on_time_probability": 0.917,
+        "years_base": 19.99,
+        "p90_years": 26.68,
+        "on_time_probability": 0.916,
         "headcount": 5210,
         "granite_prep_years": 17.06,
         "granite_stall_years": 13.55,
@@ -510,29 +510,31 @@
         "years_base": 1.59,
         "p90_years": 4.48,
         "on_time_probability": 1.0,
-        "headcount": 6158,
+        "headcount": 16529,
         "granite_prep_years": 0.56,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18640.2,
         "energy_tj": 0.05,
         "failing_gates": [
-          "G4"
+          "G4",
+          "G5"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.20 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.30 < 1.50 (tension=3687 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
         "years_base": 1.09,
-        "p90_years": 3.94,
+        "p90_years": 3.95,
         "on_time_probability": 1.0,
-        "headcount": 4164,
+        "headcount": 17129,
         "granite_prep_years": 0.62,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 990.0,
         "energy_tj": 0.04,
         "failing_gates": [
           "G2",
-          "G4"
+          "G4",
+          "G5"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.20 at z=3 m): Megalith 'khafre_temple_400t_monoliths' (400 t) derated rope FoS=0.30 < 1.50 (tension=3687 kN, derate=0.26x across 24 ropes)"
       },
@@ -579,31 +581,33 @@
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
         "years_base": 1.06,
-        "p90_years": 3.92,
+        "p90_years": 3.91,
         "on_time_probability": 1.0,
-        "headcount": 8421,
+        "headcount": 28634,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 24875.6,
         "energy_tj": 0.24,
         "failing_gates": [
-          "G4"
+          "G4",
+          "G5"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.35 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.15 < 1.50 (tension=7363 kN, derate=0.26x across 24 ropes)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 1.14,
-        "p90_years": 3.96,
+        "years_base": 1.15,
+        "p90_years": 3.97,
         "on_time_probability": 1.0,
-        "headcount": 2673,
+        "headcount": 29704,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 1181.2,
         "energy_tj": 0.23,
         "failing_gates": [
           "G2",
-          "G4"
+          "G4",
+          "G5"
         ],
         "top_bottleneck": "G4 (HARD_FAIL, margin=-1.35 at z=7 m): Megalith 'baalbek_trilithon' (800 t) derated rope FoS=0.15 < 1.50 (tension=7363 kN, derate=0.26x across 24 ropes)"
       },
@@ -649,22 +653,23 @@
         "years_base": 0.32,
         "p90_years": 3.11,
         "on_time_probability": 1.0,
-        "headcount": 13496,
+        "headcount": 16071,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 2636.3,
         "energy_tj": 1.2,
         "failing_gates": [
-          "G4"
+          "G4",
+          "G5"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.58 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=0.92 < 1.50 (tension=1215 kN, derate=0.26x across 24 ropes)"
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.73 at z=5 m): On the way to the handover point: Megalith 'puma_punku_sandstone_slabs' lift requires 2823 haulers on grade 0.085, exceeding 16.0 m / 24-rope corridor capacity (774)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
         "years_base": 0.41,
         "p90_years": 3.19,
         "on_time_probability": 1.0,
-        "headcount": 8073,
+        "headcount": 12247,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 400.0,
@@ -713,24 +718,26 @@
         "top_bottleneck": "G5 (MARGINAL, margin=-0.40 at z=12 m): Phase 'lower_straight_ramp': requires 216 haulers per block, exceeding approach lane packing capacity (129)"
       },
       "B_houdin_2shift": {
-        "verdict": "CONDITIONAL",
+        "verdict": "HARD_FAIL",
         "years_base": 0.96,
         "p90_years": 3.79,
         "on_time_probability": 1.0,
-        "headcount": 7929,
+        "headcount": 10031,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17946.6,
         "energy_tj": 0.28,
-        "failing_gates": [],
-        "top_bottleneck": "G4 (MARGINAL, margin=-0.50 at z=2 m): Megalith 'sacsayhuaman_cyclopean_monoliths' (120 t) derated rope FoS=1.00 < 1.50 (tension=1114 kN, derate=0.26x across 24 ropes)"
+        "failing_gates": [
+          "G5"
+        ],
+        "top_bottleneck": "G5 (HARD_FAIL, margin=-0.68 at z=12 m): On the way to the handover point: Megalith 'sacsayhuaman_cyclopean_monoliths' lift requires 2586 haulers on grade 0.085, exceeding 16.5 m / 24-rope corridor capacity (817)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 0.74,
+        "years_base": 0.75,
         "p90_years": 3.55,
         "on_time_probability": 1.0,
-        "headcount": 3768,
+        "headcount": 7634,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 990.0,

@@ -226,8 +226,10 @@ def evaluate_engine2_supply(
 
     def stacking_people(i: int, laying_days: float) -> int:
         work = engine1.course_work[i]
-        n = work.people(work.n_blocks / laying_days, shifts, stack_pool) + engine1.ballast_people
-        return max(n, engine1.granite_crew) if i in granite_courses else n
+        n = work.people(work.n_blocks / laying_days, shifts, stack_pool)
+        # Ballast is carried back up only while a counterweight runs, and at its pace (v4.20)
+        n += math.ceil(0.60 * work.ballast_people * min(1.0, work.lift_days / laying_days))
+        return max(n + engine1.granite_ballast_people, engine1.granite_crew) if i in granite_courses else n
 
     def people_at_work(i: int, laying_days: float, start_years: float) -> int:
         return (
@@ -419,13 +421,15 @@ def evaluate_engine2_supply(
                         unique_rig_tracks[key] = h_scale
 
     # v2.7: Bill timber lock-gate carpentry & caisson shoring on WATER_LOCK phases!
-    water_lock_faces_h: dict[str, float] = {}
+    water_lock_timber: dict[str, float] = {}
     for p in plan.lifting_phases:
         if p.edge_type == EdgeType.WATER_LOCK:
             z_top_p = site.courses[p.course_end - 1].z_top_m
             for face in p.active_faces:
-                water_lock_faces_h[face] = max(water_lock_faces_h.get(face, 0.0), z_top_p)
-    water_lock_timber_m3 = sum(450.0 * min(2.2, max(0.7, z_f / 65.0)) for z_f in water_lock_faces_h.values())
+                shafts = max(1, p.lanes_up + p.lanes_down) * p.parallel_tracks_per_face
+                timber = 450.0 * min(2.2, max(0.7, z_top_p / 65.0)) * shafts
+                water_lock_timber[face] = max(water_lock_timber.get(face, 0.0), timber)
+    water_lock_timber_m3 = sum(water_lock_timber.values())
 
     is_meg_lever_inch = (
         plan.megalith_plan.final_lift_mechanism == EdgeType.NOVEL_EDGE

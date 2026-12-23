@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pyramids.core.schemas import (
     EdgeType,
@@ -342,7 +342,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             + plan.disputed_assumptions.draft_animals.elephants * 1800.0
         )
         # Mechanical power delivered across all shifts (each worker works 1 shift = single_shift_net_s!)
-        daily_mech_cap_j = (avail_per_shift * p_hum_w + animal_w) * net_daily_s
+        uses_animals = phase.haul_unit in ("oxen_team", "elephant_team")
+        daily_mech_cap_j = (avail_per_shift * p_hum_w + (animal_w if uses_animals else 0.0)) * net_daily_s
         work_per_block_j = course_work_j / n_blocks
         power_blocks_day = daily_mech_cap_j / max(work_per_block_j, 1.0)
         if haul_people_s > 0.0:
@@ -357,7 +358,10 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         # Stacking people over all shifts. Crews on ramps are counted from the round trip (loaded at the
         # ramp's own speed, walking back); elsewhere from energy with 1.7x for the return and rigging.
         # Animals are credited, levers are staffed on every step at once.
-        animal_credit_j = animal_w * net_daily_s if phase.haul_unit in ("oxen_team", "elephant_team") else 0.0
+        # Their pull counts on the ramp only; people drag the blocks over the deck (v4.20)
+        animal_credit_j = (
+            min(animal_w * net_daily_s, eff_blocks_day * slope_work_j / n_blocks) if uses_animals else 0.0
+        )
         hum_work_j = max(0.0, eff_blocks_day * work_per_block_j - animal_credit_j)
         work = CourseWork(
             course=c.course,
@@ -396,6 +400,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 ((eff_blocks_day * (slope_work_j / n_blocks)) / max(p_hum_w * net_daily_s, 1.0)) * 1.80
             )
             peak_ballast_reset_workers = max(peak_ballast_reset_workers, ballast_per_shift * shifts_day)
+            course_work[-1] = replace(work, ballast_people=ballast_per_shift * shifts_day)
 
         util = eff_blocks_day / max(min(lane_blocks_day, deck_cap_blocks_day), 1.0)
         if util > worst_course_util:
@@ -488,7 +493,11 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         )
         mu_k = _effective_mu_k(phase.lubricant, phase.edge_type, plan, None, primitives, corner)
         gap_s = max(_ramp_headway_parts_s(primitives, plan, phase, c_top, mu_k, corner))
-        per_day = phase.lanes_up * n_ch * phase.availability * net_daily_s / gap_s
+        # The same factors as for hauling (v4.20)
+        shared_lane = 0.42 if phase.lanes_down == 0 else 1.0
+        works = min(1.0, phase.availability * labor_prof.availability_multiplier)
+        per_day = phase.lanes_up * n_ch * shared_lane * works * net_daily_s / gap_s
+        per_day /= 1.0 + labor_prof.breakage_rework_rate
         refill_days += notch_m3 * rho_core / c_top.typical_block_mass_kg / max(per_day, 1.0)
     channel_refill_years = refill_days / work_days_yr
 

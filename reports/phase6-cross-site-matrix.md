@@ -13,10 +13,10 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 | `giza-khufu` | 146.6 m | 2,593k m³ | 60 t | 2.740 TJ | FAIL (G2,G3,G6,G7) | FAIL (G6,G7) | FAIL (G2) | FAIL (G2,G7) |
 | `giza-khafre` | 143.5 m | 2,216k m³ | 20 t | 2.171 TJ | FAIL (G3,G6,G7) | FAIL (G6,G7) | FAIL (G2) | **CONDITIONAL** (19.2y / 88%) |
 | `giza-menkaure` | 65.5 m | 233k m³ | 7 t | 0.147 TJ | FAIL (G3) | **CONDITIONAL** (18.4y / 97%) | FAIL (G2) | **CONDITIONAL** (6.1y / 100%) |
-| `giza-khafre-temple` | 12.0 m | 38k m³ | 400 t | 0.006 TJ | FAIL (G4,G5) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (1.6y / 100%) |
-| `baalbek-trilithon` | 13.5 m | 57k m³ | 800 t | 0.009 TJ | FAIL (G4,G5) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (1.2y / 100%) |
-| `tiwanaku-puma-punku` | 5.0 m | 45k m³ | 131 t | 0.002 TJ | **CONDITIONAL** (0.4y / 100%) | FAIL (G4) | FAIL (G2,G4) | **CONDITIONAL** (0.9y / 100%) |
-| `cusco-sacsayhuaman` | 12.0 m | 52k m³ | 120 t | 0.007 TJ | **CONDITIONAL** (1.1y / 100%) | **CONDITIONAL** (1.0y / 100%) | FAIL (G2) | **CONDITIONAL** (1.1y / 100%) |
+| `giza-khafre-temple` | 12.0 m | 38k m³ | 400 t | 0.006 TJ | FAIL (G4,G5) | FAIL (G4,G5) | FAIL (G2,G4,G5) | **CONDITIONAL** (1.6y / 100%) |
+| `baalbek-trilithon` | 13.5 m | 57k m³ | 800 t | 0.009 TJ | FAIL (G4,G5) | FAIL (G4,G5) | FAIL (G2,G4,G5) | **CONDITIONAL** (1.2y / 100%) |
+| `tiwanaku-puma-punku` | 5.0 m | 45k m³ | 131 t | 0.002 TJ | **CONDITIONAL** (0.4y / 100%) | FAIL (G4,G5) | FAIL (G2,G4) | **CONDITIONAL** (0.9y / 100%) |
+| `cusco-sacsayhuaman` | 12.0 m | 52k m³ | 120 t | 0.007 TJ | **CONDITIONAL** (1.1y / 100%) | FAIL (G5) | FAIL (G2) | **CONDITIONAL** (1.1y / 100%) |
 
 ## 2. Diagnostic Breakdown: Bronze-Age Ramp (A) vs. Iron/Mechanized Capstan (D)
 
@@ -30,7 +30,7 @@ Generated deterministically via `uv run pyramids phase6`. Zero engine edits betw
 | `dashur-bent` | `D_iron_capstan` | **CONDITIONAL** | 15.3 yr | 22.7 yr | 6,894 | 0.0 yr (stall 0.0) | G7 (PASS, margin=+0.43 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics |
 | `dashur-red` | `A_attested_ramp` | **HARD_FAIL** | 25.7 yr | 32.7 yr | 9,034 | 0.0 yr (stall 0.0) | G3 (HARD_FAIL, margin=-0.56 at z=88 m): Phase 'upper_spiral_wrap': ramp body slides on the 43.4 deg pyramid face (FoS=0.64 < 1.20); needs 26 kPa of declared face_interface_cohesion_pa (stepped or keyed seating) |
 | `dashur-red` | `D_iron_capstan` | **CONDITIONAL** | 17.8 yr | 26.5 yr | 6,916 | 0.0 yr (stall 0.0) | G7 (PASS, margin=+0.34 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics |
-| `giza-khufu` | `A_attested_ramp` | **HARD_FAIL** | 43.8 yr | 57.5 yr | 11,896 | 7.1 yr (stall 0.0) | G3 (HARD_FAIL, margin=-0.73 at z=124 m): Phase 'upper_spiral_wrap': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 46 kPa of declared face_interface_cohesion_pa (stepped or keyed seating) |
+| `giza-khufu` | `A_attested_ramp` | **HARD_FAIL** | 43.7 yr | 57.3 yr | 11,921 | 7.1 yr (stall 0.0) | G3 (HARD_FAIL, margin=-0.73 at z=124 m): Phase 'upper_spiral_wrap': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 46 kPa of declared face_interface_cohesion_pa (stepped or keyed seating) |
 | `giza-khufu` | `D_iron_capstan` | **HARD_FAIL** | 27.6 yr | 35.0 yr | 11,083 | 0.9 yr (stall 0.0) | G7 (HARD_FAIL, margin=-0.08 at z=0 m): Coupled schedule (27.6 yr incl. 0.0 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit |
 | `giza-khafre` | `A_attested_ramp` | **HARD_FAIL** | 35.7 yr | 47.7 yr | 10,724 | 3.3 yr (stall 1.1) | G3 (HARD_FAIL, margin=-0.75 at z=120 m): Phase 'upper_spiral_wrap': ramp body slides on the 53.1 deg pyramid face (FoS=0.45 < 1.20); needs 48 kPa of declared face_interface_cohesion_pa (stepped or keyed seating) |
 | `giza-khafre` | `D_iron_capstan` | **CONDITIONAL** | 19.2 yr | 27.5 yr | 8,613 | 0.6 yr (stall 0.0) | G7 (PASS, margin=+0.29 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics |

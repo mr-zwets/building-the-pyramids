@@ -213,6 +213,24 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 haulers_per_block * phase.lanes_up * _ramp_channels(phase) + 24,
             )
 
+        if phase.haul_unit in ("oxen_team", "elephant_team"):
+            animals = phase.haul_unit.replace("_team", "")
+            if phase.edge_type in BEND_ANGLE_RAD and n_animals > 2:
+                g5_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': no trial of {n_animals} {animals} pulling a sledge round a bend on a "
+                        f"{phase.corner_turn_pad_m:.1f} m pad is known"
+                    )
+                )
+            if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE) and grade > 0.25:
+                g5_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': {animals} would have to pull on a face of "
+                        f"{math.degrees(math.atan(grade)):.0f} degrees, or fit on the deck above it (not checked)",
+                        hard_if=phase.rope_redirection == "none" and grade > 1.0,
+                    )
+                )
+
         # Realistic summit deck density cap (<= 0.40 workers/m^2, no bogus 12-worker floor on 0.4 m^2 apex!)
         deck_spatial_cap = max(2, int(c_end.area_m2 * 0.40))
         effective_deck_crew = min(active_on_deck, deck_spatial_cap)

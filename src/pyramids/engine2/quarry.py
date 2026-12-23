@@ -134,7 +134,9 @@ def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> fl
         (
             site.courses[p.course_end - 1].z_top_m
             for p in south_block_ramps(plan)
-            if p.grade_tan_theta <= grade + 0.005 and road_width_m(p) >= mp.corridor_width_m - 1e-6
+            if p.grade_tan_theta <= grade + 0.005
+            and road_width_m(p) >= mp.corridor_width_m - 1e-6
+            and (p.edge_type == EdgeType.HATNUB_RAMP or mp.final_lift_mechanism != EdgeType.HATNUB_RAMP)
         ),
         default=0.0,
     )
@@ -165,30 +167,36 @@ def separate_granite_ramp(
     mp = plan.megalith_plan
     road_m, grade = mp.corridor_width_m, mp.grade_tan_theta
     face_tan = math.tan(math.radians(site.slope_deg))
-    there = there_stone = 0.0
+    fill_there = walls_there = solid_there = 0.0
     narrower = False
     for ramp in south_block_ramps(plan):
         ramp_top, ramp_road = site.courses[ramp.course_end - 1].z_top_m, road_width_m(ramp)
-        outline = shared_outline_m2((ramp_top, ramp.grade_tan_theta), (top_m, grade), face_tan)
-        shared = min(ramp_road, road_m) * outline
-        if shared <= there:
+        ramp_grade = ramp.grade_tan_theta
+        outline = shared_outline_m2((ramp_top, ramp_grade), (top_m, grade), face_tan)
+        if min(ramp_road, road_m) * outline <= fill_there:
             continue
-        there, there_stone, narrower = shared, 0.0, ramp_road < road_m - 1e-6
+        fill_there, walls_there, solid_there = min(ramp_road, road_m) * outline, 0.0, 0.0
+        narrower = ramp_road < road_m - 1e-6
         if ramp.retaining_wall_type in STONE_WALL_TYPES:
             built = abutting_stone_section(
-                ramp_top, ramp.grade_tan_theta, ramp_road, ramp.retaining_wall_type, site, primitives, corner
+                ramp_top, ramp_grade, ramp_road, ramp.retaining_wall_type, site, primitives, corner
             )
-            there_stone = shared * built.masonry_m3 / max(built.masonry_m3 + built.fill_m3, 1.0)
+            # Walls and sloping sides stand beside the road, so they come on top of what lies under it (v4.20)
+            part = outline / (0.5 * ramp_top**2 * (1.0 / ramp_grade - 1.0 / face_tan))
+            if built.solid:
+                solid_there = built.masonry_m3 * part * min(1.0, road_m / ramp_road)
+            else:
+                walls_there = built.masonry_m3 * part
     peak_m = ramp_peak_height_m(top_m, grade, face_tan)
     fill_m3 = max(0.0, 0.5 * road_m * top_m**2 * (1.0 / grade - 1.0 / face_tan))
     wall_base_m = wall_base_width_m(peak_m, "dressed_stone_retained", site, primitives, corner)
     walled, solid = stone_ramp_options(peak_m, road_m, top_m / grade, fill_m3, wall_base_m)
-    # Stone already there serves as wall only up to the overlap, and on one side if that ramp is narrower
-    covered = min(1.0, there / max(fill_m3, 1.0)) * (0.5 if narrower else 1.0)
-    walls = min(there_stone, walled.masonry_m3 * covered)
+    # Solid stone needs no walls beside it. A narrower ramp can give at most one of the two walls
+    covered = walled.masonry_m3 * min(1.0, fill_there / max(fill_m3, 1.0))
+    walls = min(covered, covered if solid_there > 0.0 else walls_there) * (0.5 if narrower else 1.0)
     options = [
-        GraniteRamp(top_m, walled, walled.masonry_m3 - walls, max(0.0, walled.fill_m3 - (there - walls))),
-        GraniteRamp(top_m, solid, max(0.0, solid.masonry_m3 - there_stone), 0.0),
+        GraniteRamp(top_m, walled, walled.masonry_m3 - walls, max(0.0, walled.fill_m3 - fill_there)),
+        GraniteRamp(top_m, solid, max(0.0, solid.masonry_m3 - solid_there), 0.0),
     ]
     return min(options, key=lambda r: ramp_worker_days(r.extra_stone_m3, r.extra_fill_m3, primitives, corner))
 

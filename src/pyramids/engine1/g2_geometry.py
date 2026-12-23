@@ -154,6 +154,48 @@ def _granite_way_up(
     return g2_violations
 
 
+def granite_delivery(plan: ConstructionPlan, site: SiteDossier) -> tuple[EdgeType, float, float] | None:
+    """The ramp that brings the granite to a counterweight or machine: (type, steepest slope, narrowest road)."""
+    mp = plan.megalith_plan
+    if mp.final_lift_mechanism not in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE):
+        return None
+    up_to_m = min(mp.handover_elevation_m, max((m.elevation_z_m for m in site.megaliths), default=0.0))
+    by = mp.delivery_mechanism
+    if up_to_m <= 1.0 or by not in CARRYING_RAMPS:
+        return None
+    if by in ABUTTING_RAMPS:
+        wide_m = max(m.width_m for m in site.megaliths)
+        ramps = [
+            p
+            for p in plan.lifting_phases
+            if p.edge_type in ABUTTING_RAMPS
+            and site.courses[p.course_end - 1].z_top_m >= up_to_m - 1.0
+            and road_width_m(p) >= wide_m
+        ]
+        way = [min(ramps, key=lambda p: p.grade_tan_theta)] if ramps else []
+    else:
+        way = [
+            p
+            for p in plan.lifting_phases
+            if p.edge_type in CARRYING_RAMPS and site.courses[p.course_start - 1].z_bottom_m < up_to_m - 1.0
+        ]
+    if not way:
+        return None  # already reported as a gap in the route
+    roads_m = [
+        road_width_m(p)
+        if p.edge_type in ABUTTING_RAMPS
+        else max(1, p.lanes_up + p.lanes_down) * p.lane_width_m
+        for p in way
+    ]
+    steepest = max(way, key=lambda p: p.grade_tan_theta)
+    if (
+        mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
+        and 0.0 < mp.grade_tan_theta <= steepest.grade_tan_theta
+    ):
+        return None  # a machine on its own slope is already checked all the way from the ground
+    return steepest.edge_type, steepest.grade_tan_theta, min(roads_m)
+
+
 def _granite_route_gaps(plan: ConstructionPlan, site: SiteDossier) -> list[str]:
     """Follow the granite from the ground to its place, or to the machine that lifts it the rest of the way."""
     mp = plan.megalith_plan
@@ -228,7 +270,8 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     soft(
                         f"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m "
                         f"< required {req_pad:.2f} m for {sledge_l:.1f}x{blk_w:.1f} m sledge",
-                        hard_if=phase.corner_turn_pad_m < min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.0),
+                        hard_if=phase.corner_turn_pad_m
+                        < max(sledge_l, min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.0)),
                     )
                 )
 
@@ -250,8 +293,24 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     f"the {c_end.side_length_m:.1f} m side at Course {c_end.course}"
                 )
 
+        if phase.edge_type == EdgeType.INTERNAL_RAMP:
+            tunnel_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+            g2_violations.append(
+                soft(
+                    f"Phase '{phase.name}': the roof over the {tunnel_m:.1f} m wide tunnel and its "
+                    f"{phase.corner_turn_pad_m:.1f} m corner rooms is not designed or checked"
+                )
+            )
+        if phase.edge_type == EdgeType.WATER_LOCK:
+            g2_violations.append(
+                soft(
+                    f"Phase '{phase.name}': no trial of lifting building stone in water locks is known; "
+                    f"gates, floats and leakage are not designed or checked"
+                )
+            )
+
         # A block has to fit its lane
-        if phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK):
+        if phase.edge_type != EdgeType.LEVER_TIER:
             lane_margin = (phase.lane_width_m - blk_w - LANE_CLEARANCE_M) / blk_w
             if lane_margin < g2_min_margin:
                 g2_min_margin = lane_margin

@@ -21,17 +21,19 @@ and assembles the report metrics.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pyramids.core.schemas import ConstructionPlan, GateResult, GateStatus, PrimitiveSet, SiteDossier
 from pyramids.engine1.g1_mass import evaluate_g1
-from pyramids.engine1.g2_geometry import evaluate_g2
+from pyramids.engine1.g2_geometry import evaluate_g2, granite_delivery
 from pyramids.engine1.g3_geotech import evaluate_g3
-from pyramids.engine1.g4_rigging import evaluate_g4
-from pyramids.engine1.g5_traction import evaluate_g5
+from pyramids.engine1.g4_rigging import G4Result, evaluate_g4
+from pyramids.engine1.g5_traction import G5Result, evaluate_g5
 from pyramids.engine1.g6_throughput import evaluate_g6
-from pyramids.engine1.gate_common import Corner, build_gate_context
+from pyramids.engine1.gate_common import Corner, GateContext, build_gate_context
 from pyramids.engine2.schedule import CourseWork
+
+DELIVERY_PREFIX = "On the way to the handover point: "
 
 
 @dataclass(frozen=True)
@@ -62,7 +64,53 @@ class Engine1Metrics:
     serial_ramp_build_years: float
     ramp_growth_m3: list[float]
     granite_crew: int
-    ballast_people: int
+    granite_ballast_people: int
+
+
+def _check_granite_delivery(ctx: GateContext, g4: G4Result, g5: G5Result) -> tuple[G4Result, G5Result]:
+    """Add the rope and pulling checks for the granite's trip to a counterweight or machine (v4.20)."""
+    delivery = granite_delivery(ctx.plan, ctx.site)
+    if delivery is None:
+        return g4, g5
+    mechanism, grade, road_m = delivery
+    mp = ctx.mp.model_copy(
+        update={
+            "final_lift_mechanism": mechanism,
+            "grade_tan_theta": grade,
+            "corridor_width_m": road_m,
+            "novel_assumption_ref": None,
+            "rope_redirection": "none",  # people pull directly; the pulley belongs to the machine
+        }
+    )
+    trip = replace(ctx, mp=mp, plan=ctx.plan.model_copy(update={"megalith_plan": mp}))
+    trip_g4 = evaluate_g4(trip)
+    trip_g5 = evaluate_g5(trip, trip_g4)
+
+    def merged(gate: GateResult, of_trip: GateResult) -> GateResult:
+        def new(messages: list[str]) -> list[str]:
+            return [f"{DELIVERY_PREFIX}{m}" for m in messages if m.startswith("Megalith '")]
+
+        blocked, open_points = new(of_trip.violations), new(of_trip.conditions)
+        if not blocked and not open_points:
+            return gate
+        status = gate.status if gate.status == GateStatus.HARD_FAIL else GateStatus.MARGINAL
+        return gate.model_copy(
+            update={
+                "status": GateStatus.HARD_FAIL if blocked else status,
+                "violations": [*gate.violations, *blocked],
+                "conditions": [*gate.conditions, *open_points],
+                "min_margin": min(gate.min_margin, of_trip.min_margin),
+            }
+        )
+
+    return (
+        replace(g4, gate_g4=merged(g4.gate_g4, trip_g4.gate_g4)),
+        replace(
+            g5,
+            gate_g5=merged(g5.gate_g5, trip_g5.gate_g5),
+            peak_meg_crew_workers=max(g5.peak_meg_crew_workers, trip_g5.peak_meg_crew_workers),
+        ),
+    )
 
 
 def evaluate_engine1_gates(
@@ -79,6 +127,7 @@ def evaluate_engine1_gates(
     g3 = evaluate_g3(ctx, g1)
     g4 = evaluate_g4(ctx)
     g5 = evaluate_g5(ctx, g4)
+    g4, g5 = _check_granite_delivery(ctx, g4, g5)
     g6 = evaluate_g6(ctx, g1, g4, g5)
 
     gates = {
@@ -128,5 +177,5 @@ def evaluate_engine1_gates(
         serial_ramp_build_years=g6.serial_ramp_build_years,
         ramp_growth_m3=g1.ramp_growth_m3,
         granite_crew=g5.peak_meg_crew_workers,
-        ballast_people=int(0.60 * g6.peak_ballast_reset_workers) + g5.meg_ballast_reset_workers,
+        granite_ballast_people=g5.meg_ballast_reset_workers,
     )

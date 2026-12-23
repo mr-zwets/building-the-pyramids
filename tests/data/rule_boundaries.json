@@ -1,11 +1,11 @@
 {
  "boundaries": [
   {
-   "rule": "G1: Phase '{}': disposed temp fill {} m3 exceeds spoil sink '{}' capacity ({} m3)",
+   "rule": "G1: Phase '{}': disposed temp fill brings it to {} m3, over spoil sink '{}' capacity ({} m3)",
    "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
    "input": "lifting_phases/1/lanes_up",
-   "passes": 105,
-   "fails": 106
+   "passes": 104,
+   "fails": 105
   },
   {
    "rule": "G1: Total disposed spoil {} m3 exceeds all site sinks ({} m3)",
@@ -197,6 +197,13 @@
    "fails": 15.164062
   },
   {
+   "rule": "G2: Phase '{}': no trial of lifting building stone in water locks is known; gates, floats and leakage are not designed or checked",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/edge_type",
+   "passes": "straight_ramp",
+   "fails": "water_lock"
+  },
+  {
    "rule": "G2: Phase '{}': on {} steps less than half of the block's depth is supported (worst {}% at Course {}), so it tips off without step_staging",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "lifting_phases/0/edge_type",
@@ -223,6 +230,13 @@
    "input": "lifting_phases/2/grade_tan_theta",
    "passes": 0.092812,
    "fails": 0.091875
+  },
+  {
+   "rule": "G2: Phase '{}': the roof over the {} m wide tunnel and its {} m corner rooms is not designed or checked",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/edge_type",
+   "passes": "straight_ramp",
+   "fails": "internal_ramp"
   },
   {
    "rule": "G2: Phase '{}': track/ramp width {} m exceeds Course {} usable face width {} m",
@@ -680,6 +694,13 @@
    "fails": "rolling_wood"
   },
   {
+   "rule": "G5: Phase '{}': no trial of {} {} pulling a sledge round a bend on a {} m pad is known",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/2/haul_unit",
+   "passes": "human_gang",
+   "fails": "oxen_team"
+  },
+  {
    "rule": "G5: Phase '{}': oxen teams cannot climb Hatnub flanking rock-cut staircases",
    "plan": "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
    "input": "lifting_phases/0/haul_unit",
@@ -713,6 +734,13 @@
    "input": "lifting_phases/0/grade_tan_theta",
    "passes": 0.1305,
    "fails": 0.133125
+  },
+  {
+   "rule": "G5: Phase '{}': {} would have to pull on a face of {} degrees, or fit on the deck above it (not checked)",
+   "plan": "plans/baselines/09-green-sahara-elephants.yaml",
+   "input": "lifting_phases/0/edge_type",
+   "passes": "straight_ramp",
+   "fails": "flank_track"
   },
   {
    "rule": "G6: Total stacking + monolith + temp-works + transition duration ({} yr) exceeds plan limit ({} yr)",
@@ -779,10 +807,10 @@
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
+   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 47565,
-   "fails": 47568
+   "passes": 6905,
+   "fails": 6906
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

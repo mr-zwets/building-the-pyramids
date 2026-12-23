@@ -123,6 +123,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
     reuse_wanted: dict[int, tuple[float, float]] = {}  # by top course: fill and stone the plan wants to reuse
     recycled_by_top: dict[int, float] = {}
     recycled_by_ramp: dict[str, float] = {}
+    in_sink: dict[str, float] = {}  # all phases that use the same heap (v4.20)
     ramp_surface_area_m2 = 0.0
     ramp_work_area_m2 = 0.0  # all ramp surface, wetted or not: room for the earthworks crew
     g1_violations: list[str] = []
@@ -198,16 +199,17 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
                 f"(known: {', '.join(sorted(sinks))})"
             )
             continue
+        in_sink[sink] = in_sink.get(sink, 0.0) + disp
         if disp > 1000.0:
-            margin = (sink_cap - disp) / max(sink_cap, 1.0)
+            margin = (sink_cap - in_sink[sink]) / max(sink_cap, 1.0)
             if margin < g1_min_margin:
                 g1_min_margin = margin
                 g1_worst_z = c_end.z_top_m
                 g1_worst_course = c_end.course
-            if disp > sink_cap:
+            if in_sink[sink] > sink_cap:
                 g1_violations.append(
                     soft(
-                        f"Phase '{phase.name}': disposed temp fill {disp:,.0f} m3 exceeds "
+                        f"Phase '{phase.name}': disposed temp fill brings it to {in_sink[sink]:,.0f} m3, over "
                         f"spoil sink '{sink}' capacity ({sink_cap:,.0f} m3)"
                     )
                 )

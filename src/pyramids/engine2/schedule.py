@@ -28,6 +28,7 @@ class CourseWork:
     relay_people_min: int  # per shift, one lane of levers
     max_deck_crews: int
     blocks_per_deck_crew_day: float
+    ballast_people: int = 0  # over all shifts at the full pace, climbing back with counterweights
 
     def people(self, blocks_per_day: float, shifts: int, pool: int) -> int:
         """Stacking people over all shifts at a given pace."""
