@@ -51,7 +51,7 @@ numbers, is in [findings.md](findings.md).
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer, one steep ramp** ([repaired](../plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | **CONDITIONAL** (10) | 20.2 / 28.0 yr | 17,485 | 62% | In time in 83% of the shock runs. Two of the five files in a lane walk on the wet strip under the sledge (`v4.27`); 19.1 years if all had steps, 22.9 if none. 101 m dry-stone ramp treated as one block; 14% more stone than the central quarry volume. At a 25 m gap between empty sledges, instead of our unsourced 10 m, it takes 25.5 years |
+| **Engineer, one steep ramp** ([repaired](../plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | **CONDITIONAL** (10) | 20.2 / 28.0 yr | 17,485 | 62% | In time in 83% of the shock runs. Two of the five files in a lane walk on the wet strip under the sledge (`v4.27`); 19.1 years if all had steps, 22.9 if none, 20.9 if each lane has its sledge in the middle. 101 m dry-stone ramp treated as one block; 14% more stone than the central quarry volume. At a 25 m gap between empty sledges, instead of our unsourced 10 m, it takes 25.5 years |
 | **Sequencer, roads of missing stone** ([repaired](../plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md)) | **Over budget** (`G7`) | 32.7 / 44.3 yr | 15,275 | 20% | The first repair (23.6 years) rested on an error in the engine. The same rule now needs one narrow lane from course 107 up. Not tuned; a new design might do better. No filled roads have been identified |
 | **Mason, two stone ramps** (strict `W1a`) | **Over budget** (`G7`) | 32.9 / 41.0 yr | 12,278 | 6% | Its levers work only on the south side, where blocks arrive. On its narrow lanes few or none of the people stand on steps |
 | **Dreamer, air cushions** (Mode A) | **CONDITIONAL** (16) | 17.4 / 21.8 yr | 21,750 | 100% | The motion is not simulated; the steps support too little of the block. The six messages about operators for the beams come from a rope-tackle rule that does not suit cushions. No find supports it |
@@ -80,7 +80,7 @@ numbers, is in [findings.md](findings.md).
 - **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 35 / 88 / 100% of the shock runs and the Engineer in 0 / 4 / 61% ([details](sites/giza-khufu.md)).
 - **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 31,000 people.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.26` and found two material errors each in `v4.25` and `v4.26`. They are fixed in `v4.27`, which has not been reviewed yet.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.27` and found two material errors each in `v4.25` and `v4.26`. They are fixed in `v4.27`. Gemini found nothing in it that changes the sealed test, and only small remarks on other parts.
 - **A leaning ramp (`v4.24`)** was missing until now. It stands on the ground and needs no joint with the face, but it does not save time:
 
 | Quarry benches, the same for all | 2 | 3 | 5 |

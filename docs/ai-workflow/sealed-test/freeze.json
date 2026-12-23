@@ -1,0 +1,11 @@
+{
+  "frozen_on": "2026-12-23",
+  "engine": "v4.27",
+  "engine_commit": "9759bc9",
+  "git_objects": {
+    "src": "4c7d3ad77be7e163a3b2f65c394e7b76fcfafd3c",
+    "evidence": "6414ae9fead097a1dd596416ee804334cc76c5c7",
+    "plans/baselines/06b-rosell-roig-steelman.yaml": "f6b37eabe1ff624ebbbe1214e1c02c0d9d4ee604",
+    "uv.lock": "a1cbfb1a0c7037ec342266932f8eb83703a75d17"
+  }
+}

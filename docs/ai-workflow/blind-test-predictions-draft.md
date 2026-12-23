@@ -1,6 +1,6 @@
 # The Sealed Test: What We Expect and What Each Result Would Mean
 
-**Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The numbers were updated for `v4.27`. The data have not been opened.** It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
+**Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The numbers were updated for `v4.27`. The data have not been opened.** The engine was [frozen](sealed-test/README.md) on 2026-12-23 at `9759bc9`. It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
 
 ## What the test can and cannot show
 
@@ -84,12 +84,12 @@ From our edge-ramp plan `06b`, supply left out, on `v4.27`. The final numbers wi
 2. **Split.** A separate agent opens the files, writes his inputs to one file and his results to another, and seals the results with a SHA-256. It tells the others only which inputs exist and which tests are possible.
 3. **Translate.** His inputs become our plans. Whatever our plans cannot express is written down. Everything his inputs do not give (working days, hours, delays, corner size, surface, supply left out) stays as in plan `06b` or the engine, without tuning. The mapping is sealed with a SHA-256. A second model checks the translation without seeing the results.
 4. **Predict.** The engine runs once. The numbers are committed, and pushed with the owner's permission so that the date is public.
-5. **Open.** The results are compared by a script written beforehand. Every pass and failure is recorded as it is.
+5. **Open.** The results are compared by [a script written beforehand](../../scripts/sealed_test.py). Every pass and failure is recorded as it is.
 6. **After that** the data are used up. Any later fix is calibration, not a prediction.
 
 ## When we are ready
 
-- A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`, which needs a new review.
+- A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. **Done:** in [`v4.27`](gemini-review-v4.27.md) Gemini found nothing that changes the numbers of this test.
 - **How the reviews end (agreed with the owner on 2026-12-23, before the review of `v4.27`).** That review answers one question: is there anything left that would change the edge-ramp numbers of this test?
   - **No:** the engine is frozen and the test goes ahead. Errors in other parts are written down and do not hold it up. This is narrower than the rule above, which asked for no material error anywhere.
   - **Yes:** that one thing is fixed, the reviewer checks only the fix, and then the test goes ahead.
