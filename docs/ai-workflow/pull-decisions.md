@@ -41,4 +41,4 @@ Written by Claude on 2026-12-23, after [the sealed test](sealed-test/results.md)
 | Traditionalist | 27.7 yr, 11,884 | 27.5 yr, 11,405 | 27.4 yr, 11,152 |
 | Leaning ramp, repaired | 25.5 yr, 15,546 | 25.6 yr, 14,631 | 26.2 yr, 14,009 |
 
-**So the numbers worth measuring are the time per corner and the share of the day that is really worked.** Neither has a source. The engine is unchanged. Reproduce: `uv run python scripts/pull_and_time_check.py`.
+**So the numbers worth measuring are the time per corner and the share of the day that is really worked.** Neither has a source. [A plan for a field test](../field-test.md). The engine is unchanged. Reproduce: `uv run python scripts/pull_and_time_check.py`.

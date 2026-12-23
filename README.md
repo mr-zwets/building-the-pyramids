@@ -31,6 +31,7 @@ final test, with the predictions written down first. Seven of the 8 could be sco
 - **Crew sizes** showed no overall lean, but single cases were off by up to four times.
 - **Times and speeds** were mostly wrong, in both directions. Read every building time below as a rough sketch.
 - **A sealed test failed too:** against another computer model of an edge ramp, our times were 13 to 28% longer. That failed [a test fixed beforehand](docs/ai-workflow/sealed-test/results.md). We also cannot say how the pace on such a ramp changes with height.
+- **What would help most is a field test:** one sledge, one slope, one corner and a stopwatch. [Here is a plan](docs/field-test.md) that a university or volunteers could follow.
 
 All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
