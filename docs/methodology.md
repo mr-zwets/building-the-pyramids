@@ -197,9 +197,10 @@ cold-read domain engineering scrutiny**.
    (or a human), in a fresh session, has reviewed its diff together with the re-run
    `constant_sensitivity_audit.py` and `rule_ablation_audit.py` reports. Chained engine commits
    minutes apart cannot be reviewed; batch them instead.
-   **Exception, 2026-12-23:** `v4.1` to `v4.11` were committed to `main` **before** such a review, with the owner's agreement, so
+   **Exception, 2026-12-23:** `v4.1` to `v4.12` were committed to `main` **before** such a review, with the owner's agreement, so
    that the work was not only on one disk. Only Claude models reviewed them until Gemini reviewed `v4.10`
-   ([response](ai-workflow/gemini-review-v4.10-response.md)); the `v4.11` fixes that followed are not yet reviewed. The review diff starts at the tag
+   ([response](ai-workflow/gemini-review-v4.10-response.md)); it then checked the `v4.11` fixes
+   ([response](ai-workflow/gemini-review-v4.11-response.md)). The `v4.12` fixes are not yet reviewed. The review diff starts at the tag
    `review-base-v4.0`. `v4.1` to `v4.6` are in one commit because the per-version snapshots were lost.
 8. **Log enablers next to bans.** Every new plan option or mechanism (e.g. `lever_inching`, v3.3)
    appears in the enabling-options ledger of `reports/rule-ablation-audit.md` with the verdicts of

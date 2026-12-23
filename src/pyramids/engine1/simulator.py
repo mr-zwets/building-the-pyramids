@@ -138,11 +138,15 @@ def _classify_concordance(plan: ConstructionPlan, rope_thickest_find_m: float) -
                 f"Temporary backfilled subterranean return ventilation shaft(s) ({sp.extra_vent_shafts})"
             )
 
-    rope_d = {f"phase '{p.name}'": p.rope_diameter_m for p in plan.lifting_phases}
+    rope_d = {
+        f"phase '{p.name}'": p.rope_diameter_m
+        for p in plan.lifting_phases
+        if p.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)  # no haul ropes
+    }
     if plan.megalith_plan.rope_redirection != "none" or plan.megalith_plan.haul_unit == "human_gang":
         rope_d["megalith plan"] = plan.megalith_plan.rope_diameter_m
     rope_d |= {f"'{na.id}'": na.quantitative_params.rope_diameter_m for na in plan.novel_assumptions}
-    where, thickest = max(rope_d.items(), key=lambda kv: kv[1])
+    where, thickest = max(rope_d.items(), key=lambda kv: kv[1], default=("", 0.0))
     if thickest > rope_thickest_find_m:
         novel.append(
             f"Rope {thickest * 1e3:.0f} mm thick ({where}): unattested, thicker than the thickest reported "

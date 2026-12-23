@@ -186,7 +186,7 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
                     )
                 )
 
-        if not has_hardened_tech and phase.rope_diameter_m > ec.rope_diameter_cap_m.central:
+        if hauls_by_rope and not has_hardened_tech and phase.rope_diameter_m > ec.rope_diameter_cap_m.central:
             g4_min_fos = min(g4_min_fos, ec.rope_diameter_cap_m.central / phase.rope_diameter_m)
             g4_violations.append(
                 soft(

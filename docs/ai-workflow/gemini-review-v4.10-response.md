@@ -40,6 +40,8 @@ The rule since `v4.5` is that a plan fails only if it is impossible whatever is 
 - **Seating on 0.10 m ledges (question 3): plausible and serious** for the Traditionalist. It needs a bearing and overturning check. Not done yet.
 - **Missing checks (question 9): recorded as open:** turnaround at the ramp head, filling the channel from the top down, moving granite sideways, traffic at the quarry, and the flood-season peak.
 
+**Correction, 2026-12-23:** the 1.30 m width is a default in our code, not a number in the site file. See the [next response](gemini-review-v4.11-response.md).
+
 ## Outcome in `v4.11`
 
 All accepted fixes are in, with tests in `tests/test_v411_gemini_review.py`. Results are in [findings.md](../findings.md), last entry.

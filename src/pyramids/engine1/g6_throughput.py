@@ -26,6 +26,7 @@ from pyramids.engine2.ramp_kinematics import (
     _effective_mu_k,
     _ramp_channels,
     _ramp_headway_parts_s,
+    hauls_directly,
     redirection_force_factor,
 )
 from pyramids.engine2.supply import labor_regime_factors
@@ -140,7 +141,13 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
 
         # Physical mechanical work: slope lift + horizontal deck drag + quarry overland drag
         slope_work_j = course_mass_kg * g * (z_mid + mu_k * path_len * math.cos(theta))
-        slope_work_j *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
+        slope_work_j *= redirection_force_factor(
+            phase.rope_redirection,
+            phase.edge_type,
+            primitives,
+            corner,
+            hauls_directly(plan, phase.novel_assumption_ref),
+        )
         n_faces = len(phase.active_faces)
         avg_deck_drag_m = c.side_length_m * (0.48 if n_faces == 1 else 0.28)
         deck_drag_work_j = course_mass_kg * g * (0.28 * avg_deck_drag_m)
@@ -195,7 +202,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         # Per-lane throughput with kinematic floor for NOVEL_EDGE!
         lanes = phase.lanes_up * _ramp_channels(phase)
         lever_relay_staff = 0
-        bidir_factor = 0.42 if phase.lanes_down == 0 else 1.0
+        # Levers and water locks send no empty sledges back down the same lane
+        returns_empty = phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
+        bidir_factor = 0.42 if phase.lanes_down == 0 and returns_empty else 1.0
 
         p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
         is_kinematic_ramp = phase.edge_type in KINEMATIC_RAMPS

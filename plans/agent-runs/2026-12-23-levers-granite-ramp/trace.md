@@ -30,7 +30,7 @@ Workforce (35,000), time limit (27 years) and quarry settings are those of the b
 - **Headcount, fixed in `v4.10`.** On `v4.9` `src/pyramids/engine1/g6_throughput.py` reserved 14 people per step for each lever lane but reported 45% of them: 8,734 on the
   levers and 18,373 on site. The corrected figures are 19,250 and 33,029, close to the 35,000 cap. Times did not change.
 - **Shallow steps are only a condition.** No course has a step as deep as its block, taking blocks as cubes. We first wrote that the step is less than half the block's depth in 9 of
-  the 210 courses. **Corrected on 2026-12-23:** that depends on the block shape: 15 courses for cubes, 140 for a square footprint, 175 for the site file's 1.30 m width. Such blocks could not balance on the step. The staging this needs is neither designed nor charged.
+  the 210 courses. **Corrected on 2026-12-23:** that depends on the block shape: 15 courses for cubes, 140 for a square footprint, 175 for the code's default width of 1.30 m. The square footprint is the one our block masses were generated from. Such blocks could not balance on the step. The staging this needs is neither designed nor charged.
 - **Lanes in the plan are ignored.** For levers the engine works out the number of stations itself, one per 16 m of face.
 
 ## Modeling Dissent & Feedback Box

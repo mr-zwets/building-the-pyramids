@@ -77,13 +77,20 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
             EdgeType.ZIGZAG_RAMP,
             EdgeType.HATNUB_RAMP,
         ):
+            # A ground ramp is highest at the pyramid's base edge
+            h_body = (
+                ramp_peak_height_m(h_ramp, phase.grade_tan_theta, g1.tan_pyr_site)
+                if phase.edge_type in ABUTTING_RAMPS
+                else h_ramp
+            )
+            solid_stone = False
             if phase.retaining_wall_type == "none_unretained":
                 # Flattened side slope (~0.80 * phi) gives FoS = tan(phi)/tan(0.80*phi) ~ 1.31
                 fos_wall = math.tan(phi_rad) / math.tan(0.80 * phi_rad)
-                toe_mpa = (rho_fill * g * h_ramp) / 1e6
+                toe_mpa = (rho_fill * g * h_body) / 1e6
             elif phase.retaining_wall_type == RUBBLE_RAMP:
                 fos_wall = RUBBLE_SLOPE_FOS  # the side slope is sized for it (gate_common.rubble_side_cot)
-                toe_mpa = (rho_fill * g * h_ramp) / 1e6
+                toe_mpa = (rho_fill * g * h_body) / 1e6
             else:
                 # Clinging spiral ramps lean against the 51.84 deg masonry face (local fill depth ~12-18 m),
                 # and so do stacked zigzags; straight/Hatnub ramps stand full H!
@@ -91,7 +98,7 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                 h_eff = (
                     _clinging_wall_height_m(h_ramp, total_w, g1.tan_pyr_site)
                     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
-                    else ramp_peak_height_m(h_ramp, phase.grade_tan_theta, g1.tan_pyr_site)
+                    else h_body
                 )
                 gw = compute_gravity_wall_equilibrium(
                     h_eff, phase.retaining_wall_type, rho_fill, rho_core, phi_rad, mu_joint, g
@@ -109,6 +116,7 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                         primitives,
                         ctx.corner,
                     )
+                    solid_stone = sec.solid
                     if sec.solid:
                         fos_wall, toe_mpa = solid_ramp_stability(h_eff, road_w, rho_core, g)
                         g3_violations.append(
@@ -153,14 +161,12 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                     )
                 )
 
-            # Hatnub bollard pullout check: earthen/mudbrick fill fails under heavy bollard tension
-            if (
-                phase.edge_type == EdgeType.HATNUB_RAMP
-                and phase.retaining_wall_type != "dressed_stone_retained"
-            ):
+            # Hatnub bollard pullout check: loose fill fails under heavy bollard tension, also between stone walls
+            in_solid_stone = phase.retaining_wall_type == "dressed_stone_retained" and solid_stone
+            if phase.edge_type == EdgeType.HATNUB_RAMP and not in_solid_stone:
                 g3_violations.append(
                     soft(
-                        f"Phase '{phase.name}': Hatnub steep-ramp bollards anchored in earthen fill "
+                        f"Phase '{phase.name}': Hatnub steep-ramp bollards anchored in loose fill "
                         f"rather than dressed stone/bedrock risk pull-out shear failure"
                     )
                 )

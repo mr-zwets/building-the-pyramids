@@ -13,6 +13,7 @@ from pyramids.bounds.ground_ramp import (
     ABUTTING_RAMPS,
     SOLID_RAMP_BATTER,
     STONE_WALL_TYPES,
+    UNRETAINED_SLOPE_SHARE,
     abutting_stone_section,
     ramp_peak_height_m,
 )
@@ -159,8 +160,9 @@ def _phase_temp_volume_and_masonry(
             fits_all = fits_all and rv.fits_face_run_limit
             area_sum += total_width * rv.run_length_m
             if phase.retaining_wall_type == "none_unretained":
-                # Flattened side slope to maintain FoS ~ 1.25 adds ~25% side-prism fill
-                vol_face = rv.retained_volume_m3 + 1.25 * (rv.unretained_volume_m3 - rv.retained_volume_m3)
+                # Sides flattened to the slope G2, G3 and the quarry check use
+                flatter = math.tan(phi_rad) / math.tan(UNRETAINED_SLOPE_SHARE * phi_rad)
+                vol_face = rv.retained_volume_m3 + flatter * (rv.unretained_volume_m3 - rv.retained_volume_m3)
                 vol_sum += vol_face
             elif phase.retaining_wall_type == RUBBLE_RAMP:
                 sides = rv.unretained_volume_m3 - rv.retained_volume_m3  # at the angle of repose

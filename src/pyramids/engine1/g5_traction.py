@@ -17,7 +17,12 @@ from pyramids.core.schemas import (
 )
 from pyramids.engine1.g4_rigging import G4Result
 from pyramids.engine1.gate_common import GateContext
-from pyramids.engine2.ramp_kinematics import _effective_mu_k, _ramp_channels, redirection_force_factor
+from pyramids.engine2.ramp_kinematics import (
+    _effective_mu_k,
+    _ramp_channels,
+    hauls_directly,
+    redirection_force_factor,
+)
 
 BEND_ANGLE_RAD = {
     EdgeType.SPIRAL_RAMP: math.pi / 2,
@@ -147,6 +152,13 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 )
             )
         hf = compute_haul_force_bound(blk_kg, grade, mu_k, primitives, corner)
+        rope_turn = redirection_force_factor(
+            phase.rope_redirection,
+            phase.edge_type,
+            primitives,
+            corner,
+            hauls_directly(plan, phase.novel_assumption_ref),
+        )
 
         if phase.haul_unit == "oxen_team":
             if phase.edge_type == EdgeType.HATNUB_RAMP:
@@ -158,7 +170,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 if phase.lubricant == "wetted_tafla_sleepers" and grade > 0.12
                 else 1.0
             )
-            n_animals = max(1, math.ceil(hf.steady_pull_n / (f_ox * ox_foot)))
+            n_animals = max(1, math.ceil(hf.steady_pull_n * rope_turn / (f_ox * ox_foot)))
             concurrent_ox = n_animals * max(1, phase.lanes_up * _ramp_channels(phase))
             if plan.disputed_assumptions.draft_animals.oxen < concurrent_ox:
                 g5_violations.append(
@@ -181,7 +193,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 )
             active_on_deck = n_animals * 2 + 16
         elif phase.haul_unit == "elephant_team":
-            n_animals = max(1, math.ceil(hf.steady_pull_n / f_el))
+            n_animals = max(1, math.ceil(hf.steady_pull_n * rope_turn / f_el))
             if plan.disputed_assumptions.draft_animals.elephants < n_animals:
                 g5_violations.append(
                     f"Phase '{phase.name}': requires {n_animals} elephants per team but plan allocates "
@@ -244,7 +256,6 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             and phase.edge_type not in (EdgeType.COUNTERWEIGHT, EdgeType.WATER_LOCK, EdgeType.LEVER_TIER)
             and not is_counterweight_novel
         ):
-            rope_turn = redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
             # v3.2: Steep exterior FLANK_TRACK / ROLLING_CRADLE hauler footing & top-deck packing check!
             # Humans cannot walk/pull directly on a 51.84 deg cliff without crest redirection; with crest
             # redirection, ALL concurrent active-face hauling gangs must physically fit on the working deck!
@@ -565,8 +576,15 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 )
             continue
 
+        meg_rope_turn = redirection_force_factor(
+            mp.rope_redirection,
+            mp.final_lift_mechanism,
+            primitives,
+            corner,
+            hauls_directly(plan, mp.novel_assumption_ref),
+        )
         if mp.haul_unit == "elephant_team":
-            req_el = max(1, math.ceil(steady_pull_n / f_el))
+            req_el = max(1, math.ceil(steady_pull_n * meg_rope_turn / f_el))
             avail_el = plan.disputed_assumptions.draft_animals.elephants
             meg_trac_margin = (avail_el - req_el) / max(req_el, 1)
             if meg_trac_margin < g5_min_margin:
@@ -587,7 +605,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 if mp.lubricant == "wetted_tafla_sleepers" and m_grade > 0.12
                 else 1.0
             )
-            req_ox = max(1, math.ceil(steady_pull_n / (f_ox * ox_foot_m)))
+            req_ox = max(1, math.ceil(steady_pull_n * meg_rope_turn / (f_ox * ox_foot_m)))
             avail_ox = plan.disputed_assumptions.draft_animals.oxen
             max_yoke_ox = 48 if m_grade <= 0.05 else 32
             eff_ox_cap = min(avail_ox, max_yoke_ox)
@@ -631,14 +649,12 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 f_per_hauler *= max(0.45, 1.0 - 3.5 * (m_grade - 0.12))
             # Every heave starts from rest on the chocks, so it must overcome static friction
             pull_n = breakaway_pull_n if mp.burst_heave_and_chock else steady_pull_n
-            pull_n *= redirection_force_factor(
-                mp.rope_redirection, mp.final_lift_mechanism, primitives, corner
-            )
+            pull_n *= meg_rope_turn
             req_meg_haulers = max(1, math.ceil(pull_n / f_per_hauler))
             peak_meg_crew_workers = max(peak_meg_crew_workers, req_meg_haulers)
             # Parallel hauler files cannot exceed rope_count or extreme lateral rope splay (>9 m/side)!
             n_files = min(
-                int(mp.corridor_width_m / ec.hauler_file_pitch_m.central),
+                max(1, int(mp.corridor_width_m / ec.hauler_file_pitch_m.central)),
                 max(4, mp.rope_count),
                 max(12, int((meg.width_m + 18.0) / ec.hauler_file_pitch_m.central)),
             )

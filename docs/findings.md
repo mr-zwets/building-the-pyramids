@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.11` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.12` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1218,8 +1218,8 @@ Google Gemini reviewed `v4.10` ([review](ai-workflow/gemini-review-v4.10.md)). T
 - **Robustness (possible / possible without a new condition):** Engineer 94% / 72% (was 94% / 83%), Traditionalist 100% / 63% (100% / 60%), Dreamer 100% / 66% (100% / 74%).
   The second figure uses 100 draws, and removing one constant changed the random draws, so part of the change is noise.
 - **Quarry:** the Traditionalist needs 2.63M m³ of stone instead of 2.90M, so it now fits the measured 2.76M. The Engineer is 3% over instead of 4%, still within the volume's uncertainty.
-- **Correction:** we wrote that 9 of 210 courses have a step under half the block's depth. That depends on the assumed block shape: 15 for cubes, 140 for a square footprint, 175 for the site
-  file's 1.30 m block width.
+- **Correction:** we wrote that 9 of 210 courses have a step under half the block's depth. That depends on the assumed block shape: 15 for cubes, 140 for a square footprint, 175 for the code's
+  default block width of 1.30 m.
 
 Reproduce: `uv run pyramids phase5`, `uv run pyramids phase6`, `uv run python scripts/tip_finish_check.py`, `uv run python scripts/swing_two_joints.py` and
 `uv run pytest tests/test_v411_gemini_review.py`. Gemini has not checked these fixes yet.

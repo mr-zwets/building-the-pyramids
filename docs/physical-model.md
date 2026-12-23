@@ -198,8 +198,8 @@ and exact elevation $z$ of violation.
   One lever step takes 3.7 / 45 / 90 min (`v4.9`): the ends are timed trials, the centre is a judgement.
   Every step from the start of the lever phase up to the course being laid has a crew of 14 at the same time (`v4.10`); 14 people and one lane per 16 m of face have no source.
   With too few people for one full lane, that lane runs proportionally slower (`v4.11`).
-- **Rope bends and heaving (`v4.11`):** friction where a rope turns loads the crew and its work as well as the rope. Counterweights and novel machines keep their own
-  efficiency. A heave-and-chock crew starts from rest each time, so it is sized for static friction. Levers and water locks are not checked for haul ropes.
+- **Rope bends and heaving (`v4.11`):** friction where a rope turns loads the crew and its work as well as the rope. This includes oxen, elephants and novel machines hauled directly by people (`v4.12`).
+  Counterweights and novel machines with their own drive keep their own efficiency. Levers and water locks need no return lane. A heave-and-chock crew starts from rest each time, so it is sized for static friction. Levers and water locks are not checked for haul ropes.
 - **Rollers (`v4.6`):** carrying them forward is not charged. Plans that use rollers carry this as a condition.
 - **Course 1 (`v4.1`):** blocks of the first course are set at ground level and are left out of the up-ramp
   traction check. They were tested on the ramp grade before, which was too strict.
@@ -244,7 +244,7 @@ Once a plan passes Engine 1 (or in full `coupled` mode), Engine 2 closes five up
 loops feeding the $z = 0$ staging yard:
 
 0. **Quarry volume (`v4.3`, `engine2/quarry.py`):** core and ramp stone, with rework and 12% waste, must fit in the measured
-   volume of the main quarry: [2.21, 2.76, 3.31]M m³. While a south ramp stands, including one built only for the granite (`v4.11`), the rock under it (average width with the sides of its own wall type, plus a
+   volume of the main quarry: [2.21, 2.76, 3.31]M m³. While a south ramp stands, including one built only for the granite (`v4.11`; also a novel ramp up to where it enters the face, `v4.12`), the rock under it (average width with the sides of its own wall type, plus a
    setback of 13 m a side, times 26 m mean depth) is not available. The quarry's near edge is [240, 268, 314] m from the base.
    Needing more than the central volume gives `MARGINAL`, more than the high volume fails. The band and the setback have
    no source. Not counted: other quarry fields, credit for reused ramp stone, and the ground's slope under the ramp.

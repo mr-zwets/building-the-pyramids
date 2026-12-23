@@ -77,16 +77,27 @@ def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
 
 
 def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> float:
-    """Top of a ground ramp built only for the granite, or 0 if a ramp for the blocks already reaches it."""
+    """Top of a south ramp built only for the granite, or 0 if a south ramp for the blocks already reaches it.
+
+    An inclined novel ramp that ends inside the pyramid stands on the ground only up to where it enters the face.
+    """
     mp = plan.megalith_plan
-    if not site.megaliths or mp.final_lift_mechanism not in GROUND_RAMPS or mp.grade_tan_theta <= 0.0:
+    face_tan = math.tan(math.radians(min(site.slope_deg, 80.0)))
+    grade = mp.grade_tan_theta
+    if not site.megaliths or grade <= 0.0:
         return 0.0
     needed = max(m.elevation_z_m for m in site.megaliths)
-    have = max(
-        (site.courses[p.course_end - 1].z_top_m for p in plan.lifting_phases if p.edge_type in GROUND_RAMPS),
-        default=0.0,
-    )
+    if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and grade < face_tan - 0.02:
+        needed -= grade * max(0.0, (site.original_height_m - needed) / max(face_tan - grade, 0.05))
+    elif mp.final_lift_mechanism not in GROUND_RAMPS:
+        return 0.0
+    have = max((site.courses[p.course_end - 1].z_top_m for p in south_block_ramps(plan)), default=0.0)
     return needed if needed > have + 1.0 else 0.0
+
+
+def south_block_ramps(plan: ConstructionPlan) -> list[LiftingPhase]:
+    """Ground ramps for the blocks on the south side, where the granite comes up."""
+    return [p for p in plan.lifting_phases if p.edge_type in GROUND_RAMPS and "south" in p.active_faces]
 
 
 @dataclass(frozen=True)
@@ -107,8 +118,7 @@ def _south_ramps(plan: ConstructionPlan, site: SiteDossier) -> list[_SouthRamp]:
             p.retaining_wall_type,
             _stands_to_the_end(plan, p),
         )
-        for p in plan.lifting_phases
-        if p.edge_type in GROUND_RAMPS and "south" in p.active_faces
+        for p in south_block_ramps(plan)
     ]
     granite_top = separate_granite_ramp_top_m(plan, site)
     if granite_top > 0.0:

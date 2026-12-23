@@ -190,11 +190,11 @@
    "fails": 0.252734
   },
   {
-   "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in earthen fill rather than dressed stone/bedrock risk pull-out shear failure",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-   "input": "lifting_phases/1/edge_type",
-   "passes": "novel_edge",
-   "fails": "hatnub_ramp"
+   "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
+   "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.9125,
+   "fails": 0.921875
   },
   {
    "rule": "G3: Phase '{}': a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",

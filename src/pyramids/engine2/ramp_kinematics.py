@@ -81,17 +81,29 @@ def _rope_capstan_multiplier(
     return math.exp(mu_cap * wrap_angle_rad)
 
 
+def hauls_directly(plan: ConstructionPlan, novel_ref: str | None) -> bool:
+    """True for a novel machine that people pull directly, so it has no drive with its own efficiency."""
+    return novel_ref is not None and (
+        plan.get_novel_assumption(novel_ref).quantitative_params.drive_mode == "direct_haul"
+    )
+
+
 def redirection_force_factor(
-    redirection: str, edge_type: EdgeType, primitives: PrimitiveSet, corner: Corner
+    redirection: str,
+    edge_type: EdgeType,
+    primitives: PrimitiveSet,
+    corner: Corner,
+    direct_haul: bool = False,
 ) -> float:
     """How much harder a crew pulls because its rope turns round a post or sheave.
 
-    Half a turn over the crest for face tracks, a quarter turn elsewhere, as in the rope check. Counterweights
-    and novel machines already carry their own efficiency.
+    Half a turn over the crest for face tracks and novel machines, a quarter turn elsewhere, as in the rope
+    check. Counterweights and novel machines with their own drive already carry their own efficiency.
     """
-    if redirection == "none" or edge_type in (EdgeType.COUNTERWEIGHT, EdgeType.NOVEL_EDGE):
+    own_drive = edge_type == EdgeType.COUNTERWEIGHT or (edge_type == EdgeType.NOVEL_EDGE and not direct_haul)
+    if redirection == "none" or own_drive:
         return 1.0
-    wrap = math.pi if edge_type == EdgeType.FLANK_TRACK else math.pi / 2.0
+    wrap = math.pi if edge_type in (EdgeType.FLANK_TRACK, EdgeType.NOVEL_EDGE) else math.pi / 2.0
     return _rope_capstan_multiplier(redirection, primitives, corner, wrap)
 
 

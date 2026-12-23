@@ -10,7 +10,7 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.11` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
+> **Status `v4.12` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
@@ -38,12 +38,12 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — Three New Designs Are Possible Under Stated Conditions; the Four Older Family Plans Are Not
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.11`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.12`:
 
 | Plan | Result | Base / `P90` | People | Stays possible / no new condition | Conditions |
 |---|---|---|---:|---:|---|
 | **Engineer** (Mode A) | **CONDITIONAL** | 16.6 / 22.9 yr | 16,032 | 94% / 72% | 65 m dry-stone ramp treated as one block; levers on 0.54 m steps near the top; crews longer than the turning pads on the channel |
-| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 18.7 / 23.9 yr | 12,850 | 100% / 63% | 31 kPa bond with the face for two ramps, unmeasured; levers on 0.64 m steps near the top; on the hairpins pulling round a post takes 196 people where 86 fit |
+| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 18.7 / 23.9 yr | 12,850 | 100% / 63% | 31 kPa bond with the face for two ramps, unmeasured; levers on 0.64 m steps near the top; rope posts of the south ramp stand in loose fill between stone walls; on the hairpins pulling round a post takes 196 people where 86 fit |
 | **Dreamer** (`W6`) | **CONDITIONAL** | 22.4 / 28.0 yr | 12,907 | 100% / 66% | Motion of three swing types not simulated, and a separate calculation says they stall at 42 of the 45 degrees needed; two crews exceed the room allowed; levers on 0.43 m steps. Set in 4500 BCE for its timber |
 | **Inheritor** (Mode A) | **Blocked** (`G2`) | 17.5 / 22.9 yr | 18,796 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
@@ -64,7 +64,7 @@ numbers, is in [findings.md](findings.md).
   Two caveats: it needs staging on every step, which is not charged, and it needs about 33,000 people.
   Reproduce: `uv run python scripts/lever_time_limits.py`.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. So were all reviewers until Gemini reviewed `v4.10`; it found real errors, fixed in `v4.11`.
+- **Not independent evidence.** The designers and the engine's author are Claude models. So were all reviewers until Gemini reviewed `v4.10` and `v4.11`; it found real errors, now fixed.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about
 2.76M m³ of rock ([AERA](https://aeraweb.org/great-pyramid-quarry/)). The pyramid alone needs about 2.39M m³ in this
@@ -110,7 +110,7 @@ ramp although they are set at ground level.
   plan has four two-way channels, 7.2 m wide, all the way up, so its failure does not carry over to his design. The Engineer plan above uses a single channel.
 - **Inside ramp.** A second or third lane speeds it up but widens the tunnel.
 
-Among the 16 baseline plans, only the one that assumes ancient high technology (`11-w3`) passed on `v4.4`. On `v4.11` none passes as written: `11-w3` and the
+Among the 16 baseline plans, only the one that assumes ancient high technology (`11-w3`) passed on `v4.4`. On `v4.12` none passes as written: `11-w3` and the
 elephant plan run 8 to 13.5 m wide machinery up to a 0.64 m wide tip. Both are conditional again if levers finish the last courses (`scripts/tip_finish_check.py`).
 
 ### Finding 2 — AI Review Rounds Added Rules That Mostly Blocked Unconventional Plans
@@ -432,6 +432,7 @@ broke every Wildcard below.
 - **`v4.4` (2026-12-22):** ground ramps can be built of rubble and clay (`rubble_clay_embankment`), with side slopes from a
   slip-surface calculation and their stone taken from quarry waste first.
 
+- **`v4.12` (2026-12-23):** gaps Gemini found in those fixes: levers no longer need a return lane, rope friction also loads animals, rope posts in loose fill are a condition.
 - **`v4.11` (2026-12-23):** fixes from the Gemini review: widths checked up to the tip, granite ramps counted everywhere, ramp sides and walls sized at their real height.
 - **`v4.10` (2026-12-23):** lever crews counted in full, and only on the steps where levers work.
 - **`v4.9` (2026-12-23):** lever-step range widened to five timed trials (3.7 to 90 min); centre kept at 45.

@@ -22,7 +22,7 @@ from pyramids.engine1.gate_common import (
     _phase_for_course,
     _phase_temp_volume_and_masonry,
 )
-from pyramids.engine2.quarry import feeds_phase_above
+from pyramids.engine2.quarry import feeds_phase_above, separate_granite_ramp_top_m, south_block_ramps
 
 
 @dataclass(frozen=True)
@@ -166,9 +166,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             * meg_phase.lane_width_m
             * meg_phase.parallel_tracks_per_face
         )
-        straight_phases = [
-            p for p in plan.lifting_phases if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
-        ]
+        straight_phases = south_block_ramps(plan)
         straight_max_z = max(
             (site.courses[p.course_end - 1].z_top_m for p in straight_phases),
             default=0.0,
@@ -193,7 +191,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         else:
             z_ext_target = max_meg_z_g1
 
-        if z_ext_target > straight_max_z + 1.0:
+        if separate_granite_ramp_top_m(plan, site) > 0.0:
             meg_ext_wall_z = z_ext_target
             rv_hi = compute_straight_ramp_volume(
                 site, primitives, z_ext_target, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
@@ -235,7 +233,8 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             extra_tot = extra_fill + extra_wall
             total_temp_vol += extra_tot
             ramp_masonry_vol += extra_wall
-            ramp_surface_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
+            if mp.lubricant.startswith("wetted"):
+                ramp_surface_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
             ramp_work_area_m2 += rv_hi.run_length_m * mp.corridor_width_m
             ramp_rubble_vol += extra_fill
             disposed_vol += extra_tot  # the plan declares no reuse for this ramp
