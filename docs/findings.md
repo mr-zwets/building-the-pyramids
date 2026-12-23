@@ -1,8 +1,8 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v2` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.6` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
-> v2 red-team physics, and v2.1 peer-review fixes). **For current, reconciled Simulator v2.1
+> v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
 > and the live generated tables in [reports/](../reports/README.md).**
 
@@ -725,3 +725,308 @@ minutes apart without prior review.
   the Phase 2 trial.
 - **Reproduce:** `uv run python scripts/constant_sensitivity_audit.py --joint 400`.
 
+
+## 2026-12-22 — One Two-Shift Multiplier, Gate Split, Corrected Findings & Second Sourcing Round
+
+Working tree on top of `f0c8707`. Written by one model (Claude); **not yet cross-reviewed** as
+methodology rule 7 requires before engine changes land.
+
+- **Gate split (no behaviour change):** `engine1/gates.py` became one module per gate plus
+  `gate_common.py`. All 198 evaluations (33 plans × 3 corners × 2 supply modes) are identical before and
+  after, and the joint audit is unchanged. (Corrected later that day: this entry also said that all rule
+  introduction dates were unchanged. That was wrong; see the next entry.)
+- **Two-shift multiplier:** lifting used `1.35`, but the quarry (`supply.py`) and the Micro-DES still used
+  the pre-`v3.2` value `1.55`. All three now read `two_shift_daily_multiplier`. No verdict changes. The
+  one-bench speedrun goes `13.08 → 14.72 yr` and the subterranean wildcard `16.84 → 17.60 yr`. The feasible
+  share of the 2,000-point sweep goes `30.3 → 26.7%`. `G8` keeps `1.55` (lamp-lit work, uncited).
+- **Headcount is not a minimum (Exp 8):** Strict W1a reports 15,708 people at its own 35,000 cap and
+  passes in the same `21.06 yr` at a 13,500 cap. The earlier claim that it fails below ~15.6k was wrong.
+- **Quarry-bound or lift-bound:** Strict W1a is still quarry-bound at two benches and lift-bound from three;
+  `04b` and `06b` are lift-bound from two. The earlier claim that two benches flip Khufu to lift-bound
+  holds only for the latter two.
+- **Blind funicular:** listed as surviving in key-insights, but `BUDGET_EXCEEDED` since `v4.0`
+  (27,020 people against its 25,000 cap).
+- **Menkaure (Exp 1b):** rough faces take 14.0–42.7 yr in total and smoothed faces 22.9–79.0 yr across the
+  5–25 cm³/hr pounding band. The ~2× ratio follows from the assumed dressing inputs, so the finding was
+  moved down and reworded.
+- **Sourcing round 2:** six fields searched, two qualified. `max_haul_speed_m_s` `0.55 → 0.67` is merged
+  with no verdict change; the one-bench speedrun's joint pass rate goes `35.0 → 26.5%` and Houdin's
+  `19.8 → 18.8%` (sampling noise is ±3–5 points; not attributed to the merge).
+  `rope_diameter_cap_m` `0.11 → 0.0647` qualifies but is withheld for the project owner.
+- **Rope limit (Exp 9):** at 64.7 mm all three passing families are blocked as rigged. Strict W1a passes
+  again with 20 × 60 mm ropes. The Grand Gallery plans fit at most 27 ropes and reach a safety factor of
+  1.32 against 1.50.
+- **Tura rope:** described here earlier as 4,500 years old. Lucas (1948) gives no date; a radiocarbon date
+  of 2130 ± 150 years is reported second-hand. Its diameter is also disputed (6.4 or 8 cm), which affects
+  the 18 MPa lower strength bound. That primitive is unchanged.
+- **Reproduce:** `uv run python scripts/run_novel_insight_experiments.py`; `uv run pyramids phase4`;
+  `uv run python scripts/constant_sensitivity_audit.py --joint 400`;
+  `uv run python scripts/rule_ablation_audit.py`.
+
+
+## 2026-12-22 — `v4.1`: Four AI Reviews Overturn the Three Khufu Passes
+
+Working tree on top of `f0c8707`. Four reviewer agents and the author are all Claude models. **No human and no
+other model has reviewed these changes**, which methodology rule 7 requires before they are committed.
+
+- **Result:** no Khufu plan based on ancient methods passes (`giza-khufu`, coupled supply, Micro-DES, 100
+  shocks). Only `11-w3-ancient-high-tech-hybrid` does. The plans were not redesigned.
+
+| Plan | Before | After | Cause |
+|---|---|---|---|
+| `agent3-strict-w1a-v7` | PASS, 21.1 yr | `G3`, 21.7 yr | Ramp slides on the face: safety factor 0.47 by friction, 1.20 needed |
+| `04b-houdin-steelman-2shift` | PASS, 16.0 yr | `G6`, `G7`, 33.7 yr | One helix had been counted as four |
+| `06b-rosell-roig-steelman` | PASS, 19.3 yr | `G2`, 15.2 yr | Channel pitch 3.33 m at Course 184; 9.16 m needed |
+| `agent1-blind-balanced-funicular-v6` | `G7`, 16.8 yr | `G2`, `G7`, 15.9 yr | Same channel overlap; 27,382 people against 25,000 |
+
+- **Relaxed rules:** corner time no longer includes the safety gap; Course 1 is not tested on the ramp.
+- **Seating (Exp 10):** Strict W1a passes from 77 kPa of declared seating on the face and the zero-sheave zigzag
+  plan from 28 kPa. No source for an achievable value has been collected.
+- **Rosell Roig:** `06b` uses four two-way 7.2 m channels to the top. His design uses 3.8 m one-way channels,
+  four to Course 183, two to 198 and one to 203 (arXiv:2511.06112). The failure applies to `06b` only.
+- **Meidum, Bent, Red:** the outside-ramp archetype now fails `G3` there too; Djoser passes (stepped).
+- **Phase 4 sweep:** 0 of 2,000 variants of `04b` pass (26.7% before).
+- **Pre-registered S1 is no longer met:** 1.14× against 1.15×. The threshold is unchanged.
+- **Haul speed withdrawn:** the 0.67 m/s merged earlier today came from a 15 s burst, apparently on rollers.
+  `max_haul_speed_m_s` is back to 0.55 [0.4125, 0.6875], unsourced. 31 of 35 constants have no source.
+- **Rope:** the 11 cm limit stays as a modelling limit. Ropes above 8 cm, the thickest reported Egyptian find, are
+  labelled unattested. Exp 9 reports 6.5, 8 and 11 cm.
+- **Rule dates:** the gate split had moved the introduction date of at least three rules (fuel, timber, schedule).
+  The audit script now dates rules by content and marks new ones "uncommitted".
+- **Withdrawn claims:** the Course-1 traction "pinch" (Finding 5) and "more workers do not help" as a finding
+  (it follows from fixed site-wide rates).
+- **Settings:** misspelled plan keys are rejected; `pyramids eval` checks `G7` unless `--no-supply` is given.
+- **Tests:** `tests/test_rule_boundaries.py` checks 92 of 106 rules just inside and just outside their limit; the other
+  14 are listed in `tests/data/rule_boundaries.json`.
+- **Reproduce:** `uv run pyramids phase4`; `uv run pyramids phase6`;
+  `uv run python scripts/run_novel_insight_experiments.py`;
+  `uv run python scripts/find_rule_boundaries.py`; `uv run pytest`.
+
+---
+
+## 2026-12-22 — `v4.2`: Four AI Design Runs, the Gaps They Found, and a Rerun Without Redesign
+
+Working tree on top of `f0c8707`. Designers, author and reviewers are all Claude models. The designers could read the
+repository, so they were not blind. **No human and no other model has reviewed these changes**, which methodology
+rule 7 requires before they are committed.
+
+- **Runs:** four agents designed Khufu plans against `v4.1`; all four passed there (the Traditionalist only with
+  declared seating). Plans, logs and helper scripts are in `plans/agent-runs/2026-12-22-*`.
+- **Rerun:** the rules below were changed after reading their reports, then the same files were evaluated again
+  (`giza-khufu`, coupled supply, Micro-DES, 100 shocks, seed 42).
+
+| Plan | `v4.1` base / P90 | `v4.2` base / P90 | `v4.2` verdict | Joint draws (400) | Same, with pull, friction and rope |
+|---|---|---|---|---:|---:|
+| `mode-a-engineer` | 19.4 / 26.1 yr | 17.3 / 23.8 yr | PASS | 87% | 62% |
+| `strict-w1a-traditionalist` | 21.6 / 26.4 yr | 20.3 / 25.3 yr | PASS (seating ≥ 22 kPa; 31 declared) | 90% | 60% |
+| `w6-wildcard-resonant-swings` | 21.8 / 27.2 yr | 22.3 / 27.7 yr | PASS | 74% | 49% |
+| `wildcard-inheritor` | 20.1 / 25.9 yr | 18.1 / 23.6 yr | `G2`: reuses a ramp it still needs | 0% | 0% |
+
+- **What-ifs, not archived as plans:** Inheritor with its ramp kept: PASS, 17.4 / 22.9 yr, 84% / 65% (fails since `v4.3`, below). Dreamer in
+  dry 2560 BCE with 4,000–16,000 m³ of frame timber in total instead of the flat charge: PASS, 22.3 / 29.4 yr, on
+  time in 93% of shocks against its 30-year limit; with the flat charge it fails on timber.
+- **Pulling force:** at 150 N all three passing plans still pass; at 118 N all three fail `G5`.
+- **Rules added:** ramp footprint with walls; hairpin leg overlap; sliding of zigzags from Course 1; reuse of a ramp
+  still in use; filling of open channels; machine width; seating reported as unattested.
+- **Charges corrected downward:** tall stone ramps billed as solid stone when cheaper; narrow zigzags; declared timber.
+  These helped several plans. Both ramp plans now rest on a solid stone ramp to 65 m whose stability check uses
+  two unsourced numbers (1:10 sides, 0.10 g).
+- **Earthworks:** one crew sets both time and headcount. Four new unsourced constants replace two; 33 of 37 have no
+  source.
+- **Pull band:** low end 150 → 118 N (Rankine, p. 252, read from OCR). Central value unchanged at 190 N, without
+  a direct source.
+- **Other plans:** no verdict changed from blocked to pass or the reverse among the 30 older Khufu plans. The
+  zero-sheave zigzag plan no longer passes with seating, because its hairpin legs overlap. Strict W1a still needs
+  77 kPa.
+- **Pre-registered S1 moved further from its threshold:** 1.03× (1.14× in `v4.1`) against 1.15×. Filling the longer, gentler
+  channels takes more time and offsets their faster hauling. The threshold is unchanged. The expected-failure mark had
+  hidden an ordering check that also failed; the test is now split in two.
+- **Not fixed:** ramp crossing the quarry and total quarry volume (done in `v4.3`, below); timber checked against loads; back wall of open
+  channels; capstan and megalith-lever rules the designers called too strict; `G8` heading model.
+- **Reproduce:** `uv run pyramids phase5`; `uv run pytest tests/test_v42_design_run_fixes.py`;
+  `uv run python scripts/constant_sensitivity_audit.py --joint 400`;
+  `compute_engine_constant_pass_rate(..., n_draws=400, vary_human_and_rope=True)` for the last column.
+
+---
+
+## 2026-12-22 — `v4.3`: Does a South Ramp Cross the Main Quarry?
+
+**Limits, written before the check was coded or any plan was run against it:**
+
+- **North edge of the quarry.** Lehner (as quoted by Reader) puts it at the line of Khafre's causeway. On OpenStreetMap
+  data that line, drawn between Khafre's upper temple and his valley temple, passes 268 m south of Khufu's base on the
+  pyramid's axis, 239 m at its west side and 297 m at its east side. The first mapped cut face further south starts at
+  314 m. Band: **[240, 268, 314] m** from the base edge.
+- **Rock removed.** 2,760,000 m³ (AERA after Lehner 1985), which AERA calls an approximation. Band ±20%, our own placeholder:
+  **[2.21, 2.76, 3.31]M m³**.
+- **Ramp foot.** Ramp height / grade, minus the part that lies over the pyramid's sloping face.
+- **Rock under the ramp** cannot be quarried while the ramp stands. Width: the ramp's base plus a setback on each side of
+  [0, 13, 26] m (up to the mean depth of 26 m; no source).
+- **Need.** Core stone plus ramp stone, with the engine's existing rework and 12% waste.
+- **Verdict.** Checked twice: while the ramp stands (stone up to its top, rock under it excluded) and in total. More than
+  the central volume: `MARGINAL`. More than the high volume: fail (`G7`). Crossing the quarry alone is not a failure,
+  because a ramp can stand on rock that has not been cut yet. Other quarry fields existed (Klemm and Klemm), but nobody
+  has measured their volume, so they are not counted.
+
+**Result (same day, after the limits above were fixed; no plan was changed):**
+
+| Plan | Ramp foot | Over quarry | Rock blocked | Needed with ramp up / total | Verdict |
+|---|---:|---:|---:|---:|---|
+| `mode-a-engineer` | 515 m | 247 m | 0.36M m³ | 2.55M / 3.00M m³ | PASS, `G7` `MARGINAL` (−8% against central) |
+| `strict-w1a-traditionalist` | 245 m | 0 | 0 | 2.90M m³ | PASS, `G7` `MARGINAL` (−5%) |
+| `w6-wildcard-resonant-swings` | — | 0 | 0 | 2.39M m³ | PASS (+16%) |
+| `wildcard-inheritor` | 546 m | 278 m | 0.41M m³ | 2.63M / 3.08M m³ | still blocked by `G2` |
+
+- **Worst edge and setback together** (240 m, 26 m): the Engineer still passes; the Inheritor also fails `G7`.
+- **Correction to the `v4.2` entry:** the Inheritor with its ramp kept no longer passes. Its ramp then stands to the end and
+  blocks 0.41M m³, so 3.49M m³ would be needed against a high volume of 3.31M m³.
+- **Older plans:** `02-hybrid-external-ramp` also fails the new rule; no older plan changes between blocked and pass.
+- **Possible bias against the ramps:** stone the Engineer reuses from its ramp (up to 35%) earns no credit. The limits were
+  fixed without it, so it was not added afterwards. With full credit its need would be about 2.8M m³.
+- **Sources:** [AERA](https://aeraweb.org/great-pyramid-quarry/) (volume, 30 m maximum depth, "The sides of the quarry align
+  with the sides of the Khufu Pyramid"); Hawass, "Pyramid Construction", pp. 54–58; Lehner on the causeway, quoted by
+  Reader, not checked in the original; OpenStreetMap for the distances. Lehner (1985) itself could not be reached.
+- **Reproduce:** `uv run pytest tests/test_v43_quarry.py`;
+  `uv run pyramids eval plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml --micro-des --shocks 100`.
+
+---
+
+## 2026-12-22 — `v4.4`: Ramps of Rubble and Clay Instead of Cut Stone
+
+**Limits, written before the code and before any run:**
+
+- **Why.** The ramp remains found south of the pyramid are two low walls of stone rubble and tafla (desert clay), with sand and
+  gypsum between them (Hawass, "Pyramid Construction", pp. 57–58). The 2026-12-22 plans use cut stone.
+- **Shape.** A road on top and sloping sides. The sides are as steep as a slip-surface calculation (log-spiral, Chen 1975)
+  allows with a safety factor of 1.3, the TxDOT minimum for ordinary slopes. Existing haul load of 15 kPa included.
+- **Strength.** Friction angle: the existing [32, 35, 38]°. UFC 3-220-01 Table 8-3.1 gives above 31° for clayey and above 34°
+  for silty gravel. Cohesion **[0, 14, 50] kPa**: the table gives no value for gravels, so 0 is the low end; 14 is
+  its wet value and 50 its as-compacted value for a sand, silt and clay mix. All three will be reported.
+- **Stone in the rubble.** By definition gravelly soil with clay is 50% to 88% coarser than fines: **[0.50, 0.69, 0.88]** of the
+  mass is limestone, the rest clay and gypsum from elsewhere.
+- **Where the stone comes from.** Quarry waste first (the engine's 12%). Anything more is dug from the main quarry, at half
+  the labour of blocks (the engine's existing rate for soft rubble), and counts against its volume.
+- **No reuse.** Rubble cannot become core blocks, so the ramp stands to the end and is then removed.
+- **Not modelled.** Tall outer walls of rubble, because no strength was found for them.
+- **Runs.** The three ramp plans, changing only the ramp's material and dropping its reuse. Nothing else is adjusted.
+
+**Result (same day; reproduce with `uv run python scripts/rubble_ramp_variants.py`):**
+
+| Plan | Cut stone | Rubble, 0 kPa | Rubble, 14 kPa | Rubble, 50 kPa |
+|---|---|---|---|---|
+| `mode-a-engineer` | PASS, 0.53M m³ ramp | fails G1, G2, G7; 1.80M | fails G1, G2, G7; 1.45M | PASS, 1.05M, 17.0 / 23.8 yr |
+| `strict-w1a-traditionalist` | PASS, 0.44M | fails G2, G3; 1.04M | fails G2, G3; 0.87M | fails G3; 0.68M |
+| `wildcard-inheritor` | fails G2, 0.59M | fails G1, G2, G7; 1.97M | fails G1, G2, G7; 1.59M | PASS, 1.16M, 16.6 / 22.9 yr |
+
+- **Rubble does not remove the shortage for the long ramps.** The sides must slope, so the ramp becomes two to three times
+  larger and blocks more of the quarry. At 14 kPa the Engineer needs 2.94M m³ with 2.24M m³ free (central volume).
+- **It does for the steep ramp.** The Traditionalist's need falls from 2.90M to 2.65M m³, below the measured 2.76M m³. The
+  plan still fails: its rope posts need solid stone (`G3`, an existing rule) at any rubble strength.
+- **Tipping point:** the Engineer passes from about 35 kPa, the Inheritor somewhere between 40 and 50 kPa. No strength has
+  been measured for the Giza ramp material, so this is the number to look for.
+- **Which failures are solid.** `G1` rests on a spoil capacity of 1.2M m³ that has no derivation, and `G2` on a 90% face-width
+  rule. The Engineer's `G7` failure at 14 kPa does not depend on those, but disappears if the rubble is only 50% stone.
+- **Two corrections made before the runs:** side slopes are computed at each height instead of once for the tallest
+  point, and the rock blocked by a ramp uses its average width over the quarry, not its widest. The second lowers the
+  `v4.3` blocked volumes slightly (0.37M to 0.36M, 0.43M to 0.41M m³); no verdict changed.
+- **Not modelled:** rubble walls inside or outside the ramp, a stone strip for the rope posts, erosion and settlement.
+  Fill in the older ramp types still draws nothing from the quarry.
+- **Sources:** [UFC 3-220-01 Table 8-3.1](https://buildingcriteria1.tpub.com/ufc_3_220_01n/ufc_3_220_01n0084.htm);
+  [TxDOT](https://www.txdot.gov/manuals/brg/geo/chapter-7--slope-stability/section-2--analysis-and-design.html); Hawass as above.
+
+---
+
+## 2026-12-22 — `v4.5`: A Limit Without a Source No Longer Fails a Plan
+
+**Why.** The user objected that the model kept ruling plans out and was then adjusted. New rules had been found mostly by looking for
+holes in passing plans, and only 1 of 101 rules cited a source next to it. From now on a change needs a reason from outside the pyramid
+results: a source, a calculation error or a measured case.
+
+**Decided before the code was changed; no pyramid plan was run until all fixes were in:**
+
+- **Fails a plan:** impossible geometry; a calculated load above the calculated strength (safety factor below 1); contradicting
+  the plan's own declared limits (time, workforce, animals, payload, climate).
+- **Becomes a stated condition:** everything that rests on a chosen number: safety margins between 1 and the target, crowding and
+  spacing allowances, supply ceilings, spoil capacity, the 20% quarry margin, grade caps, and the largest documented
+  case (one example is not a maximum). The plan's verdict is then `CONDITIONAL`: possible, if each listed condition holds.
+- **Crew packing.** Block crews used 28 people per metre of lane, beam crews 43 per rope file at 0.85 m. Both now use the
+  second, which has a source for the 43 (the Djehutihotep scene). Files are limited by lane width and rope count.
+- **Reused ramp stone** is subtracted from the stone to be quarried.
+- **Ramp fill** of the older ramp types is described in the evidence file as limestone rubble and clay, so its stone now comes from
+  quarry waste first and then from the quarry, like `rubble_clay_embankment`.
+- **Rope posts in rubble** no longer get an invented safety factor of 0.85; the concern stays as a condition.
+
+**Done:** 83 limits now set conditions instead of failing a plan; the four calculation changes above are in; one unsourced constant
+(28 haulers per metre) was removed. Four things no gate checks are now stated as conditions for every plan: a tall dry-stone ramp
+treated as one block, a declared bond with the face, scaffolding near the top, and the motion of a novel machine.
+
+**Side effect to know about:** robustness percentages now count draws that stay possible without a new kind of condition, so they
+cannot be compared with earlier versions. The test suite evaluates archived plans, so their new labels were seen
+(the three passing plans are now `CONDITIONAL`). No limit was changed after that. All reports except the cross-site one, which the
+tests rewrite, are still from `v4.4`.
+
+**Not done:** searching again for sources for the conditions; an independent review.
+
+### How the real cases will be used (written before any case file was opened)
+
+1. Two agents collect measured cases. They write the conditions and the outcomes to separate files. The outcomes stay unopened.
+2. Cases are sorted by the SHA-256 of their id. Every third one is held out and not used for any correction.
+3. For each case the prediction is written down first: a low, central and high value from the engine's own ranges, with the engine version.
+   A case the engine cannot express is recorded as such, not dropped.
+4. **Hit:** the measured value lies inside the predicted range. **Miss:** outside it. **Uninformative:** the high value is more than
+   four times the low one. **Bias:** the median of measured / predicted is below 0.67 or above 1.5.
+5. Cases whose outcome Claude may already know, or that this project already used, are labelled not blind and counted apart.
+6. After corrections, the held-out cases are predicted once. That result is reported whatever it is. Only then are the pyramid plans rerun.
+
+**First real-case result (2026-12-22, hauling, `v4.5`):** the engine asks for more people than measured short pulls used, and it treats
+rollers as costing no handling time. See `docs/real-cases.md`. Predictions: `uv run python scripts/predict_real_cases.py` (refuses to
+overwrite the saved file). Nothing was corrected yet.
+
+## 2026-12-22 — `v4.6`: Corrections From Measured Jobs, Not From Pyramid Plans
+
+Reasons written before coding. No pyramid plan was run to choose a value. Scores of the uncorrected engine: `docs/real-cases.md`.
+
+| Engine value | Old | New | Outside reason |
+|---|---|---|---|
+| Earth moved per worker-day (m³) | 1.2 / 1.6 / 2.0 | 0.97 / 1.6 / 3.2 | Low: measured turf work (case B1). High: top of the hand-labour sources already noted (1.4–3.2). Case B2 (5.9, wheelbarrows, doubtful load) is not used |
+| Ramp masonry laid per worker-day (m³) | 0.6 / 0.8 / 1.0 | 0.57 / 0.8 / 1.45 | Gillette's range, whose top is case C2. Central kept, because C2 had iron tools and a derrick |
+| One lever step (s) | 1800 fixed | 1800 / 2700 / 3600 | Case D2 took 3600 s for 1.2 t at a first attempt. The old value had no source and stays as the low end; the centre is the midpoint |
+
+Not changed, with reasons: the quarry rate (A2 used explosives; dimension stone was a hit), stone dressing (A1 gives no removed volume),
+and the 25 minutes to place a block (D2 placed a stone on top of free-standing uprights, a different task).
+
+**Friction (`v4.6`), from force measurements only** (`evidence/real-cases/friction-evidence.json`):
+
+- New values: sled on ground 0.38 / 0.46 / 0.64, dry timber 0.10 / 0.27 / 0.48, greased timber 0.036 / 0.075 / 0.164, rollers on rails
+  0.02 / 0.03 / 0.04, rollers on ground 0.20 / 0.30 / 0.40 (rollers: one secondary source).
+- Rollers on a ramp: 0.08 / 0.11 / 0.15 becomes 0.03 / 0.11 / 0.30. The old narrow range had no source.
+- **Unchanged:** wet clay on sleepers (0.14 / 0.18 / 0.24), the surface most pyramid plans use. No force measurement was found for it.
+  Greased timber slides more easily, but no plan declares or supplies grease.
+- **Not modelled:** time and people to carry rollers forward. No measurement was found.
+- Case H02 (greased rails) will now be predicted lower. That is a correction from Coulomb and Morin, but H02 is no longer a test.
+
+**Pulling force (`v4.6`):** kept up for hours, 118 / 190 / 240 N becomes 110 / 120 / 196 N. Rule: the median of the nine published values, as
+for ground friction. Earlier runs had shown that the then-passing pyramid plans passed at 150 N and failed at 118 N. That was known when this was
+chosen, so a rule was used and not a judgement. The change is **stricter**, the opposite of what the crew counts of the correction cases
+suggested: those were mostly short pulls. Pulls of seconds (300 / 380 / 480 N) agree with measurements and stay.
+
+**Rollers:** plans that use them now carry the condition that carrying rollers forward is not charged (case H11).
+
+### Final test on the held-out cases: rules fixed before opening
+
+- Trials of a few metres use the force for pulls of seconds; jobs of hundreds of metres use the force kept up for hours.
+- Crews with many women: force times 0.83 to 1 (measured ratio 0.83, evidence file). Children cannot be expressed; adults are assumed.
+- Scoring as before. The result is final whatever it is.
+
+### Result: the one rerun of the pyramid plans (`v4.6`)
+
+- Engineer, Traditionalist and Dreamer: `CONDITIONAL` (16.7, 20.2 and 22.4 yr). Inheritor: blocked at `G2`. The four older family plans stay blocked or over
+  budget. Straight ramp to the top: 75 yr (35 before), because its loose fill now has to be quarried.
+- Final test on held-out cases: 6 hits, 9 misses, 5 uninformative (`docs/real-cases.md`).
+- **Meaning:** the conditions, not the verdicts, are now the result. Building times are not validated.
+- **Known weak spot:** a crew far beyond the room available is still only a condition (`07-herodotus-levers-only`: 4,086 people where 215 fit).
+- Three limits still have no search for a source behind them: spoil capacity, the 90% ramp width and the summit rule.
+- Not reviewed by another model or a human.
+
+Reproduce: `uv run python scripts/predict_real_cases.py`, `uv run pyramids phase4`, `phase5`, `phase6`, `scripts/verdict_tipping_points.py`,
+`scripts/rubble_ramp_variants.py`, `scripts/constant_sensitivity_audit.py --joint 400`.

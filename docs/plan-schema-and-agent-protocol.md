@@ -4,7 +4,7 @@ Concrete declarative data contracts for the simulation engine and the experiment
 running AI engineering agents ("Pharaoh Agents") in **Mode A (Open Creative Sandbox)** and **Mode B
 (Fixed Worldviews & Wildcard Arena)**.
 
-This document plays the role of a shared interface specification before Phase 0 code is written, so
+This document plays the role of a shared interface specification so that
 every simulation module, baseline plan, and agent harness builds against one consistent schema. All
 physical quantities use strict SI units (`m`, `kg`, `s`, `N`, `Pa`, `J`, `W`, `rad`).
 
@@ -17,116 +17,95 @@ An agent never writes ad-hoc physics code during evaluation. It submits a declar
 `NovelAssumption` blocks, its elevation-band lifting topology using the unified `TransportEdge`
 contract, its dedicated heavy-lift megalith sub-plan, and its scheduling/supply allocations.
 
+The example is a plan the simulator loads (it does not pass every gate). Unknown keys are rejected.
+`src/pyramids/core/schemas.py` holds every field; see `plans/wildcards/` for `novel_assumptions`.
+
 ```yaml
-plan_id: "hybrid-lower-ramp-upper-novel-001"
+plan_id: "02-hybrid-external-ramp"
 site_id: "giza-khufu"
-mode: "mode_a_sandbox"            # or "mode_b_worldview"
-worldview_id: null                # e.g. "W1a", "W2", "W3b", "W6" when in Mode B
-
-# Editable in Mode A and Wildcard W6; ignored/locked to preset in Mode B (W1-W5)
+mode: "mode_b_worldview"
+worldview_id: "W1a"
+description: "Combined lower straight south ramp to z~49.6 m (Course 58, geotechnically sound dressed-stone gravity walls) + upper clinging spiral wrap-around ramp (Lehner/Stadelmann/Smith)."
 disputed_assumptions:
-  epoch_bce: 2560                 # e.g. 2560 (4th Dyn) or 8500 (Green Sahara)
-  climate_regime: "late_ahp_arid" # "late_ahp_arid" | "green_sahara_wet"
-  max_duration_years: 27
-  peak_workforce: 28000
-  working_days_per_year: 300
-  effective_shift_hours: 8.5
-  shifts_per_day: 1               # 1 or 2 (staggered dawn + late-afternoon shifts avoiding midday heat)
-  labor_regime: "rotating_corvee_plus_pros" # permanent_professionals | rotating_corvee_plus_pros | coerced_slaves
-  nile_access: "khufu_branch_seasonal"
-  stone_form: "solid_quarried"    # "solid_quarried" | "partial_cast_core" | ...
-  draft_animals:
-    donkeys: 1200
-    oxen: 0
-    elephants: 0
-  allowed_tech_tiers: ["old_kingdom_attested", "unpreserved_bronze_age_wood_rope"]
-
-# Optional: explicitly welcome in Mode A & Wildcard W6 (zero magic fudge factors)
-novel_assumptions:
-  - id: "dual_ballast_water_counterweight"
-    category: "lifting"           # lifting | cutting | material | power | fauna | climate | other
-    summary: "Staged external counterweighted timber cradle using quarried rubble ballast recycled into lower fill"
-    physical_mechanism: "Gravity-assisted inclined timber track with 1:1 rolling-sheave redirect and ratchet arrest"
-    quantitative_params:
-      max_payload_kg: 3500.0
-      effective_friction_mu_k: 0.14
-      breakaway_friction_mu_s: 0.20
-      cycle_time_s: 420.0
-      lane_width_m: 3.2
-      turn_pad_min_m: 4.5
-      mechanical_efficiency: 0.82
-      safety_factor_min: 2.0
-    resource_and_energy_cost:
-      timber_m3_per_1000_blocks: 4.5
-      rope_kg_per_1000_blocks: 18.0
-      reset_work_mode: "rubble_gravity_down_then_incorporated" # explicit energy conservation check
-      water_l_per_block: 12.0
-    predicted_traces:
-      - "Minor dressed-timber wear notches along stepped backing courses above z=50 m"
-      - "No multi-million m3 upper external ramp spoil deposit"
-    reconciliation_notes:
-      - "Unattested in surviving 4th-Dynasty reliefs; timber components would be dismantled/reused"
-
-# Engine 1: Bulk Masonry Elevation-Band Lifting Topology
+  max_duration_years: 27.0
+  peak_workforce: 35000
 lifting_phases:
-  - name: "lower_bulk_straight_ramp"
-    course_range: [1, 68]         # z = 0 to ~49 m (~70% of masonry volume)
-    edge_type: "straight_ramp"    # straight_ramp | spiral_ramp | zigzag_ramp | hatnub_ramp
-                                  # | internal_ramp | counterweight | water_lock
-                                  # | lever_tier | rolling_cradle | novel_edge
-    geometry:
-      face: "south"
-      grade_tan_theta: 0.085      # 8.5% slope
-      lanes_up: 3
-      lanes_down: 2
-      lane_width_m: 4.0
-      retaining_wall_type: "tafla_mudbrick_cellular"
-    traction:
-      lubricant: "wetted_tafla_sleepers"
-      haul_unit: "human_gang"     # human_gang | oxen_team | elephant_team | novel_device
-      runaway_arrest: "bollard_chock_stations_15m"
-    decommissioning:
-      recycle_into_upper_core_fraction: 0.25
-      spoil_sink: "giza_main_quarry_depression"
-
-  - name: "upper_bulk_novel_cradle"
-    course_range: [69, 210]
-    edge_type: "novel_edge"
-    novel_assumption_ref: "dual_ballast_water_counterweight"
-    geometry:
-      active_faces: ["south", "west"]
-      parallel_tracks_per_face: 2
-    decommissioning:
-      recycle_into_upper_core_fraction: 0.0
-      spoil_sink: "timber_reclaimed"
-
-# Engine 1: Dedicated Megalithic Precision Sub-Plan (The 80-Tonne Granite Gauntlet)
+  - name: "lower_straight_ramp"
+    course_start: 1
+    course_end: 58
+    edge_type: "straight_ramp"
+    active_faces: ["south"]
+    grade_tan_theta: 0.085
+    lanes_up: 5
+    lanes_down: 2
+    lane_width_m: 3.4
+    retaining_wall_type: "dressed_stone_retained"  # or rubble_clay_embankment (v4.4; ground ramps only, no reuse)
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.35
+  - name: "mid_spiral_wrap"
+    course_start: 59
+    course_end: 145
+    edge_type: "spiral_ramp"
+    active_faces: ["south", "west", "north", "east"]
+    grade_tan_theta: 0.105
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 4.5
+    face_interface_cohesion_pa: 30000.0   # declared grip on the 51.8 degree face
+    face_interface_mechanism: "gypsum-bedded key stones"
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.15
+  - name: "upper_spiral_taper"
+    course_start: 146
+    course_end: 190
+    edge_type: "spiral_ramp"
+    active_faces: ["south", "west", "north", "east"]
+    grade_tan_theta: 0.105
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.0
+    corner_turn_pad_m: 4.2
+    retaining_wall_type: "dressed_stone_retained"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "bollard_chock_stations"
+    recycle_into_upper_core_fraction: 0.15
+  - name: "apex_lever_tier"
+    course_start: 191
+    course_end: 210
+    edge_type: "lever_tier"
+    active_faces: ["south", "west", "north", "east"]
+    grade_tan_theta: 1.273
+    lanes_up: 2
+    lanes_down: 1
+    lane_width_m: 2.8
+    corner_turn_pad_m: 4.0
+    retaining_wall_type: "internal_masonry"
+    lubricant: "wetted_tafla_sleepers"
+    runaway_arrest: "ratchet_timber_posts"
 megalith_plan:
-  target_elements: ["kings_chamber_walls", "relieving_beams_43", "campbell_chevrons", "sarcophagus"]
-  delivery_to_handover_z_m: 49.0
-  handover_edge: "lower_bulk_straight_ramp"
-  final_lift_mechanism: "grand_gallery_counterweight_plus_cribbing"
-  max_beam_mass_kg: 70000.0
-  beam_length_m: 8.0
-  min_turning_radius_m: null      # null = straight pull (no turns)
-  bridging_over_grand_gallery: "heavy_cedar_crib_deck"
-
-# Alignment & Finishing
+  delivery_mechanism: "straight_ramp"
+  handover_elevation_m: 65.0
+  final_lift_mechanism: "straight_ramp"
+  grade_tan_theta: 0.10
+  corridor_width_m: 12.0
+  has_90deg_turns: false
+  burst_heave_and_chock: true
+  rope_count: 16
+  rope_diameter_m: 0.07
+  runaway_arrest: "bollard_chock_stations"
+  bridging_over_grand_gallery: true
 surveying_and_finishing:
-  sightline_protocol: "three_corners_exposed_plus_plumb_reset_every_10_courses"
-  casing_sequence: "casing_first_rough_boss_top_down_dress"
-
-# Engine 2: Upstream Supply & Resource Allocation (used when supply_mode == "coupled")
-supply_and_staffing:
-  workforce_split:
-    quarry_extraction: 0.30
-    dressing_and_masonry: 0.18
-    hauling_and_lifting: 0.24
-    ramp_build_and_teardown: 0.12
-    support_baking_water_smithing: 0.16
-  seasonal_nile_strategy: "surge_tura_aswan_barges_in_akhet_buffer_at_harbor"
-  staging_buffer_days: 45
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true
 ```
+
+A novel machine may also state `timber_m3_per_line` (at least 50) under `quantitative_params`: all timber for one line of
+machines, replacements included. Without it `G7` charges 2,800 m³ per line. The figure is not checked against the
+loads, so explain it in `trace.md`.
 
 ---
 
@@ -139,7 +118,8 @@ object so agents can reason mechanically instead of guessing blindly:
 plan_id: "hybrid-lower-ramp-upper-novel-001"
 input_hash: "sha256:..."
 supply_mode: "coupled"            # "infinite_base" | "coupled"
-overall_physics_verdict: "PASS"   # "PASS" | "HARD_FAIL"
+overall_physics_verdict: "PASS"   # "PASS" | "CONDITIONAL" | "HARD_FAIL"; detailed_verdict splits the latter into
+                                  # "BUDGET_EXCEEDED" | "PHYSICALLY_BLOCKED"
 overall_worldview_verdict: "N/A"  # "PASS" | "WORLDVIEW_FAIL" | "N/A" (Mode A / W6)
 
 # Six Engine 1 Fail-Fast Gates (G1-G6)

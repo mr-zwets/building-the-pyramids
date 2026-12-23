@@ -364,3 +364,27 @@ def compute_gravity_wall_equilibrium(
         toe_bearing_mpa=toe_mpa,
         min_fos=min(fos_slide, fos_ot, fos_crush),
     )
+
+
+def compute_face_wedge_sliding(
+    ramp_width_m: float,
+    face_tan: float,
+    mu_face: float,
+    cohesion_pa: float,
+    density_kg_m3: float,
+    g: float,
+    fos_required: float,
+) -> tuple[float, float]:
+    """Sliding of a triangular ramp body of width w resting on a planar face (per m run).
+
+    Weight W = 0.5 * rho * g * w^2 * tan(face); contact length L = w / cos(face).
+    FoS = mu / tan(face) + c * L / (W * sin(face)). With c = 0 the FoS does not depend on ramp size.
+    Returns the FoS and the cohesion (Pa) needed to reach ``fos_required``.
+    """
+    face = math.atan(face_tan)
+    weight_n = 0.5 * density_kg_m3 * g * ramp_width_m**2 * face_tan
+    driving_n = weight_n * math.sin(face)
+    contact_m = ramp_width_m / math.cos(face)
+    fos_friction = mu_face / face_tan
+    cohesion_req_pa = max(0.0, (fos_required - fos_friction) * driving_n / contact_m)
+    return fos_friction + cohesion_pa * contact_m / driving_n, cohesion_req_pa

@@ -1,0 +1,133 @@
+"""Does the main quarry hold enough stone, given that a south ramp may stand on part of it?
+
+Rock under a ramp cannot be cut while the ramp stands. Crossing the quarry is therefore a loss of stone, not a
+failure in itself. Only the measured main quarry is counted; other fields at Giza have no measured volume.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, rubble_side_cot
+from pyramids.core.schemas import (
+    ConstructionPlan,
+    CornerLiteral,
+    EdgeType,
+    LiftingPhase,
+    PrimitiveSet,
+    SiteDossier,
+)
+
+GROUND_RAMPS = (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+FACE_RAMPS = (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
+WASTE_FRACTION = 0.12  # the same kerf and chip waste as the rest of G7
+RAMP_BATTER = 0.10  # the same side lean as a solid stone ramp in G3
+
+
+@dataclass(frozen=True)
+class QuarryStoneCheck:
+    """Stone needed and available, while the south ramp stands and over the whole build (m3)."""
+
+    ramp_foot_from_base_m: float
+    overlap_m: float
+    blocked_m3: float
+    need_standing_m3: float
+    need_total_m3: float
+    central_m3: float
+    high_m3: float
+
+    @property
+    def central_margin(self) -> float:
+        """Smaller of the two margins against the central quarry volume (negative: short of stone)."""
+        return self._margin(self.central_m3)
+
+    @property
+    def high_margin(self) -> float:
+        """The same against the high end of the quarry volume (negative: fails)."""
+        return self._margin(self.high_m3)
+
+    def _margin(self, volume_m3: float) -> float:
+        available = volume_m3 - self.blocked_m3
+        return min(
+            (available - self.need_standing_m3) / max(self.need_standing_m3, 1.0),
+            (volume_m3 - self.need_total_m3) / max(self.need_total_m3, 1.0),
+        )
+
+
+def ramp_foot_m(top_m: float, grade: float, face_tan: float) -> float:
+    """Distance of the ramp's foot from the pyramid's base edge: its run minus the part over the sloping face."""
+    return max(0.0, top_m / grade - top_m / face_tan)
+
+
+def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
+    """A ramp is taken down early only if its stone is reused and no ramp on the face still starts from it."""
+    later = [p for p in plan.lifting_phases if p.course_start > ramp.course_end]
+    if not later:
+        return True
+    return ramp.recycle_into_upper_core_fraction <= 0.0 or any(p.edge_type in FACE_RAMPS for p in later)
+
+
+def check_quarry_stone(
+    plan: ConstructionPlan,
+    site: SiteDossier,
+    core_m3: float,
+    ramp_masonry_m3: float,
+    rework_mult: float,
+    corner: CornerLiteral,
+    bedrock_corner: CornerLiteral,
+    primitives: PrimitiveSet,
+    rubble_dug_m3: float = 0.0,
+    reused_ramp_stone_m3: float = 0.0,
+) -> QuarryStoneCheck | None:
+    """Compare stone needed with the measured quarry volume; None if the site has no measured quarry."""
+    quarry = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    if quarry is None or quarry.near_edge_from_base_m is None or quarry.rock_volume_m3 is None:
+        return None
+    edge_m = quarry.near_edge_from_base_m.pick(corner)
+    setback_m = quarry.ramp_setback_m.pick(corner) if quarry.ramp_setback_m is not None else 0.0
+    face_tan = math.tan(math.radians(site.slope_deg))
+    per_m3 = rework_mult * (1.0 + WASTE_FRACTION)
+
+    foot = overlap = blocked = 0.0
+    standing_top_m = 0.0
+    to_the_end = True
+    ramps = [p for p in plan.lifting_phases if p.edge_type in GROUND_RAMPS and "south" in p.active_faces]
+    for ramp in ramps:
+        top = site.courses[ramp.course_end - 1].z_top_m
+        ramp_foot = ramp_foot_m(top, ramp.grade_tan_theta, face_tan)
+        inside = min(max(0.0, ramp_foot - edge_m), quarry.north_south_extent_m)
+        road = max(1, ramp.lanes_up + ramp.lanes_down) * ramp.lane_width_m * ramp.parallel_tracks_per_face
+        rise = inside * ramp.grade_tan_theta  # ramp height at the quarry's edge; it falls to zero at the foot
+        heights = [rise * (i + 0.5) / 6 for i in range(6)]
+        rubble = ramp.retaining_wall_type == RUBBLE_RAMP
+        sides = (
+            sum(
+                2.0 * h * (rubble_side_cot(h, primitives, corner) if rubble else RAMP_BATTER) for h in heights
+            )
+            / 6
+        )
+        width = road + sides + 2.0 * setback_m
+        foot = max(foot, ramp_foot)
+        if inside * width * quarry.mean_depth_m > blocked:
+            overlap = inside
+            blocked = inside * width * quarry.mean_depth_m
+            standing_top_m = top
+            to_the_end = _stands_to_the_end(plan, ramp)
+
+    need_total = (core_m3 + ramp_masonry_m3) * per_m3 + rubble_dug_m3
+    need_standing = need_total
+    if blocked > 0.0 and not to_the_end:
+        above = sum(c.core_volume_m3 for c in site.courses if c.z_bottom_m >= standing_top_m - 1e-6)
+        above_core = above * (1.0 - site.internal_void_and_porosity_fraction.pick(bedrock_corner))
+        # Reused ramp stone is already left out of core_m3, and it is laid above the ramp
+        need_standing = need_total - max(0.0, above_core - reused_ramp_stone_m3) * per_m3
+    return QuarryStoneCheck(
+        ramp_foot_from_base_m=foot,
+        overlap_m=overlap,
+        blocked_m3=blocked,
+        need_standing_m3=need_standing,
+        need_total_m3=need_total,
+        central_m3=quarry.rock_volume_m3.central,
+        high_m3=quarry.rock_volume_m3.high,
+    )

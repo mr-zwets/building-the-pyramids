@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import re
 from enum import StrEnum
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from pyramids.core.conditions import Condition
 
 
 class SourceTier(StrEnum):
@@ -153,6 +156,12 @@ class QuarrySpec(BaseModel):
     transport_mode: Literal["overland", "river_plus_escarpment", "overland_desert"]
     max_working_face_m: float = Field(gt=0)
     source_id: str
+    # Measured extent, where known: lets G7 check stone supply and ramps that stand on the quarry
+    near_edge_from_base_m: BoundedValue | None = None
+    rock_volume_m3: BoundedValue | None = None
+    ramp_setback_m: BoundedValue | None = None
+    mean_depth_m: float = Field(default=0.0, ge=0.0)
+    north_south_extent_m: float = Field(default=0.0, ge=0.0)
 
 
 class PlateauBoundary(BaseModel):
@@ -194,6 +203,9 @@ class SiteDossier(BaseModel):
     base_side_m: float = Field(gt=0)
     original_height_m: float = Field(gt=0)
     slope_deg: float = Field(gt=0, lt=90)
+    stepped_terraces: bool = (
+        False  # metres-wide horizontal terraces (Djoser), not a plane or fine-stepped face
+    )
     orientation_error_arcmin: float = Field(ge=0)
     base_leveling_spread_m: float = Field(ge=0)
     gross_volume_m3: float = Field(gt=0)
@@ -245,7 +257,7 @@ class SiteDossier(BaseModel):
 
 
 class EngineConstantSet(BaseModel):
-    """Uncited engine judgement constants migrated out of gates.py / supply.py (v4.0, commit A).
+    """Uncited engine judgement constants migrated out of the Engine 1 gates / supply.py (v4.0, commit A).
 
     Loaded from evidence/engine-constants.yaml. Each `central` equals the former hardcoded literal;
     `low` / `high` are placeholder bands, not sourced ranges (see docs/contested-constants.md).
@@ -260,7 +272,6 @@ class EngineConstantSet(BaseModel):
     rope_wear_efficiency: BoundedValue
     summit_cap_height_frac: BoundedValue
     summit_min_step_width_m: BoundedValue
-    bulk_haulers_per_m_lane: BoundedValue
     hatnub_max_grade: BoundedValue
     upper_check_height_frac: BoundedValue
     ier_min_vertical_pitch_m: BoundedValue
@@ -272,8 +283,11 @@ class EngineConstantSet(BaseModel):
     shift_productive_frac_2shift: BoundedValue
     two_shift_daily_multiplier: BoundedValue
     pace_reference_mu_k: BoundedValue
-    earthwork_loose_m3_per_day: BoundedValue
-    earthwork_masonry_m3_per_day: BoundedValue
+    earthwork_loose_m3_per_worker_day: BoundedValue
+    earthwork_masonry_m3_per_worker_day: BoundedValue
+    lever_step_cycle_s: BoundedValue
+    earthwork_crew_frac: BoundedValue
+    earthwork_m2_per_worker: BoundedValue
     stack_workforce_frac: BoundedValue
     temp_finish_serial_frac: BoundedValue
     quarrymen_per_m_face: BoundedValue
@@ -299,6 +313,12 @@ class PrimitiveSet(BaseModel):
     ramp_angle_of_repose_deg: BoundedValue
     ramp_fill_density_kg_m3: BoundedValue
     sledge_mu_k_dry_sand: BoundedValue
+    sledge_mu_k_ground: BoundedValue
+    timber_mu_k_dry: BoundedValue
+    timber_mu_k_greased: BoundedValue
+    roller_mu_on_rails: BoundedValue
+    roller_mu_on_ground: BoundedValue
+    roller_mu_ramp: BoundedValue
     sledge_mu_k_wet_sand: BoundedValue
     sledge_mu_k_tafla_sleepers: BoundedValue
     static_breakaway_ratio: BoundedValue  # mu_s / mu_k
@@ -315,6 +335,7 @@ class PrimitiveSet(BaseModel):
     elephant_forage_kg_per_day: BoundedValue
     elephant_water_l_per_day: BoundedValue
     rope_tensile_mpa: BoundedValue
+    rope_thickest_find_m: BoundedValue  # label only (concordance), never a gate limit
     rope_capstan_mu_fixed_wood: BoundedValue
     rope_sheave_efficiency: BoundedValue
     cedar_bending_mpa: BoundedValue
@@ -323,6 +344,8 @@ class PrimitiveSet(BaseModel):
     acacia_perp_bearing_mpa: BoundedValue
     limestone_bearing_mpa: BoundedValue
     masonry_joint_mu: BoundedValue
+    rubble_ramp_cohesion_pa: BoundedValue
+    rubble_ramp_stone_fraction: BoundedValue
     granite_flexural_tensile_mpa: BoundedValue
     water_density_kg_m3: BoundedValue
     karst_seepage_m3_per_m2_day: BoundedValue
@@ -334,7 +357,7 @@ class PrimitiveSet(BaseModel):
 
 
 class DraftAnimalConfig(BaseModel):
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     donkeys: int = Field(default=0, ge=0)
     oxen: int = Field(default=0, ge=0)
@@ -344,7 +367,7 @@ class DraftAnimalConfig(BaseModel):
 class DisputedAssumptions(BaseModel):
     """The 8 explicitly disputed axes from docs/scenarios.md."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     epoch_bce: int = Field(
         default=2560, ge=-2000, le=15000
@@ -378,7 +401,7 @@ class DisputedAssumptions(BaseModel):
 class NovelAssumptionParams(BaseModel):
     """Concrete physical parameters required for any NovelAssumption (zero magic cheats)."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     max_payload_kg: float = Field(gt=0)
     effective_friction_mu_k: float = Field(ge=0.005, le=1.0)
@@ -391,6 +414,8 @@ class NovelAssumptionParams(BaseModel):
     rope_count: int = Field(default=4, ge=1)
     rope_diameter_m: float = Field(default=0.05, gt=0.005)
     timber_beam_section_m2: float = Field(default=0.09, gt=0.001)
+    # All timber for one line of machines, replacements included. Without it a flat 2,800 m3 is billed.
+    timber_m3_per_line: float | None = Field(default=None, ge=50.0)
     drive_mode: Literal[
         "direct_haul", "counterweight_funicular", "gantry_crane", "capstan_winch", "lever_inching"
     ] = "direct_haul"
@@ -409,7 +434,7 @@ class NovelAssumptionParams(BaseModel):
 class NovelAssumption(BaseModel):
     """Explicitly declared unconventional or agent-invented assumption."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str
     category: Literal["lifting", "cutting", "material", "power", "fauna", "climate", "other"]
@@ -423,7 +448,7 @@ class NovelAssumption(BaseModel):
 class LiftingPhase(BaseModel):
     """One elevation-band lifting regime using the unified TransportEdge contract."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     name: str
     course_start: int = Field(ge=1)
@@ -437,7 +462,11 @@ class LiftingPhase(BaseModel):
     lane_width_m: float = Field(default=3.5, gt=0.5)
     corner_turn_pad_m: float = Field(default=5.0, gt=0.5)
     retaining_wall_type: Literal[
-        "none_unretained", "tafla_mudbrick_cellular", "dressed_stone_retained", "internal_masonry"
+        "none_unretained",
+        "tafla_mudbrick_cellular",
+        "dressed_stone_retained",
+        "internal_masonry",
+        "rubble_clay_embankment",
     ] = "tafla_mudbrick_cellular"
     lubricant: Literal["dry_sand", "wetted_sand", "wetted_tafla_sleepers", "rolling_wood"] = (
         "wetted_tafla_sleepers"
@@ -455,6 +484,10 @@ class LiftingPhase(BaseModel):
     water_source: Literal["nile_manual_lift", "green_sahara_catchment"] = "nile_manual_lift"
     parallel_tracks_per_face: int = Field(default=1, ge=1)
     availability: float = Field(default=0.90, gt=0.1, le=1.0)  # MTBF / (MTBF + MTTR)
+    # Shear resistance per unit area where a clinging ramp bears on the sloping pyramid face (stepped
+    # seating, keyed header stones). Zero means friction only. Must be declared with its mechanism.
+    face_interface_cohesion_pa: float = Field(default=0.0, ge=0.0, le=200_000.0)
+    face_interface_mechanism: str = ""
 
     @model_validator(mode="after")
     def _validate_courses(self) -> LiftingPhase:
@@ -465,13 +498,24 @@ class LiftingPhase(BaseModel):
             )
         if self.edge_type == EdgeType.NOVEL_EDGE and not self.novel_assumption_ref:
             raise ValueError(f"LiftingPhase {self.name}: novel_edge requires novel_assumption_ref")
+        if self.face_interface_cohesion_pa > 0.0 and not self.face_interface_mechanism.strip():
+            raise ValueError(
+                f"LiftingPhase {self.name}: face_interface_cohesion_pa requires face_interface_mechanism"
+            )
+        if self.retaining_wall_type == "rubble_clay_embankment":
+            if self.edge_type not in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
+                raise ValueError(
+                    f"LiftingPhase {self.name}: rubble_clay_embankment needs a ramp on the ground"
+                )
+            if self.recycle_into_upper_core_fraction > 0.0:
+                raise ValueError(f"LiftingPhase {self.name}: rubble cannot be reused as core blocks")
         return self
 
 
 class MegalithPlan(BaseModel):
     """Dedicated plan for the 43 Aswan granite beams (25-70 t at 43-65 m) and chevrons."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     delivery_mechanism: EdgeType = EdgeType.STRAIGHT_RAMP
     handover_elevation_m: float = Field(default=49.0, ge=0.0)
@@ -496,7 +540,7 @@ class MegalithPlan(BaseModel):
 
 
 class SurveyingAndFinishing(BaseModel):
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     corners_kept_exposed: int = Field(default=3, ge=0, le=4)
     has_internal_or_notched_sightlines: bool = False
@@ -508,7 +552,7 @@ class SurveyingAndFinishing(BaseModel):
 class SubterraneanPlan(BaseModel):
     """Optional plan-level underground engineering strategy evaluated when Gate G8 is toggled ON."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     excavation_method: Literal["blind_tunnel", "cut_and_cover_trench", "fire_setting_spalling"] = (
         "blind_tunnel"
@@ -527,7 +571,7 @@ class SubterraneanPlan(BaseModel):
 class ConstructionPlan(BaseModel):
     """Declarative candidate engineering design evaluated by Engine 1 & Engine 2."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     plan_id: str
     site_id: str = "giza-khufu"
@@ -551,7 +595,7 @@ class ConstructionPlan(BaseModel):
 class WorldviewPreset(BaseModel):
     """Frozen disputed-assumption bundle for Mode B evaluation."""
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     worldview_id: str
     name: str
@@ -705,7 +749,26 @@ class GateResult(BaseModel):
     worst_elevation_m: float
     worst_course: int
     details: dict[str, float | str | int | bool] = Field(default_factory=dict)
-    violations: list[str] = Field(default_factory=list)
+    violations: list[str] = Field(default_factory=list)  # impossible: these fail the plan
+    conditions: list[str] = Field(
+        default_factory=list
+    )  # limits without a decisive basis (core/conditions.py)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _file_conditions(cls, data: Any) -> Any:
+        """Move soft messages to ``conditions``; a gate with only conditions is MARGINAL, not failed."""
+        if not isinstance(data, dict) or not data.get("violations"):
+            return data
+        hard = [str(v) for v in data["violations"] if not isinstance(v, Condition)]
+        conditions = [
+            *data.get("conditions", []),
+            *(str(v) for v in data["violations"] if isinstance(v, Condition)),
+        ]
+        status = data["status"]
+        if not hard and status == GateStatus.HARD_FAIL:
+            status = GateStatus.MARGINAL
+        return {**data, "violations": hard, "conditions": conditions, "status": status}
 
 
 class ConcordanceReport(BaseModel):
@@ -725,8 +788,8 @@ class FeasibilityReport(BaseModel):
     site_id: str
     supply_mode: Literal["infinite_base", "coupled"]
     input_hash: str
-    overall_physics_verdict: Literal["PASS", "HARD_FAIL"]
-    detailed_verdict: Literal["PASS", "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED"] = "PASS"
+    overall_physics_verdict: Literal["PASS", "CONDITIONAL", "HARD_FAIL"]
+    detailed_verdict: Literal["PASS", "CONDITIONAL", "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED"] = "PASS"
     overall_worldview_verdict: Literal["PASS", "WORLDVIEW_FAIL", "N/A"]
     gates: dict[str, GateResult]
     estimated_years_total: float
@@ -747,3 +810,20 @@ class FeasibilityReport(BaseModel):
     shadow_prices_years_per_plus10pct: dict[str, float] = Field(default_factory=dict)
     primitive_survival_fraction: float | None = None
     engine_constant_pass_rate: float | None = None
+
+    @property
+    def possible(self) -> bool:
+        """Nothing impossible was found. The plan may still depend on conditions."""
+        return self.overall_physics_verdict != "HARD_FAIL"
+
+    @property
+    def conditions(self) -> list[str]:
+        return [c for g in self.gates.values() for c in g.conditions]
+
+    def holds_like(self, base: FeasibilityReport) -> bool:
+        """Still possible, and without a kind of condition that ``base`` does not have (numbers ignored)."""
+
+        def kinds(rep: FeasibilityReport) -> set[str]:
+            return {re.sub(r"\d[\d.,]*", "#", c) for c in rep.conditions}
+
+        return self.possible and kinds(self) <= kinds(base)

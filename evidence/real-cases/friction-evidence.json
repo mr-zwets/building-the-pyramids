@@ -1,0 +1,460 @@
+{
+ "entries": [
+  {
+   "topic": "timber/timber",
+   "value": {
+    "oak-oak": [
+     0.416,
+     0.465
+    ],
+    "oak-fir": 0.66,
+    "fir-fir": 0.565,
+    "elm-elm": 0.458
+   },
+   "kind": "static after >=1 min rest",
+   "conditions": "dry, parallel grain, planed and polished",
+   "load_or_pressure": "oak to 2474 livres on 3 sq pied (~37 kPa) and rounded-edge contact at 856 livres; others to 850-1650 livres on 48 sq pouces",
+   "sample": "3-6 loads per pair",
+   "quote": "Apres une minute et deux heures de repos, l'on a eu egalement 1116 [livres, for load 2474]",
+   "url": "https://archive.org/details/thoriedesmachin00coulgoog",
+   "location": "arts. 10-19, pp. 8-16",
+   "status": "primary",
+   "note": "values computed from printed loads/forces; OCR accents normalised"
+  },
+  {
+   "topic": "timber/timber",
+   "value": [
+    0.096,
+    0.11
+   ],
+   "kind": "kinetic",
+   "conditions": "oak-oak nominally dry, parallel grain, highly polished",
+   "load_or_pressure": "447-1647 livres on 36 sq pouces, max ~300 kPa",
+   "sample": "6 flat-contact runs, 3 edge-contact runs lower (0.07-0.10)",
+   "quote": "l'on pourra prendre 9 1/2 a 1 pour le rapport de la pression au frottement",
+   "url": "https://archive.org/details/thoriedesmachin00coulgoog",
+   "location": "arts. 39-44, pp. 39-45",
+   "status": "primary",
+   "note": "DISPUTED: Morin attributes the low value to greasy surfaces"
+  },
+  {
+   "topic": "timber/timber",
+   "value": 0.036,
+   "kind": "kinetic, very slow",
+   "conditions": "oak-oak, tallow renewed each run, >200 prior runs",
+   "load_or_pressure": "3250 livres on 180 sq pouces (~118 kPa); 0.054 at 250 livres",
+   "sample": "6 loads",
+   "quote": "Pression / Frottement = 27,6",
+   "url": "https://archive.org/details/thoriedesmachin00coulgoog",
+   "location": "arts. 62-63, pp. 64-66",
+   "status": "primary",
+   "note": ""
+  },
+  {
+   "topic": "timber/timber",
+   "value": [
+    0.071,
+    0.077
+   ],
+   "kind": "kinetic",
+   "conditions": "oak-oak, old tallow not renewed / wiped",
+   "load_or_pressure": "~2000 livres per sq pied",
+   "sample": "not stated",
+   "quote": "le rapport de la pression au frottement est comme 13 a 1 ... 14 a 1",
+   "url": "https://archive.org/details/thoriedesmachin00coulgoog",
+   "location": "art. 70, p. 74",
+   "status": "primary",
+   "note": ""
+  },
+  {
+   "topic": "timber/timber",
+   "value": {
+    "15 s": 0.109,
+    "1 h": 0.27,
+    "2 h": 0.28,
+    "5 days": [
+     0.375,
+     0.48
+    ]
+   },
+   "kind": "static vs rest time",
+   "conditions": "oak-oak, tallowed",
+   "load_or_pressure": "3250 livres on 180 sq pouces (~118 kPa)",
+   "sample": "1-2 repeats",
+   "quote": "Apres une heure de repos 880 ... Apres deux heures de repos 920",
+   "url": "https://archive.org/details/thoriedesmachin00coulgoog",
+   "location": "Exp. XXVIII, pp. 26-27",
+   "status": "primary",
+   "note": "five-day upper figure read from poor OCR (1554)"
+  },
+  {
+   "topic": "timber/timber",
+   "value": {
+    "oak-oak parallel mean": 0.478,
+    "range": [
+     0.45,
+     0.5
+    ],
+    "soap-rubbed": 0.164
+   },
+   "kind": "kinetic",
+   "conditions": "dry / rubbed with dry soap then wiped, parallel grain",
+   "load_or_pressure": "loads 102-2292 lb (English ed. table)",
+   "sample": "~20 dry runs, 11 soap runs",
+   "quote": "abaisser la valeur du rapport du frottement a la pression, de 0,478 a 0,164",
+   "url": "https://archive.org/details/bub_gb_mlWTlIvKNdYC",
+   "location": "2nd memoir, art. 74 observations, p. 15",
+   "status": "primary",
+   "note": "English table of runs: https://archive.org/details/fundamentalideas00moririch p. 270"
+  },
+  {
+   "topic": "timber/timber",
+   "value": {
+    "oak-oak parallel": 0.61,
+    "oak-oak perpendicular": 0.54,
+    "oak-oak wet, perpendicular": 0.71,
+    "elm-oak": 0.69,
+    "fir-oak": 0.51,
+    "beech-oak": 0.53
+   },
+   "kind": "static",
+   "conditions": "dry unless stated",
+   "load_or_pressure": "as above",
+   "sample": "table of means",
+   "quote": "Chene sur chene, a sec, paralleles 0,61",
+   "url": "https://archive.org/details/bub_gb_mlWTlIvKNdYC",
+   "location": "1st memoir, Table XXXV, p. 113",
+   "status": "primary",
+   "note": "wet entry digit partly inferred from OCR ('0 ,-Jl'); check scan. English 1860 edition table not legible in OCR"
+  },
+  {
+   "topic": "timber/timber",
+   "value": {
+    "red teak": 0.117,
+    "live oak": 0.139,
+    "Norway oak": [
+     0.13,
+     0.183
+    ],
+    "English oak": 0.125,
+    "elm": 0.188,
+    "yellow deal": 0.33,
+    "pine": 0.331
+   },
+   "kind": "force to move (static, rest time not given)",
+   "conditions": "dry, wood on same wood",
+   "load_or_pressure": "2 sq in contact; highest quoted runs 1.2-5.0 MPa",
+   "sample": "11 species, single runs",
+   "quote": "there is a great deal of irregularity in the results",
+   "url": "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-107775/",
+   "location": "Table IV and Remarks",
+   "status": "primary",
+   "note": "only MPa-range data found"
+  },
+  {
+   "topic": "timber/timber",
+   "value": {
+    "static force test": [
+     0.37,
+     0.55
+    ],
+    "static tilt": 0.35,
+    "kinetic": 0.27
+   },
+   "kind": "both",
+   "conditions": "dry smooth pine on pine, cross grain",
+   "load_or_pressure": "14-112 lb on 81 sq in (~1-10 kPa)",
+   "sample": "8 loads x 2 series",
+   "quote": "the law F = 0.27 R represents the experiments with tolerable accuracy",
+   "url": "https://www.gutenberg.org/ebooks/61732",
+   "location": "arts. 120-147, Tables I-VIII",
+   "status": "primary",
+   "note": "Table I mean at 14 lb is 0.46"
+  },
+  {
+   "topic": "launching ways",
+   "value": [
+    0.005,
+    0.0121
+   ],
+   "kind": "apparent static at release",
+   "conditions": "hard and soft tallow plus soft soap; way material not stated in what I read",
+   "load_or_pressure": "11.3-21.5 t/m2 (~111-211 kPa), 2734-9658 t ships",
+   "sample": "4 ships tabulated of 7 measured",
+   "quote": "the apparent frictional coefficient calculated conversely from the measured starting force lies between 0.005 and 0.012",
+   "url": "https://www.jstage.jst.go.jp/article/jjasnaoe1952/1956/91/1956_91_87/_pdf",
+   "location": "abstract p. 87; Table 1 p. 93",
+   "status": "primary",
+   "note": "back-calculated from trigger force; authors say intact soap film explains it and that earlier reports give 0.020-0.030"
+  },
+  {
+   "topic": "launching ways",
+   "value": 0.04,
+   "kind": "starting",
+   "conditions": "soft soap, 56 lb/sq in",
+   "load_or_pressure": "56 lb/sq in",
+   "sample": "-",
+   "quote": "soft soap ... gives about 1/25th of the pressure",
+   "url": "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-107775/",
+   "location": "Remarks after Table V",
+   "status": "weak",
+   "note": "Rennie refers to his Table IX, which is METAL AXLES, not timber"
+  },
+  {
+   "topic": "sledge/soil",
+   "value": {
+    "gravel road": [
+     0.379,
+     0.382
+    ],
+    "moist alfalfa-grass sod": [
+     0.419,
+     0.46
+    ],
+    "firm loam stubble": [
+     0.576,
+     0.459
+    ],
+    "tilled settled loam": [
+     0.635,
+     0.485
+    ]
+   },
+   "kind": "draft/weight, moving",
+   "conditions": "pairs are [runner sled 1.2 psi, flat stoneboat 0.3 psi]; runner material not stated",
+   "load_or_pressure": "1000 lb total; 8.3 and 2.1 kPa",
+   "sample": "averages, repeats not given",
+   "quote": "On this hard surface about 38% of the total load was transferred to the team as tension in the towing chain",
+   "url": "https://tillersinternational.org/wp-content/uploads/2025/01/EstimatingOx-DrawnImplementDraftTechGuide.pdf",
+   "location": "pp. 4-6, Table 3",
+   "status": "primary",
+   "note": "hydraulic pull meter; chain angle not resolved"
+  },
+  {
+   "topic": "log/ground",
+   "value": {
+    "alfalfa-grass sod": 0.55,
+    "3-5 in settled snow": 0.57
+   },
+   "kind": "draft/weight, moving",
+   "conditions": "oak log dragged by tongs",
+   "load_or_pressure": "1475 lb",
+   "sample": "averages",
+   "quote": "Tension in the towing chain ... 806 lbf",
+   "url": "https://tillersinternational.org/wp-content/uploads/2025/01/EstimatingOx-DrawnImplementDraftTechGuide.pdf",
+   "location": "pp. 7-9, Table 5",
+   "status": "primary",
+   "note": "quote condensed from text and table"
+  },
+  {
+   "topic": "log/ground",
+   "value": {
+    "summer needle litter": 0.47,
+    "summer sd": 0.1,
+    "summer range": [
+     0.33,
+     0.66
+    ],
+    "packed snow": 0.26
+   },
+   "kind": "kinetic",
+   "conditions": "spruce logs in bark, strain gauge on horse choker",
+   "load_or_pressure": "134-499 kg",
+   "sample": "41 summer, 20 winter sets",
+   "quote": "the coefficient of sliding resistance cannot be determined as one concrete figure but rather as an interval",
+   "url": "https://jfs.agriculturejournals.cz/pdfs/jfs/2002/09/04.pdf",
+   "location": "Table 1, p. 410",
+   "status": "primary",
+   "note": ""
+  },
+  {
+   "topic": "log/ground",
+   "value": {
+    "summer mean": 1.19,
+    "range": [
+     0.62,
+     2.45
+    ],
+    "packed snow mean": 0.55
+   },
+   "kind": "peak breakout",
+   "conditions": "same",
+   "load_or_pressure": "134-499 kg",
+   "sample": "41 / 20",
+   "quote": "Adhesive sliding resistance ... Arithmetic mean 0.55 [winter] 1.19 [generally, summer]",
+   "url": "https://jfs.agriculturejournals.cz/pdfs/jfs/2002/09/04.pdf",
+   "location": "Table 1, p. 410",
+   "status": "primary",
+   "note": "includes ploughing and snagging, not pure friction"
+  },
+  {
+   "topic": "log/ground",
+   "value": {
+    "mean": [
+     0.427,
+     0.762
+    ]
+   },
+   "kind": "moving",
+   "conditions": "spruce and oak logs, moderately wet volcanic-ash forest soil, level",
+   "load_or_pressure": "6-12 ft x 1.0-1.5 ft logs",
+   "sample": "19 logs",
+   "quote": "Test ground was of volcanic ash soil, and it was moderately wet",
+   "url": "https://hdl.handle.net/2115/20781",
+   "location": "Summary, pp. 358-359",
+   "status": "primary",
+   "note": "spring recording dynamometer; author cautions few measurements"
+  },
+  {
+   "topic": "log/ground",
+   "value": {
+    "mean": [
+     0.62,
+     0.81
+    ],
+    "peak": [
+     1.1,
+     1.69
+    ]
+   },
+   "kind": "moving",
+   "conditions": "oak-stand forest floor, winched",
+   "load_or_pressure": "1.41-7.48 kN",
+   "sample": "3 logs x 2 orientations",
+   "quote": "the highest value of 0.81 can be seen with winching of the heaviest log",
+   "url": "https://hrcak.srce.hr/file/6540",
+   "location": "Tables 3-4, p. 8",
+   "status": "primary",
+   "note": ""
+  },
+  {
+   "topic": "log/ground",
+   "value": {
+    "gravelly loam 21% moisture": 0.487,
+    "silty sand 19%": 0.46,
+    "organic/silt loam 69%": 0.279,
+    "organic/silt loam 58%": 0.417,
+    "organic loam 59%": 0.34,
+    "packed snow": 0.173
+   },
+   "kind": "skidding",
+   "conditions": "tree-length loads, stumps present on some trails",
+   "load_or_pressure": "not given",
+   "sample": "24 moisture samples per trail/species",
+   "quote": "The appendix lists coefficients of frictions established when skidding both full trees and tree lengths",
+   "url": "https://www.fao.org/4/52298e/52298e0b.htm",
+   "location": "Appendix",
+   "status": "secondary (Bennett 1962)",
+   "note": "suspension of one end not stated"
+  },
+  {
+   "topic": "sledge/sand",
+   "value": {
+    "1% water": 0.59,
+    "2%": 0.58,
+    "4%": 0.535,
+    "5%": 0.565,
+    "8%": 0.63,
+    "10%": 0.66
+   },
+   "kind": "kinetic, 2 cm/s",
+   "conditions": "wooden sledge 10.3 x 6.8 cm on mixed 212-500 um sand; percentages by volume",
+   "load_or_pressure": "2.7 N (~0.4 kPa)",
+   "sample": "error bars = sd; n not given",
+   "quote": "Adding some water initially decreases the friction coefficient where, when more water is added, the friction increases again",
+   "url": "https://pure.uva.nl/ws/files/60615175/Chapter_4.pdf",
+   "location": "section 4.3.1, Fig. 4.3, p. 45",
+   "status": "primary",
+   "note": "read by eye from figure, +/-0.005; no dry point in this figure; same group as Fall et al. 2014"
+  },
+  {
+   "topic": "rollers",
+   "value": {
+    "lignum vitae 6 pouces dia": 0.006,
+    "lignum vitae 2 pouces": [
+     0.016,
+     0.0188
+    ],
+    "elm 6 pouces": 0.01,
+    "elm 12 pouces": 0.005
+   },
+   "kind": "rolling, very slow (force at roller rim / load)",
+   "conditions": "turned rollers on planed, polished, level oak rules; 1 pouce = 27.07 mm",
+   "load_or_pressure": "100-1000 livres (49-490 kg)",
+   "sample": "3 loads per lignum vitae roller",
+   "quote": "le frottement des cylindres qui roulent sur des plans horizontaux, est en raison directe des pressions, et inverse du diametre des rouleaux",
+   "url": "https://archive.org/details/thoriedesmachin00coulgoog",
+   "location": "art. 119, pp. 126-127",
+   "status": "primary",
+   "note": "one contact only (load hung from roller). A load riding on rollers has two contacts and needs a different force expression"
+  },
+  {
+   "topic": "rollers",
+   "value": null,
+   "kind": "rolling",
+   "conditions": "oak rollers on poplar, later Vincennes tests",
+   "load_or_pressure": "-",
+   "sample": "-",
+   "quote": "for wood, plaster, leather, and generally for all hard bodies, resistance is very nearly: 1st Proportional to the pressure. 2d. And is in the inverse ratio of the diameter of the rollers",
+   "url": "https://archive.org/details/fundamentalidea00benngoog",
+   "location": "pp. 339-341",
+   "status": "primary, values not recovered",
+   "note": "numeric table illegible in OCR"
+  },
+  {
+   "topic": "rollers",
+   "value": {
+    "log rollers on ground": [
+     0.2,
+     0.4
+    ],
+    "log rollers on wooden rails": [
+     0.02,
+     0.04
+    ]
+   },
+   "kind": "not stated",
+   "conditions": "30-ton stone on replica fifth-century sledge",
+   "load_or_pressure": "30 t",
+   "sample": "not stated",
+   "quote": "mu = 0.2-0.4 for the case of the log rollers directly rolling on the ground and mu = 0.02-0.04 for the case of the log rollers rolling on the rails of wooden rods",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3864338/",
+   "location": "Results, citing ref. 12",
+   "status": "secondary",
+   "note": "original not opened; roller diameter and force method not given. Table 1 values 0.23 and 0.21 rejected: crew size x 800 N"
+  },
+  {
+   "topic": "rods strapped to block",
+   "value": [
+    0.25,
+    0.35
+   ],
+   "kind": "effective, steady rolling",
+   "conditions": "29.6 kg concrete block with 12 rods attached, sports field/grass/gravel",
+   "load_or_pressure": "29.6 kg",
+   "sample": "not stated",
+   "quote": "effective value of mu_d = 0.30 +/- 0.05 for steady rolling motion",
+   "url": "https://arxiv.org/pdf/1408.3603",
+   "location": "Results and Conclusions",
+   "status": "primary",
+   "note": "not free rollers"
+  }
+ ],
+ "gaps": [
+  "No measured cycle time, time per metre or crew for bringing rollers forward",
+  "No full-size wooden sledge on sand, dry or wet",
+  "No sledge test on wet clay or mud, none for clay as such",
+  "No force-vs-load data for a load riding on wooden rollers with stated diameter",
+  "No greased timber data at MPa pressures",
+  "Morin tallow/lard means only via American Cyclopaedia (0.10, 0.067)"
+ ],
+ "not_read": [
+  "Darwin 1965 / 1960 (USFS site blocked)",
+  "Kyushu wood friction paper (403)",
+  "Villar-Garcia chestnut, LUKE animal skidding (bot wall)",
+  "Aira Scots pine, Irish Forestry (certificate failure)",
+  "Springer Liefferink 2020 (stub page)",
+  "Harris 2020 roller review (403)",
+  "Final batch (Tribology Online 11(3) 466; DTIC AD0627138; Potyondy leads; Morin page scans): download declined at the permission prompt, not retried"
+ ]
+}

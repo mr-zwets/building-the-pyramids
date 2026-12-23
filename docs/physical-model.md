@@ -77,7 +77,7 @@ interface at pyramid base ($z = 0$)** into two engines:
 Every lifting or assembly method — straight ramp, spiral ramp, internal ramp, Hatnub steep ramp,
 water elevator/lock, counterweight trolley, modular lever/cradle, hybrid, or a brand-new agent
 `NovelAssumption` — is audited through the exact same six gates. Every gate outputs `PASS`,
-`MARGINAL`, or `HARD_FAIL` with its governing equation, signed margin / Factor of Safety (FoS),
+`MARGINAL`, or `HARD_FAIL` with its governing equation, signed margin / Factor of Safety (FoS), any conditions (`v4.5`, below),
 and exact elevation $z$ of violation.
 
 ### Gate G1 — Mass, Volume, Parasitic Work & Spoil-Sink Closure
@@ -95,8 +95,10 @@ and exact elevation $z$ of violation.
 - **Quadratic taper crunch:** Horizontal working deck area shrinks as
   $A(z) = L_0^2(1 - z/H)^2$ (from $\sim 53{,}050\text{ m}^2$ at $z = 0$ down to
   $\sim 5{,}300\text{ m}^2$ at $z = 100\text{ m}$ and $\sim 332\text{ m}^2$ at $z = 135\text{ m}$).
-- **Non-uniform real courses:** Uses the measured ~201–210 course height profile ($\sim 0.5\text{--}1.5\text{ m}$
-  with cyclical thick-course resets), not uniform average slices.
+- **Non-uniform courses:** Uses a 210-course height profile ($\sim 0.5\text{--}1.5\text{ m}$ with
+  cyclical thick-course resets), not uniform average slices. The profile is measured at a handful of
+  anchor courses and interpolated between them; most individual course heights are not measured
+  values ([evidence-origins.md](evidence-origins.md) §2).
 - **2D/3D swept-path & corner turning radii:** Sweeps the physical footprint of both a $2.5\text{ t}$
   sledge and an $8\text{ m}$, $60\text{--}70\text{ t}$ granite beam (plus haul team / pivot rig)
   through every corridor, switchback, doorway, and 90°/180° corner turn.
@@ -107,7 +109,49 @@ and exact elevation $z$ of violation.
   internal trenches (e.g., the $47\text{ m} \times 8.6\text{ m}$ Grand Gallery) and tracks whether
   external works bury corners/faces needed to hold $\sim 3.4'$ cardinal orientation and apex closure.
 
+- **Channel count (`v4.1`):** a spiral or internal ramp is one helix, so its channel count is
+  `parallel_tracks_per_face`, whatever number of faces it crosses. Edge, zigzag and straight ramps have one
+  channel per active face per track. G1, G2, G5, G6 and the Micro-DES share this count.
+- **Open edge channels (`v4.1`):** the wall behind an open channel of width $w$ on a face of slope $\beta$ is
+  $w \tan\beta$ high. The vertical pitch between channels must be at least $\max(2.5\text{ m}, w\tan\beta)$;
+  before, only the 2.5 m headroom was checked, which let channels cut into each other. The check stops at 88%
+  of the courses (`upper_check_height_frac`), so the tip above that is unchecked.
+
+- **Ramp footprint (`v4.2`):** the outer width of a ground-standing ramp, side walls included, must stay within 90%
+  of the face at its base and at its top. Before, only the road was checked.
+- **Hairpin legs (`v4.2`):** each zigzag leg must rise by at least the height of the ramp body below it
+  ($w\tan\beta$), or stacked legs overlap.
+- **Reused ramps (`v4.2`):** if a lower ramp's stone is reused higher up, the ramp is gone by then. An open channel
+  above it must then climb from the ground, and its path must fit around the pyramid beside the ramp. A ramp
+  that feeds a spiral or zigzag gets no reuse credit.
+- **Machine width (`v4.2`):** parallel lines of a declared machine must be at least as far apart as the machine is wide.
+- **Ramps over the quarry (`v4.3`):** checked as a stone-supply question in `G7` (Section 4).
+
+### What fails a plan and what is a condition (`v4.5`, `core/conditions.py`)
+- **Fails:** impossible geometry, a calculated load above the calculated strength (safety factor below 1), or contradicting the plan's
+  own declared limits.
+- **Condition:** any limit that rests on a chosen number, such as a safety factor between 1 and its target, crowding and
+  spacing allowances, supply ceilings, spoil capacity, the quarry margin and grade caps. So are things no gate checks:
+  a tall dry-stone ramp as one rigid block, a declared bond with the face, summit scaffolding, and the motion of a novel machine.
+- A plan with conditions and no failure is `CONDITIONAL`. Added because most limits had no source, so failing a
+  plan on them claimed more than we know. Safety factors below 1 still rest on central input values, which are uncertain too.
+
 ### Gate G3 — Geotechnical & Earthworks Stability
+- **Solid stone ramps (`v4.2`):** two gravity walls retaining fill grow with the square of the height and can need more
+  stone than the ramp itself. The model now compares worker-days and uses a solid stone ramp (sides leaning
+  1:10) when that is cheaper. The solid ramp is checked for overturning under a sideways load of 0.10 g and for
+  toe pressure. Both numbers are engineering assumptions without a source. `internal_masonry` ramps are charged as
+  quarried stone.
+- **Rubble-and-clay ramps (`v4.4`, `rubble_clay_embankment`):** ground ramps only. The side slope at each height comes from a
+  log-spiral slip surface (Chen 1975) with a safety factor of $1.3$, friction $[32, 35, 38]^\circ$, cohesion $[0, 14, 50]$ kPa
+  and the 15 kPa haul load. Limestone is $[0.50, 0.69, 0.88]$ of the mass: quarry waste first, the rest dug at half the
+  labour of blocks and counted in `G7`. No reuse as core. Added because excavated ramp remains are rubble and tafla.
+- **Sliding on the face (`v4.1`):** a ramp footed on the sloping face (spirals and, since `v4.2`, every zigzag) needs a safety factor of at least $1.20$ against sliding:
+  $\mathrm{FoS} = \mu/\tan\beta + c\,A/(W\sin\beta)$, with $\mu = 0.6$. The first term is $0.47$ at Khufu's
+  $51.8^\circ$, for any ramp width. The second needs a seating strength $c$ that the plan declares
+  (`face_interface_cohesion_pa`, at most 200 kPa) with its mechanism (`face_interface_mechanism`). It was added
+  because G3 checked the ramp's outer wall but never whether the ramp stays on the pyramid. Sites whose
+  casing is built in steps (`stepped_terraces`, Djoser) are exempt.
 - **Angle of repose & side-slope FoS:** Loose limestone rubble/tafla has an angle of repose
   $\phi \approx 32^\circ\text{–}38^\circ$. Any steeper/narrower ramp requires engineered mudbrick
   or stone retaining walls / cellular cribs checked against **lateral active earth pressure
@@ -141,6 +185,11 @@ and exact elevation $z$ of violation.
 - **Static breakaway vs. kinetic friction & dynamic surge:** Evaluates both start-up breakaway
   ($\mu_s$) and continuous haul ($\mu_k$) with a $1.2\text{--}1.5\times$ dynamic load factor:
   $$F_{\text{pull}} = k_{\text{dyn}} \, m g (\sin\theta + \mu \cos\theta)$$
+- **Sustained pull (`v4.6`):** 110 / 120 / 196 N. The centre is the median of nine published values for pulls kept up for hours; the high
+  end was measured only at 0.17 m/s. It was 190 N before, without a source. No instrumented full-day haul was found.
+- **Rollers (`v4.6`):** carrying them forward is not charged. Plans that use rollers carry this as a condition.
+- **Course 1 (`v4.1`):** blocks of the first course are set at ground level and are left out of the up-ramp
+  traction check. They were tested on the ramp grade before, which was too strict.
 - **Spatial crew/animal packing:** Verifies the required haul team (or draft animals: oxen /
   elephants with real body widths, turning radii, and manure-fouling $\Delta\mu$ effects) physically
   fits on the available approach lane and active deck without exceeding hard $\text{workers/m}^2$
@@ -150,6 +199,17 @@ and exact elevation $z$ of violation.
   snapped-rope load.
 
 ### Gate G6 — Discrete-Event Throughput & The 80-Tonne Granite Gauntlet
+- **Ramp building (`v4.2`):** worker-days are ramp stone / 0.8 m³ plus loose fill and clearing / 1.6 m³ per worker-day.
+  The crew is the smallest of 10% of the workforce cap, the ramp surface / 10 m², and the crew that would finish in
+  one working year. `G7` bills that same crew. Before, `G6` used fixed site-wide rates and `G7` a different crew.
+  Quarrying the ramp stone is counted in the quarry's total time.
+- **Filling open channels (`v4.2`):** the notch $\tfrac{1}{2} w^2 \tan\beta$ per metre of path is filled after the last
+  course, at the channel's own hauling pace, and added to the schedule.
+- **Headway at corners (`v4.1`):** the time between blocks is the larger of the straight-lane time (train
+  length plus a 25 m safety gap, divided by speed) and the corner time (turning plus clearing the corner,
+  multiplied by lanes over turning slots when the pad holds fewer sledges than there are lanes). The two were
+  added before, which double-counted the safety gap. The Micro-DES uses the same function
+  (`engine2/ramp_kinematics.py`).
 - **Two distinct load regimes verified together:**
   1. *Bulk Masonry Regime:* $\sim 1.5\text{--}2.6\text{M}$ limestone blocks across all ~210 courses.
   2. *Megalithic Precision Regime:* $\sim 43$ Aswan granite beams ($25\text{--}70+\text{ t}$, up to
@@ -170,6 +230,11 @@ and exact elevation $z$ of violation.
 Once a plan passes Engine 1 (or in full `coupled` mode), Engine 2 closes five upstream resource
 loops feeding the $z = 0$ staging yard:
 
+0. **Quarry volume (`v4.3`, `engine2/quarry.py`):** core and ramp stone, with rework and 12% waste, must fit in the measured
+   volume of the main quarry: [2.21, 2.76, 3.31]M m³. While a south ramp stands, the rock under it (average width plus a
+   setback of 13 m a side, times 26 m mean depth) is not available. The quarry's near edge is [240, 268, 314] m from the base.
+   Needing more than the central volume gives `MARGINAL`, more than the high volume fails. The band and the setback have
+   no source. Not counted: other quarry fields, credit for reused ramp stone, and the ground's slope under the ramp.
 1. **Quarrying & Linear Working-Face Concurrency:** Local Giza Main Quarry (capped by active linear
    meters of working face and chip-clearing, not raw headcount), Tura/Maasara gallery quarries
    ($\sim 13\text{--}15\text{ km}$ SE), Aswan granite quarries ($\sim 850\text{--}900\text{ km}$ S),
@@ -183,6 +248,8 @@ loops feeding the $z = 0$ staging yard:
    - **Tools & abrasives:** Copper/arsenical-copper abrasion mass loss per $\text{m}^2$ cut, daily
      chisel resharpening charcoal, quartz sand, and dolerite pounder wear (or explicit energy/wear
      consumables for any W3/novel tooling).
+   - **Declared timber (`v4.2`):** a novel machine may state `timber_m3_per_line`, all timber for one line including
+     replacements. Otherwise 2,800 m³ per line is charged. The declared figure is not checked against the loads.
    - **Timber & rope:** Imported cedar vs. local acacia/sycamore replacement rates; natural-fiber
      rope fatigue retirement.
 4. **Human Workforce, Labor Regime & Shift Scheduling:** Explicit `labor_regime`
@@ -230,7 +297,7 @@ contract:
 | Sledge friction (wetted sand) | $\mu_{k,\text{wet}}$ | $0.25\text{--}0.35$ | `BOUNDED` / T3 | Fall et al. (2014) capillary regime |
 | Sledge friction (clay/sleeper track) | $\mu_{k,\text{track}}$ | $0.12\text{--}0.24$ | `BOUNDED` / T3 | Track rutting & sleeper wear apply |
 | Dynamic haul/arrest surge factor | $k_{\text{dyn}}$ | $1.2\text{--}1.5$ | `BOUNDED` / T3 | Start-up, rhythmic pull, braking |
-| Human sustained pull / power | $F_{\text{sus}}, P_{\text{sus}}$ | $150\text{--}250\text{ N}$ / $60\text{--}100\text{ W}$ | `BOUNDED` / T3 | 8–10 hr shift with heat derating |
+| Human sustained pull / power | $F_{\text{sus}}, P_{\text{sus}}$ | $110\text{--}196\text{ N}$ / $60\text{--}100\text{ W}$ | `BOUNDED` / T3 | 8–10 hr shift with heat derating |
 | Ox continuous traction / upkeep | $F_{\text{ox}}$ | $0.5\text{--}1.0\text{ kN}$; $10\text{--}15\text{ kg}$ fodder + $40\text{--}60\text{ L/d}$ | `BOUNDED` / T3 | Year-round upkeep + ramp manure |
 | Atlas elephant traction / upkeep | $F_{\text{el}}$ | $2.0\text{--}5.0\text{ kN}$; $150\text{--}250\text{ kg}$ forage + $100\text{--}200\text{ L/d}$ | `BOUNDED` / T3 | Year-round upkeep + wide turn radius |
 | Rope tensile & capstan friction | $\sigma_{\text{rope}}, \mu_{\text{cap}}$ | `[verify in E3]` | `BOUNDED` / T3 | Papyrus/halfa/palm; bend radius limits |
@@ -257,8 +324,10 @@ Every simulation run produces:
 
 ### Hard Realism & Simulator v2 Calibration Notes (Engine 1 + Engine 2.2)
 - **2nd-shift diminishing returns & true headcount:** Without artificial lighting, `shifts_per_day = 2`
-  yields `1.50×` net daily throughput (`0.82` heat/twilight derating × `1.55` shift multiplier) and
-  charges full multi-shift worker headcount in both quarrying and stacking (plus `1.7×` return-walk
+  yields `1.30×` the output of one shift (`0.82 × 1.35` against `0.85`). Lifting, quarrying and the
+  Micro-DES all read the same `two_shift_daily_multiplier`; until 2026-12-22 the quarry and Micro-DES
+  still used the pre-`v3.2` value `1.55`. Underground work (`G8`) keeps `1.55`, because it is lamp-lit
+  at any hour and has no extra night penalty (uncited, `[verify in E3]`). The model also charges full multi-shift worker headcount in both quarrying and stacking (plus `1.7×` return-walk
   duty overhead and Little's Law stair-climbing ballast-reset crews).
 - **Real geotechnical gravity-wall equilibrium (`G3`):** Retaining walls are evaluated via Rankine
   sliding, overturning, and fractured rock-mass toe-bearing (`~0.15 × UCS`) equilibrium; solid

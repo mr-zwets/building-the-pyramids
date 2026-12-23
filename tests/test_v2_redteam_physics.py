@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+
+from pyramids.analysis.sensitivity import with_face_seating
 from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
 from pyramids.core.schemas import (
@@ -9,6 +12,7 @@ from pyramids.core.schemas import (
     DisputedAssumptions,
     DraftAnimalConfig,
     EdgeType,
+    FeasibilityReport,
     GateStatus,
     LiftingPhase,
     MegalithPlan,
@@ -60,8 +64,8 @@ def test_v21_peer_review_loophole_closures() -> None:
         }
     )
     rep_pack32 = evaluate_plan(khufu, prims, packed32)
-    assert rep_pack32.gates["G4"].status == GateStatus.HARD_FAIL
-    assert any("sheaves need" in v for v in rep_pack32.gates["G4"].violations)
+    assert rep_pack32.gates["G4"].conditions
+    assert any("sheaves need" in v for v in rep_pack32.gates["G4"].conditions)
 
     packed27 = houdin.model_copy(
         update={
@@ -193,7 +197,8 @@ def test_cross_site_zero_megalith_monument_runs_cleanly() -> None:
     assert rep.engine2_report is not None
     assert rep.engine2_report.granite_cutting_worker_years == 0.0
     assert rep.engine2_report.granite_prep_years == 0.0
-    assert rep.overall_physics_verdict == "PASS"
+    # v4.1: the wrap-around ramp slides; v4.2 crew-scaled earthworks bring it back inside the time limit
+    assert {g for g, r in rep.gates.items() if r.violations} == {"G3"}
 
 
 def test_v24_whistleblower_and_round3_peer_review_closures() -> None:
@@ -289,25 +294,22 @@ def test_v25_final_whistleblower_and_giza_temple_site() -> None:
             bridging_over_grand_gallery=False,
         ),
     )
-    assert evaluate_plan(temple_200, prims, level_plan, cfg).overall_physics_verdict == "PASS"
+    assert evaluate_plan(temple_200, prims, level_plan, cfg).possible
     rep_400 = evaluate_plan(temple, prims, level_plan, cfg)
-    assert rep_400.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_400.gates["G5"].conditions
 
-    # 2. Multi-lane SPIRAL_RAMP with narrow 4.5 m pad gets penalized in Micro-DES vs matching 15 m terrace!
+    # 2. A multi-lane SPIRAL_RAMP with a 4.5 m pad turns one sledge at a time, so it lifts more slowly
     khufu = load_site("giza-khufu")
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     narrow_phases = [
         p.model_copy(update={"corner_turn_pad_m": 4.5}) if p.name == "phase-2a-mid-spiral-ramp" else p
         for p in a3.lifting_phases
     ]
-    des_cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=0)
+    des_cfg = SimulatorConfig(supply_mode="infinite_base", run_micro_des=True, stochastic_runs=0)
     r_wide = evaluate_plan(khufu, prims, a3, des_cfg)
     r_narrow = evaluate_plan(khufu, prims, a3.model_copy(update={"lifting_phases": narrow_phases}), des_cfg)
-    assert r_wide.micro_des_audit is not None and r_narrow.micro_des_audit is not None
-    assert (
-        r_narrow.micro_des_audit.congestion_penalty_applied
-        > r_wide.micro_des_audit.congestion_penalty_applied + 0.2
-    )
+    assert r_narrow.estimated_years_bulk_stacking > 1.5 * r_wide.estimated_years_bulk_stacking
+    assert r_narrow.micro_des_audit is not None and r_narrow.micro_des_audit.deadlocks_detected == 0
 
 
 def test_v26_targeted_wildcards_and_untested_branches() -> None:
@@ -322,22 +324,25 @@ def test_v26_targeted_wildcards_and_untested_branches() -> None:
     hero = load_plan(repo_root() / "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml")
     rep_hero = evaluate_plan(khufu, prims, hero, cfg, worldview=wvs["W1b"])
     assert rep_hero.overall_physics_verdict == "HARD_FAIL"
-    assert rep_hero.gates["G2"].status == GateStatus.HARD_FAIL
-    assert rep_hero.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_hero.gates["G2"].conditions
+    assert rep_hero.gates["G5"].conditions
     assert rep_hero.gates["G6"].status == GateStatus.HARD_FAIL
 
-    # 2. Zero-Sheave 4-Open-Corner 0-Slack Strict W1a PASSES!
+    # 2. Zero-Sheave 4-Open-Corner Strict W1a: ramps slide (v4.1) and its hairpin legs overlap (v4.2)
     open_w1a = load_plan(repo_root() / "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml")
     rep_open = evaluate_plan(khufu, prims, open_w1a, cfg, worldview=wvs["W1a"])
-    assert rep_open.overall_physics_verdict == "PASS", rep_open.bottleneck_summary
+    assert {g for g, r in rep_open.gates.items() if r.violations} == {"G2", "G3"}
+    rep_seated = evaluate_plan(khufu, prims, with_face_seating(open_w1a), cfg, worldview=wvs["W1a"])
+    assert {g for g, r in rep_seated.gates.items() if r.violations} == {"G2"}
+    assert all("stacked legs overlap" in v for v in rep_seated.gates["G2"].violations)
     assert rep_open.overall_worldview_verdict == "PASS"
 
     # 3. Arid 2560 BCE Oxen ramp diagnostic passes G7 forage (<15 kt/yr) but FAILS G5 multi-yoke coordination!
     oxen = load_plan(repo_root() / "plans/wildcards/wildcard-arid-oxen-v1.yaml")
     rep_ox = evaluate_plan(khufu, prims, oxen, cfg, worldview=wvs["W1b"])
     assert rep_ox.gates["G7"].status != GateStatus.HARD_FAIL
-    assert rep_ox.gates["G5"].status == GateStatus.HARD_FAIL
-    assert any("multi-yoke" in v for v in rep_ox.gates["G5"].violations)
+    assert rep_ox.gates["G5"].conditions
+    assert any("multi-yoke" in v for v in rep_ox.gates["G5"].conditions)
 
 
 def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
@@ -352,8 +357,8 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     # sweep-bar circle spacing now blocks 1,890 operators in 54 m yard (matching real Khafre lever-boss evidence!)
     kh400 = load_plan(repo_root() / "plans/wildcards/wildcard-khafre-400t-bronze-age-v1.yaml")
     rep_kh = evaluate_plan(temple, prims, kh400, cfg)
-    assert rep_kh.gates["G5"].status == GateStatus.HARD_FAIL
-    assert any("capstan/gantry" in v for v in rep_kh.gates["G5"].violations)
+    assert rep_kh.gates["G5"].conditions
+    assert any("capstan/gantry" in v for v in rep_kh.gates["G5"].conditions)
     # Whistleblower closure: starving peak_workforce below req_capstan_men MUST fail G5!
     starved = kh400.model_copy(
         update={
@@ -364,7 +369,8 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
 
     # 2. Wildcard #5A: Lower-band z<=51 m lined low-head water-lock hybrid PASSES; arid or z>60 m FAILS G4!
     wlock = load_plan(repo_root() / "plans/wildcards/wildcard-water-lock-rescue-v1.yaml")
-    assert evaluate_plan(khufu, prims, wlock, cfg).overall_physics_verdict == "PASS"
+    rep_wl = evaluate_plan(khufu, prims, wlock, cfg)
+    assert {g for g, r in rep_wl.gates.items() if r.violations} == {"G2"}  # v4.1 edge channels overlap
     arid_wlock = wlock.model_copy(
         update={
             "disputed_assumptions": wlock.disputed_assumptions.model_copy(
@@ -374,10 +380,10 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     )
     assert evaluate_plan(khufu, prims, arid_wlock, cfg_fast).gates["G4"].status == GateStatus.HARD_FAIL
 
-    # 3. Wildcard #5B: Minimal 2-deviation wet cast geopolymer PASSES & novel_stone_manipulation no longer grants 10x granite saws!
+    # 3. Wildcard #5B: Minimal 2-deviation wet cast geopolymer is stopped by its ramps (v4.1) & novel_stone_manipulation no longer grants 10x granite saws!
     geo_res = load_plan(repo_root() / "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml")
     rep_geo = evaluate_plan(khufu, prims, geo_res, cfg)
-    assert rep_geo.overall_physics_verdict == "PASS", rep_geo.bottleneck_summary
+    assert {g for g, r in rep_geo.gates.items() if r.violations} == {"G3", "G6", "G7"}
     geo_plus_nsm = geo_res.model_copy(
         update={
             "disputed_assumptions": geo_res.disputed_assumptions.model_copy(
@@ -389,11 +395,11 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     assert rep_geo.engine2_report is not None and rep_nsm.engine2_report is not None
     assert abs(rep_nsm.engine2_report.granite_prep_years - rep_geo.engine2_report.granite_prep_years) < 0.01
 
-    # 4. Wildcard #6: 20-Year x 1-Bench 2-Shift Speedrun PASSES <= 20 yr with 0 DES deadlocks!
+    # 4. Wildcard #6: 20-Year x 1-Bench 2-Shift Speedrun, blocked by overlapping channels
     spd = load_plan(repo_root() / "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml")
     rep_spd = evaluate_plan(khufu, prims, spd, cfg)
-    assert rep_spd.overall_physics_verdict == "PASS", rep_spd.bottleneck_summary
-    assert rep_spd.estimated_years_total < 15.0
+    assert {g for g, r in rep_spd.gates.items() if r.violations} == {"G2"}  # v4.1 channels overlap
+    assert 15.0 < rep_spd.estimated_years_total < 20.0  # v4.2 charges filling the channels in
 
     # 5. Wildcard #7: Ultra-Lean Desert Minimalist — v3.2 cold-read audit catches Grand Gallery 22.9 m
     # geometry bug (G2), loose rolling_wood on 16-22% grade (G4/G5), and 4x quarry-hauler under-billing (G7 > 5,100)!
@@ -401,7 +407,7 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     rep_lean = evaluate_plan(khufu, prims, lean, cfg)
     assert rep_lean.overall_physics_verdict == "HARD_FAIL"
     assert rep_lean.gates["G2"].status == GateStatus.HARD_FAIL
-    assert rep_lean.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_lean.gates["G5"].conditions
     assert rep_lean.engine2_report is not None
     assert rep_lean.engine2_report.peak_total_headcount_required > 5200
 
@@ -493,8 +499,9 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
             include_subterranean_works=True,
         ),
     )
-    assert rep_sub_cen.overall_physics_verdict == "PASS", rep_sub_cen.bottleneck_summary
-    assert rep_sub_pess.overall_physics_verdict == "PASS", rep_sub_pess.bottleneck_summary
+    for rep_sub in (rep_sub_cen, rep_sub_pess):
+        # v4.1 face sliding (G3); v4.2 overlapping hairpin legs (G2) and earthworks crew at its peak (G7)
+        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3", "G7"}
     assert rep_sub_cen.subterranean_audit is not None and rep_sub_pess.subterranean_audit is not None
     # Whistleblower fix: bedrock_corner="pessimistic" now maps to high subterranean volume (not central)!
     assert rep_sub_pess.subterranean_audit.tunnel_volume_m3 > rep_sub_cen.subterranean_audit.tunnel_volume_m3
@@ -506,7 +513,7 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
     wind = load_plan(repo_root() / "plans/wildcards/wildcard-wind-treadwheel-v1.yaml")
     rep_wind = evaluate_plan(khufu, prims, wind, cfg)
     assert rep_wind.overall_physics_verdict == "HARD_FAIL"
-    assert rep_wind.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_wind.gates["G5"].conditions
     bad_na = wind.novel_assumptions[0].model_copy(
         update={
             "quantitative_params": wind.novel_assumptions[0].quantitative_params.model_copy(
@@ -515,7 +522,7 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
         }
     )
     bad_wind = wind.model_copy(update={"novel_assumptions": [bad_na, wind.novel_assumptions[1]]})
-    assert evaluate_plan(khufu, prims, bad_wind, cfg_fast).gates["G4"].status == GateStatus.HARD_FAIL
+    assert evaluate_plan(khufu, prims, bad_wind, cfg_fast).gates["G4"].conditions
 
     # 3. Wildcard #10: Zero-Evidence Stealth Architect — v3.2 cold-read audit exposes all 4 physical artifacts:
     # Grand Gallery 21.3 m < 41.5 m geography (G2), wood-roller crushing/runaway (G4/G5), 633>270 top-deck
@@ -534,9 +541,9 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
         ),
     )
     assert rep_st.overall_physics_verdict == "HARD_FAIL"
-    assert rep_st.gates["G2"].status == GateStatus.HARD_FAIL
-    assert rep_st.gates["G4"].status == GateStatus.HARD_FAIL
-    assert rep_st.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_st.gates["G2"].conditions
+    assert rep_st.gates["G4"].conditions
+    assert rep_st.gates["G5"].conditions
     assert rep_st.gates["G6"].status == GateStatus.HARD_FAIL
     assert rep_st.estimated_years_total > 40.0
 
@@ -546,8 +553,8 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
     roman = load_plan(repo_root() / "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml")
     assert roman.disputed_assumptions.epoch_bce == -30
     rep_rom = evaluate_plan(baalbek, prims, roman, cfg)
-    assert rep_rom.gates["G4"].status == GateStatus.HARD_FAIL
-    assert any("crushes hardwood" in v for v in rep_rom.gates["G4"].violations)
+    assert rep_rom.gates["G4"].conditions
+    assert any("crushes hardwood" in v for v in rep_rom.gates["G4"].conditions)
     dai_1650 = baalbek.model_copy(
         update={
             "megaliths": [
@@ -564,7 +571,7 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
             ]
         }
     )
-    assert evaluate_plan(dai_1650, prims, roman, cfg_fast).gates["G5"].status == GateStatus.HARD_FAIL
+    assert evaluate_plan(dai_1650, prims, roman, cfg_fast).gates["G5"].conditions
 
 
 def test_v31_round5_peer_reviewed_subterranean_g8() -> None:
@@ -607,7 +614,7 @@ def test_v31_round5_peer_reviewed_subterranean_g8() -> None:
             supply_mode="coupled", include_subterranean_works=True, subterranean_depth_override_m=45.0
         ),
     )
-    assert r_flood.gates["G8"].status == GateStatus.HARD_FAIL
+    assert r_flood.gates["G8"].conditions
     assert r_flood.subterranean_audit is not None
     assert r_flood.subterranean_audit.karst_seepage_m3_per_day > 100.0
 
@@ -637,8 +644,7 @@ def test_v31_round5_peer_reviewed_subterranean_g8() -> None:
             khufu, prims, p32, SimulatorConfig(supply_mode="coupled", include_subterranean_works=True)
         )
         .gates["G8"]
-        .status
-        == GateStatus.HARD_FAIL
+        .conditions
     )
 
     # 6. Iron chisels (hardened_alloy_mechanical) do NOT synthesize oxygen at 10x blind depth!
@@ -709,7 +715,7 @@ def test_v32_cold_read_audit_physics_closures() -> None:
     # 2. Energy-consistent quarry haulers + realistic camp support raise strict W1a site HC into Heit el-Ghurab band
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
-    assert rep_a3.overall_physics_verdict == "PASS"
+    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G3"}  # v4.1 face sliding
     assert rep_a3.engine2_report is not None
     assert rep_a3.engine2_report.peak_total_headcount_required >= 14_000
 
@@ -730,8 +736,8 @@ def test_v32_cold_read_audit_physics_closures() -> None:
         }
     )
     rep_s1r = evaluate_plan(khufu, prims, steep_1r, SimulatorConfig(supply_mode="coupled"))
-    assert rep_s1r.gates["G4"].status == GateStatus.HARD_FAIL
-    assert any("N-1" in v for v in rep_s1r.gates["G4"].violations)
+    assert rep_s1r.gates["G4"].conditions
+    assert any("N-1" in v for v in rep_s1r.gates["G4"].conditions)
 
 
 def test_v33_lever_inching_and_whistleblower_closures() -> None:
@@ -745,7 +751,7 @@ def test_v33_lever_inching_and_whistleblower_closures() -> None:
     # 1. Wildcard #12: Khafre 400 t pure old_kingdom_attested lever-inching PASSES all 7 gates!
     lev = load_plan(repo_root() / "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml")
     rep_lev = evaluate_plan(temple, prims, lev, cfg)
-    assert rep_lev.overall_physics_verdict == "PASS", rep_lev.bottleneck_summary
+    assert rep_lev.possible, rep_lev.bottleneck_summary
     assert rep_lev.estimated_years_total < 3.0
 
     # 2. Whistleblower closure: contact_type='iron_wheels' blocked without hardened_alloy_mechanical!
@@ -792,9 +798,9 @@ def test_v33_lever_inching_and_whistleblower_closures() -> None:
         ),
         SimulatorConfig(supply_mode="coupled", primitive_corner="pessimistic", bedrock_corner="low"),
     )
-    assert rep_pess_cheat.gates["G5"].status == GateStatus.HARD_FAIL
+    assert rep_pess_cheat.gates["G5"].conditions
 
-    # 5. Wildcard #13: Honest v3.3 low-trace Khufu champion PASSES G1-G8!
+    # 5. Wildcard #13: v3.3 low-trace plan; v4.1 finds its open edge channels overlap near the top
     st33 = load_plan(repo_root() / "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml")
     rep_st33 = evaluate_plan(
         khufu,
@@ -808,9 +814,10 @@ def test_v33_lever_inching_and_whistleblower_closures() -> None:
             include_subterranean_works=True,
         ),
     )
-    assert rep_st33.overall_physics_verdict == "PASS", rep_st33.bottleneck_summary
+    assert {g for g, r in rep_st33.gates.items() if r.violations} == {"G2"}
     assert rep_st33.engine2_report is not None
-    assert rep_st33.engine2_report.ramp_masonry_volume_m3 < 70_000.0
+    # v4.2: walled fill became a smaller, solid stone ramp
+    assert rep_st33.engine2_report.ramp_masonry_volume_m3 < 80_000.0
 
 
 def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
@@ -824,7 +831,7 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
 
     # 1. Plans with zero categorical physical blockers (only duration/fuel/timber over cap) -> BUDGET_EXCEEDED
     for fname in (
-        "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+        "plans/baselines/04b-houdin-steelman-2shift.yaml",
         "plans/baselines/05b-scheuring-steelman-4track.yaml",
     ):
         rep = evaluate_plan(khufu, prims, load_plan(repo_root() / fname), cfg)
@@ -834,7 +841,7 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
     # 2. Plans violating physical/geometry/mechanics rules -> PHYSICALLY_BLOCKED
     for fname in (
         "plans/baselines/01-straight-ramp-full.yaml",
-        "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+        "plans/baselines/08-water-lock-elevator.yaml",
     ):
         rep = evaluate_plan(khufu, prims, load_plan(repo_root() / fname), cfg)
         assert rep.overall_physics_verdict == "HARD_FAIL"
@@ -843,14 +850,14 @@ def test_v40_commit_b_verdict_split_and_pass_rates() -> None:
     # 3. Passing plans get detailed_verdict == PASS and measurable robustness pass rate
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, cfg)
-    assert rep_a3.detailed_verdict == "PASS"
+    assert rep_a3.detailed_verdict == "PHYSICALLY_BLOCKED"
+    a3 = with_face_seating(a3)
+    assert evaluate_plan(khufu, prims, a3, cfg).detailed_verdict == "CONDITIONAL"
     rob = compute_engine_constant_pass_rate(khufu, prims, a3, supply_mode="coupled", n_draws=50)
     assert 0.10 <= rob <= 0.95
 
 
-def test_v40_commit_c_physics_derived_ramp_headways() -> None:
-    """Lock in v4.0 commit C: ramp headways are derived from grade-dependent hauling speed,
-    rope-train spacing, and corner-turn dwell (pre-registered test S1: 10 deg >= 1.15x 4 deg)."""
+def _edge_ramp_run(deg: float) -> FeasibilityReport:
     import math
 
     khufu = load_site("giza-khufu")
@@ -858,17 +865,32 @@ def test_v40_commit_c_physics_derived_ramp_headways() -> None:
     p06b = load_plan(repo_root() / "plans/baselines/06b-rosell-roig-steelman.yaml")
     cfg = SimulatorConfig(supply_mode="infinite_base", run_micro_des=False, stochastic_runs=0)
 
-    def _ier_years(deg: float) -> float:
-        g_tan = math.tan(math.radians(deg))
-        p = p06b.model_copy(
-            update={"lifting_phases": [p06b.lifting_phases[0].model_copy(update={"grade_tan_theta": g_tan})]}
-        )
-        return evaluate_plan(khufu, prims, p, cfg).estimated_years_total
+    g_tan = math.tan(math.radians(deg))
+    p = p06b.model_copy(
+        update={"lifting_phases": [p06b.lifting_phases[0].model_copy(update={"grade_tan_theta": g_tan})]}
+    )
+    return evaluate_plan(khufu, prims, p, cfg)
 
-    y4 = _ier_years(4.0)
-    y7 = _ier_years(7.0)
-    y10 = _ier_years(10.0)
-    assert y4 < y7 < y10
+
+def test_v40_commit_c_physics_derived_ramp_headways() -> None:
+    """Steeper edge ramps haul more slowly, but their shorter channels are filled in sooner (v4.2)."""
+    r4, r7, r10 = (_edge_ramp_run(d) for d in (4.0, 7.0, 10.0))
+    assert (
+        r4.estimated_years_bulk_stacking
+        < r7.estimated_years_bulk_stacking
+        < r10.estimated_years_bulk_stacking
+    )
+    refill = [float(r.gates["G6"].details["channel_refill_years"]) for r in (r4, r7, r10)]
+    assert refill[0] > refill[1] > refill[2]
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Pre-registered S1 (>= 1.15x) not met: 1.14x in v4.1, 1.03x in v4.2. Threshold kept as registered.",
+)
+def test_preregistered_s1_total_time_ratio() -> None:
+    """S1: total duration at 10 deg must be at least 1.15 times that at 4 deg."""
+    y4, y10 = (_edge_ramp_run(d).estimated_years_total for d in (4.0, 10.0))
     assert y10 >= 1.15 * y4, (
         f"Expected S1 grade sensitivity >= 1.15x, got {y10:.2f} / {y4:.2f} = {y10 / y4:.3f}x"
     )

@@ -7,7 +7,7 @@ from pyramids.benchmark.harness import (
     run_tightening_ratchet,
 )
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
-from pyramids.core.schemas import GateStatus, SimulatorConfig
+from pyramids.core.schemas import SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
 
 
@@ -32,8 +32,15 @@ def test_tightening_ratchet_exposes_minimal_assumptions() -> None:
     )
 
 
-def test_archived_pharaoh_agent_runs_all_pass_simulator_v2() -> None:
-    """Verify all 3 Round 3 archived Pharaoh Agent runs PASS Simulator v2 (G1-G7, 0 deadlocks, WV)."""
+PASSING_V42 = {
+    "2026-12-22-mode-a-engineer",
+    "2026-12-22-strict-w1a-traditionalist",
+    "2026-12-22-w6-wildcard-resonant-swings",
+}
+
+
+def test_archived_pharaoh_agent_runs_verdicts() -> None:
+    """Archived agent runs: which gates stop each one, 0 deadlocks, worldview compliance."""
     site = load_site("giza-khufu")
     prims = load_primitives()
     wvs = load_worldviews()
@@ -49,18 +56,28 @@ def test_archived_pharaoh_agent_runs_all_pass_simulator_v2() -> None:
         if rdir.name == "2026-12-21-w6-wildcard-hydro-roll-tower":
             # v3.2 cold-read audit fix: unshored step-levering from Course 145 (0.43 m tread) + 2-shift fuel
             # now triggers PHYSICALLY_BLOCKED on the archived Round 3 w6 plan!
-            assert rep.detailed_verdict == "PHYSICALLY_BLOCKED"
-            assert rep.gates["G2"].status == GateStatus.HARD_FAIL
+            # v4.5: the tread limit has no source, so it is a condition
+            assert rep.detailed_verdict == "CONDITIONAL"
+            assert any("tread width" in c for c in rep.gates["G2"].conditions)
             continue
         if rdir.name == "2026-12-21-mode-a-blind-funicular-hybrid":
             # v4.0 commit C physics-derived straight-ramp headway speeds lower ramp dispatch, pushing peak
             # stacking headcount to ~26.9k > 25k declared cap (BUDGET_EXCEEDED, zero physical blockers!)
-            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
+            # v4.1: its upper open edge channels also overlap (G2)
+            assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G7"}
             assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
             continue
-        assert rep.overall_physics_verdict == "PASS", (
-            f"{rdir.name} failed v4.0 physics: {rep.bottleneck_summary}"
-        )
+        if rdir.name in PASSING_V42:
+            assert rep.detailed_verdict == "CONDITIONAL", rep.bottleneck_summary
+            continue
+        if rdir.name == "2026-12-22-wildcard-inheritor":
+            # v4.2: reuses the stone of a ramp that its own channels still need
+            assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
+            assert "channel cuts the ramp" in rep.gates["G2"].violations[0]
+            continue
+        # v4.1: blocked only because its wrap-around ramps declare no seating on the face
+        assert {g for g, r in rep.gates.items() if r.violations} == {"G3"}, rep.bottleneck_summary
+        assert all("slides on the" in v for v in rep.gates["G3"].violations)
         assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
         if plan.worldview_id == "W1a":
             # Must pass ALL 13 strict W1a axes with ZERO assumption slack!

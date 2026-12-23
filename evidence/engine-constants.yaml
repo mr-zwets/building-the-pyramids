@@ -19,7 +19,7 @@ rope_diameter_cap_m:
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Max plant-fibre rope diameter without hardened tech (bulk + megalith G4). Placeholder +/-25% band; [verify in E3].
+    Max plant-fibre rope diameter without hardened tech (bulk + megalith G4). Placeholder +/-25% band; [verify in E3]. Not an attested size: ropes thicker than any find are allowed up to this limit but labelled unattested in the concordance report (rope_thickest_find_m in primitives.yaml).
 
 rope_splice_efficiency:
   low: 0.45
@@ -92,18 +92,6 @@ summit_min_step_width_m:
   adverse_direction: "high"
   notes: >-
     Minimum summit step width for lever staging (G2, rule R11; added v3.2). Placeholder +/-25% band; [verify in E3].
-
-bulk_haulers_per_m_lane:
-  low: 21.0
-  central: 28.0
-  high: 35.0
-  unit: "1/m"
-  source_id: "unsourced_engine_judgement_v3"
-  tier: "T4"
-  lock_status: "BOUNDED_ESTIMATE"
-  adverse_direction: "low"
-  notes: >-
-    Bulk-block hauling team cap per metre of lane width (G5). Integer-valued. Inconsistent with megalith packing (megalith_haulers_per_file / hauler_file_pitch_m = 43 / 0.85 ~ 50.6 /m since the Phase 1 merge; 38 / 0.85 ~ 44.7 /m before). Placeholder +/-25% band; [verify in E3].
 
 hatnub_max_grade:
   low: 0.2275
@@ -223,7 +211,7 @@ two_shift_daily_multiplier:
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Daily output multiplier for two shifts vs one (G6). Was 1.55 before v3.2. Placeholder +/-25% band; [verify in E3].
+    Daily output multiplier for two shifts vs one (G6, G7 quarry, Micro-DES). Was 1.55 before v3.2. Placeholder +/-25% band; [verify in E3].
 
 pace_reference_mu_k:
   low: 0.135
@@ -237,29 +225,53 @@ pace_reference_mu_k:
   notes: >-
     Reference friction for scaling ramp headway with actual drag (G6). Placeholder +/-25% band; [verify in E3].
 
-earthwork_loose_m3_per_day:
-  low: 900.0
-  central: 1200.0
-  high: 1500.0
-  unit: "m3/day"
-  source_id: "unsourced_engine_judgement_v3"
+earthwork_loose_m3_per_worker_day:
+  low: 0.97
+  central: 1.6
+  high: 3.2
+  unit: "m3/worker-day"
+  source_id: "unsourced_engine_judgement_v42"
   tier: "T4"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Site-wide loose-fill temp-works rate, not scaled by crew size (G6). Largest single duration lever found. Should become per-worker productivity x crew. Placeholder +/-25% band; [verify in E3].
+    Loose fill dug, carried and placed, or cleared away, per worker (G6). The value G7 already used. Hand-labour sources give 1.4-3.2 (Roorkee treatise, ILO norms, Legrain at Karnak); none has passed the sourcing rules. v4.6: band widened to real case B1 (0.97) and the top of those sources; see docs/real-cases.md.
 
-earthwork_masonry_m3_per_day:
-  low: 450.0
-  central: 600.0
-  high: 750.0
-  unit: "m3/day"
-  source_id: "unsourced_engine_judgement_v3"
+earthwork_masonry_m3_per_worker_day:
+  low: 0.57
+  central: 0.8
+  high: 1.45
+  unit: "m3/worker-day"
+  source_id: "unsourced_engine_judgement_v42"
   tier: "T4"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Site-wide retaining-masonry temp-works rate, not scaled by crew size (G6). Placeholder +/-25% band; [verify in E3].
+    Ramp masonry laid per worker, quarrying excluded (G6). The value G7 already used. Gillette (1910) gives 0.57-1.45 with iron tools and a derrick; not passed through the sourcing rules. v4.6: band widened to that range; its top is real case C2.
+
+earthwork_crew_frac:
+  low: 0.075
+  central: 0.1
+  high: 0.125
+  unit: "fraction"
+  source_id: "unsourced_engine_judgement_v42"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    Largest share of the workforce cap on temporary works at once (G6, billed in G7). Placeholder +/-25% band; [verify in E3].
+
+earthwork_m2_per_worker:
+  low: 7.5
+  central: 10.0
+  high: 12.5
+  unit: "m2/worker"
+  source_id: "unsourced_engine_judgement_v42"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Ramp surface each earthworks worker needs (G6). Compare 7.5 m2 implied by the deck-crew rule. Placeholder +/-25% band; [verify in E3].
 
 stack_workforce_frac:
   low: 0.4125
@@ -427,4 +439,16 @@ max_haul_speed_m_s:
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Upper cap on loaded-sledge hauling speed on ramps without hardened tech (G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3].
+    Upper cap on loaded-sledge hauling speed on ramps without hardened tech (G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3]. A round 2 value (0.67, from a 15 s burst apparently on rollers) was merged and then withdrawn on review: this field is a sustained sledge speed on ramps.
+
+lever_step_cycle_s:
+  low: 1800.0
+  central: 2700.0
+  high: 3600.0
+  unit: "s"
+  source_id: "unsourced_engine_judgement_v46"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Time to lever one block up one step (G6, Micro-DES). High: real case D2, 1.2 t raised 0.75 m on a crib in about an hour, first attempt. Low: the engine's earlier fixed value, unsourced. Central: midpoint. Block mass is not modelled.

@@ -1,0 +1,216 @@
+{
+  "engine_version": "v4.6",
+  "set": "held out",
+  "predictions": [
+    {
+      "case": "H01/a",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 5.0,
+      "central": 10.0,
+      "high": 34.0,
+      "informative": false,
+      "note": "roller tenders not counted"
+    },
+    {
+      "case": "H01/a",
+      "quantity": "speed",
+      "unit": "m/s",
+      "low": 0.412,
+      "central": 0.55,
+      "high": 0.688,
+      "informative": true,
+      "note": "roller handling not modelled"
+    },
+    {
+      "case": "H01/b",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 21.0,
+      "central": 84.0,
+      "high": 241.0,
+      "informative": false,
+      "note": ""
+    },
+    {
+      "case": "H01/b",
+      "quantity": "friction coefficient",
+      "unit": "ratio",
+      "low": 0.1,
+      "central": 0.27,
+      "high": 0.48,
+      "informative": false,
+      "note": ""
+    },
+    {
+      "case": "H01/c",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 45.0,
+      "central": 81.0,
+      "high": 151.0,
+      "informative": true,
+      "note": "wet rungs"
+    },
+    {
+      "case": "H01/c",
+      "quantity": "time for 20 m",
+      "unit": "s",
+      "low": 29.091,
+      "central": 36.364,
+      "high": 48.485,
+      "informative": true,
+      "note": "without pauses"
+    },
+    {
+      "case": "H03/A-gravel",
+      "quantity": "pullers",
+      "unit": "people",
+      "low": 13.0,
+      "central": 26.0,
+      "high": 51.0,
+      "informative": true,
+      "note": "children pulled; adults assumed"
+    },
+    {
+      "case": "H03/A-asphalt",
+      "quantity": "pullers",
+      "unit": "people",
+      "low": 13.0,
+      "central": 24.0,
+      "high": 43.0,
+      "informative": true,
+      "note": "children pulled; adults assumed"
+    },
+    {
+      "case": "H03/B-gravel",
+      "quantity": "pullers",
+      "unit": "people",
+      "low": 5.0,
+      "central": 8.0,
+      "high": 15.0,
+      "informative": true,
+      "note": "children pulled; adults assumed"
+    },
+    {
+      "case": "H03/B-asphalt",
+      "quantity": "pullers",
+      "unit": "people",
+      "low": 5.0,
+      "central": 8.0,
+      "high": 15.0,
+      "informative": true,
+      "note": "children pulled; adults assumed"
+    },
+    {
+      "case": "H05/Anakalang",
+      "quantity": "people pulling",
+      "unit": "people",
+      "low": 100.0,
+      "central": 288.0,
+      "high": 481.0,
+      "informative": false,
+      "note": "slope assumed 0/2/5%; ceremonial crew"
+    },
+    {
+      "case": "H05/Wainyapu",
+      "quantity": "people pulling",
+      "unit": "people",
+      "low": 50.0,
+      "central": 144.0,
+      "high": 241.0,
+      "informative": false,
+      "note": "slope assumed 0/2/5%; ceremonial crew"
+    },
+    {
+      "case": "H06",
+      "quantity": "people",
+      "unit": "people",
+      "low": 278.0,
+      "central": 584.0,
+      "high": 933.0,
+      "informative": true,
+      "note": "slope assumed 0/3/8%; ceremonial crew"
+    },
+    {
+      "case": "H06",
+      "quantity": "duration",
+      "unit": "h",
+      "low": 1.212,
+      "central": 1.515,
+      "high": 2.02,
+      "informative": true,
+      "note": "no pauses"
+    },
+    {
+      "case": "B3/1",
+      "quantity": "loam per worker-day, diggers and carriers",
+      "unit": "m3/day",
+      "low": 0.97,
+      "central": 1.6,
+      "high": 3.2,
+      "informative": true,
+      "note": "the engine ignores haul and lift"
+    },
+    {
+      "case": "B3/2",
+      "quantity": "loam per worker-day, diggers and carriers",
+      "unit": "m3/day",
+      "low": 0.97,
+      "central": 1.6,
+      "high": 3.2,
+      "informative": true,
+      "note": "the engine ignores haul and lift"
+    },
+    {
+      "case": "C1/1",
+      "quantity": "building time with two cranes",
+      "unit": "h",
+      "low": 70.833,
+      "central": 83.333,
+      "high": 100.0,
+      "informative": true,
+      "note": "25 min per block and crane"
+    },
+    {
+      "case": "C1/2",
+      "quantity": "building time with two cranes",
+      "unit": "h",
+      "low": 24.083,
+      "central": 28.333,
+      "high": 34.0,
+      "informative": true,
+      "note": "25 min per block and crane"
+    },
+    {
+      "case": "D1/steepest",
+      "quantity": "people on levers",
+      "unit": "people",
+      "low": 11.0,
+      "central": 21.0,
+      "high": 50.0,
+      "informative": false,
+      "note": "lever length not reported"
+    },
+    {
+      "case": "D1/level",
+      "quantity": "people on levers",
+      "unit": "people",
+      "low": 8.0,
+      "central": 8.0,
+      "high": 21.0,
+      "informative": true,
+      "note": "lever length not reported"
+    },
+    {
+      "case": "D1",
+      "quantity": "climb time",
+      "unit": "h",
+      "low": 3.92,
+      "central": 4.612,
+      "high": 6.149,
+      "informative": true,
+      "note": "turn at the top excluded"
+    }
+  ]
+}

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+
+from pyramids.analysis.sensitivity import compute_minimum_workforce_cap, with_face_seating
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import DraftAnimalConfig, GateStatus, SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
@@ -109,8 +112,8 @@ def test_engine2_365day_elephant_forage_trap_arid_vs_green_sahara() -> None:
         }
     )
     r_arid = evaluate_plan(site, prims, arid_elephants, cfg)
-    assert r_arid.gates["G7"].status == GateStatus.HARD_FAIL
-    assert any("forage" in v.lower() for v in r_arid.gates["G7"].violations)
+    assert r_arid.gates["G7"].conditions
+    assert any("forage" in v.lower() for v in r_arid.gates["G7"].conditions)
 
 
 def test_engine2_consumables_copper_and_mortar_fuel_nonzero_and_realistic() -> None:
@@ -124,3 +127,37 @@ def test_engine2_consumables_copper_and_mortar_fuel_nonzero_and_realistic() -> N
     assert 14.0 < r.engine2_report.mortar_kiln_fuel_kt < 35.0
     assert r.engine2_report.total_biomass_fuel_kt > r.engine2_report.mortar_kiln_fuel_kt * 2.5
     assert 50.0 < r.engine2_report.copper_abrasion_loss_tonnes < 200.0
+
+
+def test_two_shift_multiplier_is_shared_by_lifting_and_quarrying() -> None:
+    """Quarry output must follow two_shift_daily_multiplier, not a private copy of it."""
+    prims = load_primitives()
+    site = load_site("giza-khufu")
+    plan = load_plan(repo_root() / "plans/baselines/04b-houdin-steelman-2shift.yaml")
+    cfg = SimulatorConfig(supply_mode="coupled")
+    mult = prims.engine.two_shift_daily_multiplier
+
+    def quarry_rate(value: float) -> float:
+        eng = prims.engine.model_copy(
+            update={"two_shift_daily_multiplier": mult.model_copy(update={"central": value})}
+        )
+        rep = evaluate_plan(site, prims.model_copy(update={"engine": eng}), plan, cfg)
+        assert rep.engine2_report is not None
+        return rep.engine2_report.quarry_core_m3_per_day
+
+    assert quarry_rate(1.5) / quarry_rate(1.2) == pytest.approx(1.5 / 1.2, rel=1e-3)
+
+
+def test_reported_headcount_is_not_a_minimum() -> None:
+    """Strict W1a (ramps assumed to hold) uses ~15.7k people at its 35k cap but works with a lower cap, a little slower."""
+    prims = load_primitives()
+    site = load_site("giza-khufu")
+    plan = with_face_seating(
+        load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    )
+    rep = evaluate_plan(site, prims, plan, SimulatorConfig(supply_mode="coupled"))
+    found = compute_minimum_workforce_cap(site, prims, plan)
+    assert rep.engine2_report is not None and found is not None
+    assert found[0] < rep.engine2_report.peak_total_headcount_required
+    # v4.2: the ramp-building crew shrinks with the cap, so the smaller workforce takes a little longer
+    assert rep.estimated_years_total <= found[1] < rep.estimated_years_total + 1.0

@@ -1,132 +1,110 @@
 # Building the Pyramids
 
-An open, deterministic **constraint-modeling and sensitivity testbed** for investigating the
-physical, geometric, and logistical boundary conditions of monumental ancient construction — paired
-with a reproducible case study in **Adversarial AI Co-Evolution**.
+How could people without iron, pulleys or engines have raised the Great Pyramid? Many ideas exist, and
+most are argued in words. This project turns them into plans with numbers and puts every plan through
+the same physics and logistics checks: ramp volume, rope strength, room to turn corners, pulling
+force, quarry output, food, fuel, timber and time.
 
-> **What this project is (and is not):** This repository does *not* claim to have proven how the
-> Great Pyramid of Giza was historically built, nor are its closed-form gates a 3D structural FEA
-> or dynamic rigging certification. It is a fast (`< 5 s`), inspectable macro-systems sandbox that
-> puts mainstream, novel, and fringe construction hypotheses through the *same* conservation ledger
-> (mass, energy, 3D clearances, traction, discrete-event queueing, quarry benches, copper, biomass
-> fuel, timber, and optional subterranean works) across 11 megalithic sites while strictly separating
-> **physical feasibility** from **archaeological attestation**.
+It does **not** show how the pyramid was built. It shows which ideas fit the physics under stated
+assumptions, and what each one would have cost.
 
-The repository houses both the engineering specification (`docs/`) and a deterministic Python 3.12
-simulation and multi-agent benchmark suite (`src/pyramids/`, `evidence/`, `worldviews/`, `plans/`,
-`reports/`): closed-form bounds, Engine 1 ("Just Stack the Blocks", Gates `G1–G6`), 2D
-`SimPy`/`shapely` Micro-DES spot-checker with 100-seed Monte Carlo shocks, Engine 2 coupled
-upstream supply (`G7`), **optional toggleable Gate `G8` Subterranean Engineering** (confined-face
-tunneling, downward O₂/CO₂ lamp-endurance model, karst water-table dewatering, simplified rock-mass
-bearing + clamped bedded-slab flexure, and two-way `G8 ↔ G7` coupling), 2,000-point Pareto sweeps
-with shadow prices, and the Dual-Mode Pharaoh Agent Benchmark with Monotonic Tightening Ratchet.
+## Four ways to raise the stone
 
-## Overview
+![Side views of four ways to raise the Great Pyramid's stone](docs/images/method-families.svg)
 
-Most debates about pyramid construction fail in one of two opposite ways: either they over-conform
-to a textbook narrative and hand-wave real bottlenecks (ramp volume, 60-tonne granite corner turns,
-mortar kiln fuel, quarry bench geometry), or they jump to exotic claims without checking whether the
-alternative closes mass, energy, stress, geometry, and logistics.
+| | How it works | Time | People on site | Temporary ramp | What stops it today |
+|---|---|---:|---:|---:|---|
+| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~19 yr | ~19,700 | 0.60M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
+| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~32 yr, two shifts | ~18,400 | 0.29M m³ | One narrow tunnel is too slow: over the 27-year limit |
+| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~17 yr | ~10,800 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
+| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~15 yr | ~32,000 | 0.53M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
 
-This repository replaces prose advocacy with an open, falsifiable modeling sandbox:
+None of these four plans works as drawn. They were drawn before a review in December 2026 corrected the simulator, and
+they have not been redesigned.
 
-- **Creativity disciplined by physics, not orthodoxy.** The goal is *not* to rubber-stamp mainstream
-  Egyptology. Agents are explicitly allowed to explore unconventional, fringe, or unproposed
-  mechanisms (`NovelAssumption`) as long as they bind them to typed physical parameters (forces,
-  power, geometry, consumables) and name falsifiable physical traces.
-- **Separate locked physical measurements from disputed assumptions.** Directly measurable monument
-  geometry, chambers, granite monoliths, and stone petrography (`evidence/sites/`) are locked.
-  Uncertain physical estimates (internal bedrock hillock volume, exact block count, seasonal Nile
-  stage, empirical stone-working rates) carry explicit `[low, central, high]` bounds. Genuinely
-  disputed variables (climate/epoch, river access, technology tier, workforce, draft animals, shift
-  structure, quarry benches) stay explicit, editable parameters.
-- **Decouple physical feasibility from archaeological concordance.** Every plan receives two
-  independent verdicts:
-  - *Physical Feasibility:* `PASS | MARGINAL | HARD_FAIL` across macro gates `G1–G7` (+ optional
-    `G8`), 2D Micro-DES, and Monte Carlo shocks.
-  - *Archaeological Concordance:* `ATTESTED | NOVEL_COMPATIBLE | TENSIONED | ANACHRONISTIC`
-    (diagnostic only — never a gate failure).
-- **Run two complementary agent modes.**
-  - **Mode A — Open Creative Pharaoh Sandbox:** Give agents only the locked monument and laws of
-    physics to discover feasible plans first, then run a Monotonic Tightening Ratchet to identify
-    which assumptions actually carry physical load.
-  - **Mode B — Fixed Worldviews & Boundary-Probing Wildcards:** Test steelmanned plans inside named
-    worldviews (`W1a–W6`) and run targeted Wildcard stress tests to probe extreme corners and expose
-    untested simulator bugs.
-- **Decouple "Just Stack the Blocks" from the full supply chain.** **Engine 1** tests pure
-  lifting/stacking architectures from $z = 0$ across `G1–G6` + 2D Micro-DES; **Engine 2** bolts on
-  quarries, seasonal Nile barges, copper wear, biomass fuel, timber, and camp logistics (`G7`).
-- **Optional Subterranean Toggle (`Gate G8`, default OFF).** Because underground extent is partly
-  unmapped and researchers disagree on build scope, Gate `G8` defaults to OFF and toggles ON via
-  `--subterranean` (with `--subterranean-scale` and `--subterranean-depth` stress overrides) across
-  Khufu, Djoser (`5.7 km` labyrinth), Khafre, and Menkaure.
-- **One site first, extensible across 11 monuments.** Khufu is Site #1; 10 additional monuments
-  (Djoser, Meidum, Bent, Red, Khafre, Menkaure, Khafre/Menkaure Mortuary Temples, Baalbek, Puma
-  Punku, Sacsayhuamán) plug into the exact same physics engine without site-specific tuning.
+## Tested on real jobs: right order of size for crews, unreliable for time
 
-## Document Map
+On 22 December 2026 we compared the simulator with 24 measured hauling and building jobs. We corrected it on 16 of them and kept 8 aside for one
+final test, with the predictions written down first. **On the final test it scored 6 hits and 9 misses; 5 predictions were too vague to count.**
 
-| Document | Covers |
-|---|---|
-| [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) | **start here for results**: honest `v3.2` quantitative constraint & sensitivity findings across 11 monuments, the `v3.2` Cold-Read Audit casualty log (which flashy Wildcards broke once real rigging/geography checks were added), and 8 explicit methodological caveats |
-| [docs/contested-constants.md](docs/contested-constants.md) | **robustness check on the results above**: which unsourced engine constants in `gates.py` / `supply.py` decide Khufu verdicts, joint `±25%` pass fractions per plan, the circular headcount calibration, site data hardcoded in the engine, and the recommended fixes |
-| [docs/external-validation-and-citations.md](docs/external-validation-and-citations.md) | **citation check & blind external validation**: web-verified 2025–2026 citations (`Rosell Roig arXiv:2511.06112 / npj Heritage Science`, `Dubray & Choi`, `Hatnub`, `Merer`) and strictly un-tuned out-of-sample comparisons |
-| [docs/preregistered-validation.md](docs/preregistered-validation.md) | **pre-registered `v4.0` external validation spec**: locked comparison targets (Rosell Roig Figshare, Merer, Heit el-Ghurab, Protzen Andean trials, Fontana/Adam heavy-rigging ceiling) and agreement bands written *before* `v4.0` engine changes |
-| [docs/human-engineer-review-sheet.md](docs/human-engineer-review-sheet.md) | **2-page review sheet for a real civil / geotech / rigging engineer**: the exact 9 `v3.2` categorical rules, 7 highest-leverage unsourced constants, and 3 open physical-judgment questions with checkboxes |
-| [docs/methodology.md](docs/methodology.md) | **AI modeling case study**: the 5-Stage Adversarial Co-Evolution Loop (Dual-Mode Optimization → Two-Sided Feedback [Whistleblower + Dissent] → Automated 3-Perspective AI Red-Teaming → Patch/Freeze → Wildcards) AND our key lesson on LLM red-team blind spots exposed by cold-read domain audits |
-| [docs/findings.md](docs/findings.md) | detailed simulator findings across Phases 0–6, Hard Realism stress tests, and Simulator v2 red-team audit |
-| [reports/README.md](reports/README.md) | index of reproducible JSON and Markdown reports (Phase 4–6 benchmarks, Pharaoh Agent leaderboards, counterfactual experiments) |
-| [AGENTS.md](AGENTS.md) | working rules for humans and AI agents: anti-overconformity charter, epistemic lock tags, `NovelAssumption` rules, Two-Sided Feedback protocol, SI units, and neutral prose style |
-| [docs/physical-model.md](docs/physical-model.md) | engineering model specification: coupled mass/volume identity, Engine 1 gates (`G1–G6`), Engine 2 supply (`G7`), `NovelAssumption` contract, primitives, and open questions |
-| [docs/evidence-and-epistemology.md](docs/evidence-and-epistemology.md) | orthogonal Source Tiers (`T1–T4`) vs. Epistemic Lock Status, feasibility-vs-concordance matrix, symmetric trace accounting, and Evidence Track (`E1–E5`) |
-| [docs/scenarios.md](docs/scenarios.md) | Disputed-Facts Table, Mode A (Pharaoh Sandbox + Tightening Ratchet), Mode B (Worldviews `W1–W6`), and falsification rules |
-| [docs/theories.md](docs/theories.md) | neutral engineering catalog of major, recent (through 2025/2026), and fringe pyramid construction theories |
-| [docs/prior-art.md](docs/prior-art.md) | inventory of prior quantitative reconstructions (Rosell Roig 2025/2026, Dubray & Choi 2026, Craig Smith, Houdin/Dassault) and the quarry-bound vs. ramp-bound tension |
-| [docs/framework.md](docs/framework.md) | software and multi-agent benchmark architecture, compute/caching guardrails, invariants, and 6-phase vertical-slice build order |
-| [docs/plan-schema-and-agent-protocol.md](docs/plan-schema-and-agent-protocol.md) | declarative YAML/JSON contracts (`ConstructionPlan`, `NovelAssumption`, `FeasibilityReport`) and Pharaoh Agent protocol |
-| [docs/sites/giza-khufu.md](docs/sites/giza-khufu.md) | Site #1 dossier: Khufu geometry, coupled masonry/bedrock bounds, granite monoliths, internal chambers, quarries, Nile/paleoclimate data, and site template |
+- **Crew sizes** showed no overall lean, but single cases were off by up to four times.
+- **Times and speeds** were mostly wrong, in both directions. Read every building time below as a rough sketch.
 
-## Quick Start
+All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
+
+## Three newer designs that may be possible
+
+On 22 December 2026 four AI agents each designed a new plan. Their reports exposed gaps in the simulator.
+We fixed those and ran the same plans again, unchanged. Three of the four are possible **if** the conditions listed hold:
+
+| Design | How it works | Time (slow case) | People | Only if |
+|---|---|---:|---:|---|
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding nobody has designed |
+| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 20 yr (25) | ~12,600 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. Levers near the top, as above |
+| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~17,300 | The swings work as described: nobody has built or simulated one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
+
+The fourth reused the stone of its lower ramp while it still needed that ramp, so it stays impossible as drawn.
+
+Excavators found rubble and clay ramps, not cut stone. With those, the ramps grow two to three times larger. The two ramp designs stay
+possible in the model at every strength tried, but some conditions change, such as the grip of rope posts in loose fill.
+
+**What changed in the simulator.** Only impossible things now fail a plan. Limits we chose ourselves became conditions, so "possible" is a weaker
+claim than the "pass" shown here before. When our own engineering assumptions vary together, the designs stay possible in 95 to 100% of the draws.
+In 84%, 60% and 74% they do so without picking up a new condition. One person's all-day pull went down from 190 to 120 N, the median of nine
+published values.
+
+## What stands out
+
+1. **Each method has its own weak spot.** For the outside ramp it is how the ramp grips the face, for the
+   tunnel it is speed, and for the edge channels it is space near the top. The designs that pass avoid or
+   answer these: one channel instead of four, or narrow ramps with a declared joint.
+2. **Most of the work is low down.** About 65% of the volume lies below 43 m, less than a third of the
+   height. The hard part is the granite: 43 beams of roughly 25 to 70 tonnes, set 49 to 62 m up.
+3. **Beyond a point, extra workers do not help.** In the two ramp designs above, going past 20,000 people saves no
+   time, because the quarry sets the pace. That rests on how many workers fit along the rock, which has no source yet.
+4. **A canal open all year barely helps.** More than 95% of the stone came from Giza itself.
+5. **The rope matters, and it is uncertain.** The thickest Egyptian rope reported is given as 6.4 or about
+   8 cm, and it is some 2,000 years younger than the pyramid. At 6.5 cm the Grand Gallery counterweights lack
+   strength; at 8 cm they hold. Plans with thicker ropes are labelled as unattested.
+6. **AI reviews can tilt the result.** One AI review round added nine rules without sources that mostly
+   blocked unconventional plans, probably because those plans were the ones being audited. Several of the
+   rules may still be right.
+
+![Share of the pyramid's volume by height](docs/images/stone-by-height.svg)
+
+Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md)**.
+
+## How far to trust it
+
+- Most engine constants are still judgements without a source
+  ([contested-constants.md](docs/contested-constants.md)).
+- AI agents, all of them Claude models in the latest rounds, wrote the plans, the engine and the reviews. No engineer has checked it yet. If you are one, the
+  [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
+- The checks are simplified formulas, not a full structural simulation.
+
+## Try it
+
+Needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run pytest                  # unit, invariant, Engine 1, Micro-DES, Engine 2 & v3.2 regression tests
-uv run pyramids bounds         # Phase 0 closed-form physical bounds
-uv run pyramids benchmark      # Engine 1 ('Just Stack the Blocks') baseline benchmark
-uv run pyramids audit          # Phase 2 2D SimPy/shapely Micro-DES + 100-seed Monte Carlo P50/P90
-uv run pyramids coupled        # Phase 3 full Engine 1 + Engine 2 coupled supply audit (G1-G7)
-uv run pyramids labor-compare  # compare labor-efficiency regimes, 2 shifts & 1-bench quarry
-uv run pyramids phase4         # Phase 4 16-plan matrix, shadow prices & 2,000-pt Pareto sweep
-uv run pyramids phase5         # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet report
-uv run pyramids phase6         # Phase 6 Cross-Site Validation across 11 monuments (Simulator v3.2)
-uv run python scripts/run_novel_insight_experiments.py  # 7 reproducible counterfactual, census, sensitivity & 200-draw MC experiments (<4s)
-uv run pyramids ratchet plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml
-uv run pyramids sensitivity    # workforce, shift-hours & working-days sensitivity sweeps
-uv run pyramids eval plans/baselines/04b-houdin-steelman-2shift.yaml --coupled --micro-des --shocks 100 --shadow-prices
-uv run pyramids eval plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml --coupled --subterranean --subterranean-scale 1.0
-uv run pyramids eval plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml --coupled --subterranean --subterranean-depth 45.0
+uv run pytest                 # tests
+uv run pyramids phase4        # compare 16 Khufu plans
+uv run pyramids phase6        # other monuments, from Djoser to Baalbek
+uv run pyramids eval plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml --micro-des --shocks 100
 ```
 
-## Status (Simulator v3.2)
+To test your own idea, copy a file from `plans/baselines/`, change it and run `pyramids eval` on it.
+Misspelled settings are rejected, and `eval` checks the supply side unless you add `--no-supply`.
+Unusual ideas are welcome if they come with physical numbers.
 
-- **Spec & Evidence Core:** Complete (11 specification docs; `evidence/sites/` covering **11
-  monuments** + `35` T3 physical primitives with explicit adverse polarity).
-- **Simulation & Automated AI Red-Teaming (`v1 → v3.2`):** Verified with `ruff`, strict `mypy`
-  across 24 source files, and `pytest` (35/35 passing in `~4.5 s`).
-- **Key `v3.2` Audit Milestone:** After 5 rounds of internal Automated 3-Perspective AI Red-Teaming
-  and 11 Targeted Wildcards, a **fresh, zero-history 3-critic Cold-Read Audit** (Egyptologist,
-  Civil/Rigging Engineer, Skeptical Science Editor) exposed 10 physical/geographic modeling bugs
-  that our internal loop had missed — including Grand Gallery 3D orientation/termination,
-  height-independent `FLANK_TRACK`/`ROLLING_CRADLE` cycle times, unstable loose wood rollers on
-  steep slopes, `0.51 m` step-tread footing, oak-roller crushing under `800 t` Baalbek, realistic
-  `4.5 m` capstan circle spacing, and a `~4×` quarry-hauler energy under-bill. Patching all 10 in
-  **Simulator v3.2** left all **3 classic Khufu families** passing at baseline constants (`~15.6k`
-  site headcount, inside Lehner's Heit el-Ghurab range only after a `v3.2` support-ratio change) and
-  broke the unconventional Wildcards (Stealth #10, Herodotus #5, `4,428` Minimalist #7,
-  Wind-Treadwheel #9, and Khafre `400 t` wooden capstans). Two follow-up audits qualify this: the
-  surviving plans pass in only `14–66%` of draws when the unsourced engine constants vary by `±25%`
-  ([docs/contested-constants.md](docs/contested-constants.md)), and of the 6 Khufu plans that passed
-  in `v3.1` and fail in `v3.2`, 5 are blocked only by categorical rules added in that same uncited
-  review pass (plus budgets)
-  ([reports/rule-ablation-audit.md](reports/rule-ablation-audit.md)). See
-  [docs/key-insights-and-caveats.md](docs/key-insights-and-caveats.md) for the full breakdown.
+## Find your way
+
+| If you want | Read |
+|---|---|
+| Results and caveats | [key-insights-and-caveats.md](docs/key-insights-and-caveats.md) |
+| Every theory, described neutrally | [theories.md](docs/theories.md) |
+| The physics and its limits | [physical-model.md](docs/physical-model.md) |
+| How AI agents built and audited this | [methodology.md](docs/methodology.md) |
+| All documents, commands and status | [overview.md](docs/overview.md) |
+| Rules for contributors and AI agents | [AGENTS.md](AGENTS.md) |

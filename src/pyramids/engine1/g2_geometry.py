@@ -1,0 +1,505 @@
+"""Gate G2: 3D geometric clearance, taper crunch and sightlines."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium, min_corner_turn_pad_m
+from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, rubble_side_cot
+from pyramids.core.conditions import soft
+from pyramids.core.schemas import (
+    EdgeType,
+    GateResult,
+    GateStatus,
+)
+from pyramids.engine1.g1_mass import G1Result
+from pyramids.engine1.gate_common import (
+    ABUTTING_RAMPS,
+    STONE_WALL_TYPES,
+    GateContext,
+    _phase_for_course,
+    ground_fed_channel_rise_m,
+    stone_ramp_section,
+)
+from pyramids.engine2.ramp_kinematics import _ramp_channels
+
+
+@dataclass(frozen=True)
+class G2Result:
+    """Gate verdict plus the values later gates or the report read."""
+
+    gate_g2: GateResult
+
+
+def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
+    """3D geometric clearance, taper crunch and sightlines."""
+    site = ctx.site
+    plan = ctx.plan
+    ec = ctx.ec
+    heaviest_meg = ctx.heaviest_meg
+    mp = ctx.mp
+    rho_core = ctx.rho_core
+    is_meg_incline = g1.is_meg_incline
+    phase_runs = g1.phase_runs
+    tan_pyr_site = g1.tan_pyr_site
+
+    # =========================================================================
+    # GATE G2: 3D Geometric Clearance, Taper Crunch & Sightlines
+    # =========================================================================
+    g2_violations: list[str] = []
+    g2_min_margin = 5.0
+    g2_worst_z = 0.0
+    g2_worst_course = 1
+
+    ramp_base_width_by_face: dict[str, float] = {}
+    for phase in plan.lifting_phases:
+        _, _, _, run_m, fits_plateau = phase_runs[phase.name]
+        c_start = site.courses[phase.course_start - 1]
+        c_end = site.courses[phase.course_end - 1]
+
+        # Check plateau run boundary on EVERY active face (closes multi-face cliff exploit!)
+        if phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP) or (
+            phase.edge_type == EdgeType.NOVEL_EDGE and phase.grade_tan_theta < 0.8
+        ):
+            for face in phase.active_faces:
+                max_run = site.plateau.max_ramp_run_by_face_m[face]
+                run_margin = (max_run - run_m) / max(max_run, 1.0)
+                if run_margin < g2_min_margin:
+                    g2_min_margin = run_margin
+                    g2_worst_z = c_end.z_top_m
+                    g2_worst_course = c_end.course
+                if run_m > max_run:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': ramp/track run {run_m:.0f} m overflows "
+                        f"{face} plateau boundary ({max_run:.0f} m)"
+                    )
+
+        # Swept-path 90-deg/180-deg corner clearance using site course block dimensions
+        blk_l = c_start.typical_block_length_m
+        blk_w = c_start.typical_block_width_m
+        if phase.edge_type in (
+            EdgeType.SPIRAL_RAMP,
+            EdgeType.ZIGZAG_RAMP,
+            EdgeType.INTERNAL_RAMP,
+            EdgeType.INTEGRATED_EDGE_RAMP,
+        ):
+            req_pad = min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.45)
+            pad_margin = (phase.corner_turn_pad_m - req_pad) / req_pad
+            if pad_margin < g2_min_margin:
+                g2_min_margin = pad_margin
+                g2_worst_z = c_end.z_top_m
+                g2_worst_course = c_end.course
+            if phase.corner_turn_pad_m < req_pad:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m "
+                        f"< required {req_pad:.2f} m for {blk_l:.1f}x{blk_w:.1f} m sledge",
+                        hard_if=phase.corner_turn_pad_m < min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.0),
+                    )
+                )
+
+        # ZIGZAG_RAMP hairpin feasibility: face width minus TWO turn pads must leave >= 12 m straight run
+        top_side = c_end.side_length_m
+        if phase.edge_type == EdgeType.ZIGZAG_RAMP:
+            avail_straight = top_side - 2.0 * phase.corner_turn_pad_m
+            zz_margin = (avail_straight - 12.0) / 12.0
+            if zz_margin < g2_min_margin:
+                g2_min_margin = zz_margin
+                g2_worst_z = c_end.z_top_m
+                g2_worst_course = c_end.course
+            if avail_straight < 12.0:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': zigzag hairpin collapse at Course {c_end.course} "
+                        f"(face {top_side:.1f} m - 2x{phase.corner_turn_pad_m:.1f} m pads = "
+                        f"{avail_straight:.1f} m < 12.0 m minimum straight ramp)",
+                        hard_if=avail_straight <= 0.0,
+                    )
+                )
+
+            # Each leg must rise by at least the height of the ramp body below it, or stacked legs overlap
+            leg_rise = avail_straight * phase.grade_tan_theta
+            leg_body = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m * tan_pyr_site
+            if phase.course_end > phase.course_start and avail_straight >= 12.0:
+                leg_margin = (leg_rise - leg_body) / max(leg_body, 1.0)
+                total_rise = c_end.z_top_m - c_start.z_bottom_m
+                if total_rise > leg_rise:  # a single leg has nothing to overlap
+                    if leg_margin < g2_min_margin:
+                        g2_min_margin = leg_margin
+                        g2_worst_z = c_end.z_top_m
+                        g2_worst_course = c_end.course
+                    if leg_rise < leg_body:
+                        g2_violations.append(
+                            f"Phase '{phase.name}': hairpin legs rise {leg_rise:.2f} m at Course "
+                            f"{c_end.course} < {leg_body:.2f} m ramp body height (stacked legs overlap)"
+                        )
+
+        # Outer width of a ground-standing ramp, side walls included, against the face it leans on
+        if phase.edge_type in ABUTTING_RAMPS and phase.retaining_wall_type != "none_unretained":
+            road_w = (
+                max(1, phase.lanes_up + phase.lanes_down)
+                * phase.lane_width_m
+                * phase.parallel_tracks_per_face
+            )
+            z_r = c_end.z_top_m
+            wall_b = compute_gravity_wall_equilibrium(
+                z_r, phase.retaining_wall_type, ctx.rho_fill, rho_core, ctx.phi_rad, ctx.mu_joint, ctx.g
+            ).actual_wall_base_m
+            base_w, top_w = road_w + 2.0 * wall_b, road_w + 0.5 * wall_b
+            if phase.retaining_wall_type in STONE_WALL_TYPES:
+                run_len = z_r / phase.grade_tan_theta
+                sec = stone_ramp_section(
+                    z_r, road_w, run_len, 0.5 * road_w * z_r * run_len, wall_b, ctx.primitives, ctx.corner
+                )
+                base_w, top_w = sec.base_width_m, sec.top_width_m
+            elif phase.retaining_wall_type == RUBBLE_RAMP:
+                base_w = road_w + 2.0 * z_r * rubble_side_cot(z_r, ctx.primitives, ctx.corner)
+                top_w = road_w
+            for face in phase.active_faces:
+                ramp_base_width_by_face[face] = max(ramp_base_width_by_face.get(face, 0.0), base_w)
+            for label, need, have, z_at in (
+                ("top", top_w, 0.90 * c_end.side_length_m, z_r),
+                ("base", base_w, 0.90 * site.courses[0].side_length_m, 0.0),
+            ):
+                fit_margin = (have - need) / max(need, 1.0)
+                if fit_margin < g2_min_margin:
+                    g2_min_margin = fit_margin
+                    g2_worst_z = z_at
+                    g2_worst_course = c_end.course if label == "top" else 1
+                if need > have:
+                    g2_violations.append(
+                        soft(
+                            f"Phase '{phase.name}': ramp with side walls is {need:.1f} m wide at its {label}, "
+                            f"wider than the usable face ({have:.1f} m)",
+                            hard_if=label == "top" and need > c_end.side_length_m,
+                        )
+                    )
+
+        # SPIRAL_RAMP topology & multi-helix vertical clearance (v2.4):
+        # Continuous 90-deg spiral MUST wrap all 4 faces (open-face requires zigzag_ramp 180-deg hairpins!)
+        if phase.edge_type == EdgeType.SPIRAL_RAMP and len(phase.active_faces) < 4:
+            g2_violations.append(
+                f"Phase '{phase.name}': continuous 90-deg spiral_ramp requires all 4 faces "
+                f"(got {len(phase.active_faces)}; use zigzag_ramp for open-face 180-deg switchbacks)"
+            )
+
+        # Summit taper width & helical wrap vertical-pitch check (v2.7: WATER_LOCK no longer exempted!)
+        req_width = (
+            max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m * phase.parallel_tracks_per_face
+        )
+        if phase.edge_type != EdgeType.LEVER_TIER:
+            is_abutting_ramp = phase.edge_type in (
+                EdgeType.STRAIGHT_RAMP,
+                EdgeType.HATNUB_RAMP,
+                EdgeType.ZIGZAG_RAMP,
+                EdgeType.WATER_LOCK,
+            )
+            check_course_idx = (
+                phase.course_end - 1
+                if is_abutting_ramp
+                else min(
+                    phase.course_end - 1,
+                    max(0, int(len(site.courses) * ec.upper_check_height_frac.central) - 1),
+                )
+            )
+            check_c = site.courses[check_course_idx]
+            width_cap = check_c.side_length_m * 0.90
+            width_margin = (width_cap - req_width) / max(req_width, 1.0)
+            if width_margin < g2_min_margin:
+                g2_min_margin = width_margin
+                g2_worst_z = check_c.z_top_m
+                g2_worst_course = check_c.course
+            if req_width > width_cap:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': track/ramp width {req_width:.1f} m exceeds "
+                        f"Course {check_c.course} usable face width {width_cap:.1f} m",
+                        hard_if=req_width > check_c.side_length_m,
+                    )
+                )
+            if phase.edge_type == EdgeType.SPIRAL_RAMP:
+                n_helices = max(1, phase.parallel_tracks_per_face)
+                single_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+                vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / n_helices
+                req_pitch = single_w * tan_pyr_site
+                pitch_margin = (vert_pitch - req_pitch) / max(req_pitch, 1.0)
+                if pitch_margin < g2_min_margin:
+                    g2_min_margin = pitch_margin
+                    g2_worst_z = check_c.z_top_m
+                    g2_worst_course = check_c.course
+                if vert_pitch < req_pitch:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': clinging spiral vertical wrap pitch {vert_pitch:.2f} m "
+                        f"at Course {check_c.course} < required {req_pitch:.2f} m (helical wrap collision)"
+                    )
+            elif phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.INTERNAL_RAMP):
+                # Each channel climbs 4 * side * grade per turn and the helices share that rise.
+                # An edge ramp is an open-air channel (Rosell Roig, arXiv:2511.06112: "an open-air channel
+                # formed by temporarily omitting perimeter blocks"), so a channel of width w leaves a back
+                # wall w * tan(face slope) high and the next channel above must clear it. A tunnel only
+                # needs headroom (its roof is not checked).
+                vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / _ramp_channels(phase)
+                req_pitch = ec.ier_min_vertical_pitch_m.central
+                if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
+                    channel_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+                    req_pitch = max(req_pitch, channel_w * tan_pyr_site)
+                pitch_margin = (vert_pitch - req_pitch) / max(req_pitch, 1.0)
+                if pitch_margin < g2_min_margin:
+                    g2_min_margin = pitch_margin
+                    g2_worst_z = check_c.z_top_m
+                    g2_worst_course = check_c.course
+                if vert_pitch < req_pitch:
+                    g2_violations.append(
+                        soft(
+                            f"Phase '{phase.name}': {phase.edge_type.value} vertical pitch {vert_pitch:.2f} m "
+                            f"at Course {check_c.course} < required {req_pitch:.2f} m (channels overlap)",
+                            hard_if=phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP
+                            and vert_pitch < req_width / phase.parallel_tracks_per_face * tan_pyr_site,
+                        )
+                    )
+                # Opposite recessed channels cannot overlap across the pyramid core
+                if len(phase.active_faces) >= 3 and 2.0 * req_width > check_c.side_length_m:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': opposite-face channels (2 x {req_width:.1f} m = "
+                        f"{2.0 * req_width:.1f} m) collide across Course {check_c.course} core width "
+                        f"({check_c.side_length_m:.1f} m)"
+                    )
+
+        # A machine's line must be at least as wide as the machine it declares
+        if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
+            device_w = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.lane_width_m
+            if phase.lanes_up * phase.parallel_tracks_per_face > 1 and phase.lane_width_m < device_w - 1e-6:
+                g2_min_margin = min(g2_min_margin, (phase.lane_width_m - device_w) / device_w)
+                g2_violations.append(
+                    f"Phase '{phase.name}': lines are {phase.lane_width_m:.1f} m apart but the declared device "
+                    f"is {device_w:.1f} m wide (neighbouring stations collide)"
+                )
+
+        # Ledge depth check for step-by-step levers (v3.2: enforce real step-tread width vs block depth
+        # + crew footing below the top 20% summit cap; short summit caps allow temporary apex cribbing!)
+        if phase.edge_type == EdgeType.LEVER_TIER:
+            tan_pyr = math.tan(math.radians(min(site.slope_deg, 80.0)))
+            min_step_w = min(
+                site.courses[c - 1].height_m / tan_pyr
+                for c in range(phase.course_start, phase.course_end + 1)
+            )
+            c_bot_z = site.courses[phase.course_start - 1].z_bottom_m
+            is_summit_cap = c_bot_z >= ec.summit_cap_height_frac.central * site.original_height_m
+            if is_summit_cap and min_step_w < 1.05:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': levers work from steps only {min_step_w:.2f} m deep near the top "
+                        f"(the scaffolding this needs is not designed or charged)"
+                    )
+                )
+            if not is_summit_cap:
+                max_blk_d = max(
+                    (site.courses[c - 1].typical_block_mass_kg / rho_core) ** (1.0 / 3.0)
+                    for c in range(phase.course_start, phase.course_end + 1)
+                )
+                req_ledge_m = max(1.05, max_blk_d * 0.90)
+                if min_step_w < req_ledge_m:
+                    g2_violations.append(
+                        soft(
+                            f"Phase '{phase.name}': bulk step-lever tread width {min_step_w:.2f} m "
+                            f"< {req_ledge_m:.2f} m required for {max_blk_d:.2f} m block + lever crew footing "
+                            f"(unshored step-levering requires wide-stepped faces, not {site.slope_deg:.1f} deg slope)"
+                        )
+                    )
+            elif min_step_w < ec.summit_min_step_width_m.central:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': upper course step width {min_step_w:.2f} m too narrow "
+                        f"for summit lever staging"
+                    )
+                )
+
+    # An open channel that replaces a dismantled ramp must climb from the ground without crossing the ramp
+    channel_rise = ground_fed_channel_rise_m(plan, site)
+    if channel_rise > 0.0:
+        first = next(p for p in plan.lifting_phases if p.edge_type == EdgeType.INTEGRATED_EDGE_RAMP)
+        side_mean = 0.5 * (site.courses[0].side_length_m + site.deck_side_m(channel_rise))
+        n_ch = _ramp_channels(first)
+        # channels follow each other at the distance that gives each its own back-wall height
+        channel_w = max(1, first.lanes_up + first.lanes_down) * first.lane_width_m
+        spacing = channel_w * tan_pyr_site / first.grade_tan_theta
+        arc_need = channel_rise / first.grade_tan_theta + (n_ch - 1) * spacing
+        arc_free = 4.0 * side_mean - max(ramp_base_width_by_face.values(), default=0.0)
+        arc_margin = (arc_free - arc_need) / arc_need
+        if arc_margin < g2_min_margin:
+            g2_min_margin = arc_margin
+            g2_worst_z = channel_rise
+        if arc_need > arc_free:
+            g2_violations.append(
+                f"Phase '{first.name}': the reused lower ramp must be replaced by {n_ch} channel(s) from the "
+                f"ground, needing {arc_need:.0f} m of perimeter with {arc_free:.0f} m free (channel cuts the ramp)"
+            )
+
+    # Megalith swept-path corner, corridor & elevation-coverage checks across ALL site.megaliths
+    for meg in site.megaliths:
+        if mp.has_90deg_turns:
+            req_meg_pad = min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.75)
+            meg_pad_margin = (mp.turn_pad_width_m - req_meg_pad) / req_meg_pad
+            if meg_pad_margin < g2_min_margin:
+                g2_min_margin = meg_pad_margin
+                g2_worst_z = meg.elevation_z_m
+                g2_worst_course = meg.enclosing_course_min
+            if mp.turn_pad_width_m < req_meg_pad:
+                g2_violations.append(
+                    soft(
+                        f"Megalith '{meg.id}' 90-deg turn pad {mp.turn_pad_width_m:.2f} m < required "
+                        f"{req_meg_pad:.2f} m for {meg.length_m:.1f} m monolith",
+                        hard_if=mp.turn_pad_width_m < min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.0),
+                    )
+                )
+        if mp.corridor_width_m < meg.width_m + 1.0:
+            g2_violations.append(
+                soft(
+                    f"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.2f} m too tight for "
+                    f"{meg.width_m:.2f} m wide monolith + clearance",
+                    hard_if=mp.corridor_width_m < meg.width_m,
+                )
+            )
+        meg_face_w = site.deck_side_m(meg.elevation_z_m)
+        if meg_face_w > 0.0 and mp.corridor_width_m > meg_face_w * 0.85:
+            g2_violations.append(
+                soft(
+                    f"Megalith '{meg.id}' corridor width {mp.corridor_width_m:.1f} m exceeds usable face "
+                    f"width {meg_face_w * 0.85:.1f} m at z={meg.elevation_z_m:.1f} m",
+                    hard_if=mp.corridor_width_m > meg_face_w,
+                )
+            )
+        # Check megalith incline plateau run boundary on South face (closes free megalith ramp G2!)
+        if is_meg_incline and mp.grade_tan_theta > 0.0:
+            meg_run_m = meg.elevation_z_m / mp.grade_tan_theta
+            south_cap = site.plateau.max_ramp_run_by_face_m["south"]
+            if meg_run_m > south_cap:
+                g2_violations.append(
+                    f"Megalith '{meg.id}' incline run ({meg_run_m:.0f} m at z={meg.elevation_z_m:.1f} m) "
+                    f"overflows south plateau boundary ({south_cap:.0f} m)"
+                )
+        # Internal counterweight slipway geometry check (v2.4/v2.5):
+        # 1) Handover elevation cannot float above the delivering straight/Hatnub ramp!
+        # 2) A straight internal slipway from handover_elevation_m can rise at most half_deck * grade to center!
+        if (
+            mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT
+            and mp.delivery_mechanism in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+            and mp.handover_elevation_m > 1.0
+        ):
+            deliv_max_z = max(
+                (
+                    site.courses[p.course_end - 1].z_top_m
+                    for p in plan.lifting_phases
+                    if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+                ),
+                default=0.0,
+            )
+            if mp.handover_elevation_m > deliv_max_z + 1.0:
+                g2_violations.append(
+                    f"Megalith '{meg.id}' counterweight handover z={mp.handover_elevation_m:.1f} m "
+                    f"exceeds delivering straight/Hatnub ramp top (z={deliv_max_z:.1f} m)"
+                )
+        if (
+            mp.final_lift_mechanism == EdgeType.COUNTERWEIGHT
+            and meg.elevation_z_m > mp.handover_elevation_m + 1.0
+            and mp.grade_tan_theta > 0.0
+        ):
+            # v3.2 3D Grand Gallery orientation & termination check (Cold-Read Egyptologist & Engineer fix!):
+            # Khufu's Grand Gallery starts north of center at z ~ 21.3 m (fed from the North face), rises
+            # southward at 26.2 deg, and TERMINATES at z = 42.9 m (King's Chamber floor). A South external
+            # ramp handing over below z = 41.5 m cannot run straight up through the Grand Gallery to z = 64.5 m
+            # without colliding with the counterweight corridor or leaving a 21.6 m gap above its termination!
+            if site.has_grand_gallery and meg.elevation_z_m > 45.0 and mp.handover_elevation_m < 41.5:
+                g2_violations.append(
+                    soft(
+                        f"Megalith '{meg.id}' Grand Gallery counterweight handover z={mp.handover_elevation_m:.1f} m "
+                        f"< 41.5 m: real Grand Gallery begins north of center (z=21.3 m), rises southward at 26.2 deg, "
+                        f"and terminates at z=42.9 m (21.6 m below Campbell's chevrons); cannot couple a low South "
+                        f"ramp straight through the gallery without spatial collision or internal core tunneling"
+                    )
+                )
+            half_deck_h = 0.5 * site.deck_side_m(mp.handover_elevation_m)
+            z_center_max = mp.handover_elevation_m + half_deck_h * mp.grade_tan_theta
+            if z_center_max < meg.elevation_z_m - 0.5:
+                req_g = (meg.elevation_z_m - mp.handover_elevation_m) / max(half_deck_h, 1.0)
+                g2_violations.append(
+                    f"Megalith '{meg.id}' internal counterweight slipway (grade={mp.grade_tan_theta:.2f} "
+                    f"from handover z={mp.handover_elevation_m:.1f} m) reaches only z={z_center_max:.1f} m "
+                    f"at pyramid center (< {meg.elevation_z_m:.1f} m; need grade >= {req_g:.2f})"
+                )
+        # v3.3: Block level (0%) lever-inching vertical elevation teleportation above handover_elevation_m!
+        if (
+            mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
+            and mp.novel_assumption_ref is not None
+            and plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params.drive_mode
+            == "lever_inching"
+            and meg.elevation_z_m > mp.handover_elevation_m + 1.0
+            and mp.grade_tan_theta <= 0.0
+        ):
+            g2_violations.append(
+                f"Megalith '{meg.id}' at z={meg.elevation_z_m:.1f} m cannot be lifted vertically above "
+                f"handover z={mp.handover_elevation_m:.1f} m via grade={mp.grade_tan_theta:.3f} lever-inching"
+            )
+        # Check elevation coverage: if a straight/Hatnub megalith ramp stops below an upper monolith,
+        # the covering upper phase must be geometrically able to turn/carry that monolith!
+        if meg.elevation_z_m > mp.handover_elevation_m + 1.5 and mp.final_lift_mechanism in (
+            EdgeType.STRAIGHT_RAMP,
+            EdgeType.HATNUB_RAMP,
+        ):
+            cov_phase = _phase_for_course(plan, meg.enclosing_course_min)
+            if cov_phase.edge_type in (
+                EdgeType.ZIGZAG_RAMP,
+                EdgeType.SPIRAL_RAMP,
+                EdgeType.INTERNAL_RAMP,
+                EdgeType.INTEGRATED_EDGE_RAMP,
+            ):
+                req_cov_pad = min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.75)
+                if cov_phase.corner_turn_pad_m < req_cov_pad:
+                    g2_violations.append(
+                        soft(
+                            f"Upper monolith '{meg.id}' at z={meg.elevation_z_m:.1f} m sits above "
+                            f"megalith handover ({mp.handover_elevation_m:.1f} m) and cannot navigate "
+                            f"phase '{cov_phase.name}' turn pad ({cov_phase.corner_turn_pad_m:.2f} m < "
+                            f"{req_cov_pad:.2f} m required)",
+                            hard_if=cov_phase.corner_turn_pad_m
+                            < min_corner_turn_pad_m(meg.length_m, meg.width_m, 0.0),
+                        )
+                    )
+
+    # Bridging over Grand Gallery trench (only on sites that have one!)
+    if site.has_grand_gallery and not mp.bridging_over_grand_gallery:
+        g2_violations.append(soft("Plan omits temporary bridging/shoring across open Grand Gallery trench"))
+
+    sf = plan.surveying_and_finishing
+    if sf.corners_kept_exposed == 0 and not sf.has_internal_or_notched_sightlines:
+        g2_violations.append(
+            soft("All 4 monument corners occluded with no notched or internal surveying sightline protocol")
+        )
+
+    g2_status = (
+        GateStatus.HARD_FAIL
+        if g2_violations
+        else GateStatus.MARGINAL
+        if g2_min_margin < 0.12
+        else GateStatus.PASS
+    )
+    gate_g2 = GateResult(
+        gate_id="G2",
+        name="3D Geometric Clearance, Taper Crunch & Sightlines",
+        status=g2_status,
+        min_margin=round(g2_min_margin, 4),
+        governing_equation="L_run <= L_plateau (all faces); W_req <= 0.9*L_side; zigzag_run >= 12 m",
+        worst_elevation_m=round(g2_worst_z, 2),
+        worst_course=g2_worst_course,
+        details={
+            "heaviest_megalith_length_m": heaviest_meg.length_m if heaviest_meg else 0.0,
+            "megalith_has_turns": mp.has_90deg_turns,
+            "corners_exposed": sf.corners_kept_exposed,
+        },
+        violations=g2_violations,
+    )
+
+    return G2Result(
+        gate_g2=gate_g2,
+    )

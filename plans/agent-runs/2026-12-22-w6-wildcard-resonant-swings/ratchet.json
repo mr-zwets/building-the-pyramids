@@ -1,0 +1,107 @@
+{
+  "assumption_slack": {
+    "deviation_count": 11,
+    "deviations": [
+      "epoch=4500 BCE (older than 4th Dyn)",
+      "climate=green_sahara_wet",
+      "duration_cap=30 yr (>27 yr)",
+      "working_days=320 (>300)",
+      "shift_hours=9.0 (>8.5)",
+      "quarry_benches=3 (>2)",
+      "nile_access=year_round_canal",
+      "extra_tech=unpreserved_bronze_age_wood_rope",
+      "novel:resonant_swing_stair",
+      "novel:resonant_swing_stair_small",
+      "novel:resonant_beam_swing"
+    ]
+  },
+  "ratchet": [
+    {
+      "axis": "baseline",
+      "tightened_to": "as_submitted",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 22.45,
+      "p90_years": 28.0,
+      "on_time_probability": 0.98,
+      "failing_gates": []
+    },
+    {
+      "axis": "duration_cap",
+      "tightened_to": "<=27.0 yr (27 yr)",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 22.45,
+      "p90_years": 28.0,
+      "on_time_probability": 0.82,
+      "failing_gates": []
+    },
+    {
+      "axis": "duration_cap",
+      "tightened_to": "<=20.0 yr (20 yr)",
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 22.45,
+      "p90_years": 28.0,
+      "on_time_probability": 0.02,
+      "failing_gates": [
+        "G6",
+        "G7"
+      ]
+    },
+    {
+      "axis": "calendar_and_shift",
+      "tightened_to": "300 d/yr x 8.5 h",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 25.03,
+      "p90_years": 30.99,
+      "on_time_probability": 0.8,
+      "failing_gates": []
+    },
+    {
+      "axis": "shifts_per_day",
+      "tightened_to": "1 shift",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 22.45,
+      "p90_years": 28.0,
+      "on_time_probability": 0.98,
+      "failing_gates": []
+    },
+    {
+      "axis": "quarry_benches",
+      "tightened_to": "1 bench (Dubray)",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 22.45,
+      "p90_years": 28.01,
+      "on_time_probability": 0.98,
+      "failing_gates": []
+    },
+    {
+      "axis": "climate_and_nile",
+      "tightened_to": "arid + seasonal Nile",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 22.45,
+      "p90_years": 29.79,
+      "on_time_probability": 0.91,
+      "failing_gates": []
+    },
+    {
+      "axis": "draft_animals",
+      "tightened_to": "zero oxen/elephants",
+      "physics_verdict": "CONDITIONAL",
+      "years_base": 22.45,
+      "p90_years": 28.0,
+      "on_time_probability": 0.98,
+      "failing_gates": []
+    },
+    {
+      "axis": "labor_regime",
+      "tightened_to": "coerced_slaves",
+      "physics_verdict": "HARD_FAIL",
+      "years_base": 42.62,
+      "p90_years": 52.81,
+      "on_time_probability": 0.0,
+      "failing_gates": [
+        "G6",
+        "G7"
+      ]
+    }
+  ]
+}

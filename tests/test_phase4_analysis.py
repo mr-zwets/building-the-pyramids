@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices
+from pyramids.analysis.sensitivity import compute_primitive_survival, compute_shadow_prices, with_face_seating
 from pyramids.analysis.sweeps import run_pareto_sweep
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import GateStatus, SimulatorConfig
@@ -21,8 +21,10 @@ def test_shadow_prices_predict_correct_direction_of_makespan() -> None:
     # True adverse pessimistic T3 corner MUST slow the build down (never speed it up!)
     assert sp["pessimistic_t3_corner"] > 0.0
 
-    surv = compute_primitive_survival(site, prims, plan, supply_mode="coupled")
-    assert 0.5 <= surv <= 1.0
+    # 04b runs over its time limit at every primitive corner; the W3 plan passes at some
+    assert compute_primitive_survival(site, prims, plan, supply_mode="coupled") == 0.0
+    w3 = load_plan(repo_root() / "plans" / "baselines" / "11-w3-ancient-high-tech-hybrid.yaml")
+    assert compute_primitive_survival(site, prims, w3, supply_mode="coupled") > 0.0
 
 
 def test_steelmanned_baselines_and_geopolymer_fuel_wall() -> None:
@@ -31,17 +33,15 @@ def test_steelmanned_baselines_and_geopolymer_fuel_wall() -> None:
     bdir = repo_root() / "plans" / "baselines"
     cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=50)
 
-    # Under v4.0 physics-derived headways, Houdin 2-shift, Rosell Roig IER+CW, and W3 High-Tech PASS;
-    # single-helix 02-hybrid shifts from 26.8 -> 27.5 yr (BUDGET_EXCEEDED, zero physical blockers).
-    rep_02 = evaluate_plan(site, prims, load_plan(bdir / "02-hybrid-external-ramp.yaml"), cfg)
-    assert rep_02.detailed_verdict == "BUDGET_EXCEEDED"
-    for fname in (
-        "04b-houdin-steelman-2shift.yaml",
-        "06b-rosell-roig-steelman.yaml",
-        "11-w3-ancient-high-tech-hybrid.yaml",
+    # v4.1: only the W3 high-tech plan passes; each other steelman fails for its own reason
+    for fname, failing in (
+        ("02-hybrid-external-ramp.yaml", {"G3", "G6", "G7"}),
+        ("04b-houdin-steelman-2shift.yaml", {"G6", "G7"}),
+        ("06b-rosell-roig-steelman.yaml", {"G2"}),
+        ("11-w3-ancient-high-tech-hybrid.yaml", set()),
     ):
         rep = evaluate_plan(site, prims, load_plan(bdir / fname), cfg)
-        assert rep.overall_physics_verdict == "PASS", f"{fname} failed: {rep.bottleneck_summary}"
+        assert {g for g, r in rep.gates.items() if r.violations} == failing, fname
 
     # Cast geopolymer core MUST fail G7 on 900 C CaO lime-calcination charcoal fuel!
     rep_geo = evaluate_plan(site, prims, load_plan(bdir / "12-w4-cast-geopolymer-core.yaml"), cfg)
@@ -53,9 +53,13 @@ def test_steelmanned_baselines_and_geopolymer_fuel_wall() -> None:
 
 def test_pareto_sweep_fast_and_informative() -> None:
     site = load_site("giza-khufu")
-    plan = load_plan(repo_root() / "plans" / "baselines" / "04b-houdin-steelman-2shift.yaml")
+    # The sweep must tell feasible from infeasible points
+    houdin = load_plan(repo_root() / "plans" / "baselines" / "04b-houdin-steelman-2shift.yaml")
+    assert run_pareto_sweep(site, houdin, n_points=200).pass_fraction < 0.2
+    w1a = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
+    plan = with_face_seating(w1a)
     res = run_pareto_sweep(site, plan, n_points=200)
     assert 150 <= res.n_points <= 200
     assert res.elapsed_s < 5.0
     assert 0.0 < res.pass_fraction < 1.0
-    assert res.min_years_passing is not None and res.min_years_passing < 20.0
+    assert res.min_years_passing is not None and res.min_years_passing < 25.0

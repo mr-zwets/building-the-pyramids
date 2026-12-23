@@ -7,6 +7,7 @@ from typing import Any, Literal
 from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
+    EdgeType,
     PrimitiveSet,
     SimulatorConfig,
     SiteDossier,
@@ -115,11 +116,12 @@ def compute_primitive_survival(
     plan: ConstructionPlan,
     supply_mode: Literal["infinite_base", "coupled"] = "coupled",
 ) -> float:
-    """Fraction of the 3x3 (adverse primitive_corner x bedrock_corner) T3 uncertainty box that passes."""
+    """Fraction of the 3x3 (adverse primitive_corner x bedrock_corner) T3 uncertainty box that stays possible without new conditions."""
     p_corners: tuple[CornerLiteral, ...] = ("optimistic", "central", "pessimistic")
     b_corners: tuple[BedrockCorner, ...] = ("low", "central", "high")
     passed = 0
     total = 0
+    base = evaluate_plan(site, primitives, plan, SimulatorConfig(supply_mode=supply_mode))
     for pc in p_corners:
         for bc in b_corners:
             total += 1
@@ -129,12 +131,12 @@ def compute_primitive_survival(
                 plan,
                 SimulatorConfig(supply_mode=supply_mode, primitive_corner=pc, bedrock_corner=bc),
             )
-            if rep.overall_physics_verdict == "PASS":
+            if rep.holds_like(base):
                 passed += 1
     return round(passed / max(total, 1), 3)
 
 
-ENGINE_INTEGER_FIELDS = frozenset({"bulk_haulers_per_m_lane", "megalith_haulers_per_file"})
+ENGINE_INTEGER_FIELDS = frozenset({"megalith_haulers_per_file"})
 
 
 def engine_band_value(bv: Any, u: float, integer: bool = False) -> float:
@@ -155,6 +157,7 @@ def compute_engine_constant_pass_rate(
     n_draws: int = 100,
     spread: float = 0.25,
     seed: int = 20261221,
+    vary_human_and_rope: bool = False,
 ) -> float:
     """Joint robustness pass rate: every EngineConstants field drawn independently and uniformly
     from its declared [low, high] band (placeholder +/-25% bands or sourced T3 bands).
@@ -162,6 +165,10 @@ def compute_engine_constant_pass_rate(
     `spread` is kept for call compatibility; the random stream is the same as the earlier
     central * U[1 - spread, 1 + spread] sampler, re-mapped onto the declared band.
     Matches scripts/constant_sensitivity_audit.py --joint.
+
+    Since v4.5 a draw counts if the plan stays possible and gains no new kind of condition.
+
+    ``vary_human_and_rope`` also draws pulling force, sledge friction and rope strength over their bands.
     """
     import random
 
@@ -172,6 +179,7 @@ def compute_engine_constant_pass_rate(
     field_names = list(type(eng).model_fields.keys())
     int_fields = ENGINE_INTEGER_FIELDS
     cfg = SimulatorConfig(supply_mode=supply_mode, run_micro_des=False, stochastic_runs=0)
+    base = evaluate_plan(site, primitives, plan, cfg)
     passed = 0
     for _ in range(n_draws):
         updates = {}
@@ -182,7 +190,53 @@ def compute_engine_constant_pass_rate(
             val = engine_band_value(bv, u, integer=fname in int_fields)
             updates[fname] = bv.model_copy(update={"central": val})
         p_draw = primitives.model_copy(update={"engine": eng.model_copy(update=updates)})
+        if vary_human_and_rope:
+            extra = {}
+            for fname in ("human_sustained_pull_n", "sledge_mu_k_tafla_sleepers", "rope_tensile_mpa"):
+                bv = getattr(primitives, fname)
+                extra[fname] = bv.model_copy(update={"central": rng.uniform(bv.low, bv.high)})
+            p_draw = p_draw.model_copy(update=extra)
         rep = evaluate_plan(site, p_draw, plan, cfg)
-        if rep.overall_physics_verdict == "PASS":
+        if rep.holds_like(base):
             passed += 1
     return round(passed / max(n_draws, 1), 3)
+
+
+def compute_minimum_workforce_cap(
+    site: SiteDossier,
+    primitives: PrimitiveSet,
+    plan: ConstructionPlan,
+    step: int = 500,
+    ceiling: int = 40_000,
+) -> tuple[int, float] | None:
+    """Lowest ``peak_workforce`` cap (multiple of ``step``) at which the plan passes, with its duration.
+
+    A plan's reported headcount is not a minimum: some crews (apex levers, deck setters) expand to fill the
+    workforce available. Returns None if no cap up to ``ceiling`` passes.
+    """
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+    for cap in range(step, ceiling + 1, step):
+        da = plan.disputed_assumptions.model_copy(update={"peak_workforce": cap})
+        rep = evaluate_plan(site, primitives, plan.model_copy(update={"disputed_assumptions": da}), cfg)
+        if rep.possible:
+            return cap, rep.estimated_years_total
+    return None
+
+
+def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> ConstructionPlan:
+    """Copy of a plan whose wrap-around ramps are declared as keyed to the face (what-if only).
+
+    No archived plan declares this. It answers "what else would stop the plan if its ramps held?".
+    """
+    phases = [
+        p.model_copy(
+            update={
+                "face_interface_cohesion_pa": cohesion_pa,
+                "face_interface_mechanism": "what-if: stepped or keyed seating",
+            }
+        )
+        if p.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
+        else p
+        for p in plan.lifting_phases
+    ]
+    return plan.model_copy(update={"lifting_phases": phases})

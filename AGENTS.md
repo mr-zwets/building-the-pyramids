@@ -8,7 +8,7 @@ A first-principles physical, logistical, and multi-agent engineering testbed for
 monumental ancient structures — starting with the Great Pyramid of Giza (Khufu) — could have been
 built under explicit sets of undisputed facts, disputed assumptions, and novel engineering ideas.
 
-The specification is eight documents in `docs/`, plus `README.md`. Read them before doing work:
+The specification is the documents below in `docs/`, plus `README.md`. Read them before doing work:
 
 - `docs/physical-model.md`: coupled site-mass identity, Engine 1's six fail-fast physics gates
   (G1–G6), Engine 2's upstream supply and consumables accounting, and the `NovelAssumption` physics
@@ -42,10 +42,11 @@ uv run pyramids coupled               # Phase 3 full Engine 1 + Engine 2 coupled
 uv run pyramids labor-compare         # slaves vs. corvee vs. pros, 2 shifts & 1-bench quarry test
 uv run pyramids phase4                # Phase 4 16-plan baseline matrix & 2,000-pt Pareto sweep
 uv run pyramids phase5                # Phase 5 Dual-Mode Pharaoh Agent leaderboard & ratchet
-uv run pyramids phase6                # Phase 6 Cross-Site Validation (10 monuments)
+uv run pyramids phase6                # Phase 6 Cross-Site Validation (11 monuments)
 uv run pyramids ratchet <plan.yaml>   # Mode A Monotonic Tightening Ratchet probe on any plan
 uv run pyramids sensitivity           # Engine 1 workforce, shift-hours & working-days sensitivity
-uv run pyramids eval <plan.yaml> --coupled --micro-des --shocks 100 --shadow-prices
+uv run pyramids eval <plan.yaml> --micro-des --shocks 100 --shadow-prices   # G7 included; --no-supply skips it
+uv run python scripts/find_rule_boundaries.py   # rebuild the just-inside/just-outside cases after a rule change
 ```
 
 ## Rules

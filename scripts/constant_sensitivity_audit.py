@@ -1,6 +1,6 @@
 """One-at-a-time sensitivity audit of every numeric literal hardcoded in the simulator engines.
 
-For each int/float literal in the audited modules (default: ``engine1/gates.py`` and
+For each int/float literal in the audited modules (default: the ``engine1`` gate modules and
 ``engine2/supply.py``), the literal is scaled by each factor in ``--factors`` (default 0.75 and
 1.25), the mutated module is hot-swapped in, and every plan for ``--site`` is re-evaluated
 deterministically (``supply_mode=coupled``, no Micro-DES, no shocks, G8 off). The audit records
@@ -49,13 +49,22 @@ from pyramids.core.schemas import SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
 
 ROOT = repo_root()
-DEFAULT_MODULES = ["pyramids.engine1.gates", "pyramids.engine2.supply"]
+# Dependencies come before the modules that import them, so that _swap_in re-points them correctly.
+DEFAULT_MODULES = [
+    "pyramids.engine2.ramp_kinematics",
+    "pyramids.engine1.gate_common",
+    "pyramids.engine1.g1_mass",
+    "pyramids.engine1.g2_geometry",
+    "pyramids.engine1.g3_geotech",
+    "pyramids.engine1.g4_rigging",
+    "pyramids.engine1.g5_traction",
+    "pyramids.engine1.g6_throughput",
+    "pyramids.engine1.gates",
+    "pyramids.engine2.supply",
+]
 CITATION_RE = re.compile(
     r"([A-Z][A-Za-z\-]+( et al\.?| & [A-Z][a-z]+)?,? \(?\d{4}[a-z]?\)?|primitives\.|T[1-4]\b|ASTM|Petrie|Merer)"
 )
-
-G = "pyramids.engine1.gates"
-S = "pyramids.engine2.supply"
 
 # Literals that are mathematical or unit identities (radius = d/2, area exponent, wedge 1/3, 4 faces of a
 # square perimeter, s/h, MPa->Pa). Perturbing them only shows how close a plan sits to a margin; they are
@@ -82,7 +91,7 @@ IDENTITIES: list[tuple[str, float]] = [
 # Group names and order are kept from v3.2 so the seeded joint draws stay comparable.
 # See docs/contested-constants.md for the argument and the sourcing each one still needs.
 ENGINE = "evidence/engine-constants.yaml"
-INTEGER_ENGINE_FIELDS = {"bulk_haulers_per_m_lane", "megalith_haulers_per_file"}
+INTEGER_ENGINE_FIELDS = {"megalith_haulers_per_file"}
 CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("rope_diameter_cap_m", [(ENGINE, "rope_diameter_cap_m", None)]),
     ("rope_derate_splice", [(ENGINE, "rope_splice_efficiency", None)]),
@@ -90,7 +99,6 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("rope_derate_wear", [(ENGINE, "rope_wear_efficiency", None)]),
     ("summit_cap_height_frac", [(ENGINE, "summit_cap_height_frac", None)]),
     ("summit_min_step_w_m", [(ENGINE, "summit_min_step_width_m", None)]),
-    ("haulers_per_m_lane", [(ENGINE, "bulk_haulers_per_m_lane", None)]),
     ("hatnub_max_grade", [(ENGINE, "hatnub_max_grade", None)]),
     ("ier_check_height_frac", [(ENGINE, "upper_check_height_frac", None)]),
     ("ier_min_vert_pitch_m", [(ENGINE, "ier_min_vertical_pitch_m", None)]),
@@ -106,8 +114,11 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("ramp_turn_180_dwell_s", [(ENGINE, "ramp_turn_180_dwell_s", None)]),
     ("internal_tunnel_dwell_s", [(ENGINE, "internal_tunnel_dwell_s", None)]),
     ("pace_ref_mu", [(ENGINE, "pace_reference_mu_k", None)]),
-    ("earthwork_m3_day_loose", [(ENGINE, "earthwork_loose_m3_per_day", None)]),
-    ("earthwork_m3_day_masonry", [(ENGINE, "earthwork_masonry_m3_per_day", None)]),
+    ("earthwork_m3_worker_loose", [(ENGINE, "earthwork_loose_m3_per_worker_day", None)]),
+    ("earthwork_m3_worker_masonry", [(ENGINE, "earthwork_masonry_m3_per_worker_day", None)]),
+    ("lever_step_cycle_s", [(ENGINE, "lever_step_cycle_s", None)]),  # added at v4.6
+    ("earthwork_crew_frac", [(ENGINE, "earthwork_crew_frac", None)]),
+    ("earthwork_m2_per_worker", [(ENGINE, "earthwork_m2_per_worker", None)]),
     ("lever_stack_workforce_frac", [(ENGINE, "stack_workforce_frac", None)]),
     ("temp_finish_serial_frac", [(ENGINE, "temp_finish_serial_frac", None)]),
     ("quarrymen_per_m_face", [(ENGINE, "quarrymen_per_m_face", None)]),

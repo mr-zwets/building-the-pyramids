@@ -53,7 +53,73 @@ sledge_mu_k_tafla_sleepers:
   source_id: "arnold_1991_lehner_1997"
   tier: "T3"
   adverse_direction: "high"
-  notes: "Lubricated clay/tafla + transverse timber sleepers."
+  notes: "Lubricated clay/tafla + transverse timber sleepers. A v4.6 search found no force measurement for wet clay on timber; greased timber measures lower (0.036-0.164)."
+
+sledge_mu_k_ground:
+  low: 0.38
+  central: 0.46
+  high: 0.64
+  unit: "dimensionless"
+  source_id: "tillers_stoneboat_draft_guide"
+  tier: "T3"
+  adverse_direction: "high"
+  notes: >-
+    Loaded sled moving on gravel road, sod and loam, hydraulic pull meter, about 454 kg; central is the median of 8 means. Not sand, not wet mud.
+
+timber_mu_k_dry:
+  low: 0.1
+  central: 0.27
+  high: 0.48
+  unit: "dimensionless"
+  source_id: "coulomb_1821_morin_1834_ball"
+  tier: "T3"
+  adverse_direction: "high"
+  notes: >-
+    Dry timber on timber, kinetic. The primary sources disagree nearly fivefold (Coulomb 0.10, Ball 0.27, Morin 0.48).
+
+timber_mu_k_greased:
+  low: 0.036
+  central: 0.075
+  high: 0.164
+  unit: "dimensionless"
+  source_id: "coulomb_1821_morin_1834"
+  tier: "T3"
+  adverse_direction: "high"
+  notes: >-
+    Tallowed or soaped timber, kinetic, up to about 118 kPa: fresh tallow 0.036, old tallow 0.071-0.077, soap-rubbed 0.164.
+
+roller_mu_on_rails:
+  low: 0.02
+  central: 0.03
+  high: 0.04
+  unit: "dimensionless"
+  source_id: "li_et_al_2013_pnas_secondary"
+  tier: "T4"
+  adverse_direction: "high"
+  notes: >-
+    Wooden rollers on wooden rails, 30 t stone. Secondary source; diameter and force method not given.
+
+roller_mu_on_ground:
+  low: 0.2
+  central: 0.3
+  high: 0.4
+  unit: "dimensionless"
+  source_id: "li_et_al_2013_pnas_secondary"
+  tier: "T4"
+  adverse_direction: "high"
+  notes: >-
+    Log rollers directly on the ground. Secondary source; force method not given.
+
+roller_mu_ramp:
+  low: 0.03
+  central: 0.11
+  high: 0.3
+  unit: "dimensionless"
+  source_id: "engine_judgement_between_rail_and_ground"
+  tier: "T4"
+  adverse_direction: "high"
+  notes: >-
+    Rollers on a built ramp of unknown firmness (lubricant rolling_wood). Central is the engine value used before v4.6; the range runs from rails to ground.
 
 static_breakaway_ratio:
   low: 1.15
@@ -75,14 +141,19 @@ dynamic_surge_factor:
   adverse_direction: "high"
 
 human_sustained_pull_n:
-  low: 150.0
-  central: 190.0
-  high: 240.0
+  low: 110.0
+  central: 120.0
+  high: 196.0
   unit: "N"
-  source_id: "ergonomics_continuous_haul"
+  source_id: "pull_evidence_v46_median_of_nine"
   tier: "T3"
   adverse_direction: "low"
-  notes: "Sustained multi-hour hauling force per adult worker in warm climate."
+  notes: >-
+    Pull kept up for hours. Central: median of nine published values (110, 117, 118, 120, 120, 133, 150, 178, 196 N) in
+    evidence/real-cases/pull-evidence.json and Rankine, p. 252. High: Rankine, 196 N at only 0.17 m/s for 6 h. Left out:
+    Trautwine 74 N (a fraction of a horse) and safety guidelines. No instrumented full-day haul was found, and the values are
+    not all independent. Before v4.6: 118 / 190 / 240, with an unsourced centre.
+
 
 human_peak_pull_n:
   low: 300.0
@@ -92,6 +163,7 @@ human_peak_pull_n:
   source_id: "ergonomics_peak_pull"
   tier: "T3"
   adverse_direction: "low"
+  notes: "Pull of seconds. v4.6 check: 383 N per added line handler (Gallagher and Unger), 438-462 N (Schulze, 20 men). Trained tug-of-war athletes pull far more."
 
 human_sustained_power_w:
   low: 65.0
@@ -183,6 +255,16 @@ rope_tensile_mpa:
   tier: "T3"
   adverse_direction: "low"
   notes: "Aged 8cm papyrus ~18 MPa gross (~88-90 kN); fresh halfa/palm 3.2-3.8cm ~45-70 MPa (~49-83 kN)."
+
+rope_thickest_find_m:
+  low: 0.0635
+  central: 0.08
+  high: 0.08
+  unit: "m"
+  source_id: "tura_cave_papyrus_lucas_1948_hall_2025"
+  tier: "T4"
+  adverse_direction: "low"
+  notes: "Thickest reported Egyptian rope (Tura caves, ca. 320-20 BCE per British Museum BM-79). Lucas (1948, p. 161): diameter about 2.5 in (0.0635 m), circumference about 8 in. Hall (2025): 'approximately 8 cm', from undocumented personal communication. The generous figure is used to label thicker ropes as unattested; it never fails a gate."
 
 rope_capstan_mu_fixed_wood:
   low: 0.25
@@ -325,3 +407,23 @@ limestone_quarry_m3_per_worker_day:
   source_id: "lehner_nova_1997_dubray_2026"
   tier: "T3"
   adverse_direction: "low"
+
+rubble_ramp_cohesion_pa:
+  low: 0.0
+  central: 14000.0
+  high: 50000.0
+  unit: "Pa"
+  source_id: "ufc_3_220_01n_table_8_3_1"
+  tier: "T3"
+  adverse_direction: "low"
+  notes: "Rubble and tafla ramp fill. The table gives no cohesion for gravels (low = 0); 14 wet and 50 as compacted are its sand-silt-clay values."
+
+rubble_ramp_stone_fraction:
+  low: 0.50
+  central: 0.69
+  high: 0.88
+  unit: "fraction"
+  source_id: "uscs_gravel_with_fines_definition"
+  tier: "T3"
+  adverse_direction: "high"
+  notes: "Limestone share of the ramp's mass: gravel with fines is at least 50% coarse and at least 12% fines."

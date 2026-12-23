@@ -413,9 +413,9 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
             fails = [k for k, g in rep.gates.items() if g.status.value == "HARD_FAIL"]
             if rep.micro_des_audit and rep.micro_des_audit.deadlocks_detected > 0:
                 fails.append("DES")
-            if rep.overall_physics_verdict == "PASS":
+            if rep.possible:
                 cells[arch_key] = (
-                    f"**PASS** ({rep.estimated_years_total:.1f}y / {ss.on_time_probability * 100:.0f}%)"
+                    f"**{rep.overall_physics_verdict}** ({rep.estimated_years_total:.1f}y / {ss.on_time_probability * 100:.0f}%)"
                 )
             else:
                 cells[arch_key] = f"FAIL ({','.join(fails)})"
@@ -459,11 +459,11 @@ def run_cross_site_validation(base_dir: Path | None = None) -> tuple[Path, Path,
     json_path = reports_dir / "phase6-cross-site-results.json"
 
     md_lines = [
-        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v3.3)",
+        "# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.6)",
         "",
         "Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: "
         "every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and "
-        "is evaluated through Simulator v3.3 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
+        "is evaluated through Simulator v4.6 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).",
         "",
         "## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)",
         "",

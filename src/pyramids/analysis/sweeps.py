@@ -76,7 +76,7 @@ def run_pareto_sweep(
                     )
                     rep = evaluate_plan(site, prims, p, cfg)
                     count += 1
-                    ok = rep.overall_physics_verdict == "PASS"
+                    ok = rep.possible
                     if ok:
                         passed += 1
                         if min_yrs is None or rep.estimated_years_total < min_yrs:
@@ -133,8 +133,8 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
         fail_str = ", ".join(failing) if failing else "—"
         top_lever = min(sp.items(), key=lambda kv: kv[1])
         verdict_cell = (
-            f"**PASS** ({rob * 100:.0f}%)"
-            if rep.detailed_verdict == "PASS"
+            f"**{rep.detailed_verdict}** ({rob * 100:.0f}%, {len(rep.conditions)} conditions)"
+            if rep.possible
             else f"**{rep.detailed_verdict}**"
         )
 
@@ -190,9 +190,9 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
         f"## 2. 2,000-Point Coupled Phase-Diagram Sweep (`{sweep_plan.plan_id}`)",
         "",
         f"- **Points evaluated:** `{sweep.n_points:,}` (`workforce × shift_hours × working_days × quarry_benches`)",
-        f"- **Wall-clock time:** **`{sweep.elapsed_s:.2f} s`** ({sweep.elapsed_s / max(sweep.n_points, 1) * 1000:.2f} ms/point single-threaded)",
         f"- **Feasible region:** `{sweep.pass_count:,} / {sweep.n_points:,}` points pass (`{sweep.pass_fraction * 100:.1f}%`)",
-        f"- **Fastest passing build in sweep:** `{sweep.min_years_passing}` yr",
+        "- **Fastest passing build in sweep:** "
+        + (f"`{sweep.min_years_passing}` yr" if sweep.min_years_passing is not None else "none passes"),
         "",
     ]
     md_path.write_text("\n".join(md_lines), encoding="utf-8")
@@ -203,7 +203,6 @@ def write_phase4_report(base_dir: Path | None = None) -> tuple[Path, Path, Sweep
         "pareto_sweep": {
             "plan_id": sweep_plan.plan_id,
             "n_points": sweep.n_points,
-            "elapsed_s": sweep.elapsed_s,
             "pass_count": sweep.pass_count,
             "pass_fraction": sweep.pass_fraction,
             "min_years_passing": sweep.min_years_passing,

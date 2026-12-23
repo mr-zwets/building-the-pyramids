@@ -3,6 +3,7 @@ name: Step Pyramid of Djoser (Saqqara, ~2670 BCE)
 base_side_m: 114.8
 original_height_m: 62.5
 slope_deg: 47.4
+stepped_terraces: true  # six terraces; a ramp can stand on them
 orientation_error_arcmin: 180.0
 base_leveling_spread_m: 0.15
 gross_volume_m3: 274563.5

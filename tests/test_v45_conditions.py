@@ -1,0 +1,85 @@
+"""A limit without a decisive basis makes a plan conditional; impossible things still fail it."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+
+from pyramids.core.conditions import Condition, soft
+from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
+from pyramids.core.schemas import ConstructionPlan, FeasibilityReport, GateResult, GateStatus, SimulatorConfig
+from pyramids.engine1.simulator import evaluate_plan
+
+ENGINEER = load_plan(repo_root() / "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml")
+
+
+def _run(plan: ConstructionPlan) -> FeasibilityReport:
+    return evaluate_plan(
+        load_site("giza-khufu"), load_primitives(), plan, SimulatorConfig(supply_mode="coupled")
+    )
+
+
+def _ramp(**changes: Any) -> ConstructionPlan:
+    first, *rest = ENGINEER.lifting_phases
+    return ENGINEER.model_copy(update={"lifting_phases": [first.model_copy(update=changes), *rest]})
+
+
+def _gate(*messages: str) -> GateResult:
+    return GateResult(
+        gate_id="G0",
+        name="test",
+        status=GateStatus.HARD_FAIL if messages else GateStatus.PASS,
+        min_margin=0.0,
+        governing_equation="",
+        worst_elevation_m=0.0,
+        worst_course=1,
+        violations=list(messages),
+    )
+
+
+def test_gate_files_conditions_apart_from_violations() -> None:
+    only_soft = _gate(soft("chosen number"))
+    assert (only_soft.status, only_soft.violations, only_soft.conditions) == (
+        GateStatus.MARGINAL,
+        [],
+        ["chosen number"],
+    )
+    both = _gate(soft("chosen number"), "impossible")
+    assert both.status is GateStatus.HARD_FAIL and both.violations == ["impossible"]
+    assert _gate().status is GateStatus.PASS
+    assert not isinstance(soft("too weak", hard_if=True), Condition)
+
+
+def test_verdict_is_conditional_then_blocked_as_the_ropes_get_weaker() -> None:
+    gates = {d: _run(_ramp(rope_count=1, rope_diameter_m=d)) for d in (0.06, 0.024, 0.012)}
+    found = [
+        "blocked" if r.gates["G4"].violations else "conditional" if r.gates["G4"].conditions else "fine"
+        for r in gates.values()
+    ]
+    assert found[0] == "fine" and found[-1] == "blocked"
+    assert gates[0.012].overall_physics_verdict == "HARD_FAIL"
+
+
+def test_reused_ramp_stone_is_not_quarried_twice() -> None:
+    reuse, keep = _run(ENGINEER), _run(_ramp(recycle_into_upper_core_fraction=0.0))
+    saved = float(reuse.gates["G1"].details["reused_ramp_stone_m3"])
+    need = [float(r.gates["G7"].details["quarry_stone_needed_total_m3"]) for r in (reuse, keep)]
+    assert saved > 100_000
+    assert 1.12 * saved < need[1] - need[0] < 1.3 * saved  # waste and breakage are saved as well
+
+
+@pytest.mark.parametrize(
+    ("wall", "has_rubble"), [("none_unretained", True), ("dressed_stone_retained", False)]
+)
+def test_loose_ramp_fill_counts_as_stone(wall: str, has_rubble: bool) -> None:
+    rep = _run(_ramp(retaining_wall_type=wall, recycle_into_upper_core_fraction=0.0))
+    assert (float(rep.gates["G1"].details["ramp_rubble_volume_m3"]) > 100_000) is has_rubble
+
+
+def test_block_crews_are_packed_like_beam_crews() -> None:
+    def messages(width: float) -> list[str]:
+        gate = _run(_ramp(lane_width_m=width)).gates["G5"]
+        return [c for c in gate.conditions if "haulers per block, exceeding" in c]
+
+    assert messages(0.9) and not messages(3.8)

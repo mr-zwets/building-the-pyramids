@@ -463,3 +463,27 @@ sources with applicability `HIGH` or `MEDIUM` may be merged into `evidence/engin
 | T13-P2-03 | T13 | prosecution_rebuttal | Ammar, M. A. (2013), LOB and CPM Integrated Method for Scheduling Repetitive Projects, Journal of Co | https://doi.org/10.1061/(ASCE)CO.1943-7862.0000569 | VERIFIED | Mechanical pass 2: match 1.0 via openalex-abstract. |
 
 **Phase 2 totals (307 sources):** UNVERIFIABLE 184, VERIFIED 122, CORRECTED 1. No source was found to be misquoted; one had a wrong URL (corrected). Unverifiable sources count as assertions for the judges (§4).
+
+## Phase 1, round 2 (2026-12-22)
+
+Sourced and verified by Claude agents (see `docs/ai-workflow/phase1-sourcing-batch.md` §9). Lists the
+newly checked sources. Raxter Table 17 (P1-09R-03, -04) and the ordnance manuals (P1-08R) were not checked
+separately, because they could not change a decision.
+
+| Item | Field | Citation | DOI / URL | Locator | Status | SI range | Applicability | Note |
+|---|---|---|---|---|---|---|---|---|
+| P1-01R-01 | rope_diameter_cap_m | Lucas, A. (1948). Ancient Egyptian Materials and Industries, 3rd ed. | https://archive.org/details/in.ernet.dli.2015.215393 | p. 161 | VERIFIED | [0.0635, 0.0647] | HIGH | Quote found in fetched text. |
+| P1-01R-03 | rope_diameter_cap_m | Hall, G. C. (2025). Ancient Egyptian Ropes. Electrum Magazine | https://www.electrummagazine.com/?p=4746 | Red Sea cave ropes | VERIFIED | [0.05, 0.05] | MEDIUM | Quote found in fetched text. |
+| P1-01R-04 | rope_diameter_cap_m | Hall (2025), on Hassan (1960) | https://www.electrummagazine.com/?p=4746 | Giza grooved stones | VERIFIED | [—, 0.06] | MEDIUM | Quote found in fetched text. |
+| P1-01R-07 | rope_diameter_cap_m | Banda et al. (2024). CILAMCE | https://publicacoes.softaliza.com.br/cilamce/article/download/8120/7008/5611 | Introduction | VERIFIED | [0.10, 0.15] | MEDIUM | Quote found in fetched text. |
+| P1-01R-08 | rope_diameter_cap_m | Muscio & Anaya Diaz (2018). 6ICCH | https://www.taylorfrancis.com/books/9780429822537/chapters/10.1201/9780429446719-36 | Abstract | VERIFIED | [0.15, 0.20] | MEDIUM | Quote found in fetched text. |
+| P1-01R-14 | rope_diameter_cap_m | TWIF Rules Manual (2021) | https://cdn.shopify.com/s/files/1/0838/8677/files/2021-TWIF-Rules-Manual_Tug_of_War_International_Federation.pdf | 9.1 | VERIFIED | [0.0318, 0.0398] | MEDIUM | Quote found in fetched text. |
+| P1-09R-01 | hauler_body_mass_kg | Raxter, M. H. (2011). Egyptian Body Size. PhD, USF | https://digitalcommons.usf.edu/etd/3305 | Table 16 (archive.org copy) | VERIFIED | [55.0, 65.4] | HIGH | Table row read in fetched text. |
+| P1-10R-02 | sledge_length_m | Metropolitan Museum of Art, 24.1.84 | https://collectionapi.metmuseum.org/public/collection/v1/objects/545485 | dimensions | VERIFIED | [1.753, 1.753] | MEDIUM | Dimensions field read in the API record. |
+| P1-10R-03 | sledge_length_m | Creasman, The Cairo Dahshur Boats (thesis) | https://www.ltrr.arizona.edu/~pcreasman/Creasman,P.P-Cairo_Dahshur_Boats-thesis.pdf | p. 122 | VERIFIED | [4.1, 4.21] | MEDIUM | Quote found in fetched text. |
+| P1-11R-01 | max_haul_speed_m_s | Kodama, D. (2023). Aomori City Library, No. 539 | https://www.library.city.aomori.aomori.jp/aomoricity_history/trivia/501-/539.pdf | p. 1 | VERIFIED | [0.67, 0.67] | MEDIUM | Quote found in fetched text. |
+| P1-11R-02 | max_haul_speed_m_s | Web Fudoki Fujiidera, Shura page | https://www.ne.jp/asahi/fudoki/fujiidera/06)bunkazai/3)syura/syura.htm | 1978 experiment | VERIFIED | [0.055, 0.055] | MEDIUM | Quote found in fetched text. |
+| P1-11R-03 | max_haul_speed_m_s | NOVA Online (2000), on C. Love | https://www.pbs.org/wgbh/nova/easter/move/past.html | Charles Love | VERIFIED | [0.38, 0.38] | MEDIUM | Quote found in fetched text. |
+| P1-11R-04 | max_haul_speed_m_s | National Geographic (2012), same Love experiment | https://www.nationalgeographic.com/culture/article/120622-easter-island-statues-moved-hunt-lipo-science-rocked | Charles Love | VERIFIED | [0.375, 0.375] | MEDIUM | Quote found in fetched text. |
+| P1-11R-05 | max_haul_speed_m_s | Live Science (2016), UCL trial | https://www.livescience.com/55106-stonehenge-experiment-how-massive-stones-were-moved.html | Gordon Square trial | VERIFIED | [0.45, 0.61] | MEDIUM | Quote found in fetched text. |
+| P1-17R-01 | quarrymen_per_m_face | Bessac, J.-C. Galeries du Puy d'Issolud | https://www.uxellodunum.com/uploads/1/4/8/8/148875485/etude_des_galeries_bessac-2.pdf | pp. 5, 9, 14, 17 | VERIFIED | [1.17, 1.25] | MEDIUM | Quote found in fetched text. |

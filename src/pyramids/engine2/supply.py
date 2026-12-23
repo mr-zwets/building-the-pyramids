@@ -11,7 +11,7 @@ Simulator v2 upgrades (from 3-agent adversarial red-team audit):
 5. Camp baking/cooking/brewing + chisel re-forging charcoal fuel added to biomass fuel budget
    (and mortar volume decoupled from bedrock_corner void uncertainty)
 6. Simultaneous Akhet harbor congestion accounting for Tura + granite + grain + gypsum + timber
-7. Consistent 1.55x 2nd-shift quarry multiplier & timber accounting per unique (rig, face, track).
+7. Same 2nd-shift multiplier as Engine 1 (two_shift_daily_multiplier) & timber accounting per unique (rig, face, track).
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from pyramids.core.conditions import soft
 from pyramids.core.invariants import check_mass_conservation, check_non_negative
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -30,6 +31,7 @@ from pyramids.core.schemas import (
     PrimitiveSet,
     SiteDossier,
 )
+from pyramids.engine2.quarry import check_quarry_stone
 
 Corner = CornerLiteral
 
@@ -84,12 +86,15 @@ def evaluate_engine2_supply(
     engine1_ramp_surface_area_m2: float,
     engine1_rope_work_km_blocks: float,
     engine1_peak_stack_workers: int,
+    engine1_earthwork_crew: int,
     corner: Corner = "central",
     bedrock_corner: Corner = "central",
     extra_copper_tonnes: float = 0.0,
     extra_biomass_fuel_kt: float = 0.0,
     extra_direct_workers: int = 0,
     reused_leveling_stone_m3: float = 0.0,
+    engine1_ramp_rubble_volume_m3: float = 0.0,
+    engine1_reused_ramp_stone_m3: float = 0.0,
     extra_schedule_delay_years: float = 0.0,
     extra_timber_m3: float = 0.0,
 ) -> tuple[Engine2Report, GateResult]:
@@ -99,7 +104,8 @@ def evaluate_engine2_supply(
     profile = labor_regime_factors(da.labor_regime)
     work_days_yr = da.working_days_per_year
     shifts = da.shifts_per_day
-    daily_shift_mult = 1.0 if shifts == 1 else 1.55
+    # Open-air quarrying loses the same night efficiency as hauling, so both engines read one constant.
+    daily_shift_mult = 1.0 if shifts == 1 else ec.two_shift_daily_multiplier.central
     # v2.7: Decouple novel_stone_manipulation (cast/softened limestone) from hardened_alloy_mechanical!
     has_hardened_tech = "hardened_alloy_mechanical" in da.allowed_tech_tiers
 
@@ -119,7 +125,8 @@ def evaluate_engine2_supply(
         else 0.0
     )
     # Dressed-stone ramp retaining walls must also be quarried; reused leveling stone offsets local core extraction!
-    v_core_net_quarry = max(0.0, v_core - reused_leveling_stone_m3)
+    # and so does ramp stone laid again as upper core (v4.5)
+    v_core_net_quarry = max(0.0, v_core - reused_leveling_stone_m3 - engine1_reused_ramp_stone_m3)
     v_core_to_extract = (v_core_net_quarry + engine1_ramp_masonry_volume_m3) * rework_mult
     # v2.7 Modeling Dissent fix (Wildcard #5): soft disaggregated marl/rubble for cast geopolymer digs ~2x faster than ashlar!
     v_core_ashlar_equiv = max(
@@ -129,6 +136,15 @@ def evaluate_engine2_supply(
     )
     v_casing_to_extract = v_casing * rework_mult
     core_waste_m3 = v_core_to_extract * 0.12
+    # Stone in a rubble ramp: quarry waste first, the rest is dug at half the labour of blocks (as soft rubble above)
+    rubble_rock_m3 = (
+        engine1_ramp_rubble_volume_m3
+        * primitives.rubble_ramp_stone_fraction.pick(corner)
+        * primitives.ramp_fill_density_kg_m3.pick(corner)
+        / rho_core
+    )
+    rubble_dug_m3 = max(0.0, rubble_rock_m3 - core_waste_m3)
+    v_core_ashlar_equiv += 0.50 * rubble_dug_m3
     casing_waste_m3 = v_casing_to_extract * 0.12
 
     check_mass_conservation(
@@ -142,7 +158,7 @@ def evaluate_engine2_supply(
         disposed_kg=0.0,
     )
 
-    # 2. Local Quarry Linear Working-Face Concurrency (consistent 1.55x 2nd-shift multiplier)
+    # 2. Local Quarry Linear Working-Face Concurrency (same 2nd-shift multiplier as Engine 1)
     local_q = next((q for q in site.quarries if q.transport_mode == "overland"), None)
     base_face_m = local_q.max_working_face_m if local_q else 900.0
     eff_face_m = base_face_m * (1.0 + ec.extra_bench_face_gain.central * (da.quarry_active_benches - 1))
@@ -288,6 +304,7 @@ def evaluate_engine2_supply(
                 lower_ramp_z_by_face[f] = max(lower_ramp_z_by_face.get(f, 0.0), z_p_top)
 
     unique_rig_tracks: dict[tuple[str, str | None, str, int], float] = {}
+    declared_rig_timber_m3 = 0.0
     rig_phase_extensions = 0
     for p in plan.lifting_phases:
         if p.edge_type in (
@@ -299,6 +316,14 @@ def evaluate_engine2_supply(
             n_tracks = max(1, p.parallel_tracks_per_face * p.lanes_up)
             z_top_p = site.courses[p.course_end - 1].z_top_m
             z_bot_p = site.courses[p.course_start - 1].z_bottom_m
+            declared = (
+                plan.get_novel_assumption(p.novel_assumption_ref).quantitative_params.timber_m3_per_line
+                if p.novel_assumption_ref
+                else None
+            )
+            if declared is not None:
+                declared_rig_timber_m3 += declared * n_tracks * len(p.active_faces)
+                continue
             for face in p.active_faces:
                 # Ground-fed tracks on faces without a lower ramp pay full z_top height (v2.4 P0 fix!)
                 dh_face = max(z_top_p - z_bot_p, z_top_p - lower_ramp_z_by_face.get(face, 0.0))
@@ -344,6 +369,7 @@ def evaluate_engine2_supply(
         + rig_timber_scale
         * (
             sum(unique_rig_tracks.values()) * 2800.0
+            + declared_rig_timber_m3
             + rig_phase_extensions * 700.0
             + meg_rig_timber_m3
             + water_lock_timber_m3
@@ -386,14 +412,8 @@ def evaluate_engine2_supply(
     )
     quarry_haul_workers = max(int(math.ceil(daily_q_vol * 0.45)), energy_q_haulers)
     # Explicit ramp earthworks & masonry wall builders (closes phantom peak_workforce*0.08 cheat!)
-    earthworks_worker_days = (
-        engine1_ramp_masonry_volume_m3 / 0.80
-        + max(0.0, engine1_total_temp_fill_m3 - engine1_ramp_masonry_volume_m3) / 1.60
-        + (engine1_total_temp_fill_m3 * 0.70) / 2.0
-    )
-    earthworks_workers = int(
-        math.ceil(earthworks_worker_days / max(eff_bulk_pre_stall * work_days_yr * 0.85, 1.0))
-    )
+    # The same crew that sets the build time in G6 is billed here at its peak
+    earthworks_workers = engine1_earthwork_crew
 
     quarry_and_dress_total = (
         active_quarrymen_total
@@ -536,8 +556,10 @@ def evaluate_engine2_supply(
         margins.append((hb_margin, "akhet_harbor_berth_congestion"))
         if harbor_phyle_equivalents > max_harbor_phyles:
             g7_violations.append(
-                f"Total Akhet harbor cargo ({total_harbor_kt_yr:.1f} kt/yr = {harbor_phyle_equivalents:.1f} "
-                f"phyle-eq) exceeds harbor berth ceiling ({max_harbor_phyles})"
+                soft(
+                    f"Total Akhet harbor cargo ({total_harbor_kt_yr:.1f} kt/yr = {harbor_phyle_equivalents:.1f} "
+                    f"phyle-eq) exceeds harbor berth ceiling ({max_harbor_phyles})"
+                )
             )
 
     wf_margin = (da.peak_workforce - peak_headcount_required) / max(da.peak_workforce, 1)
@@ -554,32 +576,40 @@ def evaluate_engine2_supply(
         margins.append((f_margin, "365day_animal_forage_supply"))
         if annual_forage_kt > forage_ceiling_kt:
             g7_violations.append(
-                f"365-day draft-animal forage ({annual_forage_kt:.1f} kt/yr) exceeds "
-                f"{da.climate_regime} local supply ceiling ({forage_ceiling_kt:.1f} kt/yr)"
+                soft(
+                    f"365-day draft-animal forage ({annual_forage_kt:.1f} kt/yr) exceeds "
+                    f"{da.climate_regime} local supply ceiling ({forage_ceiling_kt:.1f} kt/yr)"
+                )
             )
 
     fuel_margin = (fuel_ceiling_kt - total_biomass_fuel_kt) / fuel_ceiling_kt
     margins.append((fuel_margin, "total_biomass_fuel_supply"))
     if total_biomass_fuel_kt > fuel_ceiling_kt:
         g7_violations.append(
-            f"Total biomass fuel ({total_biomass_fuel_kt:.1f} kt: {mortar_kiln_fuel_kt:.1f} kt mortar + "
-            f"{camp_and_forging_fuel_kt:.1f} kt camp/forging) exceeds {da.climate_regime} ceiling ({fuel_ceiling_kt:.1f} kt)"
+            soft(
+                f"Total biomass fuel ({total_biomass_fuel_kt:.1f} kt: {mortar_kiln_fuel_kt:.1f} kt mortar + "
+                f"{camp_and_forging_fuel_kt:.1f} kt camp/forging) exceeds {da.climate_regime} ceiling ({fuel_ceiling_kt:.1f} kt)"
+            )
         )
 
     cu_margin = (copper_budget_limit_t - copper_loss_tonnes) / max(copper_budget_limit_t, 1.0)
     margins.append((cu_margin, "copper_stockpile_and_smelting"))
     if copper_loss_tonnes > copper_budget_limit_t:
         g7_violations.append(
-            f"Irrecoverable copper wear ({copper_loss_tonnes:.1f} t, peak {peak_annual_copper_t:.1f} t/yr) "
-            f"exceeds stockpile+smelting budget ({copper_budget_limit_t:.1f} t)"
+            soft(
+                f"Irrecoverable copper wear ({copper_loss_tonnes:.1f} t, peak {peak_annual_copper_t:.1f} t/yr) "
+                f"exceeds stockpile+smelting budget ({copper_budget_limit_t:.1f} t)"
+            )
         )
 
     timber_margin = (timber_ceiling_m3 - timber_m3_required) / timber_ceiling_m3
     margins.append((timber_margin, "structural_timber_supply"))
     if timber_m3_required > timber_ceiling_m3:
         g7_violations.append(
-            f"Structural timber demand ({timber_m3_required:,.0f} m3) exceeds "
-            f"{da.climate_regime} supply ceiling ({timber_ceiling_m3:,.0f} m3)"
+            soft(
+                f"Structural timber demand ({timber_m3_required:,.0f} m3) exceeds "
+                f"{da.climate_regime} supply ceiling ({timber_ceiling_m3:,.0f} m3)"
+            )
         )
 
     coupled_margin = (da.max_duration_years - coupled_total_years) / max(da.max_duration_years, 1.0)
@@ -589,6 +619,31 @@ def evaluate_engine2_supply(
             f"Coupled schedule ({coupled_total_years:.1f} yr incl. {granite_stall_years:.1f} yr granite "
             f"stall & {engine1_transition_years:.1f} yr transitions) exceeds {da.max_duration_years:.1f} yr limit"
         )
+
+    stone = check_quarry_stone(
+        plan,
+        site,
+        v_core_net_quarry,
+        engine1_ramp_masonry_volume_m3,
+        rework_mult,
+        corner,
+        bedrock_corner,
+        primitives,
+        rubble_dug_m3,
+        engine1_reused_ramp_stone_m3,
+    )
+    if stone is not None:
+        # Short of the central volume is a warning; short of the high end fails
+        stone_margin = stone.central_margin if stone.central_margin >= 0.0 else min(stone.high_margin, 0.0)
+        margins.append((stone_margin, "main_quarry_stone_volume"))
+        if stone.high_margin < 0.0:
+            g7_violations.append(
+                soft(
+                    f"Main quarry too small: {stone.need_standing_m3:,.0f} m3 needed while the south ramp blocks "
+                    f"{stone.blocked_m3:,.0f} m3, {stone.need_total_m3:,.0f} m3 in total, "
+                    f"exceeding {stone.high_m3:,.0f} m3"
+                )
+            )
 
     worst_margin, worst_driver = min(margins, key=lambda x: x[0])
     g7_status = (
@@ -624,6 +679,19 @@ def evaluate_engine2_supply(
             "total_biomass_fuel_kt": round(total_biomass_fuel_kt, 1),
             "harbor_phyle_equivalents": round(harbor_phyle_equivalents, 1),
             "annual_animal_forage_kt": round(annual_forage_kt, 2),
+            **(
+                {
+                    "south_ramp_foot_from_base_m": round(stone.ramp_foot_from_base_m, 0),
+                    "rubble_dug_from_quarry_m3": round(rubble_dug_m3, 0),
+                    "ramp_over_quarry_m": round(stone.overlap_m, 0),
+                    "quarry_rock_under_ramp_m3": round(stone.blocked_m3, 0),
+                    "quarry_stone_needed_with_ramp_m3": round(stone.need_standing_m3, 0),
+                    "quarry_stone_needed_total_m3": round(stone.need_total_m3, 0),
+                    "quarry_stone_margin_central": round(stone.central_margin, 3),
+                }
+                if stone is not None
+                else {}
+            ),
         },
         violations=g7_violations,
     )

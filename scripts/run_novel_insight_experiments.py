@@ -1,4 +1,4 @@
-"""Seven clean, peer-reviewed Simulator v2.5 counterfactual & Monte Carlo experiments (<5 s total).
+"""Counterfactual & Monte Carlo experiments behind docs/key-insights-and-caveats.md.
 
 1. Menkaure granite counterfactual (~3,500 blocks, Courses 1-22, 95% dolerite + 5% selective sawing).
 2. Uncapped Rankine retaining-wall cubic volume explosion (H=20..100 m) + mudbrick crushing (~28-30 m).
@@ -8,6 +8,9 @@
 6. Viable Architecture Family Census across all 11 Khufu construction families + historical tie-breakers.
 7. Disputed-Assumptions Global Sensitivity Matrix (Nile height/seasonality, epoch/climate, quarry
    benches, labor regime, shifts, working days, workforce cap, draft animals).
+8. Lowest workforce cap at which each representative Khufu plan still passes.
+9. The rope gate for the main Khufu plans with ropes of at most 6.5, 8 and 11 cm.
+10. What-if: wrap-around ramps keyed to the pyramid face at several strengths.
 """
 
 from __future__ import annotations
@@ -19,6 +22,7 @@ import time
 from typing import Any
 
 from pyramids.analysis.cross_site import build_site_archetype_plans
+from pyramids.analysis.sensitivity import compute_minimum_workforce_cap, with_face_seating
 from pyramids.bounds.closed_form import compute_gravity_wall_equilibrium
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import (
@@ -31,6 +35,12 @@ from pyramids.core.schemas import (
     SimulatorConfig,
 )
 from pyramids.engine1.simulator import evaluate_plan
+
+KHUFU_PLANS = (
+    ("strict_w1a_v7", "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml"),
+    ("houdin_04b", "plans/baselines/04b-houdin-steelman-2shift.yaml"),
+    ("rosell_06b", "plans/baselines/06b-rosell-roig-steelman.yaml"),
+)
 
 
 def exp1_menkaure_granite_counterfactual() -> dict[str, Any]:
@@ -132,6 +142,43 @@ def exp1_menkaure_granite_counterfactual() -> dict[str, Any]:
             "verdict_at_22yr": r450.overall_physics_verdict,
         }
     return results
+
+
+def exp1b_menkaure_pounding_rate_sweep() -> list[dict[str, Any]]:
+    """Exp 1 cases A and B across the sourced dolerite-pounding band (primitives.yaml low/central/high)."""
+    root = repo_root()
+    prims = load_primitives(root)
+    mk = load_site("giza-menkaure", root)
+    plan = dict(build_site_archetype_plans(mk))["A_attested_ramp"]
+    plan = plan.model_copy(
+        update={
+            "disputed_assumptions": plan.disputed_assumptions.model_copy(update={"max_duration_years": 22.0})
+        }
+    )
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=False, stochastic_runs=0)
+    rough = mk.megaliths[0]
+    smooth = rough.model_copy(
+        update={"dressed_face_fraction": 0.54, "dressing_depth_cm": 1.65, "saw_fraction": 0.05}
+    )
+    band = prims.dolerite_pound_granite_cm3_per_hr
+    rows: list[dict[str, Any]] = []
+    for finish, meg in (("rough", rough), ("smoothed", smooth)):
+        for rate in (band.low, band.central, band.high):
+            p2 = prims.model_copy(
+                update={"dolerite_pound_granite_cm3_per_hr": band.model_copy(update={"central": rate})}
+            )
+            rep = evaluate_plan(mk.model_copy(update={"megaliths": [meg]}), p2, plan, cfg)
+            assert rep.engine2_report is not None
+            rows.append(
+                {
+                    "finish": finish,
+                    "pounding_cm3_per_hr": rate,
+                    "granite_prep_years": round(rep.engine2_report.granite_prep_years, 1),
+                    "total_years": round(rep.estimated_years_total, 1),
+                    "verdict_at_22yr": rep.detailed_verdict,
+                }
+            )
+    return rows
 
 
 def exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep() -> list[dict[str, Any]]:
@@ -273,7 +320,7 @@ def exp4_corrected_megalith_causeway_phase_diagram() -> dict[str, Any]:
                     )
                     plan_try = base_clean.model_copy(update={"megalith_plan": mp_try})
                     rep = evaluate_plan(site, prims, plan_try, cfg)
-                    if rep.overall_physics_verdict == "PASS":
+                    if rep.possible:
                         passing.append(
                             {
                                 "grade_pct": round(gr * 100.0, 1),
@@ -420,7 +467,7 @@ def exp5_200draw_t3_mc_with_rope_control(n_draws: int = 200, seed: int = 2027) -
             site_draw = khufu.model_copy(update={"megaliths": scaled_megs})
             rep = evaluate_plan(site_draw, prim_draw, plan, cfg)
             durations.append(rep.estimated_years_total)
-            if rep.overall_physics_verdict == "PASS":
+            if rep.possible:
                 pass_cnt += 1
             else:
                 for gk, gv in rep.gates.items():
@@ -577,6 +624,7 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
     targets = {
         "strict_w1a_v7": load_plan(root / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml"),
         "houdin_04b": load_plan(root / "plans/baselines/04b-houdin-steelman-2shift.yaml"),
+        "rosell_06b": load_plan(root / "plans/baselines/06b-rosell-roig-steelman.yaml"),
         "blind_funicular_v6": load_plan(
             root / "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml"
         ),
@@ -596,6 +644,7 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
         ),
         ("quarry_1_bench", {"quarry_active_benches": 1}),
         ("quarry_2_benches", {"quarry_active_benches": 2}),
+        ("quarry_3_benches", {"quarry_active_benches": 3}),
         ("quarry_4_benches", {"quarry_active_benches": 4}),
         ("shifts_1", {"shifts_per_day": 1}),
         ("shifts_2", {"shifts_per_day": 2}),
@@ -637,30 +686,142 @@ def exp7_disputed_assumptions_sensitivity() -> dict[str, list[dict[str, Any]]]:
                     "p50_years": round(st.p50_years, 2) if st else round(rep.estimated_years_total, 2),
                     "on_time_pct": round(100.0 * st.on_time_probability, 1) if st else 0.0,
                     "failing_gates": fails,
+                    "quarry_bound": rep.engine2_report.is_quarry_bound if rep.engine2_report else None,
+                    "headcount": rep.engine2_report.peak_total_headcount_required
+                    if rep.engine2_report
+                    else None,
                 }
             )
         out[pname] = plist
     return out
 
 
+def exp8_minimum_workforce_cap() -> dict[str, dict[str, Any]]:
+    """Lowest workforce cap (500-person steps) at which each representative plan still passes.
+
+    The reported headcount is what a plan uses at its own cap, not a minimum: apex lever crews expand to
+    fill the workforce available.
+    """
+    root = repo_root()
+    khufu = load_site("giza-khufu", root)
+    prims = load_primitives(root)
+    out: dict[str, dict[str, Any]] = {}
+    for name, rel in (
+        *KHUFU_PLANS,
+        ("blind_funicular_v6", "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml"),
+    ):
+        plan = load_plan(root / rel)
+        own_cap = plan.disputed_assumptions.peak_workforce
+        base = evaluate_plan(khufu, prims, plan, SimulatorConfig(supply_mode="coupled"))
+        found = compute_minimum_workforce_cap(khufu, prims, plan)
+        assert base.engine2_report is not None
+        out[name] = {
+            "own_cap": own_cap,
+            "headcount_at_own_cap": base.engine2_report.peak_total_headcount_required,
+            "years_at_own_cap": round(base.estimated_years_total, 2),
+            "verdict_at_own_cap": base.detailed_verdict,
+            "minimum_passing_cap": found[0] if found else None,
+            "years_at_minimum": round(found[1], 2) if found else None,
+        }
+    return out
+
+
+def exp9_rope_thickness() -> list[dict[str, Any]]:
+    """Does the rope gate (G4) hold if ropes may be at most 6.5, 8 or 11 cm thick?
+
+    6.5 cm: Lucas (1948) on the Tura rope. 8 cm: the same rope in Hall (2025), from undocumented personal
+    communication. 11 cm: the engine's unsourced default. Only G4 is reported, because each plan now has
+    other failures. `re_rigged` tries 20-60 granite ropes of 60 mm up to the limit in 5 mm steps.
+    """
+    root = repo_root()
+    khufu = load_site("giza-khufu", root)
+    base = load_primitives(root)
+    cfg = SimulatorConfig(supply_mode="coupled")
+    rows: list[dict[str, Any]] = []
+    for cap in (0.065, 0.08, 0.11):
+        field = base.engine.rope_diameter_cap_m
+        engine = base.engine.model_copy(
+            update={"rope_diameter_cap_m": field.model_copy(update={"central": cap})}
+        )
+        prims = base.model_copy(update={"engine": engine})
+        for name, rel in KHUFU_PLANS:
+            plan = load_plan(root / rel)
+            mp = plan.megalith_plan
+
+            def rope_gate(n: int, d: float, plan: Any = plan, prims: Any = prims) -> tuple[bool, float]:
+                ropes = plan.megalith_plan.model_copy(update={"rope_count": n, "rope_diameter_m": d})
+                rep = evaluate_plan(khufu, prims, plan.model_copy(update={"megalith_plan": ropes}), cfg)
+                g4 = rep.gates["G4"]
+                return not (g4.violations or g4.conditions), rep.gates["G4"].min_margin
+
+            sizes = [round(0.06 + 0.005 * k, 3) for k in range(11) if 0.06 + 0.005 * k <= cap + 1e-9]
+            tried = [(*rope_gate(n, d), n, d) for d in sizes for n in range(20, 61, 2)]
+            best = max(tried, key=lambda r: (r[0], r[1]))
+            rows.append(
+                {
+                    "plan": name,
+                    "max_rope_mm": round(cap * 1e3, 1),
+                    "planned_granite_ropes": f"{mp.rope_count} x {mp.rope_diameter_m * 1e3:.0f} mm",
+                    "rope_gate_as_planned": rope_gate(mp.rope_count, mp.rope_diameter_m)[0],
+                    "rope_gate_re_rigged": best[0],
+                    "best_granite_ropes": f"{best[2]} x {best[3] * 1e3:.0f} mm",
+                }
+            )
+    return rows
+
+
+def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
+    """What-if: verdicts if every wrap-around ramp were keyed to the pyramid face, at several strengths."""
+    root = repo_root()
+    khufu = load_site("giza-khufu", root)
+    prims = load_primitives(root)
+    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
+    rows: list[dict[str, Any]] = []
+    for name, rel in (
+        *KHUFU_PLANS[:1],
+        ("zero_sheave", "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"),
+        ("hybrid_02", "plans/baselines/02-hybrid-external-ramp.yaml"),
+    ):
+        for kpa in (0, 25, 50, 75, 100):
+            plan = load_plan(root / rel)
+            plan = with_face_seating(plan, kpa * 1e3) if kpa else plan
+            rep = evaluate_plan(khufu, prims, plan, cfg)
+            assert rep.stochastic_summary is not None
+            rows.append(
+                {
+                    "plan": name,
+                    "declared_seating_kpa": kpa,
+                    "verdict": rep.detailed_verdict,
+                    "failing_gates": [g for g, r in rep.gates.items() if r.violations],
+                    "years": rep.estimated_years_total,
+                    "p90_years": rep.stochastic_summary.p90_years,
+                    "on_time": rep.stochastic_summary.on_time_probability,
+                }
+            )
+    return rows
+
+
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v2.9 (subterranean-g8-wave3-wildcards-and-two-sided-feedback)",
+        "simulator_version": "v4.6 (conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
+        "exp1b_menkaure_pounding_rate_sweep": exp1b_menkaure_pounding_rate_sweep(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
         "exp3_bent_vs_red_pyramid": exp3_bent_vs_red_pyramid_load_summary(),
         "exp4_megalith_causeway_phase_diagram": exp4_corrected_megalith_causeway_phase_diagram(),
         "exp5_200draw_t3_mc_with_rope_control": exp5_200draw_t3_mc_with_rope_control(200, 2027),
         "exp6_viable_family_census": exp6_viable_family_census(),
         "exp7_disputed_assumptions_sensitivity": exp7_disputed_assumptions_sensitivity(),
+        "exp8_minimum_workforce_cap": exp8_minimum_workforce_cap(),
+        "exp9_rope_thickness": exp9_rope_thickness(),
+        "exp10_ramps_seated_on_the_face": exp10_ramps_seated_on_the_face(),
     }
     elapsed = time.perf_counter() - t0
-    payload["runtime_seconds"] = round(elapsed, 2)
 
     out_path = repo_root() / "reports" / "novel-insights-experiments.json"
     out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Ran all 7 v2.9 experiments in {elapsed:.2f} s -> {out_path}")
+    print(f"Ran all experiments in {elapsed:.2f} s -> {out_path}")
 
     print("\n=== EXP 1: Menkaure Granite Counterfactual (real 3,500 blocks, 22 yr reign cap) ===")
     for k, v in payload["exp1_menkaure_granite"].items():

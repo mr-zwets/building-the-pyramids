@@ -51,7 +51,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import constant_sensitivity_audit as csa  # noqa: E402
 
 ROOT = repo_root()
-MODULES = ["pyramids.engine1.gates", "pyramids.engine2.supply"]
+MODULES = csa.DEFAULT_MODULES
+
+# Engine 1 was a single gates.py up to this commit; the split into per-gate modules moved rules without
+# changing them. Rules that exist there are dated from that file, so the split does not re-date them.
+PRE_SPLIT_REV = "f0c8707"
+PRE_SPLIT_PATH = "src/pyramids/engine1/gates.py"
 
 _FIRED: set[int] = set()
 setattr(builtins, "_RULE_FIRED", _FIRED)  # noqa: B010 - instrumented engine source looks this name up
@@ -156,13 +161,16 @@ def _fails(rep: Any) -> bool:
 
 
 def _blame(path: str, line: int, rev: str) -> dict[str, str]:
+    # Rule line numbers come from the working tree, so blame the working-tree text, not the file at rev
+    cmd = ["git", "-C", str(ROOT), "blame", "--porcelain", "--contents", str(ROOT / path)]
+    if path == PRE_SPLIT_PATH:  # pre-split line numbers refer to the file at rev itself
+        cmd = cmd[:-2]
     out = subprocess.run(
-        ["git", "-C", str(ROOT), "blame", "--porcelain", "-L", f"{line},{line}", rev, "--", path],
-        capture_output=True,
-        text=True,
-        check=True,
+        [*cmd, "-L", f"{line},{line}", rev, "--", path], capture_output=True, text=True, check=True
     ).stdout
     sha = out.split()[0][:7]
+    if set(sha) == {"0"}:
+        return {"commit": "uncommitted", "version": "uncommitted", "summary": ""}
     summary = next((ln[8:] for ln in out.splitlines() if ln.startswith("summary ")), "")
     m = re.search(r"v\d+(\.\d+)?", summary)
     label = (
@@ -180,11 +188,15 @@ def _original_line_text(path: str, line: int, rev: str) -> str:
     evidence/engine-constants.yaml) rewrite rule conditions; tracing past them keeps rule dating stable.
     """
     cmd = ["git", "-C", str(ROOT), "blame", "--porcelain", "-L", f"{line},{line}"]
+    if path != PRE_SPLIT_PATH:
+        cmd += ["--contents", str(ROOT / path)]
     if (ROOT / ".git-blame-ignore-revs").exists():
         cmd += ["--ignore-revs-file", str(ROOT / ".git-blame-ignore-revs")]
     out = subprocess.run([*cmd, rev, "--", path], capture_output=True, text=True, check=True).stdout
     head = out.split("\n", 1)[0].split()
     sha, orig_line = head[0], int(head[1])
+    if set(sha) == {"0"}:
+        return (ROOT / path).read_text().splitlines()[line - 1].strip()
     orig_path = next((ln[9:] for ln in out.splitlines() if ln.startswith("filename ")), path)
     src = subprocess.run(
         ["git", "-C", str(ROOT), "show", f"{sha}:{orig_path}"], capture_output=True, text=True, check=True
@@ -209,6 +221,26 @@ def _introduced(paths: list[str], needle: str, rev: str) -> dict[str, str] | Non
         else ("v1" if re.match(r"Phase [0-3]|Evidence|init|Document", summary) else summary[:24])
     )
     return {"commit": sha, "version": label, "summary": summary[:90]}
+
+
+def _legacy_condition_lines() -> dict[str, list[int]]:
+    """Condition line numbers in the pre-split gates.py, keyed by condition text and message."""
+    src = subprocess.run(
+        ["git", "-C", str(ROOT), "show", f"{PRE_SPLIT_REV}:{PRE_SPLIT_PATH}"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    lines = src.splitlines()
+    out: dict[str, list[int]] = {}
+    for s in _rule_sites("legacy", src.encode()):
+        out.setdefault(f"{lines[s['cond_line'] - 1].strip()}|{s['message']}", []).append(s["cond_line"])
+    return out
+
+
+def _tracked(path: str, rev: str) -> bool:
+    cmd = ["git", "-C", str(ROOT), "cat-file", "-e", f"{rev}:{path}"]
+    return subprocess.run(cmd, capture_output=True).returncode == 0
 
 
 ENABLER_FIELDS = (
@@ -307,9 +339,28 @@ def main() -> None:
         csa._SOURCES[mod] = Path(path).read_bytes()
         sites += _rule_sites(mod, csa._SOURCES[mod])
     files = [str(Path(csa._FILES[m]).relative_to(ROOT)) for m in MODULES]
+    if PRE_SPLIT_PATH not in files:
+        files.append(PRE_SPLIT_PATH)
+    legacy = _legacy_condition_lines()
+    seen: Counter[str] = Counter()
     for s in sites:
         rel = str(Path(csa._FILES[s["module"]]).relative_to(ROOT))
         s["file"] = rel
+        if ".engine1." in s["module"]:
+            text = csa._SOURCES[s["module"]].decode().splitlines()[s["cond_line"] - 1].strip()
+            key = f"{text}|{s['message']}"
+            hits = legacy.get(key, [])
+            if seen[key] < len(hits):
+                line = hits[seen[key]]
+                seen[key] += 1
+                s["last_changed"] = _blame(PRE_SPLIT_PATH, line, PRE_SPLIT_REV)
+                cond_text = _original_line_text(PRE_SPLIT_PATH, line, PRE_SPLIT_REV)
+                s.update(_introduced([PRE_SPLIT_PATH], cond_text, PRE_SPLIT_REV) or s["last_changed"])
+                continue
+        if not _tracked(rel, args.rev):
+            s["last_changed"] = {"commit": "uncommitted", "version": "uncommitted", "summary": ""}
+            s.update(s["last_changed"])
+            continue
         s["last_changed"] = _blame(rel, s["cond_line"], args.rev)
         # Condition line as written before any ignored (behaviour-neutral) refactor commit.
         cond_text = _original_line_text(rel, s["cond_line"], args.rev)
@@ -445,7 +496,7 @@ def _markdown(
         "",
         f"Generated by `uv run python scripts/rule_ablation_audit.py`. Simulator source: `{rev}`. "
         "Coupled supply, no Micro-DES, no shocks, G8 off. A *rule* is one `*_violations.append(...)` call "
-        "site in `gates.py` / `supply.py`. A *rescue set* is a 1-minimal set of rules whose removal lets a "
+        "site in the Engine 1 gate modules / `supply.py`. A *rescue set* is a 1-minimal set of rules whose removal lets a "
         "plan pass (re-enabling any one of them makes it fail again). *Budget* rules are the G6/G7 rules "
         "(the BUDGET_EXCEEDED side of `detailed_verdict`); all others are *categorical*. "
         "*Introduced* is the first commit containing the rule's exact condition line (`git log -S`). "

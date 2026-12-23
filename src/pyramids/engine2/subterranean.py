@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 from typing import Literal
 
+from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     ConstructionPlan,
     GateResult,
@@ -47,6 +48,8 @@ def evaluate_subterranean_works(
     profile = labor_regime_factors(da.labor_regime)
     work_days_yr = da.working_days_per_year
     shifts = da.shifts_per_day
+    # Underground work is lamp-lit at any hour, so the open-air night penalty behind
+    # two_shift_daily_multiplier does not apply. 1.55 is uncited [verify in E3].
     daily_shift_mult = 1.0 if shifts == 1 else 1.55
     has_hardened_tech = "hardened_alloy_mechanical" in da.allowed_tech_tiers
     tech_speed_mult = 3.5 if has_hardened_tech else 1.0
@@ -328,41 +331,59 @@ def evaluate_subterranean_works(
 
     if is_cut_cover and eff_depth_m > 18.0:
         g8_violations.append(
-            f"Open cut-and-cover trenching is infeasible at {eff_depth_m:.1f} m depth (> 18.0 m Bronze-Age open-trench ceiling)"
+            soft(
+                f"Open cut-and-cover trenching is infeasible at {eff_depth_m:.1f} m depth (> 18.0 m Bronze-Age open-trench ceiling)"
+            )
         )
     if is_fire_set and not has_hardened_tech:
         g8_violations.append(
-            "Fire-setting in sedimentary limestone calcines CaCO3 into caustic quicklime (CaO) + lethal CO2 (valid only in crystalline igneous rock)"
+            soft(
+                "Fire-setting in sedimentary limestone calcines CaCO3 into caustic quicklime (CaO) + lethal CO2 (valid only in crystalline igneous rock)"
+            )
         )
     if n_extra_shafts > max_spaced_extra_shafts:
         g8_violations.append(
-            f"Declared {n_extra_shafts} extra ventilation shafts along {tunnel_len_m:.0f} m tunnel exceeds "
-            f"minimum 40 m surface-portal spacing ({max_spaced_extra_shafts} max)"
+            soft(
+                f"Declared {n_extra_shafts} extra ventilation shafts along {tunnel_len_m:.0f} m tunnel exceeds "
+                f"minimum 40 m surface-portal spacing ({max_spaced_extra_shafts} max)"
+            )
         )
     if sp.dewatering_method == "shaduf_staged_lift" and eff_depth_m > 15.0 and karst_seepage_m3_d >= 5.0:
         g8_violations.append(
-            f"Shaduf counterweighted poles cannot operate inside a {eff_depth_m:.1f} m deep vertical shaft (> 15 m ceiling)"
+            soft(
+                f"Shaduf counterweighted poles cannot operate inside a {eff_depth_m:.1f} m deep vertical shaft (> 15 m ceiling)"
+            )
         )
     if o2_endurance_hr < 4.0:
         g8_violations.append(
-            f"O2/CO2 gas trap: oil lamps extinguish in {o2_endurance_hr:.2f} h (< 4.0 h min) at "
-            f"{eff_blind_m:.0f} m blind heading ({sp.ventilation_strategy}); sink return_vent_shafts or use bellows"
+            soft(
+                f"O2/CO2 gas trap: oil lamps extinguish in {o2_endurance_hr:.2f} h (< 4.0 h min) at "
+                f"{eff_blind_m:.0f} m blind heading ({sp.ventilation_strategy}); sink return_vent_shafts or use bellows"
+            )
         )
     if karst_seepage_m3_d >= 5.0 and karst_seepage_m3_d > dewater_cap_m3_d:
         g8_violations.append(
-            f"Karst aquifer flooding: cavern floor ({cavern_floor_asl_m:.1f} m ASL) below flood water table "
-            f"({flood_wt_asl_m:.1f} m ASL) draws {karst_seepage_m3_d:.0f} m3/d > {dewater_cap_m3_d:.0f} m3/d "
-            f"({sp.dewatering_method}) dewatering capacity"
+            soft(
+                f"Karst aquifer flooding: cavern floor ({cavern_floor_asl_m:.1f} m ASL) below flood water table "
+                f"({flood_wt_asl_m:.1f} m ASL) draws {karst_seepage_m3_d:.0f} m3/d > {dewater_cap_m3_d:.0f} m3/d "
+                f"({sp.dewatering_method}) dewatering capacity"
+            )
         )
     if crown_fos < 1.20:
         g8_violations.append(
-            f"Subterranean crown-pillar rock-mass FoS={crown_fos:.2f} < 1.20 "
-            f"(span={sw.max_cavern_span_m:.1f} m at {eff_depth_m:.1f} m cover under {sigma_v_mpa:.2f} MPa)"
+            soft(
+                f"Subterranean crown-pillar rock-mass FoS={crown_fos:.2f} < 1.20 "
+                f"(span={sw.max_cavern_span_m:.1f} m at {eff_depth_m:.1f} m cover under {sigma_v_mpa:.2f} MPa)",
+                hard_if=crown_fos < 1.0,
+            )
         )
     if roof_delam_fos < 1.05:
         g8_violations.append(
-            f"Bedded limestone roof delamination FoS={roof_delam_fos:.2f} < 1.05 "
-            f"(bending {roof_bend_mpa:.2f} MPa across {sw.max_cavern_span_m:.1f} m unpropped span)"
+            soft(
+                f"Bedded limestone roof delamination FoS={roof_delam_fos:.2f} < 1.05 "
+                f"(bending {roof_bend_mpa:.2f} MPa across {sw.max_cavern_span_m:.1f} m unpropped span)",
+                hard_if=roof_delam_fos < 1.0,
+            )
         )
     if total_sub_years > max_yr:
         g8_violations.append(

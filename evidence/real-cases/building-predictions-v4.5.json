@@ -1,0 +1,106 @@
+{
+  "engine_version": "v4.5",
+  "set": "correction",
+  "predictions": [
+    {
+      "case": "A1",
+      "quantity": "time for one dressed face",
+      "unit": "h",
+      "low": 90.0,
+      "central": 187.5,
+      "high": 450.0,
+      "informative": false,
+      "note": "andesite as granite; edges ignored"
+    },
+    {
+      "case": "A1",
+      "quantity": "time for three faces",
+      "unit": "h",
+      "low": 270.0,
+      "central": 562.5,
+      "high": 1350.0,
+      "informative": false,
+      "note": "andesite as granite; edges ignored"
+    },
+    {
+      "case": "A2/dimension",
+      "quantity": "labour per cubic yard, all trades",
+      "unit": "days",
+      "low": 1.39,
+      "central": 2.184,
+      "high": 3.823,
+      "informative": true,
+      "note": "limestone rate for gneiss; no powder"
+    },
+    {
+      "case": "A2/rubble",
+      "quantity": "labour per cubic yard, all trades",
+      "unit": "days",
+      "low": 1.39,
+      "central": 2.184,
+      "high": 3.823,
+      "informative": true,
+      "note": "the engine has one rate for both"
+    },
+    {
+      "case": "B1",
+      "quantity": "turfs cut, moved and placed",
+      "unit": "per man-hour",
+      "low": 6.186,
+      "central": 8.247,
+      "high": 12.887,
+      "informative": true,
+      "note": "8 to 10 h day assumed"
+    },
+    {
+      "case": "B2",
+      "quantity": "daily volume of the gang of 14",
+      "unit": "m3/day",
+      "low": 16.8,
+      "central": 22.4,
+      "high": 28.0,
+      "informative": true,
+      "note": "the engine ignores haul length"
+    },
+    {
+      "case": "B2",
+      "quantity": "round trip",
+      "unit": "min",
+      "low": 3.074,
+      "central": 3.842,
+      "high": 5.123,
+      "informative": true,
+      "note": "walking only, at the engine's top speed; no loading"
+    },
+    {
+      "case": "C2",
+      "quantity": "masonry laid per day by the gang of 19",
+      "unit": "m3/day",
+      "low": 11.4,
+      "central": 15.2,
+      "high": 19.0,
+      "informative": true,
+      "note": "10 h day"
+    },
+    {
+      "case": "D2",
+      "quantity": "time to lift 0.75 m",
+      "unit": "min",
+      "low": 27.9,
+      "central": 30.0,
+      "high": 32.423,
+      "informative": true,
+      "note": "engine: one course step, any mass"
+    },
+    {
+      "case": "D2",
+      "quantity": "time to lift and place",
+      "unit": "min",
+      "low": 49.15,
+      "central": 55.0,
+      "high": 62.423,
+      "informative": true,
+      "note": ""
+    }
+  ]
+}

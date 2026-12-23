@@ -1,0 +1,386 @@
+[
+ {
+  "id": "H01-rapanui-moai-replica",
+  "title": "Easter Island moai replica (concrete), wooden A-type sledge, three transport trials, 1998",
+  "source_url": "https://www.eisp.org/544/",
+  "source_citation": "Van Tilburg, J.A. & Ralston, T. (2005), 'Megaliths and Mariners: Experimental Archaeology on Easter Island', edited web version, Easter Island Statue Project (posted 2009).",
+  "load_kg": 10000,
+  "load_note": "10 metric ton concrete statue. Sledge mass NOT reported (two eucalyptus trunks plus crossbeams).",
+  "slope": null,
+  "slope_note": "See sub_conditions; level-pull slope is not reported.",
+  "surface": "See sub_conditions",
+  "device": "Wooden sledge of two eucalyptus trunks in a tight V with a lashed crossbeam",
+  "distance_m": null,
+  "rope_arrangement": "Two parallel pull lines",
+  "people_or_animals": "people (mixed men and women, untrained to semi-trained; women the larger part)",
+  "sub_conditions": [
+   {
+    "sub_id": "a",
+    "description": "Free wooden rollers on parallel eucalyptus rails, statue face up, extra people with levers tending rollers",
+    "slope": null,
+    "slope_note": "not reported",
+    "distance_m": 5
+   },
+   {
+    "sub_id": "b",
+    "description": "Rollers lashed to the sledge so that they act as sliders; sliding on de-barked eucalyptus rails laid on the ground; no lubricant reported for this trial",
+    "slope": null,
+    "slope_note": "not reported",
+    "distance_m": null
+   },
+   {
+    "sub_id": "c",
+    "description": "Statue face down; ramp with spaced transverse wooden rungs ('canoe ladder'), lubricated with water and banana-stump liquid; no rollers",
+    "slope": 0.08,
+    "distance_m": 20
+   }
+  ],
+  "what_is_measured": [
+   "number of haulers used",
+   "friction coefficient (b)",
+   "speed (a)",
+   "time to cover the ramp distance (c)",
+   "length of single pulls (b)"
+  ],
+  "given_crew": null,
+  "famous": true,
+  "quality": "high - published by the experimenters, several conditions; sledge mass and level-ground slope missing"
+ },
+ {
+  "id": "H02-stonehenge-sarsen-greased-slipway",
+  "title": "Stonehenge Great Trilithon upright replica on greased timber slipway (Richards and Whitby, BBC/NOVA)",
+  "source_url": "https://www.thebritishacademy.ac.uk/documents/3921/92p231.pdf",
+  "source_citation": "Richards, J. & Whitby, M. (1997), 'The Engineering of Stonehenge', Proceedings of the British Academy 92, 231-256.",
+  "load_kg": 41000,
+  "load_note": "40 t concrete stone plus oak sledge estimated at 1 t.",
+  "slope": null,
+  "slope_note": "See sub_conditions",
+  "surface": "Pairs of about 200 mm square timber rails, 750 mm apart, set into solid chalk; proprietary Shell slipway grease, renewed between pulls. Sledge is an oak slab about 5 m x 1 m x 0.3 m with keel.",
+  "device": "sledge on greased timber rails",
+  "distance_m": 30,
+  "distance_note": "Length of the prepared slipway.",
+  "rope_arrangement": "Ropes pulled by four coordinated teams; exact rope count not reported in the text",
+  "people_or_animals": "people (volunteers, both sexes, mixed ages and strength; mean mass estimated near 75 kg)",
+  "sub_conditions": [
+   {
+    "sub_id": "up",
+    "description": "hauled uphill",
+    "slope": 0.05
+   },
+   {
+    "sub_id": "down",
+    "description": "hauled downhill",
+    "slope": -0.05
+   }
+  ],
+  "what_is_measured": [
+   "number of haulers used, uphill",
+   "number of haulers used, downhill",
+   "speed (qualitative)",
+   "total distance hauled in one day"
+  ],
+  "given_crew": null,
+  "famous": true,
+  "quality": "high - engineering paper by the experimenters; no direct force record for the full-scale pull"
+ },
+ {
+  "id": "H03-ramioul-two-stones-on-logs",
+  "title": "Prehistosite de Ramioul (Belgium) 1994: two rough stone slabs pulled directly on log rollers",
+  "source_url": "https://pragmasoft.be/fr/wp-content/uploads/2025/06/allee_couverte_megalithique.pdf",
+  "source_citation": "Poissonnier, B. & Collin, F., 'Une allee couverte megalithique (construction experimentale)', trials of July and September 1994, sections 1.2-1.3.",
+  "load_kg": null,
+  "load_note": "See sub_conditions; masses are the authors' estimates from dimensions (density 2.7 assumed).",
+  "slope": null,
+  "slope_note": "Route described as a slight rise with a chicane and some steps; gradient NOT quantified.",
+  "surface": "Regular pine rollers 16-20 cm diameter (also some debarked logs 25-30 cm), about 7 in use, no rails, no sledge; ground differs by sub_condition",
+  "device": "rollers directly under the stone",
+  "distance_m": 100,
+  "distance_note": "'about a hundred metres' in total; moved in steps of up to 6 m",
+  "rope_arrangement": "One plant-fibre rope, 20 mm diameter, noose around the block",
+  "people_or_animals": "people (type per sub_condition; many are children, ages not reported)",
+  "sub_conditions": [
+   {
+    "sub_id": "A-gravel",
+    "load_kg": 3000,
+    "description": "stone A, on gravel, pulled by women and children"
+   },
+   {
+    "sub_id": "A-asphalt",
+    "load_kg": 3000,
+    "description": "stone A, on asphalt, pulled by children; adults only push at the start"
+   },
+   {
+    "sub_id": "B-gravel",
+    "load_kg": 1000,
+    "description": "stone B, on gravel, pulled by children and adults"
+   },
+   {
+    "sub_id": "B-asphalt",
+    "load_kg": 1000,
+    "description": "stone B, on asphalt, pulled by children"
+   }
+  ],
+  "what_is_measured": [
+   "minimum number of pullers, by type",
+   "elapsed time for the haul including preparation and pauses"
+  ],
+  "given_crew": null,
+  "famous": false,
+  "quality": "medium - authors report a minimum crew per surface, but pullers include children and the slope is not quantified"
+ },
+ {
+  "id": "H04-ramioul-cover-slab",
+  "title": "Prehistosite de Ramioul (Belgium) 1994: large cover slab on rollers and round-log rails",
+  "source_url": "https://pragmasoft.be/fr/wp-content/uploads/2025/06/allee_couverte_megalithique.pdf",
+  "source_citation": "Poissonnier, B. & Collin, F., 'Une allee couverte megalithique (construction experimentale)', section 4 and 5.2.",
+  "load_kg": 11000,
+  "load_note": "Mass stated as 11 t. The printed dimensions (4.65 x 0.55 x 0.45 m) would give only about 3 t at density 2.7, so one of the figures is wrong in the source, possibly a dimension misprint.",
+  "slope": null,
+  "slope_note": "NOT quantified; the final part was uphill on rough ground",
+  "surface": "Pine rollers 25 cm diameter (12 in use at best) on rails made of 25 cm round pine logs, wedged",
+  "device": "rollers on rails, no sledge",
+  "distance_m": null,
+  "distance_note": "not reported",
+  "rope_arrangement": "One plant-fibre rope 20 mm, later a second rope giving three pulling strands",
+  "people_or_animals": "people (type not reported)",
+  "what_is_measured": [
+   "number of pullers needed in the best conditions",
+   "number of helpers around the slab"
+  ],
+  "given_crew": null,
+  "famous": false,
+  "quality": "low - mass and dimensions disagree in the source; slope and distance not reported"
+ },
+ {
+  "id": "H05-west-sumba-capstones",
+  "title": "West Sumba (Indonesia): two traditional capstone pulls recorded by an ethnoarchaeologist",
+  "source_url": "https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/2617/etd2810.pdf",
+  "source_citation": "Adams, R.L. (2007), The Megalithic Tradition of West Sumba, Indonesia: An Ethnoarchaeological Investigation of Megalith Construction, PhD thesis, Simon Fraser University, chapter IV (PDF pages 167-171).",
+  "load_kg": null,
+  "load_note": "See sub_conditions; masses are approximate estimates by the author. Sledge mass not reported.",
+  "slope": null,
+  "slope_note": "NOT reported; terrain described as rough topography in general",
+  "surface": "Earth path; coconut-wood sledge (tena watu, in Kodi about 3 m x 2 m) pulled over wooden rollers; lubricant not reported",
+  "device": "sledge over wooden rollers",
+  "distance_m": null,
+  "rope_arrangement": "Forest vines; number of lines not reported",
+  "people_or_animals": "people (clan members, relations and friends)",
+  "sub_conditions": [
+   {
+    "sub_id": "Anakalang",
+    "load_kg": 10000,
+    "distance_m": 2000,
+    "description": "large capstone, quarry to village"
+   },
+   {
+    "sub_id": "Wainyapu",
+    "load_kg": 5000,
+    "distance_m": 500,
+    "description": "capstone, quarry to tomb site"
+   }
+  ],
+  "what_is_measured": [
+   "number of people pulling",
+   "duration"
+  ],
+  "given_crew": null,
+  "famous": false,
+  "quality": "medium - first-hand observation by the author, but masses estimated, ceremonial crew size, slope missing"
+ },
+ {
+  "id": "H06-naga-chiechama-2018",
+  "title": "Angami Naga ceremonial stone pull, Chiechama to Chiephobozou (Nagaland, India), December 2018",
+  "source_url": "WITHHELD: the article title and link reveal part of the outcome; both are in the sealed file",
+  "source_citation": "EastMojo news report, 5 December 2018 (title withheld, see sealed file)",
+  "load_kg": 14600,
+  "load_note": "Stone 12 tons (ton type not stated, taken as metric) + wooden sledge ('Likre') about 2,000 kg + five men standing on it, given as about 600 kg.",
+  "slope": null,
+  "slope_note": "NOT reported (hill country)",
+  "surface": "NOT reported; use of rollers or lubricant not reported",
+  "device": "wooden sledge",
+  "distance_m": 3000,
+  "rope_arrangement": "NOT reported",
+  "people_or_animals": "people",
+  "what_is_measured": [
+   "number of people involved",
+   "duration"
+  ],
+  "given_crew": null,
+  "famous": false,
+  "quality": "low - news report, load itemised but slope and surface missing, ceremonial crew size"
+ },
+ {
+  "id": "H07-japan-1908-megalith",
+  "title": "Japanese megalith hauled on a sleigh with iron chains, 1908 (Kida 1912, as cited by Velson and Clark 1975)",
+  "source_url": "https://escholarship.org/uc/item/4kb6j9bs",
+  "source_citation": "Velson, J.S. & Clark, T.C. (1975), 'Transport of Stone Monuments to the La Venta and San Lorenzo Sites', Contributions of the UC Archaeological Research Facility 24, pp. 10 and 14, citing Kida (1912: 5). Primary source not opened.",
+  "load_kg": 140600,
+  "load_note": "Given as 155 tons on p. 10 and 159 tons on p. 14, ton type not stated. 140,600 kg assumes 155 US short tons (the unit used elsewhere in the paper); range 140,600 to 161,500 kg. Sleigh mass not reported.",
+  "slope": null,
+  "slope_note": "NOT reported",
+  "surface": "NOT reported",
+  "device": "sleigh (sledge)",
+  "distance_m": 3034,
+  "distance_note": "3,318 yards",
+  "rope_arrangement": "iron chains; number not reported",
+  "people_or_animals": "people",
+  "what_is_measured": [
+   "number of haulers",
+   "duration in days",
+   "mean progress per day"
+  ],
+  "given_crew": null,
+  "famous": false,
+  "quality": "low - second-hand citation, surface and slope missing, load given with two values"
+ },
+ {
+  "id": "H08-ucl-gordon-square-2016",
+  "title": "UCL Gordon Square sledge trial, London, 2016",
+  "source_url": "https://www.livescience.com/55106-stonehenge-experiment-how-massive-stones-were-moved.html",
+  "source_citation": "'Heave-Ho! Stonehenge Experiment May Show How Monument Was Built', Live Science, 2016, with statements by the organiser B. Harris (UCL).",
+  "load_kg": 1000,
+  "load_note": "'1-ton stone block'; ton type not stated and sledge mass NOT reported.",
+  "slope": null,
+  "slope_note": "NOT reported (city square lawn)",
+  "surface": "Static trackway of sawn wooden logs laid on grass, not used as rollers; lubricant not reported",
+  "device": "Y-shaped sycamore sledge",
+  "distance_m": null,
+  "distance_note": "'short trackway', length not reported",
+  "rope_arrangement": "NOT reported",
+  "people_or_animals": "people (students)",
+  "what_is_measured": [
+   "number of haulers needed",
+   "speed"
+  ],
+  "given_crew": null,
+  "famous": true,
+  "quality": "medium - well-defined small trial, but only a press report could be opened; sledge mass missing"
+ },
+ {
+  "id": "H09-fujiidera-shura-1978",
+  "title": "Replica of the large Mitsuzuka shura sledge, Fujiidera (Osaka), 3 September 1978, several track types",
+  "source_url": "https://www.ne.jp/asahi/fudoki/fujiidera/06)bunkazai/3)syura/syura.htm",
+  "source_citation": "Web Fudoki Fujiidera, 'Shura' (local history site); Fujiidera City, 'Shura wo hiku (No. 8)', from Koho Fujiidera 258 (1990), https://www.city.fujiidera.lg.jp/soshiki/kyoikuiinkai/bunkazaihogo/koramukodaikaranomemessezi/shuranohanasi/1387356310797.html ; Aomori City Library, Aomori Rekishi Trivia no. 539 (2023), https://www.library.city.aomori.aomori.jp/aomoricity_history/trivia/501-/539.pdf",
+  "load_kg": 14000,
+  "load_note": "14 t granite block. Mass of the replica sledge NOT reported (the excavated original is given as 3.2 t in Shimotsuma et al. 2011, Tribology Online 6(3), and is 8.75 m long).",
+  "slope": null,
+  "slope_note": "NOT reported (river flood plain; asphalt road for sub_condition d)",
+  "surface": "See sub_conditions",
+  "device": "Y-shaped oak sledge (replica from two bolted timbers)",
+  "distance_m": null,
+  "rope_arrangement": "Tug-of-war ropes; the number of ropes varied between trials",
+  "people_or_animals": "people (citizens, middle-school pupils, soldiers; mix varied between trials)",
+  "sub_conditions": [
+   {
+    "sub_id": "a",
+    "description": "sledge directly on the river-plain ground, no track, no lubricant"
+   },
+   {
+    "sub_id": "b",
+    "description": "sledge on a log road (kinbamichi) of logs laid at 80 cm spacing, dry"
+   },
+   {
+    "sub_id": "c",
+    "description": "same log road with salad oil as lubricant"
+   },
+   {
+    "sub_id": "d",
+    "description": "sledge on wooden rollers placed on an asphalt road"
+   }
+  ],
+  "what_is_measured": [
+   "outcome of the pull for each crew size tried",
+   "advance per minute or per shouted pull",
+   "number of haulers on rollers and speed",
+   "pull force on rollers relative to pull force on bare ground"
+  ],
+  "given_crew": null,
+  "famous": false,
+  "quality": "high - same load on several surfaces, three independent local sources; sledge mass and slope missing"
+ },
+ {
+  "id": "H10-ox-pair-stoneboat-2011",
+  "title": "Pair of oxen pulling one log by three hitching methods, logged pull meter, 2011",
+  "source_url": "https://draftanimalforum.org/forums/topic/ox-logging-and-ground-skidding-draft-measurement-video/",
+  "source_citation": "Harrigan, T. and others, 'Ox logging and ground skidding draft measurement video', Draft Animal Power Forum archive, July 2011.",
+  "load_kg": null,
+  "load_note": "See sub_conditions",
+  "slope": null,
+  "slope_note": "NOT reported",
+  "surface": "Forest ground; soil type, moisture and litter NOT reported; no lubricant",
+  "device": "See sub_conditions",
+  "distance_m": null,
+  "rope_arrangement": "Chain hitch; hitch angle estimated by the experimenter as about 15 degrees above horizontal (another poster assumes 10)",
+  "people_or_animals": "animals (oxen 'Will and Abe'; body mass NOT reported)",
+  "sub_conditions": [
+   {
+    "sub_id": "stoneboat",
+    "load_kg": 556,
+    "description": "12 ft log of 1,050 lb carried on an 8 ft stone boat of 175 lb (flat wooden sled), rear end of log off the ground"
+   },
+   {
+    "sub_id": "tongs",
+    "load_kg": 476,
+    "description": "same log dragged on the ground with logging tongs"
+   },
+   {
+    "sub_id": "choker",
+    "load_kg": 476,
+    "description": "same log dragged on the ground with a choker chain"
+   }
+  ],
+  "what_is_measured": [
+   "mean pull force (lbf)",
+   "friction coefficient derived by the experimenter"
+  ],
+  "given_crew": "2 oxen (outcome is force, not crew)",
+  "famous": false,
+  "quality": "medium - instrumented at 5 readings per second by an experienced tester, but a forum post and a log rather than a stone"
+ },
+ {
+  "id": "H11-morbihan-block-2010",
+  "title": "Petit Mont / Gavrinis programme (Brittany), 4.2 t stone block on rollers and wooden rails, July 2010",
+  "source_url": "https://www.lapresse.ca/voyage/destinations/europe/france/201007/20/01-4299652-comprendre-le-mystere-des-megalithes-bretonsavec-une-corde.php",
+  "source_citation": "Agence France-Presse, 'Comprendre le mystere des megalithes bretons... avec une corde', La Presse, 20 July 2010 (programme led by C. Chaigneau).",
+  "load_kg": 4200,
+  "load_note": "Block mass as stated; no sledge mentioned.",
+  "slope": null,
+  "slope_note": "NOT reported",
+  "surface": "Log rollers on wooden rails; roller diameter not reported; levers also mentioned",
+  "device": "rollers on rails",
+  "distance_m": null,
+  "distance_note": "The distance per trial is part of the result",
+  "rope_arrangement": "A rope tied to the block; number of strands not reported",
+  "people_or_animals": "people (holidaymakers, families including children)",
+  "what_is_measured": [
+   "distance and elapsed time of the first trial",
+   "distance and elapsed time of the fifth trial"
+  ],
+  "given_crew": 30,
+  "given_crew_note": "'une trentaine' (about thirty), whoever attended the public session",
+  "famous": false,
+  "quality": "medium - timed trials, but a press report; elapsed time includes roller handling"
+ },
+ {
+  "id": "H12-komakino-light-sledge-2004",
+  "title": "Komakino stone circle (Aomori, Japan): light wooden sledge up a hill route, October 2004",
+  "source_url": "https://www.library.city.aomori.aomori.jp/aomoricity_history/trivia/501-/539.pdf",
+  "source_citation": "Kodama, D., 'Kanjo resseki no sekizai unpan', Aomori Rekishi Trivia no. 539, Aomori City Library, 27 January 2023.",
+  "load_kg": 90,
+  "load_note": "Stone about 90 kg; sledge mass NOT reported.",
+  "slope": null,
+  "slope_note": "Route 1, uphill from the Arakawa river to the site, described as the gentler of two routes with some steep parts; mean gradient and height gain NOT reported in this source",
+  "surface": "Bare natural ground, muddy in places; no track, no rollers, no lubricant reported",
+  "device": "wooden sledge",
+  "distance_m": 995,
+  "rope_arrangement": "NOT reported",
+  "people_or_animals": "people (field workers)",
+  "what_is_measured": [
+   "elapsed time for the whole route"
+  ],
+  "given_crew": 4,
+  "given_crew_note": "The source does not say how the crew size was chosen.",
+  "famous": false,
+  "quality": "medium - planned archaeological trial with a measured route, but a summary by the excavator; gradient missing, load very light"
+ }
+]

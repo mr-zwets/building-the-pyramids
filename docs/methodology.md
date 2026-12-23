@@ -1,7 +1,7 @@
 # Methodology: Adversarial Co-Evolution & Lessons on LLM Red-Teaming Blind Spots
 
 This document describes the **Adversarial Co-Evolution Loop** used to build, stress-test, and audit
-**Building the Pyramids** (`Simulator v1 → v3.2`) — including our most valuable empirical lesson
+**Building the Pyramids** (`Simulator v1 → v3.2`, with later entries in [findings.md](findings.md)) — including our most valuable empirical lesson
 from `v3.2`: **what automated LLM-on-LLM red-teaming catches well, and where fresh cold-read domain
 scrutiny immediately breaks it.**
 
@@ -38,7 +38,7 @@ and [docs/physical-model.md](physical-model.md)):
 
 1. **Decouple Physics from Orthodoxy (Two-Axis Verdict):** Every plan receives two independent
    verdicts:
-   - *Physical Feasibility:* `PASS | MARGINAL | HARD_FAIL` across macro gates `G1–G7` (+ optional
+   - *Physical Feasibility:* `PASS | CONDITIONAL | MARGINAL | BUDGET_EXCEEDED | PHYSICALLY_BLOCKED` across macro gates `G1–G7` (+ optional
      `G8`), 2D `SimPy`/`shapely` Micro-DES, and 100-seed Monte Carlo shocks.
    - *Archaeological Concordance:* `ATTESTED | NOVEL_COMPATIBLE | TENSIONED | ANACHRONISTIC`
      (diagnostic only — never a gate failure).
@@ -164,7 +164,7 @@ cold-read domain engineering scrutiny**.
 | **v2.3 → v2.5** | AI Audit Rounds 3–4 + Site #11 | Ground-fed rig timber (`z_top`), 3D internal slipway reach, cedar beam bending, continuous 4-face spiral pitch, Khafre temple dossier | Mapped `120 → 200 → 400 → 800 t` megalith transition; reached `0` internal `P0`s on mainstream benchmarks |
 | **v2.5 → v2.7** | **Wildcard Waves 1–2 + Dissent** | **16 untested-branch bugs** (`LEVER_TIER`, `ROLLING_CRADLE`, `oxen_team`, `WATER_LOCK`, `IER`, T3 scaling) + **2 dissent fixes** | Mapped water-lock (`<= 6.1 m` head, `<= 60 m` catchment), arid geopolymer (`184 kt` kiln floor), & `1-bench × 1-shift` walls |
 | **v2.7 → v3.1** | **Gate `G8` + Wave 3 + AI Audit Round 5** | **14 whistleblower/audit catches** + **5 dissent fixes** (`+1.8 m` *Akhet* water table, Saqqara `59 m` ASL, `W1a` gating of New Kingdom methods, `40 m` shaft spacing, unified `G8 ↔ G7`) | Separated dry Saqqara (`28 m` Djoser shaft) from flooded `45 m` Giza shafts; quantified Djoser's `5.7 km` labyrinth & Khufu's Course-20 seal window |
-| **v3.1 → v3.2** | **Zero-History 3-Critic Cold-Read Audit** | **10 field-rigging, geography & energy bugs** (true North-to-South `42.9 m` Grand Gallery termination, `FLANK_TRACK`/`ROLLING_CRADLE` kinematics, loose `rolling_wood` > 10% runaway & oak crushing, `0.51 m` step-tread footing, `4.5 m` capstan spacing, `4×` quarry-hauler energy under-bill, `1.35×` 2-shift twilight overhead, cracked-base toe bearing) | **All 3 classic Khufu families survived cleanly (`~15.6k` site HC matching Heit el-Ghurab); simulator-artifact Wildcards (#1, #4, #7, #9, #10, #11-rollers) rightly broke; all "Peer-Reviewed" hype stripped.** |
+| **v3.1 → v3.2** | **Zero-History 3-Critic Cold-Read Audit** | **10 field-rigging, geography & energy bugs** (true North-to-South `42.9 m` Grand Gallery termination, `FLANK_TRACK`/`ROLLING_CRADLE` kinematics, loose `rolling_wood` > 10% runaway & oak crushing, `0.51 m` step-tread footing, `4.5 m` capstan spacing, `4×` quarry-hauler energy under-bill, `1.35×` 2-shift twilight overhead, cracked-base toe bearing) | **All 3 classic Khufu families survived cleanly (the `~15.6k` headcount entered the Heit el-Ghurab range only through a parameter change, and is not the plan's minimum); simulator-artifact Wildcards (#1, #4, #7, #9, #10, #11-rollers) rightly broke; all "Peer-Reviewed" hype stripped.** |
 
 ---
 
@@ -197,6 +197,9 @@ cold-read domain engineering scrutiny**.
    (or a human), in a fresh session, has reviewed its diff together with the re-run
    `constant_sensitivity_audit.py` and `rule_ablation_audit.py` reports. Chained engine commits
    minutes apart cannot be reviewed; batch them instead.
+   **Exception, 2026-12-23:** `v4.1` to `v4.6` were committed to `main` **before** such a review, with the owner's agreement, so
+   that the work was not only on one disk. Only Claude models have reviewed them. The review diff starts at the tag
+   `review-base-v4.0`. The versions are in one commit because the per-version snapshots were lost.
 8. **Log enablers next to bans.** Every new plan option or mechanism (e.g. `lever_inching`, v3.3)
    appears in the enabling-options ledger of `reports/rule-ablation-audit.md` with the verdicts of
    the plans that use it, so a version that adds bans for some readings and options for others is

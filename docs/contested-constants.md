@@ -10,7 +10,10 @@ explicit `[low, central, high]` range"* to the engine code itself, which `eviden
 The audit was first run on a clean, frozen checkout of commit `e02a15b` (Simulator v3.2); Sections
 3.1–3.4 report those numbers. It was re-run on `cadedb2` (v3.3) with identical joint pass fractions
 for all 29 pre-existing Khufu plans (Section 3.5); the files in `reports/` hold the v3.3 run. No
-engine file was modified. A companion rule-ablation audit (Section 3.6) asks the question this
+engine file was modified. **Line references below are to those commits:** `gates.py` has since been
+split into one module per gate (`engine1/g1_mass.py` … `g6_throughput.py`, shared helpers in
+`gate_common.py`), and most of these constants now live in `evidence/engine-constants.yaml` (4 of 37 sourced as of
+2026-12-22). The verdicts and pass fractions below predate `v4.1` and `v4.2`; current ones are in [constant-sensitivity-audit-joint.md](../reports/constant-sensitivity-audit-joint.md). A companion rule-ablation audit (Section 3.6) asks the question this
 audit cannot: whether each categorical *rule* should exist at all.
 
 ## 1. Reproduction
@@ -204,6 +207,9 @@ Locations are at `e02a15b`. The audit script matches by source line, not line nu
 
 ### 4.4 Throughput, shifts and durations (`G6`)
 
+> `v4.2` replaced the two site-wide earthwork rates below with output per worker (`1.6` loose, `0.8 m³` masonry
+> a day), a crew share (`0.10` of the workforce cap) and room per worker (`10 m²`). All four are unsourced.
+
 | Group | Value | Location | Flips ±10/±25 | ΔYears | ΔHC | Why contested |
 |---|---:|---|---:|---:|---:|---|
 | `shift_heat_factor_1shift` | `0.85` | `gates.py:1894`, `supply.py:364` | 1 / 3 | 22.2 | 14% | Fraction of a shift that is productive. Changes duration linearly for every plan. |
@@ -232,7 +238,7 @@ physics, but their values are also unsourced. The default (fall-through) profile
 
 ## 5. Headcount Calibration Is Circular
 
-`key-insights-and-caveats.md` reports that the Strict W1a build needs `~15.6k` people, "aligning
+`key-insights-and-caveats.md` at `v3.2` reported that the Strict W1a build needs `~15.6k` people, "aligning
 directly with Lehner's `15,000–25,000` Heit el-Ghurab estimate". The same plan's headcount across
 simulator versions:
 

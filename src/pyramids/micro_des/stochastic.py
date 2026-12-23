@@ -18,6 +18,7 @@ from pyramids.core.schemas import (
     SiteDossier,
     StochasticSummary,
 )
+from pyramids.engine2.ramp_kinematics import _ramp_channels
 
 
 def run_stochastic_shocks(
@@ -38,7 +39,7 @@ def run_stochastic_shocks(
     del primitives
     rng = np.random.default_rng(seed)
 
-    min_lanes = min(p.lanes_up * len(p.active_faces) for p in plan.lifting_phases)
+    min_lanes = min(p.lanes_up * _ramp_channels(p) for p in plan.lifting_phases)
     has_single_lane_bidir = any(p.lanes_down == 0 for p in plan.lifting_phases)
     brittleness = 1.35 if (min_lanes == 1 or has_single_lane_bidir) else 1.0
 

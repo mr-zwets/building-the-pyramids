@@ -41,7 +41,10 @@ any values still pending direct PDF table extraction.
 - **Friction (`Fall et al. 2014`, *PRL* 112:175502):** Dry sand `[0.50, 0.57, 0.62]`; optimally wet
   sand `[0.28, 0.31, 0.35]` (~50% reduction via capillary bridges).
 - **Cordage (`Tura Cave specimen`, `Arnold 1991`, `Parry 2004`):** Aged 8 cm papyrus cable ~88–90 kN
-  breaking load (~18 MPa gross); halfa/date-palm 3.2–3.8 cm rope ~49–83 kN (~45–70 MPa); bounded
+  breaking load (~18 MPa gross); date unknown per Lucas (1948, p. 161),
+  radiocarbon `2130 ± 150` years per Barker & Mackey (1961, cited second-hand in Hall 2025), so not Old
+  Kingdom; Lucas measured the rope at about 2.5 in (6.4 cm), which at the same load would give ~28 MPa,
+  not ~18 (`[verify in E3]`, primitive unchanged); halfa/date-palm 3.2–3.8 cm rope ~49–83 kN (~45–70 MPa); bounded
   `[18, 35, 55] MPa`.
 - **Timbers (`Wood Database`, `PROTA/CIRAD`):** *Cedrus libani* MOR `[76, 82, 94] MPa` (density
   520 kg/m³); *Acacia nilotica* compression parallel `[44, 52.5, 103] MPa`.

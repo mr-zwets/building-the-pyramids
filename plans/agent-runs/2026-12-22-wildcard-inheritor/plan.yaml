@@ -1,0 +1,111 @@
+plan_id: p3-inheritor-v3
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: >-
+  The Inheritor. Khufu's crews complete, enlarge and case an older stepped stone platform. The same
+  plan is judged on the unmodified site and, through inheritor.py, on in-memory copies whose core
+  volume is reduced by the older body. One south straight ramp to Course 81 (z=65.7 m) carries bulk
+  stone and all chamber beams. Above it, blocks climb in open channels left in the new outer masonry:
+  two channels to Course 140, one to Course 195 (one-way from Course 187), then levers for the last 11.3 m. No ramp rests on the
+  sloping face, no pulleys, no animals on ramps, ropes 0.08 m or thinner, no novel assumption.
+disputed_assumptions:
+  epoch_bce: 2570
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 25000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 3
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals: {donkeys: 1000, oxen: 0, elephants: 0}
+  allowed_tech_tiers: [old_kingdom_attested, unpreserved_bronze_age_wood_rope]
+lifting_phases:
+  - name: south-ramp
+    course_start: 1
+    course_end: 81
+    edge_type: straight_ramp
+    active_faces: [south]
+    grade_tan_theta: 0.11
+    lanes_up: 6
+    lanes_down: 1
+    lane_width_m: 4.0
+    retaining_wall_type: dressed_stone_retained
+    rope_count: 4
+    rope_diameter_m: 0.06
+    recycle_into_upper_core_fraction: 0.4
+  - name: twin-mantle-channels
+    course_start: 82
+    course_end: 140
+    edge_type: integrated_edge_ramp
+    active_faces: [north, south]
+    grade_tan_theta: 0.10
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.8
+    corner_turn_pad_m: 5.0
+    retaining_wall_type: internal_masonry
+    rope_count: 4
+    rope_diameter_m: 0.05
+  - name: single-mantle-channel
+    course_start: 141
+    course_end: 186
+    edge_type: integrated_edge_ramp
+    active_faces: [south]
+    grade_tan_theta: 0.10
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.4
+    corner_turn_pad_m: 4.5
+    retaining_wall_type: internal_masonry
+    rope_count: 4
+    rope_diameter_m: 0.05
+  - name: top-one-way-channel
+    course_start: 187
+    course_end: 195
+    edge_type: integrated_edge_ramp
+    active_faces: [south]
+    grade_tan_theta: 0.10
+    lanes_up: 1
+    lanes_down: 0
+    lane_width_m: 3.4
+    corner_turn_pad_m: 4.5
+    retaining_wall_type: internal_masonry
+    rope_count: 4
+    rope_diameter_m: 0.05
+  - name: apex-levers
+    course_start: 196
+    course_end: 210
+    edge_type: lever_tier
+    active_faces: [north, east, south, west]
+    grade_tan_theta: 1.273
+    lanes_up: 1
+    lanes_down: 1
+    lane_width_m: 3.0
+    retaining_wall_type: internal_masonry
+    rope_count: 4
+    rope_diameter_m: 0.05
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: straight_ramp
+  grade_tan_theta: 0.11
+  corridor_width_m: 16.0
+  has_90deg_turns: false
+  rope_redirection: none
+  rope_count: 20
+  rope_diameter_m: 0.075
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true
+subterranean_plan:
+  excavation_method: blind_tunnel
+  ventilation_strategy: natural_draft
+  dewatering_method: rope_hoist_water_bags
+  reuse_leveling_spoil_fraction: 0.4

@@ -26,6 +26,12 @@ from pyramids.core.schemas import (
     PrimitiveSet,
     SiteDossier,
 )
+from pyramids.engine2.ramp_kinematics import (
+    KINEMATIC_RAMPS,
+    _effective_mu_k,
+    _ramp_channels,
+    _ramp_headway_parts_s,
+)
 from pyramids.engine2.supply import labor_regime_factors
 from pyramids.micro_des.geometry import check_corner_swept_path
 
@@ -39,10 +45,12 @@ def _phase_for_course(plan: ConstructionPlan, course_num: int) -> LiftingPhase:
 
 def _simulate_single_course_des(
     site: SiteDossier,
+    primitives: PrimitiveSet,
     plan: ConstructionPlan,
     course_num: int,
     seed: int,
 ) -> CourseDesDetail:
+    ec = primitives.engine
     c = site.courses[course_num - 1]
     phase = _phase_for_course(plan, course_num)
     rng = np.random.default_rng(seed + course_num * 97)
@@ -76,21 +84,19 @@ def _simulate_single_course_des(
 
     # 2. SimPy 2-day discrete-event simulation (consistent shifts_per_day & heat derating!)
     shifts = plan.disputed_assumptions.shifts_per_day
-    heat_f = 0.85 if shifts == 1 else 0.82
-    shift_mult = 1.0 if shifts == 1 else 1.55
+    heat_f = (
+        ec.shift_productive_frac_1shift.central if shifts == 1 else ec.shift_productive_frac_2shift.central
+    )
+    shift_mult = 1.0 if shifts == 1 else ec.two_shift_daily_multiplier.central
     daily_s = plan.disputed_assumptions.effective_shift_hours * 3600.0 * heat_f * shift_mult
     sim_horizon_s = 2.0 * daily_s
 
-    n_faces = len(phase.active_faces)
-    eff_face_tracks = (
-        phase.parallel_tracks_per_face
-        if phase.edge_type == EdgeType.SPIRAL_RAMP
-        else n_faces * phase.parallel_tracks_per_face
-    )
-    raw_lanes = max(1, phase.lanes_up * eff_face_tracks)
+    raw_lanes = max(1, phase.lanes_up * _ramp_channels(phase))
 
     if phase.edge_type == EdgeType.LEVER_TIER:
-        avail_stack_workers = int(plan.disputed_assumptions.peak_workforce * 0.55)
+        avail_stack_workers = (
+            int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts
+        )
         max_staffed_lanes = max(1, avail_stack_workers // max(1, course_num * 14))
         perim_lanes = max(1, int((4.0 * c.side_length_m) / 16.0))
         lanes_cap = max(1, min(perim_lanes, max_staffed_lanes))
@@ -106,6 +112,7 @@ def _simulate_single_course_des(
     path_len = max(z_mid / max(math.sin(theta), 0.05), 10.0)
 
     # Unified headway constants matching Engine 1 G6 (v2.3 vertical hoist cap + living-climber dwell)
+    corner_dwell_s = 0.0
     if phase.edge_type == EdgeType.NOVEL_EDGE and phase.novel_assumption_ref:
         na_p = plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params
         if has_hardened_tech:
@@ -121,37 +128,27 @@ def _simulate_single_course_des(
             )
             t_board = 60.0 + 2.0 * n_r
         base_service_s = max(na_p.cycle_time_s, t_board + (2.0 * path_len) / max(v_max, 0.08))
-    elif phase.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
-        base_service_s = 180.0
-    elif phase.edge_type == EdgeType.SPIRAL_RAMP:
-        base_service_s = 210.0
-    elif phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:
-        base_service_s = 280.0
-    elif phase.edge_type == EdgeType.INTERNAL_RAMP:
-        base_service_s = 420.0
-    elif phase.edge_type == EdgeType.ZIGZAG_RAMP:
-        base_service_s = 360.0
+    elif phase.edge_type in KINEMATIC_RAMPS:
+        mu_k = _effective_mu_k(
+            phase.lubricant, phase.edge_type, plan, phase.novel_assumption_ref, primitives, "central"
+        )
+        if not has_hardened_tech:
+            mu_k = max(mu_k, 0.055)
+        if phase.haul_unit in ("oxen_team", "elephant_team"):
+            mu_k += 0.04
+        base_service_s, corner_dwell_s = _ramp_headway_parts_s(primitives, plan, phase, c, mu_k, "central")
     elif phase.edge_type == EdgeType.COUNTERWEIGHT:
         base_service_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
     elif phase.edge_type == EdgeType.WATER_LOCK:
         base_service_s = 900.0
     elif phase.edge_type == EdgeType.LEVER_TIER:
-        base_service_s = 1800.0
+        base_service_s = ec.lever_step_cycle_s.central
     else:
         base_service_s = 260.0
 
     if phase.lanes_down == 0 and phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER):
         base_service_s *= 2.38
-
-    corner_dwell_s = (
-        280.0  # multi-switchback hairpin pivot dwell
-        if phase.edge_type == EdgeType.ZIGZAG_RAMP
-        else 140.0
-        if phase.edge_type == EdgeType.INTERNAL_RAMP
-        else 95.0
-        if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP)
-        else 0.0
-    )
+        corner_dwell_s *= 2.38
 
     deck_crews_cap = max(1, min(int(c.area_m2 / 45.0), int(plan.disputed_assumptions.peak_workforce * 0.08)))
     setting_dwell_s = 1500.0  # 25 min horizontal drag + placement & mortar bedding dwell
@@ -170,18 +167,8 @@ def _simulate_single_course_des(
 
     env = simpy.Environment()
     lane_res = simpy.Resource(env, capacity=lanes_cap)
-    single_pad_req = max(3.5, c.typical_block_length_m + 1.5)
-    pad_slots = max(1, int(phase.corner_turn_pad_m / single_pad_req))
-    corner_cap = max(
-        1,
-        n_faces
-        if phase.edge_type in (EdgeType.INTEGRATED_EDGE_RAMP, EdgeType.ZIGZAG_RAMP)
-        else (
-            min(phase.lanes_up, pad_slots) * phase.parallel_tracks_per_face
-            if phase.edge_type == EdgeType.SPIRAL_RAMP
-            else 1
-        ),
-    )
+    # corner_dwell_s already shares a small pad between lanes, so every lane has its own corner server
+    corner_cap = lanes_cap
     corner_res = simpy.Resource(env, capacity=corner_cap)
     deck_res = simpy.Resource(env, capacity=deck_crews_cap)
 
@@ -198,7 +185,8 @@ def _simulate_single_course_des(
     fail_prob = max(0.0, min(0.25, ((1.0 - eff_avail) / max(eff_avail, 0.15)) * (base_service_s / mttr_s)))
     eff_mean_service_s = base_service_s + fail_prob * mttr_s * 1.05
 
-    nom_lane_rate = lanes_cap / eff_mean_service_s
+    # Same lane rate as G6: the slower of straight and corner
+    nom_lane_rate = lanes_cap / max(eff_mean_service_s, corner_dwell_s)
     nom_deck_rate = deck_crews_cap / setting_dwell_s
     # v2.3: lift self-throttling cap so genuinely overloaded upper decks queue realistically
     target_rate = min(nom_lane_rate * 0.90, nom_deck_rate * 0.96)
@@ -272,7 +260,6 @@ def run_micro_des_audit(
     seed: int = 42,
 ) -> MicroDesAudit:
     """Run the 2D SimPy + shapely spot-checker across critical courses."""
-    del primitives
     n_courses = len(site.courses)
     if courses is not None:
         sample = courses
@@ -282,7 +269,7 @@ def run_micro_des_audit(
         sample = [max(1, min(n_courses, int(round(1 + q * (n_courses - 1))))) for q in quantiles]
     valid_courses = sorted(set(sample))
 
-    details = [_simulate_single_course_des(site, plan, c, seed) for c in valid_courses]
+    details = [_simulate_single_course_des(site, primitives, plan, c, seed) for c in valid_courses]
 
     mp = plan.megalith_plan
     deadlocks = sum(1 for d in details if d.deadlocked)

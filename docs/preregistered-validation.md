@@ -82,3 +82,13 @@ regimes, while **never** being cited as blind validation:
 | **S2 — Merer Fleet Consistency** | Calibrated (`220 m³/mo`) | Implied Tura barge phyles & critical-path impact | `<= 15` phyles AND `tura_barge_years <= bulk_years` on `>= 90%` of passing Khufu plans | `> 15` phyles OR barges govern critical path on `> 10%` of plans |
 | **S3 — Heit el-Ghurab Interval** | Calibrated (`v3.2`) | Joint `P10–P90` peak site HC under `v4.0` `primitives.yaml` ranges | Reported honestly as an uncertainty interval (`P10–P90`), never as a point match | Any claim in docs equating a tuned central point to `15,000` |
 | **S4 — Cross-Site Megalith Regimes** | Iteratively seen (`v2.5–v3.3`) | Andean `120–131 t` dragging PASS; `400 t` direct drag BLOCKED & lever-inching PASS; `800 t` Roman skids PASS & `1,650 t` DAI BLOCKED | All 5 regime signs preserved under `v4.0` central primitives | Any regime flip without an explicit, documented physical cause |
+
+> **Status 2026-12-22 (`v4.1`, `v4.2`): S1 is no longer met.** The ratio was `1.14×` in `v4.1` and is `1.03×` in `v4.2`, against the locked `1.15×`.
+> In `v4.2` a gentle channel is longer and takes more time to fill in at the end (2.2 years at 4°, 1.0 at 10°), which
+> nearly cancels its faster hauling.
+> The headway no longer adds the safety gap to the corner time, and corners do not depend on grade, so they now
+> set the pace more often. The threshold is unchanged and the test is marked as an expected failure.
+
+> **Status 2026-12-22 (`v4.5`): S4 changed.** The `1,650 t` case is now `CONDITIONAL` instead of blocked, because the capstan crowding
+> limit that blocked it has no source. The other regimes keep their sign apart from the same relabelling. The blind
+> tests U1 to U4 have not been run.

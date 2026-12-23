@@ -1,0 +1,166 @@
+{
+  "engine_version": "v4.5",
+  "set": "correction",
+  "predictions": [
+    {
+      "case": "H02/up",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 318,
+      "central": 486,
+      "high": 986,
+      "informative": true,
+      "note": "greased timber rails; nearest engine surface is sleepers"
+    },
+    {
+      "case": "H02/down",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 151,
+      "central": 275,
+      "high": 646,
+      "informative": false,
+      "note": "greased timber rails; nearest engine surface is sleepers"
+    },
+    {
+      "case": "H09/a",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 327,
+      "central": 506,
+      "high": 971,
+      "informative": true,
+      "note": "engine has no bare-soil value; dry sand used"
+    },
+    {
+      "case": "H09/b",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 92,
+      "central": 160,
+      "high": 404,
+      "informative": false,
+      "note": "engine has no dry-timber value; lubricated sleepers used"
+    },
+    {
+      "case": "H09/c",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 92,
+      "central": 160,
+      "high": 404,
+      "informative": false,
+      "note": ""
+    },
+    {
+      "case": "H09/d",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 53,
+      "central": 98,
+      "high": 269,
+      "informative": false,
+      "note": ""
+    },
+    {
+      "case": "H09/d:a",
+      "quantity": "pull on rollers / pull on ground",
+      "unit": "ratio",
+      "low": 0.129,
+      "central": 0.193,
+      "high": 0.3,
+      "informative": true,
+      "note": ""
+    },
+    {
+      "case": "H04",
+      "quantity": "pullers, best conditions",
+      "unit": "people",
+      "low": 36,
+      "central": 63,
+      "high": 165,
+      "informative": false,
+      "note": "mass is doubtful"
+    },
+    {
+      "case": "H08",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 6,
+      "central": 11,
+      "high": 27,
+      "informative": false,
+      "note": "log surface; engine has no dry-timber value"
+    },
+    {
+      "case": "H07",
+      "quantity": "haulers",
+      "unit": "people",
+      "low": 804,
+      "central": 1305,
+      "high": 8709,
+      "informative": false,
+      "note": "surface unknown: sleepers to dry sand"
+    },
+    {
+      "case": "H10/stoneboat",
+      "quantity": "mean pull",
+      "unit": "N",
+      "low": 2722.454,
+      "central": 3103.598,
+      "high": 3537.599,
+      "informative": true,
+      "note": "engine has no forest-soil value; dry sand used, hitch angle ignored"
+    },
+    {
+      "case": "H10/tongs",
+      "quantity": "mean pull",
+      "unit": "N",
+      "low": 2330.734,
+      "central": 2657.037,
+      "high": 3028.592,
+      "informative": true,
+      "note": "engine has no forest-soil value; dry sand used, hitch angle ignored"
+    },
+    {
+      "case": "H10/choker",
+      "quantity": "mean pull",
+      "unit": "N",
+      "low": 2330.734,
+      "central": 2657.037,
+      "high": 3028.592,
+      "informative": true,
+      "note": "engine has no forest-soil value; dry sand used, hitch angle ignored"
+    },
+    {
+      "case": "H11",
+      "quantity": "speed with 30 people",
+      "unit": "m/s",
+      "low": 0.243,
+      "central": 0.53,
+      "high": 0.688,
+      "informative": true,
+      "note": "engine has no roller-carrying time"
+    },
+    {
+      "case": "H11",
+      "quantity": "haulers needed",
+      "unit": "people",
+      "low": 14,
+      "central": 24,
+      "high": 63,
+      "informative": false,
+      "note": "30 were present"
+    },
+    {
+      "case": "H12",
+      "quantity": "time for 995 m, 4 people",
+      "unit": "min",
+      "low": 24.121,
+      "central": 42.324,
+      "high": 78.263,
+      "informative": true,
+      "note": "slope assumed 3/7/15%; dry sand for soil; no rests"
+    }
+  ]
+}

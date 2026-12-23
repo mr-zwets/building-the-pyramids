@@ -273,8 +273,8 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
             failing.append("DES")
         fail_str = ", ".join(failing) if failing else "—"
         v_disp = (
-            f"**PASS** ({rob * 100:.0f}%)"
-            if rep.detailed_verdict == "PASS"
+            f"**{rep.detailed_verdict}** ({rob * 100:.0f}%, {len(rep.conditions)} conditions)"
+            if rep.possible
             else f"**{rep.detailed_verdict}**"
         )
 
@@ -292,12 +292,12 @@ def write_phase5_leaderboard(base_dir: Path | None = None) -> Path:
         breaks = [
             f"{s.axis}→`{s.tightened_to}` ({','.join(s.failing_gates) or 'slow'})"
             for s in ratchet
-            if s.physics_verdict != "PASS" or s.on_time_probability < 0.5
+            if s.physics_verdict == "HARD_FAIL" or s.on_time_probability < 0.5
         ]
         survives = [
             f"{s.axis}→`{s.tightened_to}` ({s.on_time_probability * 100:.0f}%)"
             for s in ratchet[1:]
-            if s.physics_verdict == "PASS" and s.on_time_probability >= 0.5
+            if s.physics_verdict != "HARD_FAIL" and s.on_time_probability >= 0.5
         ]
         ratchet_sections.append(
             f"### `{rdir.name}` (`{plan.plan_id}`)\n"

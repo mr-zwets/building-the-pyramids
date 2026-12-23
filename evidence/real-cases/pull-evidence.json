@@ -1,0 +1,404 @@
+{
+ "evidence": [
+  {
+   "id": "tanaka2005",
+   "category": 1,
+   "value": {
+    "static_mean": 1410.8,
+    "static_sd": 225.7,
+    "dynamic_mean": 1041.6,
+    "dynamic_sd": 123.9,
+    "static_pct_bw": 201.8,
+    "dynamic_pct_bw": 149.0
+   },
+   "unit": "N per person",
+   "duration": "5 s",
+   "conditions": "two-handed pull on rope at 60 cm height, tug-of-war shoes on official indoor lane, load cell",
+   "sample": 20,
+   "population": "elite tug-of-war athletes, mass 71.9 kg",
+   "quote": "The mean maximal pulling forces was 1041.6 ± 123.9 N ranged from 792.3 to 1240.7 N",
+   "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/774/697",
+   "location": "p.331; Table 3 p.332",
+   "source_type": "primary",
+   "strength": "good for elite ceiling; not transferable to labourers",
+   "caveats": "Sex not stated in the paper text (a later review lists 20 male). Table 2 gives static maximum 1580.1 N, Table 3 gives 1410.8 N: unresolved in source."
+  },
+  {
+   "id": "liou2005",
+   "category": 1,
+   "value": {
+    "team_kgf": {
+     "2": 173.29,
+     "3": 253.47,
+     "4": 330.07,
+     "5": 390.75,
+     "6": 459.03,
+     "7": 544.62,
+     "8": 567.54
+    },
+    "individual_mean_kgf": 94.6,
+    "loss_pct": {
+     "2": 8.82,
+     "3": 10.72,
+     "4": 11.07,
+     "5": 11.11,
+     "6": 10.23,
+     "7": 9.61,
+     "8": 19.74
+    },
+    "derived_N_per_person": {
+     "1": 928,
+     "2": 850,
+     "3": 829,
+     "4": 809,
+     "5": 766,
+     "6": 750,
+     "7": 763,
+     "8": 696
+    }
+   },
+   "unit": "kgf; N derived",
+   "duration": "peak, reached in about 0.5 s",
+   "conditions": "tug-of-war rope, tension meter",
+   "sample": 9,
+   "population": "trained female high-school tug-of-war players",
+   "quote": "8.82 ± 5.59%, for two players, 10.72 ± 3.63%, for three players, 19.74 ± 2.22%, for eight players",
+   "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/792/728",
+   "location": "pp.400-402, Tables 1-3",
+   "source_type": "primary",
+   "strength": "moderate for group loss; peak only",
+   "caveats": "2 to 8 groups per size, same players reused. Body mass printed as both 58.7 and 68 kg; single-player force as both 94.6 (Table 2) and 64.47 kgf (Table 3)."
+  },
+  {
+   "id": "gallagher2002",
+   "category": 1,
+   "value": {
+    "team_slope": 383.2,
+    "slippery_change_pct": -13,
+    "individual_upward_mean": 436,
+    "individual_horizontal": "about 25-30% less than up or down pulls"
+   },
+   "unit": "N per added person",
+   "duration": "5 s isometric exertion",
+   "conditions": "hand pull on rope; slope pools upward, horizontal and downward pulls",
+   "sample": 5,
+   "population": "working canal line handlers, 4 men 1 woman, 68-119.7 kg",
+   "quote": "Pulling Strength (N) = 383.2 * Number of Line Handlers",
+   "url": "https://stacks.cdc.gov/view/cdc/220738/cdc_220738_DS1.pdf",
+   "location": "p.181 sec 4.2; slippery p.182",
+   "source_type": "primary",
+   "strength": "moderate/low: one crew of 5",
+   "caveats": "Direction not significant in team pulls, but individual horizontal pulls were weaker. Slippery test used an upward pull on a plastic sheet. No group loss visible in the linear fit up to 5."
+  },
+  {
+   "id": "schulze1783",
+   "category": 1,
+   "value": {
+    "shoulder_mean_lb": 100.5,
+    "hands_mean_lb": 95.25,
+    "derived_N": {
+     "shoulder": 462,
+     "hands": 438
+    },
+    "range_shoulder_lb": [
+     90,
+     115
+    ]
+   },
+   "unit": "old pounds (30/29 avoirdupois per source)",
+   "duration": "load stepped 5 lb every 10 s from 60 lb until failure",
+   "conditions": "standing still, cord horizontal over pulley, rope over shoulder or held in hands",
+   "sample": 20,
+   "population": "men of different sizes 'taken at random', mean about 70 kg (derived)",
+   "quote": "Mr. S. increased the weight each time by five pounds, beginning from 60",
+   "url": "https://archive.org/details/mathematicsforpr00greg",
+   "location": "pp.386-389, printed page",
+   "source_type": "primary data, read in 1836 English reproduction (Gregory) of Mem. Acad. Berlin 1783",
+   "strength": "good for its age: n=20 individual results tabulated",
+   "caveats": "Original not opened. Footing not stated. About 68% of mean body weight (derived)."
+  },
+  {
+   "id": "schulze1783_2h",
+   "category": 2,
+   "value": {
+    "model_lb": 29,
+    "derived_N": 133,
+    "derived_speed_m_s": 0.77
+   },
+   "unit": "old pounds per man",
+   "duration": "2 h continuous",
+   "conditions": "7 men walking in a horse-mill circle, near-horizontal cords over the shoulders",
+   "sample": 7,
+   "population": "same men, nos. 1-7",
+   "quote": "they made 281 turns with this machine in two hours, which gave for their relative velocity v = 2'45 feet per second",
+   "url": "https://archive.org/details/mathematicsforpr00greg",
+   "location": "p.390",
+   "source_type": "primary data via 1836 reproduction",
+   "strength": "moderate: one 2 h run; force calibrated by falling weight, not read directly",
+   "caveats": "29 lb is the Euler-formula value (205/7). The falling-weight calibration quoted beside it (215-220 lb at 2.41-2.47 ft/s) corresponds to about 31 lb (about 143 N) before friction corrections. Schulze generalises to 29-30 lb."
+  },
+  {
+   "id": "tow_endurance2025",
+   "category": 2,
+   "value": {
+    "force_fraction_of_max": 0.8,
+    "time_s": 137.4,
+    "sd_s": 48.9
+   },
+   "unit": "s to exhaustion",
+   "duration": "about 2.3 min",
+   "conditions": "tug-of-war machine, placebo arm",
+   "sample": "18 recruited, 15 analysed (7 male, 8 female)",
+   "population": "trained tug-of-war athletes",
+   "quote": "165.0 ± 69.2 s vs. 137.4 ± 48.9 s vs. 135.6 ± 66.6 s",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12025049/fullTextXML",
+   "location": "Abstract; Results",
+   "source_type": "primary",
+   "strength": "moderate for the force-time slope only",
+   "caveats": "Absolute force not extracted; percentage of a machine maximum."
+  },
+  {
+   "id": "garg2014_snook1991",
+   "category": 3,
+   "value": {
+    "equation": "F = 21.741 - 1.932 ln(E) D^0.130 - 2.928 ln(D) + 0.0569 H - 0.000572 H^2 (kgf)",
+    "derived_N_at_H95cm": {
+     "30.5 m once/min": 117,
+     "61 m once/2 min": 120,
+     "61 m once/5 min": 150,
+     "61 m once/30 min": 208,
+     "2.1 m once/min": 194
+    }
+   },
+   "unit": "N derived from kgf",
+   "duration": "intermittent pulls repeated over an 8 h day; subject selects load in a test of 40 min to 4 h",
+   "conditions": "walking on brake treadmill pulling a fixed bar, load cell",
+   "sample": "fit to Snook & Ciriello 1991 tables",
+   "population": "industrial workers; value acceptable to 75% of men",
+   "quote": "Workers were asked to select a workload that could be sustained for 8 h without straining",
+   "url": "https://stacks.cdc.gov/view/cdc/194194/cdc_194194_DS1.pdf",
+   "location": "section 4 (quote); eq. 8, Table 1 and Table 2, pp.287-288",
+   "source_type": "secondary: regression on primary psychophysical measurements",
+   "strength": "good for modern acceptable level; chosen comfort limit, not capacity",
+   "caveats": "S.E. 1.45 kgf. Several frequent long-distance combinations exceed the 1.0 l/min 8 h criterion (Table 2), including 61 m every 2 min. The fit gives sustained > initial force at rare frequencies, so do not extrapolate there. Original 1991 tables not opened."
+  },
+  {
+   "id": "ciriello2008",
+   "category": 3,
+   "value": {
+    "initial_pct_of_1991": 82,
+    "sustained_pct_of_1991": 94
+   },
+   "unit": "percent",
+   "duration": "8 h psychophysical criterion",
+   "conditions": "push and pull",
+   "sample": 23,
+   "population": "male industrial workers",
+   "quote": "MAFs of pushing and pulling showed less of a drop, averaging 82% and 94% respectively for initial and sustained forces",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18432440/",
+   "location": "abstract, read through Europe PMC",
+   "source_type": "primary (abstract only)",
+   "strength": "good for stability of the tables",
+   "caveats": ""
+  },
+  {
+   "id": "ciriello2011",
+   "category": 4,
+   "value": {
+    "women_initial_pct_of_men": 83,
+    "women_sustained_pct_of_men": 86
+   },
+   "unit": "percent",
+   "duration": "8 h psychophysical criterion",
+   "conditions": "push and pull",
+   "sample": 24,
+   "population": "female industrial workers",
+   "quote": "MAFs of pushing and pulling were 83 and 86% of the present-day male values",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20953621/",
+   "location": "abstract, read through Europe PMC",
+   "source_type": "primary (abstract only)",
+   "strength": "good for sex ratio",
+   "caveats": "Guideline ratios were 73 and 78%."
+  },
+  {
+   "id": "snook1969",
+   "category": 3,
+   "value": {
+    "sustained": 110,
+    "initial": 220
+   },
+   "unit": "N",
+   "duration": "distances up to 100 ft",
+   "conditions": "walking on high-traction floor; two-handed push, pull said to be comparable",
+   "sample": null,
+   "population": "level available to 90% of male workers",
+   "quote": "they should be able to sustain a continuous force of about 25 lb (110 N) to maintain the motion over distances of up to 100 feet",
+   "url": "https://archive.org/details/DTIC_AD0720252",
+   "location": "p.24",
+   "source_type": "secondary report of a primary study",
+   "strength": "moderate",
+   "caveats": ""
+  },
+  {
+   "id": "hse",
+   "category": 3,
+   "value": {
+    "men_moving": 100,
+    "men_start": 200,
+    "women_moving": 70,
+    "women_start": 150
+   },
+   "unit": "N",
+   "duration": "no distance limit given sufficient rest",
+   "conditions": "workplace guideline",
+   "sample": null,
+   "population": "men / women",
+   "quote": "Guideline figures for stopping or starting a load",
+   "url": "https://www.hse.gov.uk/msd/pushpull/assessment.htm",
+   "location": "guideline figures table",
+   "source_type": "guideline",
+   "strength": "not a measurement",
+   "caveats": "Risk filter, not capacity."
+  },
+  {
+   "id": "rankine1859",
+   "category": 3,
+   "value": {
+    "force_lb": 26.5,
+    "derived_N": 118,
+    "velocity_ft_s": 2.0,
+    "hours": 8
+   },
+   "unit": "lbf",
+   "duration": "8 h per day",
+   "conditions": "pushing or pulling horizontally (capstan or oar)",
+   "sample": null,
+   "population": "men",
+   "quote": "The results in the following tables are given on the authority of Coulomb, Navier, and Poncelet",
+   "url": "https://archive.org/details/amanualsteameng03rankgoog",
+   "location": "p.84 table I line 7",
+   "source_type": "handbook repetition",
+   "strength": "weak: no experiment described",
+   "caveats": "Table columns are split in the OCR; 26.5 lb x 2.0 ft/s x 8 h reproduces the printed daily work of 1,526,400 ft-lb."
+  },
+  {
+   "id": "navier",
+   "category": 3,
+   "value": {
+    "force_kg": 12,
+    "derived_N": 118,
+    "speed_m_s": 0.6,
+    "hours": 8
+   },
+   "unit": "kgf",
+   "duration": "8 h",
+   "conditions": "man at a capstan",
+   "sample": null,
+   "population": "men",
+   "quote": "Navier estimated that the efforts of a man working a capstan at a speed of -6 metres per second, was about 12 kg.",
+   "url": "https://archive.org/details/humanmotororscie00amaruoft",
+   "location": "sec. 305 (Amar 1920)",
+   "source_type": "handbook repetition",
+   "strength": "weak: described as an estimate",
+   "caveats": "Same number as Rankine; not independent. OCR prints .6 as -6."
+  },
+  {
+   "id": "lahire1699",
+   "category": 3,
+   "value": {
+    "force_lb": 27,
+    "derived_N": 120
+   },
+   "unit": "lbf (old pounds, unit not converted exactly)",
+   "duration": "not stated",
+   "conditions": "man of 140 lb hauling a barge with rope over the shoulders",
+   "sample": null,
+   "population": "man",
+   "quote": "he cannot draw above 27 ib, or about the seventh part only of what a Horse can draw in that Case",
+   "url": "https://archive.org/details/courseofexperime00john",
+   "location": "Desaguliers 1745 vol.1 p.253; de la Hire's argument in the notes",
+   "source_type": "theoretical handbook figure",
+   "strength": "weak: calculated from body lean, not measured",
+   "caveats": "Quote spelling modernised (long s). The same note says a man leaning at 45 degrees could sustain 80 lb."
+  },
+  {
+   "id": "trautwine1883",
+   "category": 3,
+   "value": {
+    "derived_lb": "about 1/6 of a 100 lb horse pull",
+    "ft_lb_per_day": 2200000
+   },
+   "unit": "lbf",
+   "duration": "10 h",
+   "conditions": "hauling on level road by rope over shoulder, 1.5-3 mph",
+   "sample": null,
+   "population": "practised labourer",
+   "quote": "A laborer standing still, can barely sustain for a few min, a load of 100 lbs, by a rope over his shoulder",
+   "url": "https://archive.org/details/civilengineerspo00traurich",
+   "location": "Animal Power Art. 2, pp.606-607",
+   "source_type": "handbook",
+   "strength": "weak: no data; static figure matches Schulze and may derive from it",
+   "caveats": "2,200,000 ft-lb is one sixth of the horse's 13,200,000 (derived about 16.7 lb = 74 N at the same speed)."
+  },
+  {
+   "id": "kroemer1971",
+   "category": 4,
+   "value": {
+    "mean_push": {
+     "mu 0.3": 200,
+     "mu 0.6": 300,
+     "mu 1": 460
+    },
+    "recommended_push_or_pull_at_least": {
+     "mu 0.2-0.3": 100,
+     "mu 0.6": 200,
+     "mu 0.9": 300,
+     "feet anchored": 500
+    }
+   },
+   "unit": "N",
+   "duration": "5 s hold (mean of third second)",
+   "conditions": "isometric horizontal push on steel, linoleum, rubber floors; back push on rubber about 590 N",
+   "sample": 28,
+   "population": "male students",
+   "quote": "body weight cannot serve as a reliable predictor for push force capability from floors of various tractions",
+   "url": "https://archive.org/details/DTIC_AD0720252",
+   "location": "pp.8, 11-19, Table VII p.25; abstract",
+   "source_type": "primary for push; pull values are the authors' estimates",
+   "strength": "good for footing effect in push",
+   "caveats": "Pull was not measured here. Subjects were not encouraged. Fox (cited) found additive force up to 3 pushers and less for a 4th or 5th; the table advises 75% for the 4th and later."
+  },
+  {
+   "id": "maikala2009",
+   "category": 4,
+   "value": {
+    "plywood_vs_teflon_horizontal_force_pct": 26,
+    "mu": [
+     0.68,
+     0.26
+    ]
+   },
+   "unit": "percent",
+   "duration": "2 h",
+   "conditions": "pushing an instrumented cart at self-chosen load",
+   "sample": 15,
+   "population": "women",
+   "quote": "Participants generated higher horizontal forces (by 26%) on plywood than that on Teflon",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20196293/",
+   "location": "abstract, read through Europe PMC",
+   "source_type": "primary (abstract only)",
+   "strength": "good for direction of effect in sustained work",
+   "caveats": "Push, not pull. No absolute force in abstract."
+  }
+ ],
+ "not_found": [
+  "Ringelmann 1913 and Kravitz & Martin 1986 tables (ResearchGate 403, Gallica 403): no per-man kg figure verified",
+  "Ingham 1974 and Latane 1979 full text (bot check on host): numbers not verified; Liou 2005 quotes them only second-hand",
+  "Man-hauling sledge force: 'Antarctica on foot' full text refused (core.ac.uk, Roehampton 403; folia 404). It used a harness strain gauge, force values not seen",
+  "Snook & Ciriello 1991 tables and ISO 11228-2 tables: not openly available; only regression and guideline opened",
+  "Handcart/rickshaw energy studies (Datta): no abstract, no force seen",
+  "Any instrumented measurement of men pulling for a full working day, or in crews above 8",
+  "Coulomb and Navier originals; Gerstner's men's force formula was read but is a model, not a measurement"
+ ],
+ "notes": "N values marked derived were computed here. Quotes from OCR have obvious OCR spacing/characters normalised."
+}

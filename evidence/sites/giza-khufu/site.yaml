@@ -175,6 +175,32 @@ quarries:
     transport_mode: "overland"
     max_working_face_m: 900.0     # ~400m x 260m horseshoe perimeter
     source_id: "lehner_1985_mdik41"
+    mean_depth_m: 26.0            # 2.76M m3 over ~400 m x 265 m; maximum 30 m
+    north_south_extent_m: 400.0   # southern end lies under sand and is not measured (AERA)
+    near_edge_from_base_m:        # Khafre causeway line (Lehner), measured on OpenStreetMap: west, axis, first mapped cut face
+      low: 240.0
+      central: 268.0
+      high: 314.0
+      unit: "m"
+      source_id: "lehner_1985_mdik41_openstreetmap"
+      tier: "T1"
+      adverse_direction: "low"
+    rock_volume_m3:               # AERA after Lehner 1985; the +/-20% band is a placeholder
+      low: 2210000.0
+      central: 2760000.0
+      high: 3310000.0
+      unit: "m3"
+      source_id: "aera_great_pyramid_quarry"
+      tier: "T1"
+      adverse_direction: "low"
+    ramp_setback_m:               # uncut rock left on each side of a ramp; unsourced
+      low: 0.0
+      central: 13.0
+      high: 26.0
+      unit: "m"
+      source_id: "unsourced_engine_judgement_v43"
+      tier: "T4"
+      adverse_direction: "high"
 
   - id: "tura_maasara"
     name: "Tura / Maasara Fine White Limestone Quarries"

@@ -6,6 +6,8 @@ import argparse
 from pathlib import Path
 from typing import Literal
 
+import yaml
+
 from pyramids.analysis.cross_site import run_cross_site_validation
 from pyramids.analysis.sensitivity import (
     compute_engine_constant_pass_rate,
@@ -150,7 +152,7 @@ def cmd_eval(
     plan_path: Path,
     run_micro_des: bool = False,
     shocks: int = 0,
-    supply_mode: Literal["infinite_base", "coupled"] = "infinite_base",
+    supply_mode: Literal["infinite_base", "coupled"] = "coupled",
     shadow_prices: bool = False,
     include_subterranean_works: bool = False,
     subterranean_volume_scale: float = 1.0,
@@ -173,16 +175,21 @@ def cmd_eval(
         ),
     )
     rob_str = ""
-    if rep.detailed_verdict == "PASS":
+    partial = "" if supply_mode == "coupled" else " | PARTIAL: supply gate G7 not checked"
+    if rep.possible:
         rob = compute_engine_constant_pass_rate(site, prims, plan, supply_mode=supply_mode, n_draws=100)
         rob_str = f" [const-rob={rob * 100:.0f}%]"
-    print(f"Plan: {rep.plan_id} ({rep.detailed_verdict}{rob_str}) | {rep.estimated_years_total:.2f} yr")
+    print(
+        f"Plan: {rep.plan_id} ({rep.detailed_verdict}{rob_str}) | {rep.estimated_years_total:.2f} yr{partial}"
+    )
     for gid, gr in rep.gates.items():
         print(
             f"  {gid} [{gr.status.value:9s}] margin={gr.min_margin:+.3f} @ z={gr.worst_elevation_m:.1f}m | {gr.name}"
         )
         for v in gr.violations:
             print(f"       -> {v}")
+        for v in gr.conditions:
+            print(f"       ?  depends on: {v}")
     if rep.engine2_report:
         e2 = rep.engine2_report
         print(
@@ -225,6 +232,8 @@ def cmd_eval(
             f"P99={ss.p99_years:.1f} yr | P(on-time)={ss.on_time_probability * 100:.0f}%"
         )
     print(f"Concordance: {rep.concordance.category.value}")
+    for item in rep.concordance.novel_unattested:
+        print(f"  unattested: {item}")
 
 
 def cmd_sensitivity(plan_path: Path | None = None) -> None:
@@ -393,6 +402,14 @@ def cmd_phase6() -> None:
     print(f"Wrote Phase 6 cross-site reports ({len(records)} monuments):\n  - {md_path}\n  - {json_path}")
 
 
+def _check_plan_file(path: Path) -> None:
+    """Exit with a readable message, not a traceback, when a plan file cannot be used."""
+    try:
+        load_plan(path)
+    except (OSError, ValueError, yaml.YAMLError) as err:
+        raise SystemExit(f"Cannot use plan {path}:\n{err}") from None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pyramids", description="Building the Pyramids simulator CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -412,7 +429,8 @@ def main() -> None:
     p_eval.add_argument("plan", type=Path)
     p_eval.add_argument("--micro-des", action="store_true", help="Enable 2D SimPy/shapely spot-checker")
     p_eval.add_argument("--shocks", type=int, default=0, help="Number of Monte Carlo shock seeds")
-    p_eval.add_argument("--coupled", action="store_true", help="Enable Engine 2 coupled supply (Gate G7)")
+    p_eval.add_argument("--coupled", action="store_true", help="Check supply gate G7 (now the default)")
+    p_eval.add_argument("--no-supply", action="store_true", help="Skip supply gate G7 (partial verdict)")
     p_eval.add_argument(
         "--shadow-prices", action="store_true", help="Compute finite-difference shadow prices"
     )
@@ -456,11 +474,12 @@ def main() -> None:
     elif args.cmd == "phase6":
         cmd_phase6()
     elif args.cmd == "eval":
+        _check_plan_file(args.plan)
         cmd_eval(
             args.plan,
             run_micro_des=args.micro_des,
             shocks=args.shocks,
-            supply_mode="coupled" if args.coupled else "infinite_base",
+            supply_mode="infinite_base" if args.no_supply else "coupled",
             shadow_prices=args.shadow_prices,
             include_subterranean_works=args.subterranean,
             subterranean_volume_scale=args.subterranean_scale,

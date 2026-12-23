@@ -1,0 +1,148 @@
+plan_id: p1-traditionalist-ledge-ramps
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1a
+description: 'Strict W1a, no novel assumptions, no sheaves. One south ramp of dressed stone with a stepped, bollard-assisted
+  22% roadway (Hatnub type) to z=65.1 m carries about 83% of the stone by volume and all granite. Above it, narrow
+  4.4 m ramps climb on ledges left in the undressed casing: one hairpin ramp per face to z=109 m, then one wrap-around
+  ramp to z=139.7 m. Levers set the last 8 courses. Bulk ropes 60 mm, granite ropes 63 mm.'
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 25000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+  - old_kingdom_attested
+novel_assumptions: []
+lifting_phases:
+- name: south-stepped-stone-ramp
+  course_start: 1
+  course_end: 80
+  edge_type: hatnub_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.22
+  lanes_up: 6
+  lanes_down: 2
+  lane_width_m: 4.9
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  parallel_tracks_per_face: 1
+  availability: 0.9
+- name: ledge-seated-hairpin-ramps
+  course_start: 81
+  course_end: 150
+  edge_type: zigzag_ramp
+  active_faces: &id001
+  - north
+  - east
+  - south
+  - west
+  grade_tan_theta: 0.13
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 2.2
+  corner_turn_pad_m: 4.4
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 31000.0
+  face_interface_mechanism: Rough casing blocks are set with undressed stock left on their faces (the plan's casing
+    sequence). Horizontal ledges about 0.10 m deep are cut in that stock, one per course, and the base stones of
+    the ramp are bedded flat on them, so weight passes to the pyramid by bearing on level ledges instead of by friction
+    on the 51.8 degree plane. The ledges are dressed away with the ramp from the top down. The equivalent strength
+    (31 kPa, 22 kPa needed) is a declared value; no source for an achievable value has been collected.
+- name: ledge-seated-wrap-ramp
+  course_start: 151
+  course_end: 202
+  edge_type: spiral_ramp
+  active_faces: *id001
+  grade_tan_theta: 0.14
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 2.2
+  corner_turn_pad_m: 4.4
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 31000.0
+  face_interface_mechanism: Rough casing blocks are set with undressed stock left on their faces (the plan's casing
+    sequence). Horizontal ledges about 0.10 m deep are cut in that stock, one per course, and the base stones of
+    the ramp are bedded flat on them, so weight passes to the pyramid by bearing on level ledges instead of by friction
+    on the 51.8 degree plane. The ledges are dressed away with the ramp from the top down. The equivalent strength
+    (31 kPa, 22 kPa needed) is a declared value; no source for an achievable value has been collected.
+- name: apex-levers
+  course_start: 203
+  course_end: 210
+  edge_type: lever_tier
+  active_faces: *id001
+  grade_tan_theta: 1.273
+  lanes_up: 2
+  lanes_down: 1
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  parallel_tracks_per_face: 1
+  availability: 0.9
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.22
+  corridor_width_m: 19.0
+  has_90deg_turns: false
+  rope_redirection: none
+  rope_count: 36
+  rope_diameter_m: 0.063
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

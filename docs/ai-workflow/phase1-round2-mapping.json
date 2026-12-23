@@ -1,0 +1,109 @@
+{
+ "protocol": "Two fresh Claude agents, told to read only packet; tools not disabled. Labels identical on 21/21; summary, not the raw outputs.",
+ "packet": "ITEM P1-01 - Largest diameter of hand-made plant-fibre rope (papyrus, halfa grass, date-palm fibre, flax) documented as used for hauling or rigging before industrial rope-making, and any documented practical upper limit for hand-handling such rope. Units: m.\n P1-01R-01 | Lucas 1948, Ancient Egyptian Materials and Industries, p.161 | \"seven very thick ropes were found buried in debris in one of the Tura caves, which are old stone quarries. These ropes were of papyrus and consisted of three strands... The circumference was about eight inches and the diameter about two and a half inches.\" | 0.0635-0.0647 m | Archaeological find; author says \"not modern, but the date is unknown\"; use for hauling is inferred from the quarry findspot.\n P1-01R-03 | Hall 2025, Electrum Magazine | \"One of the three-stranded papyrus ropes photographed in one of the caves appears (from a placed penknife for scale reference) to be approximately 5 cm in diameter.\" | 0.05 m | Visual estimate from a photograph; pharaonic Red Sea harbour cave.\n P1-01R-04 | Hall 2025, same article | \"its use must have been limited to ropes less than 6 cm in diameter to fit within the grooves\" | below 0.06 m | Inference from a photo of a grooved stone found at Giza; no rope found with it.\n P1-01R-07 | Banda et al. 2024, CILAMCE | \"The diameters of the Duro and Maqui are approximately 15 cm and 10 cm, respectively. The main cables are made entirely of ropes based on vegetable fibers\" | 0.10-0.15 m | Hand-twisted and braided grass cables of an Andean suspension bridge; static structural cables, not hauling lines.\n P1-01R-08 | Muscio & Anaya Diaz 2018 | \"twisted between each other and then braided up to 15-20 cm in diameter\" | 0.15-0.20 m | Same Andean bridge; static cables.\n P1-01R-14 | Tug of War International Federation rules 2021, 9.1 | \"The rope must not be less than 10 centimetres (100 mm) or more than 12.5 centimetres (125 mm) in circumference\" | 0.0318-0.0398 m | Modern sport rule for bare-hand team pulling.\nITEM P1-09 - Body mass of adult male labourers in ancient Egypt (skeletal estimates) or comparable pre-industrial populations. Units: kg.\n P1-09R-01 | Raxter 2011, PhD, Table 16 | Old Kingdom non-elite males: n = 20, body mass 60.2 (SD 5.2) | 55.0-65.4 kg (mean +/- 1 SD) | Skeletal estimate; Giza and Meidum; some officials may be mixed in.\n P1-09R-02 | Raxter 2011, Tables 16-17 | Old Kingdom males pooled: n = 97, 61.9 (6.4); elite n = 63, 63.0 (6.3) | 55.5-69.3 kg | Skeletal estimate; pooled sample is mostly elite.\n P1-09R-03 | Raxter 2011, Table 17 | Male means: Predynastic 58.0, Middle Kingdom 55.6, New Kingdom 60.9, Roman-Byzantine 59.9 | 55.6-60.9 kg | Same method, other periods.\n P1-09R-04 | Raxter 2011, Table 17 | Nubian male means: Classic Kerma 61.9, Tombos 61.7, Sayala 64.1 | 61.7-64.1 kg | Skeletal; Kerma sample elite.\n P1-09-04 | FAO/WHO/UNU 1985, TRS 724, Tables 10-11 | \"Energy requirement of a subsistence farmer... Age 25 years, weight 58 kg\"; \"male engaged in heavy work. Age 35 years, weight 65 kg\" | 58-65 kg | Modern reference profiles for subsistence farmers and heavy workers, not measurements.\nITEM P1-10 - Length of wooden sledges used to move stone blocks of roughly 1-6 t in ancient Egypt (surviving sledges, depictions with scale, or experiments). Units: m.\n P1-10R-01 | Reisner 1913, Cairo CG 4928, p.88 | \"Drag for transporting a ship(?). - Wood. - Length 4 m. 21 cent.\" | 4.21 m | Surviving Middle Kingdom sledge found near boats at Dahshur; load unknown.\n P1-10R-02 | Metropolitan Museum 24.1.84 | \"Sledge from mortuary complex of Senwosret I ... h. 78.1cm; w. 175.3 cm; d. 22.2 cm\" | 1.753 m | Surviving sledge from a royal building site; 175.3 cm taken as runner length from the photograph; load unknown.\n P1-10R-03 | Creasman, Texas A&M thesis, p.122 | \"One sledge recorded by de Morgan measured about 4.1 m long, and a second recorded by Reisner measured 4.21 m long.\" | 4.1-4.21 m | Secondary; second value repeats P1-10R-01; found with boats.\nITEM P1-11 - Measured travel speed of a team hauling a sledge-mounted load of 1-60 t on level or gently sloping prepared ground (experiments or timed historical accounts). Units: m/s. A documented practical maximum is sought.\n P1-11R-01 | Kodama 2023, Aomori City Library, on the 1978 Fujiidera experiment | \"[with a 14-tonne stone] 36 pullers were able to move it just under 10 metres in 15 seconds\" (translated) | up to 0.67 m/s | Replica 8.8 m sledge; apparently on rollers over asphalt; 15 s burst; slope not stated.\n P1-11R-02 | Web Fudoki Fujiidera, same event | \"even so it only advanced about 3.3 m in one minute\" (translated) | 0.055 m/s | 300 pullers, 14 t, sledge directly on unprepared riverbed ground.\n P1-11R-03 | NOVA Online 2000, on C. Love, 1980s | \"they placed the statue upright on two sled runners atop log rollers. Using this method, 25 men were able to move the statue 150 feet in two minutes.\" | 0.38 m/s | 10-ton replica; ground and slope not stated.\n P1-11R-04 | National Geographic 2012, same Love experiment | \"nine-ton model upright on a wooden sledge ... advancing it 148 feet (45 meters) in two minutes\" | 0.375 m/s | Same experiment as P1-11R-03.\n P1-11R-05 | Live Science 2016, UCL trial | \"They pulled the apparatus at a rate of around 10 feet (3 meters) every 5 seconds, which works out to ... about 1 mile per hour (1.6 km/h).\" | 0.45-0.61 m/s | About 1 t on a sledge over a flat timber trackway; 10 people; short pull.\n P1-11-04 | Schroeder 1917, Nias, p.103 | 525 men dragged a stone about 3 km in two days, climbing 300 m (translated) | 0.017 m/s | Whole elapsed time including nights, not speed while moving.\nITEM P1-17 - Number of workers per metre of working face in hand quarrying of soft limestone with copper or stone tools (or the width of separation channels per worker), from quarry archaeology or experiments. Units: workers per m.\n P1-17R-01 | Bessac, Puy d'Issolud galleries, pp.5, 9, 14, 17 | \"La largeur des galeries majeures permettait le travail de deux hommes de front\"; galleries \"environ 1,60 m de large\" and mean 1.71 m | 1.17-1.25 /m | Roman siege tunnel in soft calcareous tufa; confined heading; two abreast is the author's reconstruction; not block extraction.\n",
+ "judge_A": {
+  "P1-01R-01": "DIRECT",
+  "P1-01R-03": "DIRECT",
+  "P1-01R-04": "PROXY",
+  "P1-01R-07": "PROXY",
+  "P1-01R-08": "PROXY",
+  "P1-01R-14": "PROXY",
+  "P1-09R-01": "DIRECT",
+  "P1-09R-02": "PROXY",
+  "P1-09R-03": "DIRECT",
+  "P1-09R-04": "DIRECT",
+  "P1-09-04": "PROXY",
+  "P1-10R-01": "PROXY",
+  "P1-10R-02": "DIRECT",
+  "P1-10R-03": "PROXY",
+  "P1-11R-01": "DIRECT",
+  "P1-11R-02": "PROXY",
+  "P1-11R-03": "DIRECT",
+  "P1-11R-04": "DIRECT",
+  "P1-11R-05": "DIRECT",
+  "P1-11-04": "PROXY",
+  "P1-17R-01": "PROXY"
+ },
+ "judge_B": {
+  "P1-01R-01": "DIRECT",
+  "P1-01R-03": "DIRECT",
+  "P1-01R-04": "PROXY",
+  "P1-01R-07": "PROXY",
+  "P1-01R-08": "PROXY",
+  "P1-01R-14": "PROXY",
+  "P1-09R-01": "DIRECT",
+  "P1-09R-02": "PROXY",
+  "P1-09R-03": "DIRECT",
+  "P1-09R-04": "DIRECT",
+  "P1-09-04": "PROXY",
+  "P1-10R-01": "PROXY",
+  "P1-10R-02": "DIRECT",
+  "P1-10R-03": "PROXY",
+  "P1-11R-01": "DIRECT",
+  "P1-11R-02": "PROXY",
+  "P1-11R-03": "DIRECT",
+  "P1-11R-04": "DIRECT",
+  "P1-11R-05": "DIRECT",
+  "P1-11-04": "PROXY",
+  "P1-17R-01": "PROXY"
+ },
+ "independent_groups_both_judges": {
+  "P1-01": [
+   [
+    "P1-01R-01"
+   ],
+   [
+    "P1-01R-03",
+    "P1-01R-04"
+   ],
+   [
+    "P1-01R-07",
+    "P1-01R-08"
+   ],
+   [
+    "P1-01R-14"
+   ]
+  ],
+  "P1-09": [
+   [
+    "P1-09R-01",
+    "P1-09R-02",
+    "P1-09R-03",
+    "P1-09R-04"
+   ],
+   [
+    "P1-09-04"
+   ]
+  ],
+  "P1-10": [
+   [
+    "P1-10R-01",
+    "P1-10R-03"
+   ],
+   [
+    "P1-10R-02"
+   ]
+  ],
+  "P1-11": [
+   [
+    "P1-11R-01",
+    "P1-11R-02"
+   ],
+   [
+    "P1-11R-03",
+    "P1-11R-04"
+   ],
+   [
+    "P1-11R-05"
+   ],
+   [
+    "P1-11-04"
+   ]
+  ],
+  "P1-17": [
+   [
+    "P1-17R-01"
+   ]
+  ]
+ }
+}

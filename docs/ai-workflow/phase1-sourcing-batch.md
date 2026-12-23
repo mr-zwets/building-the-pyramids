@@ -305,3 +305,44 @@ decisions:
 **Status:** the four merges landed as `6ffa560`, `5b69372`, `bd079aa`, `69182b1` (local, awaiting
 cross-model review before push, methodology rule 7). Effects are in `docs/findings.md`.
 
+
+## 9. Second sourcing round (Claude, 2026-12-22)
+
+Six fields that were one source short, or had only unreachable sources, were sent to six fresh blind
+agents (item text and §2 rules only; no current value, plan or verdict). **Deviations from §5:** the
+sourcers and both mapping judges are Claude agents, not Gemini, so the sourcer and verifier are the same
+model family. The judges were told to read one packet file only; their tools were not disabled.
+
+Quotes were matched against the fetched source text. Two blind judges labelled 21 sources (20 new or
+re-found, plus earlier verified ones) and agreed on all 21
+(`docs/ai-workflow/phase1-round2-mapping.json`). P1-08 was not sent to the judges: the search found only
+editions of the manual already logged, so M2 could not be met.
+
+**Decisions, written before any effect was computed:**
+
+| Field | Eligible (both judges DIRECT) | Decision |
+|---|---|---|
+| `max_haul_speed_m_s` (limit) | Fujiidera 1978 0.67; Love 1980s 0.38; UCL 2016 0.45–0.61 (three independent events, all MEDIUM) | **merge** (M1, no HIGH source so largest MEDIUM): central 0.67; band re-centred to width 0.275 → [0.5325, 0.67, 0.8075] |
+| `rope_diameter_cap_m` (limit) | Tura cave rope 0.0635–0.0647 (HIGH); Gawasis photo 0.05 (MEDIUM) | **merge** (M1, one HIGH direct instance): central 0.0647; band re-centred to width 0.055 → [0.0372, 0.0647, 0.0922] |
+| `hauler_body_mass_kg` | Raxter 2011 only (Old Kingdom non-elite men 60.2 kg, SD 5.2, n = 20) | **hold**: one independent source, M2 needs two |
+| `hauler_rank_pitch_m` | US ordnance manuals 1.07 and 1.22, one text lineage | **hold**: one independent source |
+| `sledge_length_m` | Met 24.1.84, 1.753 m | **hold**: one independent source |
+| `quarrymen_per_m_face` | none (tunnel heading is a proxy) | **hold** |
+
+**Status (updated the same day).** Neither value is in the engine.
+
+- `max_haul_speed_m_s` was merged and then **withdrawn**: rereading the 1978 source showed that 0.67 m/s was
+  a 15-second burst, apparently on rollers, not a sustained rate on a sledge. It is back to 0.55, unsourced.
+- `rope_diameter_cap_m` was measured and then **not merged**, which departs from §5 rule 6. The project owner
+  decided on 2026-12-22 that a single find shows what was made, not what was possible: the 11 cm modelling
+  limit stays, unsourced, and ropes thicker than the thickest reported find are labelled unattested. The same
+  rope is also reported as about 8 cm (Hall 2025, from personal communication), so 8 cm is the label threshold.
+
+31 of 35 engine constants remained unsourced at this point.
+
+**`v4.2` note.** The two site-wide earthwork rates are now per worker, so the unit objection that held
+`earthwork_masonry_m3_per_day` in §8 no longer applies. Its sources (0.80 and 0.48–0.95 m³ per worker-day) agree
+with the central value now used (0.80, carried over from `G7`), but no merge has been decided. `human_sustained_pull_n`
+in `primitives.yaml` had its low end lowered from 150 to 118 N on one source (Rankine, continuous capstan or oar work),
+read from OCR; this did not go through the blind sourcing steps and only widens the band. 33 of 37 engine constants
+remain unsourced.

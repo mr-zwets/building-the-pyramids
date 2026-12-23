@@ -41,7 +41,7 @@ _EDGE_REQUIRED_TIER: dict[EdgeType, str] = {
 }
 
 
-def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
+def _classify_concordance(plan: ConstructionPlan, rope_thickest_find_m: float) -> ConcordanceReport:
     """Place plan into the 2x3 concordance axis (completely separate from physics!)."""
     attested: list[str] = []
     novel: list[str] = []
@@ -62,6 +62,9 @@ def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
         attested.append(
             "Steep ramp + bollard haulage directly attested at Khufu-dated Hatnub quarry (Gourdon/Enmarch 2018)"
         )
+    if any(p.face_interface_cohesion_pa > 0.0 for p in plan.lifting_phases):
+        novel.append("Ramps keyed or seated into the sloping face (no such joint is reported at Giza)")
+        traces.append("Look for ledges, sockets or gypsum bedding on casing backs and backing stones")
     if EdgeType.INTERNAL_RAMP in edge_types:
         novel.append(
             "Internal spiral ramp tunnel (unconfirmed in ScanPyramids muography; fits 1986 EDF spiral & NE notch)"
@@ -134,6 +137,17 @@ def _classify_concordance(plan: ConstructionPlan) -> ConcordanceReport:
             novel.append(
                 f"Temporary backfilled subterranean return ventilation shaft(s) ({sp.extra_vent_shafts})"
             )
+
+    rope_d = {f"phase '{p.name}'": p.rope_diameter_m for p in plan.lifting_phases}
+    if plan.megalith_plan.rope_redirection != "none" or plan.megalith_plan.haul_unit == "human_gang":
+        rope_d["megalith plan"] = plan.megalith_plan.rope_diameter_m
+    rope_d |= {f"'{na.id}'": na.quantitative_params.rope_diameter_m for na in plan.novel_assumptions}
+    where, thickest = max(rope_d.items(), key=lambda kv: kv[1])
+    if thickest > rope_thickest_find_m:
+        novel.append(
+            f"Rope {thickest * 1e3:.0f} mm thick ({where}): unattested, thicker than the thickest reported "
+            f"Egyptian rope ({rope_thickest_find_m * 1e3:.0f} mm)"
+        )
 
     for na in plan.novel_assumptions:
         novel.append(f"NovelAssumption '{na.id}': {na.summary}")
@@ -307,9 +321,12 @@ def evaluate_plan(
             engine1_transition_years=m.transition_years,
             engine1_total_temp_fill_m3=m.total_temp_fill_m3,
             engine1_ramp_masonry_volume_m3=m.ramp_masonry_volume_m3,
+            engine1_ramp_rubble_volume_m3=m.ramp_rubble_volume_m3,
+            engine1_reused_ramp_stone_m3=m.reused_ramp_stone_m3,
             engine1_ramp_surface_area_m2=m.ramp_surface_area_m2,
             engine1_rope_work_km_blocks=m.rope_work_km_blocks,
             engine1_peak_stack_workers=m.peak_total_stacking_workers,
+            engine1_earthwork_crew=m.earthwork_crew,
             corner=cfg.primitive_corner,
             bedrock_corner=cfg.bedrock_corner,
         )
@@ -352,9 +369,12 @@ def evaluate_plan(
                     engine1_transition_years=m.transition_years,
                     engine1_total_temp_fill_m3=m.total_temp_fill_m3,
                     engine1_ramp_masonry_volume_m3=m.ramp_masonry_volume_m3,
+                    engine1_ramp_rubble_volume_m3=m.ramp_rubble_volume_m3,
+                    engine1_reused_ramp_stone_m3=m.reused_ramp_stone_m3,
                     engine1_ramp_surface_area_m2=m.ramp_surface_area_m2,
                     engine1_rope_work_km_blocks=m.rope_work_km_blocks,
                     engine1_peak_stack_workers=m.peak_total_stacking_workers,
+                    engine1_earthwork_crew=m.earthwork_crew,
                     corner=cfg.primitive_corner,
                     bedrock_corner=cfg.bedrock_corner,
                     extra_copper_tonnes=sub_audit.subterranean_copper_tonnes,
@@ -406,7 +426,7 @@ def evaluate_plan(
     )
     bottlenecks_out = [
         f"{r.gate_id} ({r.status.value}, margin={r.min_margin:+.2f} at z={r.worst_elevation_m:.0f} m): "
-        + (r.violations[0] if r.violations else r.name)
+        + (r.violations or r.conditions or [r.name])[0]
         for r in ranked_all[:4]
     ]
 
@@ -434,13 +454,19 @@ def evaluate_plan(
     any_hard_fail = any(g.status == GateStatus.HARD_FAIL for g in gates_out.values())
     if micro_audit and micro_audit.deadlocks_detected > 0:
         any_hard_fail = True
-    physics_verdict: Literal["PASS", "HARD_FAIL"] = "HARD_FAIL" if any_hard_fail else "PASS"
+    # v4.5: a broken limit without a decisive basis makes the plan depend on it, it does not fail the plan
+    any_condition = any(g.conditions for g in gates_out.values())
+    physics_verdict: Literal["PASS", "CONDITIONAL", "HARD_FAIL"] = (
+        "HARD_FAIL" if any_hard_fail else "CONDITIONAL" if any_condition else "PASS"
+    )
 
     # v4.0 commit B: Split HARD_FAIL into PHYSICALLY_BLOCKED (categorical physics/geometry/mechanics
     # failure in G1-G5, Micro-DES deadlocks, or physical G8 checks) vs BUDGET_EXCEEDED (physically
     # feasible, exceeding only time/resource caps in G6, G7, or G8 schedule limit).
     if not any_hard_fail:
-        detailed_verdict: Literal["PASS", "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED"] = "PASS"
+        detailed_verdict: Literal["PASS", "CONDITIONAL", "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED"] = (
+            "CONDITIONAL" if any_condition else "PASS"
+        )
     else:
         physical_gates_failed = any(
             gates_out[gid].status == GateStatus.HARD_FAIL
@@ -488,7 +514,7 @@ def evaluate_plan(
         ),
         gravity_floor_monument_tj=round(grav.e_monument_above_base_tj, 2),
         bottleneck_summary=bottlenecks_out,
-        concordance=_classify_concordance(plan),
+        concordance=_classify_concordance(plan, primitives.rope_thickest_find_m.central),
         micro_des_audit=micro_audit,
         stochastic_summary=stoch_summary,
         engine2_report=engine2_rep,
