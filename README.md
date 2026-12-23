@@ -35,12 +35,12 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Two newer ramp designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.17`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.18`) builds the courses in order,
 so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 25 yr (32) | ~13,700 | Fits its 27 years only if two sledge teams can turn in one corner at the same time. There is room on paper, but nobody has tried it. One at a time, it takes 34 years (43) |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 34 yr (43) | ~13,500 | Too slow for its 27 years, because one sledge team at a time can turn in its corners. If two could, on slightly larger corners, it would take 25 years (32), but nobody has tried that |
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 27 yr (34) | ~11,700 | Only just fits, and not once 0.7 years for the scaffolding are added. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~12,800 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 
@@ -51,7 +51,7 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 - **How fast people cut stone with copper tools.** Two trials exist. Between 0.13 and 0.35 m³ per person per day, the second design takes 35 to 20 years.
 - **How long a turn takes.** We assume 2 minutes per right angle, without a source. Published guesses run from half a minute to 4 minutes.
 
-When our own engineering assumptions vary together, the first design stays possible in 30% of the draws and the second in 52%. Quarry speed, friction, pull and rope strength are kept fixed in that test.
+When our own engineering assumptions vary together, the second design stays possible in 52% of the draws and the first in 17%. Quarry speed, friction, pull and rope strength are kept fixed in that test.
 
 **The white casing is included; the rest of the complex is not.** The queens' pyramids, causeway, temple, court and wall add about two more years. A golden tip hardly matters,
 and there is no evidence that Khufu's had one. See [the finished monument](docs/finished-complex.md).

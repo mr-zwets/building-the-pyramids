@@ -302,8 +302,8 @@
   "shadow_prices_years_per_plus10pct": {
     "shift_hours_plus10pct": -3.71,
     "working_days_plus10pct": -3.88,
-    "peak_workforce_plus10pct": -2.55,
-    "quarry_benches_plus1": -0.85,
+    "peak_workforce_plus10pct": -2.54,
+    "quarry_benches_plus1": -0.84,
     "phase0_lanes_up_plus1": 0.0,
     "pessimistic_t3_corner": 33.56
   },

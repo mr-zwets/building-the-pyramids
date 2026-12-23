@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.17` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.18` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,17 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.18`: With One Sledge Team per Corner, the Engineer Is Too Slow Again
+
+- **What was wrong.** Gemini found that the diagonal corner layout of `v4.17` leaves no room for the outer rope team, except in the lane for the empty sledges. It also built a plan whose granite climbed a 22% ramp as if it were 9%.
+- **Engineer:** 25.4 to 33.9 years, `P90` 43.3, 13,502 people. With pads of 8.4 instead of 8.0 m two teams would fit and it would take 25.4, but nobody has shown that two teams can turn at once.
+- **Traditionalist:** unchanged, 27.0 years, `P90` 33.6, 11,740 people; 27.7 with scaffolding, over its limit.
+- **Robustness.** In 400 joint draws the Engineer stays possible in 17%, the Traditionalist in 52%.
+- **Turning time.** The Engineer breaks 27 years above 1.0 minute per right angle, the Traditionalist above 2.0, the value we assume.
+- **The corner decides.** This one rule has now turned the Engineer's verdict three times. A trial with a loaded sledge and its team would tell more than another change to the model.
+- **Crews are smaller than usually estimated.** Both designs stay below the 15,000 to 25,000 estimated for the workers' town. Nothing was tuned to that range.
+- **More.** [Decisions](ai-workflow/v4.18-decisions.md), [response to Gemini](ai-workflow/gemini-review-v4.17-response.md). Reproduce: `uv run pyramids phase5`, `scripts/turn_time_limits.py`, `scripts/constant_sensitivity_audit.py --joint 400`.
 
 ## 2026-12-23 — `v4.17`: Whether the Engineer Fits 27 Years Depends on Two Sledges Turning at Once
 

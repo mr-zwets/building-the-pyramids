@@ -75,8 +75,8 @@
       "axis": "quarry_benches",
       "tightened_to": "1 bench (Dubray)",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 50.09,
-      "p90_years": 61.46,
+      "years_base": 50.1,
+      "p90_years": 61.48,
       "on_time_probability": 0.0,
       "failing_gates": [
         "G2",
@@ -114,8 +114,8 @@
       "axis": "labor_regime",
       "tightened_to": "coerced_slaves",
       "physics_verdict": "HARD_FAIL",
-      "years_base": 60.92,
-      "p90_years": 81.24,
+      "years_base": 60.87,
+      "p90_years": 81.18,
       "on_time_probability": 0.0,
       "failing_gates": [
         "G2",

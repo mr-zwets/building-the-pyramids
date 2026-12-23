@@ -1,6 +1,6 @@
 # The Finished Monument: White Casing, Golden Tip and the Rest of the Complex
 
-Written on 2026-12-23. **The amounts, method and limit were set before the calculation was run.** It is a separate, optional calculation; the engine is unchanged by it. **Results updated for `v4.17`.**
+Written on 2026-12-23. **The amounts, method and limit were set before the calculation was run.** It is a separate, optional calculation; the engine is unchanged by it. **Results updated for `v4.18`.**
 
 ## What is plausible
 
@@ -31,10 +31,10 @@ The extra works are 4 to 11% of the pyramid's own masonry (91,000 to 236,000 m³
 
 | Plan | Without | All works afterwards, central | Largest estimate | Alongside, extra people and quarry time |
 |---|---:|---:|---:|---:|
-| Engineer, base / `P90` | 26.0 / 33.0 yr | 27.7 / 35.1 yr | 28.9 / 36.7 yr | about 590 to 1,520 and 0.7 to 1.7 yr |
+| Engineer, base / `P90` | 34.4 / 43.8 yr | 36.6 / 46.7 yr | 38.3 / 48.7 yr | about 580 to 1,500 and 0.7 to 1.7 yr |
 | Traditionalist, base / `P90` | 27.7 / 34.3 yr | 29.5 / 36.5 yr | 30.8 / 38.1 yr | about 500 to 1,300 and 0.8 to 2.2 yr |
 
-With these works done afterwards both plans are over 27 years. The Engineer fits without them, except in its slow case.
+Both plans are already over 27 years without these works.
 
 - **The white casing costs little extra**, because its stone, shipping and lifting were already counted.
 - **Smoothing it is an open question.** The engine charges the equivalent of about 3.4 person-days per m², partly overlapping other work. We found no measured rate. No time is left in either plan for slower work.
