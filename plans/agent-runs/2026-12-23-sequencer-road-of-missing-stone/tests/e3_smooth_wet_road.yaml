@@ -1,0 +1,80 @@
+plan_id: p3-e3_smooth_wet_road
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: ''
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 20000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 4
+  allowed_tech_tiers:
+  - old_kingdom_attested
+lifting_phases:
+- name: lower_ramps_east_west
+  course_start: 1
+  course_end: 33
+  edge_type: straight_ramp
+  active_faces:
+  - east
+  - west
+  grade_tan_theta: 0.1
+  lanes_up: 3
+  lanes_down: 1
+  lane_width_m: 3.0
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+  recycle_into_upper_core_fraction: 0.5
+- name: steep_south_road
+  course_start: 34
+  course_end: 150
+  edge_type: straight_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.22
+  lanes_up: 4
+  lanes_down: 1
+  lane_width_m: 3.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+- name: terraced_tip
+  course_start: 151
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - south
+  - west
+  - north
+  - east
+  grade_tan_theta: 1.273
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  retaining_wall_type: internal_masonry
+  runaway_arrest: ratchet_timber_posts
+  step_staging: 'Outer stones of two courses in every three are left out until last: terraces 1.4 m deep and 1.8
+    m high carry the whole block; skin filled in from the top down'
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: straight_ramp
+  grade_tan_theta: 0.22
+  corridor_width_m: 17.5
+  has_90deg_turns: false
+  rope_count: 20
+  rope_diameter_m: 0.08
+  burst_heave_and_chock: true
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: false
+  casing_sequence: casing_first_rough_boss_top_down_dress

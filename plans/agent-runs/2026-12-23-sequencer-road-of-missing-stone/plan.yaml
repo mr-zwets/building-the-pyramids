@@ -1,0 +1,103 @@
+plan_id: p3-sequencer-road-of-missing-stone
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: 'The road is the stone that is not laid yet. Two open roads wind up inside the finished outline and
+  are closed last, from the inside outward. The granite boards the deck early and rides up with it. The schema cannot
+  say either: this file fills the roads at the engine''s own rate after the last course and sends the beams round
+  every bend up to 64.5 m. trace.md gives the hand calculation of the difference.'
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 25000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 4
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+lifting_phases:
+- name: two_roads
+  course_start: 1
+  course_end: 100
+  edge_type: integrated_edge_ramp
+  active_faces:
+  - south
+  - north
+  grade_tan_theta: 0.12
+  lanes_up: 3
+  lanes_down: 1
+  lane_width_m: 3.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+  corner_turn_pad_m: 14.0
+- name: one_road
+  course_start: 101
+  course_end: 160
+  edge_type: integrated_edge_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.12
+  lanes_up: 3
+  lanes_down: 1
+  lane_width_m: 3.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+  corner_turn_pad_m: 14.0
+- name: narrow_road
+  course_start: 161
+  course_end: 175
+  edge_type: integrated_edge_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.12
+  lanes_up: 2
+  lanes_down: 1
+  lane_width_m: 3.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+  corner_turn_pad_m: 10.5
+- name: terraced_tip
+  course_start: 176
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - south
+  - west
+  - north
+  - east
+  grade_tan_theta: 1.273
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  retaining_wall_type: internal_masonry
+  runaway_arrest: ratchet_timber_posts
+  step_staging: 'Outer stones of two courses in every three are left out until last: terraces 1.4 m deep and 1.8
+    m high carry the whole block; skin filled in from the top down'
+megalith_plan:
+  delivery_mechanism: integrated_edge_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: integrated_edge_ramp
+  grade_tan_theta: 0.12
+  corridor_width_m: 14.0
+  has_90deg_turns: true
+  rope_count: 16
+  rope_diameter_m: 0.08
+  burst_heave_and_chock: true
+  turn_pad_width_m: 14.0
+surveying_and_finishing:
+  corners_kept_exposed: 2
+  has_internal_or_notched_sightlines: false
+  casing_sequence: casing_first_rough_boss_top_down_dress

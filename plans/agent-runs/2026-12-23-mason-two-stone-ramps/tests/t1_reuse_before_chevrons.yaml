@@ -1,0 +1,105 @@
+plan_id: p1-mason-t1_reuse_before_chevrons
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1a
+description: ''
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 35000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+  - old_kingdom_attested
+lifting_phases:
+- name: south_a
+  course_start: 1
+  course_end: 79
+  edge_type: hatnub_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.24
+  lanes_up: 4
+  lanes_down: 1
+  lane_width_m: 3.4
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  rope_count: 6
+  rope_diameter_m: 0.05
+  rope_redirection: none
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.95
+- name: south_b_low
+  course_start: 80
+  course_end: 99
+  edge_type: hatnub_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.285
+  lanes_up: 3
+  lanes_down: 1
+  lane_width_m: 2.55
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  rope_count: 6
+  rope_diameter_m: 0.05
+  rope_redirection: none
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+- name: south_b_high
+  course_start: 100
+  course_end: 200
+  edge_type: hatnub_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.285
+  lanes_up: 5
+  lanes_down: 1
+  lane_width_m: 1.7
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  rope_count: 6
+  rope_diameter_m: 0.05
+  rope_redirection: none
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+- name: tip_levers
+  course_start: 201
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - south
+  - west
+  - north
+  - east
+  grade_tan_theta: 1.273
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 2.0
+  retaining_wall_type: internal_masonry
+  runaway_arrest: ratchet_timber_posts
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.24
+  corridor_width_m: 17.0
+  has_90deg_turns: false
+  burst_heave_and_chock: true
+  rope_count: 20
+  rope_diameter_m: 0.08
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  casing_sequence: casing_first_rough_boss_top_down_dress

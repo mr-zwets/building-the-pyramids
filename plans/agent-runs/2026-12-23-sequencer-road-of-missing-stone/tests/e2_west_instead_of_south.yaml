@@ -1,0 +1,101 @@
+plan_id: p3-e2
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: ''
+disputed_assumptions:
+  max_duration_years: 27.0
+  peak_workforce: 20000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 4
+  allowed_tech_tiers:
+  - old_kingdom_attested
+lifting_phases:
+- name: lower_ramps_east_west
+  course_start: 1
+  course_end: 33
+  edge_type: straight_ramp
+  active_faces:
+  - east
+  - west
+  grade_tan_theta: 0.1
+  lanes_up: 3
+  lanes_down: 1
+  lane_width_m: 3.0
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+  recycle_into_upper_core_fraction: 0.5
+- name: steep_south_road
+  course_start: 34
+  course_end: 150
+  edge_type: hatnub_ramp
+  active_faces:
+  - west
+  grade_tan_theta: 0.22
+  lanes_up: 4
+  lanes_down: 1
+  lane_width_m: 3.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  runaway_arrest: bollard_chock_stations
+  rope_count: 4
+  rope_diameter_m: 0.05
+  availability: 0.9
+- name: terraced_tip
+  course_start: 151
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - south
+  - west
+  - north
+  - east
+  grade_tan_theta: 1.273
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  retaining_wall_type: internal_masonry
+  runaway_arrest: ratchet_timber_posts
+  step_staging: 'Outer stones of two courses in every three are left out until last: terraces 1.4 m deep and 1.8
+    m high carry the whole block; skin filled in from the top down'
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 28.0
+  final_lift_mechanism: novel_edge
+  novel_assumption_ref: deck-riders
+  grade_tan_theta: 1.26
+  corridor_width_m: 12.0
+  rope_count: 24
+  rope_diameter_m: 0.08
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: false
+  casing_sequence: casing_first_rough_boss_top_down_dress
+novel_assumptions:
+- id: deck-riders
+  category: lifting
+  summary: Granite beams ride the rising deck
+  physical_mechanism: Each beam is dragged one course up a short wedge of the next course's own stones, once per
+    course
+  quantitative_params:
+    max_payload_kg: 75000
+    effective_friction_mu_k: 0.18
+    breakaway_friction_mu_s: 0.225
+    cycle_time_s: 14400
+    lane_width_m: 12.0
+    turn_pad_min_m: 10.0
+    mechanical_efficiency: 0.9
+    safety_factor_min: 1.5
+    rope_count: 24
+    rope_diameter_m: 0.08
+    timber_m3_per_line: 200.0
+    drive_mode: direct_haul
+    mechanical_advantage: 1.0
+  predicted_traces:
+  - Drag scars and wedge stones on core courses beside the chamber, z = 30 to 60 m
