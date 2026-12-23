@@ -442,13 +442,13 @@ max_haul_speed_m_s:
     Upper cap on loaded-sledge hauling speed on ramps without hardened tech (G6). Literal introduced in v4.0 commit C, moved here in Phase 0. Placeholder +/-25% band; [verify in E3]. A round 2 value (0.67, from a 15 s burst apparently on rollers) was merged and then withdrawn on review: this field is a sustained sledge speed on ramps.
 
 lever_step_cycle_s:
-  low: 1800.0
+  low: 220.0
   central: 2700.0
-  high: 3600.0
+  high: 5400.0
   unit: "s"
-  source_id: "unsourced_engine_judgement_v46"
+  source_id: "unsourced_engine_judgement_v49"
   tier: "T4"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "high"
   notes: >-
-    Time to lever one block up one step (G6, Micro-DES). High: real case D2, 1.2 t raised 0.75 m on a crib in about an hour, first attempt. Low: the engine's earlier fixed value, unsourced. Central: midpoint. Block mass is not modelled.
+    Time to lever one block up one step (G6, Micro-DES). Low: Hodges and Keable 1989 as quoted by De Haan 2009, 0.81 m lift in 200 s plus 20 s sideways. High: Isler 2001 as quoted by Hussey-Pailos 2005, 90 min for 2 t, first try. Central: judgement kept from v4.6; no trial timed a practised crew's full cycle. Block mass and step height are not modelled. See docs/findings.md, v4.9.

@@ -10,7 +10,7 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.8` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
+> **Status `v4.9` (23 December 2026).** Only impossible things fail a plan; limits without a decisive basis are conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
@@ -38,7 +38,7 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — Three New Designs Are Possible Under Stated Conditions; the Four Older Family Plans Are Not
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.8`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.9`:
 
 | Plan | Result | Base / `P90` | People | Stays possible / no new condition | Conditions |
 |---|---|---|---:|---:|---|
@@ -58,6 +58,9 @@ numbers, is in [findings.md](findings.md).
 | Traditionalist | 20.2 | 20.2 | 20.2 | 20.2 | 20.9 | 25.9 | 6.4 min |
 
   Extra people for pulling round a post are not charged. Reproduce: `uv run python scripts/turn_time_limits.py`.
+- **Lever speed hardly matters for these designs (`v4.9`), but decides a levers-only build.** Timed trials run from 3.7 to 90 min per step. Across that range the three designs
+  above change by at most 1.1 years, because levers move under 0.2% of their stone. Levers alone go from 16 to 75 years, so their schedule failure rests on our choice of 45 min.
+  Reproduce: `uv run python scripts/lever_time_limits.py`.
 - **Times are untested.** The engine missed most measured times.
 - **Not independent evidence.** The designers, the engine's author and the reviewers are all Claude models.
 
@@ -427,6 +430,7 @@ broke every Wildcard below.
 - **`v4.4` (2026-12-22):** ground ramps can be built of rubble and clay (`rubble_clay_embankment`), with side slopes from a
   slip-surface calculation and their stone taken from quarry waste first.
 
+- **`v4.9` (2026-12-23):** lever-step range widened to five timed trials (3.7 to 90 min); centre kept at 45.
 - **`v4.8` (2026-12-23):** turn-time ranges widened to published assumptions; no measurement exists.
 - **`v4.7` (2026-12-23):** a crew that cannot stand in its declared space fails the plan; crews longer than a turning pad are a condition.
 - **`v4.5` and `v4.6` (2026-12-22):** limits without a source set conditions; reused stone credited; pull, friction, earthwork and lever rates revised from

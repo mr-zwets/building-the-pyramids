@@ -1084,3 +1084,43 @@ a minute with a purpose-built device. Isler (2001, p. 252, quoted there): a 2-to
 (30 / 45 / 60 min) is narrower than that and should be revisited.
 
 Not reviewed by another model or a human.
+
+## 2026-12-23 — `v4.9`: Five Timed Lever Lifts Disagree by a Factor of About Ninety
+
+Written before any plan was run with the new range.
+
+| Trial | Load | Height | Time | People | What the time covers |
+|---|---|---|---|---|---|
+| [Hussey-Pailos 2005](https://ufdcimages.uflib.ufl.edu/UF/E0/00/94/24/00001/UFE0009424.pdf), two-lever frame | 1.15 t | One tier | Under 1 min | Not stated in the parts read | Lift and swing onto the tier, second day. Placing the frame, harness and levers is described separately |
+| Hodges and Keable 1989, quoted by [De Haan 2009](http://www.leatherandshoes.nl/wp-content/uploads/2020/12/De_Haan_2009_6_2.pdf) | 2.5 t (De Haan) or 1 t (Hussey-Pailos) | 0.81 m | 200 s, plus 20 s sideways | 4 on levers, 2 packing | Lift and shift on uniform concrete packing blocks |
+| [Mullers and others 2022](http://www.enim-egyptologie.fr/revue/2022/13/Mullers_ENiM15_p245-264.swf.pdf), tilting cage | 2.37 t | 0.40 m | About 4 min | 10 | Lift only |
+| Case D2, dolmen capstone (`docs/real-cases.md`) | 1.2 t | 0.75 m | 60 min | 6 on levers, plus others | Lift on a timber crib, first attempt |
+| Isler 2001, pp. 251-252, quoted by Hussey-Pailos | 2 t | One tier | 90 min | Not stated in the parts read | Whole move on a timber crib, first try |
+
+Hodges and Keable, and Isler, were read only as quoted. The two quotations of the Keable load contradict each other; Hussey-Pailos says the 2.5 t attempt was abandoned.
+
+**Change:** one lever step, 30 / 45 / 60 min, becomes **3.7 / 45 / 90 min** (220 / 2700 / 5400 s).
+
+- Low: Hodges and Keable, the fastest trial that times both the lift and the sideways move. The under-1-minute lift is left out because placing the frame is not in it.
+- High: Isler, the slowest.
+- Centre: **kept, and still a judgement.** The fast trials time a lift, not a repeated cycle of fetching, rigging, lifting, handing on and resting. The slow ones are first attempts.
+  No trial gives a practised crew's full cycle. The median of the five, about 7 minutes for 0.7 m, would make every lever plan faster on lift-only times, so it is not used.
+
+Not changed: 14 people per lever station, although the trials used 6 to 10. Block mass and step height still do not affect the time.
+
+**Result (`v4.9`):** no verdict and no central time changed. Years to build by minutes per lever step, all else at central values:
+
+| Plan | 3.7 | 15 | 30 | 45 (used) | 90 | Share of stone moved by levers |
+|---|---:|---:|---:|---:|---:|---:|
+| Engineer | 16.7 | 16.7 | 16.7 | 16.7 | 16.8 | 0.02% |
+| Traditionalist | 20.2 | 20.2 | 20.2 | 20.2 | 20.2 | 0.01% |
+| Dreamer | 22.0 | 22.1 | 22.2 | 22.4 | 23.1 | 0.14% |
+| Levers only (`07-herodotus-levers-only`) | 15.7 | 15.7 | 26.1 | 38.2 | 74.6 | 100% |
+
+- Lever speed is not a weak point of the new designs. Whether levers can work at all from their narrow top steps still is.
+- For levers alone it decides the schedule: the 27-year limit is crossed at about 31 minutes per step. A separate
+  [2026 preprint](https://www.preprints.org/manuscript/202609.1287) (not peer reviewed) puts its own threshold between 25 and 30 minutes. Its text was read before our plans were run.
+- So "levers alone take 38 years" is **not** a finding: it follows from a centre value that is a judgement. That plan is blocked at every speed
+  because its heaviest beams need 4,086 people in a corridor that cannot hold them. A levers-only plan with another route for the granite has not been tested.
+
+Reproduce: `uv run python scripts/lever_time_limits.py`. Not reviewed by another model or a human.
