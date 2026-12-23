@@ -12,7 +12,7 @@ side, 17 m wide and 65 m high, carries only the granite. The plan is baseline `0
 
 Workforce (35,000), time limit (27 years) and quarry settings are those of the baseline. The design was run once and not tuned.
 
-## Result (engine `v4.9`)
+## Result (first run on `v4.9`; same times on `v4.10`)
 
 `BUDGET_EXCEEDED` at the central lever time: 41.5 years against 27. Nothing physical blocks it.
 
@@ -27,9 +27,8 @@ Workforce (35,000), time limit (27 years) and quarry settings are those of the b
 
 ## Simulator Audit & Loophole Disclosure
 
-- **Headcount too low.** `src/pyramids/engine1/g6_throughput.py:228-236` reserves 14 people per course for each lever lane, but line 295 reports only 45% of them. Above
-  about 37 m the reserved crews use the whole pool of 19,250, while the report shows 8,734. Site headcount is then nearer 29,000 than 18,373. That is still under
-  the 35,000 cap, but food, water and fuel are undercounted.
+- **Headcount, fixed in `v4.10`.** On `v4.9` `src/pyramids/engine1/g6_throughput.py` reserved 14 people per step for each lever lane but reported 45% of them: 8,734 on the
+  levers and 18,373 on site. The corrected figures are 19,250 and 33,029, close to the 35,000 cap. Times did not change.
 - **Shallow steps are only a condition.** No course has a step as deep as its block, taking blocks as cubes. In 9 of the 210 courses the step is less than half the block's depth, so the
   block could not balance on it. The staging this needs is neither designed nor charged.
 - **Lanes in the plan are ignored.** For levers the engine works out the number of stations itself, one per 16 m of face.

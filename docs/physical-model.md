@@ -193,6 +193,7 @@ and exact elevation $z$ of violation.
   side, are conditions; the extra people are not charged.
   A turn takes 30 / 120 / 240 s per right angle and 30 / 210 / 480 s per hairpin (`v4.8`), plus the time for the crew to clear the pad. Nobody has measured a turn.
   One lever step takes 3.7 / 45 / 90 min (`v4.9`): the ends are timed trials, the centre is a judgement.
+  Every step from the start of the lever phase up to the course being laid has a crew of 14 at the same time (`v4.10`); 14 people and one lane per 16 m of face have no source.
 - **Rollers (`v4.6`):** carrying them forward is not charged. Plans that use rollers carry this as a condition.
 - **Course 1 (`v4.1`):** blocks of the first course are set at ground level and are left out of the up-ramp
   traction check. They were tested on the ramp grade before, which was too strict.

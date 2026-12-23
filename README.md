@@ -14,7 +14,7 @@ assumptions, and what each one would have cost.
 
 | | How it works | Time | People on site | Temporary ramp | What stops it today |
 |---|---|---:|---:|---:|---|
-| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~19 yr | ~19,700 | 0.60M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
+| **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~19 yr | ~18,100 | 0.60M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
 | **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~32 yr, two shifts | ~18,400 | 0.29M m³ | One narrow tunnel is too slow: over the 27-year limit |
 | **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~17 yr | ~10,800 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
 | **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~15 yr | ~32,000 | 0.53M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
@@ -41,7 +41,7 @@ We fixed those and ran the same plans again, unchanged. Three of the four are po
 |---|---|---:|---:|---|
 | **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding nobody has designed. Crews must also get round the bends in the channel (below) |
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 20 yr (25) | ~12,600 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. On the hairpins, pulling a block round a post takes about 196 people where 86 fit, so levers must finish each turn. Levers near the top, as above |
-| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~17,300 | The swings work as described: nobody has built or simulated one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
+| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~12,900 | The swings work as described: nobody has built or simulated one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
 
 **The time a turn takes decides the ramp plans, and nobody has measured it.** We assume 2 minutes per right angle, which has no source. Published guesses run from half a
 minute to 4 minutes. At 4 minutes the first design takes 22 years instead of 17, and above about 5½ it breaks its 27-year limit. The second design holds until about 6½.

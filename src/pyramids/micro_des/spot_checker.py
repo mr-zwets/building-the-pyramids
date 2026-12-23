@@ -26,6 +26,7 @@ from pyramids.core.schemas import (
     PrimitiveSet,
     SiteDossier,
 )
+from pyramids.engine1.gate_common import lever_stations
 from pyramids.engine2.ramp_kinematics import (
     KINEMATIC_RAMPS,
     _effective_mu_k,
@@ -97,9 +98,7 @@ def _simulate_single_course_des(
         avail_stack_workers = (
             int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts
         )
-        max_staffed_lanes = max(1, avail_stack_workers // max(1, course_num * 14))
-        perim_lanes = max(1, int((4.0 * c.side_length_m) / 16.0))
-        lanes_cap = max(1, min(perim_lanes, max_staffed_lanes))
+        lanes_cap, _ = lever_stations(phase, course_num, c.side_length_m, avail_stack_workers)
     else:
         lanes_cap = raw_lanes
 

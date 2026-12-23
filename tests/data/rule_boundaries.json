@@ -674,17 +674,17 @@
   },
   {
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
-   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 46070,
-   "fails": 46072
+   "passes": 31399,
+   "fails": 31400
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/baselines/07-herodotus-levers-only.yaml",
+   "plan": "plans/baselines/04b-houdin-steelman-2shift.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 66842,
-   "fails": 66844
+   "passes": 4753,
+   "fails": 4754
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

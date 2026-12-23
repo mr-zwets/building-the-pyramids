@@ -19,6 +19,7 @@ from pyramids.engine1.gate_common import (
     _phase_for_course,
     channel_notch_m3,
     ground_fed_channel_rise_m,
+    lever_stations,
 )
 from pyramids.engine2.ramp_kinematics import (
     KINEMATIC_RAMPS,
@@ -190,6 +191,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
 
         # Per-lane throughput with kinematic floor for NOVEL_EDGE!
         lanes = phase.lanes_up * _ramp_channels(phase)
+        lever_relay_staff = 0
         bidir_factor = 0.42 if phase.lanes_down == 0 else 1.0
 
         p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
@@ -226,13 +228,12 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         elif phase.edge_type == EdgeType.WATER_LOCK:
             headway_s = 900.0
         elif phase.edge_type == EdgeType.LEVER_TIER:
-            perim_slots = max(1, int((len(phase.active_faces) * c.side_length_m) / 16.0))
             avail_stack_tmp = max(
                 20,
                 int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts_day,
             )
-            max_staffed_lanes = max(1, avail_stack_tmp // max(1, c.course * 14))
-            lanes = min(perim_slots, max_staffed_lanes)
+            lanes, people_per_lane = lever_stations(phase, c.course, c.side_length_m, avail_stack_tmp)
+            lever_relay_staff = lanes * people_per_lane
             headway_s = ec.lever_step_cycle_s.central
         else:  # ROLLING_CRADLE
             # v3.2: Enforce kinematic round-trip hoist floor on ROLLING_CRADLE!
@@ -292,7 +293,6 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         )
         animal_credit_j = animal_w * net_daily_s if phase.haul_unit in ("oxen_team", "elephant_team") else 0.0
         hum_work_j = max(0.0, eff_blocks_day * work_per_block_j - animal_credit_j)
-        lever_relay_staff = int(lanes * c.course * 14 * 0.45) if phase.edge_type == EdgeType.LEVER_TIER else 0
         per_shift_workers = max(
             20,
             max(

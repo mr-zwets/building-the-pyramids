@@ -43,7 +43,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 528136.7,
       "embodied_energy_tj": 11.21,
-      "headcount_required": 18335,
+      "headcount_required": 16420,
       "quarry_bound": false,
       "des_penalty": 1.008,
       "failing_gates": [
@@ -305,7 +305,7 @@
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 20000.0,
       "embodied_energy_tj": 7.43,
-      "headcount_required": 17091,
+      "headcount_required": 31746,
       "quarry_bound": false,
       "des_penalty": 1.0,
       "failing_gates": [

@@ -20,13 +20,13 @@
    "fails": [
     "G3"
    ],
-   "headcount": 19701.0
+   "headcount": 18110.0
   },
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
    "verdict": "CONDITIONAL",
-   "years": 26.19,
+   "years": 20.6,
    "fails": [],
-   "headcount": 23376.0
+   "headcount": 24519.0
   },
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": {
    "verdict": "CONDITIONAL",
@@ -38,13 +38,13 @@
    "verdict": "CONDITIONAL",
    "years": 20.25,
    "fails": [],
-   "headcount": 12589.0
+   "headcount": 12565.0
   },
   "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": {
    "verdict": "CONDITIONAL",
-   "years": 22.45,
+   "years": 22.44,
    "fails": [],
-   "headcount": 17314.0
+   "headcount": 12908.0
   },
   "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": {
    "verdict": "HARD_FAIL",
@@ -52,7 +52,7 @@
    "fails": [
     "G2"
    ],
-   "headcount": 18796.0
+   "headcount": 18780.0
   },
   "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": {
    "verdict": "HARD_FAIL",
@@ -61,7 +61,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 18373.0
+   "headcount": 33029.0
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
@@ -81,7 +81,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 18335.0
+   "headcount": 16420.0
   },
   "plans/baselines/03-hatnub-steep-ramp.yaml": {
    "verdict": "HARD_FAIL",
@@ -163,7 +163,7 @@
     "G6",
     "G7"
    ],
-   "headcount": 17091.0
+   "headcount": 31746.0
   },
   "plans/baselines/08-water-lock-elevator.yaml": {
    "verdict": "HARD_FAIL",
@@ -221,7 +221,7 @@
    "fails": [
     "G3"
    ],
-   "headcount": 19410.0
+   "headcount": 13883.0
   },
   "plans/wildcards/wildcard-desert-minimalist-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -240,16 +240,16 @@
     "G6",
     "G7"
    ],
-   "headcount": 16945.0
+   "headcount": 8966.0
   },
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 44.21,
+   "years": 43.91,
    "fails": [
     "G6",
     "G7"
    ],
-   "headcount": 17574.0
+   "headcount": 32235.0
   },
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -266,17 +266,16 @@
     "G6",
     "G7"
    ],
-   "headcount": 9563.0
+   "headcount": 7450.0
   },
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "verdict": "HARD_FAIL",
    "years": 15.46,
    "fails": [
     "G2",
-    "G3",
-    "G7"
+    "G3"
    ],
-   "headcount": 20079.0
+   "headcount": 19232.0
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -284,16 +283,16 @@
    "fails": [
     "G2"
    ],
-   "headcount": 16593.0
+   "headcount": 11600.0
   },
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 44.68,
+   "years": 40.76,
    "fails": [
     "G6",
     "G7"
    ],
-   "headcount": 14918.0
+   "headcount": 13950.0
   },
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -302,7 +301,7 @@
     "G2",
     "G3"
    ],
-   "headcount": 11822.0
+   "headcount": 11257.0
   }
  },
  "literals": [
@@ -444,12 +443,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_rel_delta_headcount": 0.0526
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0
+   "max_rel_delta_headcount": 0.0526
   },
   {
    "module": "pyramids.engine2.ramp_kinematics",
@@ -473,12 +472,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_rel_delta_headcount": 0.0526
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0
+   "max_rel_delta_headcount": 0.0526
   },
   {
    "module": "pyramids.engine2.ramp_kinematics",
@@ -785,19 +784,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.06,
-     "max_rel_delta_headcount": 0.0053
+     "max_rel_delta_headcount": 0.0056
     },
     "1.1": {
      "new_value": 0.11000000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.27,
-     "max_rel_delta_headcount": 0.0095
+     "max_rel_delta_headcount": 0.0096
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.27,
-   "max_rel_delta_headcount": 0.0095
+   "max_rel_delta_headcount": 0.0096
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -930,19 +929,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.57,
-     "max_rel_delta_headcount": 0.0279
+     "max_rel_delta_headcount": 0.0516
     },
     "1.1": {
      "new_value": 3,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.35,
-     "max_rel_delta_headcount": 0.0728
+     "max_rel_delta_headcount": 0.1041
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.35,
-   "max_rel_delta_headcount": 0.0728
+   "max_rel_delta_headcount": 0.1041
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -959,19 +958,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.27,
-     "max_rel_delta_headcount": 0.0095
+     "max_rel_delta_headcount": 0.0096
     },
     "1.1": {
      "new_value": 3.3000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.06,
-     "max_rel_delta_headcount": 0.0052
+     "max_rel_delta_headcount": 0.0055
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.27,
-   "max_rel_delta_headcount": 0.0095
+   "max_rel_delta_headcount": 0.0096
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -988,7 +987,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.27,
-     "max_rel_delta_headcount": 0.0095
+     "max_rel_delta_headcount": 0.0096
     },
     "1.1": {
      "new_value": 2.2,
@@ -1000,7 +999,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.27,
-   "max_rel_delta_headcount": 0.0095
+   "max_rel_delta_headcount": 0.0096
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -1754,12 +1753,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.4,
-     "max_rel_delta_headcount": 0.0287
+     "max_rel_delta_headcount": 0.0529
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.4,
-   "max_rel_delta_headcount": 0.0287
+   "max_rel_delta_headcount": 0.0529
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -1805,19 +1804,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.11,
-     "max_rel_delta_headcount": 0.0058
+     "max_rel_delta_headcount": 0.0061
     },
     "1.1": {
      "new_value": 0.6875,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0018
+     "max_rel_delta_headcount": 0.0031
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.12,
-   "max_rel_delta_headcount": 0.0058
+   "max_rel_delta_headcount": 0.0061
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -1928,12 +1927,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0006
+     "max_rel_delta_headcount": 0.0007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0006
+   "max_rel_delta_headcount": 0.0007
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -1957,12 +1956,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0006
+     "max_rel_delta_headcount": 0.0007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0006
+   "max_rel_delta_headcount": 0.0007
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -1986,12 +1985,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0006
+     "max_rel_delta_headcount": 0.0007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0006
+   "max_rel_delta_headcount": 0.0007
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2326,20 +2325,20 @@
      "new_value": 4500.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0019
+     "max_abs_delta_years": 0.02,
+     "max_rel_delta_headcount": 0.0026
     },
     "1.1": {
      "new_value": 5500.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0019
+     "max_abs_delta_years": 0.01,
+     "max_rel_delta_headcount": 0.0024
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.02,
-   "max_rel_delta_headcount": 0.0019
+   "max_rel_delta_headcount": 0.0026
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2385,19 +2384,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0002
     },
     "1.1": {
      "new_value": 550.0,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0003
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0001
+   "max_rel_delta_headcount": 0.0003
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2443,19 +2442,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.21,
-     "max_rel_delta_headcount": 0.0066
+     "max_rel_delta_headcount": 0.0069
     },
     "1.1": {
      "new_value": 13.200000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.24,
-     "max_rel_delta_headcount": 0.0022
+     "max_rel_delta_headcount": 0.0021
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.24,
-   "max_rel_delta_headcount": 0.0066
+   "max_rel_delta_headcount": 0.0069
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2472,19 +2471,77 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0024
+     "max_rel_delta_headcount": 0.0045
     },
     "1.1": {
      "new_value": 1.6500000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.15,
-     "max_rel_delta_headcount": 0.003
+     "max_rel_delta_headcount": 0.0054
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.15,
-   "max_rel_delta_headcount": 0.003
+   "max_rel_delta_headcount": 0.0054
+  },
+  {
+   "module": "pyramids.engine1.gate_common",
+   "line": 326,
+   "col": 22,
+   "end_col": 24,
+   "value": 14,
+   "code": "LEVER_CREW_PER_STEP = 14  # unsourced; timed trials used 6 to 10 (docs/findings.md, v4.9)",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 12,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 4.53,
+     "max_rel_delta_headcount": 0.0636
+    },
+    "1.1": {
+     "new_value": 16,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 4.69,
+     "max_rel_delta_headcount": 0.0637
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 4.69,
+   "max_rel_delta_headcount": 0.0637
+  },
+  {
+   "module": "pyramids.engine1.gate_common",
+   "line": 327,
+   "col": 23,
+   "end_col": 27,
+   "value": 16.0,
+   "code": "LEVER_LANE_SPACING_M = 16.0  # face length per lane, unsourced",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 14.4,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.07,
+     "max_rel_delta_headcount": 0.0575
+    },
+    "1.1": {
+     "new_value": 17.6,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.28,
+     "max_rel_delta_headcount": 0.0439
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 1.28,
+   "max_rel_delta_headcount": 0.0575
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2820,19 +2877,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.001
+     "max_rel_delta_headcount": 0.0018
     },
     "1.1": {
      "new_value": 0.11000000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0011
+     "max_rel_delta_headcount": 0.002
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.02,
-   "max_rel_delta_headcount": 0.0011
+   "max_rel_delta_headcount": 0.002
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2849,19 +2906,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0099
+     "max_rel_delta_headcount": 0.0182
     },
     "1.1": {
      "new_value": 3,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.16,
-     "max_rel_delta_headcount": 0.0127
+     "max_rel_delta_headcount": 0.0212
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.16,
-   "max_rel_delta_headcount": 0.0127
+   "max_rel_delta_headcount": 0.0212
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2878,19 +2935,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0011
+     "max_rel_delta_headcount": 0.0022
     },
     "1.1": {
      "new_value": 3.3000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0009
+     "max_rel_delta_headcount": 0.0016
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0011
+   "max_rel_delta_headcount": 0.0022
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2914,7 +2971,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.05,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
@@ -2936,7 +2993,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.05,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 3.3000000000000003,
@@ -2972,7 +3029,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.05,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0004
     }
    },
    "n_flips": 0,
@@ -2994,19 +3051,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.03,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0009
     },
     "1.1": {
      "new_value": 0.33,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.03,
-     "max_rel_delta_headcount": 0.0006
+     "max_rel_delta_headcount": 0.0009
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.03,
-   "max_rel_delta_headcount": 0.0007
+   "max_rel_delta_headcount": 0.0009
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -3023,7 +3080,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0001
     },
     "1.1": {
      "new_value": 0.275,
@@ -3035,7 +3092,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.02,
-   "max_rel_delta_headcount": 0.0002
+   "max_rel_delta_headcount": 0.0001
   },
   {
    "module": "pyramids.engine1.g1_mass",
@@ -5911,14 +5968,12 @@
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": [
         "G2",
-        "G3",
-        "G7"
+        "G3"
        ],
        "to": [
         "G2",
         "G3",
-        "G4",
-        "G7"
+        "G4"
        ]
       },
       {
@@ -9504,14 +9559,12 @@
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": [
         "G2",
-        "G3",
-        "G7"
+        "G3"
        ],
        "to": [
         "G2",
         "G3",
-        "G4",
-        "G7"
+        "G4"
        ]
       },
       {
@@ -15026,7 +15079,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 87,
+   "line": 88,
    "col": 37,
    "end_col": 43,
    "value": 3600.0,
@@ -15036,17 +15089,7 @@
    "effects": {
     "0.9": {
      "new_value": 3240.0,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 10.19,
      "max_rel_delta_headcount": 0.0272
@@ -15078,13 +15121,13 @@
      "max_rel_delta_headcount": 0.0187
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 10.19,
    "max_rel_delta_headcount": 0.0272
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 93,
+   "line": 94,
    "col": 30,
    "end_col": 34,
    "value": 0.85,
@@ -15113,7 +15156,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 106,
+   "line": 107,
    "col": 50,
    "end_col": 55,
    "value": 450.0,
@@ -15142,7 +15185,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 107,
+   "line": 108,
    "col": 73,
    "end_col": 77,
    "value": 15.0,
@@ -15171,7 +15214,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 112,
+   "line": 113,
    "col": 16,
    "end_col": 19,
    "value": 0.5,
@@ -15189,48 +15232,25 @@
        "fails": []
       }
      ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 5.06,
      "max_rel_delta_headcount": 0.0598
     },
     "1.1": {
      "new_value": 0.55,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 5.14,
      "max_rel_delta_headcount": 0.0599
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 5.14,
    "max_rel_delta_headcount": 0.0599
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 124,
+   "line": 125,
    "col": 44,
    "end_col": 49,
    "value": 0.055,
@@ -15259,7 +15279,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 125,
+   "line": 126,
    "col": 19,
    "end_col": 24,
    "value": 0.055,
@@ -15288,7 +15308,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 127,
+   "line": 128,
    "col": 20,
    "end_col": 24,
    "value": 0.04,
@@ -15317,7 +15337,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 129,
+   "line": 130,
    "col": 54,
    "end_col": 58,
    "value": 80.0,
@@ -15346,7 +15366,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 134,
+   "line": 135,
    "col": 52,
    "end_col": 56,
    "value": 0.05,
@@ -15375,7 +15395,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 134,
+   "line": 135,
    "col": 59,
    "end_col": 63,
    "value": 10.0,
@@ -15404,7 +15424,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 135,
+   "line": 136,
    "col": 48,
    "end_col": 53,
    "value": 0.055,
@@ -15415,40 +15435,14 @@
     "0.9": {
      "new_value": 0.0495,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
-       "from": [
-        "G2",
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0301
     },
     "1.1": {
      "new_value": 0.060500000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0221
     }
@@ -15459,7 +15453,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 135,
+   "line": 136,
    "col": 58,
    "end_col": 59,
    "value": 2,
@@ -15470,20 +15464,7 @@
     "0.9": {
      "new_value": 1,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0344
     },
@@ -15501,7 +15482,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 136,
+   "line": 137,
    "col": 89,
    "end_col": 95,
    "value": 1000.0,
@@ -15519,20 +15500,7 @@
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0116
     }
@@ -15543,7 +15511,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 141,
+   "line": 142,
    "col": 45,
    "end_col": 49,
    "value": 0.48,
@@ -15556,23 +15524,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0089
     },
     "1.1": {
      "new_value": 0.528,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0087
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0065
+   "max_rel_delta_headcount": 0.0089
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 141,
+   "line": 142,
    "col": 71,
    "end_col": 75,
    "value": 0.28,
@@ -15601,7 +15569,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 142,
+   "line": 143,
    "col": 49,
    "end_col": 53,
    "value": 0.28,
@@ -15614,23 +15582,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0089
     },
     "1.1": {
      "new_value": 0.30800000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0065
+     "max_rel_delta_headcount": 0.0087
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0065
+   "max_rel_delta_headcount": 0.0089
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 146,
+   "line": 147,
    "col": 74,
    "end_col": 78,
    "value": 1.45,
@@ -15659,7 +15627,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 157,
+   "line": 158,
    "col": 61,
    "end_col": 65,
    "value": 0.85,
@@ -15688,7 +15656,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 162,
+   "line": 163,
    "col": 65,
    "end_col": 69,
    "value": 0.72,
@@ -15717,7 +15685,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 167,
+   "line": 168,
    "col": 83,
    "end_col": 87,
    "value": 0.05,
@@ -15746,7 +15714,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 167,
+   "line": 168,
    "col": 90,
    "end_col": 94,
    "value": 0.05,
@@ -15775,7 +15743,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 169,
+   "line": 170,
    "col": 36,
    "end_col": 40,
    "value": 0.76,
@@ -15788,7 +15756,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0191
+     "max_rel_delta_headcount": 0.0425
     },
     "1.1": {
      "new_value": 0.8360000000000001,
@@ -15800,11 +15768,11 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0191
+   "max_rel_delta_headcount": 0.0425
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 169,
+   "line": 170,
    "col": 62,
    "end_col": 66,
    "value": 1.15,
@@ -15833,7 +15801,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 170,
+   "line": 171,
    "col": 82,
    "end_col": 86,
    "value": 0.34,
@@ -15846,23 +15814,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0439
+     "max_rel_delta_headcount": 0.0473
     },
     "1.1": {
      "new_value": 0.37400000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0361
+     "max_rel_delta_headcount": 0.0387
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0439
+   "max_rel_delta_headcount": 0.0473
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 173,
+   "line": 174,
    "col": 61,
    "end_col": 65,
    "value": 0.55,
@@ -15891,7 +15859,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 176,
+   "line": 177,
    "col": 61,
    "end_col": 65,
    "value": 0.35,
@@ -15920,7 +15888,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 178,
+   "line": 179,
    "col": 61,
    "end_col": 65,
    "value": 0.78,
@@ -15949,7 +15917,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 179,
+   "line": 180,
    "col": 56,
    "end_col": 60,
    "value": 0.18,
@@ -15978,7 +15946,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 187,
+   "line": 188,
    "col": 40,
    "end_col": 44,
    "value": 35.0,
@@ -16007,7 +15975,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 187,
+   "line": 188,
    "col": 47,
    "end_col": 53,
    "value": 1000.0,
@@ -16036,7 +16004,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 187,
+   "line": 188,
    "col": 72,
    "end_col": 76,
    "value": 0.4,
@@ -16065,7 +16033,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 193,
+   "line": 195,
    "col": 23,
    "end_col": 27,
    "value": 0.42,
@@ -16094,7 +16062,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 201,
+   "line": 203,
    "col": 27,
    "end_col": 30,
    "value": 1.5,
@@ -16123,7 +16091,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 203,
+   "line": 205,
    "col": 31,
    "end_col": 35,
    "value": 0.45,
@@ -16152,7 +16120,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 203,
+   "line": 205,
    "col": 37,
    "end_col": 41,
    "value": 0.18,
@@ -16162,20 +16130,10 @@
    "effects": {
     "0.9": {
      "new_value": 0.162,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.3,
-     "max_rel_delta_headcount": 0.0429
+     "max_rel_delta_headcount": 0.0485
     },
     "1.1": {
      "new_value": 0.198,
@@ -16189,16 +16147,16 @@
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.88,
-     "max_rel_delta_headcount": 0.041
+     "max_rel_delta_headcount": 0.0461
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 2.3,
-   "max_rel_delta_headcount": 0.0429
+   "max_rel_delta_headcount": 0.0485
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 203,
+   "line": 205,
    "col": 65,
    "end_col": 69,
    "value": 0.15,
@@ -16227,7 +16185,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 204,
+   "line": 206,
    "col": 22,
    "end_col": 26,
    "value": 90.0,
@@ -16263,7 +16221,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 208,
+   "line": 210,
    "col": 23,
    "end_col": 27,
    "value": 70.0,
@@ -16292,7 +16250,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 208,
+   "line": 210,
    "col": 76,
    "end_col": 80,
    "value": 0.05,
@@ -16321,7 +16279,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 210,
+   "line": 212,
    "col": 26,
    "end_col": 30,
    "value": 60.0,
@@ -16350,7 +16308,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 210,
+   "line": 212,
    "col": 33,
    "end_col": 36,
    "value": 2.0,
@@ -16379,7 +16337,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 211,
+   "line": 213,
    "col": 37,
    "end_col": 40,
    "value": 2.0,
@@ -16399,33 +16357,23 @@
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.07,
-     "max_rel_delta_headcount": 0.0459
+     "max_rel_delta_headcount": 0.0517
     },
     "1.1": {
      "new_value": 2.2,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.07,
-     "max_rel_delta_headcount": 0.0382
+     "max_rel_delta_headcount": 0.0435
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 2.07,
-   "max_rel_delta_headcount": 0.0459
+   "max_rel_delta_headcount": 0.0517
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 211,
+   "line": 213,
    "col": 69,
    "end_col": 73,
    "value": 0.08,
@@ -16454,7 +16402,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 217,
+   "line": 219,
    "col": 28,
    "end_col": 33,
    "value": 420.0,
@@ -16483,7 +16431,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 217,
+   "line": 219,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -16512,7 +16460,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 217,
+   "line": 219,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -16541,7 +16489,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 217,
+   "line": 219,
    "col": 61,
    "end_col": 65,
    "value": 0.4,
@@ -16570,7 +16518,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 221,
+   "line": 223,
    "col": 16,
    "end_col": 19,
    "value": 1.5,
@@ -16599,7 +16547,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 223,
+   "line": 225,
    "col": 25,
    "end_col": 29,
    "value": 0.45,
@@ -16628,7 +16576,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 223,
+   "line": 225,
    "col": 31,
    "end_col": 35,
    "value": 0.18,
@@ -16641,23 +16589,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.91,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0052
     },
     "1.1": {
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.2,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0051
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 3.91,
-   "max_rel_delta_headcount": 0.0042
+   "max_rel_delta_headcount": 0.0052
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 223,
+   "line": 225,
    "col": 59,
    "end_col": 63,
    "value": 0.15,
@@ -16686,7 +16634,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 225,
+   "line": 227,
    "col": 28,
    "end_col": 33,
    "value": 240.0,
@@ -16715,7 +16663,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 225,
+   "line": 227,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -16728,23 +16676,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.49,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0007
     },
     "1.1": {
      "new_value": 99.00000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.49,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.49,
-   "max_rel_delta_headcount": 0.0005
+   "max_rel_delta_headcount": 0.0007
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 225,
+   "line": 227,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -16757,23 +16705,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.52,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0055
     },
     "1.1": {
      "new_value": 2.2,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.52,
-     "max_rel_delta_headcount": 0.0037
+     "max_rel_delta_headcount": 0.0047
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 3.52,
-   "max_rel_delta_headcount": 0.0042
+   "max_rel_delta_headcount": 0.0055
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 225,
+   "line": 227,
    "col": 77,
    "end_col": 81,
    "value": 0.08,
@@ -16802,7 +16750,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 227,
+   "line": 229,
    "col": 24,
    "end_col": 29,
    "value": 900.0,
@@ -16831,36 +16779,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 229,
-   "col": 83,
-   "end_col": 87,
-   "value": 16.0,
-   "code": "perim_slots = max(1, int((len(phase.active_faces) * c.side_length_m) / 16.0))",
-   "cited_nearby": false,
-   "identity": false,
-   "effects": {
-    "0.9": {
-     "new_value": 14.4,
-     "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 1.07,
-     "max_rel_delta_headcount": 0.0984
-    },
-    "1.1": {
-     "new_value": 17.6,
-     "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 1.28,
-     "max_rel_delta_headcount": 0.0925
-    }
-   },
-   "n_flips": 0,
-   "max_abs_delta_years": 1.28,
-   "max_rel_delta_headcount": 0.0984
-  },
-  {
-   "module": "pyramids.engine1.g6_throughput",
-   "line": 231,
+   "line": 232,
    "col": 16,
    "end_col": 18,
    "value": 20,
@@ -16889,59 +16808,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 234,
-   "col": 76,
-   "end_col": 78,
-   "value": 14,
-   "code": "max_staffed_lanes = max(1, avail_stack_tmp // max(1, c.course * 14))",
-   "cited_nearby": false,
-   "identity": false,
-   "effects": {
-    "0.9": {
-     "new_value": 12,
-     "verdict_flips": [],
-     "gate_set_changes": [],
-     "max_abs_delta_years": 4.53,
-     "max_rel_delta_headcount": 0.1237
-    },
-    "1.1": {
-     "new_value": 16,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
-     "max_abs_delta_years": 4.69,
-     "max_rel_delta_headcount": 0.0882
-    }
-   },
-   "n_flips": 1,
-   "max_abs_delta_years": 4.69,
-   "max_rel_delta_headcount": 0.1237
-  },
-  {
-   "module": "pyramids.engine1.g6_throughput",
-   "line": 240,
+   "line": 241,
    "col": 16,
    "end_col": 19,
    "value": 1.5,
@@ -16970,7 +16837,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 242,
+   "line": 243,
    "col": 25,
    "end_col": 29,
    "value": 0.45,
@@ -16999,7 +16866,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 242,
+   "line": 243,
    "col": 31,
    "end_col": 35,
    "value": 0.18,
@@ -17018,7 +16885,7 @@
      "new_value": 0.198,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 2.39,
+     "max_abs_delta_years": 2.4,
      "max_rel_delta_headcount": 0.0129
     }
    },
@@ -17028,7 +16895,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 242,
+   "line": 243,
    "col": 59,
    "end_col": 63,
    "value": 0.15,
@@ -17057,7 +16924,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 244,
+   "line": 245,
    "col": 28,
    "end_col": 33,
    "value": 260.0,
@@ -17086,7 +16953,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 244,
+   "line": 245,
    "col": 35,
    "end_col": 39,
    "value": 90.0,
@@ -17098,14 +16965,14 @@
      "new_value": 81.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.32,
+     "max_abs_delta_years": 0.33,
      "max_rel_delta_headcount": 0.0012
     },
     "1.1": {
      "new_value": 99.00000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.33,
+     "max_abs_delta_years": 0.32,
      "max_rel_delta_headcount": 0.0012
     }
    },
@@ -17115,7 +16982,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 244,
+   "line": 245,
    "col": 43,
    "end_col": 46,
    "value": 2.0,
@@ -17127,7 +16994,7 @@
      "new_value": 1.8,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 2.63,
+     "max_abs_delta_years": 2.64,
      "max_rel_delta_headcount": 0.0146
     },
     "1.1": {
@@ -17144,7 +17011,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 244,
+   "line": 245,
    "col": 78,
    "end_col": 82,
    "value": 0.08,
@@ -17173,7 +17040,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 249,
+   "line": 250,
    "col": 80,
    "end_col": 84,
    "value": 20.0,
@@ -17202,7 +17069,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 251,
+   "line": 252,
    "col": 35,
    "end_col": 39,
    "value": 1.65,
@@ -17231,7 +17098,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 251,
+   "line": 252,
    "col": 45,
    "end_col": 49,
    "value": 0.8,
@@ -17260,7 +17127,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 251,
+   "line": 252,
    "col": 51,
    "end_col": 55,
    "value": 0.65,
@@ -17273,23 +17140,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.52,
-     "max_rel_delta_headcount": 0.0027
+     "max_rel_delta_headcount": 0.0014
     },
     "1.1": {
      "new_value": 0.7150000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.51,
-     "max_rel_delta_headcount": 0.002
+     "max_rel_delta_headcount": 0.0011
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.52,
-   "max_rel_delta_headcount": 0.0027
+   "max_rel_delta_headcount": 0.0014
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 251,
+   "line": 252,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -17302,23 +17169,23 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.36,
-     "max_rel_delta_headcount": 0.0017
+     "max_rel_delta_headcount": 0.0006
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.35,
-     "max_rel_delta_headcount": 0.0011
+     "max_rel_delta_headcount": 0.0006
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.36,
-   "max_rel_delta_headcount": 0.0017
+   "max_rel_delta_headcount": 0.0006
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 255,
+   "line": 256,
    "col": 35,
    "end_col": 39,
    "value": 1.65,
@@ -17347,7 +17214,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 255,
+   "line": 256,
    "col": 45,
    "end_col": 49,
    "value": 0.8,
@@ -17376,7 +17243,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 255,
+   "line": 256,
    "col": 51,
    "end_col": 55,
    "value": 0.65,
@@ -17396,23 +17263,23 @@
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.33,
-     "max_rel_delta_headcount": 0.0373
+     "max_rel_delta_headcount": 0.0413
     },
     "1.1": {
      "new_value": 0.7150000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.34,
-     "max_rel_delta_headcount": 0.0322
+     "max_rel_delta_headcount": 0.036
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 4.34,
-   "max_rel_delta_headcount": 0.0373
+   "max_rel_delta_headcount": 0.0413
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 255,
+   "line": 256,
    "col": 58,
    "end_col": 62,
    "value": 0.35,
@@ -17432,23 +17299,23 @@
      ],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.33,
-     "max_rel_delta_headcount": 0.0186
+     "max_rel_delta_headcount": 0.0215
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.34,
-     "max_rel_delta_headcount": 0.0168
+     "max_rel_delta_headcount": 0.0201
     }
    },
    "n_flips": 1,
    "max_abs_delta_years": 2.34,
-   "max_rel_delta_headcount": 0.0186
+   "max_rel_delta_headcount": 0.0215
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 255,
+   "line": 256,
    "col": 91,
    "end_col": 95,
    "value": 0.05,
@@ -17477,7 +17344,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 260,
+   "line": 261,
    "col": 35,
    "end_col": 39,
    "value": 45.0,
@@ -17506,7 +17373,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 260,
+   "line": 261,
    "col": 89,
    "end_col": 93,
    "value": 0.08,
@@ -17535,7 +17402,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 262,
+   "line": 263,
    "col": 62,
    "end_col": 68,
    "value": 1500.0,
@@ -17564,7 +17431,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 266,
+   "line": 267,
    "col": 39,
    "end_col": 43,
    "value": 0.78,
@@ -17574,17 +17441,7 @@
    "effects": {
     "0.9": {
      "new_value": 0.7020000000000001,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.73,
      "max_rel_delta_headcount": 0.0525
@@ -17604,13 +17461,13 @@
      "max_rel_delta_headcount": 0.053
     }
    },
-   "n_flips": 2,
+   "n_flips": 1,
    "max_abs_delta_years": 2.73,
    "max_rel_delta_headcount": 0.053
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 274,
+   "line": 275,
    "col": 30,
    "end_col": 32,
    "value": 20,
@@ -17639,7 +17496,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 276,
+   "line": 277,
    "col": 59,
    "end_col": 64,
    "value": 450.0,
@@ -17668,7 +17525,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 277,
+   "line": 278,
    "col": 66,
    "end_col": 72,
    "value": 1800.0,
@@ -17697,7 +17554,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 284,
+   "line": 285,
    "col": 29,
    "end_col": 32,
    "value": 0.5,
@@ -17726,7 +17583,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 291,
+   "line": 292,
    "col": 66,
    "end_col": 72,
    "value": 1500.0,
@@ -17755,7 +17612,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 291,
+   "line": 292,
    "col": 102,
    "end_col": 103,
    "value": 6,
@@ -17781,116 +17638,6 @@
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0075
-  },
-  {
-   "module": "pyramids.engine1.g6_throughput",
-   "line": 295,
-   "col": 51,
-   "end_col": 53,
-   "value": 14,
-   "code": "lever_relay_staff = int(lanes * c.course * 14 * 0.45) if phase.edge_type == EdgeType.LEVER_TIER else 0",
-   "cited_nearby": false,
-   "identity": false,
-   "effects": {
-    "0.9": {
-     "new_value": 12,
-     "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.1006
-    },
-    "1.1": {
-     "new_value": 16,
-     "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
-       "from": [
-        "G2",
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G7"
-       ]
-      }
-     ],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.101
-    }
-   },
-   "n_flips": 0,
-   "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.101
-  },
-  {
-   "module": "pyramids.engine1.g6_throughput",
-   "line": 295,
-   "col": 56,
-   "end_col": 60,
-   "value": 0.45,
-   "code": "lever_relay_staff = int(lanes * c.course * 14 * 0.45) if phase.edge_type == EdgeType.LEVER_TIER else 0",
-   "cited_nearby": false,
-   "identity": false,
-   "effects": {
-    "0.9": {
-     "new_value": 0.405,
-     "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0704
-    },
-    "1.1": {
-     "new_value": 0.49500000000000005,
-     "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
-       "from": [
-        "G2",
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G7"
-       ]
-      }
-     ],
-     "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0706
-    }
-   },
-   "n_flips": 0,
-   "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0706
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -17965,19 +17712,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0153
+     "max_rel_delta_headcount": 0.0166
     },
     "1.1": {
      "new_value": 1.9800000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0153
+     "max_rel_delta_headcount": 0.0165
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0153
+   "max_rel_delta_headcount": 0.0166
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -18740,19 +18487,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0154
+     "max_rel_delta_headcount": 0.0166
     },
     "1.1": {
      "new_value": 0.66,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0153
+     "max_rel_delta_headcount": 0.0165
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0154
+   "max_rel_delta_headcount": 0.0166
   },
   {
    "module": "pyramids.engine2.supply",
@@ -19034,17 +18781,7 @@
    "effects": {
     "0.9": {
      "new_value": 0.882,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 10.19,
      "max_rel_delta_headcount": 0.08
@@ -19069,7 +18806,7 @@
      "max_rel_delta_headcount": 0.0751
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 10.19,
    "max_rel_delta_headcount": 0.08
   },
@@ -19086,20 +18823,7 @@
     "0.9": {
      "new_value": 0.07200000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0059
     },
@@ -19389,40 +19113,14 @@
     "0.9": {
      "new_value": 7.65,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
-       "from": [
-        "G2",
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 5.39,
      "max_rel_delta_headcount": 0.0336
     },
     "1.1": {
      "new_value": 9.350000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 5.4,
      "max_rel_delta_headcount": 0.029
     }
@@ -19444,20 +19142,7 @@
     "0.9": {
      "new_value": 0.45,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 2.84,
      "max_rel_delta_headcount": 0.0195
     },
@@ -19466,7 +19151,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.56,
-     "max_rel_delta_headcount": 0.0146
+     "max_rel_delta_headcount": 0.0154
     }
    },
    "n_flips": 0,
@@ -19486,20 +19171,7 @@
     "0.9": {
      "new_value": 0.45,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 2.84,
      "max_rel_delta_headcount": 0.0195
     },
@@ -19508,7 +19180,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.56,
-     "max_rel_delta_headcount": 0.0146
+     "max_rel_delta_headcount": 0.0154
     }
    },
    "n_flips": 0,
@@ -20088,7 +19760,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0039
+     "max_rel_delta_headcount": 0.0034
     }
    },
    "n_flips": 0,
@@ -20949,20 +20621,7 @@
     "0.9": {
      "new_value": 900.0,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0128
     },
@@ -20991,20 +20650,7 @@
     "0.9": {
      "new_value": 1.8,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0128
     },
@@ -21040,20 +20686,7 @@
     "1.1": {
      "new_value": 825.0000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0116
     }
@@ -21082,20 +20715,7 @@
     "1.1": {
      "new_value": 1100.0,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0116
     }
@@ -21117,20 +20737,7 @@
     "0.9": {
      "new_value": 1.9800000000000002,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0128
     },
@@ -21275,20 +20882,7 @@
     "0.9": {
      "new_value": 8.829,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0127
     },
@@ -21317,20 +20911,7 @@
     "0.9": {
      "new_value": 0.162,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0107
     },
@@ -21366,20 +20947,7 @@
     "1.1": {
      "new_value": 3960.0000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0115
     }
@@ -21459,34 +21027,21 @@
     "0.9": {
      "new_value": 0.27,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0103
+     "max_rel_delta_headcount": 0.0106
     },
     "1.1": {
      "new_value": 0.33,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0102
+     "max_rel_delta_headcount": 0.0106
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0103
+   "max_rel_delta_headcount": 0.0106
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21503,19 +21058,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0007
     },
     "1.1": {
      "new_value": 4.4,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0005
+   "max_rel_delta_headcount": 0.0007
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21764,7 +21319,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0022
+     "max_rel_delta_headcount": 0.0024
     },
     "1.1": {
      "new_value": 5,
@@ -21776,7 +21331,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0022
+   "max_rel_delta_headcount": 0.0024
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21793,19 +21348,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0023
+     "max_rel_delta_headcount": 0.003
     },
     "1.1": {
      "new_value": 5.5,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0018
+     "max_rel_delta_headcount": 0.0023
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0023
+   "max_rel_delta_headcount": 0.003
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21996,19 +21551,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0016
+     "max_rel_delta_headcount": 0.0022
     },
     "1.1": {
      "new_value": 0.0016500000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0016
+     "max_rel_delta_headcount": 0.0021
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0016
+   "max_rel_delta_headcount": 0.0022
   },
   {
    "module": "pyramids.engine2.supply",
@@ -22083,19 +21638,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0041
+     "max_rel_delta_headcount": 0.0043
     },
     "1.1": {
      "new_value": 0.132,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0041
+     "max_rel_delta_headcount": 0.0043
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0041
+   "max_rel_delta_headcount": 0.0043
   },
   {
    "module": "pyramids.engine2.supply",
@@ -23346,7 +22901,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 4.43,
-     "max_rel_delta_headcount": 0.0452
+     "max_rel_delta_headcount": 0.0725
     },
     "1.1": {
      "new_value": 0.935,
@@ -23358,7 +22913,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 4.43,
-   "max_rel_delta_headcount": 0.0556
+   "max_rel_delta_headcount": 0.0725
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23527,17 +23082,7 @@
    "effects": {
     "0.9": {
      "new_value": 0.738,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
+     "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 5.15,
      "max_rel_delta_headcount": 0.013
@@ -23545,25 +23090,12 @@
     "1.1": {
      "new_value": 0.902,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 4.21,
      "max_rel_delta_headcount": 0.0079
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 5.15,
    "max_rel_delta_headcount": 0.013
   },
@@ -23579,31 +23111,8 @@
    "effects": {
     "0.9": {
      "new_value": 1.215,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "verdict_flips": [],
+     "gate_set_changes": [],
      "max_abs_delta_years": 5.15,
      "max_rel_delta_headcount": 0.0253
     },
@@ -23615,7 +23124,7 @@
      "max_rel_delta_headcount": 0.0294
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 5.15,
    "max_rel_delta_headcount": 0.0294
   },
@@ -23670,19 +23179,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.26,
-     "max_rel_delta_headcount": 0.0061
+     "max_rel_delta_headcount": 0.0086
     },
     "1.1": {
      "new_value": 1.7600000000000002,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.85,
-     "max_rel_delta_headcount": 0.0098
+     "max_rel_delta_headcount": 0.0099
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 2.26,
-   "max_rel_delta_headcount": 0.0098
+   "max_rel_delta_headcount": 0.0099
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23699,19 +23208,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.22,
-     "max_rel_delta_headcount": 0.0094
+     "max_rel_delta_headcount": 0.0112
     },
     "1.1": {
      "new_value": 0.8800000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0075
+     "max_rel_delta_headcount": 0.0093
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.22,
-   "max_rel_delta_headcount": 0.0094
+   "max_rel_delta_headcount": 0.0112
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23728,19 +23237,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.87,
-     "max_rel_delta_headcount": 0.0046
+     "max_rel_delta_headcount": 0.002
     },
     "1.1": {
      "new_value": 2970.0000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 3.86,
-     "max_rel_delta_headcount": 0.0035
+     "max_rel_delta_headcount": 0.0016
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 3.87,
-   "max_rel_delta_headcount": 0.0046
+   "max_rel_delta_headcount": 0.002
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23755,20 +23264,7 @@
     "0.9": {
      "new_value": 0.09000000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.15,
      "max_rel_delta_headcount": 0.0159
     },
@@ -23777,7 +23273,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0149
+     "max_rel_delta_headcount": 0.0155
     }
    },
    "n_flips": 0,
@@ -23825,45 +23321,22 @@
    "effects": {
     "0.9": {
      "new_value": 0.49500000000000005,
-     "verdict_flips": [
-      {
-       "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
-       "from": "CONDITIONAL",
-       "to": "HARD_FAIL",
-       "fails": [
-        "G6",
-        "G7"
-       ]
-      }
-     ],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "verdict_flips": [],
+     "gate_set_changes": [],
      "max_abs_delta_years": 3.65,
-     "max_rel_delta_headcount": 0.088
+     "max_rel_delta_headcount": 0.0862
     },
     "1.1": {
      "new_value": 0.6050000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 2.95,
-     "max_rel_delta_headcount": 0.0772
+     "max_rel_delta_headcount": 0.0861
     }
    },
-   "n_flips": 1,
+   "n_flips": 0,
    "max_abs_delta_years": 3.65,
-   "max_rel_delta_headcount": 0.088
+   "max_rel_delta_headcount": 0.0862
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -23914,20 +23387,7 @@
     "0.9": {
      "new_value": 0.9450000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 5.98,
      "max_rel_delta_headcount": 0.0568
     },
@@ -23936,7 +23396,7 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": [
         "G2",
         "G3"
@@ -23969,42 +23429,16 @@
     "0.9": {
      "new_value": 0.49500000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 1.99,
      "max_rel_delta_headcount": 0.024
     },
     "1.1": {
      "new_value": 0.6050000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
-       "from": [
-        "G2",
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 1.85,
-     "max_rel_delta_headcount": 0.0197
+     "max_rel_delta_headcount": 0.0208
     }
    },
    "n_flips": 0,
@@ -24024,42 +23458,16 @@
     "0.9": {
      "new_value": 0.25200000000000006,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0201
     },
     "1.1": {
      "new_value": 0.30800000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
-       "from": [
-        "G2",
-        "G3"
-       ],
-       "to": [
-        "G2",
-        "G3",
-        "G7"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.02
+     "max_rel_delta_headcount": 0.0201
     }
    },
    "n_flips": 0,
@@ -24079,20 +23487,7 @@
     "0.9": {
      "new_value": 1.629,
      "verdict_flips": [],
-     "gate_set_changes": [
-      {
-       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
-       "from": [
-        "G2",
-        "G3",
-        "G7"
-       ],
-       "to": [
-        "G2",
-        "G3"
-       ]
-      }
-     ],
+     "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0127
     },
@@ -24321,7 +23716,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.22,
-     "max_rel_delta_headcount": 0.0031
+     "max_rel_delta_headcount": 0.0032
     },
     "1.1": {
      "new_value": 3.3000000000000003,

@@ -9,13 +9,13 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 14.7 yr | 17.7 / 19.8 yr | 100% | 0% | 0.53M m³ | 10.2 TJ | 31,972 | 5 | G2, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PHYSICALLY_BLOCKED** (PASS) | 18.6 yr | 20.4 / 23.0 yr | 98% | 0% | 0.60M m³ | 10.5 TJ | 19,701 | 0 | G3 | `NOVEL_COMPATIBLE` |
-| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **CONDITIONAL** (10%, 4 conditions) (PASS) | 26.2 yr | 30.6 / 34.8 yr | 13% | 56% | 0.39M m³ | 9.5 TJ | 23,376 | 6 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PHYSICALLY_BLOCKED** (PASS) | 18.6 yr | 20.4 / 23.0 yr | 98% | 0% | 0.60M m³ | 10.5 TJ | 18,110 | 0 | G3 | `NOVEL_COMPATIBLE` |
+| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **CONDITIONAL** (15%, 3 conditions) (PASS) | 20.6 yr | 24.7 / 27.5 yr | 83% | 67% | 0.39M m³ | 9.5 TJ | 24,519 | 6 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **CONDITIONAL** (83%, 6 conditions) (N/A) | 16.7 yr | 20.3 / 23.0 yr | 98% | 67% | 0.53M m³ | 10.8 TJ | 16,016 | 3 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (60%, 6 conditions) (PASS) | 20.2 yr | 22.5 / 25.3 yr | 95% | 67% | 0.44M m³ | 9.7 TJ | 12,589 | 0 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **CONDITIONAL** (74%, 7 conditions) (PASS) | 22.4 yr | 25.1 / 28.0 yr | 98% | 67% | 0.06M m³ | 12.8 TJ | 17,314 | 11 | — | `TENSIONED` |
-| `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 17.6 yr | 20.5 / 22.9 yr | 98% | 0% | 0.59M m³ | 11.0 TJ | 18,796 | 2 | G2 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (PASS) | 41.5 yr | 48.2 / 55.1 yr | 0% | 0% | 0.37M m³ | 7.4 TJ | 18,373 | 1 | G6, G7 | `ATTESTED` |
+| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **CONDITIONAL** (60%, 6 conditions) (PASS) | 20.2 yr | 22.5 / 25.3 yr | 95% | 67% | 0.44M m³ | 9.7 TJ | 12,565 | 0 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **CONDITIONAL** (74%, 7 conditions) (PASS) | 22.4 yr | 25.0 / 28.0 yr | 98% | 67% | 0.06M m³ | 12.8 TJ | 12,908 | 11 | — | `TENSIONED` |
+| `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 17.6 yr | 20.5 / 22.9 yr | 98% | 0% | 0.59M m³ | 11.0 TJ | 18,780 | 2 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (PASS) | 41.5 yr | 48.2 / 55.1 yr | 0% | 0% | 0.37M m³ | 7.4 TJ | 33,029 | 1 | G6, G7 | `ATTESTED` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -35,8 +35,8 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Description:** Wildcard W6 Simulator-v2.6 arid Bronze-Age hybrid (2560 BCE, late_ahp_arid, seasonal Nile, rotating_corvee_plus_pros, NOVEL_COMPATIBLE, <=35,000 m3 true ground-fed timber, <=140 kt biomass fuel): dressed-stone-retained South lower ramp to Course 65 (z=54.09 m, 74.9% of pyramid, G3 FoS=1.50, 80% recycled into 612k m3 upper core), 6-track S+W 51.84-deg living-ballast modular funicular (Courses 66-144, 3 South atop 54.09 m ramp + 3 West ground-fed, 2x-wrap anchor FoS=1.80, 50<=72 riders), 3.5 m internal core-spine slipway (grade 0.145 reaching z=64.66 m >= 64.5 m Campbell chevrons) driven by the real 2.09 m Grand Gallery 3-tier counterweight (21x110 mm hawsers, all-6-pessimistic 18 MPa/72 t FoS=1.52, trolley 15.2 m <= 30.36 m), and 4-face perimeter shadoof-derricks (Courses 145-210).
 
 - **Assumption Deviations from strict W1a (6):** working_days=320 (>300), shift_hours=9.0 (>8.5), shifts_per_day=2, quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:living_ballast_modular_funicular
-- **Tightening Ratchet — Survives (≥50% on-time):** None
-- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (slow), duration_cap→`<=27.0 yr (27 yr)` (slow), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (slow), climate_and_nile→`arid + seasonal Nile` (slow), draft_animals→`zero oxen/elephants` (slow), labor_regime→`coerced_slaves` (G6,G7)
+- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (83%), quarry_benches→`1 bench (Dubray)` (83%), climate_and_nile→`arid + seasonal Nile` (83%), draft_animals→`zero oxen/elephants` (83%)
+- **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (slow), shifts_per_day→`1 shift` (slow), labor_regime→`coerced_slaves` (G6,G7)
 
 ### `2026-12-22-mode-a-engineer` (`p2-engineer-ramp-into-summit`)
 - **Description:** Friction-held south ramp (tan 0.115) to 65 m for four fifths of the volume and all chamber beams; one open helical channel left in the masonry, entered at ground level on the west face, serves everything above 65 m; the ramp is then taken down and its wall stone becomes upper core. Last ten courses by levers from timber staging.

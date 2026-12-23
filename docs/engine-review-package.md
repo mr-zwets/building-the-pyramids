@@ -1,7 +1,7 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-22, engine `v4.9`):** not reviewed by anyone outside this project. Claude models wrote the engine, the plans and
+**Status (2026-12-22, engine `v4.10`):** not reviewed by anyone outside this project. Claude models wrote the engine, the plans and
 all earlier reviews.
 
 ## What we need from you

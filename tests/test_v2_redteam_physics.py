@@ -500,8 +500,9 @@ def test_v29_wave3_wildcards_and_two_sided_feedback_fixes() -> None:
         ),
     )
     for rep_sub in (rep_sub_cen, rep_sub_pess):
-        # v4.1 face sliding (G3); v4.2 overlapping hairpin legs (G2) and earthworks crew at its peak (G7)
-        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3", "G7"}
+        # v4.1 face sliding (G3); v4.2 overlapping hairpin legs (G2)
+        # v4.10: G7 passes; lever crews were counted on steps below the lever phase, which broke the 20,000 cap
+        assert {g for g, r in rep_sub.gates.items() if r.violations} == {"G2", "G3"}
     assert rep_sub_cen.subterranean_audit is not None and rep_sub_pess.subterranean_audit is not None
     # Whistleblower fix: bedrock_corner="pessimistic" now maps to high subterranean volume (not central)!
     assert rep_sub_pess.subterranean_audit.tunnel_volume_m3 > rep_sub_cen.subterranean_audit.tunnel_volume_m3

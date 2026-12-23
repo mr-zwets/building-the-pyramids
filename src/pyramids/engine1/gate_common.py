@@ -323,6 +323,21 @@ def _phase_for_course(plan: ConstructionPlan, course_num: int) -> LiftingPhase:
     raise KeyError(f"No lifting phase covers course {course_num}")
 
 
+LEVER_CREW_PER_STEP = 14  # unsourced; timed trials used 6 to 10 (docs/findings.md, v4.9)
+LEVER_LANE_SPACING_M = 16.0  # face length per lane, unsourced
+
+
+def lever_stations(phase: LiftingPhase, course: int, side_length_m: float, crew_pool: int) -> tuple[int, int]:
+    """Lanes of levers that fit and can be staffed at a course, and the people each lane needs.
+
+    Blocks pass from step to step, so every step from the start of the phase up to the course needs a crew
+    at the same time. Below the phase another method delivers the blocks.
+    """
+    people_per_lane = (course - phase.course_start + 1) * LEVER_CREW_PER_STEP
+    room = max(1, int(len(phase.active_faces) * side_length_m / LEVER_LANE_SPACING_M))
+    return min(room, max(1, crew_pool // people_per_lane)), people_per_lane
+
+
 def _megalith_mass(meg: MegalithElement, corner: Corner) -> float:
     if corner in ("low", "optimistic"):
         return meg.unit_mass_low_kg

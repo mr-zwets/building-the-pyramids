@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.8` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.10` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1136,8 +1136,40 @@ Both changes were fixed before the first run, and nothing was tuned afterwards.
 - With random delays, 98% of runs finish in time at 15 minutes, 93% at 20 and 27% at 25.
 - When all constants vary together, 25% of draws are possible.
 - **Largest open condition:** every step is shallower than the block it carries, taking blocks as cubes, so staging is needed all the way up. It is neither designed nor charged.
-- **Engine error found, not fixed:** for levers the engine reserves full crews (14 per course per lane) but reports 45% of them. This plan's 18,373 people should be
+- **Engine error found (fixed in `v4.10`, next entry):** for levers the engine reserves full crews (14 per course per lane) but reports 45% of them. This plan's 18,373 people should be
   nearer 29,000; food, water and fuel are undercounted too. The same applies to baseline 07 and to every plan with levers at the tip.
 
 Reproduce: `uv run python scripts/lever_time_limits.py` and
 `uv run pyramids eval plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml --micro-des --shocks 100`. Not reviewed by another model or a human.
+
+## 2026-12-23 — `v4.10`: Counting Lever Crews Correctly
+
+Written before any plan was rerun. The reasons are arithmetic, not plan results.
+
+| | Before | Now | Reason |
+|---|---|---|---|
+| People reported | 45% of the crews that were reserved | All of them | The model runs every step of a lane at once, so every step needs its crew. The 45% dates from `v2.6`, without a reason |
+| Steps that need a crew | Every step from the ground | Steps from the start of the lever phase | Levers that start at Course 200 get their blocks from a ramp; no lever crews stand below them |
+| Faces in the 2D spot check | Always four | The faces the plan declares | Engine 1 already used the declared faces; the check had its own copy of the formula |
+
+Both parts now call one function, `lever_stations`. Unchanged, and still without a source: 14 people per step, and one lane per 16 m of face.
+The first change raises the headcount; the second lowers it and allows more lanes where levers work only near the top.
+
+**Result (`v4.10`):** no plan's overall verdict changed. Headcounts moved in both directions:
+
+| Plan | People before | People now | Years |
+|---|---:|---:|---|
+| Levers with a granite ramp | 18,373 | **33,029** (cap 35,000) | 41.5, unchanged |
+| Levers only (baseline 07) | 17,091 | 31,746 | 38.2, unchanged |
+| Dreamer | 17,314 | **12,908** | 22.4, unchanged |
+| Reference outside ramp (`2026-12-21-mode-b-strict-w1a-hatnub`) | 19,701 | 18,110 | 18.6, unchanged |
+| Hydro-roll tower (`2026-12-21-w6-wildcard-hydro-roll-tower`) | 23,376 | 24,519 | 26.2 to 20.6 |
+| Engineer / Traditionalist | 16,016 / 12,589 | 16,016 / 12,565 | Unchanged |
+
+- One gate result changed: `wildcard-subterranean-g8-khufu-v1` no longer breaks its 20,000-person limit (20,079 becomes 19,232). It stays blocked by G2 and G3.
+- The levers-with-granite-ramp plan still fits 27 years up to 28 minutes per step. When all constants vary together, 14% of draws are possible instead of 25%,
+  because its real headcount often breaks the cap.
+- **Correction:** the previous entry said the 45% error made every plan with levers at the tip look too small. For most of them the count was too high, because of the second error.
+- Not changed: the reported stacking crew is still capped at the pool, so the few deck setters who come on top of a full lever crew are not shown.
+
+Reproduce: `uv run pyramids phase5` and `uv run pytest tests/test_v410_lever_crews.py`. Not reviewed by another model or a human.

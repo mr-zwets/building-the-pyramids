@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "187e0b3",
+ "source": "58e96ee + uncommitted src/ or evidence/ edits",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2447,16 +2447,13 @@
   "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 26.19,
+   "years": 20.6,
    "fired": [
     14,
     28,
-    36,
-    104
+    36
    ],
-   "fired_budget": [
-    104
-   ]
+   "fired_budget": []
   },
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": {
    "baseline_fail": false,
@@ -2485,7 +2482,7 @@
   "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": {
    "baseline_fail": false,
    "concordance": "TENSIONED",
-   "years": 22.45,
+   "years": 22.44,
    "fired": [
     13,
     36,
@@ -2795,10 +2792,12 @@
     64,
     97,
     98,
+    104,
     107
    ],
    "fired_budget": [
     98,
+    104,
     107
    ],
    "rescue_set": [
@@ -3009,7 +3008,7 @@
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 44.21,
+   "years": 43.91,
    "fired": [
     14,
     41,
@@ -3086,16 +3085,12 @@
     13,
     28,
     29,
-    81,
-    102
+    81
    ],
-   "fired_budget": [
-    102
-   ],
+   "fired_budget": [],
    "rescue_set": [
     5,
-    29,
-    102
+    29
    ],
    "categorical_rescue_set": [
     5,
@@ -3124,7 +3119,7 @@
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 44.68,
+   "years": 40.76,
    "fired": [
     14,
     36,
@@ -3136,12 +3131,10 @@
     80,
     91,
     98,
-    104,
     107
    ],
    "fired_budget": [
     98,
-    104,
     107
    ],
    "rescue_set": [
@@ -3355,6 +3348,7 @@
     "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml",
+    "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
     "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"
    ],
    "rescued_if_budgets_lifted": [
