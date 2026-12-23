@@ -1306,3 +1306,15 @@ neither did the engine. The [design and limits](ai-workflow/staged-levers-design
 - **Loophole:** the staging rule accepts any text. These plans have a calculation behind the text; the rule does not require one.
 
 Reproduce: `uv run python scripts/step_staging_design.py` and `uv run pytest tests/test_staged_levers.py`. Not reviewed by another model or a human yet.
+
+---
+
+## 2026-12-23 — The Finished Monument: Casing, Golden Tip and the Rest of the Complex
+
+- **White casing:** well supported, and already counted except that its smoothing time (320 days) has no source.
+- **Golden tip:** no evidence for Khufu; the known capstones of his dynasty are plain limestone. It would add about 8 kg of gold.
+- **Neglected until now:** three queens' pyramids, G1-d, causeway, temple, court, wall and boat pits, 91,000 to 236,000 m³ or 4 to 11% of the pyramid's masonry.
+- **Effect if done afterwards:** Engineer 17.2 to 18.3 years (`P90` 25.0), Traditionalist 19.4 to 20.6 (`P90` 26.2). With the largest estimate the Traditionalist reaches 27.3 and breaks its 27-year limit.
+- **Method:** amounts and limit written first; separate calculation, engine unchanged ([details](finished-complex.md)).
+
+Reproduce: `uv run python scripts/finished_complex.py`. Not reviewed by another model or a human yet.

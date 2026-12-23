@@ -1,0 +1,32 @@
+# Works around the pyramid that the simulator does not count. Used by scripts/finished_complex.py.
+# Volumes in m3. "basis" says which numbers are measured or reported and which are our own assumptions.
+queens_pyramids_and_g1d:
+  low: 70000.0
+  central: 73000.0
+  high: 76000.0
+  basis: "Reported base x height / 3: G1-a 49.5 x 30.25 m, G1-b 50 x 30 m, G1-c 46.25 x 29.6 m, G1-d 21.75 x 13.8 m (Wikipedia pages of each). Band is ours."
+causeway:
+  low: 7400.0
+  central: 37000.0
+  high: 111000.0
+  basis: "Length about 825 m (Hawass estimate) and foundation about 9 m wide, both from a travel site. Mean height 1, 5 and 15 m is our assumption; Herodotus is quoted with about 14.6 m."
+pyramid_temple:
+  low: 3000.0
+  central: 6300.0
+  high: 12000.0
+  basis: "Plan 52.2 x 40 m (Wikipedia). Height 6 m and half of the plan solid are our assumptions. 50 granite pillars about 1.05 m square (ARCE), 5 m high assumed."
+court_pavement:
+  low: 4000.0
+  central: 5200.0
+  high: 7000.0
+  basis: "Petrie 1883, ch. 6: width up to 402 in, thickness 17 to 27 in, 21 in where Vyse found it."
+enclosure_wall:
+  low: 5000.0
+  central: 12000.0
+  high: 24000.0
+  basis: "Length about 1,000 m round the pavement. Height reported only as over 8 ft; heights of 2.5 to 8 m and 2 to 3 m thickness are our assumptions."
+boat_pits:
+  low: 1500.0
+  central: 3000.0
+  high: 6000.0
+  basis: "Five pits, two with slabs of up to 15 t (Wikipedia). No dimensions were found; volumes are our assumption."

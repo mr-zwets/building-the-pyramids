@@ -51,6 +51,8 @@ numbers, is in [findings.md](findings.md).
   would tip off there too, and both plans would need staging.
 - **Versions with staging do not depend on those heights** (`2026-12-23-engineer-staged`, `2026-12-23-traditionalist-staged`). Timber cribs need 116 to 155 m³ and add 0.6 to 0.8 years at worst, giving at most
   17.3 / 23.7 and 19.5 / 24.8 years (base / `P90`). The simulator does not charge this. Sideways stability of the cribs is not checked ([design](ai-workflow/staged-levers-design.md)).
+- **The rest of the complex is not in these times.** Queens' pyramids, causeway, temple, court and wall add 4 to 11% masonry. Done afterwards they add 0.7 to 2.1 years to the base times; with the largest estimate the
+  Traditionalist's `P90` becomes 27.3 years, over its limit ([calculation](finished-complex.md)).
 - **A weaker claim than before.** The plans did not improve; the meaning of the verdict changed (`v4.5`).
 - **The two percentages** come from the 400-draw joint audit (engine constants only) and from 100 draws in the leaderboard. They cannot be compared with earlier robustness figures.
 - **Pulling force** no longer decides these plans. Between 118 and 190 N their time changes by at most 0.4 years, because crowding is a condition.

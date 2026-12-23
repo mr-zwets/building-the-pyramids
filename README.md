@@ -51,6 +51,9 @@ The crew is also longer than the turning space, so it has to pull round a post, 
 Both ramp designs as first drawn also rest on heights we assumed for the lost top courses. We therefore added versions with timber scaffolding for the levers.
 They stay possible even if those courses were as thin as the ones below them. The scaffolding takes about 120 to 160 m³ of timber and at most 0.8 years, on top of the times above.
 
+**The white casing is included; the rest of the complex is not.** Adding the queens' pyramids, causeway, temple, court and wall takes about one more year, or about 1,000 more people. A golden tip hardly matters,
+and there is no evidence that Khufu's had one. See [the finished monument](docs/finished-complex.md).
+
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it stays impossible as drawn.
 
 Excavators found rubble and clay ramps, not cut stone. With those, the ramps grow two to three times larger. The two ramp designs stay
