@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "cc337ce + uncommitted src/ or evidence/ edits",
+ "source": "a1716e6",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -346,9 +346,9 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g2_geometry.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "a1716e6",
+    "version": "v4.11",
+    "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
    },
    "commit": "cd5acd7",
    "version": "v4.1",
@@ -764,9 +764,9 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "a1716e6",
+    "version": "v4.11",
+    "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
    },
    "commit": "a1bb08e",
    "version": "v1",
@@ -786,13 +786,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g3_geotech.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "a1716e6",
+    "version": "v4.11",
+    "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1716e6",
+   "version": "v4.11",
+   "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g3_geotech",
@@ -896,13 +896,13 @@
    "kind": "categorical",
    "file": "src/pyramids/engine1/g4_rigging.py",
    "last_changed": {
-    "commit": "uncommitted",
-    "version": "uncommitted",
-    "summary": ""
+    "commit": "a1716e6",
+    "version": "v4.11",
+    "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
    },
-   "commit": "uncommitted",
-   "version": "uncommitted",
-   "summary": ""
+   "commit": "a1716e6",
+   "version": "v4.11",
+   "summary": "Simulator v4.11: fix errors found in the Gemini review (UNREVIEWED)"
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -3303,16 +3303,6 @@
   }
  },
  "version_counterfactual": {
-  "uncommitted": {
-   "n_categorical_rules": 2,
-   "rescued_with_budgets": [],
-   "rescued_if_budgets_lifted": [
-    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
-    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
-    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
-    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
-   ]
-  },
   "v1": {
    "n_categorical_rules": 28,
    "rescued_with_budgets": [],
@@ -3466,6 +3456,16 @@
     "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
     "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
     "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml"
+   ]
+  },
+  "v4.11": {
+   "n_categorical_rules": 2,
+   "rescued_with_budgets": [],
+   "rescued_if_budgets_lifted": [
+    "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
+    "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
+    "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+    "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
    ]
   },
   "v4.7": {
