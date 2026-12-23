@@ -1,18 +1,18 @@
 # Engine Review: The Assumptions That Decide the Results
 
 **For:** a civil, geotechnical or heavy-lifting engineer, or an AI model that is not Claude. **Time:** 30 to 60 minutes.
-**Status (2026-12-23, engine `v4.26`):** Google Gemini reviewed `v4.10` to `v4.25` and found two material errors in the last ([review](ai-workflow/gemini-review-v4.25.md)). Not reviewed yet: `v4.26`, which fixes them ([what to check](ai-workflow/review-request-v4.26.md)). No human outside this project has reviewed it.
+**Status (2026-12-23, engine `v4.27`):** Google Gemini reviewed `v4.10` to `v4.26` and found two material errors in the last ([review](ai-workflow/gemini-review-v4.26.md)). Not reviewed yet: `v4.27`, which fixes them ([what to check](ai-workflow/review-request-v4.27.md)). No human outside this project has reviewed it.
 Claude models wrote the engine, the plans and all earlier reviews.
 
 ## What we need from you
 
-The simulator checks whether a building plan for Khufu's pyramid is physically possible. The two ramp plans below miss their 27 years as drawn, one of them by 0.7 years; the road of the other also overlaps itself near the top. Five later plans fit under conditions, four of them after a repair of their open road ([results](key-insights-and-caveats.md)). Each also has a version with [designed scaffolding](ai-workflow/staged-levers-design.md) for its levers; the third, the Dreamer, also needs staging for its levers that it does not declare. We want to know
+The simulator checks whether a building plan for Khufu's pyramid is physically possible. The two ramp plans below miss their 27 years as drawn, one of them by 0.7 years; the road of the other also overlaps itself near the top. Four later plans fit under conditions, three of them after a repair of their open road ([results](key-insights-and-caveats.md)). Each also has a version with [designed scaffolding](ai-workflow/staged-levers-design.md) for its levers; the third, the Dreamer, also needs staging for its levers that it does not declare. We want to know
 whether those conditions, and the checks behind them, are reasonable. For each question, please say: **agree, too strict, too lenient, or wrong method**, and
 give a better number or formula if you have one. A short answer to questions 1 to 3 helps more than a full review of the rest.
 
 | Plan | How it lifts | Years | Stays possible when 42 engine constants vary |
 |---|---|---:|---:|
-| Engineer | 11.5% stone ramp to 65 m, then a channel left open in the pyramid's edge | 35 (27.4 with 8.4 m pads and two teams at once) | Blocked as drawn since `v4.26` |
+| Engineer | 11.5% stone ramp to 65 m, then a channel left open in the pyramid's edge | 35 (27.5 with 8.4 m pads and two teams at once) | Blocked as drawn since `v4.26` |
 | Traditionalist | 22% stone ramp to 65 m, then narrow ramps clinging to the faces | 27.7 | 45% |
 | Dreamer | Chains of large timber swings, no ramp; needs a wetter climate for the timber | 25 | Blocked as drawn |
 

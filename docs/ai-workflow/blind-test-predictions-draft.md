@@ -1,6 +1,6 @@
 # The Sealed Test: What We Expect and What Each Result Would Mean
 
-**Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The numbers were updated for `v4.26`. The data have not been opened.** It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
+**Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The numbers were updated for `v4.27`. The data have not been opened.** It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
 
 ## What the test can and cannot show
 
@@ -31,15 +31,16 @@ If the data do not contain what a test needs, it is marked `NOT_IN_DATASET`. No 
 
 ## What we expect
 
-From our edge-ramp plan `06b`, supply left out, on `v4.26`. The final numbers will use his own inputs.
+From our edge-ramp plan `06b`, supply left out, on `v4.27`. The final numbers will use his own inputs.
 
-**These numbers changed twice, before anything was opened.** The question was how much room four open roads leave for setting blocks near the top:
+**These numbers changed three times, before anything was opened.** The question was how much room four open roads leave for setting blocks near the top:
 
 | Engine | Upper part, blocks a day | Upper-to-lower ratio | Whole, with filling and finishing |
 |---|---:|---:|---:|
 | `v4.24`, roads not counted | 376 | 0.92 | 18.9 yr |
 | `v4.25`, overlaps counted twice (error found by Gemini) | 92 | 0.22 | 20.9 yr |
 | `v4.26`, roads drawn on the deck | 169 | 0.41 | 19.5 yr |
+| `v4.27`, corners above the pads filled strip by strip | 169 | 0.41 | 19.7 yr |
 
 `06b` itself is blocked: its roads cut into each other near the top. Rosell Roig's own design has narrower roads and fewer of them there, so `06b` is a poor stand-in at the top.
 
@@ -47,8 +48,8 @@ From our edge-ramp plan `06b`, supply left out, on `v4.26`. The final numbers wi
 |---|---|---:|
 | U1 | Middle fastest, then lower, then upper: 450, 409 and 169 blocks a day; upper-to-lower ratio 0.41 | 40% |
 | U1b | Clearly slower at the top | 35% |
-| U2 | 14.6 years of stacking, 17.6 with the channels filled in, 19.5 in all | 50% |
-| U2b, U2c | With filling, slope hardly matters: 17.5 to 17.8 years for slopes of 7% to 13%. Without filling, a gentler slope is faster: 13.0 years at 7%, 15.0 at 13% | 35% |
+| U2 | 14.5 years of stacking, 17.8 with the channels filled in, 19.7 in all | 50% |
+| U2b, U2c | With filling, slope hardly matters: 17.7 to 18.1 years for slopes of 7% to 13%. Without filling, a gentler slope is faster: 12.8 years at 7%, 14.9 at 13% | 35% |
 | U3 | Same formula | 85% |
 | U4 | Same pyramid | 95% |
 
@@ -88,7 +89,7 @@ From our edge-ramp plan `06b`, supply left out, on `v4.26`. The final numbers wi
 
 ## When we are ready
 
-- A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. In `v4.25` it found two. They are fixed in `v4.26`, which needs a new review.
-- This file has been reviewed too. **Done twice.** Gemini called the tests and rules fair; only the numbers were updated since.
+- A review round of the engine to be frozen finds no material error. **Done once:** Gemini found none in `v4.24`. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`, which needs a new review.
+- This file has been reviewed too. **Done.** Gemini checked the numbers of `v4.26` and called the draft fair and ready to freeze. Only the numbers were updated since, by at most 0.3 years.
 - The other checks on real buildings that we still want have been done.
 - The owner says yes.

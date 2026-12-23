@@ -296,6 +296,10 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7j. Changes in `v4.27`
+
+- Still 42 constants. The 0.2 m that a lane must have to spare (no source) now also sets how wide the wet strip under the sledge is on a stepped ramp. The shortest climb for counting turns is 3 m instead of 12 m.
+
 ## 7i. Changes in `v4.26`
 
 - Still 42 constants. Two figures without a source were in the code before and are now named in a condition or here: the grip people lose on wet clay above a slope of 12%, and the shortest climb of 12 m between two pads that is used to count turns on plans that already fail.

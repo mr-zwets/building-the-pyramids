@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.26` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.27` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,14 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.27`: Steps Do Not Help the Whole Crew, and the Roads of Missing Stone Are Too Slow
+
+- **Two errors found by Gemini.** On stepped ramps the whole crew pulled as if on steps, although part of it walks on the wet strip under the sledge. Where two open roads become one, the road above gained height it does not have.
+- **One steep ramp, repaired:** 20.2 years (`P90` 28.0, in time in 83%) instead of 19.1. It lies between 19.1 with steps for all and 22.9 without any. It stays the fastest possible plan with simple means.
+- **Sequencer, repaired:** 32.7 years, too late. The repair of `v4.26` rested on the second error; the same rule was applied again and not tuned.
+- **Four later designs now fit under conditions:** the steep ramp, the Minimalist (22.1), the leaning ramp (25.5) and the invented hide cushions (17.4).
+- **More.** [Decisions](ai-workflow/v4.27-decisions.md), [review](ai-workflow/gemini-review-v4.26.md), [response](ai-workflow/gemini-review-v4.26-response.md). Reproduce: `uv run pytest tests/test_v427_steps_and_changing_roads.py`, `uv run pyramids phase5`.
 
 ## 2026-12-23 — `v4.26`: Open Roads Cut into Themselves Near the Top, and Need a Narrow Lane There
 

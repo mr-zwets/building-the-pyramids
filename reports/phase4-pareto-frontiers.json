@@ -67,16 +67,16 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 41.78,
-      "p50_years": 56.24,
-      "p90_years": 66.51,
+      "years_base": 44.79,
+      "p50_years": 59.41,
+      "p90_years": 70.21,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 171598.4,
       "embodied_energy_tj": 10.91,
-      "headcount_required": 12327,
+      "headcount_required": 9310,
       "quarry_bound": false,
-      "des_penalty": 1.171,
+      "des_penalty": 1.154,
       "failing_gates": [
         "G2",
         "G3",
@@ -84,12 +84,12 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -3.63,
-        "working_days_plus10pct": -3.76,
+        "shift_hours_plus10pct": -3.91,
+        "working_days_plus10pct": -4.04,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": 0.37,
-        "phase0_lanes_up_plus1": -8.51,
-        "pessimistic_t3_corner": 23.94
+        "quarry_benches_plus1": -0.09,
+        "phase0_lanes_up_plus1": -9.74,
+        "pessimistic_t3_corner": 21.84
       },
       "concordance": "ATTESTED"
     },
@@ -98,16 +98,16 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 33.25,
-      "p50_years": 41.17,
-      "p90_years": 48.72,
+      "years_base": 33.53,
+      "p50_years": 41.71,
+      "p90_years": 49.39,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 299346.8,
       "embodied_energy_tj": 10.96,
-      "headcount_required": 11539,
+      "headcount_required": 11683,
       "quarry_bound": true,
-      "des_penalty": 1.099,
+      "des_penalty": 1.075,
       "failing_gates": [
         "G2",
         "G3",
@@ -115,12 +115,12 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.89,
-        "working_days_plus10pct": -2.99,
+        "shift_hours_plus10pct": -2.91,
+        "working_days_plus10pct": -3.02,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": -1.0,
-        "phase0_lanes_up_plus1": -0.07,
-        "pessimistic_t3_corner": 35.3
+        "quarry_benches_plus1": -0.25,
+        "phase0_lanes_up_plus1": -0.22,
+        "pessimistic_t3_corner": 35.02
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
@@ -251,26 +251,26 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 23.86,
-      "p50_years": 26.61,
-      "p90_years": 29.67,
-      "on_time_probability": 0.571,
+      "years_base": 24.02,
+      "p50_years": 26.79,
+      "p90_years": 29.86,
+      "on_time_probability": 0.54,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 11258.1,
       "embodied_energy_tj": 11.31,
-      "headcount_required": 11144,
+      "headcount_required": 11141,
       "quarry_bound": true,
       "des_penalty": 1.0,
       "failing_gates": [
         "G2"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -1.99,
-        "working_days_plus10pct": -2.17,
+        "shift_hours_plus10pct": -2.0,
+        "working_days_plus10pct": -2.18,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": -3.06,
-        "phase0_lanes_up_plus1": 2.0,
-        "pessimistic_t3_corner": 33.85
+        "quarry_benches_plus1": -3.08,
+        "phase0_lanes_up_plus1": 1.77,
+        "pessimistic_t3_corner": 33.9
       },
       "concordance": "NOVEL_COMPATIBLE"
     },
@@ -279,26 +279,26 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 23.82,
-      "p50_years": 26.5,
-      "p90_years": 29.43,
-      "on_time_probability": 0.596,
+      "years_base": 24.06,
+      "p50_years": 26.76,
+      "p90_years": 29.72,
+      "on_time_probability": 0.548,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 13193.1,
       "embodied_energy_tj": 11.43,
-      "headcount_required": 11549,
+      "headcount_required": 11576,
       "quarry_bound": true,
       "des_penalty": 1.0,
       "failing_gates": [
         "G2"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.05,
-        "working_days_plus10pct": -2.14,
+        "shift_hours_plus10pct": -2.06,
+        "working_days_plus10pct": -2.16,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": -3.33,
-        "phase0_lanes_up_plus1": 2.61,
-        "pessimistic_t3_corner": 34.64
+        "quarry_benches_plus1": -3.34,
+        "phase0_lanes_up_plus1": 3.24,
+        "pessimistic_t3_corner": 34.71
       },
       "concordance": "NOVEL_COMPATIBLE"
     },

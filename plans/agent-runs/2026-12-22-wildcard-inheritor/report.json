@@ -42,6 +42,7 @@
         "corners_exposed": 0
       },
       "violations": [
+        "Phase 'twin-mantle-channels': integrated_edge_ramp vertical pitch 9.43 m at Course 140 < required 9.67 m, first at Course 139 (channels overlap)",
         "Phase 'single-mantle-channel': integrated_edge_ramp vertical pitch 4.78 m at Course 186 < required 8.66 m, first at Course 169 (channels overlap)",
         "Phase 'apex-levers': on 5 steps less than half of the block's depth is supported (worst 46% at Course 196), so it tips off without step_staging",
         "Phase 'twin-mantle-channels': the reused lower ramp must be replaced by 2 channel(s) from the ground, needing 754 m of perimeter with 623 m free (channel cuts the ramp)"
@@ -102,8 +103,8 @@
       },
       "violations": [],
       "conditions": [
-        "Phase 'twin-mantle-channels': at each bend the crew of 57 (20 m long with its sledge) is longer than the 5.0 m pad; pulling round a post would take 99 people (room for 172), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
-        "Phase 'single-mantle-channel': at each bend the crew of 42 (15 m long with its sledge) is longer than the 4.5 m pad; pulling round a post would take 73 people (room for 172), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'twin-mantle-channels': at each bend the crew of 57 (20 m long with its sledge) is longer than the 7.6 m pad; pulling round a post would take 99 people (room for 172), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'single-mantle-channel': at each bend the crew of 42 (15 m long with its sledge) is longer than the 6.8 m pad; pulling round a post would take 73 people (room for 172), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
         "Phase 'top-one-way-channel': at each bend the crew of 27 (11 m long with its sledge) is longer than the 4.5 m pad; pulling round a post would take 47 people (room for 172), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured"
       ]
     },
@@ -181,7 +182,7 @@
   "embodied_mechanical_energy_tj": 10.06,
   "gravity_floor_monument_tj": 1.95,
   "bottleneck_summary": [
-    "G2 (HARD_FAIL, margin=-0.45 at z=135 m): Phase 'single-mantle-channel': integrated_edge_ramp vertical pitch 4.78 m at Course 186 < required 8.66 m, first at Course 169 (channels overlap)",
+    "G2 (HARD_FAIL, margin=-0.45 at z=135 m): Phase 'twin-mantle-channels': integrated_edge_ramp vertical pitch 9.43 m at Course 140 < required 9.67 m, first at Course 139 (channels overlap)",
     "G7 (HARD_FAIL, margin=-0.07 at z=0 m): Coupled schedule (29.0 yr incl. 0.0 yr granite stall & 4.7 yr transitions) exceeds 27.0 yr limit",
     "G6 (MARGINAL, margin=+0.05 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
     "G1 (PASS, margin=+0.28 at z=147 m): Mass, Volume & Spoil-Sink Closure"
@@ -279,7 +280,7 @@
     "quarry_constrained_years": 15.89,
     "is_quarry_bound": true,
     "bulk_years_in_course_order": 21.53,
-    "coupled_total_years": 28.9516,
+    "coupled_total_years": 28.9517,
     "tura_barge_crews_required": 7,
     "tura_barge_years": 16.46,
     "granite_cutting_worker_years": 3189.4,
