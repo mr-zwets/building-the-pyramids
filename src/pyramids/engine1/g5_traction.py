@@ -389,6 +389,13 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
     gg_extra_strokes_per_meg: dict[str, int] = {}
     meg_ballast_reset_workers = 0
     peak_meg_crew_workers = 0
+    meg_rope_turn = redirection_force_factor(
+        mp.rope_redirection,
+        mp.final_lift_mechanism,
+        primitives,
+        corner,
+        hauls_directly(plan, mp.novel_assumption_ref),
+    )
     for meg, steady_pull_n, breakaway_pull_n, m_grade in meg_hfs:
         # v3.3 Whistleblower fix: disallow negative (downhill) megalith grade when quarry sits below monolith!
         if (
@@ -546,7 +553,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 else min(meg_na_params.mechanical_efficiency, primitives.rope_sheave_efficiency.pick(corner))
             )
             eff_ma = max(1.0, raw_ma * eff_cap_eta)
-            req_capstan_men = max(8, math.ceil(steady_pull_n / (f_hum_sus * eff_ma)))
+            req_capstan_men = max(8, math.ceil(steady_pull_n * meg_rope_turn / (f_hum_sus * eff_ma)))
             peak_meg_crew_workers = max(peak_meg_crew_workers, req_capstan_men)
             # v3.2: Realistic 4.5 m horizontal sweep-bar circle spacing for ground capstans (~96 men across
             # 3 staggered longitudinal rows per 4.5 m lane slice); overhead gantry_crane rigs stack vertically
@@ -576,13 +583,6 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 )
             continue
 
-        meg_rope_turn = redirection_force_factor(
-            mp.rope_redirection,
-            mp.final_lift_mechanism,
-            primitives,
-            corner,
-            hauls_directly(plan, mp.novel_assumption_ref),
-        )
         if mp.haul_unit == "elephant_team":
             req_el = max(1, math.ceil(steady_pull_n * meg_rope_turn / f_el))
             avail_el = plan.disputed_assumptions.draft_animals.elephants

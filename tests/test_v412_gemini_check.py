@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 import pytest
@@ -110,3 +111,34 @@ def test_rope_thickness_is_not_judged_for_levers() -> None:
     rep = _run(_first(LEVERS, rope_diameter_m=0.12))
     assert not any("rope diameter" in v for v in rep.gates["G4"].conditions)
     assert not any("120 mm" in v for v in rep.concordance.novel_unattested)
+
+
+def test_novel_granite_machine_pulled_by_people_pays_rope_friction() -> None:
+    """v4.13: Gemini's example, 60 t beams on a 0.115 grade: 1,436 people straight, 4,312 round a post."""
+    swings = load_plan(RUNS / "2026-12-22-w6-wildcard-resonant-swings/plan.yaml")
+    ref = swings.megalith_plan.novel_assumption_ref
+    machine = next(n for n in swings.novel_assumptions if n.id == ref)
+    pulled = machine.quantitative_params.model_copy(
+        update={"drive_mode": "direct_haul", "mechanical_advantage": 1.0, "effective_friction_mu_k": 0.18}
+    )
+    plan = ENGINEER.model_copy(
+        update={"novel_assumptions": [machine.model_copy(update={"quantitative_params": pulled})]}
+    )
+
+    def operators(rope: str) -> int:
+        rep = _run(
+            _granite(
+                plan,
+                final_lift_mechanism=EdgeType.NOVEL_EDGE,
+                novel_assumption_ref=ref,
+                grade_tan_theta=0.115,
+                rope_redirection=rope,
+                corridor_width_m=5.0,
+            )
+        )
+        gate = rep.gates["G5"]
+        found = [re.search(r"requires (\d+) operators", v) for v in gate.violations + gate.conditions]
+        return max(int(m.group(1)) for m in found if m)
+
+    straight = operators("none")
+    assert operators("fixed_wood_bollard") == pytest.approx(straight * math.exp(0.35 * math.pi), rel=1e-3)
