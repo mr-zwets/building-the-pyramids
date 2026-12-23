@@ -296,6 +296,11 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7f. Changes in `v4.22`
+
+- **Now 42 constants, 37 without a source.** New: `empty_return_gap_m` 10 m (5 to 25), the free road between crews walking back down with an empty sledge. `v4.21` used the 25 m gap meant for a loaded sledge that breaks loose.
+- **It matters for plans with one lane down.** At 25 m the Engineer's steep ramp takes about 24 years, at 10 m about 19.
+
 ## 7e. Changes in `v4.21`
 
 - **Now 41 constants, 36 without a source.** New: `solid_ramp_batter` 0.10 (0.05 to 0.27), how far each side of a solid stone ramp leans in per metre of height. It was a fixed number before. The high end is about 75 degrees, the lean reported for Old Kingdom masonry layers.

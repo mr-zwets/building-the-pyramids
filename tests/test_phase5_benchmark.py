@@ -50,12 +50,12 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-22-mode-a-engineer": (LATE, {"G6", "G7"}),
     "2026-12-22-strict-w1a-traditionalist": (LATE, {"G7"}),  # v4.21: 27.6 of 27 years, ramp stone on the ramp
     "2026-12-22-w6-wildcard-resonant-swings": (BLOCKED, {"G2"}),  # v4.14: bare levers at the tip
-    "2026-12-22-wildcard-inheritor": (BLOCKED, {"G2", "G6", "G7"}),  # reuses a ramp its channels still need
+    "2026-12-22-wildcard-inheritor": (BLOCKED, {"G2", "G7"}),  # reuses a ramp its channels still need
     "2026-12-23-dreamer-hide-cushions": (OPEN, set()),
     "2026-12-23-engineer-one-steep-ramp": (OPEN, set()),
     "2026-12-23-engineer-staged": (LATE, {"G6", "G7"}),
     "2026-12-23-levers-granite-ramp": (BLOCKED, {"G2", "G6", "G7"}),
-    "2026-12-23-mason-two-stone-ramps": (LATE, {"G6", "G7"}),  # v4.21: levers on the one side blocks reach
+    "2026-12-23-mason-two-stone-ramps": (LATE, {"G7"}),  # v4.21: levers on the one side blocks reach
     "2026-12-23-sequencer-road-of-missing-stone": (OPEN, set()),
     "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
 }

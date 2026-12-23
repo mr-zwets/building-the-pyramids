@@ -243,7 +243,7 @@ def quarry_haul_distance_m(
     """Level distance from the main quarry to the foot of the ramp that takes the stone up (v4.21).
 
     Only for a measured quarry, which lies south of the pyramid. Without a ground ramp the stone goes to the
-    pyramid itself, at the distance in the site file.
+    base of the pyramid itself.
     """
     quarry = next((q for q in site.quarries if q.transport_mode == "overland"), None)
     if quarry is None:
@@ -259,11 +259,14 @@ def quarry_haul_distance_m(
             and p.edge_type in GROUND_RAMPS
             and p.recycle_into_upper_core_fraction <= 0.0
         ]
-        if not below:
-            return quarry.distance_m
-        ramp = below[-1]
+        first = next(p for p in plan.lifting_phases if p.edge_type not in GROUND_RAMPS)
+        ramp = below[-1] if below else first
         top_m = site.courses[ramp.course_end - 1].z_top_m
-    foot = ramp_foot_m(top_m, ramp.grade_tan_theta, math.tan(math.radians(site.slope_deg)))
+    # Without a ground ramp the way up starts at the base, on the sides of the first phase (v4.22)
+    on_ground = ramp.edge_type in GROUND_RAMPS
+    foot = (
+        ramp_foot_m(top_m, ramp.grade_tan_theta, math.tan(math.radians(site.slope_deg))) if on_ground else 0.0
+    )
     near, extent = quarry.near_edge_from_base_m.central, quarry.north_south_extent_m
     half = 0.5 * site.courses[0].side_length_m
     middle = near + 0.5 * extent
@@ -274,6 +277,11 @@ def quarry_haul_distance_m(
         "west": math.hypot(middle + half, foot + half),
         "north": middle + 2.0 * half + foot,
     }
+    if ramp.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTERNAL_RAMP):
+        starts = sorted(by_side.values())[
+            : ramp.parallel_tracks_per_face
+        ]  # these can start on the nearest side
+        return sum(starts) / len(starts)
     return sum(by_side[f] for f in ramp.active_faces) / len(ramp.active_faces)
 
 
@@ -290,6 +298,15 @@ class _SouthRamp:
     wall_type: str
     to_the_end: bool
     solid: bool
+    whole: str  # name of the ramp it is a part of
+
+
+def _granite_ramp_belongs_to(plan: ConstructionPlan, site: SiteDossier) -> str:
+    """Name of the blocks' ramp that the granite's ramp extends; a name of its own if it stands beside them."""
+    extended = [p for p in south_block_ramps(plan) if not stands_beside_granite_ramp(plan, site, p)]
+    if not extended:
+        return "granite's own ramp"
+    return ramp_top_phase(plan, max(extended, key=lambda p: p.course_end)).name
 
 
 def _south_ramps(
@@ -304,7 +321,17 @@ def _south_ramps(
                 top_m, p.grade_tan_theta, road_m, walls, site, primitives, corner
             ).solid
         )
-        ramps.append(_SouthRamp(top_m, p.grade_tan_theta, road_m, walls, _stands_to_the_end(plan, p), solid))
+        ramps.append(
+            _SouthRamp(
+                top_m,
+                p.grade_tan_theta,
+                road_m,
+                walls,
+                _stands_to_the_end(plan, p),
+                solid,
+                ramp_top_phase(plan, p).name,
+            )
+        )
     granite = separate_granite_ramp(plan, site, primitives, corner)
     if granite is not None:
         mp = plan.megalith_plan
@@ -316,6 +343,7 @@ def _south_ramps(
                 "dressed_stone_retained",
                 True,
                 granite.section.solid,
+                _granite_ramp_belongs_to(plan, site),
             )
         )
     return ramps
@@ -342,9 +370,8 @@ def check_quarry_stone(
     face_tan = math.tan(math.radians(site.slope_deg))
     per_m3 = rework_mult * (1.0 + WASTE_FRACTION)
 
-    foot = overlap = blocked = 0.0
-    standing_top_m = 0.0
-    to_the_end = True
+    foot = overlap = 0.0
+    under: dict[str, tuple[float, float, bool]] = {}  # by ramp: rock under it, its top, whether it stays
     for ramp in _south_ramps(plan, site, primitives, corner):
         ramp_foot = ramp_foot_m(ramp.top_m, ramp.grade, face_tan)
         inside = min(max(0.0, ramp_foot - edge_m), quarry.north_south_extent_m)
@@ -356,19 +383,25 @@ def check_quarry_stone(
         )
         width = ramp.road_m + sides + 2.0 * setback_m
         foot = max(foot, ramp_foot)
-        if inside * width * quarry.mean_depth_m > blocked:
-            overlap = inside
-            blocked = inside * width * quarry.mean_depth_m
-            standing_top_m = ramp.top_m
-            to_the_end = ramp.to_the_end
+        overlap = max(overlap, inside)
+        # Parts of one ramp lie inside each other; separate ramps stand side by side (v4.22)
+        if inside * width * quarry.mean_depth_m > under.get(ramp.whole, (0.0, 0.0, True))[0]:
+            under[ramp.whole] = (inside * width * quarry.mean_depth_m, ramp.top_m, ramp.to_the_end)
 
     need_total = (core_m3 + ramp_masonry_m3) * per_m3 + rubble_dug_m3
+    # At the end, and at the moment each ramp that is taken down earlier has done its work
+    blocked = sum(m3 for m3, _, to_the_end in under.values() if to_the_end)
     need_standing = need_total
-    if blocked > 0.0 and not to_the_end:
+    for _, standing_top_m, stays in under.values():
+        if stays:
+            continue
         above = sum(c.core_volume_m3 for c in site.courses if c.z_bottom_m >= standing_top_m - 1e-6)
         above_core = above * (1.0 - site.internal_void_and_porosity_fraction.pick(bedrock_corner))
         # Reused ramp stone is already left out of core_m3, and it is laid above the ramp
-        need_standing = need_total - max(0.0, above_core - reused_ramp_stone_m3) * per_m3
+        need_then = need_total - max(0.0, above_core - reused_ramp_stone_m3) * per_m3
+        blocked_then = sum(m3 for m3, top_m, end in under.values() if end or top_m >= standing_top_m - 1e-6)
+        if blocked_then + need_then > blocked + need_standing:
+            blocked, need_standing = blocked_then, need_then
     return QuarryStoneCheck(
         ramp_foot_from_base_m=foot,
         overlap_m=overlap,

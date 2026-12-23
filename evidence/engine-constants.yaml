@@ -465,6 +465,18 @@ solid_ramp_batter:
   notes: >-
     How far each side of a solid dry-stone ramp leans in per metre of height. 0.10 was a literal before v4.21. 0.27 is about 75 degrees, the lean reported for Old Kingdom masonry layers. [verify in E3].
 
+empty_return_gap_m:
+  low: 5.0
+  central: 10.0
+  high: 25.0
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v42"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Free road between crews walking back down with an empty sledge (v4.22). The high end is the gap behind a loaded sledge going up. [verify in E3].
+
 levelling_delay_share:
   low: 0.0
   central: 0.01

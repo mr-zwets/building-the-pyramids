@@ -71,7 +71,8 @@ def _simulate_single_course_des(
     if has_corners:
         turn_deg = 180 if phase.edge_type == EdgeType.ZIGZAG_RAMP else 90
         sp = check_corner_swept_path(
-            block_length_m=c.typical_block_length_m,
+            block_length_m=max(c.typical_block_length_m, ec.sledge_length_m.central),
+            crew_margin_m=0.0,  # room for the crew is a condition in G2 (v4.22)
             block_width_m=c.turning_width_m,
             corridor_width_m=phase.lane_width_m,
             turn_pad_m=phase.corner_turn_pad_m,
@@ -295,7 +296,8 @@ def run_micro_des_audit(
             continue
         block = site.courses[phase.course_start - 1]
         corner = check_corner_swept_path(
-            block_length_m=block.typical_block_length_m,
+            block_length_m=max(block.typical_block_length_m, primitives.engine.sledge_length_m.central),
+            crew_margin_m=0.0,
             block_width_m=block.turning_width_m,
             corridor_width_m=phase.lane_width_m,
             turn_pad_m=phase.corner_turn_pad_m,

@@ -300,22 +300,36 @@ def lever_run_start(plan: ConstructionPlan, phase: LiftingPhase) -> int:
 WINDING_RAMPS = (EdgeType.SPIRAL_RAMP, EdgeType.INTERNAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP)
 
 
-def sides_reached(plan: ConstructionPlan, first_course: int) -> set[str]:
-    """Sides of the pyramid where blocks arrive for a method that starts at this course (v4.21).
+def roads_reaching(plan: ConstructionPlan, first_course: int) -> tuple[int, set[str]]:
+    """Where blocks arrive for a method that starts at this course: how many sides, and which can be among them.
 
-    From the ground every side can be reached. A ramp that winds round the pyramid passes them all; anything
-    else delivers only on its own sides.
+    A ramp delivers where it ends (v4.22). A winding road ends on one side, which the builders can choose. From
+    the ground every side can be reached.
     """
     every = {"north", "east", "south", "west"}
     below = [p for p in plan.lifting_phases if p.course_end < first_course]
-    if not below or below[-1].edge_type in WINDING_RAMPS:
-        return every
-    return set(below[-1].active_faces)
+    if not below:
+        return 4, every
+    if below[-1].edge_type in WINDING_RAMPS:
+        return min(4, _ramp_channels(below[-1])), every
+    return len(set(below[-1].active_faces)), set(below[-1].active_faces)
+
+
+def roads_without_supply(plan: ConstructionPlan, phase: LiftingPhase) -> int:
+    """Separate roads of a face ramp or tunnel that start on a side where no blocks arrive."""
+    count, sides = roads_reaching(plan, phase.course_start)
+    if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTERNAL_RAMP):
+        starts, usable = min(4, _ramp_channels(phase)), count  # may start on any side
+    else:
+        starts = len(set(phase.active_faces))
+        usable = min(count, len(set(phase.active_faces) & sides))
+    return max(0, starts - usable)
 
 
 def lever_faces(plan: ConstructionPlan, phase: LiftingPhase) -> int:
     """Sides on which these levers get blocks; at least one."""
-    return max(1, len(set(phase.active_faces) & sides_reached(plan, lever_run_start(plan, phase))))
+    count, sides = roads_reaching(plan, lever_run_start(plan, phase))
+    return max(1, min(count, len(set(phase.active_faces) & sides)))
 
 
 def lever_stations(

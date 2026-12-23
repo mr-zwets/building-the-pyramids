@@ -314,6 +314,7 @@ class EngineConstantSet(BaseModel):
     sledge_length_m: BoundedValue
     turn_box_margin_m: BoundedValue
     solid_ramp_batter: BoundedValue
+    empty_return_gap_m: BoundedValue
     levelling_delay_share: BoundedValue
     empty_turn_share: BoundedValue
     walk_back_speed_m_s: BoundedValue
@@ -424,6 +425,7 @@ class NovelAssumptionParams(BaseModel):
     effective_friction_mu_k: float = Field(ge=0.005, le=1.0)
     breakaway_friction_mu_s: float = Field(ge=0.005, le=1.2)
     cycle_time_s: float = Field(gt=0)
+    cycle_rise_m: float | None = Field(default=None, gt=0)  # how far one cycle lifts; None: the whole way
     lane_width_m: float = Field(gt=0.5)
     turn_pad_min_m: float = Field(gt=0.5)
     mechanical_efficiency: float = Field(gt=0.0, le=1.0)

@@ -57,6 +57,7 @@ class G1Result:
     total_temp_vol: float
     ramp_growth_m3: list[float]  # stone and rubble each course adds to the ramps
     ramp_stone_on_lanes_kg: tuple[float, ...]  # by course: stone for the ramp then in use
+    block_ramps_kg: float  # all of it, also what is built before a ramp comes into use
 
 
 def _rubble_fill_m3(
@@ -145,6 +146,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
     phase_runs: dict[str, tuple[float, float, float, float, bool]] = {}
     ramp_growth = [0.0] * len(site.courses)
     ramp_stone_on_lanes_kg = [0.0] * len(site.courses)
+    block_ramps_kg = 0.0
     for phase in plan.lifting_phases:
         vol, mas_v, surf_a, run_m, fits_plateau = _phase_temp_volume_and_masonry(
             phase, site, primitives, corner, lower_ramp_z_by_face
@@ -169,11 +171,15 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             rubble_v = max(0.0, rubble_v)
             z_from = site.courses[lower.course_end - 1].z_top_m
         _add_growth(ramp_growth, site, phase, z_from, mas_v + rubble_v)
-        if mas_v + rubble_v > 0.0:
+        # Bricks and timber of a ramp have to come up as well (v4.22)
+        built = phase.edge_type in (*ABUTTING_RAMPS, EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
+        loose_v = max(0.0, vol - mas_v) if built else rubble_v
+        if mas_v + loose_v > 0.0:
             own_kg = [0.0] * len(site.courses)
-            _add_growth(own_kg, site, phase, z_from, mas_v * ctx.rho_core + rubble_v * rho_fill)
+            _add_growth(own_kg, site, phase, z_from, mas_v * ctx.rho_core + loose_v * rho_fill)
             for i in range(phase.course_start - 1, phase.course_end):
                 ramp_stone_on_lanes_kg[i] = own_kg[i]
+            block_ramps_kg += sum(own_kg)
         total_temp_vol += vol
         ramp_masonry_vol += mas_v
         ramp_rubble_vol += rubble_v
@@ -331,4 +337,5 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         total_temp_vol=total_temp_vol,
         ramp_growth_m3=ramp_growth,
         ramp_stone_on_lanes_kg=tuple(ramp_stone_on_lanes_kg),
+        block_ramps_kg=block_ramps_kg,
     )

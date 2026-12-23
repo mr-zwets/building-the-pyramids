@@ -160,7 +160,15 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     temp_work_days = earthwork_worker_days / earthwork_crew
 
     serial_ramp_build_days = ec.temp_finish_serial_frac.central * build_worker_days / earthwork_crew
-    ramp_stone_kg = max(sum(g1.ramp_stone_on_lanes_kg), 1.0)
+    # The share of that time that goes into the ramps for the blocks, not the granite's own (v4.22)
+    granite_worker_days = 0.0
+    if g1.granite_ramp is not None:
+        granite_worker_days = (
+            g1.granite_ramp.extra_stone_m3 / ec.earthwork_masonry_m3_per_worker_day.central
+            + g1.granite_ramp.extra_fill_m3 / ec.earthwork_loose_m3_per_worker_day.central
+        ) / max(labor_prof.power_multiplier, 0.1)
+    block_ramp_share = max(0.0, 1.0 - granite_worker_days / max(build_worker_days, 1.0))
+    ramp_stone_kg = max(g1.block_ramps_kg, 1.0)
     haul_m_weighted = 0.0
     ramp_stone_days = 0.0
     course_work: list[CourseWork] = []
@@ -391,7 +399,12 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 (c_blocks + way * ramp_blocks) / power_blocks_day,
                 c_days,
             )
-            in_series = serial_ramp_build_days * g1.ramp_stone_on_lanes_kg[c.course - 1] / ramp_stone_kg
+            in_series = (
+                serial_ramp_build_days
+                * block_ramp_share
+                * g1.ramp_stone_on_lanes_kg[c.course - 1]
+                / ramp_stone_kg
+            )
             charged = max(c_days, with_ramp - in_series)
             uncovered = (charged - c_days) / (with_ramp - c_days) if with_ramp > c_days else 1.0
             load += way * ramp_blocks * uncovered / c_blocks
@@ -476,7 +489,11 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
             days_per_beam = base_d * mass_scale
             if meg_na_params is not None:  # a machine is never faster than its own cycle (v4.21)
-                days_per_beam = max(days_per_beam, meg_na_params.cycle_time_s / net_daily_s)
+                cycles = 1
+                if meg_na_params.cycle_rise_m is not None:
+                    from_m = mp.handover_elevation_m if mp.handover_elevation_m < meg.elevation_z_m else 0.0
+                    cycles = max(1, math.ceil((meg.elevation_z_m - from_m) / meg_na_params.cycle_rise_m))
+                days_per_beam = max(days_per_beam, cycles * meg_na_params.cycle_time_s / net_daily_s)
             granite_days += meg.count * days_per_beam
         pause_days[min(meg.enclosing_course_min, len(pause_days)) - 1] += granite_days - days_before
 
@@ -525,7 +542,10 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 strip_m3 += corner_pad_extra_m3(phase, path_m, _mean_side_m(phase, site), g1.tan_pyr_site)
             up = max(1, lanes - 2)
             down = 1 if lanes >= 3 else 0  # one lane left, or none: a single shared lane
-            still_open = phase.model_copy(update={"lanes_up": up, "lanes_down": down})
+            pad_m = min(phase.corner_turn_pad_m, max(1, lanes - 1) * phase.lane_width_m)  # v4.22
+            still_open = phase.model_copy(
+                update={"lanes_up": up, "lanes_down": down, "corner_turn_pad_m": pad_m}
+            )
             gap_s = max(_ramp_headway_parts_s(primitives, plan, still_open, c_top, mu_k, corner))
             per_day = up * n_ch * (1.0 if down else 0.42) * works * net_daily_s / gap_s
             per_day /= 1.0 + labor_prof.breakage_rework_rate

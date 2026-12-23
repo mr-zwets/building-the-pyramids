@@ -10,23 +10,23 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "CONDITIONAL",
-        "years_base": 13.48,
-        "p90_years": 20.28,
-        "on_time_probability": 1.0,
-        "headcount": 5825,
+        "years_base": 16.05,
+        "p90_years": 24.02,
+        "on_time_probability": 0.98,
+        "headcount": 5758,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 233815.3,
         "energy_tj": 0.74,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): Phase 'upper_spiral_wrap': ramps start on sides where no blocks arrive (east, north, west); the level road round the pyramid that this needs is not designed or charged"
+        "top_bottleneck": "G2 (MARGINAL, margin=+0.07 at z=47 m): Phase 'apex_lever_tier': levers work from steps only 0.53 m deep (the scaffolding this needs is not designed or charged)"
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 9.66,
-        "p90_years": 14.56,
+        "years_base": 11.47,
+        "p90_years": 17.08,
         "on_time_probability": 1.0,
-        "headcount": 9325,
+        "headcount": 9232,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 233103.4,
@@ -75,10 +75,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 13.4,
-        "p90_years": 18.32,
+        "years_base": 14.9,
+        "p90_years": 20.88,
         "on_time_probability": 1.0,
-        "headcount": 7054,
+        "headcount": 6929,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 247561.2,
@@ -90,10 +90,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 11.26,
-        "p90_years": 15.85,
+        "years_base": 12.31,
+        "p90_years": 17.98,
         "on_time_probability": 1.0,
-        "headcount": 11152,
+        "headcount": 11023,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 242232.1,
@@ -142,31 +142,32 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 24.82,
-        "p90_years": 31.39,
-        "on_time_probability": 0.329,
-        "headcount": 8917,
+        "years_base": 28.39,
+        "p90_years": 37.02,
+        "on_time_probability": 0.01,
+        "headcount": 8837,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 257048.4,
         "energy_tj": 5.94,
         "failing_gates": [
-          "G3"
+          "G3",
+          "G7"
         ],
         "top_bottleneck": "G3 (HARD_FAIL, margin=-0.66 at z=88 m): Phase 'upper_spiral_wrap': ramp body slides on the 48.0 deg pyramid face (FoS=0.54 < 1.20); needs 36 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 23.24,
-        "p90_years": 32.14,
-        "on_time_probability": 0.446,
-        "headcount": 13898,
+        "years_base": 25.76,
+        "p90_years": 35.97,
+        "on_time_probability": 0.144,
+        "headcount": 13726,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 239299.2,
         "energy_tj": 6.16,
         "failing_gates": [],
-        "top_bottleneck": "G2 (MARGINAL, margin=+0.09 at z=88 m): Phase 'upper_internal_spiral': the roof over the 4.8 m wide tunnel and its 4.5 m corner rooms is not designed or checked"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.05 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -209,31 +210,32 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 26.25,
-        "p90_years": 33.11,
-        "on_time_probability": 0.128,
-        "headcount": 9251,
+        "years_base": 29.92,
+        "p90_years": 38.5,
+        "on_time_probability": 0.001,
+        "headcount": 9172,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 249588.9,
         "energy_tj": 6.61,
         "failing_gates": [
-          "G3"
+          "G3",
+          "G7"
         ],
         "top_bottleneck": "G3 (HARD_FAIL, margin=-0.56 at z=88 m): Phase 'upper_spiral_wrap': ramp body slides on the 43.4 deg pyramid face (FoS=0.64 < 1.20); needs 26 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 24.49,
-        "p90_years": 34.06,
-        "on_time_probability": 0.259,
-        "headcount": 14517,
+        "years_base": 27.0,
+        "p90_years": 38.97,
+        "on_time_probability": 0.03,
+        "headcount": 14508,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 234573.5,
         "energy_tj": 6.84,
         "failing_gates": [],
-        "top_bottleneck": "G7 (MARGINAL, margin=+0.04 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=-0.04 at z=0 m): Total biomass fuel (145.9 kt: 11.4 kt mortar + 134.5 kt camp/forging) exceeds late_ahp_arid ceiling (140.0 kt)"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -276,48 +278,48 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 45.22,
-        "p90_years": 59.34,
+        "years_base": 49.73,
+        "p90_years": 65.27,
         "on_time_probability": 0.0,
-        "headcount": 11777,
+        "headcount": 11795,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 468276.2,
-        "energy_tj": 10.09,
+        "energy_tj": 10.15,
         "failing_gates": [
           "G2",
           "G3",
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G3 (HARD_FAIL, margin=-0.73 at z=124 m): Phase 'upper_spiral_wrap': ramp body slides on the 51.8 deg pyramid face (FoS=0.47 < 1.20); needs 46 kPa of declared face_interface_cohesion_pa (stepped or keyed seating)"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.84 at z=0 m): Coupled schedule (49.7 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 45.3,
-        "p90_years": 64.06,
+        "years_base": 48.48,
+        "p90_years": 69.18,
         "on_time_probability": 0.0,
-        "headcount": 15033,
+        "headcount": 15016,
         "granite_prep_years": 6.44,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 238315.8,
-        "energy_tj": 10.89,
+        "energy_tj": 10.95,
         "failing_gates": [
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.82 at z=0 m): Coupled schedule (45.3 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.93 at z=0 m): Coupled schedule (48.5 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
         "years_base": 24.05,
         "p90_years": 29.21,
         "on_time_probability": 0.611,
-        "headcount": 10821,
+        "headcount": 11079,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 12860.2,
-        "energy_tj": 9.96,
+        "energy_tj": 11.12,
         "failing_gates": [
           "G2"
         ],
@@ -325,14 +327,14 @@
       },
       "D_iron_capstan": {
         "verdict": "HARD_FAIL",
-        "years_base": 27.98,
-        "p90_years": 34.62,
-        "on_time_probability": 0.022,
-        "headcount": 11125,
+        "years_base": 27.99,
+        "p90_years": 34.77,
+        "on_time_probability": 0.019,
+        "headcount": 11300,
         "granite_prep_years": 0.91,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 582286.2,
-        "energy_tj": 7.62,
+        "energy_tj": 8.48,
         "failing_gates": [
           "G2",
           "G7"
@@ -352,10 +354,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 36.96,
-        "p90_years": 49.23,
+        "years_base": 41.05,
+        "p90_years": 56.77,
         "on_time_probability": 0.0,
-        "headcount": 10922,
+        "headcount": 10857,
         "granite_prep_years": 3.28,
         "granite_stall_years": 1.14,
         "temp_fill_m3": 280388.5,
@@ -369,10 +371,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 36.59,
-        "p90_years": 51.18,
+        "years_base": 39.42,
+        "p90_years": 55.26,
         "on_time_probability": 0.0,
-        "headcount": 15867,
+        "headcount": 15830,
         "granite_prep_years": 2.98,
         "granite_stall_years": 0.86,
         "temp_fill_m3": 244094.1,
@@ -381,7 +383,7 @@
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.51 at z=0 m): Coupled schedule (36.6 yr incl. 0.9 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.61 at z=0 m): Coupled schedule (39.4 yr incl. 0.9 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
@@ -424,10 +426,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 21.43,
-        "p90_years": 29.18,
-        "on_time_probability": 0.751,
-        "headcount": 5715,
+        "years_base": 21.85,
+        "p90_years": 29.67,
+        "on_time_probability": 0.704,
+        "headcount": 5713,
         "granite_prep_years": 17.06,
         "granite_stall_years": 12.93,
         "temp_fill_m3": 240382.5,
@@ -439,10 +441,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 18.03,
-        "p90_years": 24.82,
-        "on_time_probability": 0.971,
-        "headcount": 8380,
+        "years_base": 18.32,
+        "p90_years": 25.2,
+        "on_time_probability": 0.964,
+        "headcount": 8378,
         "granite_prep_years": 15.49,
         "granite_stall_years": 11.73,
         "temp_fill_m3": 239374.5,

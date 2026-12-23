@@ -28,7 +28,9 @@ from pyramids.engine1.gate_common import (
     GateContext,
     _phase_for_course,
     ground_fed_channel_rise_m,
-    sides_reached,
+    lever_run_start,
+    roads_reaching,
+    roads_without_supply,
 )
 from pyramids.engine2.quarry import ramp_top_phase, road_width_m, stands_beside_granite_ramp
 from pyramids.engine2.ramp_kinematics import _ramp_channels, pad_places
@@ -229,6 +231,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
     g2_worst_course = 1
 
     ramp_base_width_by_face: dict[str, float] = {}
+    ramp_parts: dict[str, tuple[float, float, float]] = {}  # base width, top width, deck
     side_by_side: dict[str, list[tuple[LiftingPhase | None, float, float, float]]] = {}
     ground_ramps: list[tuple[str, float, float, float, int]] = []  # name, base, top width, top height, course
     for phase in plan.lifting_phases:
@@ -275,7 +278,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                         f"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m "
                         f"< required {req_pad:.2f} m for {sledge_l:.1f}x{blk_w:.1f} m sledge",
                         hard_if=phase.corner_turn_pad_m
-                        < max(sledge_l, min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.0)),
+                        < min_corner_turn_pad_m(sledge_l, blk_w, margin_m=0.0),
                     )
                 )
 
@@ -297,13 +300,20 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     f"the {c_end.side_length_m:.1f} m side at Course {c_end.course}"
                 )
 
-        if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
-            missing = set(phase.active_faces) - sides_reached(plan, phase.course_start)
-            if missing:
+        if phase.edge_type in TURNING_RAMPS and (short := roads_without_supply(plan, phase)):
+            g2_violations.append(
+                soft(
+                    f"Phase '{phase.name}': {short} of its roads start on a side where no blocks arrive; the level "
+                    f"road round the pyramid that this needs is not designed or charged"
+                )
+            )
+        if phase.edge_type == EdgeType.LEVER_TIER:
+            arrive = roads_reaching(plan, lever_run_start(plan, phase))[1]
+            if not set(phase.active_faces) & arrive:
                 g2_violations.append(
                     soft(
-                        f"Phase '{phase.name}': ramps start on sides where no blocks arrive ({', '.join(sorted(missing))}); "
-                        f"the level road round the pyramid that this needs is not designed or charged"
+                        f"Phase '{phase.name}': no blocks arrive on the sides of these levers; the level road round "
+                        f"the pyramid that this needs is not designed or charged"
                     )
                 )
         if phase.edge_type == EdgeType.INTERNAL_RAMP:
@@ -387,9 +397,16 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
             for face in phase.active_faces:
                 ramp_base_width_by_face[face] = max(ramp_base_width_by_face.get(face, 0.0), base_w)
             ground_ramps.append((f"Phase '{phase.name}'", base_w, top_w, c_end.z_top_m, c_end.course))
-            if ramp_top_phase(plan, phase) == phase:
+            whole = ramp_top_phase(plan, phase)
+            low_base, low_top, low_deck = ramp_parts.get(whole.name, (0.0, 0.0, math.inf))
+            if base_w > low_base:  # the widest part of the whole ramp stands on the ground (v4.22)
+                low_base = base_w
+            if c_end.side_length_m - top_w < low_deck - low_top:
+                low_top, low_deck = top_w, c_end.side_length_m
+            ramp_parts[whole.name] = (low_base, low_top, low_deck)
+            if whole == phase:
                 for face in phase.active_faces:
-                    side_by_side.setdefault(face, []).append((phase, base_w, top_w, c_end.side_length_m))
+                    side_by_side.setdefault(face, []).append((phase, *ramp_parts[whole.name]))
 
         # SPIRAL_RAMP topology & multi-helix vertical clearance (v2.4):
         # Continuous 90-deg spiral MUST wrap all 4 faces (open-face requires zigzag_ramp 180-deg hairpins!)

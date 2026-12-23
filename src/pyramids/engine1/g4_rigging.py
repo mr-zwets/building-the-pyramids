@@ -91,7 +91,7 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
             g4_violations.append(
                 soft(
                     f"Phase '{phase.name}': how '{phase.novel_assumption_ref}' works is taken from the plan "
-                    f"(strength and labour are charged, the motion is not simulated)"
+                    f"(strength and labour are charged; the motion is not simulated and wearing parts are not charged)"
                 )
             )
             if na.max_payload_kg < eff_payload_req_kg:
@@ -661,9 +661,18 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
         g4_violations.append(
             soft(
                 f"Granite beams: how '{mp.novel_assumption_ref}' works is taken from the plan "
-                f"(strength and labour are charged, the motion is not simulated)"
+                f"(strength and labour are charged; the motion is not simulated and wearing parts are not charged)"
             )
         )
+        machine = plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params
+        climbs = machine.drive_mode in ("gantry_crane", "lever_inching") and mp.grade_tan_theta >= 0.8
+        if climbs and machine.cycle_rise_m is None:
+            g4_violations.append(
+                soft(
+                    f"Granite beams: '{mp.novel_assumption_ref}' climbs step by step, but the plan does not say how "
+                    f"far one cycle lifts (cycle_rise_m), so each beam pays for a single cycle"
+                )
+            )
 
     g4_margin = g4_min_fos - 1.5
     g4_status = (

@@ -186,11 +186,13 @@ def haul_trip(
     # Worker power conservation: P_w = v_haul * (F_pull_per_worker + m_human * g * sin(theta))
     drag_n = block_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
     drag_n *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
-    pull_n = primitives.human_sustained_pull_n.pick(corner) * footing_factor(phase, phase.grade_tan_theta)
-    n_crew = max(4, math.ceil(drag_n / max(pull_n, 50.0)))
+    pull_n = primitives.human_sustained_pull_n.pick(corner)
+    n_firm = max(4, math.ceil(drag_n / max(pull_n, 50.0)))
+    n_crew = max(4, math.ceil(drag_n / max(pull_n * footing_factor(phase, phase.grade_tan_theta), 50.0)))
+    # Extra people against slipping do not make the sledge faster (v4.22)
     v_ms = min(
         ec.max_haul_speed_m_s.central,
-        power_w / max(drag_n / n_crew + ec.hauler_body_mass_kg.central * g * math.sin(theta), 60.0),
+        power_w / max(drag_n / n_firm + ec.hauler_body_mass_kg.central * g * math.sin(theta), 60.0),
     )
     if "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers:
         v_ms = max(v_ms, 0.65)
@@ -228,8 +230,8 @@ def _ramp_headway_parts_s(
     trip = haul_trip(primitives, plan, phase, course, mu_k, corner)
     straight_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / trip.speed_m_s
     if phase.lanes_down > 0:
-        # Crews coming back with their sledge keep the same gap, at walking speed (v4.21)
-        back_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / ec.walk_back_speed_m_s.central
+        # Crews coming back with their empty sledge need road too, at walking speed (v4.21, own gap v4.22)
+        back_s = (trip.team_length_m + ec.empty_return_gap_m.central) / ec.walk_back_speed_m_s.central
         straight_s = max(straight_s, back_s * phase.lanes_up / phase.lanes_down)
     if trip.turn_s <= 0.0:
         return straight_s, 0.0

@@ -69,7 +69,7 @@ def test_one_lane_down_limits_the_lanes_up() -> None:
         phase = ramp.model_copy(update={"lanes_up": up, "lanes_down": down})
         return _ramp_headway_parts_s(PRIMS, STEEP, phase, course, 0.18, "central")[0]
 
-    assert per_lane(10, 1) == pytest.approx(2.0 * per_lane(5, 1))
+    assert per_lane(20, 1) == pytest.approx(2.0 * per_lane(10, 1))
     assert per_lane(1, 1) == pytest.approx(per_lane(1, 5))
 
 
@@ -101,14 +101,16 @@ def test_a_machine_is_not_faster_than_its_own_cycle() -> None:
 
 def test_levers_work_only_where_blocks_arrive() -> None:
     four, south = (_agent("engineer-one-steep-ramp", f"tests/{n}") for n in ("t02", "t07"))
-    assert [lever_faces(p, p.lifting_phases[-1]) for p in (four, south, ENGINEER)] == [1, 1, 2]
+    assert [lever_faces(p, p.lifting_phases[-1]) for p in (four, south, ENGINEER)] == [
+        1,
+        1,
+        1,
+    ]  # v4.22: one winding road ends on one side
 
 
 def test_face_ramps_need_a_way_to_their_side() -> None:
-    assert _found(
-        _run(TRADITIONALIST), "G2", "ramps start on sides where no blocks arrive (east, north, west)"
-    )
-    assert not _found(_run(ENGINEER), "G2", "ramps start on sides")
+    assert _found(_run(TRADITIONALIST), "G2", "3 of its roads start on a side where no blocks arrive")
+    assert not _found(_run(ENGINEER), "G2", "start on a side where")
 
 
 def test_a_ramp_that_narrows_is_paid_for_once() -> None:
