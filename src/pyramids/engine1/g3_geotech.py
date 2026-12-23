@@ -139,7 +139,19 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
 
             # A ramp that wraps around the pyramid rests on the sloping face, not on level ground
             # (stacked hairpins that start at the ground lean on it too: only their lowest leg stands on rock).
-            footed_on_face = phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
+            leaning = g1.leaning_ramps.get(phase.name)
+            if leaning is not None:
+                fos_wall = min(fos_wall, leaning.fos)
+                g3_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': a rubble ramp {h_ramp:.0f} m high that leans on the pyramid is checked "
+                        f"as two sliding wedges (settlement, rain and shaking by the crews are not checked)"
+                    )
+                )
+            footed_on_face = leaning is None and phase.edge_type in (
+                EdgeType.SPIRAL_RAMP,
+                EdgeType.ZIGZAG_RAMP,
+            )
             ramp_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
             if footed_on_face and not site.stepped_terraces and h_ramp > ramp_w * g1.tan_pyr_site:
                 mu_face = (

@@ -517,6 +517,9 @@ class LiftingPhase(BaseModel):
     # seating, keyed header stones). Zero means friction only. Must be declared with its mechanism.
     face_interface_cohesion_pa: float = Field(default=0.0, ge=0.0, le=200_000.0)
     face_interface_mechanism: str = ""
+    # A winding ramp of rubble that leans on the pyramid but stands on the ground. ``active_faces`` then gives its
+    # sides in the order of travel (v4.24)
+    stands_on_ground: bool = False
     # What holds a block on a step too shallow for it while levers raise it (cribbing, staging). Levers only.
     step_staging: str = ""
 
@@ -534,8 +537,20 @@ class LiftingPhase(BaseModel):
             raise ValueError(
                 f"LiftingPhase {self.name}: face_interface_cohesion_pa requires face_interface_mechanism"
             )
+        if self.stands_on_ground and (
+            self.edge_type != EdgeType.SPIRAL_RAMP
+            or self.retaining_wall_type != "rubble_clay_embankment"
+            or self.parallel_tracks_per_face != 1
+        ):
+            raise ValueError(
+                f"LiftingPhase {self.name}: stands_on_ground needs a spiral_ramp of rubble_clay_embankment "
+                f"with one road"
+            )
         if self.retaining_wall_type == "rubble_clay_embankment":
-            if self.edge_type not in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
+            if (
+                self.edge_type not in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+                and not self.stands_on_ground
+            ):
                 raise ValueError(
                     f"LiftingPhase {self.name}: rubble_clay_embankment needs a ramp on the ground"
                 )

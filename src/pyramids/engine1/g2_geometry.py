@@ -14,6 +14,7 @@ from pyramids.bounds.ground_ramp import (
     ramp_peak_height_m,
     side_width_m,
 )
+from pyramids.bounds.leaning_ramp import is_round_trip_order
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -416,7 +417,33 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
 
         # SPIRAL_RAMP topology & multi-helix vertical clearance (v2.4):
         # Continuous 90-deg spiral MUST wrap all 4 faces (open-face requires zigzag_ramp 180-deg hairpins!)
-        if phase.edge_type == EdgeType.SPIRAL_RAMP and len(phase.active_faces) < 4:
+        body = g1.leaning_ramps.get(phase.name)
+        if body is not None:  # it covers everything below its road, so each side can be used once (v4.24)
+            if not is_round_trip_order(list(phase.active_faces)):
+                g2_violations.append(
+                    f"Phase '{phase.name}': the sides of a leaning ramp must follow each other round the pyramid"
+                )
+            if body.missing_m > 0.0:
+                g2_violations.append(
+                    f"Phase '{phase.name}': {body.missing_m:.0f} m of its road do not fit on the sides given"
+                )
+            for side_name, foot_m in body.foot_by_face.items():
+                room_m = {str(f): m for f, m in site.plateau.max_ramp_run_by_face_m.items()}[side_name]
+                g2_min_margin = min(g2_min_margin, (room_m - foot_m) / room_m)
+                if foot_m > room_m:
+                    g2_violations.append(
+                        f"Phase '{phase.name}': its foot lies {foot_m:.0f} m out on the {side_name} side, "
+                        f"past the edge of the plateau ({room_m:.0f} m)"
+                    )
+            arrive = roads_reaching(plan, phase.course_start)[1]
+            if phase.active_faces[0] not in arrive:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': starts on the {phase.active_faces[0]} side, where no blocks arrive; "
+                        f"the level road round the pyramid that this needs is not designed or charged"
+                    )
+                )
+        elif phase.edge_type == EdgeType.SPIRAL_RAMP and len(phase.active_faces) < 4:
             g2_violations.append(
                 f"Phase '{phase.name}': continuous 90-deg spiral_ramp requires all 4 faces "
                 f"(got {len(phase.active_faces)}; use zigzag_ramp for open-face 180-deg switchbacks)"
@@ -442,7 +469,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                         hard_if=req_width > check_c.side_length_m,
                     )
                 )
-            if phase.edge_type == EdgeType.SPIRAL_RAMP:
+            if phase.edge_type == EdgeType.SPIRAL_RAMP and body is None:
                 n_helices = max(1, phase.parallel_tracks_per_face)
                 single_w = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
                 vert_pitch = (4.0 * check_c.side_length_m * phase.grade_tan_theta) / n_helices

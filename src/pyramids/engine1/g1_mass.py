@@ -9,6 +9,7 @@ from pyramids.bounds.closed_form import compute_straight_ramp_volume
 from pyramids.bounds.ground_ramp import (
     ABUTTING_RAMPS,
 )
+from pyramids.bounds.leaning_ramp import LeaningRamp, leaning_ramp
 from pyramids.core.conditions import soft
 from pyramids.core.schemas import (
     CornerLiteral,
@@ -57,6 +58,7 @@ class G1Result:
     total_temp_vol: float
     ramp_growth_m3: list[float]  # stone and rubble each course adds to the ramps
     ramp_stone_on_lanes_kg: tuple[float, ...]  # by course: stone for the ramp then in use
+    leaning_ramps: dict[str, LeaningRamp]  # by phase: ramps that lean on the pyramid but stand on the ground
     block_ramps_kg: float  # all of it, also what is built before a ramp comes into use
 
 
@@ -89,13 +91,18 @@ def _add_growth(
     stone_m3: float,
     z_to: float | None = None,
 ) -> None:
-    """Spread a ramp's stone over the courses it grows with: by height squared on the ground, else evenly."""
+    """Spread a ramp's stone over the courses it grows with.
+
+    By height squared for a straight ramp, by height cubed for one that winds round the pyramid but stands on the
+    ground (its section grows with height squared), else evenly.
+    """
     on_ground = phase is None or phase.edge_type in ABUTTING_RAMPS
+    power = 3 if phase is not None and phase.stands_on_ground else 2 if on_ground else 1
     top = z_to if z_to is not None else site.courses[phase.course_end - 1].z_top_m if phase else 0.0
     parts = []
     for c in site.courses:
         lo, hi = max(z_from, min(top, c.z_bottom_m)), max(z_from, min(top, c.z_top_m))
-        parts.append(hi**2 - lo**2 if on_ground else hi - lo)
+        parts.append(hi**power - lo**power)
     total = sum(parts)
     if total > 0.0:
         for i, part in enumerate(parts):
@@ -137,6 +144,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
     temp_lift_energy_j = 0.0
 
     lower_ramp_z_by_face: dict[str, float] = {}
+    leaning_ramps: dict[str, LeaningRamp] = {}
     for p in plan.lifting_phases:
         if p.edge_type in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP):
             z_p_top = site.courses[p.course_end - 1].z_top_m
@@ -170,10 +178,32 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             )
             rubble_v = max(0.0, rubble_v)
             z_from = site.courses[lower.course_end - 1].z_top_m
+        if phase.stands_on_ground:
+            fed_mid_face = (
+                lower_ramp_z_by_face.get(phase.active_faces[0], 0.0) > 0.0 and phase.course_start > 1
+            )
+            leaning_ramps[phase.name] = leaning_ramp(phase, site, primitives, corner, fed_mid_face)
+        leaning_body = leaning_ramps.get(phase.name)
+        below = [p for p in plan.lifting_phases if p.course_end < phase.course_start]
+        if leaning_body is not None and below:
+            # What lies below the start of its road comes along the ramp that is already there (v4.24)
+            low_v = rubble_v - leaning_body.above_start_m3
+            feeder_top_m = site.courses[below[-1].course_end - 1].z_top_m
+            _add_growth(ramp_growth, site, None, 0.0, low_v, feeder_top_m)
+            low_kg = [0.0] * len(site.courses)
+            _add_growth(low_kg, site, None, 0.0, low_v * rho_fill, feeder_top_m)
+            for i, kg in enumerate(low_kg):
+                ramp_stone_on_lanes_kg[i] += kg
+            block_ramps_kg += low_v * rho_fill
+            ramp_rubble_vol += low_v
+            rubble_v = leaning_body.above_start_m3
+            vol_on_lanes = rubble_v
+        else:
+            vol_on_lanes = vol
         _add_growth(ramp_growth, site, phase, z_from, mas_v + rubble_v)
         # Bricks and timber of a ramp have to come up as well (v4.22)
         built = phase.edge_type in (*ABUTTING_RAMPS, EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
-        loose_v = max(0.0, vol - mas_v) if built else rubble_v
+        loose_v = max(0.0, vol_on_lanes - mas_v) if built else rubble_v
         if mas_v + loose_v > 0.0:
             own_kg = [0.0] * len(site.courses)
             _add_growth(own_kg, site, phase, z_from, mas_v * ctx.rho_core + loose_v * rho_fill)
@@ -183,7 +213,10 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         total_temp_vol += vol
         ramp_masonry_vol += mas_v
         ramp_rubble_vol += rubble_v
-        ramp_work_area_m2 += surf_a
+        if phase.stands_on_ground:  # its whole slope is a place to work (v4.24)
+            ramp_work_area_m2 += leaning_ramps[phase.name].plan_area_m2
+        else:
+            ramp_work_area_m2 += surf_a
         # v2.7 Modeling Dissent fix (Wildcard #7): dry wooden rollerways / dry sand do not evaporate wet tafla!
         if phase.lubricant in ("wetted_tafla_sleepers", "wetted_sand"):
             ramp_surface_area_m2 += surf_a
@@ -338,4 +371,5 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         ramp_growth_m3=ramp_growth,
         ramp_stone_on_lanes_kg=tuple(ramp_stone_on_lanes_kg),
         block_ramps_kg=block_ramps_kg,
+        leaning_ramps=leaning_ramps,
     )

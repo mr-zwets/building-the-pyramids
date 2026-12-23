@@ -1,0 +1,155 @@
+plan_id: p3-leaning-rubble-ramp
+site_id: giza-khufu
+mode: mode_a_sandbox
+description: Stone ramp on the south side to 65 m for blocks and all granite; then a rubble ramp that leans on the
+  south and east faces but stands on the ground, to 86 m; then one open channel in the edge; levers for the tip.
+  No joint with the face is needed.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 25000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 3
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 1200
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+novel_assumptions: []
+lifting_phases:
+- name: south-stepped-stone-ramp
+  course_start: 1
+  course_end: 80
+  edge_type: hatnub_ramp
+  active_faces:
+  - south
+  grade_tan_theta: 0.22
+  lanes_up: 6
+  lanes_down: 2
+  lane_width_m: 4.9
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  stands_on_ground: false
+- name: leaning-ramp
+  course_start: 81
+  course_end: 112
+  edge_type: spiral_ramp
+  active_faces:
+  - south
+  - east
+  grade_tan_theta: 0.14
+  lanes_up: 4
+  lanes_down: 2
+  lane_width_m: 3.0
+  corner_turn_pad_m: 18.0
+  retaining_wall_type: rubble_clay_embankment
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  stands_on_ground: true
+- name: edge_channel
+  course_start: 113
+  course_end: 190
+  edge_type: integrated_edge_ramp
+  active_faces:
+  - east
+  grade_tan_theta: 0.12
+  lanes_up: 2
+  lanes_down: 1
+  lane_width_m: 2.2
+  corner_turn_pad_m: 8.7
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  stands_on_ground: false
+- name: apex-levers
+  course_start: 191
+  course_end: 210
+  edge_type: lever_tier
+  active_faces:
+  - north
+  - east
+  - south
+  - west
+  grade_tan_theta: 1.273
+  lanes_up: 2
+  lanes_down: 1
+  lane_width_m: 3.0
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.06
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: giza_main_quarry_depression
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  stands_on_ground: false
+  step_staging: Timber cribs on the steps below each lever step, level with it, widening it to at least 1.05 m and
+    at least the block depth. Sized in docs/ai-workflow/staged-levers-design.md and scripts/step_staging_design.py.
+megalith_plan:
+  delivery_mechanism: hatnub_ramp
+  handover_elevation_m: 65.0
+  final_lift_mechanism: hatnub_ramp
+  grade_tan_theta: 0.22
+  corridor_width_m: 19.0
+  has_90deg_turns: false
+  rope_redirection: none
+  rope_count: 36
+  rope_diameter_m: 0.063
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+surveying_and_finishing:
+  corners_kept_exposed: 0
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress

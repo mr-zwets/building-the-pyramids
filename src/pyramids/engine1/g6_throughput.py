@@ -401,7 +401,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         if ramp_blocks > 0.0:
             # The ramp's own stone comes up its lanes: half the way on the ground, all the way on the face, where
             # the ramp grows at its end. The years charged for ramp building in series already hold part (v4.21)
-            way = 0.5 if phase.edge_type in ABUTTING_RAMPS else 1.0
+            way = 0.5 if phase.edge_type in ABUTTING_RAMPS or phase.stands_on_ground else 1.0
             with_ramp = max(
                 (c_blocks + ramp_blocks) / lane_blocks_day,
                 c_blocks / deck_cap_blocks_day,

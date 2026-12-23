@@ -169,6 +169,13 @@
    "fails": 8.174375
   },
   {
+   "rule": "G2: Phase '{}': its foot lies {} m out on the {} side, past the edge of the plateau ({} m)",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "input": "lifting_phases/1/lanes_up",
+   "passes": 93,
+   "fails": 94
+  },
+  {
    "rule": "G2: Phase '{}': lane {} m is too narrow for a {} m block with {} m to spare",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "lifting_phases/1/lane_width_m",
@@ -225,6 +232,13 @@
    "fails": 0.12461
   },
   {
+   "rule": "G2: Phase '{}': starts on the {} side, where no blocks arrive; the level road round the pyramid that this needs is not designed or charged",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "input": "lifting_phases/0/active_faces/0",
+   "passes": "south",
+   "fails": "north"
+  },
+  {
    "rule": "G2: Phase '{}': the reused lower ramp must be replaced by {} channel(s) from the ground, needing {} m of perimeter with {} m free (channel cuts the ramp)",
    "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
    "input": "lifting_phases/2/grade_tan_theta",
@@ -239,11 +253,18 @@
    "fails": "internal_ramp"
   },
   {
+   "rule": "G2: Phase '{}': the sides of a leaning ramp must follow each other round the pyramid",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "input": "lifting_phases/1/active_faces/0",
+   "passes": "south",
+   "fails": "east"
+  },
+  {
    "rule": "G2: Phase '{}': track/ramp width {} m exceeds Course {} usable face width {} m",
-   "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "lifting_phases/2/lane_width_m",
-   "passes": 36.625,
-   "fails": 37.0
+   "passes": 6.7375,
+   "fails": 6.80625
   },
   {
    "rule": "G2: Phase '{}': zigzag hairpin collapse at Course {} (face {} m - 2x{} m pads = {} m < 12.0 m minimum straight ramp)",
@@ -251,6 +272,13 @@
    "input": "lifting_phases/2/corner_turn_pad_m",
    "passes": 6.075,
    "fails": 6.166406
+  },
+  {
+   "rule": "G2: Phase '{}': {} m of its road do not fit on the sides given",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "input": "lifting_phases/1/grade_tan_theta",
+   "passes": 0.14,
+   "fails": 0.137813
   },
   {
    "rule": "G2: Phase '{}': {} of its roads start on a side where no blocks arrive; the level road round the pyramid that this needs is not designed or charged",
@@ -268,10 +296,10 @@
   },
   {
    "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m (channels overlap)",
-   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "lifting_phases/2/grade_tan_theta",
-   "passes": 0.091875,
-   "fails": 0.090938
+   "passes": 0.09375,
+   "fails": 0.092812
   },
   {
    "rule": "G2: Plan omits temporary bridging/shoring across open Grand Gallery trench",
@@ -807,10 +835,10 @@
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 9954,
-   "fails": 9953
+   "passes": 12201,
+   "fails": 12200
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -903,6 +931,7 @@
   "G2: Phase '{}': upper course step width {} m too narrow for summit lever staging",
   "G3: Megalith ramp wall at z={} m fails stability/toe bearing (wall FoS={}, toe FoS={})",
   "G3: Monolith '{}' non-uniform runner contact stress {} MPa exceeds sleeper/tafla track limit {} MPa (FoS={})",
+  "G3: Phase '{}': a rubble ramp {} m high that leans on the pyramid is checked as two sliding wedges (settlement, rain and shaking by the crews are not checked)",
   "G3: Phase '{}': eccentric ramp toe bearing {} MPa exceeds fractured rock-mass limit {} MPa (FoS={})",
   "G3: Phase '{}': relies on a declared {} kPa bond with the pyramid face (no measured value for such a joint)",
   "G4: Megalith '{}' lever-inching fulcrum bearing FoS={} < 1.20",

@@ -54,6 +54,7 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-23-dreamer-hide-cushions": (OPEN, set()),
     "2026-12-23-engineer-one-steep-ramp": (OPEN, set()),
     "2026-12-23-engineer-staged": (LATE, {"G6", "G7"}),
+    "2026-12-23-leaning-rubble-ramp": (OPEN, set()),
     "2026-12-23-levers-granite-ramp": (BLOCKED, {"G2", "G6", "G7"}),
     "2026-12-23-mason-two-stone-ramps": (LATE, {"G7"}),  # v4.21: levers on the one side blocks reach
     "2026-12-23-sequencer-road-of-missing-stone": (OPEN, set()),

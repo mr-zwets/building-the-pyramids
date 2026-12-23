@@ -16,6 +16,7 @@ from pyramids.bounds.ground_ramp import (
     abutting_stone_section,
     ramp_peak_height_m,
 )
+from pyramids.bounds.leaning_ramp import leaning_ramp
 from pyramids.bounds.rubble_ramp import RUBBLE_RAMP, rubble_side_volume_cot
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -197,6 +198,12 @@ def _phase_temp_volume_and_masonry(
                 mb_wall_vol = 2.0 * (1.0 / 3.0) * 0.625 * gw.actual_wall_base_m * peak * rv.run_length_m
                 vol_sum += rv.retained_volume_m3 + mb_wall_vol
         return vol_sum, masonry_sum, area_sum, max_run, fits_all
+
+    if phase.stands_on_ground:
+        fed_mid_face = (lower_ramp_z_by_face or {}).get(phase.active_faces[0], 0.0) > 0.0 and z_bot > 0.0
+        body = leaning_ramp(phase, site, primitives, corner, fed_mid_face)
+        road_area = total_width * (z_top - z_bot) / phase.grade_tan_theta
+        return body.volume_m3, 0.0, road_area, 0.0, True
 
     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP):
         # Both cling to the face: a narrow wedge, whatever the height above ground
