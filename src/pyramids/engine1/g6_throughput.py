@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, replace
 
+from pyramids.bounds.ground_ramp import ABUTTING_RAMPS
 from pyramids.core.schemas import (
     EdgeType,
     GateResult,
@@ -22,14 +23,17 @@ from pyramids.engine1.gate_common import (
     channel_notch_m3,
     corner_pad_extra_m3,
     ground_fed_channel_rise_m,
+    lever_faces,
     lever_run_start,
     lever_stations,
 )
+from pyramids.engine2.quarry import quarry_haul_distance_m
 from pyramids.engine2.ramp_kinematics import (
     KINEMATIC_RAMPS,
     _effective_mu_k,
     _ramp_channels,
     _ramp_headway_parts_s,
+    face_track_headway_s,
     haul_trip,
     hauls_directly,
     redirection_force_factor,
@@ -55,6 +59,7 @@ class G6Result:
     total_years: float
     transition_years: float
     course_work: tuple[CourseWork, ...]
+    quarry_haul_m: float  # level distance to the ramp in use, weighted by stone
     pause_years: tuple[float, ...]  # granite and changes of method, by course
     serial_ramp_build_years: float
 
@@ -133,9 +138,31 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
 
     # Add quarry-to-base overland drag work (from closed_form geometry)
     local_q = next((q for q in site.quarries if q.transport_mode == "overland"), None)
-    q_dist_m = local_q.distance_m if local_q else 450.0
     q_depth_m = max(0.0, local_q.elevation_below_base_m) if local_q else 15.0
     q_mu = primitives.sledge_mu_k_tafla_sleepers.pick(corner)
+    # Temporary works: worker-days to lay the ramp stone, place the fill and clear it all away, divided by a
+    # crew limited by the workforce share, by room on the ramps, and to at least one working year.
+    loose_fill_v = max(0.0, total_temp_vol - ramp_masonry_vol)
+    build_worker_days = (
+        ramp_masonry_vol / ec.earthwork_masonry_m3_per_worker_day.central
+        + loose_fill_v / ec.earthwork_loose_m3_per_worker_day.central
+    ) / max(labor_prof.power_multiplier, 0.1)
+    earthwork_worker_days = build_worker_days + (
+        disposed_vol / ec.earthwork_loose_m3_per_worker_day.central
+    ) / max(labor_prof.power_multiplier, 0.1)
+    crew_limits = [
+        plan.disputed_assumptions.peak_workforce * ec.earthwork_crew_frac.central,
+        earthwork_worker_days / work_days_yr,
+    ]
+    if g1.ramp_work_area_m2 > 0.0:
+        crew_limits.append(g1.ramp_work_area_m2 / ec.earthwork_m2_per_worker.central)
+    earthwork_crew = max(50, math.ceil(min(crew_limits)))
+    temp_work_days = earthwork_worker_days / earthwork_crew
+
+    serial_ramp_build_days = ec.temp_finish_serial_frac.central * build_worker_days / earthwork_crew
+    ramp_stone_kg = max(sum(g1.ramp_stone_on_lanes_kg), 1.0)
+    haul_m_weighted = 0.0
+    ramp_stone_days = 0.0
     course_work: list[CourseWork] = []
     # Stone left out for an open channel is lifted later, as refill, not with its course
     refilled_later = {p.name: _notch_share(p, ctx, g1.tan_pyr_site) for p in plan.lifting_phases}
@@ -181,6 +208,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         n_faces = len(phase.active_faces)
         avg_deck_drag_m = c.side_length_m * (0.48 if n_faces == 1 else 0.28)
         deck_drag_work_j = course_mass_kg * g * (0.28 * avg_deck_drag_m)
+        q_dist_m = quarry_haul_distance_m(plan, site, phase, c.z_top_m)
+        haul_m_weighted += q_dist_m * core_v
         quarry_haul_work_j = (core_v * rho_core) * g * (q_depth_m + q_mu * q_dist_m)
 
         if phase.edge_type == EdgeType.COUNTERWEIGHT:
@@ -279,13 +308,9 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         elif phase.edge_type == EdgeType.COUNTERWEIGHT:
             headway_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
         elif phase.edge_type == EdgeType.FLANK_TRACK:
-            # v3.2: Enforce kinematic round-trip hoist floor (fixes 1.73 m/s Stealth Wildcard artifact!)
-            v_flank_ms = (
-                1.5
-                if has_hardened_tech
-                else min(0.45, 0.18 / max(math.sin(theta), 0.15)) * labor_prof.power_multiplier
+            headway_s = face_track_headway_s(
+                path_len, theta, has_hardened_tech, labor_prof.power_multiplier, 240.0
             )
-            headway_s = max(240.0, 90.0 + (2.0 * path_len) / max(v_flank_ms, 0.08))
         elif phase.edge_type == EdgeType.WATER_LOCK:
             headway_s = 900.0
         elif phase.edge_type == EdgeType.LEVER_TIER:
@@ -294,19 +319,20 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts_day,
             )
             lanes, people_per_lane, pace = lever_stations(
-                phase, c.course, c.side_length_m, avail_stack_tmp, lever_run_start(plan, phase)
+                phase,
+                c.course,
+                c.side_length_m,
+                avail_stack_tmp,
+                lever_run_start(plan, phase),
+                lever_faces(plan, phase),
             )
             lever_relay_staff = min(avail_stack_tmp, lanes * people_per_lane)
             lever_one_lane = min(avail_stack_tmp, people_per_lane)
             headway_s = ec.lever_step_cycle_s.central / pace
         else:  # ROLLING_CRADLE
-            # v3.2: Enforce kinematic round-trip hoist floor on ROLLING_CRADLE!
-            v_cradle_ms = (
-                1.5
-                if has_hardened_tech
-                else min(0.45, 0.18 / max(math.sin(theta), 0.15)) * labor_prof.power_multiplier
+            headway_s = face_track_headway_s(
+                path_len, theta, has_hardened_tech, labor_prof.power_multiplier, 260.0
             )
-            headway_s = max(260.0, 90.0 + (2.0 * path_len) / max(v_cradle_ms, 0.08))
 
         # Weakly couple non-kinematic headway_s to T3 friction & effective human power
         # (kinematic ramps above already incorporate p_hum_w, f_hum_sus, mu_k, and grade directly!)
@@ -353,6 +379,24 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         eff_blocks_day = max(0.5, min(lane_blocks_day, deck_cap_blocks_day, power_blocks_day))
         c_blocks = n_blocks * (1.0 - refilled_later[phase.name])
         c_days = c_blocks / eff_blocks_day
+        ramp_blocks = g1.ramp_stone_on_lanes_kg[c.course - 1] / c.typical_block_mass_kg
+        load = 1.0  # work on the ramp per block laid
+        if ramp_blocks > 0.0:
+            # The ramp's own stone comes up its lanes: half the way on the ground, all the way on the face, where
+            # the ramp grows at its end. The years charged for ramp building in series already hold part (v4.21)
+            way = 0.5 if phase.edge_type in ABUTTING_RAMPS else 1.0
+            with_ramp = max(
+                (c_blocks + ramp_blocks) / lane_blocks_day,
+                c_blocks / deck_cap_blocks_day,
+                (c_blocks + way * ramp_blocks) / power_blocks_day,
+                c_days,
+            )
+            in_series = serial_ramp_build_days * g1.ramp_stone_on_lanes_kg[c.course - 1] / ramp_stone_kg
+            charged = max(c_days, with_ramp - in_series)
+            uncovered = (charged - c_days) / (with_ramp - c_days) if with_ramp > c_days else 1.0
+            load += way * ramp_blocks * uncovered / c_blocks
+            ramp_stone_days += charged - c_days
+            c_days = charged
         total_bulk_days += c_days
 
         # Stacking people over all shifts. Crews on ramps are counted from the round trip (loaded at the
@@ -368,7 +412,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             n_blocks=c_blocks,
             lift_days=c_days,
             core_m3=core_v,
-            haul_people_per_daily_block=(
+            haul_people_per_daily_block=load
+            * (
                 haul_people_s / net_daily_s
                 if haul_people_s > 0.0
                 else 1.70 * hum_work_j / max(p_hum_w * net_daily_s, 1.0) / eff_blocks_day
@@ -380,7 +425,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         )
         course_work.append(work)
         peak_stack_workers = max(
-            peak_stack_workers, work.people(eff_blocks_day, shifts_day, avail_stack_workers_total)
+            peak_stack_workers, work.people(c_blocks / c_days, shifts_day, avail_stack_workers_total)
         )
 
         # Little's Law stair-climbing ballast-reset crew for human_reset_paid counterweights
@@ -429,27 +474,11 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             extra_strokes = max(0, gg_extra_strokes_per_meg.get(meg.id, 1) - 1)
             base_d += 0.8 * extra_strokes
             mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
-            granite_days += meg.count * base_d * mass_scale
+            days_per_beam = base_d * mass_scale
+            if meg_na_params is not None:  # a machine is never faster than its own cycle (v4.21)
+                days_per_beam = max(days_per_beam, meg_na_params.cycle_time_s / net_daily_s)
+            granite_days += meg.count * days_per_beam
         pause_days[min(meg.enclosing_course_min, len(pause_days)) - 1] += granite_days - days_before
-
-    # Temporary works: worker-days to lay the ramp stone, place the fill and clear it all away, divided by a
-    # crew limited by the workforce share, by room on the ramps, and to at least one working year.
-    loose_fill_v = max(0.0, total_temp_vol - ramp_masonry_vol)
-    build_worker_days = (
-        ramp_masonry_vol / ec.earthwork_masonry_m3_per_worker_day.central
-        + loose_fill_v / ec.earthwork_loose_m3_per_worker_day.central
-    ) / max(labor_prof.power_multiplier, 0.1)
-    earthwork_worker_days = build_worker_days + (
-        disposed_vol / ec.earthwork_loose_m3_per_worker_day.central
-    ) / max(labor_prof.power_multiplier, 0.1)
-    crew_limits = [
-        plan.disputed_assumptions.peak_workforce * ec.earthwork_crew_frac.central,
-        earthwork_worker_days / work_days_yr,
-    ]
-    if g1.ramp_work_area_m2 > 0.0:
-        crew_limits.append(g1.ramp_work_area_m2 / ec.earthwork_m2_per_worker.central)
-    earthwork_crew = max(50, math.ceil(min(crew_limits)))
-    temp_work_days = earthwork_worker_days / earthwork_crew
 
     # Architectural phase transitions (unbundled — NEVER discounted by 0.65!)
     transition_years = 0.0
@@ -483,22 +512,24 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         rise_m = c_top.z_top_m - site.courses[phase.course_start - 1].z_bottom_m + lower_rise_m
         lower_rise_m = 0.0  # only the first channel phase carries the stretch below the old ramp top
         n_ch = _ramp_channels(phase)
-        notch_m3 = channel_notch_m3(
-            rise_m / phase.grade_tan_theta,
-            max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m,
-            g1.tan_pyr_site,
-            n_ch,
-        ) + corner_pad_extra_m3(
-            phase, rise_m / phase.grade_tan_theta, _mean_side_m(phase, site), g1.tan_pyr_site
-        )
+        path_m = rise_m / phase.grade_tan_theta
         mu_k = _effective_mu_k(phase.lubricant, phase.edge_type, plan, None, primitives, corner)
-        gap_s = max(_ramp_headway_parts_s(primitives, plan, phase, c_top, mu_k, corner))
-        # The same factors as for hauling (v4.20)
-        shared_lane = 0.42 if phase.lanes_down == 0 else 1.0
         works = min(1.0, phase.availability * labor_prof.availability_multiplier)
-        per_day = phase.lanes_up * n_ch * shared_lane * works * net_daily_s / gap_s
-        per_day /= 1.0 + labor_prof.breakage_rework_rate
-        refill_days += notch_m3 * rho_core / c_top.typical_block_mass_kg / max(per_day, 1.0)
+        # From the inside outward, one lane width at a time. A fill of full width would stand higher than the
+        # road it is fed from and close it. Only the lanes outside the strip still carry stone (v4.21)
+        for lanes in range(max(1, phase.lanes_up + phase.lanes_down), 0, -1):
+            strip_m3 = channel_notch_m3(
+                path_m, lanes * phase.lane_width_m, g1.tan_pyr_site, n_ch
+            ) - channel_notch_m3(path_m, (lanes - 1) * phase.lane_width_m, g1.tan_pyr_site, n_ch)
+            if lanes == max(1, phase.lanes_up + phase.lanes_down):
+                strip_m3 += corner_pad_extra_m3(phase, path_m, _mean_side_m(phase, site), g1.tan_pyr_site)
+            up = max(1, lanes - 2)
+            down = 1 if lanes >= 3 else 0  # one lane left, or none: a single shared lane
+            still_open = phase.model_copy(update={"lanes_up": up, "lanes_down": down})
+            gap_s = max(_ramp_headway_parts_s(primitives, plan, still_open, c_top, mu_k, corner))
+            per_day = up * n_ch * (1.0 if down else 0.42) * works * net_daily_s / gap_s
+            per_day /= 1.0 + labor_prof.breakage_rework_rate
+            refill_days += strip_m3 * rho_core / c_top.typical_block_mass_kg / max(per_day, 1.0)
     channel_refill_years = refill_days / work_days_yr
 
     bulk_years = total_bulk_days / work_days_yr
@@ -540,6 +571,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             "temp_works_and_finishing_years": round(temp_fin_years, 2),
             "transition_years": round(transition_years, 2),
             "channel_refill_years": round(channel_refill_years, 2),
+            "ramp_stone_on_lanes_years": round(ramp_stone_days / work_days_yr, 2),
             "earthwork_crew": earthwork_crew,
             "total_years": round(total_years, 2),
         },
@@ -560,8 +592,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         total_years=total_years,
         transition_years=transition_years,
         course_work=tuple(course_work),
+        quarry_haul_m=haul_m_weighted / max(sum(w.core_m3 for w in course_work), 1.0),
         pause_years=tuple(d / work_days_yr for d in pause_days),
-        serial_ramp_build_years=(
-            ec.temp_finish_serial_frac.central * build_worker_days / earthwork_crew / work_days_yr
-        ),
+        serial_ramp_build_years=(serial_ramp_build_days / work_days_yr),
     )

@@ -75,9 +75,16 @@ def same_ramp_below(plan: ConstructionPlan, phase: LiftingPhase) -> LiftingPhase
         return None
 
     def shape(p: LiftingPhase) -> tuple[object, ...]:
-        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, road_width_m(p), p.retaining_wall_type
+        return p.edge_type, sorted(p.active_faces), p.grade_tan_theta, p.retaining_wall_type
 
-    below = [p for p in plan.lifting_phases if p.course_end < phase.course_start and shape(p) == shape(phase)]
+    # It may get narrower on the way up, not wider (v4.21)
+    below = [
+        p
+        for p in plan.lifting_phases
+        if p.course_end < phase.course_start
+        and shape(p) == shape(phase)
+        and road_width_m(p) >= road_width_m(phase) - 1e-6
+    ]
     return max(below, key=lambda p: p.course_end, default=None)
 
 
@@ -170,6 +177,8 @@ def separate_granite_ramp(
     fill_there = walls_there = solid_there = 0.0
     narrower = False
     for ramp in south_block_ramps(plan):
+        if stands_beside_granite_ramp(plan, site, ramp):
+            continue
         ramp_top, ramp_road = site.courses[ramp.course_end - 1].z_top_m, road_width_m(ramp)
         ramp_grade = ramp.grade_tan_theta
         outline = shared_outline_m2((ramp_top, ramp_grade), (top_m, grade), face_tan)
@@ -190,7 +199,8 @@ def separate_granite_ramp(
     peak_m = ramp_peak_height_m(top_m, grade, face_tan)
     fill_m3 = max(0.0, 0.5 * road_m * top_m**2 * (1.0 / grade - 1.0 / face_tan))
     wall_base_m = wall_base_width_m(peak_m, "dressed_stone_retained", site, primitives, corner)
-    walled, solid = stone_ramp_options(peak_m, road_m, top_m / grade, fill_m3, wall_base_m)
+    batter = primitives.engine.solid_ramp_batter.central
+    walled, solid = stone_ramp_options(peak_m, road_m, top_m / grade, fill_m3, wall_base_m, batter)
     # Solid stone needs no walls beside it. A narrower ramp can give at most one of the two walls
     covered = walled.masonry_m3 * min(1.0, fill_there / max(fill_m3, 1.0))
     walls = min(covered, covered if solid_there > 0.0 else walls_there) * (0.5 if narrower else 1.0)
@@ -199,6 +209,72 @@ def separate_granite_ramp(
         GraniteRamp(top_m, solid, max(0.0, solid.masonry_m3 - solid_there), 0.0),
     ]
     return min(options, key=lambda r: ramp_worker_days(r.extra_stone_m3, r.extra_fill_m3, primitives, corner))
+
+
+def beam_courses(site: SiteDossier) -> tuple[int, int]:
+    """First and last course at which heavy pieces come up a ramp; (0, 0) without any above the ground."""
+    courses = [m.enclosing_course_min for m in site.megaliths if m.elevation_z_m > 1.0]
+    return (min(courses), max(courses)) if courses else (0, 0)
+
+
+def stands_beside_granite_ramp(plan: ConstructionPlan, site: SiteDossier, ramp: LiftingPhase) -> bool:
+    """A steeper ramp still in use when the beams come would be buried in their gentler ramp (v4.21)."""
+    steeper = ramp.grade_tan_theta > plan.megalith_plan.grade_tan_theta + 0.005
+    return steeper and ramp.course_end >= beam_courses(site)[0]
+
+
+def reuse_from_course(plan: ConstructionPlan, site: SiteDossier, ramp: LiftingPhase) -> int:
+    """First course that can use this ramp's stone: not before the last beam that comes up it (v4.21)."""
+    first = ramp.course_end + 1
+    mp = plan.megalith_plan
+    carries_beams = (
+        mp.final_lift_mechanism in GROUND_RAMPS
+        and ramp in south_block_ramps(plan)
+        and separate_granite_ramp_top_m(plan, site) <= 0.0
+        and road_width_m(ramp) >= mp.corridor_width_m - 1e-6
+        and ramp.grade_tan_theta <= mp.grade_tan_theta + 0.005
+    )
+    return max(first, beam_courses(site)[1] + 1) if carries_beams else first
+
+
+def quarry_haul_distance_m(
+    plan: ConstructionPlan, site: SiteDossier, phase: LiftingPhase, z_m: float
+) -> float:
+    """Level distance from the main quarry to the foot of the ramp that takes the stone up (v4.21).
+
+    Only for a measured quarry, which lies south of the pyramid. Without a ground ramp the stone goes to the
+    pyramid itself, at the distance in the site file.
+    """
+    quarry = next((q for q in site.quarries if q.transport_mode == "overland"), None)
+    if quarry is None:
+        return 450.0
+    if quarry.near_edge_from_base_m is None or quarry.north_south_extent_m <= 0.0:
+        return quarry.distance_m
+    ramp, top_m = phase, z_m
+    if phase.edge_type not in GROUND_RAMPS:
+        below = [
+            p
+            for p in plan.lifting_phases
+            if p.course_end < phase.course_start
+            and p.edge_type in GROUND_RAMPS
+            and p.recycle_into_upper_core_fraction <= 0.0
+        ]
+        if not below:
+            return quarry.distance_m
+        ramp = below[-1]
+        top_m = site.courses[ramp.course_end - 1].z_top_m
+    foot = ramp_foot_m(top_m, ramp.grade_tan_theta, math.tan(math.radians(site.slope_deg)))
+    near, extent = quarry.near_edge_from_base_m.central, quarry.north_south_extent_m
+    half = 0.5 * site.courses[0].side_length_m
+    middle = near + 0.5 * extent
+    a, b = foot - near, near + extent - foot  # parts of the quarry on either side of the foot
+    by_side = {
+        "south": (a * abs(a) + b * abs(b)) / (2.0 * extent),
+        "east": math.hypot(middle + half, foot + half),
+        "west": math.hypot(middle + half, foot + half),
+        "north": middle + 2.0 * half + foot,
+    }
+    return sum(by_side[f] for f in ramp.active_faces) / len(ramp.active_faces)
 
 
 def south_block_ramps(plan: ConstructionPlan) -> list[LiftingPhase]:

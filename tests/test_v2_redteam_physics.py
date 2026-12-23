@@ -407,8 +407,9 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     # 4. Wildcard #6: 20-Year x 1-Bench 2-Shift Speedrun, blocked by overlapping channels
     spd = load_plan(repo_root() / "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml")
     rep_spd = evaluate_plan(khufu, prims, spd, cfg)
-    assert {g for g, r in rep_spd.gates.items() if r.violations} == {"G2"}  # v4.1 channels overlap
-    assert 15.0 < rep_spd.estimated_years_total < 20.0  # v4.2 charges filling the channels in
+    # v4.1 channels overlap; v4.21 fills them strip by strip, which takes it past its own 20 years
+    assert {g for g, r in rep_spd.gates.items() if r.violations} == {"G2", "G7"}
+    assert 20.0 < rep_spd.estimated_years_total < 23.0
 
     # 5. Wildcard #7: Ultra-Lean Desert Minimalist — v3.2 cold-read audit catches Grand Gallery 22.9 m
     # geometry bug (G2), loose rolling_wood on 16-22% grade (G4/G5), and 4x quarry-hauler under-billing (G7 > 5,100)!

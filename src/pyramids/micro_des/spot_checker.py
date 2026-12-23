@@ -26,12 +26,13 @@ from pyramids.core.schemas import (
     PrimitiveSet,
     SiteDossier,
 )
-from pyramids.engine1.gate_common import lever_run_start, lever_stations
+from pyramids.engine1.gate_common import lever_faces, lever_run_start, lever_stations
 from pyramids.engine2.ramp_kinematics import (
     KINEMATIC_RAMPS,
     _effective_mu_k,
     _ramp_channels,
     _ramp_headway_parts_s,
+    face_track_headway_s,
 )
 from pyramids.engine2.supply import labor_regime_factors
 from pyramids.micro_des.geometry import check_corner_swept_path
@@ -63,10 +64,7 @@ def _simulate_single_course_des(
     phase = _phase_for_course(plan, course_num)
     rng = np.random.default_rng(seed + course_num * 97)
     labor_prof = labor_regime_factors(plan.disputed_assumptions.labor_regime)
-    has_hardened_tech = (
-        "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
-        or "novel_stone_manipulation" in plan.disputed_assumptions.allowed_tech_tiers
-    )
+    has_hardened_tech = "hardened_alloy_mechanical" in plan.disputed_assumptions.allowed_tech_tiers
 
     # 1. Cached 2D shapely swept-path corner clearance check (using site block dimensions!)
     has_corners = phase.edge_type in TURNING
@@ -101,7 +99,12 @@ def _simulate_single_course_des(
             int(plan.disputed_assumptions.peak_workforce * ec.stack_workforce_frac.central) // shifts
         )
         lanes_cap, _, lever_pace = lever_stations(
-            phase, course_num, c.side_length_m, avail_stack_workers, lever_run_start(plan, phase)
+            phase,
+            course_num,
+            c.side_length_m,
+            avail_stack_workers,
+            lever_run_start(plan, phase),
+            lever_faces(plan, phase),
         )
     else:
         lanes_cap = raw_lanes
@@ -110,7 +113,7 @@ def _simulate_single_course_des(
     z_mid = 0.5 * (c.z_bottom_m + c.z_top_m)
     theta = math.atan(
         math.tan(math.radians(min(site.slope_deg, 80.0)))
-        if phase.edge_type == EdgeType.FLANK_TRACK
+        if phase.edge_type in (EdgeType.FLANK_TRACK, EdgeType.ROLLING_CRADLE)
         else phase.grade_tan_theta
     )
     path_len = max(z_mid / max(math.sin(theta), 0.05), 10.0)
@@ -148,7 +151,13 @@ def _simulate_single_course_des(
     elif phase.edge_type == EdgeType.LEVER_TIER:
         base_service_s = ec.lever_step_cycle_s.central / lever_pace
     else:
-        base_service_s = 260.0
+        base_service_s = face_track_headway_s(
+            path_len,
+            theta,
+            has_hardened_tech,
+            labor_prof.power_multiplier,
+            240.0 if phase.edge_type == EdgeType.FLANK_TRACK else 260.0,
+        )
 
     if phase.lanes_down == 0 and phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER):
         base_service_s *= 2.38

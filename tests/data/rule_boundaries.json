@@ -51,10 +51,10 @@
   },
   {
    "rule": "G2: Granite needs {} m of width on phase '{}', which is {} m wide",
-   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
    "input": "megalith_plan/corridor_width_m",
-   "passes": 6.3125,
-   "fails": 6.421875
+   "passes": 14.0,
+   "fails": 14.153125
   },
   {
    "rule": "G2: Granite turns corners on phase '{}', but has_90deg_turns is false",
@@ -65,17 +65,17 @@
   },
   {
    "rule": "G2: Granite uses phase '{}' at grade {}, but that ramp is built at {}",
-   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
    "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.129101,
-   "fails": 0.130468
+   "passes": 0.123938,
+   "fails": 0.12525
   },
   {
    "rule": "G2: Megalith '{}' 90-deg turn pad {} m < required {} m for {} m monolith",
-   "plan": "plans/baselines/06-rosell-roig-edge-ramp.yaml",
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
    "input": "megalith_plan/turn_pad_width_m",
    "passes": 9.1875,
-   "fails": 9.023438
+   "fails": 9.078125
   },
   {
    "rule": "G2: Megalith '{}' Grand Gallery counterweight handover z={} m < 41.5 m: real Grand Gallery begins north of center (z=21.3 m), rises southward at 26.2 deg, and terminates at z=42.9 m (21.6 m below Campbell's chevrons); cannot couple a low South ramp straight through the gallery without spatial collision or internal core tunneling",
@@ -86,7 +86,7 @@
   },
   {
    "rule": "G2: Megalith '{}' corridor width {} m exceeds usable face width {} m at z={} m",
-   "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
+   "plan": "plans/agent-runs/2026-12-23-dreamer-hide-cushions/plan.yaml",
    "input": "megalith_plan/corridor_width_m",
    "passes": 108.75,
    "fails": 109.875
@@ -107,10 +107,10 @@
   },
   {
    "rule": "G2: Megalith '{}' incline run ({} m at z={} m) overflows south plateau boundary ({} m)",
-   "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml",
    "input": "megalith_plan/grade_tan_theta",
-   "passes": 0.08625000000000001,
-   "fails": 0.085351
+   "passes": 0.086201,
+   "fails": 0.085312
   },
   {
    "rule": "G2: Megalith '{}' internal counterweight slipway (grade={} from handover z={} m) reaches only z={} m at pyramid center (< {} m; need grade >= {})",
@@ -121,22 +121,15 @@
   },
   {
    "rule": "G2: Megalith '{}' needs {} m to turn on phase '{}', whose corner pads are {} m",
-   "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
-   "input": "megalith_plan/handover_elevation_m",
-   "passes": 0.994375,
-   "fails": 1.007812
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
+   "input": "lifting_phases/0/corner_turn_pad_m",
+   "passes": 9.1875,
+   "fails": 9.078125
   },
   {
    "rule": "G2: Megalith '{}': levers cannot bring a {} m wide beam up steps of {} m; less than half of it is supported",
    "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "megalith_plan/delivery_mechanism",
-   "passes": "straight_ramp",
-   "fails": "lever_tier"
-  },
-  {
-   "rule": "G2: Phase '{}': bulk step-lever tread width {} m < {} m required for {} m block + lever crew footing (unshored step-levering requires wide-stepped faces, not {} deg slope)",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-   "input": "lifting_phases/0/edge_type",
    "passes": "straight_ramp",
    "fails": "lever_tier"
   },
@@ -183,18 +176,18 @@
    "fails": 1.5
   },
   {
-   "rule": "G2: Phase '{}': levers work from steps only {} m deep near the top (the scaffolding this needs is not designed or charged)",
-   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-   "input": "lifting_phases/3/edge_type",
+   "rule": "G2: Phase '{}': levers work from steps only {} m deep (the scaffolding this needs is not designed or charged)",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/edge_type",
    "passes": "straight_ramp",
    "fails": "lever_tier"
   },
   {
    "rule": "G2: Phase '{}': lines are {} m apart but the declared device is {} m wide (neighbouring stations collide)",
-   "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-dreamer-hide-cushions/plan.yaml",
    "input": "novel_assumptions/0/quantitative_params/lane_width_m",
-   "passes": 15.0,
-   "fails": 15.164062
+   "passes": 3.0,
+   "fails": 3.032812
   },
   {
    "rule": "G2: Phase '{}': no trial of lifting building stone in water locks is known; gates, floats and leakage are not designed or checked",
@@ -205,10 +198,10 @@
   },
   {
    "rule": "G2: Phase '{}': on {} steps less than half of the block's depth is supported (worst {}% at Course {}), so it tips off without step_staging",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-   "input": "lifting_phases/0/edge_type",
-   "passes": "straight_ramp",
-   "fails": "lever_tier"
+   "plan": "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 1.2425,
+   "fails": 1.25875
   },
   {
    "rule": "G2: Phase '{}': opposite-face channels (2 x {} m = {} m) collide across Course {} core width ({} m)",
@@ -223,6 +216,13 @@
    "input": "lifting_phases/1/grade_tan_theta",
    "passes": 0.125899,
    "fails": 0.12461
+  },
+  {
+   "rule": "G2: Phase '{}': ramps start on sides where no blocks arrive ({}); the level road round the pyramid that this needs is not designed or charged",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/1/edge_type",
+   "passes": "internal_ramp",
+   "fails": "novel_edge"
   },
   {
    "rule": "G2: Phase '{}': the reused lower ramp must be replaced by {} channel(s) from the ground, needing {} m of perimeter with {} m free (channel cuts the ramp)",
@@ -261,10 +261,10 @@
   },
   {
    "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m (channels overlap)",
-   "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
-   "input": "lifting_phases/1/lane_width_m",
-   "passes": 4.96125,
-   "fails": 5.016094
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
+   "input": "lifting_phases/2/grade_tan_theta",
+   "passes": 0.091875,
+   "fails": 0.090938
   },
   {
    "rule": "G2: Plan omits temporary bridging/shoring across open Grand Gallery trench",
@@ -272,6 +272,13 @@
    "input": "megalith_plan/bridging_over_grand_gallery",
    "passes": true,
    "fails": false
+  },
+  {
+   "rule": "G2: Ramps {} on the {} side overlap by {} m at the ground",
+   "plan": "plans/baselines/01-straight-ramp-full.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.089649,
+   "fails": 0.090579
   },
   {
    "rule": "G2: Upper monolith '{}' at z={} m sits above megalith handover ({} m) and cannot navigate phase '{}' turn pad ({} m < {} m required)",
@@ -296,10 +303,10 @@
   },
   {
    "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
-   "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
-   "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.379687,
-   "fails": 0.38375
+   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+   "input": "lifting_phases/2/grade_tan_theta",
+   "passes": 0.881719,
+   "fails": 0.890625
   },
   {
    "rule": "G3: Phase '{}': a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
@@ -321,6 +328,13 @@
    "input": "lifting_phases/1/face_interface_cohesion_pa",
    "passes": 22523.4375,
    "fails": 22281.25
+  },
+  {
+   "rule": "G3: Phase '{}': the wall behind the open channel, up to {} m high, is not checked for strength",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/2/edge_type",
+   "passes": "straight_ramp",
+   "fails": "integrated_edge_ramp"
   },
   {
    "rule": "G4: External megalith hoist '{}' outward pull ({} kN) exceeds unmortared backing-course anchor limit ({} kN, FoS={} < 1.50)",
@@ -422,7 +436,7 @@
   },
   {
    "rule": "G4: Phase '{}': Bronze-Age mechanical advantage MA={}x > 2.5x requires hardened_alloy_mechanical tier",
-   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-23-dreamer-hide-cushions/plan.yaml",
    "input": "novel_assumptions/0/quantitative_params/mechanical_advantage",
    "passes": 2.5,
    "fails": 2.527344
@@ -603,6 +617,13 @@
    "fails": "oxen_team"
   },
   {
+   "rule": "G5: Megalith '{}': pulling round a post at a bend would take {} people (room for {}); no other way round is designed",
+   "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
+   "input": "megalith_plan/grade_tan_theta",
+   "passes": 0.031875,
+   "fails": 0.032344
+  },
+  {
    "rule": "G5: Megalith '{}': short-stroke lever-inching unstable on grade {} (exceeds 0.04 level/gentle-apron slip-back limit)",
    "plan": "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml",
    "input": "megalith_plan/grade_tan_theta",
@@ -618,10 +639,10 @@
   },
   {
    "rule": "G5: Phase '{}': Hatnub stepped ramp grade {} exceeds engine cap {} (hatnub_max_grade, unsourced)",
-   "plan": "plans/baselines/03-hatnub-steep-ramp.yaml",
-   "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.28625,
-   "fails": 0.290312
+   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+   "input": "lifting_phases/1/grade_tan_theta",
+   "passes": 0.288117,
+   "fails": 0.291234
   },
   {
    "rule": "G5: Phase '{}': at each bend the crew of {} ({} m long) is longer than the {} m pad; pulling round a post would take {} people (room for {}), or levers must finish each turn. No extra people are charged, and the {} min allowed per turn was never measured",
@@ -760,22 +781,22 @@
    "rule": "G7: Casing barge fleet ({} phyles x {} mo/yr) needs {} yr > {} yr limit",
    "plan": "plans/baselines/09-green-sahara-elephants.yaml",
    "input": "disputed_assumptions/max_duration_years",
-   "passes": 4.6,
-   "fails": 4.55
+   "passes": 4.2,
+   "fails": 4.15
   },
   {
    "rule": "G7: Coupled headcount ({} incl. {} earthworks & {} support/water/guards) exceeds peak_workforce cap ({})",
    "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 28751,
-   "fails": 28750
+   "passes": 28814,
+   "fails": 28813
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
-   "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 14487,
-   "fails": 14486
+   "passes": 9954,
+   "fails": 9953
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -792,6 +813,13 @@
    "fails": 155
   },
   {
+   "rule": "G7: Main quarry: the stone needed is {}% more than the measured volume can give; it fits only within the uncertainty of that measurement",
+   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+   "input": "megalith_plan/grade_tan_theta",
+   "passes": 0.185625,
+   "fails": 0.1875
+  },
+  {
    "rule": "G7: Structural timber demand ({} m3) exceeds {} supply ceiling ({} m3)",
    "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
    "input": "lifting_phases/0/lanes_up",
@@ -802,15 +830,15 @@
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
    "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 46628,
-   "fails": 46630
+   "passes": 46725,
+   "fails": 46727
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 6905,
-   "fails": 6906
+   "passes": 47649,
+   "fails": 47651
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

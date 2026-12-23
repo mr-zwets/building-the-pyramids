@@ -63,6 +63,7 @@ class Engine1Metrics:
     pause_years: tuple[float, ...]
     serial_ramp_build_years: float
     ramp_growth_m3: list[float]
+    quarry_haul_m: float
     granite_crew: int
     granite_ballast_people: int
 
@@ -173,6 +174,7 @@ def evaluate_engine1_gates(
         earthwork_crew=g6.earthwork_crew,
         bottleneck_summary=bottlenecks,
         course_work=g6.course_work,
+        quarry_haul_m=g6.quarry_haul_m,
         pause_years=g6.pause_years,
         serial_ramp_build_years=g6.serial_ramp_build_years,
         ramp_growth_m3=g1.ramp_growth_m3,

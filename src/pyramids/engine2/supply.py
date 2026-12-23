@@ -41,6 +41,9 @@ if TYPE_CHECKING:
     from pyramids.engine1.gates import Engine1Metrics
 
 
+SPARE_BOAT_CREWS = 1  # above the fewest that can ship the casing in time (v4.21, unsourced)
+
+
 @dataclass(frozen=True)
 class LaborRegimeProfile:
     power_multiplier: float
@@ -195,7 +198,7 @@ def evaluate_engine2_supply(
         quarry_years * work_days_yr, 1.0
     )
     local_q_s = next((q for q in site.quarries if q.transport_mode == "overland"), None)
-    q_dist_m = local_q_s.distance_m if local_q_s else 450.0
+    q_dist_m = engine1.quarry_haul_m
     q_rise_m = max(0.0, local_q_s.elevation_below_base_m if local_q_s else 15.0)
     daily_q_work_j = daily_q_vol * rho_core * 9.81 * (q_rise_m + 0.18 * q_dist_m)
     p_hum_q_w = primitives.human_sustained_power_w.pick(corner) * profile.power_multiplier
@@ -255,7 +258,8 @@ def evaluate_engine2_supply(
         if v_casing_to_extract <= 1.0:
             return aim, 0, 0.0
         crews = min(
-            max(1, math.ceil(v_casing_to_extract / max(annual_m3_per_phyle * aim, 1.0))), max_harbor_phyles
+            max(1, math.ceil(v_casing_to_extract / max(annual_m3_per_phyle * aim, 1.0))) + SPARE_BOAT_CREWS,
+            max_harbor_phyles,
         )
         return aim, crews, v_casing_to_extract / max(crews * annual_m3_per_phyle, 1.0)
 
@@ -691,6 +695,13 @@ def evaluate_engine2_supply(
         # Short of the central volume is a warning; short of the high end fails
         stone_margin = stone.central_margin if stone.central_margin >= 0.0 else min(stone.high_margin, 0.0)
         margins.append((stone_margin, "main_quarry_stone_volume"))
+        if stone.central_margin < 0.0 <= stone.high_margin:
+            g7_violations.append(
+                soft(
+                    f"Main quarry: the stone needed is {-stone.central_margin * 100:.0f}% more than the measured "
+                    f"volume can give; it fits only within the uncertainty of that measurement"
+                )
+            )
         if stone.high_margin < 0.0:
             g7_violations.append(
                 soft(

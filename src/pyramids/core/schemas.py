@@ -313,6 +313,7 @@ class EngineConstantSet(BaseModel):
     hauler_body_mass_kg: BoundedValue
     sledge_length_m: BoundedValue
     turn_box_margin_m: BoundedValue
+    solid_ramp_batter: BoundedValue
     levelling_delay_share: BoundedValue
     empty_turn_share: BoundedValue
     walk_back_speed_m_s: BoundedValue

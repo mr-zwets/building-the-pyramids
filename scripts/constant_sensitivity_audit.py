@@ -131,6 +131,7 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("max_haul_speed_m_s", [(ENGINE, "max_haul_speed_m_s", None)]),
     ("empty_turn_share", [(ENGINE, "empty_turn_share", None)]),  # added at v4.16
     ("turn_box_margin_m", [(ENGINE, "turn_box_margin_m", None)]),  # added at v4.17
+    ("solid_ramp_batter", [(ENGINE, "solid_ramp_batter", None)]),  # added at v4.21
     ("levelling_delay_share", [(ENGINE, "levelling_delay_share", None)]),
     ("walk_back_speed_m_s", [(ENGINE, "walk_back_speed_m_s", None)]),
 ]

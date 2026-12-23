@@ -14,6 +14,7 @@ import numpy as np
 
 from pyramids.core.schemas import (
     ConstructionPlan,
+    EdgeType,
     PrimitiveSet,
     SiteDossier,
     StochasticSummary,
@@ -42,8 +43,12 @@ def run_stochastic_shocks(
     """Compute P50 / P90 / P99 completion years under correlated operational & climate shocks."""
     rng = np.random.default_rng(seed)
 
-    min_lanes = min(p.lanes_up * _ramp_channels(p) for p in plan.lifting_phases)
-    has_single_lane_bidir = any(p.lanes_down == 0 for p in plan.lifting_phases)
+    # Levers and water locks send no sledges back, so their lane settings say nothing about jams (v4.21)
+    hauling = [
+        p for p in plan.lifting_phases if p.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
+    ]
+    min_lanes = min((p.lanes_up * _ramp_channels(p) for p in hauling), default=2)
+    has_single_lane_bidir = any(p.lanes_down == 0 for p in hauling)
     brittleness = 1.35 if (min_lanes == 1 or has_single_lane_bidir) else 1.0
 
     is_arid = plan.disputed_assumptions.climate_regime == "late_ahp_arid"

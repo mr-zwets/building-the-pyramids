@@ -131,6 +131,31 @@ def pad_places(phase: LiftingPhase, course: CourseSpec, sledge_length_m: float, 
     return max(1, int(phase.corner_turn_pad_m / box_m + 1e-9))
 
 
+def footing_factor(phase: LiftingPhase, grade: float) -> float:
+    """Share of a hauler's pull that wet clay without steps can take on a slope above 12%."""
+    if (
+        phase.edge_type
+        in (
+            EdgeType.STRAIGHT_RAMP,
+            EdgeType.SPIRAL_RAMP,
+            EdgeType.ZIGZAG_RAMP,
+            EdgeType.INTEGRATED_EDGE_RAMP,
+        )
+        and phase.lubricant == "wetted_tafla_sleepers"
+        and grade > 0.12
+    ):
+        return max(0.45, 1.0 - 3.5 * (grade - 0.12))
+    return 1.0
+
+
+def face_track_headway_s(
+    path_m: float, theta: float, hardened: bool, power_multiplier: float, floor_s: float
+) -> float:
+    """Seconds between loads on one track up the face: loading, then up and back at hoisting speed."""
+    speed = 1.5 if hardened else min(0.45, 0.18 / max(math.sin(theta), 0.15)) * power_multiplier
+    return max(floor_s, 90.0 + 2.0 * path_m / max(speed, 0.08))
+
+
 @dataclass(frozen=True)
 class HaulTrip:
     """One loaded sledge on one ramp lane."""
@@ -161,7 +186,8 @@ def haul_trip(
     # Worker power conservation: P_w = v_haul * (F_pull_per_worker + m_human * g * sin(theta))
     drag_n = block_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
     drag_n *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
-    n_crew = max(4, math.ceil(drag_n / max(primitives.human_sustained_pull_n.pick(corner), 50.0)))
+    pull_n = primitives.human_sustained_pull_n.pick(corner) * footing_factor(phase, phase.grade_tan_theta)
+    n_crew = max(4, math.ceil(drag_n / max(pull_n, 50.0)))
     v_ms = min(
         ec.max_haul_speed_m_s.central,
         power_w / max(drag_n / n_crew + ec.hauler_body_mass_kg.central * g * math.sin(theta), 60.0),
@@ -201,6 +227,10 @@ def _ramp_headway_parts_s(
     ec = primitives.engine
     trip = haul_trip(primitives, plan, phase, course, mu_k, corner)
     straight_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / trip.speed_m_s
+    if phase.lanes_down > 0:
+        # Crews coming back with their sledge keep the same gap, at walking speed (v4.21)
+        back_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / ec.walk_back_speed_m_s.central
+        straight_s = max(straight_s, back_s * phase.lanes_up / phase.lanes_down)
     if trip.turn_s <= 0.0:
         return straight_s, 0.0
     places = pad_places(phase, course, ec.sledge_length_m.central, ec.turn_box_margin_m.central)

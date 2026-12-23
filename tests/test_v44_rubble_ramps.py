@@ -61,8 +61,10 @@ def test_rubble_uses_quarry_waste_first_and_digs_the_rest() -> None:
 
 def test_verdict_depends_on_the_strength_of_the_rubble() -> None:
     strong = _rubble_engineer(50_000.0)
-    assert not strong.gates["G7"].conditions
-    assert _rubble_engineer(14_000.0).gates["G7"].conditions
+    weak = _rubble_engineer(14_000.0)
+    # v4.21 also reports a shortage that fits within the uncertainty of the measured quarry
+    assert not any("too small" in c for c in strong.gates["G7"].conditions)
+    assert any("too small" in c for c in weak.gates["G7"].conditions)
 
 
 def test_rubble_ramps_stand_on_the_ground_and_are_not_reused() -> None:

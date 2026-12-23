@@ -37,8 +37,8 @@ class CourseWork:
         setters = (
             min(self.max_deck_crews, max(1, math.ceil(blocks_per_day / self.blocks_per_deck_crew_day))) * 6
         )
-        per_shift = max(20, max(int(self.haul_people_per_daily_block * blocks_per_day), relay) + setters)
-        return min(pool, per_shift * shifts)
+        haulers = min(pool // shifts, max(int(self.haul_people_per_daily_block * blocks_per_day), relay))
+        return max(20, haulers + setters) * shifts
 
 
 @dataclass(frozen=True)

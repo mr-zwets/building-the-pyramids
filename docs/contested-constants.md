@@ -296,6 +296,10 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7e. Changes in `v4.21`
+
+- **Now 41 constants, 36 without a source.** New: `solid_ramp_batter` 0.10 (0.05 to 0.27), how far each side of a solid stone ramp leans in per metre of height. It was a fixed number before. The high end is about 75 degrees, the lean reported for Old Kingdom masonry layers.
+
 ## 7d. Changes in `v4.17`
 
 - **Now 40 constants, 35 without a source.** New: `turn_box_margin_m` 0.45 m (0.3 to 0.75), room for the crew on each side of a turning sledge, and `levelling_delay_share` 1% (0 to 3%), the delay accepted to keep the crew even.

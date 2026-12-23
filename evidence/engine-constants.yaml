@@ -453,6 +453,18 @@ turn_box_margin_m:
   notes: >-
     Room for the people with levers on each side of a sledge that turns 90 degrees (G2 pad size, G6 places on a pad). 0.45 was a literal in G2 before v4.17; 0.75 is the room G2 asks for granite beams. At 0.75 only one 3 m sledge fits on an 8 m pad. [verify in E3].
 
+solid_ramp_batter:
+  low: 0.05
+  central: 0.10
+  high: 0.27
+  unit: "dimensionless"
+  source_id: "unsourced_engine_judgement_v42"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    How far each side of a solid dry-stone ramp leans in per metre of height. 0.10 was a literal before v4.21. 0.27 is about 75 degrees, the lean reported for Old Kingdom masonry layers. [verify in E3].
+
 levelling_delay_share:
   low: 0.0
   central: 0.01

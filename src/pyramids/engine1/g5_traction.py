@@ -20,6 +20,7 @@ from pyramids.engine1.gate_common import GateContext
 from pyramids.engine2.ramp_kinematics import (
     _effective_mu_k,
     _ramp_channels,
+    footing_factor,
     hauls_directly,
     redirection_force_factor,
 )
@@ -319,19 +320,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                             )
                         )
             # Wet-tafla barefoot traction degrades on unstepped straight, spiral, zigzag & IER ramps > 12% grade!
-            foot_mult = (
-                max(0.45, 1.0 - 3.5 * (grade - 0.12))
-                if phase.edge_type
-                in (
-                    EdgeType.STRAIGHT_RAMP,
-                    EdgeType.SPIRAL_RAMP,
-                    EdgeType.ZIGZAG_RAMP,
-                    EdgeType.INTEGRATED_EDGE_RAMP,
-                )
-                and phase.lubricant == "wetted_tafla_sleepers"
-                and grade > 0.12
-                else 1.0
-            )
+            foot_mult = footing_factor(phase, grade)
             req_team = max(4, math.ceil(hf.steady_pull_n * rope_turn / (f_hum_sus * foot_mult)))
             # Same packing as for the beams: files side by side, one documented file length per rope
             files_in_lane = min(
@@ -706,6 +695,19 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                         ),
                     )
                 )
+            if mp.has_90deg_turns and mp.final_lift_mechanism in BEND_ANGLE_RAD:
+                post = math.exp(
+                    primitives.rope_capstan_mu_fixed_wood.pick(corner)
+                    * BEND_ANGLE_RAD[mp.final_lift_mechanism]
+                )
+                at_bend = math.ceil(req_meg_haulers * post)
+                if at_bend > max_meg_haulers:
+                    g5_violations.append(
+                        soft(
+                            f"Megalith '{meg.id}': pulling round a post at a bend would take {at_bend} people "
+                            f"(room for {max_meg_haulers}); no other way round is designed"
+                        )
+                    )
 
     g5_status = (
         GateStatus.HARD_FAIL

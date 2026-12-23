@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import pytest
+
 from pyramids.analysis.sensitivity import with_step_staging
 from pyramids.benchmark.harness import (
     compute_assumption_slack,
     run_tightening_ratchet,
 )
 from pyramids.core.loaders import load_plan, load_primitives, load_site, load_worldviews, repo_root
-from pyramids.core.schemas import GateStatus, SimulatorConfig
+from pyramids.core.schemas import FeasibilityReport, SimulatorConfig
 from pyramids.engine1.simulator import evaluate_plan
 
 
@@ -33,89 +35,94 @@ def test_tightening_ratchet_exposes_minimal_assumptions() -> None:
     )
 
 
-PASSING_V42 = {
-    "2026-12-22-strict-w1a-traditionalist",
-    "2026-12-22-w6-wildcard-resonant-swings",
-    "2026-12-23-traditionalist-staged",
+LATE, BLOCKED, OPEN = "BUDGET_EXCEEDED", "PHYSICALLY_BLOCKED", "CONDITIONAL"
+# Verdict and failing gates of every archived run at v4.21. New runs must be added here.
+ARCHIVED: dict[str, tuple[str, set[str]]] = {
+    "2026-12-21-mode-a-blind-funicular-hybrid": (
+        BLOCKED,
+        {"G2", "G7"},
+    ),  # channels overlap; 27k people for 25k
+    "2026-12-21-mode-b-strict-w1a-hatnub": (
+        BLOCKED,
+        {"G2", "G3", "G7"},
+    ),  # ramps without seating, bare levers
+    "2026-12-21-w6-wildcard-hydro-roll-tower": (BLOCKED, {"G2", "G7"}),  # v4.21: ramp stone makes it late too
+    "2026-12-22-mode-a-engineer": (LATE, {"G6", "G7"}),
+    "2026-12-22-strict-w1a-traditionalist": (LATE, {"G7"}),  # v4.21: 27.6 of 27 years, ramp stone on the ramp
+    "2026-12-22-w6-wildcard-resonant-swings": (BLOCKED, {"G2"}),  # v4.14: bare levers at the tip
+    "2026-12-22-wildcard-inheritor": (BLOCKED, {"G2", "G6", "G7"}),  # reuses a ramp its channels still need
+    "2026-12-23-dreamer-hide-cushions": (OPEN, set()),
+    "2026-12-23-engineer-one-steep-ramp": (OPEN, set()),
+    "2026-12-23-engineer-staged": (LATE, {"G6", "G7"}),
+    "2026-12-23-levers-granite-ramp": (BLOCKED, {"G2", "G6", "G7"}),
+    "2026-12-23-mason-two-stone-ramps": (LATE, {"G6", "G7"}),  # v4.21: levers on the one side blocks reach
+    "2026-12-23-sequencer-road-of-missing-stone": (OPEN, set()),
+    "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
 }
+RUNS = repo_root() / "plans" / "agent-runs"
+CFG = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
 
 
-def test_archived_pharaoh_agent_runs_verdicts() -> None:
-    """Archived agent runs: which gates stop each one, 0 deadlocks, worldview compliance."""
-    site = load_site("giza-khufu")
+def _archived(name: str, *, staged: bool = False, **engine: float) -> FeasibilityReport:
     prims = load_primitives()
-    wvs = load_worldviews()
-    runs_dir = repo_root() / "plans" / "agent-runs"
-    agent_dirs = sorted(p for p in runs_dir.iterdir() if p.is_dir() and (p / "plan.yaml").exists())
-    assert len(agent_dirs) >= 3
+    for constant, value in engine.items():
+        bounded = getattr(prims.engine, constant).model_copy(update={"central": value})
+        prims = prims.model_copy(update={"engine": prims.engine.model_copy(update={constant: bounded})})
+    plan = load_plan(RUNS / name / "plan.yaml")
+    worldview = load_worldviews().get(plan.worldview_id) if plan.worldview_id else None
+    return evaluate_plan(
+        load_site("giza-khufu"), prims, with_step_staging(plan) if staged else plan, CFG, worldview=worldview
+    )
 
-    cfg = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)
-    for rdir in agent_dirs:
-        plan = load_plan(rdir / "plan.yaml")
-        wv = wvs.get(plan.worldview_id) if plan.worldview_id else None
-        rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
-        if rdir.name == "2026-12-21-w6-wildcard-hydro-roll-tower":
-            # v3.2 cold-read audit fix: unshored step-levering from Course 145 (0.43 m tread) + 2-shift fuel
-            # now triggers PHYSICALLY_BLOCKED on the archived Round 3 w6 plan!
-            # v4.5: the tread limit has no source, so it is a condition
-            # v4.14: bare levers on steps under half a block's depth fail; with staging it is conditional again
-            assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
-            assert all("tips off" in v for v in rep.gates["G2"].violations)
-            staged = evaluate_plan(site, prims, with_step_staging(plan), cfg, worldview=wv)
-            assert staged.detailed_verdict == "CONDITIONAL"
-            continue
-        if rdir.name == "2026-12-21-mode-a-blind-funicular-hybrid":
-            # v4.1: its upper open edge channels also overlap (G2)
-            # Its stacking crews push the headcount to 27.5k, over its cap of 25k (G7)
-            assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G7"}
-            assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
-            continue
-        if "engineer" in rdir.name:
-            # v4.18: one sledge team at a time turns on its 8 m corner pads. With less room to the sides two
-            # would fit, and it would be on time
-            assert {g for g, r in rep.gates.items() if r.violations} == {"G7"}
-            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
-            narrow = prims.engine.turn_box_margin_m.model_copy(update={"central": 0.3})
-            engine = prims.engine.model_copy(update={"turn_box_margin_m": narrow})
-            two = evaluate_plan(site, prims.model_copy(update={"engine": engine}), plan, cfg, worldview=wv)
-            assert two.detailed_verdict == "CONDITIONAL"
-            continue
-        if rdir.name in PASSING_V42:
-            if "resonant-swings" in rdir.name:  # v4.14: bare levers at the tip
-                assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
-                rep = evaluate_plan(site, prims, with_step_staging(plan), cfg, worldview=wv)
-            assert rep.detailed_verdict == "CONDITIONAL", rep.bottleneck_summary
-            continue
-        if rdir.name == "2026-12-22-wildcard-inheritor":
-            # v4.2: reuses the stone of a ramp that its own channels still need
-            assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
-            assert any("channel cuts the ramp" in v for v in rep.gates["G2"].violations)
-            continue
-        if rdir.name == "2026-12-23-levers-granite-ramp":
-            # v4.14: bare levers fail. With staging it is only too slow at 45 min per step, a judgement
-            assert "G2" in {g for g, r in rep.gates.items() if r.violations}
-            plan = with_step_staging(plan)
-            rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
-            assert rep.detailed_verdict == "BUDGET_EXCEEDED"
-            assert {g for g, r in rep.gates.items() if r.violations} == {"G6", "G7"}
-            quick = prims.engine.lever_step_cycle_s.model_copy(update={"central": 1200.0})
-            engine = prims.engine.model_copy(update={"lever_step_cycle_s": quick})
-            fast = evaluate_plan(site, prims.model_copy(update={"engine": engine}), plan, cfg, worldview=wv)
-            # v4.16: the quarry then sets the pace, 28.1 years for a limit of 27
-            assert {g for g, r in fast.gates.items() if r.violations} == {"G7"}
-            assert fast.gates["G6"].status != GateStatus.HARD_FAIL
-            assert fast.estimated_years_total < 29.0
-            continue
-        # v4.1: its wrap-around ramps declare no seating on the face; v4.14: nor do its levers declare staging
-        # v4.18: 27.6 of 27 years (G7), three sledges turn on its 15 m pads for four lanes
-        assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3", "G7"}, rep.bottleneck_summary
-        assert all("slides on the" in v for v in rep.gates["G3"].violations)
-        assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
-        if plan.worldview_id == "W1a":
-            # Must pass ALL 13 strict W1a axes with ZERO assumption slack!
-            assert rep.overall_worldview_verdict == "PASS"
-            assert compute_assumption_slack(plan)["deviation_count"] == 0
-            assert len(plan.novel_assumptions) == 0
+
+def _failing(rep: FeasibilityReport) -> set[str]:
+    return {g for g, r in rep.gates.items() if r.violations}
+
+
+def test_every_archived_run_is_listed() -> None:
+    assert {p.parent.name for p in RUNS.glob("*/plan.yaml")} == set(ARCHIVED)
+
+
+@pytest.mark.parametrize("name", sorted(ARCHIVED))
+def test_archived_pharaoh_agent_runs_verdicts(name: str) -> None:
+    """Which gates stop each archived run, no deadlocks, and worldview compliance."""
+    verdict, gates = ARCHIVED[name]
+    rep = _archived(name)
+    assert (rep.detailed_verdict, _failing(rep)) == (verdict, gates), rep.bottleneck_summary
+    assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
+    plan = load_plan(RUNS / name / "plan.yaml")
+    if plan.worldview_id == "W1a":
+        assert rep.overall_worldview_verdict == "PASS"
+        assert compute_assumption_slack(plan)["deviation_count"] == 0
+        assert len(plan.novel_assumptions) == 0
+
+
+def test_archived_runs_fail_for_the_known_reasons() -> None:
+    roll = _archived("2026-12-21-w6-wildcard-hydro-roll-tower")
+    assert all("tips off" in v for v in roll.gates["G2"].violations)
+    hatnub = _archived("2026-12-21-mode-b-strict-w1a-hatnub")
+    assert all("slides on the" in v for v in hatnub.gates["G3"].violations)
+    inheritor = _archived("2026-12-22-wildcard-inheritor")
+    assert any("channel cuts the ramp" in v for v in inheritor.gates["G2"].violations)
+
+
+def test_staged_levers_lift_the_geometry_failure() -> None:
+    """v4.14: bare levers on steps under half a block's depth fail; with staging it is conditional again."""
+    assert _archived("2026-12-22-w6-wildcard-resonant-swings", staged=True).detailed_verdict == OPEN
+    assert _failing(_archived("2026-12-21-w6-wildcard-hydro-roll-tower", staged=True)) == {"G7"}
+    assert _failing(_archived("2026-12-23-levers-granite-ramp", staged=True)) == {"G6", "G7"}
+    # v4.16: with quick levers the quarry sets the pace, about 28 years for a limit of 27
+    fast = _archived("2026-12-23-levers-granite-ramp", staged=True, lever_step_cycle_s=1200.0)
+    assert _failing(fast) == {"G7"}
+    assert fast.estimated_years_total < 29.0
+
+
+def test_two_teams_on_the_engineers_corner_pads() -> None:
+    """v4.18: one team turns at a time. With two it was on time until v4.21; now it is 0.6 years late."""
+    one = _archived("2026-12-23-engineer-staged")
+    two = _archived("2026-12-23-engineer-staged", turn_box_margin_m=0.3)
+    assert one.estimated_years_total - two.estimated_years_total > 6.0
+    assert 27.0 < two.estimated_years_total < 28.0
 
 
 def test_hard_realism_stress_pack_mechanisms() -> None:

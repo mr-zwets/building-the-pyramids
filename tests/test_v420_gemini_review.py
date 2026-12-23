@@ -193,8 +193,9 @@ def test_filling_a_channel_shares_its_only_lane() -> None:
         ]
         return float(_run(_plan(ENGINEER, [RAMP, *channels])).gates["G6"].details["channel_refill_years"])
 
-    # A channel a third narrower holds less than half the stone, but sharing the lane takes back that gain
-    assert refill(0) > 0.8 * refill(1)
+    # A channel a third narrower holds less than half the stone, but sharing the lane takes back part of that
+    # gain (v4.21: the wider one also shares its last lane, so less than before)
+    assert refill(0) > 0.6 * refill(1)
 
 
 def test_splitting_a_ramp_does_not_hide_a_full_spoil_heap() -> None:

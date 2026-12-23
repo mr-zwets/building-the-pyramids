@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from itertools import combinations
 
 from pyramids.bounds.closed_form import min_corner_turn_pad_m
 from pyramids.bounds.ground_ramp import (
@@ -19,6 +20,7 @@ from pyramids.core.schemas import (
     EdgeType,
     GateResult,
     GateStatus,
+    LiftingPhase,
     SiteDossier,
 )
 from pyramids.engine1.g1_mass import G1Result
@@ -26,8 +28,9 @@ from pyramids.engine1.gate_common import (
     GateContext,
     _phase_for_course,
     ground_fed_channel_rise_m,
+    sides_reached,
 )
-from pyramids.engine2.quarry import road_width_m
+from pyramids.engine2.quarry import ramp_top_phase, road_width_m, stands_beside_granite_ramp
 from pyramids.engine2.ramp_kinematics import _ramp_channels, pad_places
 
 
@@ -226,6 +229,7 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
     g2_worst_course = 1
 
     ramp_base_width_by_face: dict[str, float] = {}
+    side_by_side: dict[str, list[tuple[LiftingPhase | None, float, float, float]]] = {}
     ground_ramps: list[tuple[str, float, float, float, int]] = []  # name, base, top width, top height, course
     for phase in plan.lifting_phases:
         _, _, _, run_m, fits_plateau = phase_runs[phase.name]
@@ -293,6 +297,15 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     f"the {c_end.side_length_m:.1f} m side at Course {c_end.course}"
                 )
 
+        if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
+            missing = set(phase.active_faces) - sides_reached(plan, phase.course_start)
+            if missing:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': ramps start on sides where no blocks arrive ({', '.join(sorted(missing))}); "
+                        f"the level road round the pyramid that this needs is not designed or charged"
+                    )
+                )
         if phase.edge_type == EdgeType.INTERNAL_RAMP:
             tunnel_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
             g2_violations.append(
@@ -374,6 +387,9 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
             for face in phase.active_faces:
                 ramp_base_width_by_face[face] = max(ramp_base_width_by_face.get(face, 0.0), base_w)
             ground_ramps.append((f"Phase '{phase.name}'", base_w, top_w, c_end.z_top_m, c_end.course))
+            if ramp_top_phase(plan, phase) == phase:
+                for face in phase.active_faces:
+                    side_by_side.setdefault(face, []).append((phase, base_w, top_w, c_end.side_length_m))
 
         # SPIRAL_RAMP topology & multi-helix vertical clearance (v2.4):
         # Continuous 90-deg spiral MUST wrap all 4 faces (open-face requires zigzag_ramp 180-deg hairpins!)
@@ -463,7 +479,14 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
 
         # Ledge depth check for step-by-step levers (v3.2: enforce real step-tread width vs block depth
         # + crew footing below the top 20% summit cap; short summit caps allow temporary apex cribbing!)
-        if phase.edge_type == EdgeType.LEVER_TIER:
+        climbs_steps = phase.edge_type == EdgeType.LEVER_TIER or (
+            phase.edge_type == EdgeType.NOVEL_EDGE
+            and phase.novel_assumption_ref is not None
+            and plan.get_novel_assumption(phase.novel_assumption_ref).quantitative_params.drive_mode
+            in ("gantry_crane", "lever_inching")
+            and phase.grade_tan_theta >= tan_pyr_site - 0.02
+        )
+        if climbs_steps:
             # Each course's own slope, for monuments whose slope changes (Bent Pyramid)
             steps = {
                 c.course: c.height_m / math.tan(math.radians(min(c.course_slope_deg or site.slope_deg, 80.0)))
@@ -487,15 +510,17 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                     soft(
                         f"Phase '{phase.name}': on {n_tip} steps less than half of the block's depth is supported "
                         f"(worst {share * 100:.0f}% at Course {worst}), so it tips off without step_staging",
-                        hard_if=not phase.step_staging.strip(),
+                        hard_if=phase.edge_type == EdgeType.LEVER_TIER and not phase.step_staging.strip(),
                     )
                 )
+            if phase.edge_type != EdgeType.LEVER_TIER:
+                continue
             c_bot_z = site.courses[phase.course_start - 1].z_bottom_m
             is_summit_cap = c_bot_z >= ec.summit_cap_height_frac.central * site.original_height_m
             if is_summit_cap and min_step_w < 1.05:
                 g2_violations.append(
                     soft(
-                        f"Phase '{phase.name}': levers work from steps only {min_step_w:.2f} m deep near the top "
+                        f"Phase '{phase.name}': levers work from steps only {min_step_w:.2f} m deep "
                         f"(the scaffolding this needs is not designed or charged)"
                     )
                 )
@@ -508,9 +533,8 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                 if min_step_w < req_ledge_m:
                     g2_violations.append(
                         soft(
-                            f"Phase '{phase.name}': bulk step-lever tread width {min_step_w:.2f} m "
-                            f"< {req_ledge_m:.2f} m required for {max_blk_d:.2f} m block + lever crew footing "
-                            f"(unshored step-levering requires wide-stepped faces, not {site.slope_deg:.1f} deg slope)"
+                            f"Phase '{phase.name}': levers work from steps only {min_step_w:.2f} m deep "
+                            f"(the scaffolding this needs is not designed or charged)"
                         )
                     )
             elif min_step_w < ec.summit_min_step_width_m.central:
@@ -529,6 +553,24 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
             (c.course for c in site.courses if c.z_top_m >= granite_top), default=len(site.courses)
         )
         ground_ramps.append(("Granite ramp", base_w, top_w, granite_top, top_course))
+        side_by_side.setdefault("south", []).append(
+            (None, base_w, top_w, site.courses[top_course - 1].side_length_m)
+        )
+    # Two ramps on one side: each may stand off centre only as far as its own deck is wider than the ramp (v4.21)
+    for side_name, ramps in side_by_side.items():
+        for (one, base_1, top_1, deck_1), (two, base_2, top_2, deck_2) in combinations(ramps, 2):
+            blocks_ramp = two if one is None else one if two is None else None
+            if blocks_ramp is not None and not stands_beside_granite_ramp(plan, site, blocks_ramp):
+                continue  # the granite's ramp is an extension of this one
+            apart_m = 0.5 * (max(0.0, deck_1 - top_1) + max(0.0, deck_2 - top_2))
+            if 0.5 * (base_1 + base_2) > apart_m:
+                names = " and ".join(f"'{p.name}'" if p else "the granite's ramp" for p in (one, two))
+                g2_violations.append(
+                    soft(
+                        f"Ramps {names} on the {side_name} side overlap by "
+                        f"{0.5 * (base_1 + base_2) - apart_m:.0f} m at the ground"
+                    )
+                )
     for name, base_w, top_w, z_r, course in ground_ramps:
         side = site.courses[course - 1].side_length_m
         for label, need, have, z_at in (

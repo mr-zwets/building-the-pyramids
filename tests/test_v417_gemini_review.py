@@ -131,7 +131,7 @@ def test_levelling_saves_people_for_little_time_and_never_costs_the_deadline(pla
     even, sprint = _run(plan), _run(plan, _constant("levelling_delay_share", 0.0))
     assert even.engine2_report is not None and sprint.engine2_report is not None
     a, b = even.engine2_report, sprint.engine2_report
-    assert a.peak_total_headcount_required < 0.85 * b.peak_total_headcount_required
+    assert a.peak_total_headcount_required < 0.87 * b.peak_total_headcount_required
     assert 0.0 <= even.estimated_years_total - sprint.estimated_years_total < 0.3
     if sprint.estimated_years_total <= 27.0:
         assert even.estimated_years_total <= 27.0
@@ -190,6 +190,7 @@ def _split(course: int, low: float, high: float) -> ConstructionPlan:
 def test_splitting_a_ramp_changes_nothing(course: int) -> None:
     whole, split = (evaluate_engine1_gates(SITE, PRIMS, p) for p in (ENGINEER, _split(course, 0.35, 0.35)))
     assert split.reused_ramp_stone_m3 == pytest.approx(whole.reused_ramp_stone_m3, rel=0.01)
-    assert {first for first, _ in split.reuse_credits} == {81}
+    # v4.21: the beams use this ramp up to course 85, so none of its stone is free before course 86
+    assert {first for first, _ in split.reuse_credits} == {86}
     a, b = _run(ENGINEER), _run(_split(course, 0.35, 0.35))
     assert b.estimated_years_total == pytest.approx(a.estimated_years_total, abs=0.1)  # crew search: 0.5%

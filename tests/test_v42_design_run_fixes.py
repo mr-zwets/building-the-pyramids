@@ -61,12 +61,12 @@ def test_tall_stone_ramp_is_never_charged_more_than_a_solid_one() -> None:
 
 
 def test_solid_ramp_gets_less_stable_as_it_gets_thinner() -> None:
-    wide, _ = solid_ramp_stability(65.0, 20.0, 2400.0, 9.81)
-    thin, _ = solid_ramp_stability(65.0, 1.0, 2400.0, 9.81)
+    wide, _ = solid_ramp_stability(65.0, 20.0, 2400.0, 9.81, 0.10)
+    thin, _ = solid_ramp_stability(65.0, 1.0, 2400.0, 9.81, 0.10)
     assert wide == pytest.approx((0.5 * 33.0) / (0.10 * 32.5))
     assert wide > thin
     # With no sideways load the base would carry the average pressure
-    _, toe = solid_ramp_stability(10.0, 100.0, 2400.0, 9.81)
+    _, toe = solid_ramp_stability(10.0, 100.0, 2400.0, 9.81, 0.10)
     assert 2400 * 9.81 * 10 / 1e6 * 0.98 < toe < 2400 * 9.81 * 10 / 1e6 * 1.05
 
 
@@ -105,7 +105,8 @@ def test_reusing_a_ramp_that_is_still_needed_is_caught() -> None:
     rep = _run(kept)
     assert not _hits(rep, "channel cuts the ramp")
     # v4.3: kept standing, the ramp blocks too much of the quarry
-    assert not any(r.violations for r in rep.gates.values())
+    # v4.21: its top levers get blocks on one side only, so it is late too
+    assert all("exceeds" in v and "yr" in v for r in rep.gates.values() for v in r.violations)
     assert _hits(rep, "Main quarry too small")
 
 

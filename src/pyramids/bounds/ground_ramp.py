@@ -11,7 +11,6 @@ from pyramids.core.schemas import CornerLiteral, EdgeType, PrimitiveSet, SiteDos
 
 ABUTTING_RAMPS = (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
 STONE_WALL_TYPES = ("dressed_stone_retained", "internal_masonry")
-SOLID_RAMP_BATTER = 0.10  # each side of a solid stone ramp leans in 1:10
 UNRETAINED_SLOPE_SHARE = 0.80  # a loose side stands at this share of the angle of repose (FoS about 1.3)
 
 
@@ -50,7 +49,8 @@ def stone_ramp_section(
     Nobody would build that, so the walled section is used only while it takes less work than laying the
     whole ramp in stone (quarrying, placing and clearing all counted).
     """
-    walled, solid = stone_ramp_options(peak_m, road_width_m, run_m, road_fill_m3, wall_base_m)
+    batter = primitives.engine.solid_ramp_batter.central
+    walled, solid = stone_ramp_options(peak_m, road_width_m, run_m, road_fill_m3, wall_base_m, batter)
 
     def days(s: AbuttingRampSection) -> float:
         return ramp_worker_days(s.masonry_m3, s.fill_m3, primitives, corner)
@@ -70,18 +70,16 @@ def ramp_worker_days(
 
 
 def stone_ramp_options(
-    peak_m: float, road_width_m: float, run_m: float, road_fill_m3: float, wall_base_m: float
+    peak_m: float, road_width_m: float, run_m: float, road_fill_m3: float, wall_base_m: float, batter: float
 ) -> tuple[AbuttingRampSection, AbuttingRampSection]:
     """The same ramp as two retaining walls with fill, and as solid stone."""
     wall_m3 = 2.0 * (1.0 / 3.0) * 0.625 * wall_base_m * peak_m * run_m
-    solid_m3 = road_fill_m3 + run_m * SOLID_RAMP_BATTER * peak_m**2 / 3.0
+    solid_m3 = road_fill_m3 + run_m * batter * peak_m**2 / 3.0
     return (
         AbuttingRampSection(
             False, road_fill_m3, wall_m3, road_width_m + 2.0 * wall_base_m, road_width_m + 0.5 * wall_base_m
         ),
-        AbuttingRampSection(
-            True, 0.0, solid_m3, road_width_m + 2.0 * SOLID_RAMP_BATTER * peak_m, road_width_m
-        ),
+        AbuttingRampSection(True, 0.0, solid_m3, road_width_m + 2.0 * batter * peak_m, road_width_m),
     )
 
 
@@ -155,5 +153,5 @@ def side_width_m(
         phi = math.radians(primitives.ramp_angle_of_repose_deg.pick(corner))
         return height_m / math.tan(UNRETAINED_SLOPE_SHARE * phi)
     if solid:
-        return height_m * SOLID_RAMP_BATTER
+        return height_m * primitives.engine.solid_ramp_batter.central
     return wall_base_width_m(height_m, wall_type, site, primitives, corner)

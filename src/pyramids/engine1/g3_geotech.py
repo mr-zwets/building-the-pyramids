@@ -71,6 +71,15 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
         c_end = site.courses[phase.course_end - 1]
         h_ramp = c_end.z_top_m
 
+        if phase.edge_type == EdgeType.INTEGRATED_EDGE_RAMP:  # v4.21
+            road_m = max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
+            g3_violations.append(
+                soft(
+                    f"Phase '{phase.name}': the wall behind the open channel, up to "
+                    f"{road_m * g1.tan_pyr_site:.1f} m high, is not checked for strength"
+                )
+            )
+
         if phase.edge_type in (
             EdgeType.STRAIGHT_RAMP,
             EdgeType.SPIRAL_RAMP,
@@ -118,7 +127,9 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
                     )
                     solid_stone = sec.solid
                     if sec.solid:
-                        fos_wall, toe_mpa = solid_ramp_stability(h_eff, road_w, rho_core, g)
+                        fos_wall, toe_mpa = solid_ramp_stability(
+                            h_eff, road_w, rho_core, g, primitives.engine.solid_ramp_batter.central
+                        )
                         g3_violations.append(
                             soft(
                                 f"Phase '{phase.name}': a dry-laid stone ramp {h_ramp:.0f} m high is checked as one "
@@ -213,7 +224,9 @@ def evaluate_g3(ctx: GateContext, g1: G1Result) -> G3Result:
             )
             fos_meg, toe_meg = gw_meg.min_fos, gw_meg.toe_bearing_mpa
             if g1.granite_ramp is not None and g1.granite_ramp.section.solid:
-                fos_meg, toe_meg = solid_ramp_stability(peak_meg, mp.corridor_width_m, rho_core, g)
+                fos_meg, toe_meg = solid_ramp_stability(
+                    peak_meg, mp.corridor_width_m, rho_core, g, primitives.engine.solid_ramp_batter.central
+                )
                 g3_violations.append(
                     soft(
                         f"Granite ramp: a dry-laid stone ramp {z_g3_meg:.0f} m high is checked as one rigid block "

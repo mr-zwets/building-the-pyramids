@@ -27,6 +27,7 @@ from pyramids.engine2.quarry import (
     GraniteRamp,
     feeds_phase_above,
     ramp_top_phase,
+    reuse_from_course,
     same_ramp_below,
     separate_granite_ramp,
 )
@@ -55,6 +56,7 @@ class G1Result:
     temp_lift_energy_j: float
     total_temp_vol: float
     ramp_growth_m3: list[float]  # stone and rubble each course adds to the ramps
+    ramp_stone_on_lanes_kg: tuple[float, ...]  # by course: stone for the ramp then in use
 
 
 def _rubble_fill_m3(
@@ -122,6 +124,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
     ramp_rubble_vol = 0.0
     reuse_wanted: dict[int, tuple[float, float]] = {}  # by top course: fill and stone the plan wants to reuse
     recycled_by_top: dict[int, float] = {}
+    first_use: dict[int, int] = {}  # first course that can use a ramp's stone, by its top course
     recycled_by_ramp: dict[str, float] = {}
     in_sink: dict[str, float] = {}  # all phases that use the same heap (v4.20)
     ramp_surface_area_m2 = 0.0
@@ -141,6 +144,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
 
     phase_runs: dict[str, tuple[float, float, float, float, bool]] = {}
     ramp_growth = [0.0] * len(site.courses)
+    ramp_stone_on_lanes_kg = [0.0] * len(site.courses)
     for phase in plan.lifting_phases:
         vol, mas_v, surf_a, run_m, fits_plateau = _phase_temp_volume_and_masonry(
             phase, site, primitives, corner, lower_ramp_z_by_face
@@ -151,7 +155,11 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         # One ground ramp described in several phases: the taller one already contains the lower one
         lower = same_ramp_below(plan, phase)
         if lower is not None:
-            low_vol, low_mas, low_area = phase_runs[lower.name][:3]
+            # Only the new layer, at this phase's own width (v4.21)
+            lower = phase.model_copy(update={"name": lower.name, "course_end": lower.course_end})
+            low_vol, low_mas, low_area = _phase_temp_volume_and_masonry(
+                lower, site, primitives, corner, lower_ramp_z_by_face
+            )[:3]
             rubble_v -= _rubble_fill_m3(lower, low_vol - low_mas, site, primitives, corner)
             vol, mas_v, surf_a = (
                 max(0.0, vol - low_vol),
@@ -161,6 +169,11 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             rubble_v = max(0.0, rubble_v)
             z_from = site.courses[lower.course_end - 1].z_top_m
         _add_growth(ramp_growth, site, phase, z_from, mas_v + rubble_v)
+        if mas_v + rubble_v > 0.0:
+            own_kg = [0.0] * len(site.courses)
+            _add_growth(own_kg, site, phase, z_from, mas_v * ctx.rho_core + rubble_v * rho_fill)
+            for i in range(phase.course_start - 1, phase.course_end):
+                ramp_stone_on_lanes_kg[i] = own_kg[i]
         total_temp_vol += vol
         ramp_masonry_vol += mas_v
         ramp_rubble_vol += rubble_v
@@ -183,6 +196,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         recycled_vol += rec
         wanted, stone_wanted = reuse_wanted.get(whole_ramp.course_end, (0.0, 0.0))
         reuse_wanted[whole_ramp.course_end] = (wanted + vol * rec_frac, stone_wanted + mas_v * rec_frac)
+        first_use[whole_ramp.course_end] = reuse_from_course(plan, site, whole_ramp)
         recycled_by_top[whole_ramp.course_end] = recycled_by_top.get(whole_ramp.course_end, 0.0) + rec
         disposed_vol += disp
 
@@ -216,7 +230,7 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
 
     # Stone in the reused fill, for each ramp as a whole: the 30% limit cuts all its parts alike
     reuse_credits = tuple(
-        (top + 1, recycled_by_top[top] * stone / fill)
+        (first_use[top], recycled_by_top[top] * stone / fill)
         for top, (fill, stone) in reuse_wanted.items()
         if stone > 0.0
     )
@@ -316,4 +330,5 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
         temp_lift_energy_j=temp_lift_energy_j,
         total_temp_vol=total_temp_vol,
         ramp_growth_m3=ramp_growth,
+        ramp_stone_on_lanes_kg=tuple(ramp_stone_on_lanes_kg),
     )

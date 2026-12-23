@@ -11,7 +11,6 @@ from pyramids.bounds.closed_form import (
 )
 from pyramids.bounds.ground_ramp import (
     ABUTTING_RAMPS,
-    SOLID_RAMP_BATTER,
     STONE_WALL_TYPES,
     UNRETAINED_SLOPE_SHARE,
     abutting_stone_section,
@@ -85,11 +84,13 @@ def _rope_derating_factor(
 SOLID_RAMP_LATERAL_G = 0.10  # sideways load used for its overturning check
 
 
-def solid_ramp_stability(z_top_m: float, road_width_m: float, rho: float, g: float) -> tuple[float, float]:
+def solid_ramp_stability(
+    z_top_m: float, road_width_m: float, rho: float, g: float, batter: float
+) -> tuple[float, float]:
     """(overturning FoS under a sideways load, toe pressure in MPa) of a solid stone ramp."""
     h = max(z_top_m, 0.5)
-    base = road_width_m + 2.0 * SOLID_RAMP_BATTER * h
-    weight = rho * g * h * (road_width_m + SOLID_RAMP_BATTER * h)
+    base = road_width_m + 2.0 * batter * h
+    weight = rho * g * h * (road_width_m + batter * h)
     eccentricity = SOLID_RAMP_LATERAL_G * 0.5 * h
     fos = 0.5 * base / eccentricity
     x_res = max(0.05, 0.5 * base - eccentricity)
@@ -296,12 +297,34 @@ def lever_run_start(plan: ConstructionPlan, phase: LiftingPhase) -> int:
     return start
 
 
+WINDING_RAMPS = (EdgeType.SPIRAL_RAMP, EdgeType.INTERNAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP)
+
+
+def sides_reached(plan: ConstructionPlan, first_course: int) -> set[str]:
+    """Sides of the pyramid where blocks arrive for a method that starts at this course (v4.21).
+
+    From the ground every side can be reached. A ramp that winds round the pyramid passes them all; anything
+    else delivers only on its own sides.
+    """
+    every = {"north", "east", "south", "west"}
+    below = [p for p in plan.lifting_phases if p.course_end < first_course]
+    if not below or below[-1].edge_type in WINDING_RAMPS:
+        return every
+    return set(below[-1].active_faces)
+
+
+def lever_faces(plan: ConstructionPlan, phase: LiftingPhase) -> int:
+    """Sides on which these levers get blocks; at least one."""
+    return max(1, len(set(phase.active_faces) & sides_reached(plan, lever_run_start(plan, phase))))
+
+
 def lever_stations(
     phase: LiftingPhase,
     course: int,
     side_length_m: float,
     crew_pool: int,
     run_start: int | None = None,
+    n_faces: int | None = None,
 ) -> tuple[int, int, float]:
     """Lanes of levers at a course, the people a full lane needs, and the pace of a lane (1 = full crews).
 
@@ -311,7 +334,8 @@ def lever_stations(
     """
     first = phase.course_start if run_start is None else run_start
     people_per_lane = (course - first + 1) * LEVER_CREW_PER_STEP
-    room = max(1, int(len(phase.active_faces) * side_length_m / LEVER_LANE_SPACING_M))
+    faces = len(phase.active_faces) if n_faces is None else n_faces
+    room = max(1, int(faces * side_length_m / LEVER_LANE_SPACING_M))
     lanes = min(room, max(1, crew_pool // people_per_lane))
     return lanes, people_per_lane, min(1.0, crew_pool / people_per_lane)
 
