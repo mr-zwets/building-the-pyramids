@@ -160,7 +160,7 @@ def _simulate_single_course_des(
             240.0 if phase.edge_type == EdgeType.FLANK_TRACK else 260.0,
         )
 
-    if phase.lanes_down == 0 and phase.edge_type not in (EdgeType.WATER_LOCK, EdgeType.LEVER_TIER):
+    if phase.lanes_down == 0 and phase.edge_type in KINEMATIC_RAMPS:  # v4.23
         base_service_s *= 2.38
         corner_dwell_s *= 2.38
 

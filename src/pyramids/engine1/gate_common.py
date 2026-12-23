@@ -310,9 +310,21 @@ def roads_reaching(plan: ConstructionPlan, first_course: int) -> tuple[int, set[
     below = [p for p in plan.lifting_phases if p.course_end < first_course]
     if not below:
         return 4, every
-    if below[-1].edge_type in WINDING_RAMPS:
-        return min(4, _ramp_channels(below[-1])), every
-    return len(set(below[-1].active_faces)), set(below[-1].active_faces)
+    last = below[-1]
+    own: set[str] = set(last.active_faces)
+    # Ramps on the ground, and tracks up the face: those are charged from the ground up on each side
+    if last.edge_type not in WINDING_RAMPS and last.edge_type not in (
+        EdgeType.LEVER_TIER,
+        EdgeType.ZIGZAG_RAMP,
+    ):
+        return len(own), own
+    # It cannot pass on more than it gets itself (v4.23)
+    supplied, sides = roads_reaching(plan, last.course_start)
+    if last.edge_type in WINDING_RAMPS:
+        return min(supplied, _ramp_channels(last)), every
+    if last.edge_type == EdgeType.LEVER_TIER:
+        return min(supplied, len(own & sides)), own & sides
+    return min(supplied, len(own)), own
 
 
 def roads_without_supply(plan: ConstructionPlan, phase: LiftingPhase) -> int:
@@ -321,7 +333,7 @@ def roads_without_supply(plan: ConstructionPlan, phase: LiftingPhase) -> int:
     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTERNAL_RAMP):
         starts, usable = min(4, _ramp_channels(phase)), count  # may start on any side
     else:
-        starts = len(set(phase.active_faces))
+        starts = min(4, _ramp_channels(phase))
         usable = min(count, len(set(phase.active_faces) & sides))
     return max(0, starts - usable)
 

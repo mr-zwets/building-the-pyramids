@@ -19,7 +19,7 @@ from pyramids.core.schemas import (
     SiteDossier,
     StochasticSummary,
 )
-from pyramids.engine2.ramp_kinematics import _ramp_channels
+from pyramids.engine2.ramp_kinematics import KINEMATIC_RAMPS, _ramp_channels
 from pyramids.engine2.schedule import BuildSchedule
 
 # P90 of 100 runs moved by about 0.7 years with the seed
@@ -47,8 +47,9 @@ def run_stochastic_shocks(
     hauling = [
         p for p in plan.lifting_phases if p.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
     ]
+    shared = [p for p in hauling if p.edge_type in KINEMATIC_RAMPS]  # tracks pay for up and back (v4.23)
     min_lanes = min((p.lanes_up * _ramp_channels(p) for p in hauling), default=2)
-    has_single_lane_bidir = any(p.lanes_down == 0 for p in hauling)
+    has_single_lane_bidir = any(p.lanes_down == 0 for p in shared)
     brittleness = 1.35 if (min_lanes == 1 or has_single_lane_bidir) else 1.0
 
     is_arid = plan.disputed_assumptions.climate_regime == "late_ahp_arid"

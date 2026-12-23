@@ -275,7 +275,7 @@ def quarry_haul_distance_m(
         "south": (a * abs(a) + b * abs(b)) / (2.0 * extent),
         "east": math.hypot(middle + half, foot + half),
         "west": math.hypot(middle + half, foot + half),
-        "north": middle + 2.0 * half + foot,
+        "north": math.hypot(middle, half) + 2.0 * half + math.hypot(half, foot),  # round the base (v4.23)
     }
     if ramp.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTERNAL_RAMP):
         starts = sorted(by_side.values())[
@@ -371,7 +371,8 @@ def check_quarry_stone(
     per_m3 = rework_mult * (1.0 + WASTE_FRACTION)
 
     foot = overlap = 0.0
-    under: dict[str, tuple[float, float, bool]] = {}  # by ramp: rock under it, its top, whether it stays
+    # By ramp and by whether that part stays: rock under it, its top (v4.23)
+    under: dict[tuple[str, bool], tuple[float, float]] = {}
     for ramp in _south_ramps(plan, site, primitives, corner):
         ramp_foot = ramp_foot_m(ramp.top_m, ramp.grade, face_tan)
         inside = min(max(0.0, ramp_foot - edge_m), quarry.north_south_extent_m)
@@ -385,21 +386,26 @@ def check_quarry_stone(
         foot = max(foot, ramp_foot)
         overlap = max(overlap, inside)
         # Parts of one ramp lie inside each other; separate ramps stand side by side (v4.22)
-        if inside * width * quarry.mean_depth_m > under.get(ramp.whole, (0.0, 0.0, True))[0]:
-            under[ramp.whole] = (inside * width * quarry.mean_depth_m, ramp.top_m, ramp.to_the_end)
+        part = (ramp.whole, ramp.to_the_end)
+        if inside * width * quarry.mean_depth_m > under.get(part, (0.0, 0.0))[0]:
+            under[part] = (inside * width * quarry.mean_depth_m, ramp.top_m)
 
     need_total = (core_m3 + ramp_masonry_m3) * per_m3 + rubble_dug_m3
     # At the end, and at the moment each ramp that is taken down earlier has done its work
-    blocked = sum(m3 for m3, _, to_the_end in under.values() if to_the_end)
+    blocked = sum(m3 for (_, stays), (m3, _) in under.items() if stays)
     need_standing = need_total
-    for _, standing_top_m, stays in under.values():
+    for (_, stays), (_, standing_top_m) in under.items():
         if stays:
             continue
         above = sum(c.core_volume_m3 for c in site.courses if c.z_bottom_m >= standing_top_m - 1e-6)
         above_core = above * (1.0 - site.internal_void_and_porosity_fraction.pick(bedrock_corner))
         # Reused ramp stone is already left out of core_m3, and it is laid above the ramp
         need_then = need_total - max(0.0, above_core - reused_ramp_stone_m3) * per_m3
-        blocked_then = sum(m3 for m3, top_m, end in under.values() if end or top_m >= standing_top_m - 1e-6)
+        standing: dict[str, float] = {}  # parts of one ramp lie inside each other
+        for (whole, end), (m3, top_m) in under.items():
+            if end or top_m >= standing_top_m - 1e-6:
+                standing[whole] = max(standing.get(whole, 0.0), m3)
+        blocked_then = sum(standing.values())
         if blocked_then + need_then > blocked + need_standing:
             blocked, need_standing = blocked_then, need_then
     return QuarryStoneCheck(

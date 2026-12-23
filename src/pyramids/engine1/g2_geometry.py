@@ -32,7 +32,12 @@ from pyramids.engine1.gate_common import (
     roads_reaching,
     roads_without_supply,
 )
-from pyramids.engine2.quarry import ramp_top_phase, road_width_m, stands_beside_granite_ramp
+from pyramids.engine2.quarry import (
+    ramp_top_phase,
+    road_width_m,
+    separate_granite_ramp_top_m,
+    stands_beside_granite_ramp,
+)
 from pyramids.engine2.ramp_kinematics import _ramp_channels, pad_places
 
 
@@ -196,6 +201,7 @@ def granite_delivery(plan: ConstructionPlan, site: SiteDossier) -> tuple[EdgeTyp
     if (
         mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
         and 0.0 < mp.grade_tan_theta <= steepest.grade_tan_theta
+        and (by in ABUTTING_RAMPS or separate_granite_ramp_top_m(plan, site) > 0.0)  # v4.23
     ):
         return None  # a machine on its own slope is already checked all the way from the ground
     return steepest.edge_type, steepest.grade_tan_theta, min(roads_m)

@@ -802,15 +802,15 @@
    "rule": "G7: Coupled headcount ({} incl. {} earthworks & {} support/water/guards) exceeds peak_workforce cap ({})",
    "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 30074,
-   "fails": 30073
+   "passes": 30213,
+   "fails": 30212
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
-   "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 14011,
-   "fails": 14010
+   "passes": 9954,
+   "fails": 9953
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",

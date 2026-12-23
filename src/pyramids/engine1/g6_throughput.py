@@ -14,6 +14,7 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine1.g1_mass import G1Result
+from pyramids.engine1.g2_geometry import CARRYING_RAMPS
 from pyramids.engine1.g4_rigging import G4Result
 from pyramids.engine1.g5_traction import G5Result
 from pyramids.engine1.gate_common import (
@@ -172,6 +173,7 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     haul_m_weighted = 0.0
     ramp_stone_days = 0.0
     course_work: list[CourseWork] = []
+    top_lane_rate: dict[str, float] = {}  # blocks a day each phase can bring at the last course so far
     # Stone left out for an open channel is lifted later, as refill, not with its course
     refilled_later = {p.name: _notch_share(p, ctx, g1.tan_pyr_site) for p in plan.lifting_phases}
 
@@ -271,8 +273,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         lever_relay_staff = 0
         lever_one_lane = 0
         haul_people_s = 0.0  # person-seconds per block, only where people pull directly up a ramp
-        # Levers and water locks send no empty sledges back down the same lane
-        returns_empty = phase.edge_type not in (EdgeType.LEVER_TIER, EdgeType.WATER_LOCK)
+        # Empty sledges share the lane on ramps only; tracks up the face already pay for up and back (v4.23)
+        returns_empty = phase.edge_type in KINEMATIC_RAMPS
         bidir_factor = 0.42 if phase.lanes_down == 0 and returns_empty else 1.0
 
         p_hum_w = primitives.human_sustained_power_w.pick(corner) * labor_prof.power_multiplier
@@ -365,6 +367,13 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             eff_avail = min(eff_avail, 0.78)
         rework_div = 1.0 + labor_prof.breakage_rework_rate
         lane_blocks_day = (lanes * bidir_factor * eff_avail * (net_daily_s / headway_s)) / rework_div
+        if (
+            phase.edge_type == EdgeType.LEVER_TIER
+        ):  # levers get no more blocks than the way below brings (v4.23)
+            feeder = [p for p in plan.lifting_phases if p.course_end < lever_run_start(plan, phase)]
+            if feeder:
+                lane_blocks_day = min(lane_blocks_day, top_lane_rate[feeder[-1].name])
+        top_lane_rate[phase.name] = lane_blocks_day
 
         # Workforce energy/hauling cap (properly distinguishes single-shift vs 2-shift headcount!)
         avail_stack_workers_total = int(
@@ -491,7 +500,12 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             if meg_na_params is not None:  # a machine is never faster than its own cycle (v4.21)
                 cycles = 1
                 if meg_na_params.cycle_rise_m is not None:
-                    from_m = mp.handover_elevation_m if mp.handover_elevation_m < meg.elevation_z_m else 0.0
+                    # A ramp must bring the beam to the handover point, or the machine starts at the ground (v4.23)
+                    handed_over = (
+                        mp.delivery_mechanism in CARRYING_RAMPS
+                        and mp.handover_elevation_m < meg.elevation_z_m
+                    )
+                    from_m = mp.handover_elevation_m if handed_over else 0.0
                     cycles = max(1, math.ceil((meg.elevation_z_m - from_m) / meg_na_params.cycle_rise_m))
                 days_per_beam = max(days_per_beam, cycles * meg_na_params.cycle_time_s / net_daily_s)
             granite_days += meg.count * days_per_beam

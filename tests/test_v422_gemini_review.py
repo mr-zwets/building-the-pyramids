@@ -208,7 +208,7 @@ def test_a_road_from_the_north_is_supplied_from_further_away() -> None:
         plan = _phase(SEQUENCER, 0, active_faces=[side])
         return quarry_haul_distance_m(plan, SITE, plan.lifting_phases[0], 10.0)
 
-    assert distance("north") - distance("south") == pytest.approx(SITE.courses[0].side_length_m)
+    assert distance("north") - distance("south") > SITE.courses[0].side_length_m  # round the base (v4.23)
     assert set(road.active_faces) == {"north", "south"}
 
 

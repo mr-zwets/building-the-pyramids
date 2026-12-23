@@ -312,14 +312,14 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 24.05,
-        "p90_years": 29.21,
-        "on_time_probability": 0.611,
-        "headcount": 11079,
+        "years_base": 24.03,
+        "p90_years": 29.19,
+        "on_time_probability": 0.613,
+        "headcount": 11161,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 12860.2,
-        "energy_tj": 11.12,
+        "energy_tj": 11.39,
         "failing_gates": [
           "G2"
         ],
