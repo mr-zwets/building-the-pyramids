@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v4.7 (crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+  "simulator_version": "v4.8 (turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",

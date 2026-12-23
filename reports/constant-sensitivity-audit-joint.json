@@ -120,9 +120,9 @@
   "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 12.52,
-   "years_p50": 14.94,
-   "years_p90": 19.07,
+   "years_p10": 12.57,
+   "years_p50": 15.17,
+   "years_p90": 19.39,
    "fail_gate_counts": {
     "G2": 400,
     "G7": 400
@@ -131,9 +131,9 @@
   "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 16.21,
-   "years_p50": 18.73,
-   "years_p90": 22.79,
+   "years_p10": 16.27,
+   "years_p50": 19.37,
+   "years_p90": 23.06,
    "fail_gate_counts": {
     "G3": 400
    }
@@ -151,22 +151,24 @@
   },
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": {
    "baseline": "CONDITIONAL",
-   "pass_fraction": 0.9525,
-   "years_p10": 15.75,
-   "years_p50": 18.39,
-   "years_p90": 21.57,
+   "pass_fraction": 0.94,
+   "years_p10": 15.84,
+   "years_p50": 19.34,
+   "years_p90": 24.23,
    "fail_gate_counts": {
-    "G7": 19
+    "G6": 6,
+    "G7": 24
    }
   },
   "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": {
    "baseline": "CONDITIONAL",
-   "pass_fraction": 0.9975,
-   "years_p10": 17.41,
-   "years_p50": 20.08,
-   "years_p90": 24.27,
+   "pass_fraction": 0.995,
+   "years_p10": 17.7,
+   "years_p50": 20.8,
+   "years_p90": 24.82,
    "fail_gate_counts": {
-    "G7": 1
+    "G6": 1,
+    "G7": 2
    }
   },
   "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml": {
@@ -180,11 +182,13 @@
   "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 16.07,
-   "years_p50": 18.85,
-   "years_p90": 21.87,
+   "years_p10": 15.94,
+   "years_p50": 19.71,
+   "years_p90": 25.09,
    "fail_gate_counts": {
-    "G2": 400
+    "G2": 400,
+    "G6": 13,
+    "G7": 13
    }
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
@@ -203,49 +207,49 @@
   "plans/baselines/02-hybrid-external-ramp.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 24.1,
-   "years_p50": 28.78,
-   "years_p90": 36.09,
+   "years_p10": 21.7,
+   "years_p50": 30.57,
+   "years_p90": 44.98,
    "fail_gate_counts": {
     "G3": 400,
-    "G6": 250,
-    "G7": 253
+    "G6": 254,
+    "G7": 255
    }
   },
   "plans/baselines/03-hatnub-steep-ramp.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 27.09,
-   "years_p50": 33.66,
-   "years_p90": 42.0,
+   "years_p10": 26.3,
+   "years_p50": 34.38,
+   "years_p90": 45.62,
    "fail_gate_counts": {
     "G2": 95,
     "G3": 400,
     "G4": 45,
-    "G6": 362,
-    "G7": 362
+    "G6": 353,
+    "G7": 353
    }
   },
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 21.36,
-   "years_p50": 25.47,
-   "years_p90": 31.49,
+   "years_p10": 20.71,
+   "years_p50": 26.56,
+   "years_p90": 34.88,
    "fail_gate_counts": {
     "G2": 95,
     "G3": 400,
     "G4": 53,
-    "G6": 144,
-    "G7": 144
+    "G6": 190,
+    "G7": 190
    }
   },
   "plans/baselines/04-houdin-internal-spiral.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 81.48,
-   "years_p50": 99.69,
-   "years_p90": 128.07,
+   "years_p10": 74.2,
+   "years_p50": 105.79,
+   "years_p90": 146.1,
    "fail_gate_counts": {
     "G2": 8,
     "G3": 400,
@@ -258,14 +262,14 @@
   "plans/baselines/04b-houdin-steelman-2shift.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.13,
-   "years_p10": 26.01,
-   "years_p50": 32.7,
-   "years_p90": 42.98,
+   "years_p10": 25.39,
+   "years_p50": 34.18,
+   "years_p90": 47.19,
    "fail_gate_counts": {
     "G2": 28,
     "G4": 53,
-    "G6": 340,
-    "G7": 340
+    "G6": 339,
+    "G7": 339
    }
   },
   "plans/baselines/05-scheuring-counterweight.yaml": {
@@ -296,25 +300,29 @@
   },
   "plans/baselines/06-rosell-roig-edge-ramp.yaml": {
    "baseline": "HARD_FAIL",
-   "pass_fraction": 0.065,
-   "years_p10": 15.61,
-   "years_p50": 18.8,
-   "years_p90": 21.94,
+   "pass_fraction": 0.0625,
+   "years_p10": 15.62,
+   "years_p50": 20.02,
+   "years_p90": 27.31,
    "fail_gate_counts": {
     "G2": 365,
-    "G5": 96
+    "G5": 96,
+    "G6": 42,
+    "G7": 42
    }
   },
   "plans/baselines/06b-rosell-roig-steelman.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 15.43,
-   "years_p50": 18.37,
-   "years_p90": 21.6,
+   "years_p10": 15.35,
+   "years_p50": 19.75,
+   "years_p90": 26.38,
    "fail_gate_counts": {
     "G2": 400,
     "G4": 53,
-    "G5": 53
+    "G5": 53,
+    "G6": 34,
+    "G7": 34
    }
   },
   "plans/baselines/07-herodotus-levers-only.yaml": {
@@ -394,46 +402,48 @@
   "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 14.2,
-   "years_p50": 17.31,
-   "years_p90": 22.11,
+   "years_p10": 14.33,
+   "years_p50": 17.58,
+   "years_p90": 22.8,
    "fail_gate_counts": {
     "G2": 400,
-    "G7": 88
+    "G6": 16,
+    "G7": 118
    }
   },
   "plans/wildcards/wildcard-arid-oxen-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 16.1,
-   "years_p50": 18.61,
-   "years_p90": 22.62,
+   "years_p10": 16.14,
+   "years_p50": 19.25,
+   "years_p90": 23.07,
    "fail_gate_counts": {
     "G3": 400
    }
   },
   "plans/wildcards/wildcard-desert-minimalist-v1.yaml": {
    "baseline": "HARD_FAIL",
-   "pass_fraction": 0.0,
-   "years_p10": 19.11,
-   "years_p50": 22.18,
-   "years_p90": 27.03,
+   "pass_fraction": 0.0025,
+   "years_p10": 19.23,
+   "years_p50": 22.69,
+   "years_p90": 27.14,
    "fail_gate_counts": {
     "G2": 228,
     "G5": 59,
-    "G7": 400
+    "G6": 1,
+    "G7": 397
    }
   },
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 27.75,
-   "years_p50": 34.32,
-   "years_p90": 43.52,
+   "years_p10": 24.95,
+   "years_p50": 36.34,
+   "years_p90": 50.85,
    "fail_gate_counts": {
     "G3": 400,
-    "G6": 371,
-    "G7": 371
+    "G6": 329,
+    "G7": 329
    }
   },
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
@@ -450,11 +460,13 @@
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 16.4,
-   "years_p50": 18.97,
-   "years_p90": 22.29,
+   "years_p10": 16.38,
+   "years_p50": 19.85,
+   "years_p90": 23.7,
    "fail_gate_counts": {
-    "G2": 400
+    "G2": 400,
+    "G6": 3,
+    "G7": 4
    }
   },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
@@ -471,23 +483,25 @@
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 13.29,
-   "years_p50": 16.03,
-   "years_p90": 20.73,
+   "years_p10": 13.65,
+   "years_p50": 16.41,
+   "years_p90": 21.14,
    "fail_gate_counts": {
     "G2": 400,
     "G3": 400,
-    "G7": 179
+    "G7": 186
    }
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 18.36,
-   "years_p50": 21.33,
-   "years_p90": 24.59,
+   "years_p10": 18.34,
+   "years_p50": 22.1,
+   "years_p90": 27.26,
    "fail_gate_counts": {
-    "G2": 400
+    "G2": 400,
+    "G6": 45,
+    "G7": 46
    }
   },
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
@@ -504,13 +518,14 @@
   "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
-   "years_p10": 17.76,
-   "years_p50": 20.55,
-   "years_p90": 24.51,
+   "years_p10": 17.91,
+   "years_p50": 21.35,
+   "years_p90": 25.11,
    "fail_gate_counts": {
     "G2": 400,
     "G3": 400,
-    "G7": 198
+    "G6": 5,
+    "G7": 202
    }
   }
  },
@@ -540,45 +555,45 @@
   "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml": [
    [
     "quarrymen_per_m_face",
-    0.1523
+    0.1161
    ],
    [
     "hauler_rank_pitch_m",
-    -0.1197
+    -0.0979
+   ],
+   [
+    "camp_support_ratio",
+    0.0954
    ],
    [
     "meg_file_spacing_m",
-    -0.1154
-   ],
-   [
-    "ramp_turn_90_dwell_s",
-    -0.1069
+    -0.0703
    ],
    [
     "earthwork_crew_frac",
-    0.0965
+    0.068
    ]
   ],
   "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml": [
    [
-    "hauler_rank_pitch_m",
-    -0.2497
-   ],
-   [
-    "ramp_turn_180_dwell_s",
-    -0.2479
-   ],
-   [
-    "quarrymen_per_m_face",
-    -0.2396
-   ],
-   [
     "gallery_sheave_width_frac",
-    0.2356
+    0.2218
+   ],
+   [
+    "earthwork_m3_worker_masonry",
+    0.1951
    ],
    [
     "earthwork_m3_worker_loose",
-    -0.2356
+    -0.1932
+   ],
+   [
+    "earthwork_crew_frac",
+    -0.1763
+   ],
+   [
+    "lever_stack_workforce_frac",
+    -0.1731
    ]
   ],
   "plans/baselines/09-green-sahara-elephants.yaml": [

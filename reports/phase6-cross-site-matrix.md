@@ -1,6 +1,6 @@
-# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.7)
+# Phase 6 Cross-Site Validation Matrix (11 Monuments, Simulator v4.8)
 
-Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and is evaluated through Simulator v4.7 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).
+Generated deterministically via `uv run pyramids phase6`. Zero engine edits between sites: every monument plugs in purely via `evidence/sites/<site_id>/site.yaml` + `courses.csv` and is evaluated through Simulator v4.8 (Gates `G1–G7`, 2D Micro-DES, 100 correlated shocks).
 
 ## 1. Cross-Site Generalization Matrix (7 Egyptian Pyramids + Giza Temples + 3 Megalithic Stress Tests)
 
