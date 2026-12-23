@@ -1,0 +1,36 @@
+{
+  "his_time_covers": "unclear",
+  "rock_core_m3": 0.0,
+  "configurations": [
+    {
+      "name": "config-A",
+      "plan": "config-A.yaml",
+      "sledge": {
+        "mass_kg": 2267.96,
+        "grade": 0.1051,
+        "mu_k": 0.2,
+        "pull_n": 300
+      }
+    },
+    {
+      "name": "config-B",
+      "plan": "config-B.yaml",
+      "sledge": {
+        "mass_kg": 2267.96,
+        "grade": 0.12278,
+        "mu_k": 0.2,
+        "pull_n": 300
+      }
+    },
+    {
+      "name": "config-C",
+      "plan": "config-C.yaml",
+      "sledge": {
+        "mass_kg": 2267.96,
+        "grade": 0.14054,
+        "mu_k": 0.2,
+        "pull_n": 300
+      }
+    }
+  ]
+}

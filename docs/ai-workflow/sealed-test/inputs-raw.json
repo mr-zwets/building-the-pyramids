@@ -1,0 +1,397 @@
+{
+ "source": "Figshare collection 10.6084/m9.figshare.c.8341519, article 31565956, file 62507431 (PDF, supplementary information)",
+ "configurations": [
+  {
+   "name": "config-A",
+   "inputs": {
+    "slope": {
+     "value": 6,
+     "unit": "deg",
+     "source": "Table S9.2",
+     "status": "input"
+    }
+   }
+  },
+  {
+   "name": "config-B",
+   "inputs": {
+    "slope": {
+     "value": 7,
+     "unit": "deg",
+     "source": "Table S9.2, Table S3.2",
+     "status": "input",
+     "note": "his baseline"
+    }
+   }
+  },
+  {
+   "name": "config-C",
+   "inputs": {
+    "slope": {
+     "value": 8,
+     "unit": "deg",
+     "source": "Table S9.2",
+     "status": "input"
+    }
+   }
+  }
+ ],
+ "common_inputs_all_configurations": {
+  "pyramid_base": {
+   "value": 230.363,
+   "unit": "m",
+   "source": "Table S3.1",
+   "status": "input",
+   "note": "printed as '230363 m'; read as 230.363 m (decimal point missing)"
+  },
+  "pyramid_height": {
+   "value": 146.5,
+   "unit": "m",
+   "source": "Table S3.1",
+   "status": "input"
+  },
+  "face_angle": {
+   "value": 51.84,
+   "unit": "deg",
+   "source": "Table S3.1",
+   "status": "input"
+  },
+  "course_height": {
+   "value": 0.71,
+   "unit": "m",
+   "source": "Table S3.1",
+   "status": "input",
+   "note": "the same for every course; courses are numbered from 0"
+  },
+  "block_width_square_base": {
+   "value": 1.27,
+   "unit": "m",
+   "source": "Table S3.1",
+   "status": "input"
+  },
+  "block_mass": {
+   "value": 2267.96,
+   "unit": "kg",
+   "source": "Table S3.1",
+   "status": "input",
+   "note": "also written as 2.27 t"
+  },
+  "block_density_for_stress_model": {
+   "value": 2600,
+   "unit": "kg/m3",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "friction_coefficient": {
+   "value": 0.2,
+   "unit": "-",
+   "source": "Table S3.2, Table S9.2",
+   "status": "input",
+   "note": "wet sand; tested range 0.15-0.30 (Table S9.1)"
+  },
+  "gravity": {
+   "value": 9.81,
+   "unit": "m/s2",
+   "source": "section S4",
+   "status": "input"
+  },
+  "pull_per_worker_range": {
+   "value": [
+    200,
+    300
+   ],
+   "unit": "N",
+   "source": "Table S3.2, caption of Table S9.2",
+   "status": "input"
+  },
+  "pull_per_worker_single_value": {
+   "value": 300,
+   "unit": "N",
+   "source": "section S13, text",
+   "status": "input",
+   "note": "the only single value stated in words for limestone hauling, in the comparison of four ramp types that includes his edge ramp"
+  },
+  "channel_aperture": {
+   "value": "3 blocks wide x 6 courses high",
+   "unit": "-",
+   "source": "Fig. S2.1 caption",
+   "status": "input"
+  },
+  "channel_width": {
+   "value": 3.8,
+   "unit": "m",
+   "source": "Table S3.2",
+   "status": "input",
+   "note": "given for both the total ramp envelope and the useful haul lane"
+  },
+  "channel_height": {
+   "value": 4.26,
+   "unit": "m",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "lateral_clearance_per_side": {
+   "value": 0.35,
+   "unit": "m",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "ramp_speed_uphill": {
+   "value": 0.15,
+   "unit": "m/s",
+   "source": "Table S3.2",
+   "status": "input",
+   "note": "tested 0.12-0.18"
+  },
+  "terrace_speed": {
+   "value": 0.2,
+   "unit": "m/s",
+   "source": "Table S3.2",
+   "status": "input",
+   "note": "tested 0.16-0.24"
+  },
+  "corner_delay": {
+   "value": {
+    "median_min": 2.8,
+    "sigma": 0.35,
+    "distribution": "lognormal"
+   },
+   "unit": "min",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "cell_rule": {
+   "value": "1 team per cell",
+   "unit": "-",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "cell_length": {
+   "value": 18,
+   "unit": "m",
+   "source": "Table S3.2",
+   "status": "input",
+   "note": "team and sledge about 3 m plus 15 m buffer, as printed"
+  },
+  "team_layout": {
+   "value": "double file, 1.5 m spacing",
+   "unit": "-",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "working_day": {
+   "value": 10,
+   "unit": "h/day",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "working_week": {
+   "value": 6,
+   "unit": "days/week",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "seasonal_pauses": {
+   "value": "none",
+   "unit": "-",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "random_stops": {
+   "value": {
+    "mean_time_between_h": 6,
+    "repair_min": [
+     5,
+     12
+    ]
+   },
+   "unit": "h; min",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "monte_carlo": {
+   "value": {
+    "trials": 10000,
+    "seed": 42,
+    "speed_perturbation": "+-25% uniform"
+   },
+   "unit": "-",
+   "source": "Table S3.2",
+   "status": "input"
+  },
+  "ramp_phases": {
+   "value": [
+    {
+     "courses": [
+      0,
+      9
+     ],
+     "ramps": 16,
+     "as_printed": "12 up/4 down",
+     "height_m": [
+      0,
+      7.1
+     ]
+    },
+    {
+     "courses": [
+      10,
+      20
+     ],
+     "ramps": 8,
+     "as_printed": "6 up/2 down",
+     "height_m": [
+      7.1,
+      14.91
+     ]
+    },
+    {
+     "courses": [
+      21,
+      183
+     ],
+     "ramps": 4,
+     "as_printed": "3 up/1 down",
+     "height_m": [
+      14.91,
+      130.64
+     ]
+    },
+    {
+     "courses": [
+      184,
+      198
+     ],
+     "ramps": 2,
+     "as_printed": "2 up/down",
+     "height_m": [
+      130.64,
+      141.29
+     ]
+    },
+    {
+     "courses": [
+      199,
+      203
+     ],
+     "ramps": 1,
+     "as_printed": "1 up/down",
+     "height_m": [
+      141.29,
+      144.84
+     ]
+    }
+   ],
+   "unit": "-",
+   "source": "Table S9.3",
+   "status": "input",
+   "note": "heights are our arithmetic: course number x 0.71 m. The table is for the 7 degree design; the other slopes are described only as a change of slope from it"
+  },
+  "ramp_shape_by_phase": {
+   "value": "16 and 8 ramps: separate straight paths along the edges; 4 ramps and fewer: helical along the edges, turning 90 degrees at each corner",
+   "unit": "-",
+   "source": "Figs. S5.2, S5.3, section S4",
+   "status": "input"
+  },
+  "stop_rule": {
+   "value": "no further channel when the side is under lane width + 2 x clearance, or the stage height is under the channel height",
+   "unit": "-",
+   "source": "section S4",
+   "status": "input"
+  }
+ },
+ "design_options": {
+  "note": "Described as refinements. The text does not say that the timed design uses them.",
+  "parapet_variant": {
+   "value": {
+    "aperture": "4 blocks wide x 8 courses high",
+    "total_width_m": 4.5,
+    "lane_m": 3.8,
+    "height_m": 5.68,
+    "parapet_height_m": 0.71
+   },
+   "unit": "m",
+   "source": "Figs. S2.3, S6.1",
+   "status": "input"
+  },
+  "corner_platform": {
+   "value": {
+    "blocks": "4 x 4 x 9",
+    "size_m": [
+     5.64,
+     5.64,
+     6.0
+    ]
+   },
+   "unit": "m",
+   "source": "Fig. S6.2",
+   "status": "input"
+  }
+ },
+ "granite_model": {
+  "note": "Separate model for heavy stones; no registered test uses it.",
+  "ramp_slope": {
+   "value": [
+    3,
+    4
+   ],
+   "unit": "deg",
+   "source": "Table S10.5",
+   "status": "input"
+  },
+  "path_per_step": {
+   "value": "15 m ramp + 15 m terrace",
+   "unit": "m",
+   "source": "Table S10.5",
+   "status": "input"
+  },
+  "friction": {
+   "value": 0.2,
+   "unit": "-",
+   "source": "Table S10.5",
+   "status": "input",
+   "note": "range 0.15-0.30"
+  },
+  "seating_per_block": {
+   "value": 10,
+   "unit": "min",
+   "source": "Table S10.5",
+   "status": "input",
+   "note": "range 5-15"
+  },
+  "setup_per_course": {
+   "value": 3.0,
+   "unit": "h",
+   "source": "Table S10.5",
+   "status": "input",
+   "note": "range 2-4"
+  }
+ },
+ "unclear_withheld": [
+  "mean dispatch interval (headway), its tested range and its perturbation"
+ ],
+ "outcomes_withheld": [
+  "haulers per block",
+  "required force",
+  "ramp length",
+  "blocks per phase",
+  "years per phase and in total",
+  "rule used to compute the years",
+  "effect of each parameter on the duration",
+  "durations of quarrying, river transport, planning and pauses",
+  "share of omitted and refilled blocks",
+  "heights of the ramp turns",
+  "granite crews, work and times"
+ ],
+ "not_given": [
+  "setting crews and setting time per block",
+  "lanes up and down within one ramp (only ramps up and down)",
+  "return time of empty sledges",
+  "rock core",
+  "separate casing volume or casing time",
+  "time to close the channels",
+  "supply rate to the foot of the ramps",
+  "total workforce",
+  "course heights as built (one uniform height is used)"
+ ]
+}
