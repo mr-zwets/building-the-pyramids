@@ -236,29 +236,6 @@ def evaluate_engine2_supply(
             + (earthworks_workers if i <= last_ramp_course else 0)
         )
 
-    # Only time to spare is used: nobody misses the deadline to save people
-    laying_years = float(schedule.bulk_years())
-    spare_years = da.max_duration_years - (
-        laying_years
-        + engine1.granite_campaign_years
-        + ec.temp_finish_serial_frac.central * engine1.temp_works_and_finishing_years
-        + engine1.transition_years
-        + extra_schedule_delay_years
-    )
-    levelling_years = ec.levelling_delay_share.central * laying_years
-    if spare_years > 0.0:
-        levelling_years = min(levelling_years, spare_years)
-    schedule, busiest, peak_i = level_crew(schedule, work_days_yr, people_at_work, levelling_years)
-    peak_course = engine1.course_work[peak_i].course
-    bulk_in_order = float(schedule.bulk_years())
-    course_ends = schedule.plain_course_ends()
-    peak_start = course_ends[peak_i - 1] if peak_i > 0 else 0.0
-    stacking_at_peak = stacking_people(
-        peak_i, max((course_ends[peak_i] - peak_start - engine1.pause_years[peak_i]) * work_days_yr, 1e-9)
-    )
-    if schedule.head_start_years > 0.0:  # quarry and ramp builders at work before the first course (v4.17)
-        busiest = max(busiest, quarry_people + earthworks_workers)
-
     # 3. Seasonal Nile Barge Network for Tura casing + Aswan granite (auto-scales to 0 if no casing)
     inundation_months = (
         3.5
@@ -269,21 +246,19 @@ def evaluate_engine2_supply(
     )
     annual_m3_per_phyle = 220.0 * inundation_months
     max_harbor_phyles = 28 if da.nile_access == "khufu_branch_seasonal" else 45
-    target_barge_years = max(5.0, min(da.max_duration_years * 0.85, bulk_in_order))
-    if v_casing_to_extract > 1.0:
-        req_phyles = max(
-            1, math.ceil(v_casing_to_extract / max(annual_m3_per_phyle * target_barge_years, 1.0))
+
+    def barge_fleet(bulk_years: float) -> tuple[float, int, float]:
+        """Years aimed for, crews and years needed to ship the casing."""
+        aim = max(5.0, min(da.max_duration_years * 0.85, bulk_years))
+        if v_casing_to_extract <= 1.0:
+            return aim, 0, 0.0
+        crews = min(
+            max(1, math.ceil(v_casing_to_extract / max(annual_m3_per_phyle * aim, 1.0))), max_harbor_phyles
         )
-        deployed_phyles = min(req_phyles, max_harbor_phyles)
-        tura_barge_years = v_casing_to_extract / max(deployed_phyles * annual_m3_per_phyle, 1.0)
-    else:
-        deployed_phyles = 0
-        tura_barge_years = 0.0
+        return aim, crews, v_casing_to_extract / max(crews * annual_m3_per_phyle, 1.0)
 
     granite_megs = [m for m in site.megaliths if "granite" in m.lithology.lower()]
     has_granite = len(granite_megs) > 0
-    barge_workers = deployed_phyles * 40 + (160 if has_granite else 0)
-
     # 4. Cross-Site Granite Cutting/Dressing & Course-Span Critical-Path Deadline (v2.1!)
     # Uses explicit per-element dressed_face_fraction, saw_fraction, dressing_depth_cm & course span
     # [enclosing_course_min, enclosing_course_max] so casing bands aren't serialized before Course 2.
@@ -326,40 +301,65 @@ def evaluate_engine2_supply(
     granite_worker_years = granite_worker_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
     granite_post_worker_years = granite_post_place_hrs / max(work_days_yr * da.effective_shift_hours, 1.0)
 
-    eff_bulk_pre_stall = max(bulk_in_order, tura_barge_years)
+    granite_specialists = 0
     if has_granite:
         max_granite_specialists = 1200 if has_hardened_tech else 450
         # Derive specialist pool from active site scale (prevents free buffs from peak_workforce cap inflation!)
         active_wf_basis = min(da.peak_workforce, max(int(engine1.peak_total_stacking_workers * 1.8), 9000))
         granite_specialists = min(max_granite_specialists, max(80, int(active_wf_basis * 0.05)))
-        granite_prep_years = granite_worker_years / max(granite_specialists, 1)
-        post_dress_years = granite_post_worker_years / max(granite_specialists, 1)
+    granite_prep_years = granite_worker_years / max(granite_specialists, 1)
+
+    def granite_stall(ends: list[float]) -> float:
+        """Years the build waits for granite, given the end of every course."""
         # Evaluate cumulative granite schedule at each enclosing-course milestone!
         # (Khufu Course 50 King's Chamber beams enforce their Course-50 deadline;
         # Menkaure Courses 1-22 granite casing spans up to Course 22 instead of stalling at Course 2!)
-        worst_pre_stall = 0.0
+        worst = 0.0
         cum_hrs = 0.0
         for target_c, m_hrs in sorted(granite_pre_items, key=lambda item: item[0]):
             cum_hrs += m_hrs
             cum_yrs = cum_hrs / max(work_days_yr * da.effective_shift_hours * granite_specialists, 1.0)
             # Two years of preparation plus the time until laying reaches the course
-            deadline_yrs = 2.0 + (course_ends[target_c - 2] if target_c > 1 else 0.0)
-            worst_pre_stall = max(worst_pre_stall, cum_yrs - deadline_yrs)
-        granite_stall_years = worst_pre_stall + post_dress_years
-    else:
-        granite_specialists = 0
-        granite_prep_years = 0.0
-        granite_stall_years = 0.0
+            worst = max(worst, cum_yrs - 2.0 - (ends[target_c - 2] if target_c > 1 else 0.0))
+        return worst + granite_post_worker_years / max(granite_specialists, 1)
+
+    def whole_build(s: BuildSchedule) -> float:
+        bulk = float(s.bulk_years())
+        return (
+            max(bulk, barge_fleet(bulk)[2])
+            + engine1.granite_campaign_years
+            + granite_stall(s.plain_course_ends())
+            + ec.temp_finish_serial_frac.central * engine1.temp_works_and_finishing_years
+            + engine1.transition_years
+            + extra_schedule_delay_years
+        )
+
+    # Only time to spare is used: nobody misses the deadline to save people. Waiting for granite and barges
+    # counts (v4.18). A plan that misses the deadline anyway is reported with the even crew.
+    laying_years = float(schedule.bulk_years())
+    spare_years = da.max_duration_years - whole_build(schedule)
+    levelling_years = ec.levelling_delay_share.central * laying_years
+    if spare_years > 0.0:
+        levelling_years = min(levelling_years, spare_years)
+    schedule, busiest, peak_i = level_crew(schedule, work_days_yr, people_at_work, levelling_years)
+    peak_course = engine1.course_work[peak_i].course
+    bulk_in_order = float(schedule.bulk_years())
+    course_ends = schedule.plain_course_ends()
+    peak_start = course_ends[peak_i - 1] if peak_i > 0 else 0.0
+    stacking_at_peak = stacking_people(
+        peak_i, max((course_ends[peak_i] - peak_start - engine1.pause_years[peak_i]) * work_days_yr, 1e-9)
+    )
+    if schedule.head_start_years > 0.0:  # quarry and ramp builders at work before the first course (v4.17)
+        busiest = max(busiest, quarry_people + earthworks_workers)
+
+    target_barge_years, deployed_phyles, tura_barge_years = barge_fleet(bulk_in_order)
+    barge_workers = deployed_phyles * 40 + (160 if has_granite else 0)
+
+    eff_bulk_pre_stall = max(bulk_in_order, tura_barge_years)
+    granite_stall_years = granite_stall(course_ends)
 
     # Consistent unbundled transition_years + optional subterranean critical-path delay across G7 & report!
-    coupled_total_years = (
-        eff_bulk_pre_stall
-        + engine1.granite_campaign_years
-        + granite_stall_years
-        + ec.temp_finish_serial_frac.central * engine1.temp_works_and_finishing_years
-        + engine1.transition_years
-        + extra_schedule_delay_years
-    )
+    coupled_total_years = whole_build(schedule)
 
     # 5. Copper Budget: Treasury Stockpile + Annual Smelting Inflow (reused leveling stone NOT double-charged!)
     quarried_limestone_m3 = (

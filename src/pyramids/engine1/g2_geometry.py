@@ -28,7 +28,7 @@ from pyramids.engine1.gate_common import (
     ground_fed_channel_rise_m,
 )
 from pyramids.engine2.quarry import separate_granite_ramp_top_m
-from pyramids.engine2.ramp_kinematics import _ramp_channels
+from pyramids.engine2.ramp_kinematics import _ramp_channels, pad_places
 
 
 @dataclass(frozen=True)
@@ -121,6 +121,8 @@ def _granite_way_up(
         if p.edge_type not in CARRYING_RAMPS:
             continue
         road_m = max(1, p.lanes_up + p.lanes_down) * p.lane_width_m
+        if p.edge_type in ABUTTING_RAMPS:  # parallel tracks of a ground ramp lie side by side
+            road_m *= p.parallel_tracks_per_face
         # corridor_width_m belongs to the last lift; a ramp that only delivers must at least hold the beam
         need_road_m = mp.corridor_width_m if own_ramp else max(m.width_m for m in raised)
         if need_road_m > road_m + 1e-6:
@@ -227,6 +229,18 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                         f"Phase '{phase.name}': corner turn pad {phase.corner_turn_pad_m:.2f} m "
                         f"< required {req_pad:.2f} m for {sledge_l:.1f}x{blk_w:.1f} m sledge",
                         hard_if=phase.corner_turn_pad_m < min_corner_turn_pad_m(blk_l, blk_w, margin_m=0.0),
+                    )
+                )
+
+            teams = min(
+                phase.lanes_up,
+                pad_places(phase, c_start, ec.sledge_length_m.central, ec.turn_box_margin_m.central),
+            )
+            if teams > 1:
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': {teams} sledges with their rope teams turn at the same time on one "
+                        f"corner pad ({phase.corner_turn_pad_m:.1f} m); no trial of this is known"
                     )
                 )
 

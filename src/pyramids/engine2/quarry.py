@@ -100,7 +100,9 @@ def _stands_to_the_end(plan: ConstructionPlan, ramp: LiftingPhase) -> bool:
 
 
 def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> float:
-    """Top of a south ramp built only for the granite, or 0 if a south ramp for the blocks already reaches it.
+    """Top of a south ramp built only for the granite, or 0 if a south ramp for the blocks can carry it.
+
+    That ramp must reach the granite and be no steeper than the granite's declared slope (v4.18).
 
     An inclined novel ramp that ends inside the pyramid stands on the ground only up to where it enters the face.
     """
@@ -114,7 +116,14 @@ def separate_granite_ramp_top_m(plan: ConstructionPlan, site: SiteDossier) -> fl
         needed -= grade * max(0.0, (site.original_height_m - needed) / max(face_tan - grade, 0.05))
     elif mp.final_lift_mechanism not in GROUND_RAMPS:
         return 0.0
-    have = max((site.courses[p.course_end - 1].z_top_m for p in south_block_ramps(plan)), default=0.0)
+    have = max(
+        (
+            site.courses[p.course_end - 1].z_top_m
+            for p in south_block_ramps(plan)
+            if p.grade_tan_theta <= grade + 0.005
+        ),
+        default=0.0,
+    )
     return needed if needed > have + 1.0 else 0.0
 
 

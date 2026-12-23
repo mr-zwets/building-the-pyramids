@@ -722,13 +722,14 @@ def test_v32_cold_read_audit_physics_closures() -> None:
     )
     assert gw25.min_fos < 1.25
 
-    # 2. Energy-consistent quarry haulers + realistic camp support raise strict W1a site HC into Heit el-Ghurab band
+    # 2. Energy-consistent quarry haulers and camp support are billed
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
-    # v4.1 face sliding, v4.14 bare levers; v4.17 25.4 of 27 years
-    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3"}
+    # v4.1 face sliding, v4.14 bare levers; v4.18 27.6 of 27 years
+    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3", "G7"}
     assert rep_a3.engine2_report is not None
-    assert rep_a3.engine2_report.peak_total_headcount_required >= 14_000
+    # 13.5k at v4.18. A regression check, not a target: the 15-25k estimated for the town must not steer the engine
+    assert rep_a3.engine2_report.peak_total_headcount_required >= 13_000
 
     # 3. Single-line (N-1) snap redundancy blocks 1-rope steep Hatnub incline (>15% grade)
     steep_1r = a3.model_copy(

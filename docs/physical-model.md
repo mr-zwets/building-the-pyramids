@@ -131,6 +131,7 @@ and exact elevation $z$ of violation.
   Khufu, whose data has none, a square block of the course's mass and height. Steps under 1.05 m are a condition either way.
 - **Granite route (`v4.17`):** followed from the ground to the beams, or to the point where a counterweight or machine takes over. Each phase must be a ramp (or the declared machine), no narrower than the declared corridor and no steeper than the declared slope.
   On ramps with corners each beam must be able to turn: pads below its diagonal fail, less than 0.75 m of room on each side is a condition. Levers fail where less than half of the beam's width rests on the step. Before, only the last phase was checked and levers were exempt.
+  **Since `v4.18`** the granite can use the blocks' ground ramp only if that ramp is no steeper than the granite's declared slope. Otherwise a separate ramp is charged, less the part the blocks' ramp already fills.
 - **Pads and lanes (`v4.16`):** a corner pad may take at most half the narrowest side it
   serves; a pad wider than the ramp is charged for its stone. A lane narrower than the block fails; less than 0.2 m to spare is a condition.
 - **Machine width (`v4.2`):** parallel lines of a declared machine must be at least as far apart as the machine is wide.
@@ -223,7 +224,7 @@ and exact elevation $z$ of violation.
 - **Course order (`v4.16`, `engine2/schedule.py`):** with $L_i$ the lifting time of course $i$, $Q_i$ the time to cut its stone (with its share of ramp stone) and $E_i$ pauses for granite or a change of method,
   $t_i = \max(t_{i-1} + E_i + L_i,\ \sum_{j \le i} Q_j - h)$. The head start $h$ is the part of ramp building charged in series. The stockpile has no limit. Before, only the totals were compared, which let late stone be used early.
 - **Ramp crews (`v4.16`):** where people pull, people = blocks per second × (loaded trip + turns + walk back) × crew. Before, the haulers' own climb was left out.
-- **Places on a pad (`v4.17`):** with $b$ the sledge's diagonal plus 0.45 m on both sides, $n$ sledges turning together need $b\,(1 + (n-1)/\sqrt{2})$ at a right angle, because neighbouring lanes turn diagonally from each other, and $n\,b$ on a hairpin. This replaces an unsourced 4.5 m per sledge. Two teams turning at once is untested.
+- **Places on a pad (`v4.18`):** with $b$ the sledge's diagonal plus 0.45 m on both sides, $n$ sledges turning together need $n\,b$: a full box each, side by side. A diagonal layout (`v4.17`) fits loose sledges in less, but puts the outer rope team in the lane for the empty sledges. Two or more teams at once is a condition, because it is untested.
 - **Empty sledges (`v4.16`):** if the pad has no separate place for the way down, each loaded turn also carries an empty turn of 25% of its time.
 - **Ramp building (`v4.2`):** worker-days are ramp stone / 0.8 m³ plus loose fill and clearing / 1.6 m³ per worker-day.
   The crew is the smallest of 10% of the workforce cap, the ramp surface / 10 m², and the crew that would finish in
@@ -262,7 +263,7 @@ loops feeding the $z = 0$ staging yard:
    Needing more than the central volume gives `MARGINAL`, more than the high volume fails. The band and the setback have
    no source. Not counted: other quarry fields, credit for reused ramp stone, and the ground's slope under the ramp.
    **Peak headcount (`v4.16`):** the busiest course at its real pace. Quarry crews count until the last stone is cut, ramp builders until the last ramp stone.
-   **Level crew (`v4.17`, `level_crew`):** the smallest crew that delays laying by at most 1%, using only time left before the deadline. The delay is charged. Before, stone piled up during a granite pause was laid in a 12-day sprint that set the headcount.
+   **Level crew (`v4.17`, `level_crew`):** the smallest crew that delays laying by at most 1%, using only time left before the deadline, with waiting for granite and barges counted (`v4.18`). The delay is charged. Before, stone piled up during a granite pause was laid in a 12-day sprint that set the headcount.
    Crews at work before the first course also count. Each ramp's reused stone is credited from the course after that ramp ends; a ramp written in parts counts as one.
 1. **Quarrying & Linear Working-Face Concurrency:** 0.19 m³ per worker-day (0.07 to 0.35) and 1.5 workers per metre of face (1.05 to 2.5), changed together in `v4.16` ([why](ai-workflow/v4.16-decisions.md)). Local Giza Main Quarry (capped by active linear
    meters of working face and chip-clearing, not raw headcount), Tura/Maasara gallery quarries

@@ -299,7 +299,7 @@ no engine code. In order of priority:
 ## 7d. Changes in `v4.17`
 
 - **Now 40 constants, 35 without a source.** New: `turn_box_margin_m` 0.45 m (0.3 to 0.75), room for the crew on each side of a turning sledge, and `levelling_delay_share` 1% (0 to 3%), the delay accepted to keep the crew even.
-- **The room per sledge on a corner pad** (section 7c) is replaced by the turning formula with this margin. At 0.75 m only one sledge fits on the Engineer's pads and it takes 33.9 instead of 25.4 years.
+- **The room per sledge on a corner pad** (section 7c) is replaced by the turning formula with this margin. Since `v4.18` two sledges need two full boxes side by side: at 0.45 m one fits on the Engineer's 8 m pads (33.9 years), at 0.3 m two (25.4).
 
 ## 7c. Changes in `v4.16`
 

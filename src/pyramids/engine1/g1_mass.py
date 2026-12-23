@@ -76,6 +76,11 @@ def _rubble_fill_m3(
     )
 
 
+def _road_m(ramp: LiftingPhase) -> float:
+    """Width of a ground ramp's road, all lanes and tracks."""
+    return max(1, ramp.lanes_up + ramp.lanes_down) * ramp.lane_width_m * ramp.parallel_tracks_per_face
+
+
 def _add_growth(
     growth: list[float],
     site: SiteDossier,
@@ -263,13 +268,19 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             rv_hi = compute_straight_ramp_volume(
                 site, primitives, z_ext_target, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
             )
-            rv_lo = (
-                compute_straight_ramp_volume(
-                    site, primitives, straight_max_z, mp.grade_tan_theta, mp.corridor_width_m, "south", corner
+            # What the blocks' ramp already fills of it: at its own slope, no wider than either (v4.18)
+            rv_lo = None
+            if straight_max_z > 0.5:
+                low = max(straight_phases, key=lambda p: site.courses[p.course_end - 1].z_top_m)
+                rv_lo = compute_straight_ramp_volume(
+                    site,
+                    primitives,
+                    min(straight_max_z, z_ext_target),
+                    low.grade_tan_theta,
+                    min(mp.corridor_width_m, _road_m(low)),
+                    "south",
+                    corner,
                 )
-                if straight_max_z > 0.5
-                else None
-            )
             extra_fill = max(0.0, rv_hi.retained_volume_m3 - (rv_lo.retained_volume_m3 if rv_lo else 0.0))
             # Retaining walls or solid stone, whichever is cheaper, as for every other ground ramp
             sec_hi = abutting_stone_section(
@@ -288,9 +299,9 @@ def evaluate_g1(ctx: GateContext) -> G1Result:
             if stone_lo_z > 0.5:
                 # Stone of the lower ramp under the same corridor does not have to be laid twice
                 wall_lo = abutting_stone_section(
-                    stone_lo_z,
+                    min(stone_lo_z, z_ext_target),
                     stone_lo_grade,
-                    mp.corridor_width_m,
+                    min(mp.corridor_width_m, _road_m(stone_lo_p) if stone_lo_p else mp.corridor_width_m),
                     "dressed_stone_retained",
                     site,
                     primitives,

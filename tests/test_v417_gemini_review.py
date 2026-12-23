@@ -19,7 +19,7 @@ from pyramids.core.schemas import (
 )
 from pyramids.engine1.gates import evaluate_engine1_gates
 from pyramids.engine1.simulator import evaluate_plan
-from pyramids.engine2.ramp_kinematics import _pad_places
+from pyramids.engine2.ramp_kinematics import pad_places
 from pyramids.engine2.schedule import BuildSchedule, level_crew, stone_need_by_course
 
 RUNS = Path(__file__).parents[1] / "plans" / "agent-runs"
@@ -154,10 +154,10 @@ def _edge(pad: float, edge_type: EdgeType = EdgeType.INTEGRATED_EDGE_RAMP) -> Li
     ("pad", "edge", "margin", "places"),
     [
         (4.2, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 1),
-        (7.1, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 1),
-        (7.2, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 2),
-        (10.1, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 3),
-        (8.0, EdgeType.INTEGRATED_EDGE_RAMP, 0.75, 1),
+        (8.0, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 1),
+        (8.4, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 2),
+        (12.6, EdgeType.INTEGRATED_EDGE_RAMP, 0.45, 3),
+        (8.4, EdgeType.INTEGRATED_EDGE_RAMP, 0.75, 1),
         (8.0, EdgeType.ZIGZAG_RAMP, 0.45, 1),
         (8.4, EdgeType.ZIGZAG_RAMP, 0.45, 2),
     ],
@@ -165,7 +165,7 @@ def _edge(pad: float, edge_type: EdgeType = EdgeType.INTEGRATED_EDGE_RAMP) -> Li
 def test_places_on_a_corner_pad_follow_the_turning_formula(
     pad: float, edge: EdgeType, margin: float, places: int
 ) -> None:
-    assert _pad_places(_edge(pad, edge), SITE.courses[99], 3.0, margin) == places
+    assert pad_places(_edge(pad, edge), SITE.courses[99], 3.0, margin) == places
 
 
 def test_each_ramp_gets_its_own_reuse_credit() -> None:
@@ -192,4 +192,4 @@ def test_splitting_a_ramp_changes_nothing(course: int) -> None:
     assert split.reused_ramp_stone_m3 == pytest.approx(whole.reused_ramp_stone_m3, rel=0.01)
     assert {first for first, _ in split.reuse_credits} == {81}
     a, b = _run(ENGINEER), _run(_split(course, 0.35, 0.35))
-    assert b.estimated_years_total == pytest.approx(a.estimated_years_total, abs=0.05)
+    assert b.estimated_years_total == pytest.approx(a.estimated_years_total, abs=0.1)  # crew search: 0.5%

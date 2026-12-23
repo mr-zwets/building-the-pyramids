@@ -125,7 +125,9 @@ def level_crew(
     best = schedule
     if max_delay_years <= 0.0:
         return best, peak, where
-    low, high = peak // 3, peak
+    # No crew can be smaller than what the slowest pace needs, after all other work is done
+    low = max(people(i, 1e9, math.inf) for i in range(len(schedule.lift_years))) - 1
+    high = peak
     while high - low > max(1, peak // 200):  # to within 0.5% of the crew
         mid = (low + high) // 2
         trial = with_limit(mid)

@@ -239,6 +239,13 @@
    "fails": 6.166406
   },
   {
+   "rule": "G2: Phase '{}': {} sledges with their rope teams turn at the same time on one corner pad ({} m); no trial of this is known",
+   "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
+   "input": "lifting_phases/1/corner_turn_pad_m",
+   "passes": 8.2625,
+   "fails": 8.35
+  },
+  {
    "rule": "G2: Phase '{}': {} vertical pitch {} m at Course {} < required {} m (channels overlap)",
    "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
    "input": "lifting_phases/1/lane_width_m",
@@ -268,10 +275,10 @@
   },
   {
    "rule": "G3: Granite ramp: a dry-laid stone ramp {} m high is checked as one rigid block (bulging, sliding between layers and settlement are not checked)",
-   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
-   "input": "megalith_plan/grade_tan_theta",
-   "passes": 0.254406,
-   "fails": 0.251563
+   "plan": "plans/baselines/01-straight-ramp-full.yaml",
+   "input": "lifting_phases/0/grade_tan_theta",
+   "passes": 0.089649,
+   "fails": 0.090579
   },
   {
    "rule": "G3: Phase '{}': Hatnub steep-ramp bollards anchored in loose fill rather than dressed stone/bedrock risk pull-out shear failure",
@@ -732,8 +739,8 @@
    "rule": "G7: Coupled headcount ({} incl. {} earthworks & {} support/water/guards) exceeds peak_workforce cap ({})",
    "plan": "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 28692,
-   "fails": 28691
+   "passes": 28751,
+   "fails": 28750
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
@@ -767,15 +774,15 @@
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
    "plan": "plans/wildcards/wildcard-wind-treadwheel-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 46623,
-   "fails": 46625
+   "passes": 46628,
+   "fails": 46630
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
    "plan": "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 9615,
-   "fails": 9616
+   "passes": 9480,
+   "fails": 9481
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",
