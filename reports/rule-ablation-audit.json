@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "48cecbb + uncommitted src/ or evidence/ edits",
+ "source": "f66b8a4 + uncommitted src/ or evidence/ edits",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
