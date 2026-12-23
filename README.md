@@ -30,6 +30,7 @@ final test, with the predictions written down first. Seven of the 8 could be sco
 - **It says little about the two designs below:** no case has long ramps, bends or years of work.
 - **Crew sizes** showed no overall lean, but single cases were off by up to four times.
 - **Times and speeds** were mostly wrong, in both directions. Read every building time below as a rough sketch.
+- **A sealed test failed too:** against another computer model of an edge ramp, our times were 13 to 28% longer. That failed [a test fixed beforehand](docs/ai-workflow/sealed-test/results.md). We also cannot say how the pace on such a ramp changes with height.
 
 All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
@@ -104,7 +105,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found nothing in it that changes the sealed test, and only small remarks on other parts. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

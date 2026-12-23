@@ -1,5 +1,7 @@
 # The Sealed Test: Files and Steps
 
+> **Done on 2026-12-23. The engine failed on building time and on speed by height. [Results](results.md).**
+
 Written by Claude on 2026-12-23, before anything was opened. What we expect and what each result means is in [the prediction file](../blind-test-predictions-draft.md). The limits are in [`preregistered-validation.md`](../../preregistered-validation.md).
 
 ## The freeze

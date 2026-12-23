@@ -1,0 +1,169 @@
+{
+  "U1": {
+    "result": "FAIL",
+    "detail": {
+      "config-B": {
+        "rho": 0.5,
+        "our_ratio": 0.989,
+        "his_ratio": 0.704
+      }
+    }
+  },
+  "U1b": {
+    "result": "PASS",
+    "detail": {
+      "config-B": {
+        "rho": 0.5,
+        "our_ratio": 0.989,
+        "his_ratio": 0.704
+      }
+    }
+  },
+  "U2": {
+    "result": "FAIL",
+    "detail": {
+      "stacking_years": {
+        "years_ours_his": {
+          "config-A": [
+            15.089,
+            13.301
+          ],
+          "config-B": [
+            15.839,
+            13.67
+          ],
+          "config-C": [
+            17.032,
+            13.875
+          ]
+        },
+        "our_error_years": 2.371,
+        "fixed_guess_error_years": 2.885
+      },
+      "with_filling_years": {
+        "years_ours_his": {
+          "config-A": [
+            15.965,
+            13.301
+          ],
+          "config-B": [
+            16.624,
+            13.67
+          ],
+          "config-C": [
+            17.761,
+            13.875
+          ]
+        },
+        "our_error_years": 3.168,
+        "fixed_guess_error_years": 2.885
+      }
+    }
+  },
+  "U2b": {
+    "result": "FAIL",
+    "detail": {
+      "stacking_years": {
+        "years_ours_his": {
+          "config-A": [
+            15.089,
+            13.301
+          ],
+          "config-B": [
+            15.839,
+            13.67
+          ],
+          "config-C": [
+            17.032,
+            13.875
+          ]
+        },
+        "our_error_years": 2.371,
+        "fixed_guess_error_years": 2.885
+      },
+      "with_filling_years": {
+        "years_ours_his": {
+          "config-A": [
+            15.965,
+            13.301
+          ],
+          "config-B": [
+            16.624,
+            13.67
+          ],
+          "config-C": [
+            17.761,
+            13.875
+          ]
+        },
+        "our_error_years": 3.168,
+        "fixed_guess_error_years": 2.885
+      }
+    }
+  },
+  "U2c": {
+    "result": "PASS",
+    "detail": {
+      "stacking_years": {
+        "years_ours_his": {
+          "config-A": [
+            15.089,
+            13.301
+          ],
+          "config-B": [
+            15.839,
+            13.67
+          ],
+          "config-C": [
+            17.032,
+            13.875
+          ]
+        },
+        "our_error_years": 2.371,
+        "fixed_guess_error_years": 2.885
+      },
+      "with_filling_years": {
+        "years_ours_his": {
+          "config-A": [
+            15.965,
+            13.301
+          ],
+          "config-B": [
+            16.624,
+            13.67
+          ],
+          "config-C": [
+            17.761,
+            13.875
+          ]
+        },
+        "our_error_years": 3.168,
+        "fixed_guess_error_years": 2.885
+      }
+    }
+  },
+  "U3": {
+    "result": "PASS",
+    "detail": {
+      "config-A": [
+        23,
+        23
+      ],
+      "config-B": [
+        24,
+        24
+      ],
+      "config-C": [
+        25,
+        25
+      ]
+    }
+  },
+  "U4": {
+    "result": "PASS",
+    "detail": {
+      "mean_error": 0.0176,
+      "points": 5
+    }
+  }
+}

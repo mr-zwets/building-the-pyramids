@@ -11,6 +11,16 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-23 — The Sealed Test: the Engine Fails on Time and on Speed by Height
+
+- **What it was.** Two computer models of the same edge ramp, ours and Rosell Roig's, compared once. The predictions were public before his results were opened. It says nothing about how the pyramid was built.
+- **Time fails.** Our stacking times are 13 to 23% longer than his, 20 to 28% with the channels filled in. The limit was 20% for every design. Always answering 16.5 years would have done better than our times with filling.
+- **Speed by height fails.** We said almost equally fast everywhere (ratio 0.99); his top is slower than his base (0.70).
+- **The passes are weak:** haulers per block (same formula, not blind), stone by height (same pyramid), order of two slopes, and one test passed by a hair.
+- **What changes.** Every building time gets the warning that times for edge ramps were off by 13 to 28% against his model. We make no claim about which height is slowest on edge ramps.
+- **The test was weaker than hoped.** His time is blocks times a fixed 4 minutes, not a traffic simulation. How we draw his roads moves our time by more than the margin of the test.
+- **More.** [Results](ai-workflow/sealed-test/results.md). Reproduce: `uv run python scripts/sealed_test.py compare docs/ai-workflow/sealed-test/scored/predictions.json docs/ai-workflow/sealed-test/results.json docs/ai-workflow/sealed-test/seals.json` on `6f9e587` with the three result files added.
+
 ## 2026-12-23 — `v4.27`: Steps Do Not Help the Whole Crew, and the Roads of Missing Stone Are Too Slow
 
 - **Two errors found by Gemini.** On stepped ramps the whole crew pulled as if on steps, although part of it walks on the wet strip under the sledge. Where two open roads become one, the road above gained height it does not have.

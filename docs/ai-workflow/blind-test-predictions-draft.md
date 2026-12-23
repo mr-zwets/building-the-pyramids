@@ -1,5 +1,7 @@
 # The Sealed Test: What We Expect and What Each Result Would Mean
 
+> **Done on 2026-12-23: [results](sealed-test/results.md).** The text below is as it was before.
+
 **Draft, written by Claude on 2026-12-23, engine `v4.24`; tightened the same day after [Gemini's review](gemini-review-v4.24.md). The numbers were updated for `v4.27`. The data have not been opened.** The engine was [frozen](sealed-test/README.md) on 2026-12-23 at `9759bc9`. It becomes binding when the engine is frozen and this file is committed with the final numbers. The four tests and their limits in [`preregistered-validation.md`](../preregistered-validation.md) stay as they are. This file only adds harder ones.
 
 ## What the test can and cannot show

@@ -79,8 +79,8 @@ numbers, is in [findings.md](findings.md).
 
 - **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 35 / 88 / 100% of the shock runs and the Engineer in 0 / 4 / 61% ([details](sites/giza-khufu.md)).
 - **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 31,000 people.
-- **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.27` and found two material errors each in `v4.25` and `v4.26`. They are fixed in `v4.27`. Gemini found nothing in it that changes the sealed test, and only small remarks on other parts.
+- **Times are not confirmed.** The engine missed most measured times. In the sealed test, against another computer model of an edge ramp, our times were 13 to 28% longer. That failed [a test fixed beforehand](ai-workflow/sealed-test/results.md). It also failed on how the pace changes with height, so we make no claim about that for edge ramps.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.27` and found two material errors each in `v4.25` and `v4.26`. They are fixed in `v4.27`. Gemini found only small points in it.
 - **A leaning ramp (`v4.24`)** was missing until now. It stands on the ground and needs no joint with the face, but it does not save time:
 
 | Quarry benches, the same for all | 2 | 3 | 5 |
