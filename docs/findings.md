@@ -11,6 +11,15 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-23 — The Pull per Person Is Not Why Our Times Are Longer
+
+- **Question.** After the sealed test: we let a person pull 120 N, Rosell Roig 200 to 300 N. Does that explain our longer times?
+- **No.** With 300 N our stacking time for his 7 degree design drops from 15.8 to 14.9 years; his is 13.7. Our own four main plans change by about 2 years at most, and three of them get slower, because people who pull harder walk more slowly. They need 6 to 12% fewer people.
+- **What does.** We count about 78% of the working day, he counts all of it, and our lowest blocks are heavier. The gap between sledges is nearly the same, 235 against 240 seconds.
+- **The number stays at 120 N.** No new measured daily pull was found.
+- **Most worth measuring:** the time per corner (1 minute instead of 2 gives 11.1 years) and the share of the day really worked. Neither has a source.
+- **More.** [Rules and results](ai-workflow/pull-decisions.md). Reproduce: `uv run python scripts/pull_and_time_check.py`.
+
 ## 2026-12-23 — The Sealed Test: the Engine Fails on Time and on Speed by Height
 
 - **What it was.** Two computer models of the same edge ramp, ours and Rosell Roig's, compared once. The predictions were public before his results were opened. It says nothing about how the pyramid was built.
