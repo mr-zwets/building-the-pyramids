@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.7` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.8` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1041,7 +1041,7 @@ An outside commenter pointed out that a crew far too big for its space was only 
    limit ("twice") was considered and rejected, because that number has no source. The packing limits stay conditions.
    Known in advance: plan `07` (4,086 people, 5 m corridor, about 133 m side) will fail this. The passing plans are far from it.
 2. **Bends (condition).** On ramps that turn, the hauling crew walks ahead of the sledge. If the crew is longer than the turning pad, it must pull round a post, where rope
-   friction (`rope_capstan_mu_fixed_wood`) raises the force by exp(mu x angle), or move the sledge the last metres with levers. Neither is charged, so
+   friction (`rope_capstan_mu_fixed_wood`) raises the force by exp(mu x angle), or move the sledge the last metres with levers. The extra people are not charged, so
    the plan carries a condition with the numbers. A second condition applies where the crew is longer than a whole side.
 
 **Correction to the comment:** softening did not hide the lower pull. The two ramp plans have no crowding condition at 120 N. The packing limit itself changed
@@ -1052,7 +1052,35 @@ over: 120 people against 106, and 160 against 137. The new limit rests on one pi
 
 - The Engineer has six conditions, the Traditionalist six. On the Traditionalist's hairpins the crew of 65 is 36 m long against a 4.4 m pad. Pulling round a post
   would take 196 people where 86 fit, so its crews need levers or another way to turn. From course 196 (Engineer: 199) a crew is longer than a whole side.
-- **Open:** bends should cost people and time. No measured time for turning a loaded sledge with levers was looked for yet.
+- **Open:** bends should cost extra people. (Corrected in `v4.8`: time per turn was already charged.)
 - Not reviewed by another model or a human.
 
 Reproduce: `uv run pyramids eval plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml`.
+
+## 2026-12-23 — `v4.8`: Nobody Has Measured How Long a Sledge Takes to Turn, and It Decides the Ramp Plans
+
+**Correction to `v4.7`:** that entry and the pages based on it said turns cost no time. They do: 2 minutes per right angle and 3.5 per hairpin, plus the time for the
+crew to clear the pad, all without a source. Only the extra people are not charged.
+
+**Search result.** No measured time was found. What exists:
+
+| Source | Turn | Time | Kind |
+|---|---|---|---|
+| [NOVA, *This Old Pyramid*](https://www.pbs.org/wgbh/nova/transcripts/1915mpyramid.html) (Lehner and Hopkins) | "Fairly small" block, 90 degrees, on a ramp | Not stated. They stopped, re-rigged the ropes, and part of the crew pulled back down the ramp | Filmed trial; it worked |
+| [Choi and Dubray 2026](https://www.preprints.org/manuscript/202610.0852) | Block swung round a stone post without stopping | 0.5 min | Assumption; they state it has never been measured. Preprint |
+| [Rosell Roig 2026](https://arxiv.org/pdf/2511.06112) | 90 degree pivot | 2.8 min median, from "about 3-4 min" credited to Stocks 2003 | Model value. We could not confirm that Stocks timed a turn |
+| Choi and Dubray 2026 | 54 to 80 t beam turned on the spot with levers | 30 min, worst case 90 | Assumption |
+
+**Change, decided on this table and not on plan results** (their sensitivity to turn time was already known when this was written): the centre stays, since nothing measured
+replaces it. The ranges become those of the published assumptions: right angle 30 / 120 / 240 s (was 90 / 120 / 150), hairpin 30 / 210 / 480 s (was 157.5 / 210 / 262.5;
+the high end is two right angles). The bend condition now says the time is unmeasured.
+
+**Result (`v4.8`):** no verdict or central time changed. With all else at central values the Engineer goes over 27 years above **5.6 minutes** per right angle and the Traditionalist
+above **6.4** (hairpins in proportion, 11 min). At 4 minutes they take 22.4 and 20.9 years. In the joint audit 94% and 100% of draws stay possible. The turn time is
+therefore the input most worth measuring; a test needs a sledge of about 2.5 t, a ramp, a post and a stopwatch.
+
+**Found on the way, not used yet:** two more measured lever lifts. [Hussey-Pailos 2005](https://ufdcimages.uflib.ufl.edu/UF/E0/00/94/24/00001/UFE0009424.pdf): 2,530 lb up one tier in under
+a minute with a purpose-built device. Isler (2001, p. 252, quoted there): a 2-ton block up one tier in an hour and a half with an inexperienced crew. The engine's lever step
+(30 / 45 / 60 min) is narrower than that and should be revisited.
+
+Not reviewed by another model or a human.

@@ -335,6 +335,12 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 longest = max(team for _, team in trains)
                 train_m = math.ceil(longest / files_in_lane) * rank_m
                 if train_m > phase.corner_turn_pad_m:
+                    dwell = (
+                        ec.ramp_turn_180_dwell_s
+                        if phase.edge_type == EdgeType.ZIGZAG_RAMP
+                        else ec.ramp_turn_90_dwell_s
+                    )
+                    turn_min = dwell.central / 60.0
                     post = math.exp(
                         primitives.rope_capstan_mu_fixed_wood.pick(corner) * BEND_ANGLE_RAD[phase.edge_type]
                     )
@@ -342,7 +348,8 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                         soft(
                             f"Phase '{phase.name}': at each bend the crew of {longest} ({train_m:.0f} m long) is longer than the "
                             f"{phase.corner_turn_pad_m:.1f} m pad; pulling round a post would take {math.ceil(longest * post)} people "
-                            f"(room for {max_team_in_lane}), or levers must finish each turn (neither is charged)"
+                            f"(room for {max_team_in_lane}), or levers must finish each turn. No extra people are charged, and "
+                            f"the {turn_min:.1f} min allowed per turn was never measured"
                         )
                     )
                 wrapped = [

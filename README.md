@@ -43,8 +43,9 @@ We fixed those and ran the same plans again, unchanged. Three of the four are po
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 20 yr (25) | ~12,600 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. On the hairpins, pulling a block round a post takes about 196 people where 86 fit, so levers must finish each turn. Levers near the top, as above |
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~17,300 | The swings work as described: nobody has built or simulated one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
 
-**Bends are an open problem for ramps that turn.** The hauling crew is longer than the turning space, so it has to pull round a post or finish the turn with
-levers. The simulator does not charge the extra people or time, so the years above may be too low.
+**The time a turn takes decides the ramp plans, and nobody has measured it.** We assume 2 minutes per right angle, which has no source. Published guesses run from half a
+minute to 4 minutes. At 4 minutes the first design takes 22 years instead of 17, and above about 5½ it breaks its 27-year limit. The second design holds until about 6½.
+The crew is also longer than the turning space, so it has to pull round a post, which needs extra people we do not count, or finish the turn with levers.
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it stays impossible as drawn.
 

@@ -94,9 +94,9 @@
       },
       "violations": [],
       "conditions": [
-        "Phase 'edge_lower': at each bend the crew of 60 (22 m long) is longer than the 8.0 m pad; pulling round a post would take 104 people (room for 129), or levers must finish each turn (neither is charged)",
-        "Phase 'edge_upper': at each bend the crew of 37 (14 m long) is longer than the 5.4 m pad; pulling round a post would take 65 people (room for 129), or levers must finish each turn (neither is charged)",
-        "Phase 'edge_summit': at each bend the crew of 28 (15 m long) is longer than the 4.0 m pad; pulling round a post would take 49 people (room for 86), or levers must finish each turn (neither is charged)",
+        "Phase 'edge_lower': at each bend the crew of 60 (22 m long) is longer than the 8.0 m pad; pulling round a post would take 104 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'edge_upper': at each bend the crew of 37 (14 m long) is longer than the 5.4 m pad; pulling round a post would take 65 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
+        "Phase 'edge_summit': at each bend the crew of 28 (15 m long) is longer than the 4.0 m pad; pulling round a post would take 49 people (room for 86), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured",
         "Phase 'edge_summit': from course 199 up the crew is longer than a whole side of the pyramid (15 m), so it would stretch round more than one bend"
       ]
     },
@@ -170,7 +170,7 @@
     "G7 (MARGINAL, margin=+0.00 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics",
     "G2 (MARGINAL, margin=+0.16 at z=138 m): Phase 'apex_levers': levers work from steps only 0.54 m deep near the top (the scaffolding this needs is not designed or charged)",
     "G6 (PASS, margin=+0.39 at z=1 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
-    "G5 (MARGINAL, margin=+0.43 at z=65 m): Phase 'edge_lower': at each bend the crew of 60 (22 m long) is longer than the 8.0 m pad; pulling round a post would take 104 people (room for 129), or levers must finish each turn (neither is charged)"
+    "G5 (MARGINAL, margin=+0.43 at z=65 m): Phase 'edge_lower': at each bend the crew of 60 (22 m long) is longer than the 8.0 m pad; pulling round a post would take 104 people (room for 129), or levers must finish each turn. No extra people are charged, and the 2.0 min allowed per turn was never measured"
   ],
   "concordance": {
     "category": "NOVEL_COMPATIBLE",

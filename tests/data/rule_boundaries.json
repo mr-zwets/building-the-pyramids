@@ -512,7 +512,7 @@
    "fails": 0.290312
   },
   {
-   "rule": "G5: Phase '{}': at each bend the crew of {} ({} m long) is longer than the {} m pad; pulling round a post would take {} people (room for {}), or levers must finish each turn (neither is charged)",
+   "rule": "G5: Phase '{}': at each bend the crew of {} ({} m long) is longer than the {} m pad; pulling round a post would take {} people (room for {}), or levers must finish each turn. No extra people are charged, and the {} min allowed per turn was never measured",
    "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
    "input": "lifting_phases/1/corner_turn_pad_m",
    "passes": 19.86875,

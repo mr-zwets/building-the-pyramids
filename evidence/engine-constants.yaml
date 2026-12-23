@@ -358,28 +358,28 @@ ramp_safety_buffer_m:
     Clear safety spacing between consecutive hauling teams along an inclined ramp lane (G6 physics-derived headway, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
 
 ramp_turn_90_dwell_s:
-  low: 90.0
+  low: 30.0
   central: 120.0
-  high: 150.0
+  high: 240.0
   unit: "s"
   source_id: "unsourced_engine_judgement_v4"
   tier: "T4"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "high"
   notes: >-
-    Corner-pad lever-pivoting dwell per 90-deg turn on spiral, IER, and internal ramps (G6, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
+    Turn on the corner pad, 90 degrees (G6). Never measured. Low: continuous swing round a post, assumed by Choi and Dubray 2026. High: 3-4 min credited to Stocks 2003 by Rosell Roig 2026, not confirmed. Central: earlier engine value, unsourced. See docs/findings.md, v4.8.
 
 ramp_turn_180_dwell_s:
-  low: 157.5
+  low: 30.0
   central: 210.0
-  high: 262.5
+  high: 480.0
   unit: "s"
   source_id: "unsourced_engine_judgement_v4"
   tier: "T4"
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "high"
   notes: >-
-    Hairpin switchback reversal dwell per 180-deg turn on zigzag ramps (G6, v4.0 commit C). Placeholder +/-25% band; [verify in E3].
+    Hairpin turn, 180 degrees (G6). Never measured. Low: continuous swing round a post, assumed by Choi and Dubray 2026. High: two right-angle turns of 4 min. Central: earlier engine value, unsourced. See docs/findings.md, v4.8.
 
 internal_tunnel_dwell_s:
   low: 90.0
