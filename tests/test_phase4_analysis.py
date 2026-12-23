@@ -41,7 +41,7 @@ def test_steelmanned_baselines_and_geopolymer_fuel_wall() -> None:
 
     # v4.11: machinery wider than the tip fails G2 as written; other failures are each plan's own
     for fname, failing in (
-        ("02-hybrid-external-ramp.yaml", {"G3", "G6", "G7"}),
+        ("02-hybrid-external-ramp.yaml", {"G2", "G3", "G6", "G7"}),
         ("04b-houdin-steelman-2shift.yaml", {"G2", "G6", "G7"}),
         ("06b-rosell-roig-steelman.yaml", {"G2"}),
         ("11-w3-ancient-high-tech-hybrid.yaml", {"G2"}),

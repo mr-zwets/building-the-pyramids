@@ -19,3 +19,13 @@ explicitly approved it either, so the rule is a separate version that can be und
 - **Test templates:** the cross-site plans and the lever-top what-if test declare staging. They ask whether a lifting method works, not whether its tip was designed. No plan file is changed.
 
 Expected from the step counts: the lever plan and the Dreamer become blocked, the Inheritor stays blocked, and the Engineer and Traditionalist keep their verdicts. Older plans with levers may be blocked too.
+
+## Outcome in `v4.14`
+
+As expected for the five newest plans. The hydro-roll tower also goes from conditional to blocked, and three older wildcards from over budget to blocked. With staging declared, the Dreamer and the tower are
+conditional again and the lever plan is only over budget.
+
+**Decided after seeing results, so please check these:**
+
+1. The first version blocked the Engineer and Traditionalist too. The loader filled in the default 1.30 m block width, so it looked like Khufu's own data, against the rule above. The loader now leaves defaults out.
+2. The what-if helper "ramps keyed to the face" now also assumes staging. Otherwise the reference build used in several findings would fail on its levers, which those tests are not about.

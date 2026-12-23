@@ -133,7 +133,11 @@ def test_engine1_catches_physical_failures_and_passes_viable_hybrids() -> None:
 
     # v4.1: the wrap-around ramp slides on the face, and two-way 7.2 m edge channels overlap near the top
     rep_hybrid = evaluate_plan(site, prims, load_plan(bdir / "02-hybrid-external-ramp.yaml"))
-    assert [g for g, r in rep_hybrid.gates.items() if r.violations] == ["G3", "G6"]
+    assert [g for g, r in rep_hybrid.gates.items() if r.violations] == [
+        "G2",
+        "G3",
+        "G6",
+    ]  # G2: bare levers, v4.14
 
     rep_ier = evaluate_plan(site, prims, load_plan(bdir / "06b-rosell-roig-steelman.yaml"))
     assert [g for g, r in rep_ier.gates.items() if r.violations] == ["G2"]

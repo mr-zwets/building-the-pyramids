@@ -241,15 +241,27 @@ def with_lever_top(plan: ConstructionPlan, last_course: int) -> ConstructionPlan
         parallel_tracks_per_face=1,
         lane_width_m=2.0,
         grade_tan_theta=1.0,
+        step_staging="what-if: staging assumed, not designed",
     )
     phases = [*plan.lifting_phases[:-1], last.model_copy(update={"course_end": last_course}), top]
     return plan.model_copy(update={"lifting_phases": phases})
 
 
-def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> ConstructionPlan:
-    """Copy of a plan whose wrap-around ramps are declared as keyed to the face (what-if only).
+def with_step_staging(plan: ConstructionPlan) -> ConstructionPlan:
+    """Copy of a plan whose levers have staging for steps too shallow for a block (what-if only)."""
+    phases = [
+        p.model_copy(update={"step_staging": "what-if: staging assumed, not designed"})
+        if p.edge_type == EdgeType.LEVER_TIER
+        else p
+        for p in plan.lifting_phases
+    ]
+    return plan.model_copy(update={"lifting_phases": phases})
 
-    No archived plan declares this. It answers "what else would stop the plan if its ramps held?".
+
+def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> ConstructionPlan:
+    """Copy of a plan whose wrap-around ramps are keyed to the face and whose lever steps are staged (what-if only).
+
+    No archived plan declares this. It answers "what else would stop the plan if its ramps and lever steps held?".
     """
     phases = [
         p.model_copy(
@@ -260,6 +272,6 @@ def with_face_seating(plan: ConstructionPlan, cohesion_pa: float = 1.0e5) -> Con
         )
         if p.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.ZIGZAG_RAMP)
         else p
-        for p in plan.lifting_phases
+        for p in with_step_staging(plan).lifting_phases
     ]
     return plan.model_copy(update={"lifting_phases": phases})

@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.12` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.14` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -1249,3 +1249,24 @@ Cross-site templates with a lever top are 0.6 to 2.2 years faster than in `v4.11
 - **Still open, for the project owner:** whether levers on such steps should fail unless the plan declares staging, as ramps on the face must declare how they are held.
 
 Reproduce: `uv run pyramids phase5`, `uv run pyramids phase6`, `uv run python scripts/tip_finish_check.py` and `uv run pytest tests/test_v412_gemini_check.py`. Not reviewed by another model or a human yet.
+
+---
+
+## 2026-12-23 — `v4.13` and `v4.14`: Last Error From the Gemini Reviews, and Staging for Levers
+
+- **`v4.13`:** a novel granite machine that people pull directly now pays for rope friction round a post. No plan uses this combination and no result changed.
+- **`v4.14`:** a lever phase with steps under half the block's depth fails unless the plan declares `step_staging`. Declared staging is a condition. The reason is consistency: a ramp on the sloping
+  face already fails unless its seating is declared. Decisions were written first ([response](ai-workflow/gemini-review-v4.12-response.md)).
+
+| Plan | Before | Now | With staging |
+|---|---|---|---|
+| Engineer / Traditionalist | Conditional | Conditional: none of their lever steps are that shallow | |
+| Dreamer | Conditional | **Blocked**, 14 of 24 lever steps | Conditional |
+| Levers with a granite ramp | Over budget | **Blocked**, 140 of 210 steps | Over budget; fits below 28 min per step |
+| Hydro-roll tower | Conditional | **Blocked** | Conditional |
+| `herodotus-isler-steelman`, `stealth-zero-trace`, `wind-treadwheel` (wildcards) | Over budget | **Blocked** | Over budget |
+
+- **What this does not show.** The block footprint has no source, and staging is neither designed nor charged. A blocked plan here lacks a declared support; the method itself is not ruled out.
+- **Checked for other sites:** the cross-site templates declare staging, so they still compare lifting methods.
+
+Reproduce: `uv run pyramids phase5`, `uv run python scripts/lever_time_limits.py` and `uv run pytest tests/test_v414_step_staging.py`. Not reviewed by another model or a human yet.

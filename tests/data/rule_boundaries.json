@@ -120,6 +120,13 @@
    "fails": 15.164062
   },
   {
+   "rule": "G2: Phase '{}': on {} steps less than half of the block's depth is supported (worst {}% at Course {}), so it tips off without step_staging",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/edge_type",
+   "passes": "straight_ramp",
+   "fails": "lever_tier"
+  },
+  {
    "rule": "G2: Phase '{}': opposite-face channels (2 x {} m = {} m) collide across Course {} core width ({} m)",
    "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
    "input": "lifting_phases/9/lane_width_m",

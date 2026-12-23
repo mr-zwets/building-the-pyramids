@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pyramids.analysis.sensitivity import with_step_staging
 from pyramids.benchmark.harness import (
     compute_assumption_slack,
     run_tightening_ratchet,
@@ -57,8 +58,11 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             # v3.2 cold-read audit fix: unshored step-levering from Course 145 (0.43 m tread) + 2-shift fuel
             # now triggers PHYSICALLY_BLOCKED on the archived Round 3 w6 plan!
             # v4.5: the tread limit has no source, so it is a condition
-            assert rep.detailed_verdict == "CONDITIONAL"
-            assert any("tread width" in c for c in rep.gates["G2"].conditions)
+            # v4.14: bare levers on steps under half a block's depth fail; with staging it is conditional again
+            assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
+            assert all("tips off" in v for v in rep.gates["G2"].violations)
+            staged = evaluate_plan(site, prims, with_step_staging(plan), cfg, worldview=wv)
+            assert staged.detailed_verdict == "CONDITIONAL"
             continue
         if rdir.name == "2026-12-21-mode-a-blind-funicular-hybrid":
             # v4.0 commit C physics-derived straight-ramp headway speeds lower ramp dispatch, pushing peak
@@ -68,15 +72,21 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
             continue
         if rdir.name in PASSING_V42:
+            if "resonant-swings" in rdir.name:  # v4.14: bare levers at the tip
+                assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
+                rep = evaluate_plan(site, prims, with_step_staging(plan), cfg, worldview=wv)
             assert rep.detailed_verdict == "CONDITIONAL", rep.bottleneck_summary
             continue
         if rdir.name == "2026-12-22-wildcard-inheritor":
             # v4.2: reuses the stone of a ramp that its own channels still need
             assert {g for g, r in rep.gates.items() if r.violations} == {"G2"}
-            assert "channel cuts the ramp" in rep.gates["G2"].violations[0]
+            assert any("channel cuts the ramp" in v for v in rep.gates["G2"].violations)
             continue
         if rdir.name == "2026-12-23-levers-granite-ramp":
-            # Too slow at the central 45 min per lever step, which is a judgement; nothing physical blocks it
+            # v4.14: bare levers fail. With staging it is only too slow at 45 min per step, a judgement
+            assert "G2" in {g for g, r in rep.gates.items() if r.violations}
+            plan = with_step_staging(plan)
+            rep = evaluate_plan(site, prims, plan, cfg, worldview=wv)
             assert rep.detailed_verdict == "BUDGET_EXCEEDED"
             assert {g for g, r in rep.gates.items() if r.violations} == {"G6", "G7"}
             quick = prims.engine.lever_step_cycle_s.model_copy(update={"central": 1200.0})
@@ -84,8 +94,8 @@ def test_archived_pharaoh_agent_runs_verdicts() -> None:
             fast = evaluate_plan(site, prims.model_copy(update={"engine": engine}), plan, cfg, worldview=wv)
             assert fast.detailed_verdict == "CONDITIONAL"
             continue
-        # v4.1: blocked only because its wrap-around ramps declare no seating on the face
-        assert {g for g, r in rep.gates.items() if r.violations} == {"G3"}, rep.bottleneck_summary
+        # v4.1: its wrap-around ramps declare no seating on the face; v4.14: nor do its levers declare staging
+        assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3"}, rep.bottleneck_summary
         assert all("slides on the" in v for v in rep.gates["G3"].violations)
         assert rep.micro_des_audit is not None and rep.micro_des_audit.deadlocks_detected == 0
         if plan.worldview_id == "W1a":

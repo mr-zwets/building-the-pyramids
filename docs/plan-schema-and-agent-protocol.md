@@ -55,6 +55,7 @@ lifting_phases:
     corner_turn_pad_m: 4.5
     face_interface_cohesion_pa: 30000.0   # declared grip on the 51.8 degree face
     face_interface_mechanism: "gypsum-bedded key stones"
+    step_staging: ""                      # levers only: what holds a block on a step under half its depth (v4.14)
     retaining_wall_type: "dressed_stone_retained"
     lubricant: "wetted_tafla_sleepers"
     runaway_arrest: "bollard_chock_stations"

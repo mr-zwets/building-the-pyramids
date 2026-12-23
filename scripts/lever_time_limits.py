@@ -1,5 +1,6 @@
 """How slow may one lever step be before a plan stops being possible? (docs/findings.md, v4.9)
 
+Since v4.14 bare levers on shallow steps fail, so every plan is run as if its lever steps were staged.
 Timed trials of levering a block up one step run from under a minute to an hour and a half.
 
     uv run python scripts/lever_time_limits.py
@@ -9,6 +10,7 @@ from __future__ import annotations
 
 import math
 
+from pyramids.analysis.sensitivity import with_step_staging
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import (
     ConstructionPlan,
@@ -46,7 +48,7 @@ def main() -> None:
     print("| Plan | " + " | ".join(f"{m:g} min" for m in MINUTES) + " | Limit | Stops being possible above |")
     print("|---|" + "---:|" * (len(MINUTES) + 2))
     for path in PLANS:
-        plan = load_plan(repo_root() / "plans" / path)
+        plan = with_step_staging(load_plan(repo_root() / "plans" / path))
         reports = [run(site, prims, plan, m) for m in MINUTES]
         if not reports[0].possible:
             limit = "blocked at every time"

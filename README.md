@@ -32,16 +32,17 @@ final test, with the predictions written down first. **On the final test it scor
 
 All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
-## Three newer designs that may be possible
+## Two newer designs that may be possible, and one that needs a fix
 
 On 22 December 2026 four AI agents each designed a new plan. Their reports exposed gaps in the simulator.
-We fixed those and ran the same plans again, unchanged. Three of the four are possible **if** the conditions listed hold:
+We fixed those and ran the same plans again, unchanged. The two ramp designs are possible **if** the conditions listed hold. The timber swings
+are blocked as drawn, because their levers at the tip have no scaffolding:
 
 | Design | How it works | Time (slow case) | People | Only if |
 |---|---|---:|---:|---|
 | **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 17 yr (23) | ~16,000 | The 65 m ramp of cut stone holds as one block, and levers can work from 0.54 m steps near the top on scaffolding nobody has designed. Crews must also get round the bends in the channel (below) |
-| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 20 yr (25) | ~12,600 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. On the hairpins, pulling a block round a post takes about 196 people where 86 fit, so levers must finish each turn. Levers near the top, as above |
-| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~12,900 | The swings work as described: nobody has built or simulated one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
+| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 19 yr (24) | ~12,900 | The face ramps can be fixed to the pyramid with a strength of 31 kPa. No such joint is known at Giza, and nobody has measured one. On the hairpins, pulling a block round a post takes about 196 people where 86 fit, so levers must finish each turn. Levers near the top, as above |
+| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 22 yr (28) | ~12,900 | Its levers at the tip get scaffolding, and the swings get stronger: as drawn they probably stall at 42 of the 45 degrees they need. Nobody has built one. Two crews also need more room than we allow. Set in a wet climate around 4500 BCE, some 2,000 years before Khufu, to have enough wood. Nothing like it has been found |
 
 **The time a turn takes decides the ramp plans, and nobody has measured it.** We assume 2 minutes per right angle, which has no source. Published guesses run from half a
 minute to 4 minutes. At 4 minutes the first design takes 22 years instead of 17, and above about 5½ it breaks its 27-year limit. The second design holds until about 6½.
@@ -53,8 +54,8 @@ Excavators found rubble and clay ramps, not cut stone. With those, the ramps gro
 possible in the model at every strength tried, but some conditions change, such as the grip of rope posts in loose fill.
 
 **What changed in the simulator.** Only impossible things now fail a plan. Limits we chose ourselves became conditions, so "possible" is a weaker
-claim than the "pass" shown here before. When our own engineering assumptions vary together, the designs stay possible in 95 to 100% of the draws.
-In 84%, 60% and 74% they do so without picking up a new condition. One person's all-day pull went down from 190 to 120 N, the median of nine
+claim than the "pass" shown here before. When our own engineering assumptions vary together, the two ramp designs stay possible in 94 and 100% of the draws.
+In 72% and 63% they do so without picking up a new condition. One person's all-day pull went down from 190 to 120 N, the median of nine
 published values.
 
 ## What stands out

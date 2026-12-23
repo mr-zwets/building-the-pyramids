@@ -127,12 +127,15 @@ and exact elevation $z$ of violation.
 - **Reused ramps (`v4.2`):** if a lower ramp's stone is reused higher up, the ramp is gone by then. An open channel
   above it must then climb from the ground, and its path must fit around the pyramid beside the ramp. A ramp
   that feeds a spiral, a zigzag or levers directly above it gets no reuse credit. A separate granite ramp gets none either (`v4.11`).
+- **Lever steps (`v4.14`):** a block resting on less than half its depth tips off. The step is the course height divided by $\tan\beta$. The block depth is the site's own block width, or for
+  Khufu, whose data has none, a square block of the course's mass and height. Steps under 1.05 m are a condition either way.
 - **Machine width (`v4.2`):** parallel lines of a declared machine must be at least as far apart as the machine is wide.
 - **Ramps over the quarry (`v4.3`):** checked as a stone-supply question in `G7` (Section 4).
 
 ### What fails a plan and what is a condition (`v4.5`, `core/conditions.py`)
 - **Fails:** impossible geometry, a calculated load above the calculated strength (safety factor below 1), or contradicting the plan's
-  own declared limits, such as a crew that cannot stand in the corridor it declares (`v4.7`).
+  own declared limits, such as a crew that cannot stand in the corridor it declares (`v4.7`). Also a needed support that the plan does not declare:
+  a ramp on the sloping face without seating, and levers on steps under half the block's depth without `step_staging` (`v4.14`). Declared, both are conditions.
 - **Condition:** any limit that rests on a chosen number, such as a safety factor between 1 and its target, crowding and
   spacing allowances, supply ceilings, spoil capacity, the quarry margin and grade caps. So are things no gate checks:
   a tall dry-stone ramp as one rigid block, a declared bond with the face, summit scaffolding, and the motion of a novel machine.

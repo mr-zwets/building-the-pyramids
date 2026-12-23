@@ -261,6 +261,26 @@ def evaluate_g2(ctx: GateContext, g1: G1Result) -> G2Result:
                 site.courses[c - 1].height_m / tan_pyr
                 for c in range(phase.course_start, phase.course_end + 1)
             )
+            # A block resting on less than half its depth tips off the step unless something holds it
+            rho_block = site.core_density_kg_m3.central
+            shares = [
+                (c.height_m / tan_pyr / c.block_depth_m(rho_block), c.course)
+                for c in site.courses[phase.course_start - 1 : phase.course_end]
+            ]
+            share, worst = min(shares)
+            if share < 0.5:
+                n_tip = sum(s < 0.5 for s, _ in shares)
+                if not phase.step_staging.strip():
+                    g2_min_margin = min(g2_min_margin, share / 0.5 - 1.0)
+                    g2_worst_z = site.courses[worst - 1].z_bottom_m
+                    g2_worst_course = worst
+                g2_violations.append(
+                    soft(
+                        f"Phase '{phase.name}': on {n_tip} steps less than half of the block's depth is supported "
+                        f"(worst {share * 100:.0f}% at Course {worst}), so it tips off without step_staging",
+                        hard_if=not phase.step_staging.strip(),
+                    )
+                )
             c_bot_z = site.courses[phase.course_start - 1].z_bottom_m
             is_summit_cap = c_bot_z >= ec.summit_cap_height_frac.central * site.original_height_m
             if is_summit_cap and min_step_w < 1.05:

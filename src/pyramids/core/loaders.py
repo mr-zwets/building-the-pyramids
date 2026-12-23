@@ -73,7 +73,8 @@ def load_site(site_id: str = "giza-khufu", base_dir: Path | None = None) -> Site
     site_dir = root / "evidence" / "sites" / site_id
     meta = load_yaml(site_dir / "site.yaml")
     courses = load_courses_csv(site_dir / "courses.csv")
-    meta["courses"] = [c.model_dump() for c in courses]
+    # Leave defaults out, so that a default block size is not mistaken for site data
+    meta["courses"] = [c.model_dump(exclude_unset=True) for c in courses]
     return SiteDossier.model_validate(meta)
 
 

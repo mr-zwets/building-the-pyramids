@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from enum import StrEnum
 from typing import Any, Literal
@@ -115,6 +116,12 @@ class CourseSpec(BaseModel):
     typical_block_length_m: float = Field(default=2.2, gt=0)
     typical_block_width_m: float = Field(default=1.3, gt=0)
     course_slope_deg: float | None = Field(default=None, gt=0, le=90)
+
+    def block_depth_m(self, density_kg_m3: float) -> float:
+        """Depth of a block into the step: the site's own width, else a square block of this mass and height."""
+        if "typical_block_width_m" in self.model_fields_set:
+            return self.typical_block_width_m
+        return math.sqrt(self.typical_block_mass_kg / (density_kg_m3 * self.height_m))
 
 
 class MegalithElement(BaseModel):
@@ -488,6 +495,8 @@ class LiftingPhase(BaseModel):
     # seating, keyed header stones). Zero means friction only. Must be declared with its mechanism.
     face_interface_cohesion_pa: float = Field(default=0.0, ge=0.0, le=200_000.0)
     face_interface_mechanism: str = ""
+    # What holds a block on a step too shallow for it while levers raise it (cribbing, staging). Levers only.
+    step_staging: str = ""
 
     @model_validator(mode="after")
     def _validate_courses(self) -> LiftingPhase:

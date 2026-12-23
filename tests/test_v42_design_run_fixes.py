@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 
+from pyramids.analysis.sensitivity import with_step_staging
 from pyramids.bounds.ground_ramp import stone_ramp_section
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
 from pyramids.core.schemas import ConstructionPlan, FeasibilityReport, PrimitiveSet, SimulatorConfig
@@ -100,7 +101,7 @@ def test_hairpin_legs_need_room_for_the_ramp_body() -> None:
 def test_reusing_a_ramp_that_is_still_needed_is_caught() -> None:
     plan = load_plan(INHERITOR)
     assert _hits(_run(plan), "channel cuts the ramp")
-    kept = _with_phase(plan, 0, recycle_into_upper_core_fraction=0.0)
+    kept = with_step_staging(_with_phase(plan, 0, recycle_into_upper_core_fraction=0.0))
     rep = _run(kept)
     assert not _hits(rep, "channel cuts the ramp")
     # v4.3: kept standing, the ramp blocks too much of the quarry

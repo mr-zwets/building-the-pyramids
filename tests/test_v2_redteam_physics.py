@@ -198,7 +198,7 @@ def test_cross_site_zero_megalith_monument_runs_cleanly() -> None:
     assert rep.engine2_report.granite_cutting_worker_years == 0.0
     assert rep.engine2_report.granite_prep_years == 0.0
     # v4.1: the wrap-around ramp slides; v4.2 crew-scaled earthworks bring it back inside the time limit
-    assert {g for g, r in rep.gates.items() if r.violations} == {"G3"}
+    assert {g for g, r in rep.gates.items() if r.violations} == {"G2", "G3"}  # G2: bare levers, v4.14
 
 
 def test_v24_whistleblower_and_round3_peer_review_closures() -> None:
@@ -383,7 +383,7 @@ def test_v27_wave2_wildcards_and_two_sided_feedback_fixes() -> None:
     # 3. Wildcard #5B: Minimal 2-deviation wet cast geopolymer is stopped by its ramps (v4.1) & novel_stone_manipulation no longer grants 10x granite saws!
     geo_res = load_plan(repo_root() / "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml")
     rep_geo = evaluate_plan(khufu, prims, geo_res, cfg)
-    assert {g for g, r in rep_geo.gates.items() if r.violations} == {"G3", "G6", "G7"}
+    assert {g for g, r in rep_geo.gates.items() if r.violations} == {"G2", "G3", "G6", "G7"}
     geo_plus_nsm = geo_res.model_copy(
         update={
             "disputed_assumptions": geo_res.disputed_assumptions.model_copy(
@@ -716,7 +716,8 @@ def test_v32_cold_read_audit_physics_closures() -> None:
     # 2. Energy-consistent quarry haulers + realistic camp support raise strict W1a site HC into Heit el-Ghurab band
     a3 = load_plan(repo_root() / "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml")
     rep_a3 = evaluate_plan(khufu, prims, a3, SimulatorConfig(supply_mode="coupled"))
-    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G3"}  # v4.1 face sliding
+    # v4.1 face sliding, v4.14 bare levers
+    assert {g for g, r in rep_a3.gates.items() if r.violations} == {"G2", "G3"}
     assert rep_a3.engine2_report is not None
     assert rep_a3.engine2_report.peak_total_headcount_required >= 14_000
 
