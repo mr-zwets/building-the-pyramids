@@ -10,7 +10,7 @@ Section 3 lists the caveats.
 > conservation law. Every audit round was done by AI agents; no human engineer or Egyptologist has
 > reviewed the model.
 
-> **Status `v4.16` (23 December 2026).** Courses are now built in order, which made both ramp designs much slower ([what changed](ai-workflow/claude-review-v4.15-response.md)). Limits without a decisive basis are mostly conditions. The engine was then compared
+> **Status `v4.17` (23 December 2026).** Since `v4.16` courses are built in order, which made both ramp designs much slower; `v4.17` fixed six errors Gemini found in it ([what changed](ai-workflow/gemini-review-v4.16-response.md)). Limits without a decisive basis are mostly conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
 > overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
@@ -36,30 +36,30 @@ numbers, is in [findings.md](findings.md).
 
 ## 1. Findings
 
-### Finding 1 — One of Two New Ramp Designs Only Just Fits 27 Years; the Other Is Too Slow as Drawn; the Four Older Family Plans Fail
+### Finding 1 — Two New Ramp Designs Only Just Fit 27 Years, One of Them if Two Sledges Can Turn at Once; the Four Older Family Plans Fail
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.16`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.17`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer** (Mode A) | **Over budget** (`G7`) | 33.6 / 42.1 yr | 17,810 | 2% | One 3.0 m sledge at a time fits its 8 m corner pads. With 9 m pads: 25.3 / 31.8 yr. The 65 m dry-stone ramp is treated as one block |
-| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 26.9 / 33.2 yr | 14,899 | 52% | 31 kPa bond with the face, unmeasured; rope posts in loose fill; on the hairpins pulling round a post takes 196 people where 86 fit |
-| **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.1 / 30.4 yr | 13,405 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
-| **Inheritor** (Mode A) | **Blocked** (`G2`) | 26.5 / 32.9 yr | 19,889 | 0% | Its new channels cut through the ramp whose stone it reuses |
+| **Engineer** (Mode A) | **CONDITIONAL** | 25.4 / 32.4 yr | 13,703 | 30% | Two 3.0 m sledges must turn at once on its 8 m corner pads, which nobody has tried. With one at a time: 33.9 / 43.2 yr, over its limit. The 65 m dry-stone ramp is treated as one block |
+| **Traditionalist** (strict `W1a`) | **CONDITIONAL** | 27.0 / 33.6 yr | 11,747 | 52% | 31 kPa bond with the face, unmeasured; rope posts in loose fill; on the hairpins pulling round a post takes 196 people where 86 fit |
+| **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.3 / 30.7 yr | 12,768 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
+| **Inheritor** (Mode A) | **Blocked** (`G2`) | 26.6 / 33.7 yr | 14,844 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
-- **Scaffolding for the levers** is designed separately and not charged by the simulator: 116 to 155 m³ of timber and 0.6 to 0.8 years ([design](ai-workflow/staged-levers-design.md)). It takes the Traditionalist to 27.6 years, over its limit.
+- **Scaffolding for the levers** is designed separately and not charged by the simulator: 116 to 155 m³ of timber and 0.6 to 0.8 years ([design](ai-workflow/staged-levers-design.md)). It takes the Traditionalist to 27.7 years, over its limit, and the Engineer to 26.0.
 - **The rest of the complex** adds 4 to 11% masonry on top ([calculation](finished-complex.md)).
-- **Quarry rate:** at 0.13 / 0.19 (used) / 0.26 / 0.35 m³ per worker-day the Traditionalist takes 34.4 / 26.9 / 22.6 / 19.5 years.
+- **Quarry rate:** at 0.13 / 0.19 (used) / 0.26 / 0.35 m³ per worker-day the Traditionalist takes 34.7 / 27.0 / 22.7 / 19.7 years and the Engineer 31.8 / 25.4 / 21.9 / 19.3.
 - **Turn time (`v4.8`)** has no measurement. The engine uses 2 min per right angle and 3.5 per hairpin:
 
 | Minutes per right angle (hairpins in proportion) | 0.5 | 1 | 2 (used) | 2.8 | 4 | 6 | Breaks 27 yr above |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Engineer | 23.7 | 27.0 | 33.6 | 39.0 | 46.9 | 60.3 | 1.0 min |
-| Traditionalist | 22.7 | 23.8 | 26.9 | 29.4 | 33.1 | 39.3 | 2.0 min |
+| Engineer | 21.3 | 22.0 | 25.4 | 28.2 | 32.4 | 39.4 | 2.5 min |
+| Traditionalist | 22.9 | 24.0 | 27.0 | 29.6 | 33.4 | 39.6 | 2.0 min |
 
-- **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 42 years at our 45 min per step and fits 27 only below 17 min, with staging and about 34,700 people.
+- **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 33,000 people.
 - **Times are untested.** The engine missed most measured times.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.15`.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.16`.
 - **Missing plan:** a ramp that leans on the pyramid but stands on the ground, as Lehner and Stadelmann propose, has not been tested.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about

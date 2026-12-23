@@ -296,6 +296,11 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7d. Changes in `v4.17`
+
+- **Now 40 constants, 35 without a source.** New: `turn_box_margin_m` 0.45 m (0.3 to 0.75), room for the crew on each side of a turning sledge, and `levelling_delay_share` 1% (0 to 3%), the delay accepted to keep the crew even.
+- **The room per sledge on a corner pad** (section 7c) is replaced by the turning formula with this margin. At 0.75 m only one sledge fits on the Engineer's pads and it takes 33.9 instead of 25.4 years.
+
 ## 7c. Changes in `v4.16`
 
 - **Now 38 constants, 33 without a source.** New: `empty_turn_share` 0.25 (0.1 to 0.5) and `walk_back_speed_m_s` 1.0 (0.7 to 1.3), both judgements.

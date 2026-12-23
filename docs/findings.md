@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.16` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.17` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,20 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-23 — `v4.17`: Whether the Engineer Fits 27 Years Depends on Two Sledges Turning at Once
+
+- **What was wrong.** Gemini found six errors in `v4.16`. Impossible granite routes passed, a 12-day sprint after each granite pause set the headcount, and the room a sledge needs in a corner had no source.
+- **Engineer:** 33.6 to 25.4 years, `P90` 32.4, 13,703 people. Two sledges fit diagonally on its 8 m pads. If only one team can turn at a time it takes 33.9 years. Nobody has tested this.
+- **Traditionalist:** 27.0 years, `P90` 33.6, 11,747 people; 27.7 with scaffolding, over its limit.
+- **Fewer people.** Keeping the crew even after the granite saves about 4,300 and 3,200 people for 0.2 and 0.1 years.
+- **Robustness.** In 400 joint draws the Engineer stays possible in 30%, the Traditionalist in 52%.
+- **The quarry rate still decides.** From 0.13 to 0.35 m³ per worker-day the Engineer takes 31.8 to 19.3 years, the Traditionalist 34.7 to 19.7.
+- **Turning time.** The Engineer now breaks 27 years above 2.5 minutes per right angle, the Traditionalist above 2.0, the value we assume.
+- **Pace.** Both now lay 96,000 to 102,000 m³ a year, at the slow end of the 100,000 to 161,000 estimated for the Red Pyramid.
+- **Oxen help less than reported.** On the Engineer's lower ramp 200 to 1,000 oxen save about 900 to 1,200 people and 3,000 save none. The earlier 3,700 to 5,200 came from the sprint (`scripts/oxen_on_the_lower_ramp.py`).
+- **Changed after the first run:** levelling may not push a plan past its deadline. Without that the Traditionalist would take 27.1 years and fail.
+- **More.** [Decisions](ai-workflow/v4.17-decisions.md), [response to Gemini](ai-workflow/gemini-review-v4.16-response.md). Reproduce: `uv run pyramids phase5`, `scripts/turn_time_limits.py`, `scripts/constant_sensitivity_audit.py --joint 400`.
 
 ## 2026-12-23 — `v4.16`: In Course Order, Neither Ramp Design Fits 27 Years Comfortably
 

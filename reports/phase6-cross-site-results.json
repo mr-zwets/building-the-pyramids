@@ -10,10 +10,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "CONDITIONAL",
-        "years_base": 9.4,
-        "p90_years": 14.04,
+        "years_base": 9.48,
+        "p90_years": 14.53,
         "on_time_probability": 1.0,
-        "headcount": 6455,
+        "headcount": 6174,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 233815.3,
@@ -23,10 +23,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 7.21,
-        "p90_years": 11.19,
+        "years_base": 7.26,
+        "p90_years": 11.37,
         "on_time_probability": 1.0,
-        "headcount": 10423,
+        "headcount": 9943,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 233103.4,
@@ -36,10 +36,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 12.32,
-        "p90_years": 18.02,
+        "years_base": 12.4,
+        "p90_years": 18.14,
         "on_time_probability": 1.0,
-        "headcount": 4223,
+        "headcount": 4163,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 6166.7,
@@ -51,16 +51,16 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 15.16,
-        "p90_years": 22.49,
+        "years_base": 15.2,
+        "p90_years": 22.55,
         "on_time_probability": 0.993,
-        "headcount": 3985,
+        "headcount": 3976,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17000.0,
         "energy_tj": 0.49,
         "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.44 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "top_bottleneck": "G7 (PASS, margin=+0.44 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   },
@@ -75,10 +75,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 13.03,
-        "p90_years": 16.97,
+        "years_base": 13.12,
+        "p90_years": 18.73,
         "on_time_probability": 1.0,
-        "headcount": 7147,
+        "headcount": 6840,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 247561.2,
@@ -90,10 +90,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 11.17,
-        "p90_years": 15.07,
+        "years_base": 11.26,
+        "p90_years": 16.93,
         "on_time_probability": 1.0,
-        "headcount": 11752,
+        "headcount": 10845,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 242232.1,
@@ -103,10 +103,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 8.61,
-        "p90_years": 12.0,
+        "years_base": 8.67,
+        "p90_years": 12.07,
         "on_time_probability": 1.0,
-        "headcount": 8676,
+        "headcount": 7221,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 8147.6,
@@ -118,16 +118,16 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 8.11,
-        "p90_years": 12.64,
+        "years_base": 8.18,
+        "p90_years": 12.73,
         "on_time_probability": 1.0,
-        "headcount": 5797,
+        "headcount": 5732,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17000.0,
         "energy_tj": 1.51,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.65 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (PASS, margin=+0.66 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   },
@@ -142,10 +142,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 23.94,
-        "p90_years": 29.73,
-        "on_time_probability": 0.547,
-        "headcount": 8799,
+        "years_base": 24.1,
+        "p90_years": 30.74,
+        "on_time_probability": 0.44,
+        "headcount": 8716,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 257048.4,
@@ -157,10 +157,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 23.06,
-        "p90_years": 31.04,
-        "on_time_probability": 0.514,
-        "headcount": 13854,
+        "years_base": 23.23,
+        "p90_years": 32.43,
+        "on_time_probability": 0.43,
+        "headcount": 13617,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 239299.2,
@@ -170,10 +170,10 @@
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 14.8,
-        "p90_years": 20.32,
+        "years_base": 14.92,
+        "p90_years": 20.47,
         "on_time_probability": 1.0,
-        "headcount": 9806,
+        "headcount": 8678,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9455.2,
@@ -185,16 +185,16 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 15.24,
-        "p90_years": 22.63,
-        "on_time_probability": 0.994,
-        "headcount": 6938,
+        "years_base": 15.33,
+        "p90_years": 22.74,
+        "on_time_probability": 0.993,
+        "headcount": 6889,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17454.6,
         "energy_tj": 4.2,
         "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.44 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "top_bottleneck": "G7 (PASS, margin=+0.43 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   },
@@ -209,10 +209,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 25.45,
-        "p90_years": 31.45,
-        "on_time_probability": 0.263,
-        "headcount": 9134,
+        "years_base": 25.63,
+        "p90_years": 32.61,
+        "on_time_probability": 0.192,
+        "headcount": 9048,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 249588.9,
@@ -224,23 +224,23 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 24.29,
-        "p90_years": 32.75,
-        "on_time_probability": 0.308,
-        "headcount": 14497,
+        "years_base": 24.49,
+        "p90_years": 34.34,
+        "on_time_probability": 0.245,
+        "headcount": 14247,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 234573.5,
         "energy_tj": 6.84,
         "failing_gates": [],
-        "top_bottleneck": "G7 (MARGINAL, margin=+0.05 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (MARGINAL, margin=+0.06 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 16.35,
-        "p90_years": 23.33,
-        "on_time_probability": 0.987,
-        "headcount": 9495,
+        "years_base": 16.49,
+        "p90_years": 23.51,
+        "on_time_probability": 0.985,
+        "headcount": 8612,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 9467.8,
@@ -252,16 +252,16 @@
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 17.68,
-        "p90_years": 26.1,
-        "on_time_probability": 0.935,
-        "headcount": 7036,
+        "years_base": 17.83,
+        "p90_years": 26.52,
+        "on_time_probability": 0.919,
+        "headcount": 6900,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17458.1,
         "energy_tj": 4.66,
         "failing_gates": [],
-        "top_bottleneck": "G6 (PASS, margin=+0.35 at z=0 m): Discrete-Event Throughput, Kinematics & Monolith Gauntlet"
+        "top_bottleneck": "G7 (PASS, margin=+0.34 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   },
@@ -276,10 +276,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 43.3,
-        "p90_years": 55.25,
+        "years_base": 43.61,
+        "p90_years": 57.24,
         "on_time_probability": 0.0,
-        "headcount": 12061,
+        "headcount": 11929,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 459200.4,
@@ -294,10 +294,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 44.89,
-        "p90_years": 62.13,
+        "years_base": 45.29,
+        "p90_years": 64.15,
         "on_time_probability": 0.0,
-        "headcount": 15939,
+        "headcount": 15396,
         "granite_prep_years": 6.44,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 238315.8,
@@ -306,14 +306,14 @@
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.90 at z=0 m): Coupled schedule (44.9 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.86 at z=0 m): Coupled schedule (45.3 yr incl. 0.0 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 22.46,
-        "p90_years": 28.43,
-        "on_time_probability": 0.779,
-        "headcount": 12233,
+        "years_base": 22.64,
+        "p90_years": 28.67,
+        "on_time_probability": 0.753,
+        "headcount": 10954,
         "granite_prep_years": 7.09,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 12860.2,
@@ -321,14 +321,14 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.48 at z=124 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.26 m at Course 176 < required 8.15 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=124 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.26 m at Course 176 < required 8.15 m (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "HARD_FAIL",
-        "years_base": 27.5,
-        "p90_years": 34.46,
-        "on_time_probability": 0.049,
-        "headcount": 11336,
+        "years_base": 27.62,
+        "p90_years": 35.31,
+        "on_time_probability": 0.034,
+        "headcount": 11060,
         "granite_prep_years": 0.91,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 582286.2,
@@ -337,7 +337,7 @@
           "G2",
           "G7"
         ],
-        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.08 at z=0 m): Coupled schedule (27.5 yr incl. 0.0 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.08 at z=0 m): Coupled schedule (27.6 yr incl. 0.0 yr granite stall & 0.3 yr transitions) exceeds 27.0 yr limit"
       }
     }
   },
@@ -352,10 +352,10 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 35.46,
-        "p90_years": 45.97,
+        "years_base": 35.77,
+        "p90_years": 47.82,
         "on_time_probability": 0.0,
-        "headcount": 10895,
+        "headcount": 10714,
         "granite_prep_years": 3.28,
         "granite_stall_years": 1.14,
         "temp_fill_m3": 280388.5,
@@ -369,10 +369,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
-        "years_base": 36.27,
-        "p90_years": 49.46,
+        "years_base": 36.56,
+        "p90_years": 51.21,
         "on_time_probability": 0.0,
-        "headcount": 16134,
+        "headcount": 15699,
         "granite_prep_years": 2.98,
         "granite_stall_years": 0.86,
         "temp_fill_m3": 244094.1,
@@ -381,14 +381,14 @@
           "G6",
           "G7"
         ],
-        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.52 at z=0 m): Coupled schedule (36.3 yr incl. 0.9 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
+        "top_bottleneck": "G7 (HARD_FAIL, margin=-0.49 at z=0 m): Coupled schedule (36.6 yr incl. 0.9 yr granite stall & 0.7 yr transitions) exceeds 27.0 yr limit"
       },
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
-        "years_base": 19.95,
-        "p90_years": 26.44,
-        "on_time_probability": 0.926,
-        "headcount": 13395,
+        "years_base": 20.1,
+        "p90_years": 26.62,
+        "on_time_probability": 0.918,
+        "headcount": 11373,
         "granite_prep_years": 3.28,
         "granite_stall_years": 1.11,
         "temp_fill_m3": 12618.5,
@@ -396,20 +396,20 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.50 at z=120 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.24 m at Course 166 < required 8.53 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=120 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 4.24 m at Course 166 < required 8.53 m (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
-        "years_base": 19.01,
-        "p90_years": 27.27,
-        "on_time_probability": 0.886,
-        "headcount": 8685,
+        "years_base": 19.18,
+        "p90_years": 27.5,
+        "on_time_probability": 0.875,
+        "headcount": 8613,
         "granite_prep_years": 0.56,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17993.8,
         "energy_tj": 5.51,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.30 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (PASS, margin=+0.29 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   },
@@ -424,12 +424,12 @@
     "archetypes": {
       "A_attested_ramp": {
         "verdict": "HARD_FAIL",
-        "years_base": 22.06,
-        "p90_years": 29.2,
-        "on_time_probability": 0.744,
-        "headcount": 6758,
+        "years_base": 20.98,
+        "p90_years": 28.61,
+        "on_time_probability": 0.796,
+        "headcount": 5549,
         "granite_prep_years": 17.06,
-        "granite_stall_years": 13.64,
+        "granite_stall_years": 12.56,
         "temp_fill_m3": 240382.5,
         "energy_tj": 0.63,
         "failing_gates": [
@@ -439,12 +439,12 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 19.04,
-        "p90_years": 25.37,
-        "on_time_probability": 0.958,
-        "headcount": 11361,
+        "years_base": 18.39,
+        "p90_years": 24.79,
+        "on_time_probability": 0.973,
+        "headcount": 8182,
         "granite_prep_years": 15.49,
-        "granite_stall_years": 12.24,
+        "granite_stall_years": 11.59,
         "temp_fill_m3": 239374.5,
         "energy_tj": 0.64,
         "failing_gates": [],
@@ -455,7 +455,7 @@
         "years_base": 19.96,
         "p90_years": 26.65,
         "on_time_probability": 0.917,
-        "headcount": 6213,
+        "headcount": 5214,
         "granite_prep_years": 17.06,
         "granite_stall_years": 13.55,
         "temp_fill_m3": 6366.7,
@@ -470,7 +470,7 @@
         "years_base": 6.15,
         "p90_years": 9.24,
         "on_time_probability": 1.0,
-        "headcount": 4882,
+        "headcount": 4784,
         "granite_prep_years": 2.91,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 42109.9,
@@ -510,7 +510,7 @@
         "years_base": 1.58,
         "p90_years": 4.48,
         "on_time_probability": 1.0,
-        "headcount": 6264,
+        "headcount": 6166,
         "granite_prep_years": 0.56,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 18640.2,
@@ -525,7 +525,7 @@
         "years_base": 1.09,
         "p90_years": 3.94,
         "on_time_probability": 1.0,
-        "headcount": 4175,
+        "headcount": 4164,
         "granite_prep_years": 0.62,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 990.0,
@@ -579,9 +579,9 @@
       "B_houdin_2shift": {
         "verdict": "HARD_FAIL",
         "years_base": 1.06,
-        "p90_years": 3.91,
+        "p90_years": 3.92,
         "on_time_probability": 1.0,
-        "headcount": 10185,
+        "headcount": 8412,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 24875.6,
@@ -596,7 +596,7 @@
         "years_base": 1.14,
         "p90_years": 3.96,
         "on_time_probability": 1.0,
-        "headcount": 4245,
+        "headcount": 2673,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 1181.2,
@@ -612,7 +612,7 @@
         "years_base": 1.22,
         "p90_years": 4.07,
         "on_time_probability": 1.0,
-        "headcount": 3983,
+        "headcount": 3510,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
@@ -649,7 +649,7 @@
         "years_base": 0.32,
         "p90_years": 3.11,
         "on_time_probability": 1.0,
-        "headcount": 14331,
+        "headcount": 13510,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 2636.3,
@@ -664,7 +664,7 @@
         "years_base": 0.41,
         "p90_years": 3.19,
         "on_time_probability": 1.0,
-        "headcount": 8196,
+        "headcount": 8073,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 400.0,
@@ -673,14 +673,14 @@
           "G2",
           "G4"
         ],
-        "top_bottleneck": "G4 (HARD_FAIL, margin=-0.58 at z=3 m): Megalith 'puma_punku_sandstone_slabs' (131 t) derated rope FoS=0.92 < 1.50 (tension=1215 kN, derate=0.26x across 24 ropes)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=5 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 16.29 m at Course 5 < required 17.58 m (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
         "years_base": 0.94,
         "p90_years": 3.76,
         "on_time_probability": 1.0,
-        "headcount": 590,
+        "headcount": 7688,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
@@ -714,10 +714,10 @@
       },
       "B_houdin_2shift": {
         "verdict": "CONDITIONAL",
-        "years_base": 0.96,
+        "years_base": 0.97,
         "p90_years": 3.79,
         "on_time_probability": 1.0,
-        "headcount": 8344,
+        "headcount": 7915,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 17946.6,
@@ -728,9 +728,9 @@
       "C_rosell_roig_ier": {
         "verdict": "HARD_FAIL",
         "years_base": 0.74,
-        "p90_years": 3.54,
+        "p90_years": 3.56,
         "on_time_probability": 1.0,
-        "headcount": 4600,
+        "headcount": 3762,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 990.0,
@@ -738,20 +738,20 @@
         "failing_gates": [
           "G2"
         ],
-        "top_bottleneck": "G2 (HARD_FAIL, margin=-0.45 at z=12 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 13.67 m at Course 9 < required 24.63 m (channels overlap)"
+        "top_bottleneck": "G2 (HARD_FAIL, margin=-1.00 at z=12 m): Phase 'ier_4channel_helical': integrated_edge_ramp vertical pitch 13.67 m at Course 9 < required 24.63 m (channels overlap)"
       },
       "D_iron_capstan": {
         "verdict": "CONDITIONAL",
         "years_base": 1.06,
         "p90_years": 3.89,
         "on_time_probability": 1.0,
-        "headcount": 4212,
+        "headcount": 4082,
         "granite_prep_years": 0.0,
         "granite_stall_years": 0.0,
         "temp_fill_m3": 15000.0,
         "energy_tj": 0.26,
         "failing_gates": [],
-        "top_bottleneck": "G7 (PASS, margin=+0.83 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
+        "top_bottleneck": "G7 (PASS, margin=+0.84 at z=0 m): Coupled Upstream Supply, Consumables & Macro-Logistics"
       }
     }
   }
