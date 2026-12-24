@@ -21,7 +21,7 @@ There are many separate openings: grave shafts, a few deep shafts and natural ca
 
 - *Khufu, 1978:* a sound survey gave no sign of "tunnels, cavities, or voids within a radius of 100-125 feet" of the underground room ([Dolphin](http://www.ldolphin.org/egypt/sphinx.html), a team member's later account; no formal report of that year's work was written).
 - *Sphinx, 1978:* five holes drilled at the largest signals met only natural cracks and cavities (same account).
-- *Sphinx, 1987 and 1991:* a Waseda University team reported a north-south tunnel and two cavities; Dobecki's team also read cavities in its data. [Hawass and Lehner](https://www.pbs.org/wgbh/nova/pyramid/mail/responses970210.html) attribute such signals to natural cracks. No report was found that these later signals were drilled, so they remain open.
+- *Sphinx, 1987 and 1991:* a Waseda University team reported a north-south tunnel and two cavities; Dobecki's team also read cavities in its data. [Hawass and Lehner](https://www.pbs.org/wgbh/nova/pyramid/mail/responses970210.html) attribute such signals to natural cracks. A 1992 seismic survey reported no cavities (same page). Around 2009, holes were drilled beside and under the Sphinx for a groundwater project; [Lehner](https://heritage-key.com/?p=1613) and [Hawass](https://www.dailygrail.com/?p=3859) are quoted as saying no tunnels or hidden rooms turned up. No drilling report was found, nor any statement on whether those holes tested the 1987 and 1991 signals, so these remain open.
 
 ## Could it have been dug?
 
