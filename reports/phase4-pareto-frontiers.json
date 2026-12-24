@@ -98,16 +98,16 @@
       "verdict": "HARD_FAIL",
       "detailed_verdict": "PHYSICALLY_BLOCKED",
       "engine_constant_pass_rate": 0.0,
-      "years_base": 33.53,
-      "p50_years": 41.71,
-      "p90_years": 49.39,
+      "years_base": 34.1,
+      "p50_years": 43.79,
+      "p90_years": 51.87,
       "on_time_probability": 0.0,
       "primitive_survival_fraction": 0.0,
       "temp_fill_m3": 299346.8,
       "embodied_energy_tj": 10.96,
-      "headcount_required": 11683,
-      "quarry_bound": true,
-      "des_penalty": 1.075,
+      "headcount_required": 11772,
+      "quarry_bound": false,
+      "des_penalty": 1.111,
       "failing_gates": [
         "G2",
         "G3",
@@ -115,12 +115,12 @@
         "G7"
       ],
       "shadow_prices": {
-        "shift_hours_plus10pct": -2.91,
-        "working_days_plus10pct": -3.02,
+        "shift_hours_plus10pct": -2.93,
+        "working_days_plus10pct": -3.06,
         "peak_workforce_plus10pct": 0.0,
-        "quarry_benches_plus1": -0.25,
-        "phase0_lanes_up_plus1": -0.22,
-        "pessimistic_t3_corner": 35.02
+        "quarry_benches_plus1": -0.28,
+        "phase0_lanes_up_plus1": -0.68,
+        "pessimistic_t3_corner": 34.45
       },
       "concordance": "NOVEL_COMPATIBLE"
     },

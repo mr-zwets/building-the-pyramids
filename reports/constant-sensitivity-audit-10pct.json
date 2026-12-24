@@ -84,17 +84,17 @@
   },
   "plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/plan.yaml": {
    "verdict": "CONDITIONAL",
-   "years": 20.16,
+   "years": 20.87,
    "fails": [],
-   "headcount": 17485.0
+   "headcount": 17483.0
   },
   "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 20.41,
+   "years": 21.12,
    "fails": [
     "G2"
    ],
-   "headcount": 17491.0
+   "headcount": 17495.0
   },
   "plans/agent-runs/2026-12-23-engineer-staged/plan.yaml": {
    "verdict": "HARD_FAIL",
@@ -108,13 +108,13 @@
   },
   "plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/plan.yaml": {
    "verdict": "CONDITIONAL",
-   "years": 25.48,
+   "years": 25.46,
    "fails": [],
    "headcount": 15546.0
   },
   "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 26.23,
+   "years": 26.2,
    "fails": [
     "G2"
    ],
@@ -141,17 +141,17 @@
   },
   "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/plan.yaml": {
    "verdict": "CONDITIONAL",
-   "years": 22.13,
+   "years": 22.07,
    "fails": [],
-   "headcount": 19234.0
+   "headcount": 19236.0
   },
   "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 20.25,
+   "years": 20.06,
    "fails": [
     "G2"
    ],
-   "headcount": 19903.0
+   "headcount": 19910.0
   },
   "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml": {
    "verdict": "HARD_FAIL",
@@ -212,14 +212,14 @@
   },
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 33.53,
+   "years": 34.1,
    "fails": [
     "G2",
     "G3",
     "G6",
     "G7"
    ],
-   "headcount": 11683.0
+   "headcount": 11772.0
   },
   "plans/baselines/04-houdin-internal-spiral.yaml": {
    "verdict": "HARD_FAIL",
@@ -368,14 +368,14 @@
   },
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 43.78,
+   "years": 45.16,
    "fails": [
     "G2",
     "G3",
     "G6",
     "G7"
    ],
-   "headcount": 10898.0
+   "headcount": 10935.0
   },
   "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -389,11 +389,11 @@
   },
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 23.87,
+   "years": 23.78,
    "fails": [
     "G2"
    ],
-   "headcount": 11689.0
+   "headcount": 12115.0
   },
   "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -407,20 +407,20 @@
   },
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 21.36,
+   "years": 21.38,
    "fails": [
     "G2",
     "G3"
    ],
-   "headcount": 19479.0
+   "headcount": 19779.0
   },
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "verdict": "HARD_FAIL",
-   "years": 25.65,
+   "years": 25.63,
    "fails": [
     "G2"
    ],
-   "headcount": 10713.0
+   "headcount": 10721.0
   },
   "plans/wildcards/wildcard-wind-treadwheel-v1.yaml": {
    "verdict": "HARD_FAIL",
@@ -440,7 +440,7 @@
     "G3",
     "G7"
    ],
-   "headcount": 11050.0
+   "headcount": 11201.0
   }
  },
  "literals": [
@@ -633,7 +633,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.14,
-     "max_rel_delta_headcount": 0.0076
+     "max_rel_delta_headcount": 0.0058
     },
     "1.1": {
      "new_value": 2.2,
@@ -697,13 +697,13 @@
      "new_value": 0.22000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0142
+     "max_abs_delta_years": 0.23,
+     "max_rel_delta_headcount": 0.0321
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.09,
-   "max_rel_delta_headcount": 0.0142
+   "max_abs_delta_years": 0.23,
+   "max_rel_delta_headcount": 0.0321
   },
   {
    "module": "pyramids.engine2.ramp_kinematics",
@@ -755,8 +755,8 @@
      "new_value": 3.8500000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.25,
-     "max_rel_delta_headcount": 0.0066
+     "max_abs_delta_years": 0.36,
+     "max_rel_delta_headcount": 0.0119
     }
    },
    "n_flips": 0,
@@ -788,8 +788,8 @@
        ]
       }
      ],
-     "max_abs_delta_years": 0.42,
-     "max_rel_delta_headcount": 0.0084
+     "max_abs_delta_years": 0.54,
+     "max_rel_delta_headcount": 0.0119
     },
     "1.1": {
      "new_value": 0.132,
@@ -864,10 +864,81 @@
   {
    "module": "pyramids.engine2.ramp_kinematics",
    "line": 155,
-   "col": 61,
-   "end_col": 65,
+   "col": 26,
+   "end_col": 27,
+   "value": 2,
+   "code": "on_steps = min(files, 2 * int((width_m - strip_m) / 2.0 / file_m + 1e-9))  # partly on the steps slips",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1,
+     "verdict_flips": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
+      }
+     ],
+     "max_abs_delta_years": 1.68,
+     "max_rel_delta_headcount": 0.0454
+    },
+    "1.1": {
+     "new_value": 3,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 1.78,
+     "max_rel_delta_headcount": 0.3584
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 1.78,
+   "max_rel_delta_headcount": 0.3584
+  },
+  {
+   "module": "pyramids.engine2.ramp_kinematics",
+   "line": 155,
+   "col": 56,
+   "end_col": 59,
+   "value": 2.0,
+   "code": "on_steps = min(files, 2 * int((width_m - strip_m) / 2.0 / file_m + 1e-9))  # partly on the steps slips",
+   "cited_nearby": false,
+   "identity": false,
+   "effects": {
+    "0.9": {
+     "new_value": 1.8,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.14,
+     "max_rel_delta_headcount": 0.0444
+    },
+    "1.1": {
+     "new_value": 2.2,
+     "verdict_flips": [],
+     "gate_set_changes": [],
+     "max_abs_delta_years": 0.23,
+     "max_rel_delta_headcount": 0.0321
+    }
+   },
+   "n_flips": 0,
+   "max_abs_delta_years": 0.23,
+   "max_rel_delta_headcount": 0.0444
+  },
+  {
+   "module": "pyramids.engine2.ramp_kinematics",
+   "line": 155,
+   "col": 71,
+   "end_col": 75,
    "value": 1e-09,
-   "code": "on_steps = min(files, int((width_m - strip_m) / file_m + 1e-9))  # a file only partly on the steps slips",
+   "code": "on_steps = min(files, 2 * int((width_m - strip_m) / 2.0 / file_m + 1e-9))  # partly on the steps slips",
    "cited_nearby": false,
    "identity": false,
    "effects": {
@@ -2229,7 +2300,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0014
+     "max_rel_delta_headcount": 0.0015
     },
     "1.1": {
      "new_value": 0.55,
@@ -2291,15 +2362,27 @@
         "G6",
         "G7"
        ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
       }
      ],
-     "max_abs_delta_years": 11.0,
-     "max_rel_delta_headcount": 0.0406
+     "max_abs_delta_years": 10.96,
+     "max_rel_delta_headcount": 0.0425
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 11.0,
-   "max_rel_delta_headcount": 0.0406
+   "max_abs_delta_years": 10.96,
+   "max_rel_delta_headcount": 0.0425
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2316,7 +2399,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0011
+     "max_rel_delta_headcount": 0.0012
     },
     "1.1": {
      "new_value": 1.4300000000000002,
@@ -2328,7 +2411,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.1,
-   "max_rel_delta_headcount": 0.0011
+   "max_rel_delta_headcount": 0.0012
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2345,19 +2428,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.05,
-     "max_rel_delta_headcount": 0.0029
+     "max_rel_delta_headcount": 0.0032
     },
     "1.1": {
      "new_value": 0.6875,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.06,
-     "max_rel_delta_headcount": 0.0029
+     "max_rel_delta_headcount": 0.0002
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.06,
-   "max_rel_delta_headcount": 0.0029
+   "max_rel_delta_headcount": 0.0032
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -2490,13 +2573,13 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0035
+     "max_rel_delta_headcount": 0.0026
     },
     "1.1": {
      "new_value": 5.5,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.08,
+     "max_abs_delta_years": 0.09,
      "max_rel_delta_headcount": 0.0044
     }
    },
@@ -2519,13 +2602,13 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.09,
-     "max_rel_delta_headcount": 0.0035
+     "max_rel_delta_headcount": 0.0026
     },
     "1.1": {
      "new_value": 3.3000000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.08,
+     "max_abs_delta_years": 0.09,
      "max_rel_delta_headcount": 0.0044
     }
    },
@@ -2635,7 +2718,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0006
     },
     "1.1": {
      "new_value": 0.55,
@@ -2983,7 +3066,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0001
     },
     "1.1": {
      "new_value": 550.0,
@@ -2995,7 +3078,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0002
+   "max_rel_delta_headcount": 0.0001
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -3224,7 +3307,20 @@
     "0.9": {
      "new_value": 1,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 13.26,
      "max_rel_delta_headcount": 0.023
     },
@@ -9513,7 +9609,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     },
     "1.1": {
      "new_value": 275.0,
@@ -9525,7 +9621,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.0,
-   "max_rel_delta_headcount": 0.0001
+   "max_rel_delta_headcount": 0.0
   },
   {
    "module": "pyramids.engine1.g4_rigging",
@@ -10216,7 +10312,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
@@ -10274,7 +10370,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0001
+     "max_rel_delta_headcount": 0.0
     }
    },
    "n_flips": 0,
@@ -14102,7 +14198,7 @@
      "new_value": 0.765,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.03,
+     "max_abs_delta_years": 0.02,
      "max_rel_delta_headcount": 0.0007
     },
     "1.1": {
@@ -16244,7 +16340,7 @@
      "new_value": 3.15,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0119
     },
     "1.1": {
@@ -16256,7 +16352,7 @@
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.0,
+   "max_abs_delta_years": 0.01,
    "max_rel_delta_headcount": 0.0127
   },
   {
@@ -16280,17 +16376,17 @@
      "new_value": 0.132,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.02,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0183
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.02,
+   "max_abs_delta_years": 0.01,
    "max_rel_delta_headcount": 0.0196
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 713,
+   "line": 717,
    "col": 73,
    "end_col": 77,
    "value": 1e-09,
@@ -16319,7 +16415,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 723,
+   "line": 727,
    "col": 20,
    "end_col": 21,
    "value": 4,
@@ -16348,7 +16444,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 724,
+   "line": 728,
    "col": 20,
    "end_col": 22,
    "value": 12,
@@ -16377,7 +16473,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 724,
+   "line": 728,
    "col": 43,
    "end_col": 47,
    "value": 18.0,
@@ -16406,7 +16502,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 728,
+   "line": 732,
    "col": 20,
    "end_col": 22,
    "value": 10,
@@ -16435,7 +16531,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 772,
+   "line": 776,
    "col": 27,
    "end_col": 31,
    "value": 0.15,
@@ -16464,7 +16560,7 @@
   },
   {
    "module": "pyramids.engine1.g5_traction",
-   "line": 785,
+   "line": 789,
    "col": 68,
    "end_col": 71,
    "value": 1000.0,
@@ -16563,6 +16659,18 @@
        ],
        "to": [
         "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
         "G7"
        ]
       }
@@ -16879,7 +16987,20 @@
     "1.1": {
      "new_value": 0.55,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 5.12,
      "max_rel_delta_headcount": 0.0639
     }
@@ -17171,7 +17292,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.04,
-     "max_rel_delta_headcount": 0.0031
+     "max_rel_delta_headcount": 0.0044
     }
    },
    "n_flips": 0,
@@ -17200,12 +17321,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0021
+     "max_rel_delta_headcount": 0.0027
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.13,
-   "max_rel_delta_headcount": 0.0021
+   "max_rel_delta_headcount": 0.0027
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -17229,7 +17350,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0031
+     "max_rel_delta_headcount": 0.0044
     }
    },
    "n_flips": 0,
@@ -18756,19 +18877,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0029
     },
     "1.1": {
      "new_value": 49.50000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.12,
-     "max_rel_delta_headcount": 0.0006
+     "max_rel_delta_headcount": 0.0007
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.13,
-   "max_rel_delta_headcount": 0.0006
+   "max_rel_delta_headcount": 0.0029
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -18971,19 +19092,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.1,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0031
     },
     "1.1": {
      "new_value": 1.87,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.04,
-     "max_rel_delta_headcount": 0.0031
+     "max_abs_delta_years": 0.08,
+     "max_rel_delta_headcount": 0.0044
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.1,
-   "max_rel_delta_headcount": 0.0042
+   "max_rel_delta_headcount": 0.0044
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -19094,7 +19215,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0042
+     "max_rel_delta_headcount": 0.0039
     }
    },
    "n_flips": 0,
@@ -19355,7 +19476,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.07,
-     "max_rel_delta_headcount": 0.0038
+     "max_rel_delta_headcount": 0.0059
     }
    },
    "n_flips": 0,
@@ -19413,7 +19534,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.16,
-     "max_rel_delta_headcount": 0.0038
+     "max_rel_delta_headcount": 0.0059
     }
    },
    "n_flips": 0,
@@ -19493,7 +19614,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0037
+     "max_rel_delta_headcount": 0.0059
     },
     "1.1": {
      "new_value": 66000.0,
@@ -19541,12 +19662,12 @@
      "new_value": 0.77,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.06,
+     "max_abs_delta_years": 0.07,
      "max_rel_delta_headcount": 0.0069
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.06,
+   "max_abs_delta_years": 0.07,
    "max_rel_delta_headcount": 0.0069
   },
   {
@@ -19593,19 +19714,19 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.11,
-     "max_rel_delta_headcount": 0.004
+     "max_rel_delta_headcount": 0.0039
     },
     "1.1": {
      "new_value": 0.385,
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.11,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0002
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.11,
-   "max_rel_delta_headcount": 0.004
+   "max_rel_delta_headcount": 0.0039
   },
   {
    "module": "pyramids.engine1.g6_throughput",
@@ -19780,11 +19901,11 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 581,
-   "col": 34,
-   "end_col": 35,
+   "line": 584,
+   "col": 36,
+   "end_col": 37,
    "value": 3,
-   "code": "strip_share = (lanes**3 - (lanes - 1) ** 3) / all_lanes**3",
+   "code": "strip_share = (outer_m**3 - ((lanes - 1) * phase.lane_width_m) ** 3) / pad_full_m**3",
    "cited_nearby": false,
    "identity": false,
    "effects": {
@@ -19792,15 +19913,79 @@
      "new_value": 2,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.87,
-     "max_rel_delta_headcount": 0.0016
+     "max_abs_delta_years": 1.2,
+     "max_rel_delta_headcount": 0.0029
     },
     "1.1": {
      "new_value": 4,
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+       "from": [
+        "G2",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
        "from": [
         "G2"
        ],
@@ -19810,21 +19995,21 @@
        ]
       }
      ],
-     "max_abs_delta_years": 2.3,
-     "max_rel_delta_headcount": 0.0037
+     "max_abs_delta_years": 16.33,
+     "max_rel_delta_headcount": 0.0229
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 2.3,
-   "max_rel_delta_headcount": 0.0037
+   "max_abs_delta_years": 16.33,
+   "max_rel_delta_headcount": 0.0229
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 581,
-   "col": 53,
-   "end_col": 54,
+   "line": 584,
+   "col": 78,
+   "end_col": 79,
    "value": 3,
-   "code": "strip_share = (lanes**3 - (lanes - 1) ** 3) / all_lanes**3",
+   "code": "strip_share = (outer_m**3 - ((lanes - 1) * phase.lane_width_m) ** 3) / pad_full_m**3",
    "cited_nearby": false,
    "identity": false,
    "effects": {
@@ -19832,28 +20017,28 @@
      "new_value": 2,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.13,
-     "max_rel_delta_headcount": 0.0002
+     "max_abs_delta_years": 0.18,
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 4,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.28,
-     "max_rel_delta_headcount": 0.0005
+     "max_abs_delta_years": 1.48,
+     "max_rel_delta_headcount": 0.0034
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.28,
-   "max_rel_delta_headcount": 0.0005
+   "max_abs_delta_years": 1.48,
+   "max_rel_delta_headcount": 0.0034
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 581,
-   "col": 69,
-   "end_col": 70,
+   "line": 584,
+   "col": 95,
+   "end_col": 96,
    "value": 3,
-   "code": "strip_share = (lanes**3 - (lanes - 1) ** 3) / all_lanes**3",
+   "code": "strip_share = (outer_m**3 - ((lanes - 1) * phase.lane_width_m) ** 3) / pad_full_m**3",
    "cited_nearby": false,
    "identity": false,
    "effects": {
@@ -19862,7 +20047,71 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-22-wildcard-inheritor/plan.yaml",
+       "from": [
+        "G2",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/baselines/06b-rosell-roig-steelman.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
+       "from": [
+        "G2"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-water-lock-rescue-v1.yaml",
        "from": [
         "G2"
        ],
@@ -19872,24 +20121,24 @@
        ]
       }
      ],
-     "max_abs_delta_years": 2.39,
-     "max_rel_delta_headcount": 0.0038
+     "max_abs_delta_years": 16.63,
+     "max_rel_delta_headcount": 0.0219
     },
     "1.1": {
      "new_value": 4,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.8,
-     "max_rel_delta_headcount": 0.0016
+     "max_abs_delta_years": 1.08,
+     "max_rel_delta_headcount": 0.0025
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 2.39,
-   "max_rel_delta_headcount": 0.0038
+   "max_abs_delta_years": 16.63,
+   "max_rel_delta_headcount": 0.0219
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 583,
+   "line": 586,
    "col": 32,
    "end_col": 33,
    "value": 2,
@@ -19918,7 +20167,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 584,
+   "line": 587,
    "col": 33,
    "end_col": 34,
    "value": 3,
@@ -19959,17 +20208,17 @@
        ]
       }
      ],
-     "max_abs_delta_years": 1.81,
+     "max_abs_delta_years": 2.0,
      "max_rel_delta_headcount": 0.0071
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 1.81,
+   "max_abs_delta_years": 2.0,
    "max_rel_delta_headcount": 0.0144
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 590,
+   "line": 593,
    "col": 52,
    "end_col": 56,
    "value": 0.42,
@@ -19998,7 +20247,7 @@
   },
   {
    "module": "pyramids.engine1.g6_throughput",
-   "line": 617,
+   "line": 620,
    "col": 23,
    "end_col": 27,
    "value": 0.1,
@@ -20597,12 +20846,12 @@
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.04,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0096
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.04,
+   "max_abs_delta_years": 0.02,
    "max_rel_delta_headcount": 0.0109
   },
   {
@@ -20932,20 +21181,20 @@
        ]
       },
       {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": [
         "G2",
-        "G3",
-        "G7"
+        "G3"
        ],
        "to": [
         "G2",
-        "G3"
+        "G3",
+        "G7"
        ]
       }
      ],
      "max_abs_delta_years": 1.16,
-     "max_rel_delta_headcount": 0.0749
+     "max_rel_delta_headcount": 0.076
     }
    },
    "n_flips": 2,
@@ -20997,20 +21246,20 @@
        ]
       },
       {
-       "plan": "plans/wildcards/wildcard-zero-sheave-open-corners-v1.yaml",
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": [
         "G2",
-        "G3",
-        "G7"
+        "G3"
        ],
        "to": [
         "G2",
-        "G3"
+        "G3",
+        "G7"
        ]
       }
      ],
      "max_abs_delta_years": 1.16,
-     "max_rel_delta_headcount": 0.0749
+     "max_rel_delta_headcount": 0.076
     }
    },
    "n_flips": 2,
@@ -21038,7 +21287,7 @@
      "new_value": 0.55,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.08,
+     "max_abs_delta_years": 0.09,
      "max_rel_delta_headcount": 0.0032
     }
    },
@@ -21364,7 +21613,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0049
+     "max_rel_delta_headcount": 0.0045
     },
     "1.1": {
      "new_value": 3.8500000000000005,
@@ -21451,7 +21700,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0049
+     "max_rel_delta_headcount": 0.0045
     },
     "1.1": {
      "new_value": 242.00000000000003,
@@ -21864,7 +22113,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0059
+     "max_rel_delta_headcount": 0.006
     }
    },
    "n_flips": 0,
@@ -24785,8 +25034,8 @@
      "new_value": 0.765,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 3.39,
-     "max_rel_delta_headcount": 0.0225
+     "max_abs_delta_years": 4.77,
+     "max_rel_delta_headcount": 0.0451
     },
     "1.1": {
      "new_value": 0.935,
@@ -25134,6 +25383,18 @@
        "to": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
       }
      ],
      "max_abs_delta_years": 4.45,
@@ -25208,7 +25469,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.91,
-     "max_rel_delta_headcount": 0.0071
+     "max_rel_delta_headcount": 0.0069
     }
    },
    "n_flips": 0,
@@ -25298,20 +25559,33 @@
      "new_value": 0.09000000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.06,
-     "max_rel_delta_headcount": 0.0235
+     "max_abs_delta_years": 0.07,
+     "max_rel_delta_headcount": 0.0234
     },
     "1.1": {
      "new_value": 0.11000000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.05,
      "max_rel_delta_headcount": 0.0217
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.06,
-   "max_rel_delta_headcount": 0.0235
+   "max_abs_delta_years": 0.07,
+   "max_rel_delta_headcount": 0.0234
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -25406,7 +25680,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.07,
-     "max_rel_delta_headcount": 0.0038
+     "max_rel_delta_headcount": 0.0033
     }
    },
    "n_flips": 0,
@@ -25535,7 +25809,7 @@
      "new_value": 0.49500000000000005,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.77,
+     "max_abs_delta_years": 0.76,
      "max_rel_delta_headcount": 0.381
     },
     "1.1": {
@@ -25583,7 +25857,7 @@
     }
    },
    "n_flips": 2,
-   "max_abs_delta_years": 0.77,
+   "max_abs_delta_years": 0.76,
    "max_rel_delta_headcount": 0.381
   },
   {
@@ -25606,7 +25880,20 @@
     "1.1": {
      "new_value": 0.30800000000000005,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
+       "from": [
+        "G2",
+        "G3"
+       ],
+       "to": [
+        "G2",
+        "G3",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0201
     }
@@ -25736,7 +26023,7 @@
      "new_value": 231.00000000000003,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.58,
+     "max_abs_delta_years": 0.59,
      "max_rel_delta_headcount": 0.0015
     }
    },
@@ -25977,20 +26264,20 @@
      "new_value": 9.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.21,
-     "max_rel_delta_headcount": 0.0104
+     "max_abs_delta_years": 0.26,
+     "max_rel_delta_headcount": 0.0078
     },
     "1.1": {
      "new_value": 11.0,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.27,
-     "max_rel_delta_headcount": 0.0074
+     "max_abs_delta_years": 0.29,
+     "max_rel_delta_headcount": 0.0109
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.27,
-   "max_rel_delta_headcount": 0.0104
+   "max_abs_delta_years": 0.29,
+   "max_rel_delta_headcount": 0.0109
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -26064,20 +26351,20 @@
      "new_value": 0.9,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 1.32,
-     "max_rel_delta_headcount": 0.0297
+     "max_abs_delta_years": 1.43,
+     "max_rel_delta_headcount": 0.0331
     },
     "1.1": {
      "new_value": 1.1,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.5,
-     "max_rel_delta_headcount": 0.0108
+     "max_abs_delta_years": 0.68,
+     "max_rel_delta_headcount": 0.0134
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 1.32,
-   "max_rel_delta_headcount": 0.0297
+   "max_abs_delta_years": 1.43,
+   "max_rel_delta_headcount": 0.0331
   },
   {
    "module": "evidence/engine-constants.yaml",

@@ -12,7 +12,7 @@ Section 3 lists the caveats.
 
 > **Status `v4.19` (23 December 2026).** Since `v4.16` courses are built in order, which made both ramp designs much slower; `v4.17` to `v4.19` fixed the errors Gemini then found ([latest changes](ai-workflow/gemini-review-v4.18-response.md)). Limits without a decisive basis are mostly conditions. The engine was then compared
 > with 24 real jobs ([real-cases.md](real-cases.md)). On the held-out part it scored 6 hits, 9 misses and 5 uninformative: crew sizes had no
-> overall bias, times were mostly wrong. Finding 1 is updated. **Other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
+> overall bias, times were mostly wrong. Finding 1 is updated. Findings 3 and 4 were redone on `v4.28`. **The other findings on this page still quote `v4.4` numbers unless they say otherwise;** the
 > current ones are in [reports/](../reports/README.md).
 
 > **How to read robustness:** the share of 400 joint draws in which *this exact plan* still passes when all
@@ -38,7 +38,7 @@ numbers, is in [findings.md](findings.md).
 
 ### Finding 1 — The First Two New Ramp Designs Miss 27 Years as Drawn; Four Later Designs Fit Under Conditions, Three of Them After a Repair; the Four Older Family Plans Fail
 
-**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.27`:
+**1A. New designs (`plans/agent-runs/2026-12-22-*`)**, unchanged since they were drawn, on `v4.28`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
@@ -47,20 +47,20 @@ numbers, is in [findings.md](findings.md).
 | **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.1 / 30.4 yr | 12,368 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
 | **Inheritor** (Mode A) | **Blocked** (`G2`) | 28.9 / 36.4 yr | 15,367 | 0% | Its new channels cut through the ramp whose stone it reuses |
 
-**1A-2. Second round (`plans/agent-runs/2026-12-23-*`)**, drawn on `v4.20`, shown here on `v4.27`. **"Repaired":** as drawn, the open road cuts into itself near the top (`G2`), because corner pads are level. By one fixed rule the road there became a single narrow lane ([rule and results](ai-workflow/v4.26-decisions.md)):
+**1A-2. Second round (`plans/agent-runs/2026-12-23-*`)**, drawn on `v4.20`, shown here on `v4.28`. **"Repaired":** as drawn, the open road cuts into itself near the top (`G2`), because corner pads are level. By one fixed rule the road there became a single narrow lane ([rule and results](ai-workflow/v4.26-decisions.md)):
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer, one steep ramp** ([repaired](../plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | **CONDITIONAL** (10) | 20.2 / 28.0 yr | 17,485 | 62% | In time in 83% of the shock runs. Two of the five files in a lane walk on the wet strip under the sledge (`v4.27`); 19.1 years if all had steps, 22.9 if none, 20.9 if each lane has its sledge in the middle. 101 m dry-stone ramp treated as one block; 14% more stone than the central quarry volume. At a 25 m gap between empty sledges, instead of our unsourced 10 m, it takes 25.5 years |
+| **Engineer, one steep ramp** ([repaired](../plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | **CONDITIONAL** (10) | 20.9 / 28.6 yr | 17,483 | 59% | In time in 78% of the shock runs. Three of the five files in a lane walk on the wet strip under the sledge (`v4.27`, `v4.28`); 19.1 years if all had steps, 22.9 if none. 101 m dry-stone ramp treated as one block; 14% more stone than the central quarry volume. At a 25 m gap between empty sledges, instead of our unsourced 10 m, it takes 26.2 years |
 | **Sequencer, roads of missing stone** ([repaired](../plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md)) | **Over budget** (`G7`) | 32.7 / 44.3 yr | 15,275 | 20% | The first repair (23.6 years) rested on an error in the engine. The same rule now needs one narrow lane from course 107 up. Not tuned; a new design might do better. No filled roads have been identified |
 | **Mason, two stone ramps** (strict `W1a`) | **Over budget** (`G7`) | 32.9 / 41.0 yr | 12,278 | 6% | Its levers work only on the south side, where blocks arrive. On its narrow lanes few or none of the people stand on steps |
 | **Dreamer, air cushions** (Mode A) | **CONDITIONAL** (16) | 17.4 / 21.8 yr | 21,750 | 100% | The motion is not simulated; the steps support too little of the block. The six messages about operators for the beams come from a rope-tackle rule that does not suit cushions. No find supports it |
 
-**1A-3. Third round**, drawn on `v4.24`, shown here on `v4.27`:
+**1A-3. Third round**, drawn on `v4.24`, shown here on `v4.28`:
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Minimalist, one rubble ramp** ([repaired](../plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)) | **CONDITIONAL** (11) | 22.1 / 29.8 yr | 19,234 | 67% | Rubble ramp to 65 m, one open channel, levers for the tip. In time in 68% of the shock runs. With turns of 3 or 4 minutes instead of 2 it takes 26.5 or 30.9 years. A wall of up to 21 m behind the pads is unchecked |
+| **Minimalist, one rubble ramp** ([repaired](../plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)) | **CONDITIONAL** (11) | 22.1 / 29.7 yr | 19,236 | 68% | Rubble ramp to 65 m, one open channel, levers for the tip. In time in 69% of the shock runs. With turns of 3 or 4 minutes instead of 2 it takes 26.4 or 30.8 years. A wall of up to 21 m behind the pads is unchecked |
 | **Dreamer, ropes over the edge** (Mode A) | **Blocked** (`G5`) | 19.5 / 25.4 yr | 28,444 | 0% | Needs 3,216 oxen in two shifts and keeps 3,000. Its granite would arrive 1.6 to 3.8 years late, by its agent's own figures |
 
 - **The Red Pyramid** can be built in the engine in 13.1 years with 17,256 people, or 17.2 with 12,161. Dated marks are read as about 17 years, or 10 to 11. With a quarry as large as Giza's it fits the long reading, not the short one, so the engine is not too slow everywhere. This does not confirm it: the workforce and the quarry front are unknown ([result](ai-workflow/red-pyramid-test-rules.md)).
@@ -80,7 +80,7 @@ numbers, is in [findings.md](findings.md).
 - **The 27 years are an estimate too.** Readings of Khufu's reign run from 23 to 46 years. At a limit of 30 / 34 / 40 years the Traditionalist is done in time in 35 / 88 / 100% of the shock runs and the Engineer in 0 / 4 / 61% ([details](sites/giza-khufu.md)).
 - **Lever speed** hardly matters for these designs, because levers move under 0.2% of their stone. A levers-only build with a granite ramp takes 43 years at our 45 min per step and fits 27 only below 17 min, with staging and about 31,000 people.
 - **Times are not confirmed.** The engine missed most measured times. In the sealed test, against another computer model of an edge ramp, our times were 13 to 28% longer. That failed [a test fixed beforehand](ai-workflow/sealed-test/results.md). It also failed on how the pace changes with height, so we make no claim about that for edge ramps.
-- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.27` and found two material errors each in `v4.25` and `v4.26`. They are fixed in `v4.27`. Gemini found only small points in it.
+- **Not independent evidence.** The designers and the engine's author are Claude models. Gemini reviewed `v4.10` to `v4.27` and found two material errors each in `v4.25` and `v4.26`. They are fixed in `v4.27`. Gemini found only small points in it, settled in `v4.28`, which nobody has reviewed yet.
 - **A leaning ramp (`v4.24`)** was missing until now. It stands on the ground and needs no joint with the face, but it does not save time:
 
 | Quarry benches, the same for all | 2 | 3 | 5 |
@@ -88,10 +88,10 @@ numbers, is in [findings.md](findings.md).
 | Stone ramp, leaning ramp, channel ([repaired](../plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/trace.md), drawn with 3) | 29.9 yr | 25.5 yr | 22.4 yr |
 | The same without the leaning ramp | 29.8 yr | 25.5 yr | 21.9 yr |
 | Traditionalist (drawn with 2; needs a joint of 31 kPa) | 27.7 yr | 23.4 yr | 19.8 yr |
-| Engineer, one steep ramp, repaired (drawn with 5) | 29.1 yr | 23.2 yr | 20.2 yr |
+| Engineer, one steep ramp, repaired (drawn with 5) | 29.1 yr | 23.2 yr | 20.9 yr |
 | Minimalist, repaired (drawn with 5) | 29.0 yr | 25.2 yr | 22.1 yr |
 
-  The repaired plan is **CONDITIONAL** (18): 25.5 / 32.0 yr, 15,546 people, stays possible in 42%, done in time in 20% of the shock runs. **Compare plans only at the same number of benches.** Much of the difference between the plans as drawn comes from that number.
+  The repaired plan is **CONDITIONAL** (18): 25.5 / 32.0 yr, 15,546 people, stays possible in 40%, done in time in 21% of the shock runs. **Compare plans only at the same number of benches.** Much of the difference between the plans as drawn comes from that number.
 
 **1B. The quarry (`v4.3`).** The main quarry starts about 268 m south of the pyramid (240 to 314 m) and gave about
 2.76M m³ of rock ([AERA](https://aeraweb.org/great-pyramid-quarry/)). The pyramid alone needs about 2.39M m³ in this
@@ -152,66 +152,47 @@ the nine rules are queued for a human engineer
 
 ### Finding 3 — Extra Workers and a Year-Round Canal Barely Change the Schedule; Quarry Faces and Working Time Do (Exp 7, Exp 8)
 One assumption changed at a time on the strict Old Kingdom reference build (`agent3-strict-w1a-v7`, one
-shift, two quarry benches, no Micro-DES). **Every row is also blocked by ramp sliding (`G3`)**; the table
-shows what else changes. Shocks use 100 draws.
+shift, two quarry benches), on `v4.28`. **Every row is also blocked by the levers at the tip (`G2`) and by ramp sliding (`G3`)**; the table
+shows what happens to the time.
 
-| Change | Other failures | Base | Shock `P50` | On time (`27 yr`) | Reading |
-|---|---|---:|---:|---:|---|
-| **None (reference)** | none | 18.9 yr | 20.6 yr | 98% | Quarry-bound |
-| One quarry bench | `G7` | 27.6 yr | 29.4 yr | 17% | Largest single effect in the table |
-| Three / four benches | none | 14.7 / 13.8 yr | 17.5 / 17.1 yr | 98% | Lift-bound at four |
-| Two shifts | none | 14.7 yr | 16.6 yr | 100% | Faster, but ~27,100 people |
-| 240 / 340 working days a year | none | 23.4 / 16.8 yr | 25.6 / 18.4 yr | 73% / 100% | Calendar matters nearly in proportion |
-| Coerced labour (`0.68×` output, 12% rework) | `G7` | 24.0 yr | 26.3 yr | 62% | Follows directly from the assumed output penalty, which has no source |
-| Year-round canal / wetter catchment | none | 18.9 yr | 20.5 / 20.0 yr | 98% | No change in base time: more than 95% of the stone is local |
-| Workforce cap 12,000 / 50,000 instead of 35,000 | `G7` / none | 19.9 / 18.9 yr | 21.6 / 20.6 yr | 97% / 98% | Small loss below, no gain above |
-| 250 elephants, dry climate | `G7` | 18.9 yr | 20.6 yr | 98% | Fodder, not hauling, is the limit |
+| Change | Base | Shock `P50` | On time (`27 yr`) | People | Reading |
+|---|---:|---:|---:|---:|---|
+| **None (reference)** | 29.9 yr | 33.3 yr | 0% | 13,500 | Quarry-bound |
+| One quarry bench | 37.8 yr | 41.1 yr | 0% | 12,000 | Among the largest effects in the table |
+| Three / four benches | 26.4 / 24.5 yr | 29.9 / 28.0 yr | 12% / 35% | 15,300 / 17,300 | Still quarry-bound |
+| Two shifts | 23.2 yr | 26.1 yr | 66% | 19,700 | Faster, but needs half as many people again |
+| 240 / 340 working days a year | 37.1 / 26.5 yr | 41.1 / 29.6 yr | 0% / 13% | 13,400 / 13,200 | Calendar matters nearly in proportion |
+| Coerced labour (`0.68×` output, 12% rework) | 39.9 yr | 44.2 yr | 0% | 14,600 | Follows directly from the assumed output penalty, which has no source |
+| Year-round canal / wetter catchment | 29.9 / 29.9 yr | 33.0 / 33.0 yr | 0% / 0% | 13,300 / 13,300 | No change in base time: more than 95% of the stone is local |
+| Workforce cap 12,000 / 50,000 instead of 35,000 | 30.2 / 29.9 yr | 33.6 / 33.3 yr | 0% / 0% | 11,000 / 13,500 | Small loss below, no gain above |
+| 250 elephants, dry climate | 29.9 yr | 33.3 yr | 0% | 14,800 | No gain: the quarry sets the pace |
 
-**Extra workers help only up to a point.** Since `v4.2` the ramp-building crew grows with the workforce, up to
-10% of it, to the room on the ramps, and to one working year. Beyond about 20,000 people both new ramp plans stop
-getting faster, because quarry output is set per metre of rock face. That limit is an unsourced input.
+**Extra workers help only up to a point,** because quarry output is set per metre of rock face. That limit is an unsourced input.
 
-**Headcount is not a minimum.** The reference build reports ~18,100 people under its cap of 35,000. With its ramps assumed to hold, it works in 18.7 years
-with a cap of **16,500** (`v4.11`, steps of 500). The Traditionalist plan passes with a cap of 12,000, the Engineer with 16,000, the Dreamer with 13,000. The overlap with Lehner's 15,000–25,000 estimate for the
-Giza workforce is not evidence either way: a `v3.2` parameter change produced it.
+**Which part sets the pace depends on two unsourced constants** (`quarrymen_per_m_face`, `extra_bench_face_gain`). Until `v4.15` some builds
+were limited by the ramps instead. Now the four older family plans are all quarry-bound, except the edge channels with four benches.
 
-**Quarry-bound or lift-bound depends on the plan.** The outside-ramp build stays quarry-bound up to three
-benches, the edge-channel build up to two, and Houdin's single tunnel is lift-bound even with one. The
-switch point rests on two unsourced constants (`quarrymen_per_m_face`, `extra_bench_face_gain`).
+### Finding 4 — Blocks of 200 Tonnes and More Need More People on the Ropes Than Our Crowding Limit Allows (Exp 4)
 
-### Finding 4 — The `~200–250 t` Direct Human-Hauling Wall & Cross-Site Megalith Boundary (Exp 4)
-Sweeping `grade ∈ [-1%, 0%, 0.5%, 1%, 2%, 3%, 5%, 8.5%] × corridor width ∈ [12..50 m]` (`56` cells
-each, `48 × 90 mm` plant ropes, decoupled from bulk podium masonry) across Andean, Giza, and Roman
-megalithic sites maps a clean mechanical phase boundary:
+**Corrected on 2026-12-24.** This page used to report a "wall" of about 200 to 250 tonnes for hauling by people alone. That was our own limit on
+how many people can pull one block, not physics. The limit has no firm source, so since `v4.6` it is an open condition and no longer a failure. This page had not followed.
 
-- **Khufu (`60 t` King's Chamber granite beams):** Continuous human pull (`190 N/worker`) at
-  `8.5–9.5%` grade on wet tafla (`mu_k = 0.18`) needs **`~820–850` haulers** — impossible to pack
-  inside an `8 m` corridor (`~340` max). Every viable Khufu plan must use either (1) synchronized
-  burst heave-and-chock (`380 N`) on a `12–19 m` straight or stepped Hatnub ramp, or (2) a
-  core-anchored internal counterweight (Grand Gallery or recessed South spine).
-- **Sacsayhuamán (`120–128 t` limestone) & Puma Punku (`131 t` sandstone):** **`44/56`** and
-  **`40/56` PASS** on earthen/tafla skidways (`width >= 12 m` and `>= 16 m`, up to `8.5%` uphill) at
-  `2e9373b`, after the Phase 1 sourced merge `megalith_haulers_per_file = 43` (Djehutihotep scene);
-  history: `47/56`, `44/56` (v3.2), `40/56`, `38/56` (v3.3 – v4.0 with 38 per file). Consistent with
-  Protzen 1993 and Protzen & Nair 2013; **`0/56` PASS** on bare wooden rollers (Hertzian crushing
-  `> 11.5 MPa`).
-- **Giza Khafre & Menkaure Mortuary Temples — `200 t` wall monoliths:** **`14/56` PASS** at
-  `2e9373b` (history: `8/56` v3.2, `4/56` v3.3 – v4.0 with 38 per file) — only on aprons
-  `>= 20 m` wide and at most `+2%` uphill; steeper grades exceed `45 m`-lead direct human dragging.
-- **Giza Khafre Mortuary Temple — `400 t` peak monolith:** **`0/56` PASS** on direct human pulling
-  (`G5` margin `-0.37` at `0%` at `2e9373b`; `-0.45` before the `43`-per-rope merge). Under `v3.2`'s realistic `4.5 m` capstan sweep-bar circle spacing,
-  even Bronze-Age wooden capstans (`wildcard-khafre-400t-bronze-age-v1`) **now fail `G5`** (`1,890 >
-  1,152` operators in a `54 m` forecourt) — consistent with archaeology, which finds **no
-  capstan sockets** on the cleared Khafre bedrock and instead observes **basal lever bosses**
-  indicative of short-stroke lever-inching over `< 250 m` (modelled since `v3.3` as the `lever_inching`
-  drive mode, with unsourced limits).
-- **Baalbek Temple of Jupiter (`800 t` Trilithon → `1,050 t` → `1,650 t` DAI 2014):** **`0/56` PASS**
-  on direct human hauling (`G5 -0.70` at `2e9373b`; `-0.73` before the `43`-per-rope merge), and under `v3.2` even Roman oak rollers **crush** (`22.9 MPa
-  > 15.5 MPa` perp bearing, `FoS = 0.68`). Switching to **Adam (1977)'s greased oak skids
-  (`flat_sledge`) + multi-row Roman capstan workyard (`>= 24 m` wide, iron-axled *polyspaston*,
-  `MA = 6×`)** passes `800 t` cleanly (`~1.1 yr`, `G5 +0.09`). Pushing further, Vitruvian wooden
-  sheaves saturate around `MA_eff <= 8.33×` (`η_s = 0.88`), placing `1,050 t` *Hajar al-Hibla* near
-  its self-flexural cracking edge (`~2.1 MPa`) and breaking `1,650 t` DAI 2014 (`HARD_FAIL G5`).
+The sweep pulls one block straight up a ramp on wet clay: 8 slopes from −1 to 8.5% and 7 widths from 12 to 50 m, 48 ropes of 90 mm. On `v4.28`:
+
+| Block | Possible, of 56 | Of those, within the crowding limit |
+|---|---:|---:|
+| Puma Punku, 131 t sandstone | 42 | 29 |
+| Sacsayhuamán, 120–128 t limestone | 42 | 33 |
+| Khafre's temple, 200 t wall stones | 35 | 0 |
+| Khafre's temple, 400 t stone | 33 | 0 |
+| Baalbek, 800 t | 33 | 0 |
+
+- **What this means.** Up to about 130 tonnes people can do it with the crew sizes we accept. From 200 tonnes on they can do it only if far more people pull one stone than we
+  have evidence for: about 1,160 for 200 tonnes on the flat, 2,320 for 400 and 4,640 for 800. At 800 tonnes most cases also use ropes below their normal safety margin.
+- **Not a clean boundary.** The sweep has no block between 131 and 200 tonnes. Slopes of 0% and less fail because the blocks have to end up higher than they start, and 0.5% at Khafre and Baalbek because the ramp gets too long for the site.
+- **Khufu's 60 t granite beams:** steady pulling at 8.5 to 9.5% needs more people than an 8 m corridor holds. Every plan here uses short heaves on a wider ramp, or a counterweight.
+- **Machines.** The Bronze Age capstan plan for the 400 t stone and the Roman one at Baalbek are possible under conditions too; both need more people than fit by our limit. No capstan sockets have been found at Khafre's temple; lever bosses have.
+  Wooden rollers get through in about as many cases as sledges ([raw results](../reports/novel-insights-experiments.json)). This page used to say that they are crushed. The engine still warns that heavy blocks overload them, but that too is a condition now.
 
 ### Finding 5 — Petrie's `2.09 m` Grand Gallery Envelope, `54.1 m → 8.25°` Slipway Geometry & Course-1 `6.34 t` Pinch (Exp 5)
 Running **200 correlated T3 primitive + monolith-mass (`45–72 t`) Monte Carlo draws** highlights
@@ -459,6 +440,7 @@ broke every Wildcard below.
 - **`v4.4` (2026-12-22):** ground ramps can be built of rubble and clay (`rubble_clay_embankment`), with side slopes from a
   slip-surface calculation and their stone taken from quarry waste first.
 
+- **`v4.28` (2026-12-24):** the sledge runs in the middle of its lane; later versions between this and `v4.15` are in [findings.md](findings.md).
 - **`v4.15` (2026-12-23):** lever steps use each course's own slope; the "ramps keyed to the face" what-if no longer assumes staging as well.
 - **`v4.14` (2026-12-23):** levers on steps under half the block's depth fail unless the plan declares staging. The Dreamer, the lever plan and four older plans become blocked.
 - **`v4.13` (2026-12-23):** directly pulled novel machines for the granite pay rope friction; no plan affected.

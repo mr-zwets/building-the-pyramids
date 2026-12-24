@@ -2,7 +2,7 @@
   "plan_id": "p3-sequencer-road-of-missing-stone-repaired",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:b15ba69a52b0a4bc",
+  "input_hash": "sha256:66e74df0b27735de",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "N/A",
@@ -265,11 +265,11 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 38.09,
-    "p90_years": 44.34,
-    "p99_years": 51.24,
+    "p50_years": 38.25,
+    "p90_years": 43.31,
+    "p99_years": 57.29,
     "on_time_probability": 0.0
   },
   "engine2_report": {

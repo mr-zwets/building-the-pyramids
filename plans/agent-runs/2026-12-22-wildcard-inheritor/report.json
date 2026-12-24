@@ -2,7 +2,7 @@
   "plan_id": "p3-inheritor-v3",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:8fb1e866b5585a3b",
+  "input_hash": "sha256:4ed35b7ce17c4ad0",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
@@ -268,12 +268,12 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 32.54,
-    "p90_years": 36.42,
-    "p99_years": 40.29,
-    "on_time_probability": 0.007
+    "p50_years": 32.5,
+    "p90_years": 36.07,
+    "p99_years": 44.83,
+    "on_time_probability": 0.02
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 538.6,

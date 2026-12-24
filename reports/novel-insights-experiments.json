@@ -1,5 +1,5 @@
 {
-  "simulator_version": "v4.15 (step staging, fixes from four Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+  "simulator_version": "v4.28",
   "exp1_menkaure_granite": {
     "A_observed_16c_rough_boss_anathyrosis": {
       "label": "Observed 16 courses, rough outer bosses & rough backs, dolerite anathyrosis joints",
@@ -589,12 +589,12 @@
       "era_class": "Bronze-Age",
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
-      "base_years": 33.53,
-      "p50_years": 41.71,
-      "p90_years": 49.39,
+      "base_years": 34.1,
+      "p50_years": 43.79,
+      "p90_years": 51.87,
       "on_time_pct": 0.0,
       "temp_fill_m3": 299347.0,
-      "peak_workers": 11683,
+      "peak_workers": 11772,
       "failing_gates": [
         "G2",
         "G3",
@@ -698,11 +698,11 @@
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
       "base_years": 27.99,
-      "p50_years": 31.14,
-      "p90_years": 34.42,
-      "on_time_pct": 2.5,
+      "p50_years": 31.2,
+      "p90_years": 34.49,
+      "on_time_pct": 2.3,
       "temp_fill_m3": 485453.0,
-      "peak_workers": 11050,
+      "peak_workers": 11201,
       "failing_gates": [
         "G2",
         "G3",
@@ -752,12 +752,12 @@
       "era_class": "Fringe Rescue (W2 Wet, z<=51m)",
       "verdict": "HARD_FAIL",
       "concordance": "TENSIONED",
-      "base_years": 25.65,
-      "p50_years": 27.51,
-      "p90_years": 30.03,
-      "on_time_pct": 39.1,
+      "base_years": 25.63,
+      "p50_years": 27.49,
+      "p90_years": 30.01,
+      "on_time_pct": 39.4,
       "temp_fill_m3": 222383.0,
-      "peak_workers": 10713,
+      "peak_workers": 10721,
       "failing_gates": [
         "G2"
       ]
@@ -819,12 +819,12 @@
       "era_class": "Bronze-Age G1-G8 ATTESTED (W1b)",
       "verdict": "HARD_FAIL",
       "concordance": "NOVEL_COMPATIBLE",
-      "base_years": 21.36,
-      "p50_years": 24.0,
-      "p90_years": 26.76,
-      "on_time_pct": 91.6,
+      "base_years": 21.38,
+      "p50_years": 24.08,
+      "p90_years": 26.87,
+      "on_time_pct": 91.0,
       "temp_fill_m3": 485453.0,
-      "peak_workers": 19479,
+      "peak_workers": 19779,
       "failing_gates": [
         "G2",
         "G3"
@@ -922,12 +922,12 @@
       "era_class": "Fringe Rescue (W4 Wet, Attested)",
       "verdict": "HARD_FAIL",
       "concordance": "TENSIONED",
-      "base_years": 43.78,
-      "p50_years": 49.19,
-      "p90_years": 56.78,
+      "base_years": 45.16,
+      "p50_years": 51.82,
+      "p90_years": 59.85,
       "on_time_pct": 0.0,
       "temp_fill_m3": 189625.0,
-      "peak_workers": 10898,
+      "peak_workers": 10935,
       "failing_gates": [
         "G2",
         "G3",
@@ -2080,8 +2080,8 @@
         "G7"
       ],
       "years": 27.99,
-      "p90_years": 34.42,
-      "on_time": 0.025
+      "p90_years": 34.49,
+      "on_time": 0.023
     },
     {
       "plan": "zero_sheave",
@@ -2093,8 +2093,8 @@
         "G7"
       ],
       "years": 27.99,
-      "p90_years": 34.42,
-      "on_time": 0.025
+      "p90_years": 34.49,
+      "on_time": 0.023
     },
     {
       "plan": "zero_sheave",
@@ -2106,8 +2106,8 @@
         "G7"
       ],
       "years": 27.99,
-      "p90_years": 34.42,
-      "on_time": 0.025
+      "p90_years": 34.49,
+      "on_time": 0.023
     },
     {
       "plan": "zero_sheave",
@@ -2119,8 +2119,8 @@
         "G7"
       ],
       "years": 27.99,
-      "p90_years": 34.42,
-      "on_time": 0.025
+      "p90_years": 34.49,
+      "on_time": 0.023
     },
     {
       "plan": "zero_sheave",
@@ -2132,8 +2132,8 @@
         "G7"
       ],
       "years": 27.99,
-      "p90_years": 34.42,
-      "on_time": 0.025
+      "p90_years": 34.49,
+      "on_time": 0.023
     },
     {
       "plan": "hybrid_02",

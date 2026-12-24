@@ -2,7 +2,7 @@
   "plan_id": "levers-granite-ramp",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:439f307d597443ec",
+  "input_hash": "sha256:aa36557dbe7edb15",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",
@@ -256,11 +256,11 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 48.82,
-    "p90_years": 56.3,
-    "p99_years": 63.96,
+    "p50_years": 48.92,
+    "p90_years": 55.72,
+    "p99_years": 69.86,
     "on_time_probability": 0.0
   },
   "engine2_report": {

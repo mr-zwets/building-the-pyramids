@@ -2,7 +2,7 @@
   "plan_id": "p2-engineer-staged-levers",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:6162a19d61ce03df",
+  "input_hash": "sha256:17e103cfa5c7de73",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
@@ -275,11 +275,11 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 39.11,
-    "p90_years": 43.81,
-    "p99_years": 48.44,
+    "p50_years": 38.91,
+    "p90_years": 43.13,
+    "p99_years": 52.43,
     "on_time_probability": 0.0
   },
   "engine2_report": {

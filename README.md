@@ -37,7 +37,7 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Newer designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.27`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.28`) builds the courses in order,
 so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
@@ -52,7 +52,7 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **One steep ramp** ([repaired](plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | A 22.75% stepped stone ramp to 101 m carries almost everything; one channel in the edge; levers at the tip | **20 yr (28)** | ~17,500 | **The fastest possible plan so far with only simple means.** Possible under 10 conditions, in time in 83% of runs with setbacks. A year slower than reported before: part of each crew walks on the wet strip under the sledge, not on the steps (`v4.27`). A 101 m dry-stone ramp has never been shown to stand. The time rests on a guess: if crews walking back with empty sledges keep 25 m apart instead of 10, it takes 25 to 26 years |
+| **One steep ramp** ([repaired](plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | A 22.75% stepped stone ramp to 101 m carries almost everything; one channel in the edge; levers at the tip | **21 yr (29)** | ~17,500 | **The fastest possible plan so far with only simple means.** Possible under 10 conditions, in time in 78% of runs with setbacks. Nearly two years slower than first reported: part of each crew walks on the wet strip under the sledge, not on the steps (`v4.27`, `v4.28`). A 101 m dry-stone ramp has never been shown to stand. The time rests on a guess: if crews walking back with empty sledges keep 25 m apart instead of 10, it takes about 26 years |
 | **Roads of missing stone** ([repaired](plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md)) | Two 14 m wide roads are left open in the pyramid itself, higher up one, and filled at the end; almost no ramp | 33 yr (44) | ~15,300 | **Too slow since `v4.27`.** Our first repair rested on an error in the engine. Repaired again by the same rule, its last road is one long narrow lane. A plan designed anew might do better. Up to three sledges must turn at once, and no filled roads have been found |
 | **Two stone ramps on the ground** | Strictly attested methods only: two solid stone ramps on the south side, then levers | 33 yr (41) | ~12,300 | Too slow for its 27 years: its levers can work only on the side where blocks arrive |
 | **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 17 yr (22) | ~21,800 | Possible under 16 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
@@ -61,7 +61,7 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 
 **A third round, on `v4.24`,** gave four more plans and led to 17 more fixes (`v4.25`):
 
-- **As few open questions as possible:** a wide ramp of rubble and clay to 65 m, then one open channel, then levers for the last 683 blocks. As drawn its road overlaps too. Repaired: **22 years (slow case 30), about 19,200 people, 11 conditions,** in time in 68% of runs with setbacks ([plan](plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)). Its weak spot is the 2 minutes per turn at a bend, which nobody has measured: with 4 it takes 31 years.
+- **As few open questions as possible:** a wide ramp of rubble and clay to 65 m, then one open channel, then levers for the last 683 blocks. As drawn its road overlaps too. Repaired: **22 years (slow case 30), about 19,200 people, 11 conditions,** in time in 69% of runs with setbacks ([plan](plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)). Its weak spot is the 2 minutes per turn at a bend, which nobody has measured: with 4 it takes 31 years.
 - **Ropes over the edges, pulled by oxen** (invented): blocked as drawn, because it needs more oxen than it keeps ([plan](plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/trace.md)).
 - **The Red Pyramid run forward:** a stone ramp builds it in 13 years with 17,300 people, or 17 years with 12,200. Marks on its blocks are read as about 17 years, or 10 to 11. So the dates are possible in the engine. That does not confirm it, because nobody knows the workforce or the quarry ([rules and result](docs/ai-workflow/red-pyramid-test-rules.md)).
 
@@ -106,7 +106,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it, which `v4.28` settles; nobody has reviewed `v4.28` yet. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

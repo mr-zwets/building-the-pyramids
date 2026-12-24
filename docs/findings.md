@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.27` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.28` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,23 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-24 — `v4.28`: The Sledge Runs in the Middle of Its Lane
+
+- **Why now.** Small points from Gemini's last review waited until the sealed test was done. Nothing here is fitted to that test.
+- **One steep ramp, repaired:** 20.9 years (`P90` 28.6, in time in 78%) instead of 20.2. With the sledge in the middle, two of the five files of people in a lane walk on steps instead of three. It stays the fastest possible plan with simple means.
+- **No verdict changes.** The Minimalist (22.1) and the leaning ramp (25.5) move by less than 0.1 years.
+- **One of Gemini's points is not an error:** where one open road becomes four, the next road above is always at least one side away. A test records it.
+- **Field test:** the [outcomes per corner time](field-test.md) are worked out again. At 1 minute all four main plans fit in 27 years; at 4 only the steep ramp does.
+- **More.** [Decisions](ai-workflow/v4.28-decisions.md). Reproduce: `uv run pytest tests/test_v428_small_corrections.py`, `uv run pyramids phase5`, `uv run python scripts/field_test_stakes.py`.
+
+## 2026-12-24 — Correction: There Is No Proven Wall at 200 to 250 Tonnes for Hauling by People
+
+- **What we said.** Finding 4 on the insights page: people alone cannot haul blocks above about 200 to 250 tonnes; 0 of 56 cases pass at 400 and 800 tonnes.
+- **What is true.** On the present engine 33 of 56 pass at 400 tonnes and 33 at 800, all under the condition that more people pull one stone than our crowding limit allows. That limit has no firm source and became a condition in `v4.6`. The page was not updated for that.
+- **What stays.** Up to about 130 tonnes most cases fit within the limit; from 200 tonnes none does.
+- **Also redone:** Finding 3. The reference build takes 29.9 years, not 18.9. Its message stands: quarry faces and working time matter, extra people and a canal hardly do.
+- **Reproduce:** `uv run python scripts/run_novel_insight_experiments.py`.
 
 ## 2026-12-23 — The Pull per Person Is Not Why Our Times Are Longer
 

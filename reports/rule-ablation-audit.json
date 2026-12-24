@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "9759bc9",
+ "source": "542d887",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2931,11 +2931,11 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 736,
+   "line": 740,
    "col": 16,
-   "end_line": 753,
+   "end_line": 757,
    "end_col": 17,
-   "cond_line": 735,
+   "cond_line": 739,
    "condition": "req_meg_haulers > max_meg_haulers",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}' lift requires {req_meg_haulers} haulers on grade {m_grade:.3f}, \" f\"exceeding {mp.corridor_width_m:.1f} m / {mp.rope_count}-rope corridor capacity ({max_meg_haulers})\", h",
    "cited_nearby": false,
@@ -2953,11 +2953,11 @@
   {
    "module": "pyramids.engine1.g5_traction",
    "list": "g5_violations",
-   "line": 761,
+   "line": 765,
    "col": 20,
-   "end_line": 766,
+   "end_line": 770,
    "end_col": 21,
-   "cond_line": 760,
+   "cond_line": 764,
    "condition": "at_bend > max_meg_haulers",
    "message": "g5_violations.append( soft( f\"Megalith '{meg.id}': pulling round a post at a bend would take {at_bend} people \" f\"(room for {max_meg_haulers}); no other way round is designed\" ) )",
    "cited_nearby": false,
@@ -2975,11 +2975,11 @@
   {
    "module": "pyramids.engine1.g6_throughput",
    "list": "g6_violations",
-   "line": 608,
+   "line": 611,
    "col": 8,
-   "end_line": 611,
+   "end_line": 614,
    "end_col": 9,
-   "cond_line": 607,
+   "cond_line": 610,
    "condition": "total_years > max_years",
    "message": "g6_violations.append( f\"Total stacking + monolith + temp-works + transition duration ({total_years:.1f} yr) \" f\"exceeds plan limit ({max_years:.1f} yr)\" )",
    "cited_nearby": false,
@@ -3502,7 +3502,7 @@
   "plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/plan.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 20.16,
+   "years": 20.87,
    "fired": [
     34,
     51,
@@ -3519,7 +3519,7 @@
   "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 20.41,
+   "years": 21.12,
    "fired": [
     30,
     34,
@@ -3575,7 +3575,7 @@
   "plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/plan.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 25.48,
+   "years": 25.46,
    "fired": [
     1,
     14,
@@ -3598,7 +3598,7 @@
   "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 26.23,
+   "years": 26.2,
    "fired": [
     1,
     14,
@@ -3685,7 +3685,7 @@
   "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/plan.yaml": {
    "baseline_fail": false,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 22.13,
+   "years": 22.07,
    "fired": [
     14,
     34,
@@ -3702,7 +3702,7 @@
   "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 20.25,
+   "years": 20.06,
    "fired": [
     14,
     30,
@@ -3910,7 +3910,7 @@
   "plans/baselines/03b-hatnub-plus-counterweight.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 33.53,
+   "years": 34.1,
    "fired": [
     15,
     28,
@@ -4424,7 +4424,7 @@
   "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 43.78,
+   "years": 45.16,
    "fired": [
     33,
     34,
@@ -4488,7 +4488,7 @@
   "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 23.87,
+   "years": 23.78,
    "fired": [
     15,
     16,
@@ -4557,7 +4557,7 @@
   "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
-   "years": 21.36,
+   "years": 21.38,
    "fired": [
     16,
     22,
@@ -4586,7 +4586,7 @@
   "plans/wildcards/wildcard-water-lock-rescue-v1.yaml": {
    "baseline_fail": true,
    "concordance": "TENSIONED",
-   "years": 25.65,
+   "years": 25.63,
    "fired": [
     14,
     19,

@@ -2,7 +2,7 @@
   "plan_id": "agent1-blind-balanced-funicular-v6",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:273efbb8b0a78744",
+  "input_hash": "sha256:5dcbd90e0bc244f8",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "N/A",
@@ -276,12 +276,12 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 22.79,
-    "p90_years": 25.91,
-    "p99_years": 28.88,
-    "on_time_probability": 0.953
+    "p50_years": 22.92,
+    "p90_years": 25.54,
+    "p99_years": 32.73,
+    "on_time_probability": 0.96
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 917.5,

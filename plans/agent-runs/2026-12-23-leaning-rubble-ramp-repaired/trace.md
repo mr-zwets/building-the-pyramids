@@ -14,11 +14,11 @@ Sledges turn on level pads, so an open road climbs only between them. Seen that 
 
 ## Result
 
-| | Original on `v4.25` | Repaired on `v4.27` |
+| | Original on `v4.25` | Repaired on `v4.28` |
 |---|---|---|
 | | 25.9 yr, slow case 32.0, 15,399 people, 13 conditions | 25.5 yr, slow case 32.0, 15,546 people, 18 conditions |
 
-It is done in time in 20% of 10,000 runs with setbacks. Turns of 4 minutes give 31.4 years.
+It is done in time in 21% of 10,000 runs with setbacks. Turns of 4 minutes give 31.4 years.
 
 ## Simulator Audit & Loophole Disclosure
 

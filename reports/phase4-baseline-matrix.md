@@ -9,7 +9,7 @@ Generated deterministically via `uv run pyramids phase4`.
 | `01-straight-ramp-full` | **PHYSICALLY_BLOCKED** | 128.6 yr | 149.6 / 171.5 yr | 0% | 0% | 22.30M m³ | 29.8 TJ | 14,385 | G2, G6, G7 | `phase0_lanes_up_plus1` (-28.36 yr) | `ATTESTED` |
 | `02-hybrid-external-ramp` | **PHYSICALLY_BLOCKED** | 46.4 yr | 52.6 / 59.4 yr | 0% | 0% | 0.92M m³ | 10.1 TJ | 12,353 | G2, G3, G6, G7 | `quarry_benches_plus1` (-4.27 yr) | `ATTESTED` |
 | `03-hatnub-steep-ramp` | **PHYSICALLY_BLOCKED** | 44.8 yr | 59.4 / 70.2 yr | 0% | 0% | 0.17M m³ | 10.9 TJ | 9,310 | G2, G3, G6, G7 | `phase0_lanes_up_plus1` (-9.74 yr) | `ATTESTED` |
-| `03b-hatnub-plus-counterweight` | **PHYSICALLY_BLOCKED** | 33.5 yr | 41.7 / 49.4 yr | 0% | 0% | 0.30M m³ | 11.0 TJ | 11,683 | G2, G3, G6, G7 | `working_days_plus10pct` (-3.02 yr) | `NOVEL_COMPATIBLE` |
+| `03b-hatnub-plus-counterweight` | **PHYSICALLY_BLOCKED** | 34.1 yr | 43.8 / 51.9 yr | 0% | 0% | 0.30M m³ | 11.0 TJ | 11,772 | G2, G3, G6, G7 | `working_days_plus10pct` (-3.06 yr) | `NOVEL_COMPATIBLE` |
 | `04-houdin-internal-spiral` | **PHYSICALLY_BLOCKED** | 101.3 yr | 122.4 / 147.6 yr | 0% | 0% | 0.55M m³ | 11.0 TJ | 10,331 | G2, G3, G6, G7 | `working_days_plus10pct` (-9.18 yr) | `NOVEL_COMPATIBLE` |
 | `04b-houdin-steelman-2shift` | **PHYSICALLY_BLOCKED** | 43.5 yr | 51.7 / 61.4 yr | 0% | 0% | 0.28M m³ | 10.9 TJ | 15,391 | G2, G6, G7 | `working_days_plus10pct` (-3.89 yr) | `NOVEL_COMPATIBLE` |
 | `05-scheuring-counterweight` | **PHYSICALLY_BLOCKED** | 69.5 yr | 81.5 / 95.2 yr | 0% | 0% | 0.02M m³ | 9.6 TJ | 7,642 | G2, G4, G6, G7 | `phase0_lanes_up_plus1` (-9.17 yr) | `NOVEL_COMPATIBLE` |

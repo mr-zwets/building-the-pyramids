@@ -2,7 +2,7 @@
   "plan_id": "agent2-wildcard-v7",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:38aa31bad9699614",
+  "input_hash": "sha256:b54df9c370f56b84",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",
@@ -268,12 +268,12 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 31.27,
-    "p90_years": 35.38,
-    "p99_years": 39.47,
-    "on_time_probability": 0.051
+    "p50_years": 31.29,
+    "p90_years": 34.8,
+    "p99_years": 43.55,
+    "on_time_probability": 0.03
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 770.0,

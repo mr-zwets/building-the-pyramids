@@ -2,7 +2,7 @@
   "plan_id": "p1-traditionalist-staged-levers",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:3a2fe0d405cc29dc",
+  "input_hash": "sha256:4b5cf2063cb72453",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "BUDGET_EXCEEDED",
   "overall_worldview_verdict": "PASS",
@@ -266,12 +266,12 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 30.92,
-    "p90_years": 34.23,
-    "p99_years": 37.5,
-    "on_time_probability": 0.032
+    "p50_years": 30.97,
+    "p90_years": 34.42,
+    "p99_years": 40.09,
+    "on_time_probability": 0.03
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 397.5,

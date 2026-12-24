@@ -2,7 +2,7 @@
   "plan_id": "p4-dreamer-resonant-swing-stair",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:dbfd9fc0583e6f6e",
+  "input_hash": "sha256:8e4bff22ff7955ac",
   "overall_physics_verdict": "HARD_FAIL",
   "detailed_verdict": "PHYSICALLY_BLOCKED",
   "overall_worldview_verdict": "PASS",
@@ -276,12 +276,12 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 27.2,
-    "p90_years": 30.37,
-    "p99_years": 33.45,
-    "on_time_probability": 0.875
+    "p50_years": 27.43,
+    "p90_years": 30.11,
+    "p99_years": 37.77,
+    "on_time_probability": 0.88
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 570.3,

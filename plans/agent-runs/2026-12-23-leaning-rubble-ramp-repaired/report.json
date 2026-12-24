@@ -2,7 +2,7 @@
   "plan_id": "p3-leaning-rubble-ramp-repaired",
   "site_id": "giza-khufu",
   "supply_mode": "coupled",
-  "input_hash": "sha256:dd2c7c471935b2fd",
+  "input_hash": "sha256:aed82c4a070916bb",
   "overall_physics_verdict": "CONDITIONAL",
   "detailed_verdict": "CONDITIONAL",
   "overall_worldview_verdict": "N/A",
@@ -116,7 +116,7 @@
       "gate_id": "G6",
       "name": "Discrete-Event Throughput, Kinematics & Monolith Gauntlet",
       "status": "PASS",
-      "min_margin": 0.1769,
+      "min_margin": 0.1775,
       "governing_equation": "T_total = T_bulk + T_monolith + 0.65*T_temp_finish + T_transitions <= T_max",
       "worst_elevation_m": 0.74,
       "worst_course": 1,
@@ -124,11 +124,11 @@
         "bulk_stacking_years": 16.94,
         "granite_campaign_years": 0.69,
         "temp_works_and_finishing_years": 3.86,
-        "transition_years": 2.09,
-        "channel_refill_years": 0.84,
+        "transition_years": 2.08,
+        "channel_refill_years": 0.83,
         "ramp_stone_on_lanes_years": 3.8,
         "earthwork_crew": 2500,
-        "total_years": 22.22
+        "total_years": 22.21
       },
       "violations": [],
       "conditions": []
@@ -153,7 +153,7 @@
         "peak_headcount_required": 15546,
         "earthworks_workers": 2500,
         "copper_loss_tonnes": 107.9,
-        "copper_budget_limit_tonnes": 268.6,
+        "copper_budget_limit_tonnes": 268.5,
         "peak_annual_copper_loss_tonnes": 9.69,
         "timber_m3_required": 16271.0,
         "rope_wear_tonnes": 6326.6,
@@ -174,7 +174,7 @@
       ]
     }
   },
-  "estimated_years_total": 25.48,
+  "estimated_years_total": 25.46,
   "estimated_years_bulk_stacking": 20.19,
   "estimated_years_granite_campaign": 0.69,
   "estimated_years_temp_works_and_finishing": 3.86,
@@ -271,19 +271,19 @@
     ]
   },
   "stochastic_summary": {
-    "runs": 10000,
+    "runs": 100,
     "seed": 42,
-    "p50_years": 28.77,
-    "p90_years": 32.03,
-    "p99_years": 35.25,
-    "on_time_probability": 0.205
+    "p50_years": 28.78,
+    "p90_years": 31.79,
+    "p99_years": 39.06,
+    "on_time_probability": 0.22
   },
   "engine2_report": {
     "quarry_core_m3_per_day": 538.6,
     "quarry_constrained_years": 15.89,
     "is_quarry_bound": true,
     "bulk_years_in_course_order": 20.19,
-    "coupled_total_years": 25.4789,
+    "coupled_total_years": 25.4649,
     "tura_barge_crews_required": 7,
     "tura_barge_years": 16.46,
     "granite_cutting_worker_years": 3189.4,
@@ -296,7 +296,7 @@
     "copper_abrasion_loss_tonnes": 107.9,
     "annual_copper_loss_tonnes": 4.24,
     "peak_annual_copper_loss_tonnes": 9.69,
-    "copper_budget_limit_tonnes": 268.6,
+    "copper_budget_limit_tonnes": 268.5,
     "timber_m3_required": 16271.0,
     "rope_wear_tonnes": 6326.6,
     "ramp_masonry_volume_m3": 187836.7,
@@ -318,12 +318,12 @@
   },
   "subterranean_audit": null,
   "shadow_prices_years_per_plus10pct": {
-    "shift_hours_plus10pct": -2.02,
+    "shift_hours_plus10pct": -2.01,
     "working_days_plus10pct": -2.2,
-    "peak_workforce_plus10pct": -0.04,
-    "quarry_benches_plus1": -2.2,
+    "peak_workforce_plus10pct": -0.03,
+    "quarry_benches_plus1": -2.19,
     "phase0_lanes_up_plus1": -0.19,
-    "pessimistic_t3_corner": 35.86
+    "pessimistic_t3_corner": 35.87
   },
   "primitive_survival_fraction": 0.667,
   "engine_constant_pass_rate": null

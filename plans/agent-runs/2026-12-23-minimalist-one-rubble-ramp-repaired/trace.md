@@ -14,11 +14,11 @@ Sledges turn on level pads, so an open road climbs only between them. Seen that 
 
 ## Result
 
-| | Original on `v4.25` | Repaired on `v4.27` |
+| | Original on `v4.25` | Repaired on `v4.28` |
 |---|---|---|
-| | 19.0 yr, slow case 24.4, 19,954 people, 7 conditions | 22.1 yr, slow case 29.8, 19,234 people, 11 conditions |
+| | 19.0 yr, slow case 24.4, 19,954 people, 7 conditions | 22.1 yr, slow case 29.7, 19,236 people, 11 conditions |
 
-It is done in time in 68% of 10,000 runs with setbacks. Turns of 3 minutes instead of 2 give 26.5 years, 4 minutes 30.9. If only one sledge could turn at a time on the wide pad it would take 28.4 years, two 23.0.
+It is done in time in 69% of 10,000 runs with setbacks. Turns of 3 minutes instead of 2 give 26.4 years, 4 minutes 30.8. If only one sledge could turn at a time on the wide pad it would take 28.4 years, two 22.9.
 
 ## Simulator Audit & Loophole Disclosure
 
