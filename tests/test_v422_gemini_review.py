@@ -136,7 +136,7 @@ def test_slippery_clay_does_not_make_people_faster() -> None:
     steps = STEEP.lifting_phases[0]
     clay = steps.model_copy(update={"edge_type": EdgeType.STRAIGHT_RAMP})
     a, b = (haul_trip(PRIMS, STEEP, p, SITE.courses[49], 0.18, "central") for p in (steps, clay))
-    assert b.crew > 1.3 * a.crew  # 1.4 until part of the other crew slipped too (v4.27)
+    assert b.crew > 1.2 * a.crew  # 1.4 until part of the other crew slipped too (v4.27, v4.28)
     assert b.speed_m_s == pytest.approx(a.speed_m_s)
 
 

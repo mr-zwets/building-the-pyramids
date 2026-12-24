@@ -149,10 +149,10 @@ class CrewRoom:
 
 
 def stepped_lane(width_m: float, load_width_m: float, grade: float, wet: bool, file_m: float) -> CrewRoom:
-    """A lane of a stepped ramp: a strip for the sledge, steps on the rest (v4.27)."""
+    """A lane of a stepped ramp: a strip for the sledge in the middle, steps on both sides (v4.27, v4.28)."""
     strip_m = min(width_m, load_width_m + LANE_CLEARANCE_M)
     files = max(1, int(width_m / file_m + 1e-9))  # they fill the lane, as on any other ramp
-    on_steps = min(files, int((width_m - strip_m) / file_m + 1e-9))  # a file only partly on the steps slips
+    on_steps = min(files, 2 * int((width_m - strip_m) / 2.0 / file_m + 1e-9))  # partly on the steps slips
     grip = wet_clay_grip(grade) if wet else 1.0
     return CrewRoom(files, on_steps, (on_steps + (files - on_steps) * grip) / files)
 

@@ -575,10 +575,13 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
             strip_m3 = channel_notch_m3(
                 path_m, lanes * phase.lane_width_m, g1.tan_pyr_site, n_ch
             ) - channel_notch_m3(path_m, (lanes - 1) * phase.lane_width_m, g1.tan_pyr_site, n_ch)
-            # The corner above a pad is filled with them, strip by strip (v4.27)
+            # The corner above a pad is filled with them, strip by strip (v4.27). What lies beyond the road
+            # goes first, while all lanes are open (v4.28)
             own_rise_m = c_top.z_top_m - site.courses[phase.course_start - 1].z_bottom_m
             all_lanes = max(1, phase.lanes_up + phase.lanes_down)
-            strip_share = (lanes**3 - (lanes - 1) ** 3) / all_lanes**3
+            pad_full_m = corner_pad_m(phase)
+            outer_m = pad_full_m if lanes == all_lanes else lanes * phase.lane_width_m
+            strip_share = (outer_m**3 - ((lanes - 1) * phase.lane_width_m) ** 3) / pad_full_m**3
             strip_m3 += pads_notch_m3(phase, site, g1.tan_pyr_site) * strip_share * rise_m / own_rise_m
             up = max(1, lanes - 2)
             down = 1 if lanes >= 3 else 0  # one lane left, or none: a single shared lane

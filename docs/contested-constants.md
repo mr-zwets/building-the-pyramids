@@ -296,6 +296,10 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7k. Changes in `v4.28`
+
+- Still 42 constants, and no new number. The steps of a lane now lie half on each side of the sledge.
+
 ## 7j. Changes in `v4.27`
 
 - Still 42 constants. The 0.2 m that a lane must have to spare (no source) now also sets how wide the wet strip under the sledge is on a stepped ramp. The shortest climb for counting turns is 3 m instead of 12 m.

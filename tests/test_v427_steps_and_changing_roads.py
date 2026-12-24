@@ -34,11 +34,11 @@ def _kind(plan: ConstructionPlan, kind: EdgeType) -> ConstructionPlan:
 
 
 def test_a_lane_by_hand() -> None:
-    """4.3 m: a wet strip of 1.5 m and 2.8 m of steps, so three of the five files stand on steps."""
+    """4.3 m: a wet strip of 1.5 m and 1.4 m of steps on each side, so two of the five files stand on steps."""
     room = stepped_lane(4.3, 1.3, 0.2275, True, 0.85)
     grip = 1.0 - 3.5 * (0.2275 - 0.12)
-    assert (room.files, room.on_steps) == (5, 3)
-    assert room.grip == pytest.approx((3 + 2 * grip) / 5)
+    assert (room.files, room.on_steps) == (5, 2)
+    assert room.grip == pytest.approx((2 + 3 * grip) / 5)
     assert wet_clay_grip(0.2275) == pytest.approx(grip)
 
 

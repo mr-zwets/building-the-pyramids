@@ -1,11 +1,14 @@
 """What the field test in docs/field-test.md would change: building years for each possible outcome.
 
 uv run python scripts/field_test_stakes.py
+uv run python scripts/field_test_stakes.py grid   # both at once, as JSON, for the sliders on the page
 """
 
 from __future__ import annotations
 
+import json
 import math
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 from pull_and_time_check import PLANS, RUNS, with_values
@@ -44,7 +47,19 @@ def table(title: str, heads: list[str], cases: list[list[tuple[str, float, float
         print(f"| {name[11:]} | " + " | ".join(f"{y:.1f}" for y in row) + " |")
 
 
+def grid() -> None:
+    turns = [0.5 * i for i in range(1, 11)]
+    shares = [0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0]
+    with ProcessPoolExecutor(8) as pool:
+        found = iter(list(pool.map(years, [(n, t, s) for n in PLANS for s in shares for t in turns])))
+    rows = {n[11:]: [[round(next(found), 1) for _ in turns] for _ in shares] for n in PLANS}
+    print(json.dumps({"minutes_per_corner": turns, "share_of_day": shares, "years": rows}))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["grid"]:
+        grid()
+        sys.exit()
     prims = load_primitives()
     for mass, grade in ((1000.0, 0.12), (2000.0, 0.12)):
         slope = math.atan(grade)

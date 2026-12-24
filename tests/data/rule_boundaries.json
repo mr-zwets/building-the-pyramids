@@ -627,8 +627,8 @@
    "rule": "G5: Megalith '{}' lift requires {} haulers on grade {}, exceeding {} m / {}-rope corridor capacity ({})",
    "plan": "plans/agent-runs/2026-12-23-engineer-one-steep-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 804,
-   "fails": 803
+   "passes": 882,
+   "fails": 881
   },
   {
    "rule": "G5: Megalith '{}' oxen lift requires {} linked oxen on grade {}, exceeding {}-ox multi-yoke harness coordination limit",
@@ -879,8 +879,8 @@
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
    "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 20801,
-   "fails": 20800
+   "passes": 19601,
+   "fails": 19600
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -914,15 +914,15 @@
    "rule": "G7: Total Akhet harbor cargo ({} kt/yr = {} phyle-eq) exceeds harbor berth ceiling ({})",
    "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 47238,
-   "fails": 47240
+   "passes": 47544,
+   "fails": 47546
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
    "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 47160,
-   "fails": 47162
+   "passes": 43184,
+   "fails": 43186
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",

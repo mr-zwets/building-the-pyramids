@@ -699,9 +699,13 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
             side_by_side = max(1, int(mp.corridor_width_m / ec.hauler_file_pitch_m.central))
             if mp.final_lift_mechanism == EdgeType.HATNUB_RAMP:
                 # A block ramp has a wet strip in every lane, a ramp for the beams alone has one (v4.27)
-                lane_m = next(
-                    (p.lane_width_m for p in plan.lifting_phases if p.edge_type == EdgeType.HATNUB_RAMP),
-                    mp.corridor_width_m,
+                # The beam goes up the stepped ramp at its height, or the last one below it (v4.28)
+                stepped = [p for p in plan.lifting_phases if p.edge_type == EdgeType.HATNUB_RAMP]
+                reached = [p for p in stepped if p.course_start <= meg.enclosing_course_min]
+                lane_m = (
+                    (reached or stepped)[-1 if reached else 0].lane_width_m
+                    if stepped
+                    else mp.corridor_width_m
                 )
                 lane = stepped_lane(
                     lane_m,

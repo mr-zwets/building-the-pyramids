@@ -808,7 +808,7 @@ def exp10_ramps_seated_on_the_face() -> list[dict[str, Any]]:
 def main() -> None:
     t0 = time.perf_counter()
     payload = {
-        "simulator_version": "v4.15 (step staging, fixes from four Gemini reviews, lever crews, lever-step range, turn-time ranges, crew space and bends, conditions, measured pull and friction, quarry stone check, ramp footprint and channel refill checks)",
+        "simulator_version": "v4.28",
         "exp1_menkaure_granite": exp1_menkaure_granite_counterfactual(),
         "exp1b_menkaure_pounding_rate_sweep": exp1b_menkaure_pounding_rate_sweep(),
         "exp2_uncapped_ramp_cubic_volume": exp2_uncapped_ramp_cubic_volume_and_mudbrick_sweep(),
