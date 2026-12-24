@@ -221,7 +221,8 @@ def evaluate_engine2_supply(
     # Peak headcount: the busiest course at the pace it is really built (v4.16), with the crew kept as even as
     # a small delay allows (v4.17). Quarry crews stay until the last stone is cut, ramp builders until the last
     # ramp stone is laid.
-    quarry_people = int(active_quarrymen_total * 1.30) + quarry_haul_workers
+    stone_cutters = int(active_quarrymen_total * 1.30)  # with their helpers
+    quarry_people = stone_cutters + quarry_haul_workers
     quarry_end = quarry_years - schedule.head_start_years
     last_ramp_course = max((i for i, v in enumerate(engine1.ramp_growth_m3) if v > 0.0), default=-1)
     stack_pool = int(da.peak_workforce * ec.stack_workforce_frac.central)
@@ -355,8 +356,16 @@ def evaluate_engine2_supply(
     stacking_at_peak = stacking_people(
         peak_i, max((course_ends[peak_i] - peak_start - engine1.pause_years[peak_i]) * work_days_yr, 1e-9)
     )
-    if schedule.head_start_years > 0.0:  # quarry and ramp builders at work before the first course (v4.17)
-        busiest = max(busiest, quarry_people + earthworks_workers)
+    # Who is at work in that busiest stretch; the three parts add up to ``busiest``
+    cutting_at_peak = peak_start < quarry_end
+    ramps_at_peak = peak_i <= last_ramp_course
+    laying_at_peak = (
+        busiest - (quarry_people if cutting_at_peak else 0) - (earthworks_workers if ramps_at_peak else 0)
+    )
+    # Quarry and ramp builders at work before the first course (v4.17)
+    if schedule.head_start_years > 0.0 and quarry_people + earthworks_workers > busiest:
+        busiest = quarry_people + earthworks_workers
+        cutting_at_peak, ramps_at_peak, laying_at_peak = True, True, 0
 
     target_barge_years, deployed_phyles, tura_barge_years = barge_fleet(bulk_in_order)
     barge_workers = deployed_phyles * 40 + (160 if has_granite else 0)
@@ -534,6 +543,18 @@ def evaluate_engine2_supply(
     support_and_guards = int(math.ceil(direct_workers * support_ratio))
     total_support = support_and_guards + animal_support_workers + water_carrier_workers + rope_maker_workers
     peak_headcount_required = direct_workers + total_support
+    headcount_by_job = {
+        "cutting_stone": stone_cutters if cutting_at_peak else 0,
+        "hauling_to_the_site": quarry_haul_workers if cutting_at_peak else 0,
+        "raising_and_laying": laying_at_peak,
+        "building_ramps": earthworks_workers if ramps_at_peak else 0,
+        "dressing_casing": dressing_workers,
+        "working_granite": granite_specialists,
+        "boats": barge_workers,
+        "underground": extra_direct_workers,
+        "camp_and_guards": support_and_guards,
+        "water_ropes_animals": animal_support_workers + water_carrier_workers + rope_maker_workers,
+    }
 
     kcal_per_day = primitives.human_kcal_per_day.pick(corner)
     daily_human_food_mkcal = (peak_headcount_required * kcal_per_day) / 1e6
@@ -795,6 +816,7 @@ def evaluate_engine2_supply(
         daily_total_water_m3=round(daily_total_water_m3, 1),
         harbor_phyle_equivalents=round(harbor_phyle_equivalents, 1),
         peak_total_headcount_required=peak_headcount_required,
+        headcount_by_job=headcount_by_job,
         quarry_and_dressing_workers=quarry_and_dress_total,
         stacking_workers=stacking_at_peak,
         support_and_guard_workers=total_support,

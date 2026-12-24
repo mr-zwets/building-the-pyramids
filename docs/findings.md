@@ -11,6 +11,15 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-24 — What the Headcount Counts, Split by Job
+
+- **Meaning.** `peak_total_headcount_required` is everyone on site at the same time in the busiest stretch, camp and guards included. It is not the number of different people who took part: crews that rotate make that number larger, and no source gives the share that rotated.
+- **New field.** `headcount_by_job` in the engine 2 report splits it into ten jobs. A test checks for every plan that they add up. No result changes.
+- **One steep ramp, repaired (17,483 people):** 5,616 cut stone with their helpers, 1,135 haul it to the site, 2,651 raise and lay it, 1,286 build ramps, 849 work on casing and granite, 520 are on boats, and 5,426 run the camp, guard, and carry water.
+- **The peak is not typical.** In that plan cutting, hauling, laying and ramp building take 10,688 people at the busiest point and 6,519 on average over the years of laying.
+- **Forced labour proves nothing here.** With `coerced_slaves` the outside-ramp plan (strict W1a) takes 39.9 instead of 29.9 years. That follows from the assumed output (0.68 times) and rework (12%), which have no source.
+- **Command:** `uv run python scripts/page_timeline_data.py` (also gives the end year of every layer, for the 3D view on the illustrated page).
+
 ## 2026-12-24 — `v4.28`: The Sledge Runs in the Middle of Its Lane
 
 - **Why now.** Small points from Gemini's last review waited until the sealed test was done. Nothing here is fitted to that test.

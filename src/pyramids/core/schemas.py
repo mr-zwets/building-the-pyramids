@@ -810,7 +810,9 @@ class Engine2Report(BaseModel):
     earthworks_workers: int = 0
     daily_total_water_m3: float = 0.0
     harbor_phyle_equivalents: float = 0.0
+    # People on site at the same time in the busiest stretch, not everyone who ever took part
     peak_total_headcount_required: int
+    headcount_by_job: dict[str, int] = Field(default_factory=dict)
     quarry_and_dressing_workers: int
     stacking_workers: int
     support_and_guard_workers: int
