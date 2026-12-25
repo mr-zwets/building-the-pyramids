@@ -1,0 +1,244 @@
+# repaired by the fixed rule in docs/ai-workflow/v4.26-decisions.md, as applied in second-repair-decisions.md
+plan_id: p2-engineer-ramp-into-summit-repaired
+site_id: giza-khufu
+mode: mode_a_sandbox
+worldview_id: null
+description: Friction-held south ramp (tan 0.115) to 65 m for four fifths of the volume
+  and all chamber beams; one open helical channel left in the masonry, entered at
+  ground level on the west face, serves everything above 65 m; the ramp is then taken
+  down and its wall stone becomes upper core. Last ten courses by levers from timber
+  staging.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 18000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 3
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 0
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+novel_assumptions:
+- id: ramp_stone_becomes_upper_core
+  category: material
+  summary: South-ramp wall stone is reused as core above 65 m once the last chamber
+    beam is set
+  physical_mechanism: No beam is needed above 64.5 m, so the ramp is redundant once
+    a second route exists. A channel left open in the perimeter courses from ground
+    level supplies that route. Ramp walls are laid in core-sized blocks (about 2 t)
+    and hauled up the channel on the same sledges, at the same friction and speed
+    as quarry blocks. The channel is filled from the top down.
+  quantitative_params:
+    max_payload_kg: 2500.0
+    effective_friction_mu_k: 0.18
+    breakaway_friction_mu_s: 0.225
+    cycle_time_s: 180.0
+    cycle_rise_m: null
+    lane_width_m: 2.7
+    turn_pad_min_m: 4.0
+    mechanical_efficiency: 0.6
+    safety_factor_min: 1.5
+    rope_count: 3
+    rope_diameter_m: 0.05
+    timber_beam_section_m2: 0.09
+    timber_m3_per_line: null
+    drive_mode: direct_haul
+    ballast_mode: none
+    contact_type: flat_sledge
+    mechanical_advantage: 1.0
+    energy_reset_mode: human_reset_paid
+  predicted_traces:
+  - Core above about 65 m contains blocks with earlier wall mortar, wear or re-cut
+    faces, unlike the core below
+  - A diagonal seam of later fill about 8 m wide climbing the west, north and east
+    faces from the ground, then all four faces to about 138 m
+  - A levelled strip and wall footings south of the pyramid about 566 m long, or unquarried
+    rock left under that line
+  - Little ramp debris relative to a 0.97 million m3 ramp
+  reconciliation_notes:
+  - The simulator credits only part of the reuse as avoided disposal and none as avoided
+    quarrying
+lifting_phases:
+- name: south_ramp
+  course_start: 1
+  course_end: 80
+  edge_type: straight_ramp
+  novel_assumption_ref: null
+  active_faces:
+  - south
+  grade_tan_theta: 0.115
+  lanes_up: 5
+  lanes_down: 2
+  lane_width_m: 3.8
+  corner_turn_pad_m: 5.0
+  retaining_wall_type: dressed_stone_retained
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 3
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.35
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+- name: edge_lower
+  course_start: 81
+  course_end: 170
+  edge_type: integrated_edge_ramp
+  novel_assumption_ref: null
+  active_faces:
+  - south
+  grade_tan_theta: 0.115
+  lanes_up: 2
+  lanes_down: 1
+  lane_width_m: 2.7
+  corner_turn_pad_m: 8.0
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 3
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+- name: edge_upper
+  course_start: 171
+  course_end: 174
+  edge_type: integrated_edge_ramp
+  novel_assumption_ref: null
+  active_faces:
+  - south
+  grade_tan_theta: 0.115
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 2.7
+  corner_turn_pad_m: 5.4
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 3
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+- name: narrow_road
+  course_start: 175
+  course_end: 197
+  edge_type: integrated_edge_ramp
+  novel_assumption_ref: null
+  active_faces:
+  - south
+  grade_tan_theta: 0.115
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 4.2
+  corner_turn_pad_m: 4.2
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 3
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+- name: apex_levers
+  course_start: 198
+  course_end: 210
+  edge_type: lever_tier
+  novel_assumption_ref: null
+  active_faces:
+  - east
+  - west
+  grade_tan_theta: 1.0
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 3.5
+  corner_turn_pad_m: 5.0
+  retaining_wall_type: tafla_mudbrick_cellular
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 3
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+megalith_plan:
+  delivery_mechanism: straight_ramp
+  handover_elevation_m: 64.5
+  final_lift_mechanism: straight_ramp
+  grade_tan_theta: 0.115
+  corridor_width_m: 17.0
+  has_90deg_turns: false
+  turn_pad_width_m: 10.0
+  rope_redirection: none
+  rope_count: 18
+  rope_diameter_m: 0.07
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  burst_heave_and_chock: true
+  runaway_arrest: bollard_chock_stations
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: null
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: false
+  casing_sequence: casing_first_rough_boss_top_down_dress
+subterranean_plan:
+  excavation_method: blind_tunnel
+  ventilation_strategy: natural_draft
+  extra_vent_shafts: 0
+  drifts_per_shaft: 1
+  dewatering_method: bucket_brigade
+  reuse_leveling_spoil_fraction: 0.0

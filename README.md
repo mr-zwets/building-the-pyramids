@@ -16,8 +16,8 @@ assumptions, and what each one would have cost.
 |---|---|---:|---:|---:|---|
 | **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~30 yr | ~13,500 | 0.63M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
 | **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~43 yr, two shifts | ~15,400 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
-| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~23 yr | ~11,500 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top |
-| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~19 yr | ~27,400 | 0.55M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit |
+| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~23 yr | ~11,500 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top. [Repaired](plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/trace.md) with one narrow lane there it takes 35 years, with four narrow lanes for as long as they fit 27. The granite beams still cannot turn |
+| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~19 yr | ~27,400 | 0.55M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit. [Repaired](plans/agent-runs/2026-12-25-human-counterweights-repaired/trace.md) in the same way it takes 29 years or 23, still with too many people |
 
 None of these four plans works as drawn. They were drawn before a review in December 2026 corrected the simulator, and
 they have not been redesigned.
@@ -42,7 +42,7 @@ so stone that is cut late can no longer be used early. That made both ramp desig
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35 yr (44) | ~13,800 | Blocked as drawn: near the top its open road cuts into itself (`v4.26`). It is also far too slow, because one sledge team at a time can turn in its corners. If two could, it would take 27.5 years (34) |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35 yr (44) | ~13,800 | Blocked as drawn: near the top its open road cuts into itself (`v4.26`). It is also far too slow, because one sledge team at a time can turn in its corners. If two could, it would take 27.5 years (34). [Repaired](plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md): 35 years (45) |
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 27.7 yr (35) | ~11,900 | Just too slow, before 0.7 years for the scaffolding are added. The stone for its own ramp now takes up room on that ramp, which costs 0.6 years. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~12,300 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 

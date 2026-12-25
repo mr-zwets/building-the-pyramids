@@ -11,6 +11,16 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-25 — The Last Three Overlapping Roads, Repaired by the Same Rule
+
+- **What.** Three plans on the illustrated page still had an open road that cuts into itself. They got the repair of `v4.26`, with the two gaps in that rule filled [before running it](ai-workflow/second-repair-decisions.md).
+- **Stone ramp, then a long channel:** 35.3 years (`P90` 45.0) instead of 34.8. Still far too late.
+- **Edge ramp `06b`:** 35.5 years (46.4) instead of 24.1. One lane replaces four roads from course 110. Its granite beams still cannot turn.
+- **Human counterweights:** 28.9 years (39.4) instead of 19.8, with 26,031 people for a limit of 25,000.
+- **The rule decides much of this.** If four narrow roads go on as long as they clear each other, the edge ramp takes 26.6 years and the counterweights 23.1.
+- **No verdict improves to possible.** The counterweights are no longer blocked by geometry, but too late and too large.
+- **Reproduce:** `uv run pyramids phase5`, `uv run pytest tests/test_second_repair.py`.
+
 ## 2026-12-24 — What the Headcount Counts, Split by Job
 
 - **Meaning.** `peak_total_headcount_required` is everyone on site at the same time in the busiest stretch, camp and guards included. It is not the number of different people who took part: crews that rotate make that number larger, and no source gives the share that rotated.

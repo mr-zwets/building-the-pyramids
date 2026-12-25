@@ -178,6 +178,35 @@
    ],
    "headcount": 11884.0
   },
+  "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": {
+   "verdict": "HARD_FAIL",
+   "years": 35.28,
+   "fails": [
+    "G2",
+    "G6",
+    "G7"
+   ],
+   "headcount": 13756.0
+  },
+  "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": {
+   "verdict": "HARD_FAIL",
+   "years": 28.86,
+   "fails": [
+    "G6",
+    "G7"
+   ],
+   "headcount": 26031.0
+  },
+  "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": {
+   "verdict": "HARD_FAIL",
+   "years": 35.49,
+   "fails": [
+    "G2",
+    "G6",
+    "G7"
+   ],
+   "headcount": 10613.0
+  },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
    "years": 128.62,
@@ -1815,7 +1844,18 @@
     "0.9": {
      "new_value": 0.45,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.33,
      "max_rel_delta_headcount": 0.0084
     },
@@ -1876,6 +1916,16 @@
        ],
        "to": [
         "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
         "G7"
        ]
       },
@@ -3008,7 +3058,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.01,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0003
     },
     "1.1": {
      "new_value": 5500.0,
@@ -3020,7 +3070,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.01,
-   "max_rel_delta_headcount": 0.0002
+   "max_rel_delta_headcount": 0.0003
   },
   {
    "module": "pyramids.engine1.gate_common",
@@ -3309,6 +3359,16 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/wildcards/wildcard-subterranean-g8-khufu-v1.yaml",
        "from": [
         "G2",
@@ -3351,7 +3411,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0022
+     "max_rel_delta_headcount": 0.0024
     },
     "1.1": {
      "new_value": 0.33,
@@ -4261,6 +4321,18 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G6",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/02-hybrid-external-ramp.yaml",
        "from": [
         "G2",
@@ -4700,6 +4772,27 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "ValueError"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "ValueError"
+       ]
+      },
+      {
        "plan": "plans/baselines/01-straight-ramp-full.yaml",
        "from": [
         "G2",
@@ -5079,7 +5172,20 @@
     "0.9": {
      "new_value": 0.45,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -5108,7 +5214,20 @@
     "0.9": {
      "new_value": 3.6,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G6",
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.0,
      "max_rel_delta_headcount": 0.0
     },
@@ -6652,6 +6771,18 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/05b-scheuring-steelman-4track.yaml",
        "from": [
         "G2",
@@ -6899,6 +7030,46 @@
        ],
        "to": [
         "G4",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G4",
+        "G6",
         "G7"
        ]
       },
@@ -10312,7 +10483,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_rel_delta_headcount": 0.0001
     }
    },
    "n_flips": 0,
@@ -10682,6 +10853,46 @@
        ],
        "to": [
         "G4",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G4",
+        "G6",
         "G7"
        ]
       },
@@ -14199,7 +14410,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.02,
-     "max_rel_delta_headcount": 0.0007
+     "max_rel_delta_headcount": 0.0027
     },
     "1.1": {
      "new_value": 0.935,
@@ -14377,12 +14588,12 @@
       }
      ],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0027
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.08,
-   "max_rel_delta_headcount": 0.0004
+   "max_rel_delta_headcount": 0.0027
   },
   {
    "module": "pyramids.engine1.g5_traction",
@@ -14419,12 +14630,12 @@
       }
      ],
      "max_abs_delta_years": 0.08,
-     "max_rel_delta_headcount": 0.0004
+     "max_rel_delta_headcount": 0.0027
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.08,
-   "max_rel_delta_headcount": 0.0004
+   "max_rel_delta_headcount": 0.0027
   },
   {
    "module": "pyramids.engine1.g5_traction",
@@ -15056,7 +15267,7 @@
      "new_value": 28.82,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0007
     }
    },
@@ -15107,7 +15318,7 @@
      "new_value": 0.765,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.0,
+     "max_abs_delta_years": 0.01,
      "max_rel_delta_headcount": 0.0002
     },
     "1.1": {
@@ -15119,7 +15330,7 @@
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.0,
+   "max_abs_delta_years": 0.01,
    "max_rel_delta_headcount": 0.0005
   },
   {
@@ -15490,7 +15701,18 @@
     "1.1": {
      "new_value": 88.0,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.05,
      "max_rel_delta_headcount": 0.0001
     }
@@ -16740,6 +16962,28 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
         "G2",
@@ -16967,6 +17211,16 @@
        ],
        "to": [
         "G2"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
        ]
       },
       {
@@ -17812,7 +18066,18 @@
     "1.1": {
      "new_value": 0.462,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 7.94,
      "max_rel_delta_headcount": 0.0064
     }
@@ -17908,6 +18173,16 @@
        ],
        "to": [
         "G2"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
        ]
       },
       {
@@ -18021,7 +18296,18 @@
     "1.1": {
      "new_value": 77.0,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.08,
      "max_rel_delta_headcount": 0.0003
     }
@@ -18072,7 +18358,18 @@
     "0.9": {
      "new_value": 54.0,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.08,
      "max_rel_delta_headcount": 0.0002
     },
@@ -18101,7 +18398,18 @@
     "0.9": {
      "new_value": 1.8,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.09,
      "max_rel_delta_headcount": 0.0003
     },
@@ -18139,6 +18447,16 @@
        ],
        "to": [
         "G2"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
        ]
       },
       {
@@ -18626,6 +18944,16 @@
        "to": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
       }
      ],
      "max_abs_delta_years": 1.96,
@@ -18755,6 +19083,16 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
         "G2",
@@ -18803,6 +19141,16 @@
        ],
        "to": [
         "G2"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
        ]
       },
       {
@@ -19302,7 +19650,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.0,
-     "max_rel_delta_headcount": 0.0
+     "max_rel_delta_headcount": 0.0001
     }
    },
    "n_flips": 0,
@@ -19467,7 +19815,18 @@
     "0.9": {
      "new_value": 2.25,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.35,
      "max_rel_delta_headcount": 0.0068
     },
@@ -19621,6 +19980,16 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
         "G2",
@@ -19683,7 +20052,18 @@
     "0.9": {
      "new_value": 0.54,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.12,
      "max_rel_delta_headcount": 0.0003
     },
@@ -19712,7 +20092,18 @@
     "0.9": {
      "new_value": 0.315,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.11,
      "max_rel_delta_headcount": 0.0039
     },
@@ -19742,7 +20133,7 @@
      "new_value": 0.225,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.02,
+     "max_abs_delta_years": 0.03,
      "max_rel_delta_headcount": 0.0001
     },
     "1.1": {
@@ -19808,6 +20199,16 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
         "G2",
@@ -19842,6 +20243,16 @@
      "new_value": 288.0,
      "verdict_flips": [],
      "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
       {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
@@ -19912,7 +20323,18 @@
     "0.9": {
      "new_value": 2,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 1.2,
      "max_rel_delta_headcount": 0.0029
     },
@@ -20127,7 +20549,18 @@
     "1.1": {
      "new_value": 4,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 1.08,
      "max_rel_delta_headcount": 0.0025
     }
@@ -20179,6 +20612,16 @@
      "new_value": 2,
      "verdict_flips": [],
      "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
       {
        "plan": "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml",
        "from": [
@@ -20236,7 +20679,18 @@
     "1.1": {
      "new_value": 0.462,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.34,
      "max_rel_delta_headcount": 0.0014
     }
@@ -20579,6 +21033,16 @@
      "verdict_flips": [],
      "gate_set_changes": [
       {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
         "G2",
@@ -20709,6 +21173,28 @@
       },
       {
        "plan": "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
        "from": [
         "G6",
         "G7"
@@ -21013,8 +21499,8 @@
      "new_value": 0.27,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.33,
-     "max_rel_delta_headcount": 0.0431
+     "max_abs_delta_years": 0.34,
+     "max_rel_delta_headcount": 0.0434
     },
     "1.1": {
      "new_value": 0.33,
@@ -21025,8 +21511,8 @@
     }
    },
    "n_flips": 0,
-   "max_abs_delta_years": 0.33,
-   "max_rel_delta_headcount": 0.0431
+   "max_abs_delta_years": 0.34,
+   "max_rel_delta_headcount": 0.0434
   },
   {
    "module": "pyramids.engine2.supply",
@@ -21533,7 +22019,7 @@
    "col": 49,
    "end_col": 53,
    "value": 1.3,
-   "code": "quarry_people = int(active_quarrymen_total * 1.30) + quarry_haul_workers",
+   "code": "stone_cutters = int(active_quarrymen_total * 1.30)  # with their helpers",
    "cited_nearby": false,
    "identity": false,
    "effects": {
@@ -21571,7 +22057,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 234,
+   "line": 235,
    "col": 23,
    "end_col": 27,
    "value": 0.6,
@@ -21600,7 +22086,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 246,
+   "line": 247,
    "col": 8,
    "end_col": 11,
    "value": 3.5,
@@ -21629,7 +22115,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 248,
+   "line": 249,
    "col": 13,
    "end_col": 16,
    "value": 9.0,
@@ -21658,7 +22144,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 250,
+   "line": 251,
    "col": 13,
    "end_col": 16,
    "value": 8.0,
@@ -21687,7 +22173,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 252,
+   "line": 253,
    "col": 26,
    "end_col": 31,
    "value": 220.0,
@@ -21716,7 +22202,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 253,
+   "line": 254,
    "col": 24,
    "end_col": 26,
    "value": 28,
@@ -21745,7 +22231,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 253,
+   "line": 254,
    "col": 77,
    "end_col": 79,
    "value": 45,
@@ -21774,7 +22260,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 257,
+   "line": 258,
    "col": 18,
    "end_col": 21,
    "value": 5.0,
@@ -21803,7 +22289,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 257,
+   "line": 258,
    "col": 51,
    "end_col": 55,
    "value": 0.85,
@@ -21832,7 +22318,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 274,
+   "line": 275,
    "col": 20,
    "end_col": 24,
    "value": 10.0,
@@ -21861,7 +22347,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 275,
+   "line": 276,
    "col": 22,
    "end_col": 25,
    "value": 5.0,
@@ -21890,7 +22376,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 276,
+   "line": 277,
    "col": 80,
    "end_col": 83,
    "value": 0.1,
@@ -21919,7 +22405,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 287,
+   "line": 288,
    "col": 14,
    "end_col": 17,
    "value": 2.0,
@@ -21948,7 +22434,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 291,
+   "line": 292,
    "col": 52,
    "end_col": 57,
    "value": 10000.0,
@@ -21977,7 +22463,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 296,
+   "line": 297,
    "col": 39,
    "end_col": 42,
    "value": 0.1,
@@ -22006,7 +22492,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 296,
+   "line": 297,
    "col": 47,
    "end_col": 50,
    "value": 2.0,
@@ -22035,7 +22521,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 296,
+   "line": 297,
    "col": 80,
    "end_col": 83,
    "value": 0.1,
@@ -22064,7 +22550,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 312,
+   "line": 313,
    "col": 34,
    "end_col": 38,
    "value": 1200,
@@ -22093,7 +22579,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 312,
+   "line": 313,
    "col": 65,
    "end_col": 68,
    "value": 450,
@@ -22122,7 +22608,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 314,
+   "line": 315,
    "col": 95,
    "end_col": 98,
    "value": 1.8,
@@ -22151,7 +22637,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 314,
+   "line": 315,
    "col": 101,
    "end_col": 105,
    "value": 9000,
@@ -22180,7 +22666,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 315,
+   "line": 316,
    "col": 63,
    "end_col": 65,
    "value": 80,
@@ -22209,7 +22695,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 315,
+   "line": 316,
    "col": 89,
    "end_col": 93,
    "value": 0.05,
@@ -22238,7 +22724,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 329,
+   "line": 330,
    "col": 41,
    "end_col": 44,
    "value": 2.0,
@@ -22267,7 +22753,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 356,
+   "line": 357,
    "col": 101,
    "end_col": 105,
    "value": 1e-09,
@@ -22296,7 +22782,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 362,
+   "line": 371,
    "col": 38,
    "end_col": 40,
    "value": 40,
@@ -22325,7 +22811,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 362,
+   "line": 371,
    "col": 44,
    "end_col": 47,
    "value": 160,
@@ -22354,7 +22840,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 374,
+   "line": 383,
    "col": 55,
    "end_col": 58,
    "value": 1000000.0,
@@ -22383,7 +22869,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 375,
+   "line": 384,
    "col": 46,
    "end_col": 51,
    "value": 0.025,
@@ -22412,7 +22898,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 375,
+   "line": 384,
    "col": 55,
    "end_col": 58,
    "value": 1000.0,
@@ -22441,7 +22927,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 381,
+   "line": 390,
    "col": 24,
    "end_col": 28,
    "value": 50.0,
@@ -22470,7 +22956,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 382,
+   "line": 391,
    "col": 23,
    "end_col": 28,
    "value": 200.0,
@@ -22499,7 +22985,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 384,
+   "line": 393,
    "col": 90,
    "end_col": 93,
    "value": 2.0,
@@ -22528,7 +23014,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 418,
+   "line": 427,
    "col": 30,
    "end_col": 33,
    "value": 2.2,
@@ -22557,7 +23043,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 418,
+   "line": 427,
    "col": 39,
    "end_col": 42,
    "value": 0.7,
@@ -22586,7 +23072,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 418,
+   "line": 427,
    "col": 54,
    "end_col": 58,
    "value": 65.0,
@@ -22615,7 +23101,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 434,
+   "line": 443,
    "col": 25,
    "end_col": 30,
    "value": 450.0,
@@ -22644,7 +23130,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 434,
+   "line": 443,
    "col": 37,
    "end_col": 40,
    "value": 2.2,
@@ -22673,7 +23159,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 434,
+   "line": 443,
    "col": 46,
    "end_col": 49,
    "value": 0.7,
@@ -22702,7 +23188,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 434,
+   "line": 443,
    "col": 61,
    "end_col": 65,
    "value": 65.0,
@@ -22731,7 +23217,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 445,
+   "line": 454,
    "col": 8,
    "end_col": 13,
    "value": 250.0,
@@ -22760,7 +23246,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 448,
+   "line": 457,
    "col": 12,
    "end_col": 18,
    "value": 1200.0,
@@ -22789,7 +23275,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 454,
+   "line": 463,
    "col": 23,
    "end_col": 27,
    "value": 0.65,
@@ -22818,7 +23304,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 456,
+   "line": 465,
    "col": 20,
    "end_col": 25,
    "value": 0.004,
@@ -22847,7 +23333,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 457,
+   "line": 466,
    "col": 39,
    "end_col": 44,
    "value": 0.005,
@@ -22876,7 +23362,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 461,
+   "line": 470,
    "col": 46,
    "end_col": 52,
    "value": 2800.0,
@@ -22905,7 +23391,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 463,
+   "line": 472,
    "col": 37,
    "end_col": 42,
    "value": 700.0,
@@ -22934,7 +23420,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 469,
+   "line": 478,
    "col": 8,
    "end_col": 16,
    "value": 120000.0,
@@ -22963,7 +23449,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 473,
+   "line": 482,
    "col": 22,
    "end_col": 26,
    "value": 0.5,
@@ -22992,7 +23478,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 474,
+   "line": 483,
    "col": 72,
    "end_col": 78,
    "value": 1000.0,
@@ -23021,7 +23507,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 474,
+   "line": 483,
    "col": 81,
    "end_col": 84,
    "value": 2.0,
@@ -23050,7 +23536,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 474,
+   "line": 483,
    "col": 89,
    "end_col": 94,
    "value": 750.0,
@@ -23079,7 +23565,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 474,
+   "line": 483,
    "col": 97,
    "end_col": 103,
    "value": 1000.0,
@@ -23108,7 +23594,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 475,
+   "line": 484,
    "col": 92,
    "end_col": 95,
    "value": 2.2,
@@ -23137,7 +23623,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 479,
+   "line": 488,
    "col": 12,
    "end_col": 15,
    "value": 200,
@@ -23166,7 +23652,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 479,
+   "line": 488,
    "col": 91,
    "end_col": 95,
    "value": 22.0,
@@ -23195,7 +23681,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 488,
+   "line": 497,
    "col": 39,
    "end_col": 43,
    "value": 0.3,
@@ -23224,7 +23710,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 497,
+   "line": 506,
    "col": 17,
    "end_col": 20,
    "value": 4.0,
@@ -23253,7 +23739,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 500,
+   "line": 509,
    "col": 8,
    "end_col": 14,
    "value": 1000.0,
@@ -23282,7 +23768,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 502,
+   "line": 511,
    "col": 17,
    "end_col": 21,
    "value": 15.0,
@@ -23311,7 +23797,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 505,
+   "line": 514,
    "col": 8,
    "end_col": 14,
    "value": 1000.0,
@@ -23340,7 +23826,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 506,
+   "line": 515,
    "col": 41,
    "end_col": 46,
    "value": 365.0,
@@ -23369,7 +23855,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 506,
+   "line": 515,
    "col": 50,
    "end_col": 56,
    "value": 1000.0,
@@ -23398,7 +23884,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 509,
+   "line": 518,
    "col": 40,
    "end_col": 46,
    "value": 1000.0,
@@ -23427,7 +23913,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 509,
+   "line": 518,
    "col": 50,
    "end_col": 54,
    "value": 80.0,
@@ -23456,7 +23942,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 509,
+   "line": 518,
    "col": 66,
    "end_col": 67,
    "value": 2,
@@ -23485,7 +23971,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 509,
+   "line": 518,
    "col": 78,
    "end_col": 79,
    "value": 4,
@@ -23514,7 +24000,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 509,
+   "line": 518,
    "col": 101,
    "end_col": 104,
    "value": 5.0,
@@ -23543,7 +24029,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 513,
+   "line": 522,
    "col": 25,
    "end_col": 29,
    "value": 0.06,
@@ -23572,7 +24058,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 514,
+   "line": 523,
    "col": 29,
    "end_col": 35,
    "value": 1800.0,
@@ -23601,7 +24087,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 514,
+   "line": 523,
    "col": 39,
    "end_col": 42,
    "value": 1000000.0,
@@ -23630,7 +24116,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 515,
+   "line": 524,
    "col": 41,
    "end_col": 47,
    "value": 1000.0,
@@ -23659,7 +24145,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 515,
+   "line": 524,
    "col": 50,
    "end_col": 54,
    "value": 0.2,
@@ -23688,7 +24174,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 517,
+   "line": 526,
    "col": 16,
    "end_col": 21,
    "value": 0.004,
@@ -23717,7 +24203,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 517,
+   "line": 526,
    "col": 67,
    "end_col": 73,
    "value": 0.0015,
@@ -23746,7 +24232,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 522,
+   "line": 531,
    "col": 47,
    "end_col": 51,
    "value": 0.18,
@@ -23775,7 +24261,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 523,
+   "line": 532,
    "col": 70,
    "end_col": 76,
    "value": 1000.0,
@@ -23804,7 +24290,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 528,
+   "line": 537,
    "col": 71,
    "end_col": 75,
    "value": 0.12,
@@ -23833,7 +24319,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 529,
+   "line": 538,
    "col": 68,
    "end_col": 72,
    "value": 0.3,
@@ -23862,7 +24348,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 539,
+   "line": 560,
    "col": 72,
    "end_col": 75,
    "value": 1000000.0,
@@ -23891,7 +24377,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 540,
+   "line": 561,
    "col": 73,
    "end_col": 79,
    "value": 1000.0,
@@ -23920,7 +24406,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 546,
+   "line": 567,
    "col": 38,
    "end_col": 42,
    "value": 0.45,
@@ -23949,7 +24435,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 546,
+   "line": 567,
    "col": 45,
    "end_col": 49,
    "value": 0.16,
@@ -23978,7 +24464,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 549,
+   "line": 570,
    "col": 57,
    "end_col": 60,
    "value": 1000000.0,
@@ -24007,7 +24493,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 550,
+   "line": 571,
    "col": 46,
    "end_col": 50,
    "value": 0.05,
@@ -24036,7 +24522,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 550,
+   "line": 571,
    "col": 53,
    "end_col": 57,
    "value": 1.1,
@@ -24065,7 +24551,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 554,
+   "line": 575,
    "col": 21,
    "end_col": 25,
    "value": 0.18,
@@ -24094,7 +24580,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 554,
+   "line": 575,
    "col": 50,
    "end_col": 51,
    "value": 2,
@@ -24123,7 +24609,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 558,
+   "line": 579,
    "col": 10,
    "end_col": 15,
    "value": 365.0,
@@ -24152,7 +24638,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 560,
+   "line": 581,
    "col": 11,
    "end_col": 15,
    "value": 0.7,
@@ -24181,7 +24667,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 561,
+   "line": 582,
    "col": 8,
    "end_col": 11,
    "value": 1000000.0,
@@ -24210,7 +24696,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 563,
+   "line": 584,
    "col": 50,
    "end_col": 54,
    "value": 0.2,
@@ -24239,7 +24725,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 568,
+   "line": 589,
    "col": 22,
    "end_col": 26,
    "value": 25.0,
@@ -24268,7 +24754,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 573,
+   "line": 594,
    "col": 102,
    "end_col": 107,
    "value": 350.0,
@@ -24297,7 +24783,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 576,
+   "line": 597,
    "col": 57,
    "end_col": 60,
    "value": 1000000.0,
@@ -24326,7 +24812,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 577,
+   "line": 598,
    "col": 49,
    "end_col": 52,
    "value": 1.1,
@@ -24355,7 +24841,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 577,
+   "line": 598,
    "col": 55,
    "end_col": 60,
    "value": 365.0,
@@ -24384,7 +24870,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 577,
+   "line": 598,
    "col": 64,
    "end_col": 67,
    "value": 1000000.0,
@@ -24413,7 +24899,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 577,
+   "line": 598,
    "col": 89,
    "end_col": 92,
    "value": 0.5,
@@ -24442,7 +24928,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 578,
+   "line": 599,
    "col": 41,
    "end_col": 45,
    "value": 0.45,
@@ -24471,7 +24957,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 578,
+   "line": 599,
    "col": 72,
    "end_col": 76,
    "value": 0.4,
@@ -24500,7 +24986,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 579,
+   "line": 600,
    "col": 45,
    "end_col": 49,
    "value": 0.55,
@@ -24529,7 +25015,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 579,
+   "line": 600,
    "col": 52,
    "end_col": 58,
    "value": 1000.0,
@@ -24558,7 +25044,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 581,
+   "line": 602,
    "col": 23,
    "end_col": 28,
    "value": 550.0,
@@ -24587,7 +25073,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 581,
+   "line": 602,
    "col": 52,
    "end_col": 58,
    "value": 1000.0,
@@ -24616,7 +25102,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 582,
+   "line": 603,
    "col": 73,
    "end_col": 76,
    "value": 0.1,
@@ -24645,7 +25131,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 632,
+   "line": 653,
    "col": 24,
    "end_col": 28,
    "value": 40.0,
@@ -24674,7 +25160,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 633,
+   "line": 654,
    "col": 26,
    "end_col": 29,
    "value": 0.1,
@@ -24703,7 +25189,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 706,
+   "line": 727,
    "col": 80,
    "end_col": 83,
    "value": 100,
@@ -24732,7 +25218,7 @@
   },
   {
    "module": "pyramids.engine2.supply",
-   "line": 724,
+   "line": 745,
    "col": 26,
    "end_col": 30,
    "value": 0.12,
@@ -25033,7 +25519,18 @@
     "0.9": {
      "new_value": 0.765,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 4.77,
      "max_rel_delta_headcount": 0.0451
     },
@@ -25259,6 +25756,18 @@
        ]
       },
       {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
         "G2",
@@ -25333,6 +25842,16 @@
        "to": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
       }
      ],
      "max_abs_delta_years": 3.88,
@@ -25372,6 +25891,16 @@
        ],
        "to": [
         "G2"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
        ]
       },
       {
@@ -25462,7 +25991,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 1.1,
-     "max_rel_delta_headcount": 0.0395
+     "max_rel_delta_headcount": 0.043
     },
     "1.1": {
      "new_value": 1.7600000000000002,
@@ -25474,7 +26003,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 1.1,
-   "max_rel_delta_headcount": 0.0395
+   "max_rel_delta_headcount": 0.043
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -25528,6 +26057,16 @@
        "to": [
         "G2"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
       }
      ],
      "max_abs_delta_years": 3.0,
@@ -25579,7 +26118,7 @@
        ]
       }
      ],
-     "max_abs_delta_years": 0.05,
+     "max_abs_delta_years": 0.06,
      "max_rel_delta_headcount": 0.0217
     }
    },
@@ -25659,6 +26198,16 @@
      "new_value": 0.5850000000000001,
      "verdict_flips": [],
      "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      },
       {
        "plan": "plans/baselines/12-w4-cast-geopolymer-core.yaml",
        "from": [
@@ -25973,7 +26522,18 @@
     "0.9": {
      "new_value": 108.0,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 3.63,
      "max_rel_delta_headcount": 0.0291
     },
@@ -26073,7 +26633,18 @@
     "0.9": {
      "new_value": 0.9900000000000001,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 3.24,
      "max_rel_delta_headcount": 0.4005
     },
@@ -26102,7 +26673,18 @@
     "0.9": {
      "new_value": 63.0,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 3.88,
      "max_rel_delta_headcount": 0.4001
     },
@@ -26155,9 +26737,31 @@
         "G2",
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+       "from": [
+        "G2",
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G2",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
       }
      ],
-     "max_abs_delta_years": 7.37,
+     "max_abs_delta_years": 7.38,
      "max_rel_delta_headcount": 0.3986
     },
     "1.1": {
@@ -26189,7 +26793,7 @@
     }
    },
    "n_flips": 1,
-   "max_abs_delta_years": 7.37,
+   "max_abs_delta_years": 7.38,
    "max_rel_delta_headcount": 0.3986
   },
   {
@@ -26236,7 +26840,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.14,
-     "max_rel_delta_headcount": 0.0395
+     "max_rel_delta_headcount": 0.0396
     },
     "1.1": {
      "new_value": 0.11000000000000001,
@@ -26248,7 +26852,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.16,
-   "max_rel_delta_headcount": 0.0395
+   "max_rel_delta_headcount": 0.0396
   },
   {
    "module": "evidence/engine-constants.yaml",
@@ -26263,7 +26867,18 @@
     "0.9": {
      "new_value": 9.0,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.26,
      "max_rel_delta_headcount": 0.0078
     },
@@ -26357,7 +26972,18 @@
     "1.1": {
      "new_value": 1.1,
      "verdict_flips": [],
-     "gate_set_changes": [],
+     "gate_set_changes": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G7"
+       ]
+      }
+     ],
      "max_abs_delta_years": 0.68,
      "max_rel_delta_headcount": 0.0134
     }

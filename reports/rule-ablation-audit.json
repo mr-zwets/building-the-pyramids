@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "542d887",
+ "source": "57ed0bd",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -2997,11 +2997,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 598,
+   "line": 619,
    "col": 8,
-   "end_line": 602,
+   "end_line": 623,
    "end_col": 9,
-   "cond_line": 597,
+   "cond_line": 618,
    "condition": "quarry_years > da.max_duration_years",
    "message": "g7_violations.append( f\"Local quarry ({quarry_m3_per_day:.0f} m3/day across {da.quarry_active_benches} benches, \" f\"incl. {engine1.ramp_masonry_volume_m3:,.0f} m3 ramp masonry) needs {quarry_years:.1f} yr \" f\"> {da.max_d",
    "cited_nearby": false,
@@ -3019,11 +3019,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 608,
+   "line": 629,
    "col": 12,
-   "end_line": 611,
+   "end_line": 632,
    "end_col": 13,
-   "cond_line": 607,
+   "cond_line": 628,
    "condition": "tura_barge_years > da.max_duration_years",
    "message": "g7_violations.append( f\"Casing barge fleet ({deployed_phyles} phyles x {inundation_months:.1f} mo/yr) \" f\"needs {tura_barge_years:.1f} yr > {da.max_duration_years:.1f} yr limit\" )",
    "cited_nearby": false,
@@ -3041,11 +3041,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 617,
+   "line": 638,
    "col": 12,
-   "end_line": 622,
+   "end_line": 643,
    "end_col": 13,
-   "cond_line": 616,
+   "cond_line": 637,
    "condition": "harbor_phyle_equivalents > max_harbor_phyles",
    "message": "g7_violations.append( soft( f\"Total Akhet harbor cargo ({total_harbor_kt_yr:.1f} kt/yr = {harbor_phyle_equivalents:.1f} \" f\"phyle-eq) exceeds harbor berth ceiling ({max_harbor_phyles})\" ) )",
    "cited_nearby": false,
@@ -3063,11 +3063,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 627,
+   "line": 648,
    "col": 8,
-   "end_line": 630,
+   "end_line": 651,
    "end_col": 9,
-   "cond_line": 626,
+   "cond_line": 647,
    "condition": "peak_headcount_required > da.peak_workforce",
    "message": "g7_violations.append( f\"Coupled headcount ({peak_headcount_required:,} incl. {earthworks_workers:,} earthworks & \" f\"{total_support:,} support/water/guards) exceeds peak_workforce cap ({da.peak_workforce:,})\" )",
    "cited_nearby": false,
@@ -3085,11 +3085,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 637,
+   "line": 658,
    "col": 12,
-   "end_line": 642,
+   "end_line": 663,
    "end_col": 13,
-   "cond_line": 636,
+   "cond_line": 657,
    "condition": "annual_forage_kt > forage_ceiling_kt",
    "message": "g7_violations.append( soft( f\"365-day draft-animal forage ({annual_forage_kt:.1f} kt/yr) exceeds \" f\"{da.climate_regime} local supply ceiling ({forage_ceiling_kt:.1f} kt/yr)\" ) )",
    "cited_nearby": false,
@@ -3107,11 +3107,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 647,
+   "line": 668,
    "col": 8,
-   "end_line": 652,
+   "end_line": 673,
    "end_col": 9,
-   "cond_line": 646,
+   "cond_line": 667,
    "condition": "total_biomass_fuel_kt > fuel_ceiling_kt",
    "message": "g7_violations.append( soft( f\"Total biomass fuel ({total_biomass_fuel_kt:.1f} kt: {mortar_kiln_fuel_kt:.1f} kt mortar + \" f\"{camp_and_forging_fuel_kt:.1f} kt camp/forging) exceeds {da.climate_regime} ceiling ({fuel_ceili",
    "cited_nearby": false,
@@ -3129,11 +3129,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 657,
+   "line": 678,
    "col": 8,
-   "end_line": 662,
+   "end_line": 683,
    "end_col": 9,
-   "cond_line": 656,
+   "cond_line": 677,
    "condition": "copper_loss_tonnes > copper_budget_limit_t",
    "message": "g7_violations.append( soft( f\"Irrecoverable copper wear ({copper_loss_tonnes:.1f} t, peak {peak_annual_copper_t:.1f} t/yr) \" f\"exceeds stockpile+smelting budget ({copper_budget_limit_t:.1f} t)\" ) )",
    "cited_nearby": false,
@@ -3151,11 +3151,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 667,
+   "line": 688,
    "col": 8,
-   "end_line": 672,
+   "end_line": 693,
    "end_col": 9,
-   "cond_line": 666,
+   "cond_line": 687,
    "condition": "timber_m3_required > timber_ceiling_m3",
    "message": "g7_violations.append( soft( f\"Structural timber demand ({timber_m3_required:,.0f} m3) exceeds \" f\"{da.climate_regime} supply ceiling ({timber_ceiling_m3:,.0f} m3)\" ) )",
    "cited_nearby": false,
@@ -3173,11 +3173,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 677,
+   "line": 698,
    "col": 8,
-   "end_line": 680,
+   "end_line": 701,
    "end_col": 9,
-   "cond_line": 676,
+   "cond_line": 697,
    "condition": "coupled_total_years > da.max_duration_years",
    "message": "g7_violations.append( f\"Coupled schedule ({coupled_total_years:.1f} yr incl. {granite_stall_years:.1f} yr granite \" f\"stall & {engine1.transition_years:.1f} yr transitions) exceeds {da.max_duration_years:.1f} yr limit\" )",
    "cited_nearby": false,
@@ -3195,11 +3195,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 696,
+   "line": 717,
    "col": 8,
-   "end_line": 698,
+   "end_line": 719,
    "end_col": 9,
-   "cond_line": 695,
+   "cond_line": 716,
    "condition": "stone is None and local is not None",
    "message": "g7_violations.append( soft(f\"Main quarry '{local.id}': its volume was never measured, so its stone was not checked\") )",
    "cited_nearby": false,
@@ -3217,11 +3217,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 704,
+   "line": 725,
    "col": 12,
-   "end_line": 709,
+   "end_line": 730,
    "end_col": 13,
-   "cond_line": 703,
+   "cond_line": 724,
    "condition": "stone.central_margin < 0.0 <= stone.high_margin",
    "message": "g7_violations.append( soft( f\"Main quarry: the stone needed is {-stone.central_margin * 100:.0f}% more than the measured \" f\"volume can give; it fits only within the uncertainty of that measurement\" ) )",
    "cited_nearby": false,
@@ -3239,11 +3239,11 @@
   {
    "module": "pyramids.engine2.supply",
    "list": "g7_violations",
-   "line": 711,
+   "line": 732,
    "col": 12,
-   "end_line": 717,
+   "end_line": 738,
    "end_col": 13,
-   "cond_line": 710,
+   "cond_line": 731,
    "condition": "stone.high_margin < 0.0",
    "message": "g7_violations.append( soft( f\"Main quarry too small: {stone.need_standing_m3:,.0f} m3 needed while the south ramp blocks \" f\"{stone.blocked_m3:,.0f} m3, {stone.need_total_m3:,.0f} m3 in total, \" f\"exceeding {stone.high_m",
    "cited_nearby": false,
@@ -3793,6 +3793,96 @@
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
+  },
+  "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 35.28,
+   "fired": [
+    33,
+    34,
+    51,
+    54,
+    117,
+    135,
+    144,
+    146
+   ],
+   "fired_budget": [
+    135,
+    144,
+    146
+   ],
+   "rescue_set": [
+    33,
+    135,
+    144
+   ],
+   "categorical_rescue_set": [
+    33
+   ],
+   "fails_on_budgets_only": false
+  },
+  "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 28.86,
+   "fired": [
+    16,
+    33,
+    34,
+    51,
+    54,
+    64,
+    95,
+    117,
+    133,
+    135,
+    139,
+    141,
+    144
+   ],
+   "fired_budget": [
+    135,
+    139,
+    141,
+    144
+   ],
+   "rescue_set": [
+    135,
+    139,
+    144
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
+  },
+  "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 35.49,
+   "fired": [
+    11,
+    33,
+    34,
+    51,
+    117,
+    133,
+    135,
+    144
+   ],
+   "fired_budget": [
+    135,
+    144
+   ],
+   "rescue_set": [
+    11,
+    135,
+    144
+   ],
+   "categorical_rescue_set": [
+    11
+   ],
+   "fails_on_budgets_only": false
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline_fail": true,
@@ -4682,7 +4772,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2": {
@@ -4696,6 +4787,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/baselines/05b-scheuring-steelman-4track.yaml",
     "plans/baselines/09-green-sahara-elephants.yaml",
     "plans/baselines/10-wildcard-novel-cradle.yaml",
@@ -4710,7 +4802,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2.2": {
@@ -4720,7 +4813,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2.3": {
@@ -4730,7 +4824,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2.5": {
@@ -4740,7 +4835,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2.6": {
@@ -4753,7 +4849,8 @@
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2.7": {
@@ -4763,7 +4860,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v2.9": {
@@ -4773,7 +4871,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v3.2": {
@@ -4783,7 +4882,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v3.3": {
@@ -4793,7 +4893,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.0": {
@@ -4803,7 +4904,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.1": {
@@ -4813,7 +4915,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.11": {
@@ -4823,7 +4926,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.12": {
@@ -4833,7 +4937,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.14": {
@@ -4849,6 +4954,8 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/wildcards/wildcard-herodotus-isler-steelman-v1.yaml",
     "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
     "plans/wildcards/wildcard-wind-treadwheel-v1.yaml"
@@ -4861,7 +4968,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.17": {
@@ -4871,7 +4979,9 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml"
    ]
   },
   "v4.18": {
@@ -4881,7 +4991,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.19": {
@@ -4891,7 +5002,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.20": {
@@ -4901,7 +5013,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.21": {
@@ -4911,7 +5024,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.22": {
@@ -4921,7 +5035,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.24": {
@@ -4931,7 +5046,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.25": {
@@ -4941,7 +5057,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.26": {
@@ -4962,7 +5079,8 @@
     "plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.27": {
@@ -4972,7 +5090,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   },
   "v4.7": {
@@ -4982,7 +5101,8 @@
     "plans/agent-runs/2026-12-22-strict-w1a-traditionalist/plan.yaml",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
-    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml"
+    "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml"
    ]
   }
  },
@@ -4994,6 +5114,7 @@
    "commit": "2e19ef4",
    "plans": {
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED"
    }
@@ -5012,7 +5133,8 @@
    "commit": "2e19ef4",
    "plans": {
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "PHYSICALLY_BLOCKED",
-    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED"
+    "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED"
    }
   },
   {
@@ -5033,6 +5155,7 @@
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timber50.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timberflat.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "CONDITIONAL",
@@ -5061,6 +5184,8 @@
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timber50.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timberflat.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -5107,6 +5232,7 @@
    "plans": {
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED"
    }
@@ -5121,6 +5247,7 @@
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/e2_west_instead_of_south.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t05.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED"
    }
   },
@@ -5161,6 +5288,7 @@
    "commit": "2ae1fe4",
    "plans": {
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04b-houdin-steelman-2shift.yaml": "PHYSICALLY_BLOCKED",
@@ -5262,6 +5390,9 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/s4_three_lanes_3benches.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/s5_two_turning_places.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/s6_three_lanes_5benches.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/06b-rosell-roig-steelman.yaml": "PHYSICALLY_BLOCKED",
     "plans/red-pyramid/2026-12-23-four-open-roads/plan.yaml": "PHYSICALLY_BLOCKED",
@@ -5351,6 +5482,9 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/red-pyramid/2026-12-23-four-open-roads/plan.yaml": "PHYSICALLY_BLOCKED",
@@ -5387,6 +5521,7 @@
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/e2_west_instead_of_south.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t05.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/11-w3-ancient-high-tech-hybrid.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
@@ -5458,6 +5593,8 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t06.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
@@ -5535,6 +5672,8 @@
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timber50.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_timberflat.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/12-w4-cast-geopolymer-core.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "CONDITIONAL",
@@ -5577,6 +5716,7 @@
    "plans": {
     "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/05-scheuring-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/05b-scheuring-steelman-4track.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -5620,6 +5760,9 @@
     "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/09-green-sahara-elephants.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -5745,6 +5888,9 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -5810,6 +5956,9 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v14.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v15.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-desert-minimalist-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -5835,6 +5984,8 @@
     "plans/agent-runs/2026-12-21-w6-wildcard-hydro-roll-tower/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-dreamer-hide-cushions/tests/test_flank.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04b-houdin-steelman-2shift.yaml": "PHYSICALLY_BLOCKED",
@@ -5909,6 +6060,9 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -5998,6 +6152,8 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t06.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/04-houdin-internal-spiral.yaml": "PHYSICALLY_BLOCKED",
@@ -6062,6 +6218,9 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v14.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v15.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-20yr-1bench-speedrun-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-arid-oxen-v1.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-baalbek-roman-limit-v1.yaml": "CONDITIONAL",

@@ -39,3 +39,23 @@ Nothing else is changed. The beams of `06b` still cannot turn, and the people li
 - No plan becomes possible.
 
 The result is archived whatever it is.
+
+## Results
+
+| Plan | As drawn | Repaired by the rule | Four narrow roads first (side check) |
+|---|---|---|---|
+| [Engineer, first round](../../plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md) | 34.8 yr, 43.8 | **35.3 yr, slow case 45.0**, 13,756 people, blocked | Has one road |
+| [Edge ramp `06b`](../../plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/trace.md) | 24.1 yr, 29.7 | **35.5 yr, 46.4**, 10,613 people, blocked | 26.6 yr, 33.5, 10,946 people |
+| [Human counterweights](../../plans/agent-runs/2026-12-25-human-counterweights-repaired/trace.md) | 19.8 yr, 25.9 | **28.9 yr, 39.4**, 26,031 people, too late | 23.1 yr, 30.6, 26,571 people |
+
+**The expectations held.** The overlap is gone everywhere, the Engineer moves by half a year, the other two get much slower, and no plan becomes possible.
+
+**The choice of one road weighs heavily.** It costs the edge ramp 9 years and the counterweights 6. So these two times say more about our repair than about the methods, and the illustrated page gives both figures.
+
+**Levers on four sides** instead of one change the times by less than 0.1 years.
+
+**One new failure.** The Engineer's levers start three courses lower and tip there without timber cribs, which that plan does not declare. With cribs it is only too late.
+
+**A mistake on the way.** The first search for the side check did not try every height at which four roads become one. It gave 29.2 years for the counterweights and 27.4 for the edge ramp. The table has the corrected search. The main result was not affected.
+
+**Other quarries.** With five levels the repaired Engineer takes 30.7 years, the edge ramp 31.5 and the counterweights 28.6. None fits in 27.

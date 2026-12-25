@@ -42,7 +42,7 @@ numbers, is in [findings.md](findings.md).
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Engineer** (Mode A) | **Blocked** (`G2`), and late | 34.8 / 43.8 yr | 13,762 | 0% | Its open road overlaps from course 168. One sledge team at a time can turn on its 8 m corner pads. With 8.4 m pads and two teams at once, which nobody has tried: 27.5 / 34.3 yr. The 65 m dry-stone ramp is treated as one block |
+| **Engineer** (Mode A) | **Blocked** (`G2`), and late | 34.8 / 43.8 yr | 13,762 | 0% | Its open road overlaps from course 168. One sledge team at a time can turn on its 8 m corner pads. With 8.4 m pads and two teams at once, which nobody has tried: 27.5 / 34.3 yr. The 65 m dry-stone ramp is treated as one block. [Repaired](../plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md): 35.3 / 45.0 yr, still blocked, because its levers lack cribs |
 | **Traditionalist** (strict `W1a`) | **Over budget** (`G7`) | 27.7 / 34.2 yr | 11,884 | 45% | 0.7 years too slow since ramp stone uses the ramp; 31 kPa bond with the face, unmeasured; rope posts in loose fill; on the hairpins pulling round a post takes 196 people where 86 fit |
 | **Dreamer** (`W6`) | **Blocked** (`G2`) | 25.1 / 30.4 yr | 12,368 | 0% | Levers at the tip without staging; the swings probably stall at 42 of 45 degrees. Set in 4500 BCE for its timber |
 | **Inheritor** (Mode A) | **Blocked** (`G2`) | 28.9 / 36.4 yr | 15,367 | 0% | Its new channels cut through the ramp whose stone it reuses |
@@ -307,8 +307,8 @@ constants.
 |---|---|---|---|---:|---:|---|
 | **1. Outside ramp**, wrapping upward, stepped granite ramp, levers at the tip | `agent3-strict-w1a-v7` | **PHYSICALLY_BLOCKED** (`G3`) | 18.6 / 23.0 yr | 18,110 | 0.60M m³ | No declared grip on the face; no ruins of tall retaining walls; the south ramp crosses the main quarry |
 | **2. Inside ramp** (Houdin 2007), spiral tunnel and Grand Gallery counterweight | `04b-houdin-steelman-2shift` | **BUDGET_EXCEEDED** (`G6`, `G7`) | 32.3 / 46.6 yr | 17,139 | 0.29M m³ | One tunnel is too slow; ScanPyramids has not confirmed a spiral; sheaves are unattested in the 4th Dynasty |
-| **3. Edge channels** (after Rosell Roig 2025/26) and Grand Gallery counterweight | `06b-rosell-roig-steelman` | **PHYSICALLY_BLOCKED** (`G2`) | 17.1 / 21.7 yr | 10,831 | 0.01M m³ | Channels overlap near the top; no backfilled channels identified |
-| **4. Human counterweights** on the 52° face (AI design) | `agent1-blind-balanced-funicular-hybrid` | **PHYSICALLY_BLOCKED** (`G2`, `G7`) | 15.1 / 20.7 yr | 30,004 | 0.53M m³ | Upper channels overlap; over its own 25,000 cap; riding sledges on a 52° slope is hazardous; no trace at Giza |
+| **3. Edge channels** (after Rosell Roig 2025/26) and Grand Gallery counterweight | `06b-rosell-roig-steelman` | **PHYSICALLY_BLOCKED** (`G2`) | 17.1 / 21.7 yr | 10,831 | 0.01M m³ | Channels overlap near the top; no backfilled channels identified. On `v4.28` 24.1 / 29.7 yr as drawn; [repaired](../plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/trace.md) 35.5 / 46.4, or 26.6 / 33.5 with four narrow roads for as long as they fit; its beams still cannot turn |
+| **4. Human counterweights** on the 52° face (AI design) | `agent1-blind-balanced-funicular-hybrid` | **PHYSICALLY_BLOCKED** (`G2`, `G7`) | 15.1 / 20.7 yr | 30,004 | 0.53M m³ | Upper channels overlap; over its own 25,000 cap; riding sledges on a 52° slope is hazardous; no trace at Giza. On `v4.28` 19.8 / 25.9 yr as drawn; [repaired](../plans/agent-runs/2026-12-25-human-counterweights-repaired/trace.md) 28.9 / 39.4, or 23.1 / 30.6 with four narrow roads for as long as they fit; still over its cap |
 
 If its ramps are keyed into the face, family 1 passes and survives 77% of 400 joint draws. The open-corner
 zigzag variant without sheaves no longer passes even with seating: its stacked hairpin legs overlap (`G2`, `v4.2`).

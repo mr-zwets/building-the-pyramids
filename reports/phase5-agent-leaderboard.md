@@ -29,6 +29,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | `2026-12-23-sequencer-road-of-missing-stone` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 25.9 yr | 29.4 / 33.2 yr | 16% | 0% | 0.01M m³ | 11.6 TJ | 15,819 | 2 | G2 | `NOVEL_COMPATIBLE` |
 | `2026-12-23-sequencer-road-of-missing-stone-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 32.7 yr | 38.1 / 44.3 yr | 0% | 11% | 0.01M m³ | 11.7 TJ | 15,275 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-23-traditionalist-staged` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 27.7 yr | 30.9 / 34.2 yr | 3% | 33% | 0.52M m³ | 8.7 TJ | 11,884 | 0 | G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-engineer-long-channel-repaired` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 35.3 yr | 40.1 / 45.0 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,756 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-human-counterweights-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 28.9 yr | 34.0 / 39.4 yr | 1% | 0% | 0.55M m³ | 9.5 TJ | 26,031 | 5 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-rosell-roig-edge-ramp-repaired` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 35.5 yr | 40.7 / 46.4 yr | 0% | 0% | 0.01M m³ | 11.4 TJ | 10,613 | 1 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -158,3 +161,21 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Assumption Deviations from strict W1a (0):** None (100% strict W1a)
 - **Tightening Ratchet — Survives (≥50% on-time):** None
 - **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G7), duration_cap→`<=27.0 yr (27 yr)` (G7), duration_cap→`<=20.0 yr (20 yr)` (G7), calendar_and_shift→`300 d/yr x 8.5 h` (G7), shifts_per_day→`1 shift` (G7), quarry_benches→`1 bench (Dubray)` (G7), climate_and_nile→`arid + seasonal Nile` (G7), draft_animals→`zero oxen/elephants` (G7), labor_regime→`coerced_slaves` (G6,G7)
+
+### `2026-12-25-engineer-long-channel-repaired` (`p2-engineer-ramp-into-summit-repaired`)
+- **Description:** Friction-held south ramp (tan 0.115) to 65 m for four fifths of the volume and all chamber beams; one open helical channel left in the masonry, entered at ground level on the west face, serves everything above 65 m; the ramp is then taken down and its wall stone becomes upper core. Last ten courses by levers from timber staging.
+- **Assumption Deviations from strict W1a (3):** quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:ramp_stone_becomes_upper_core
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G2,G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G2,G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G2,G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G2,G6,G7), shifts_per_day→`1 shift` (G2,G6,G7), quarry_benches→`1 bench (Dubray)` (G2,G6,G7), climate_and_nile→`arid + seasonal Nile` (G2,G6,G7), draft_animals→`zero oxen/elephants` (G2,G6,G7), labor_regime→`coerced_slaves` (G2,G6,G7)
+
+### `2026-12-25-human-counterweights-repaired` (`agent1-blind-balanced-funicular-v6-repaired`)
+- **Description:** Simulator v2.4 hardened blind first-principles 3-phase hybrid for arid 2560 BCE Giza: a 43 m Rankine-safe dressed-stone South straight ramp (5 up / 1 down x 5.7 m, 9.4%, Courses 1-50), 8 living-weight flank funicular tracks on South+East (4 perched on the 43 m South ramp + 4 ground-fed on East, Courses 51-90, z=71.1 m, timber ~32.5k <= 35k m3, 18 MPa rope FoS=2.15, crest anchor FoS>=2.75, cross-beam FoS=3.78), a 4-face 10.5% integrated edge ramp (Courses 91-210, Course-184 vertical pitch 2.91 m >= 2.50 m), and a 75 t 14% South core counterweight spine (22x100 mm hawsers, paired 0.40 m2 cedar cross-beams, 18 MPa FoS=1.93, beam FoS=2.54) within W1a workforce (25k) and 300 d/yr.
+- **Assumption Deviations from strict W1a (5):** shifts_per_day=2, quarry_benches=4 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:living_weight_counterweight_funicular_v6, novel:recessed_south_core_megalith_spine_v6
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (G6,G7), climate_and_nile→`arid + seasonal Nile` (G6,G7), draft_animals→`zero oxen/elephants` (G6,G7), labor_regime→`coerced_slaves` (G6,G7)
+
+### `2026-12-25-rosell-roig-edge-ramp-repaired` (`06b-rosell-roig-steelman-repaired`)
+- **Description:** Steelmanned Rosell Roig (2025/2026) IER: 4-channel helical edge-integrated ramp for bulk masonry + Grand Gallery counterweight handover for 60 t granite beams.
+- **Assumption Deviations from strict W1a (1):** extra_tech=unpreserved_bronze_age_wood_rope
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G2,G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G2,G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G2,G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G2,G6,G7), shifts_per_day→`1 shift` (G2,G6,G7), quarry_benches→`1 bench (Dubray)` (G2,G6,G7), climate_and_nile→`arid + seasonal Nile` (G2,G6,G7), draft_animals→`zero oxen/elephants` (G2,G6,G7), labor_regime→`coerced_slaves` (G2,G6,G7)

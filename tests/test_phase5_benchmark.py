@@ -65,6 +65,9 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-23-sequencer-road-of-missing-stone": (BLOCKED, {"G2"}),  # v4.26: its road overlaps itself
     "2026-12-23-sequencer-road-of-missing-stone-repaired": (LATE, {"G6", "G7"}),  # v4.27
     "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
+    "2026-12-25-engineer-long-channel-repaired": (BLOCKED, {"G2", "G6", "G7"}),  # levers without cribs; late
+    "2026-12-25-human-counterweights-repaired": (LATE, {"G6", "G7"}),  # late, and 26k people for 25k
+    "2026-12-25-rosell-roig-edge-ramp-repaired": (BLOCKED, {"G2", "G6", "G7"}),  # beams cannot turn; late
 }
 RUNS = repo_root() / "plans" / "agent-runs"
 CFG = SimulatorConfig(supply_mode="coupled", run_micro_des=True, stochastic_runs=100, seed=42)

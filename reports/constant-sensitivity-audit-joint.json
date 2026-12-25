@@ -376,6 +376,42 @@
     "G7": 221
    }
   },
+  "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": {
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.0,
+   "years_p10": 23.98,
+   "years_p50": 34.26,
+   "years_p90": 49.38,
+   "fail_gate_counts": {
+    "G2": 400,
+    "G6": 236,
+    "G7": 353
+   }
+  },
+  "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": {
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.1375,
+   "years_p10": 22.13,
+   "years_p50": 30.83,
+   "years_p90": 42.1,
+   "fail_gate_counts": {
+    "G6": 246,
+    "G7": 345
+   }
+  },
+  "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": {
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.0,
+   "years_p10": 25.77,
+   "years_p50": 37.88,
+   "years_p90": 52.57,
+   "fail_gate_counts": {
+    "G2": 400,
+    "G4": 53,
+    "G6": 283,
+    "G7": 344
+   }
+  },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.0,
