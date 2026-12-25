@@ -16,7 +16,7 @@ computations begin.
 
 | Quantity | Measured Value / Range | Tier / Lock | Primary Source(s) | Notes |
 |---|---|---|---|---|
-| Original base side length (mean) | $\approx 230.33\text{ m}$ ($440$ royal cubits) | `T1` / `LOCKED` | Cole (1925), Dash (2015) | Individual sides: N $230.253\text{ m}$, S $230.454\text{ m}$, E $230.391\text{ m}$, W $230.357\text{ m}$ (Dash 2015 reconstructs original casing corners within $\sim 0.14\text{ m}$) `[verify exact table in E1]` |
+| Original base side length (mean) | $\approx 230.33\text{ m}$ ($440$ royal cubits) | `T1` / `LOCKED` | Cole (1925), Dash (2015) | Cole (1925): N $230.253\text{ m}$, S $230.454\text{ m}$, E $230.391\text{ m}$, W $230.357\text{ m}$. Dash (2015): N $230.329\text{ m}$, S $230.384\text{ m}$, E $230.334\text{ m}$, W $230.407\text{ m}$, mean $230.363\text{ m}$. Finished faces were flat; the bare core is hollowed by about $0.94\text{ m}$ mid-face on the north side (Petrie 1883, sect. 26), filled by thicker casing. This does not change the gross volume |
 | Royal cubit conversion | $\approx 0.5236\text{ m}$ | `T1` / `LOCKED` | Petrie (1883) | Secondary annotation only; engine uses SI meters |
 | Original apex height | $\approx 146.59\text{ m}$ ($280$ royal cubits) | `T1` / `LOCKED` | Petrie (1883), Cole (1925) | Current truncated height $\approx 138.5\text{--}138.8\text{ m}$ |
 | Face slope (*seked*) | $51^\circ 50' 40''$ ($5.5$ palms / $7$ palms; $\tan\theta = 14/11$) | `T1` / `LOCKED` | Petrie (1883) | Measured on surviving base casing blocks `[verify variance in E1]` |
