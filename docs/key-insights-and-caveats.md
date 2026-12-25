@@ -60,7 +60,7 @@ numbers, is in [findings.md](findings.md).
 
 | Plan | Result | Base / `P90` | People | Stays possible | Main points |
 |---|---|---|---:|---:|---|
-| **Minimalist, one rubble ramp** ([repaired](../plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)) | **CONDITIONAL** (11) | 23.5 / 30.8 yr | 19,152 | 63% | Rubble ramp to 65 m, one open channel, levers for the tip. In time in 50% of the shock runs. With turns of 3 or 4 minutes instead of 2 it takes 27.9 or 32.2 years. A wall of up to 21 m behind the pads is unchecked |
+| **Minimalist, one rubble ramp** ([repaired](../plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)) | **CONDITIONAL** (11) | 23.5 / 30.8 yr | 19,152 | 63% | Rubble ramp to 65 m, one open channel, levers for the tip. In time in 50% of the shock runs. It needs 8% more fuel than our ceiling (3% on `v4.28`). With turns of 3 or 4 minutes instead of 2 it takes 27.9 or 32.2 years. A wall of up to 21 m behind the pads is unchecked |
 | **Dreamer, ropes over the edge** (Mode A) | **Blocked** (`G5`) | 20.6 / 26.6 yr | 28,338 | 0% | Needs 3,216 oxen in two shifts and keeps 3,000. Its granite would arrive 1.6 to 3.8 years late, by its agent's own figures |
 
 - **Two ideas from a brainstorm (`v4.29`).** [Rolling blocks](../plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/trace.md) in the steep ramp: 64.2 / 86.6 yr, 13,682 people, over budget. [Granite that rises with the building](../plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) in the edge ramp: 40.7 / 52.4 yr, 11,268 people, no longer blocked by its corners but over budget.
@@ -87,7 +87,7 @@ numbers, is in [findings.md](findings.md).
 | Quarry benches, the same for all | 2 | 3 | 5 |
 |---|---:|---:|---:|
 | Stone ramp, leaning ramp, channel ([repaired](../plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/trace.md), drawn with 3) | 30.2 yr | 26.2 yr | 23.6 yr |
-| The same without the leaning ramp (on `v4.28`, not redone) | 29.8 yr | 25.5 yr | 21.9 yr |
+| The same without the leaning ramp (2 and 5 benches on `v4.28`, not redone) | 29.8 yr | 26.2 yr | 21.9 yr |
 | Traditionalist (drawn with 2; needs a joint of 31 kPa) | 28.0 yr | 24.1 yr | 21.3 yr |
 | Engineer, one steep ramp, repaired (drawn with 5) | 29.4 yr | 23.9 yr | 20.9 yr |
 | Minimalist, repaired (drawn with 5) | 29.3 yr | 25.9 yr | 23.5 yr |

@@ -57,7 +57,7 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 | **Two stone ramps on the ground** | Strictly attested methods only: two solid stone ramps on the south side, then levers | 33 yr (41) | ~12,200 | Too slow for its 27 years: its levers can work only on the side where blocks arrive |
 | **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 18 yr (22) | ~21,600 | Possible under 16 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
 
-**A ramp that leans on the pyramid but stands on the ground** (an idea ascribed to Stadelmann, sizes ours) was added in `v4.24`. It stays up without a joint with the face, but takes over a million m³ of rubble and saves no time: 26 years (slow case 33). On `v4.28` it took the same time without the leaning ramp. Its open road needed the same repair. It is possible under 18 conditions ([plan](plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/trace.md)).
+**A ramp that leans on the pyramid but stands on the ground** (an idea ascribed to Stadelmann, sizes ours) was added in `v4.24`. It stays up without a joint with the face, but takes over a million m³ of rubble and saves no time: 26 years (slow case 33). Without the leaning ramp it takes the same time. Its open road needed the same repair. It is possible under 18 conditions ([plan](plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/trace.md)).
 
 **A third round, on `v4.24`,** gave four more plans and led to 17 more fixes (`v4.25`):
 
