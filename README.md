@@ -101,8 +101,9 @@ Other limits without a source are listed as conditions.
 3. **Beyond a point, extra workers do not help.** In the two ramp designs above, going past 20,000 people saves no
    time: only so many fit along the rock and on the ramps. More rock faces do help.
 4. **A canal open all year barely helps.** More than 95% of the stone came from Giza itself.
-5. **The rope matters, and it is uncertain.** The thickest Egyptian rope reported is given as 6.4 or about
-   8 cm, and it is some 2,000 years younger than the pyramid. At 6.5 cm the Grand Gallery counterweights lack
+5. **The rope matters, and it is uncertain.** The thickest Egyptian rope we can date is given as 6.4 or
+   about 8 cm, and it is some 2,000 years younger than the pyramid. Ropes of 16 cm are described too, but we
+   found no date for them. At 6.5 cm the Grand Gallery counterweights lack
    strength; at 8 cm they hold. Plans with thicker ropes are labelled as unattested.
 6. **AI reviews can tilt the result.** One AI review round added nine rules without sources that mostly
    blocked unconventional plans, probably because those plans were the ones being audited. Several of the

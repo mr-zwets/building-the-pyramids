@@ -287,7 +287,7 @@ rope_thickest_find_m:
   source_id: "tura_cave_papyrus_lucas_1948_hall_2025"
   tier: "T4"
   adverse_direction: "low"
-  notes: "Thickest reported Egyptian rope (Tura caves, ca. 320-20 BCE per British Museum BM-79). Lucas (1948, p. 161): diameter about 2.5 in (0.0635 m), circumference about 8 in. Hall (2025): 'approximately 8 cm', from undocumented personal communication. The generous figure is used to label thicker ropes as unattested; it never fails a gate."
+  notes: "Thickest Egyptian rope we can date (Tura caves, ca. 320-20 BCE per British Museum BM-79). Lucas (1948, p. 161): diameter about 2.5 in (0.0635 m), circumference about 8 in. Hall (2025): 'approximately 8 cm', from undocumented personal communication. Wendrich (2008) describes plied papyrus ropes of 160 mm, without a date in the text we could read, so they are not used here. The generous figure is used to label thicker ropes as unattested; it never fails a gate."
 
 rope_capstan_mu_fixed_wood:
   low: 0.25

@@ -255,11 +255,12 @@ cracked-base toe bearing (`q_max = 2W / 3x_res` when `e > B/6`):
     higher terrace keeps Djoser's `28 m` shaft dry (`~1.4 m³/d`).
 
 ### Finding 8 — The Counterweights Need Rope Thicker Than 6.5 cm (Exp 9)
-The thickest Egyptian rope we found reported is papyrus rope from the Tura quarry caves. Its thickness is
+The thickest Egyptian rope we can date is papyrus rope from the Tura quarry caves. Its thickness is
 given two ways: about 2.5 inches (6.4 cm) by Lucas (1948, p. 161), and "approximately 8 cm" by
 [Hall (2025)](https://www.electrummagazine.com/?p=4746), who takes it from personal communication without
 written records. Hall also dates it to about 320–20 BCE, more than two thousand years after Khufu. The engine allows
-11 cm, which has no source.
+11 cm, which has no dated source. [Wendrich (2008)](https://link.springer.com/rwe/10.1007/978-1-4020-4425-0_8686) describes papyrus ropes of up to
+16 cm. We could not read a date or a find spot for them, so they do not show that Khufu had them.
 
 | Granite ropes of at most | Outside ramp (planned: 28 × 85 mm) | Houdin and Rosell Roig (planned: 24 × 75 mm) |
 |---|---|---|

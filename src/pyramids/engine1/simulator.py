@@ -149,8 +149,8 @@ def _classify_concordance(plan: ConstructionPlan, rope_thickest_find_m: float) -
     where, thickest = max(rope_d.items(), key=lambda kv: kv[1], default=("", 0.0))
     if thickest > rope_thickest_find_m:
         novel.append(
-            f"Rope {thickest * 1e3:.0f} mm thick ({where}): unattested, thicker than the thickest reported "
-            f"Egyptian rope ({rope_thickest_find_m * 1e3:.0f} mm)"
+            f"Rope {thickest * 1e3:.0f} mm thick ({where}): unattested, thicker than the thickest "
+            f"Egyptian rope we can date ({rope_thickest_find_m * 1e3:.0f} mm)"
         )
 
     for na in plan.novel_assumptions:

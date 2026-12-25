@@ -11,6 +11,14 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-25 — Thicker Egyptian Ropes Are Described Than We Said
+
+- **Wrong until now:** our text called 6.4 or about 8 cm the thickest Egyptian rope reported. [Wendrich (2008)](https://link.springer.com/rwe/10.1007/978-1-4020-4425-0_8686) describes papyrus ropes of up to 16 cm. Astra 6.3 found this in a fact check of the website.
+- **What we do not know:** their date, find spot and strength. We saw the passage only as an extract, not the full article.
+- **What changes:** the wording is now "the thickest Egyptian rope we can date". No limit, plan or result changes: ropes above 8 cm stay allowed up to 11 cm and are still labelled as unattested.
+
+---
+
 ## 2026-12-25 — Second Brainstorm: The Bottleneck Sits Where the Ramp Ends
 
 - **What.** Astra attacked our results; two of its points were [decided and run](ai-workflow/brainstorm-2-decisions.md) on `v4.29`.
