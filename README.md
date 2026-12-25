@@ -68,7 +68,12 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 **Two ideas from a brainstorm, tested on 25 December (`v4.29`):**
 
 - **Rolling the blocks** up the steep ramp, with quarter circles of wood strapped round them: [64 years instead of 21](plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/trace.md). The crews are less than half as large, but the rope over the top makes them walk twice as far, and they must stop every 15 m. With an endless rope, which nobody has tried, 26 years.
-- **Raising the granite with the building:** [41 years instead of 36](plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) in the edge ramp. The corners no longer block it, but all beams must be ready before the first course, which costs five years.
+- **Raising the granite with the building:** [41 years instead of 36](plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) in the edge ramp. The corners no longer block it, but all beams must be ready before the first course, which costs five years. With a [low ramp to 20 m](plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/trace.md) that wait disappears: 35.6 years.
+
+**Two designs that came out of a second round** ([decisions](docs/ai-workflow/brainstorm-2-decisions.md)):
+
+- **Two roads at the head of the steep ramp:** [19.9 years instead of 20.9](plans/agent-runs/2026-12-25-steep-ramp-two-roads/trace.md), in time in 90% of runs. Where the ramp ends, one road lets through only a third of the blocks.
+- **The first edge ramp that nothing in the model rules out:** [26.6 years](plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/trace.md) with a low ramp, rising granite and four narrow lanes. It has 25 open conditions, is in time in only 9% of runs, and was designed after seeing the results of its parts.
 
 **27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 2% of runs with setbacks for 27 years, 30% for 30 and 85% for 34.
 The first reaches 2% at 34 years and 52% at 40 ([details](docs/sites/giza-khufu.md)).

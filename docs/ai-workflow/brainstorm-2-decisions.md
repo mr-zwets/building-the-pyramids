@@ -30,4 +30,25 @@ Astra: our test made the beams wait on the ground, so all had to be ready before
 - **Rolling with longer stages.** Already tried: 40 m stages, one-minute stops and less resistance still took 53 years. Of the 662 person-seconds per metre 300 go to pulling and 362 to stopping, laying the rope again and walking back.
 - **Two blocks on one sledge, and corners cut off at 45 degrees.** Interesting, but the engine has no rule for either.
 
-Results are added below whatever comes out.
+## Results, added after the runs
+
+| | Before | After |
+|---|---:|---:|
+| [Two roads at the head of the steep ramp](../../plans/agent-runs/2026-12-25-steep-ramp-two-roads/trace.md) | 20.9 yr, 78% in time | **19.9 yr, 90%** |
+| [Granite that rises from 20 m](../../plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/trace.md) | 40.7 yr (from the ground) | **35.6 yr** |
+| [The same with four narrow lanes](../../plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/trace.md), **designed after seeing the results** | 26.9 yr, blocked by the granite | **26.6 yr, possible under 25 conditions** |
+
+- **Two roads: as expected,** at the upper end. They fit up to course 164.
+- **Granite: slightly better than expected.** I expected 36 to 37 years.
+- **Changed along the way.** The engine cannot end a ramp for granite alone at 20 m. The low ramp therefore also carries blocks. The first run built a ramp of 58 m by mistake and was thrown away.
+
+## Astra's other points
+
+| Point | Answer |
+|---|---|
+| Lift one end at a time | Right: 121 people instead of 242. The slower raising never holds up the laying |
+| Where does the labour of rolling go? | 300 of 662 person-seconds per metre is pulling, 362 stopping and walking back. Rolling is closed for ramps |
+| Two scales in the pyramid drawing | Right, both are now shares |
+| Quarry levels next to the leading plans, and the pale ends explained | Done on the page |
+| Two blocks on one sledge; corners cut at 45 degrees; a level street for the granite | Kept as ideas. The engine has no rules for them |
+| A magic crane for the top 12 metres saves less than a year | Right by the layer times: 0.8 years including the change to levers |

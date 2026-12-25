@@ -11,6 +11,14 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-25 — Second Brainstorm: The Bottleneck Sits Where the Ramp Ends
+
+- **What.** Astra attacked our results; two of its points were [decided and run](ai-workflow/brainstorm-2-decisions.md) on `v4.29`.
+- **The steep ramp's top is slow because of its road.** At 101 m the possible traffic falls from 288 to 107 blocks a day. Two roads instead of one, for as long as they fit, give 19.9 years instead of 20.9, in time in 90% instead of 78% of the runs.
+- **Granite that rises from 20 m** instead of the ground: 35.6 years instead of 40.7, because nobody waits for the beams.
+- **With four narrow lanes as well: 26.6 years and possible under 25 conditions,** in time in 9% of the runs. The first edge ramp that nothing in the engine rules out. It was designed after seeing the results.
+- **Reproduce:** `uv run pytest tests/test_second_brainstorm.py`, `uv run pyramids phase5`.
+
 ## 2026-12-25 — `v4.29`: Quarry Levels in Turn, Rolling Blocks, Rising Granite
 
 - **What.** Three ideas from a brainstorm with Astra, [fixed before running](ai-workflow/v4.29-decisions.md).

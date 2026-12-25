@@ -67,6 +67,9 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
     "2026-12-25-edge-ramp-rising-granite": (LATE, {"G6", "G7"}),  # v4.29: beams ready before course 1
     "2026-12-25-steep-ramp-rolling-blocks": (LATE, {"G6", "G7"}),  # v4.29: half the speed, with stops
+    "2026-12-25-edge-ramp-granite-from-20m": (LATE, {"G6", "G7"}),
+    "2026-12-25-edge-ramp-low-ramp-four-lanes": (OPEN, set()),
+    "2026-12-25-steep-ramp-two-roads": (OPEN, set()),
     "2026-12-25-engineer-long-channel-repaired": (BLOCKED, {"G2", "G6", "G7"}),  # levers without cribs; late
     "2026-12-25-human-counterweights-repaired": (LATE, {"G6", "G7"}),  # late, and 26k people for 25k
     "2026-12-25-rosell-roig-edge-ramp-repaired": (BLOCKED, {"G2", "G6", "G7"}),  # beams cannot turn; late
