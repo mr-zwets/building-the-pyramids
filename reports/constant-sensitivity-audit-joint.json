@@ -394,6 +394,28 @@
     "G7": 233
    }
   },
+  "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": {
+   "baseline": "HARD_FAIL",
+   "pass_fraction": 0.0975,
+   "years_p10": 27.37,
+   "years_p50": 38.64,
+   "years_p90": 52.71,
+   "fail_gate_counts": {
+    "G6": 281,
+    "G7": 361
+   }
+  },
+  "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": {
+   "baseline": "CONDITIONAL",
+   "pass_fraction": 0.3975,
+   "years_p10": 21.29,
+   "years_p50": 28.86,
+   "years_p90": 37.86,
+   "fail_gate_counts": {
+    "G6": 144,
+    "G7": 241
+   }
+  },
   "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": {
    "baseline": "HARD_FAIL",
    "pass_fraction": 0.01,
@@ -450,6 +472,17 @@
    "fail_gate_counts": {
     "G6": 400,
     "G7": 400
+   }
+  },
+  "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": {
+   "baseline": "CONDITIONAL",
+   "pass_fraction": 0.6725,
+   "years_p10": 19.5,
+   "years_p50": 24.81,
+   "years_p90": 32.38,
+   "fail_gate_counts": {
+    "G6": 129,
+    "G7": 131
    }
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
@@ -887,6 +920,50 @@
    [
     "earthwork_crew_frac",
     0.0353
+   ]
+  ],
+  "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": [
+   [
+    "ramp_turn_90_dwell_s",
+    0.2
+   ],
+   [
+    "quarrymen_per_m_face",
+    -0.1212
+   ],
+   [
+    "shift_heat_factor_1shift",
+    -0.0474
+   ],
+   [
+    "summit_cap_height_frac",
+    0.0403
+   ],
+   [
+    "quarry_haul_overhead",
+    -0.0327
+   ]
+  ],
+  "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": [
+   [
+    "shift_heat_factor_1shift",
+    -0.1306
+   ],
+   [
+    "walk_back_speed_m_s",
+    -0.1281
+   ],
+   [
+    "empty_return_gap_m",
+    0.1058
+   ],
+   [
+    "solid_ramp_batter",
+    0.0594
+   ],
+   [
+    "hauler_rank_pitch_m",
+    0.0479
    ]
   ]
  }

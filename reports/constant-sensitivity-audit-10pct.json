@@ -178,6 +178,21 @@
    ],
    "headcount": 11878.0
   },
+  "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": {
+   "verdict": "HARD_FAIL",
+   "years": 35.57,
+   "fails": [
+    "G6",
+    "G7"
+   ],
+   "headcount": 11113.0
+  },
+  "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": {
+   "verdict": "CONDITIONAL",
+   "years": 26.62,
+   "fails": [],
+   "headcount": 11389.0
+  },
   "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": {
    "verdict": "HARD_FAIL",
    "years": 40.71,
@@ -224,6 +239,12 @@
     "G7"
    ],
    "headcount": 13682.0
+  },
+  "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": {
+   "verdict": "CONDITIONAL",
+   "years": 19.94,
+   "fails": [],
+   "headcount": 17939.0
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "verdict": "HARD_FAIL",
@@ -2010,6 +2031,14 @@
         "G6",
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -2118,7 +2147,7 @@
      "max_rel_delta_headcount": 0.3177
     }
    },
-   "n_flips": 2,
+   "n_flips": 3,
    "max_abs_delta_years": 39.09,
    "max_rel_delta_headcount": 0.3177
   },
@@ -4687,6 +4716,22 @@
        "fails": [
         "ValueError"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "ERROR",
+       "fails": [
+        "ValueError"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "ERROR",
+       "fails": [
+        "ValueError"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -4813,6 +4858,16 @@
       {
        "plan": "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
        "from": [
+        "G7"
+       ],
+       "to": [
+        "ValueError"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
+       "from": [
+        "G6",
         "G7"
        ],
        "to": [
@@ -5068,7 +5123,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 3,
+   "n_flips": 5,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -6906,6 +6961,22 @@
        "fails": [
         "G4"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -7088,6 +7159,18 @@
        ],
        "to": [
         "G4",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
         "G7"
        ]
       },
@@ -7462,7 +7545,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 4,
+   "n_flips": 6,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -10913,6 +10996,22 @@
        "fails": [
         "G4"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G4"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -11109,6 +11208,18 @@
        ],
        "to": [
         "G4",
+        "G7"
+       ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
+       "from": [
+        "G6",
+        "G7"
+       ],
+       "to": [
+        "G4",
+        "G6",
         "G7"
        ]
       },
@@ -11487,7 +11598,7 @@
      "max_rel_delta_headcount": 0.0
     }
    },
-   "n_flips": 4,
+   "n_flips": 6,
    "max_abs_delta_years": 0.0,
    "max_rel_delta_headcount": 0.0
   },
@@ -17329,6 +17440,14 @@
        "fails": [
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -17479,7 +17598,7 @@
      "max_rel_delta_headcount": 0.0325
     }
    },
-   "n_flips": 3,
+   "n_flips": 4,
    "max_abs_delta_years": 12.95,
    "max_rel_delta_headcount": 0.2933
   },
@@ -18526,7 +18645,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.378,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 9.58,
      "max_rel_delta_headcount": 0.0053
@@ -18550,7 +18678,7 @@
      "max_rel_delta_headcount": 0.0064
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 9.58,
    "max_rel_delta_headcount": 0.0064
   },
@@ -21679,6 +21807,14 @@
        "fails": [
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -21806,7 +21942,7 @@
      "max_rel_delta_headcount": 0.0882
     }
    },
-   "n_flips": 3,
+   "n_flips": 4,
    "max_abs_delta_years": 13.06,
    "max_rel_delta_headcount": 0.3028
   },
@@ -22185,6 +22321,14 @@
        "fails": [
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -22223,7 +22367,7 @@
      "max_rel_delta_headcount": 0.0587
     }
    },
-   "n_flips": 3,
+   "n_flips": 4,
    "max_abs_delta_years": 2.43,
    "max_rel_delta_headcount": 0.284
   },
@@ -22239,7 +22383,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.45,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
@@ -22299,7 +22452,7 @@
      "max_rel_delta_headcount": 0.284
     }
    },
-   "n_flips": 2,
+   "n_flips": 3,
    "max_abs_delta_years": 1.28,
    "max_rel_delta_headcount": 0.284
   },
@@ -22315,7 +22468,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.45,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
@@ -22375,7 +22537,7 @@
      "max_rel_delta_headcount": 0.284
     }
    },
-   "n_flips": 2,
+   "n_flips": 3,
    "max_abs_delta_years": 1.28,
    "max_rel_delta_headcount": 0.284
   },
@@ -23049,15 +23211,24 @@
     },
     "1.1": {
      "new_value": 2.2,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.71,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0012
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.71,
-   "max_rel_delta_headcount": 0.0006
+   "max_rel_delta_headcount": 0.0012
   },
   {
    "module": "pyramids.engine2.supply",
@@ -23078,15 +23249,24 @@
     },
     "1.1": {
      "new_value": 11000.0,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.71,
-     "max_rel_delta_headcount": 0.0005
+     "max_rel_delta_headcount": 0.0012
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.71,
-   "max_rel_delta_headcount": 0.0006
+   "max_rel_delta_headcount": 0.0012
   },
   {
    "module": "pyramids.engine2.supply",
@@ -23139,12 +23319,12 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.42,
-     "max_rel_delta_headcount": 0.0003
+     "max_rel_delta_headcount": 0.0071
     }
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.42,
-   "max_rel_delta_headcount": 0.0004
+   "max_rel_delta_headcount": 0.0071
   },
   {
    "module": "pyramids.engine2.supply",
@@ -23216,7 +23396,16 @@
    "effects": {
     "0.9": {
      "new_value": 405,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.79,
      "max_rel_delta_headcount": 0.0082
@@ -23229,7 +23418,7 @@
      "max_rel_delta_headcount": 0.006
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.79,
    "max_rel_delta_headcount": 0.0082
   },
@@ -23274,7 +23463,16 @@
    "effects": {
     "0.9": {
      "new_value": 8100,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.79,
      "max_rel_delta_headcount": 0.0082
@@ -23287,7 +23485,7 @@
      "max_rel_delta_headcount": 0.0046
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.79,
    "max_rel_delta_headcount": 0.0082
   },
@@ -23332,7 +23530,16 @@
    "effects": {
     "0.9": {
      "new_value": 0.045000000000000005,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.79,
      "max_rel_delta_headcount": 0.0082
@@ -23345,7 +23552,7 @@
      "max_rel_delta_headcount": 0.0048
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 0.79,
    "max_rel_delta_headcount": 0.0082
   },
@@ -23364,7 +23571,7 @@
      "verdict_flips": [],
      "gate_set_changes": [],
      "max_abs_delta_years": 0.2,
-     "max_rel_delta_headcount": 0.0002
+     "max_rel_delta_headcount": 0.0004
     },
     "1.1": {
      "new_value": 2.2,
@@ -23376,7 +23583,7 @@
    },
    "n_flips": 0,
    "max_abs_delta_years": 0.2,
-   "max_rel_delta_headcount": 0.0002
+   "max_rel_delta_headcount": 0.0004
   },
   {
    "module": "pyramids.engine2.supply",
@@ -26312,6 +26519,14 @@
        "fails": [
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -26430,7 +26645,7 @@
      "max_rel_delta_headcount": 0.0351
     }
    },
-   "n_flips": 3,
+   "n_flips": 4,
    "max_abs_delta_years": 13.01,
    "max_rel_delta_headcount": 0.2869
   },
@@ -26654,7 +26869,7 @@
      "new_value": 0.7200000000000001,
      "verdict_flips": [],
      "gate_set_changes": [],
-     "max_abs_delta_years": 0.11,
+     "max_abs_delta_years": 0.14,
      "max_rel_delta_headcount": 0.0102
     },
     "1.1": {
@@ -26892,6 +27107,14 @@
        "fails": [
         "G7"
        ]
+      },
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
       }
      ],
      "gate_set_changes": [
@@ -26995,7 +27218,7 @@
      "max_rel_delta_headcount": 0.2534
     }
    },
-   "n_flips": 3,
+   "n_flips": 4,
    "max_abs_delta_years": 2.7,
    "max_rel_delta_headcount": 0.2534
   },
@@ -27192,7 +27415,16 @@
     },
     "1.1": {
      "new_value": 132.0,
-     "verdict_flips": [],
+     "verdict_flips": [
+      {
+       "plan": "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml",
+       "from": "CONDITIONAL",
+       "to": "HARD_FAIL",
+       "fails": [
+        "G7"
+       ]
+      }
+     ],
      "gate_set_changes": [
       {
        "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
@@ -27219,7 +27451,7 @@
      "max_rel_delta_headcount": 0.0273
     }
    },
-   "n_flips": 0,
+   "n_flips": 1,
    "max_abs_delta_years": 3.63,
    "max_rel_delta_headcount": 0.0287
   },
@@ -27540,8 +27772,8 @@
        ]
       }
      ],
-     "max_abs_delta_years": 0.18,
-     "max_rel_delta_headcount": 0.004
+     "max_abs_delta_years": 0.21,
+     "max_rel_delta_headcount": 0.007
     },
     "1.1": {
      "new_value": 11.0,

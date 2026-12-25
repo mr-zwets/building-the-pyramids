@@ -1,6 +1,6 @@
 {
  "site": "giza-khufu",
- "source": "7c48be2",
+ "source": "408040d",
  "rules": [
   {
    "module": "pyramids.engine1.g1_mass",
@@ -3887,6 +3887,53 @@
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
   },
+  "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": {
+   "baseline_fail": true,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 35.57,
+   "fired": [
+    16,
+    33,
+    34,
+    51,
+    54,
+    96,
+    97,
+    120,
+    126,
+    137,
+    139,
+    148
+   ],
+   "fired_budget": [
+    139,
+    148
+   ],
+   "rescue_set": [
+    139,
+    148
+   ],
+   "categorical_rescue_set": [],
+   "fails_on_budgets_only": true
+  },
+  "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 26.62,
+   "fired": [
+    16,
+    33,
+    34,
+    51,
+    54,
+    96,
+    97,
+    120,
+    126,
+    137
+   ],
+   "fired_budget": []
+  },
   "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": {
    "baseline_fail": true,
    "concordance": "NOVEL_COMPATIBLE",
@@ -4031,6 +4078,24 @@
    ],
    "categorical_rescue_set": [],
    "fails_on_budgets_only": true
+  },
+  "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": {
+   "baseline_fail": false,
+   "concordance": "NOVEL_COMPATIBLE",
+   "years": 19.94,
+   "fired": [
+    16,
+    34,
+    51,
+    53,
+    103,
+    104,
+    120,
+    150
+   ],
+   "fired_budget": [
+    150
+   ]
   },
   "plans/baselines/01-straight-ramp-full.yaml": {
    "baseline_fail": true,
@@ -4921,6 +4986,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -4937,6 +5003,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml",
@@ -4955,6 +5022,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -4968,6 +5036,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -4981,6 +5050,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -4994,6 +5064,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5010,6 +5081,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5023,6 +5095,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5036,6 +5109,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5049,6 +5123,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5062,6 +5137,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5075,6 +5151,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5088,6 +5165,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5101,6 +5179,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5114,6 +5193,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5132,6 +5212,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
@@ -5149,6 +5230,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5162,6 +5244,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml",
@@ -5176,6 +5259,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5189,6 +5273,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5202,6 +5287,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5215,6 +5301,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5228,6 +5315,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5241,6 +5329,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5254,6 +5343,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5278,6 +5368,7 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5291,6 +5382,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5304,6 +5396,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5317,6 +5410,7 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/plan.yaml",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/plan.yaml",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml"
@@ -5504,6 +5598,8 @@
    "version": "v4.29",
    "commit": "7c48be2",
    "plans": {
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED"
    }
   },
@@ -5577,6 +5673,7 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": "CONDITIONAL",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03b-hatnub-plus-counterweight.yaml": "PHYSICALLY_BLOCKED",
     "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml": "PHYSICALLY_BLOCKED",
@@ -5617,11 +5714,14 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/s4_three_lanes_3benches.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/s5_two_turning_places.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/s6_three_lanes_5benches.yaml": "PHYSICALLY_BLOCKED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": "CONDITIONAL",
     "plans/baselines/06-rosell-roig-edge-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/06b-rosell-roig-steelman.yaml": "PHYSICALLY_BLOCKED",
     "plans/red-pyramid/2026-12-23-four-open-roads/plan.yaml": "PHYSICALLY_BLOCKED",
@@ -5711,11 +5811,14 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": "CONDITIONAL",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/07-herodotus-levers-only.yaml": "PHYSICALLY_BLOCKED",
     "plans/red-pyramid/2026-12-23-four-open-roads/plan.yaml": "PHYSICALLY_BLOCKED",
@@ -5752,6 +5855,8 @@
     "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/e2_west_instead_of_south.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t05.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/10-wildcard-novel-cradle.yaml": "PHYSICALLY_BLOCKED",
@@ -5825,6 +5930,8 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t06.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
@@ -5992,6 +6099,8 @@
     "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-levers-granite-ramp/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
@@ -6130,11 +6239,14 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": "CONDITIONAL",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -6200,6 +6312,8 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v14.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v15.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
@@ -6305,11 +6419,14 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-steep-ramp-two-roads/plan.yaml": "CONDITIONAL",
     "plans/baselines/01-straight-ramp-full.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/02-hybrid-external-ramp.yaml": "PHYSICALLY_BLOCKED",
     "plans/baselines/03-hatnub-steep-ramp.yaml": "PHYSICALLY_BLOCKED",
@@ -6399,6 +6516,8 @@
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t06.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t07.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone/tests/t08.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
@@ -6466,6 +6585,8 @@
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v14.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-mason-two-stone-ramps/tests/v15.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-23-traditionalist-staged/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml": "BUDGET_EXCEEDED",
+    "plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/plan.yaml": "CONDITIONAL",
     "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml": "BUDGET_EXCEEDED",
     "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml": "PHYSICALLY_BLOCKED",
     "plans/agent-runs/2026-12-25-human-counterweights-repaired/plan.yaml": "BUDGET_EXCEEDED",

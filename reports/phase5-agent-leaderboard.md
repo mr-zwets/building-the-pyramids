@@ -29,11 +29,14 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 | `2026-12-23-sequencer-road-of-missing-stone` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 27.0 yr | 30.5 / 34.2 yr | 7% | 0% | 0.01M m³ | 11.6 TJ | 15,765 | 2 | G2 | `NOVEL_COMPATIBLE` |
 | `2026-12-23-sequencer-road-of-missing-stone-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 33.8 yr | 39.2 / 45.4 yr | 0% | 0% | 0.01M m³ | 11.7 TJ | 15,206 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-23-traditionalist-staged` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 28.0 yr | 31.2 / 34.6 yr | 2% | 33% | 0.52M m³ | 8.7 TJ | 11,878 | 0 | G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-edge-ramp-granite-from-20m` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (WORLDVIEW_FAIL) | 35.6 yr | 40.8 / 46.5 yr | 0% | 0% | 0.06M m³ | 9.0 TJ | 11,113 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-edge-ramp-low-ramp-four-lanes` | `mode_b_worldview` / `W1b` | **CONDITIONAL** (9%, 25 conditions) (WORLDVIEW_FAIL) | 26.6 yr | 30.0 / 33.6 yr | 9% | 56% | 0.06M m³ | 9.0 TJ | 11,389 | 2 | — | `NOVEL_COMPATIBLE` |
 | `2026-12-25-edge-ramp-rising-granite` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (WORLDVIEW_FAIL) | 40.7 yr | 46.5 / 52.4 yr | 0% | 0% | 0.01M m³ | 11.4 TJ | 11,268 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-25-engineer-long-channel-repaired` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 36.0 yr | 40.8 / 45.7 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,748 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-25-human-counterweights-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 29.7 yr | 34.9 / 40.3 yr | 0% | 0% | 0.55M m³ | 9.5 TJ | 25,935 | 5 | G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-25-rosell-roig-edge-ramp-repaired` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 35.8 yr | 41.0 / 46.7 yr | 0% | 0% | 0.01M m³ | 11.4 TJ | 10,608 | 1 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-25-steep-ramp-rolling-blocks` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 64.2 yr | 74.3 / 86.6 yr | 0% | 0% | 0.58M m³ | 8.6 TJ | 13,682 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-steep-ramp-two-roads` | `mode_a_sandbox` / `open` | **CONDITIONAL** (7%, 14 conditions) (N/A) | 19.9 yr | 23.4 / 27.0 yr | 90% | 44% | 0.58M m³ | 8.4 TJ | 17,939 | 2 | — | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -164,6 +167,18 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Tightening Ratchet — Survives (≥50% on-time):** None
 - **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G7), duration_cap→`<=27.0 yr (27 yr)` (G7), duration_cap→`<=20.0 yr (20 yr)` (G7), calendar_and_shift→`300 d/yr x 8.5 h` (G7), shifts_per_day→`1 shift` (G7), quarry_benches→`1 bench (Dubray)` (G7), climate_and_nile→`arid + seasonal Nile` (G7), draft_animals→`zero oxen/elephants` (G7), labor_regime→`coerced_slaves` (G6,G7)
 
+### `2026-12-25-edge-ramp-granite-from-20m` (`06b-rosell-roig-granite-from-20m`)
+- **Description:** A straight ramp to 20 m for blocks and granite, then edge ramps; the beams are levered up with the building.
+- **Assumption Deviations from strict W1a (2):** extra_tech=unpreserved_bronze_age_wood_rope, novel:rising_beams
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (G6,G7), climate_and_nile→`arid + seasonal Nile` (G6,G7), draft_animals→`zero oxen/elephants` (G6,G7), labor_regime→`coerced_slaves` (G6,G7)
+
+### `2026-12-25-edge-ramp-low-ramp-four-lanes` (`06b-rosell-roig-low-ramp-four-lanes`)
+- **Description:** A straight ramp to 20 m, four edge ramps that narrow and later become one, granite that rises with the building.
+- **Assumption Deviations from strict W1a (2):** extra_tech=unpreserved_bronze_age_wood_rope, novel:rising_beams
+- **Tightening Ratchet — Survives (≥50% on-time):** None
+- **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (slow), duration_cap→`<=27.0 yr (27 yr)` (slow), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (slow), shifts_per_day→`1 shift` (slow), quarry_benches→`1 bench (Dubray)` (G7), climate_and_nile→`arid + seasonal Nile` (slow), draft_animals→`zero oxen/elephants` (slow), labor_regime→`coerced_slaves` (G6,G7)
+
 ### `2026-12-25-edge-ramp-rising-granite` (`06b-rosell-roig-rising-granite`)
 - **Description:** Edge ramps for the blocks; the granite beams wait on the ground and are levered up with the building.
 - **Assumption Deviations from strict W1a (2):** extra_tech=unpreserved_bronze_age_wood_rope, novel:rising_beams
@@ -193,3 +208,9 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 - **Assumption Deviations from strict W1a (2):** quarry_benches=5 (>2), extra_tech=unpreserved_bronze_age_wood_rope
 - **Tightening Ratchet — Survives (≥50% on-time):** None
 - **Tightening Ratchet — Breaks or Drops <50%:** baseline→`as_submitted` (G6,G7), duration_cap→`<=27.0 yr (27 yr)` (G6,G7), duration_cap→`<=20.0 yr (20 yr)` (G6,G7), calendar_and_shift→`300 d/yr x 8.5 h` (G6,G7), shifts_per_day→`1 shift` (G6,G7), quarry_benches→`1 bench (Dubray)` (G6,G7), climate_and_nile→`arid + seasonal Nile` (G6,G7), draft_animals→`zero oxen/elephants` (G6,G7), labor_regime→`coerced_slaves` (G6,G7)
+
+### `2026-12-25-steep-ramp-two-roads` (`p2-engineer-steep-ramp-two-roads`)
+- **Description:** One steep stone ramp; at its head two open roads for as long as both fit, then one, then levers for the tip.
+- **Assumption Deviations from strict W1a (2):** quarry_benches=5 (>2), extra_tech=unpreserved_bronze_age_wood_rope
+- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (90%), calendar_and_shift→`300 d/yr x 8.5 h` (90%), shifts_per_day→`1 shift` (90%), climate_and_nile→`arid + seasonal Nile` (90%), draft_animals→`zero oxen/elephants` (90%)
+- **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (slow), quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (G6,G7)

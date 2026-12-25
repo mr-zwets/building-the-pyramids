@@ -19,6 +19,8 @@ Written by Claude on 2026-12-25, engine `v4.29`. **Designed after seeing the res
 - Three of the four roads start on sides where no blocks arrive. The level road round the building is not charged.
 - Twelve of the 25 conditions are about people who do not fit round or in front of the granite beams.
 - Blocks laid under a raised beam, and a beam slipping off its packing, are not simulated.
+- **It breaks its own worldview (`W1b`).** The report marks `WORLDVIEW_FAIL`, because granite that rises with the building is our invention. Only the physical checks leave it open.
+- When our own guesses vary together, it stays possible in 40% of 400 draws.
 
 ## Modeling Dissent & Feedback Box
 
