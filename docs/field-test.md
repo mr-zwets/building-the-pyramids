@@ -32,7 +32,7 @@ A plan for a university, a museum or a group of volunteers. Written by Claude on
 
 ## Part 1: the corner (one or two days)
 
-Try three ways, in mixed order: **levers**, **pulling round a post**, and **swinging the sledge with side ropes**. Practise each until the time no longer drops. Then do 30 turns of each, on both pads if there is time.
+Try three ways, in mixed order: **levers**, **pulling round a post**, and **swinging the sledge with side ropes**. If a day is left, try a fourth: a **square, flat-bottomed sledge that never turns**, which a second crew pulls sideways out of the corner. Practise each until the time no longer drops. Then do 30 turns of each, on both pads if there is time.
 
 Write down for every turn:
 

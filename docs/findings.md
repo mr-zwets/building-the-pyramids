@@ -11,6 +11,13 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-25 — The Engine Opens All Quarry Levels on Day One
+
+- **Error in favour of some plans.** Astra asked whether extra quarry levels are too cheap. They are: a plan with five levels has them from the first day, without digging down to them.
+- **Size.** If each level opens a year after the one before, the rubble ramp takes 23.8 years instead of 22.1 (in time in 48% instead of 71% of runs), the leaning ramp 26.3 instead of 25.5, the ledge ramps 28.1 instead of 27.7 and the steep ramp 21.1 instead of 20.9. The order stays the same.
+- **Not in the engine yet.** The time to open a level has no source. The page mentions it.
+- **More:** [the brainstorm and its checks](ai-workflow/brainstorm-2026-12-25.md). Reproduce: `uv run python scripts/quarry_levels_opening.py`.
+
 ## 2026-12-25 — The Last Three Overlapping Roads, Repaired by the Same Rule
 
 - **What.** Three plans on the illustrated page still had an open road that cuts into itself. They got the repair of `v4.26`, with the two gaps in that rule filled [before running it](ai-workflow/second-repair-decisions.md).
