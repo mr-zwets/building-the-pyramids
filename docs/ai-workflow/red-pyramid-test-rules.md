@@ -46,6 +46,8 @@ Two fresh agents each designed a plan on `v4.24`. Both said afterwards that they
 
 By the rules set beforehand, the stone ramp **fits the long reading (17 years) but not the short one (10 to 11)**, and **fits the four years** (at least 50%). My expectation was 12 to 16 years, which held, and about 40% after four years, which was too low.
 
+**On `v4.29`** (2026-12-25) quarry levels open one after another. The stone ramp then takes 14.6 years with 16,727 people (56% laid after four years), and 17.9 years with 12,066 people at three levels (45%). The conclusion stays the same. The tables here are on `v4.25`.
+
 The same stone ramp with other numbers:
 
 | Changed | People | Time | After four years |

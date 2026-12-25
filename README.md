@@ -15,9 +15,9 @@ assumptions, and what each one would have cost.
 | | How it works | Time | People on site | Temporary ramp | What stops it today |
 |---|---|---:|---:|---:|---|
 | **1. Ramp outside** | A straight ramp for the lowest third, then a ramp wrapping around the outside, then levers at the tip | ~30 yr | ~13,500 | 0.63M m³ | The wrapping ramp would slide off the sloping face unless its stones are keyed into it |
-| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~43 yr, two shifts | ~15,400 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
-| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~23 yr | ~11,500 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top. [Repaired](plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/trace.md) with one narrow lane there it takes 35 years, with four narrow lanes for as long as they fit 27. The granite beams still cannot turn |
-| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~19 yr | ~27,400 | 0.55M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit. [Repaired](plans/agent-runs/2026-12-25-human-counterweights-repaired/trace.md) in the same way it takes 29 years or 23, still with too many people |
+| **2. Ramp inside** (Houdin) | A lower ramp, then a spiral tunnel just behind the faces; a counterweight in the Grand Gallery lifts the granite | ~44 yr, two shifts | ~15,400 | 0.28M m³ | One narrow tunnel is too slow: over the 27-year limit |
+| **3. Ramp in the edge** (Rosell Roig) | Four sloping channels left open in the outer layers and filled in at the end | ~24 yr | ~11,600 | 0.01M m³ | Our two-way channels are too wide: they run into each other near the top. [Repaired](plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/trace.md) with one narrow lane there it takes 36 years, with four narrow lanes for as long as they fit 27. The granite beams still cannot turn. [Raising them with the building](plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) solves that, but takes 41 years |
+| **4. Human counterweights** (AI design) | Teams riding sledges down the steep face pull loaded sledges up | ~21 yr | ~27,100 | 0.55M m³ | Its upper channels overlap too, and it exceeds its own 25,000-person limit. [Repaired](plans/agent-runs/2026-12-25-human-counterweights-repaired/trace.md) in the same way it takes 30 years or 24, still with too many people |
 
 None of these four plans works as drawn. They were drawn before a review in December 2026 corrected the simulator, and
 they have not been redesigned.
@@ -37,14 +37,14 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Newer designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.28`) builds the courses in order,
-so stone that is cut late can no longer be used early. That made both ramp designs much slower than first reported:
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.29`) builds the courses in order,
+so stone that is cut late can no longer be used early, and opens the levels of the quarry one after another. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35 yr (44) | ~13,800 | Blocked as drawn: near the top its open road cuts into itself (`v4.26`). It is also far too slow, because one sledge team at a time can turn in its corners. If two could, it would take 27.5 years (34). [Repaired](plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md): 35 years (45) |
-| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 27.7 yr (35) | ~11,900 | Just too slow, before 0.7 years for the scaffolding are added. The stone for its own ramp now takes up room on that ramp, which costs 0.6 years. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
-| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 25 yr (31) | ~12,300 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35.5 yr (44) | ~13,800 | Blocked as drawn: near the top its open road cuts into itself (`v4.26`). It is also far too slow, because one sledge team at a time can turn in its corners. If two could, it would take about 28 years. [Repaired](plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md): 36 years (46) |
+| **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 28 yr (35) | ~11,900 | Just too slow, before 0.7 years for the scaffolding are added. The stone for its own ramp now takes up room on that ramp, which costs 0.6 years. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
+| **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 26 yr (31) | ~12,300 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 
 The fourth reused the stone of its lower ramp while it still needed that ramp, so it is impossible as drawn. None of these plans has been redesigned since.
 
@@ -52,28 +52,33 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **One steep ramp** ([repaired](plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | A 22.75% stepped stone ramp to 101 m carries almost everything; one channel in the edge; levers at the tip | **21 yr (29)** | ~17,500 | **The fastest possible plan so far with only simple means.** Possible under 10 conditions, in time in 78% of runs with setbacks. Nearly two years slower than first reported: part of each crew walks on the wet strip under the sledge, not on the steps (`v4.27`, `v4.28`). A 101 m dry-stone ramp has never been shown to stand. The time rests on a guess: if crews walking back with empty sledges keep 25 m apart instead of 10, it takes about 26 years |
-| **Roads of missing stone** ([repaired](plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md)) | Two 14 m wide roads are left open in the pyramid itself, higher up one, and filled at the end; almost no ramp | 33 yr (44) | ~15,300 | **Too slow since `v4.27`.** Our first repair rested on an error in the engine. Repaired again by the same rule, its last road is one long narrow lane. A plan designed anew might do better. Up to three sledges must turn at once, and no filled roads have been found |
-| **Two stone ramps on the ground** | Strictly attested methods only: two solid stone ramps on the south side, then levers | 33 yr (41) | ~12,300 | Too slow for its 27 years: its levers can work only on the side where blocks arrive |
-| **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 17 yr (22) | ~21,800 | Possible under 16 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
+| **One steep ramp** ([repaired](plans/agent-runs/2026-12-23-engineer-one-steep-ramp-repaired/trace.md)) | A 22.75% stepped stone ramp to 101 m carries almost everything; one channel in the edge; levers at the tip | **21 yr (29)** | ~17,800 | **The fastest possible plan so far with only simple means.** Possible under 10 conditions, in time in 78% of runs with setbacks. Nearly two years slower than first reported: part of each crew walks on the wet strip under the sledge, not on the steps (`v4.27`, `v4.28`). A 101 m dry-stone ramp has never been shown to stand. The time rests on a guess: if crews walking back with empty sledges keep 25 m apart instead of 10, it takes about 26 years |
+| **Roads of missing stone** ([repaired](plans/agent-runs/2026-12-23-sequencer-road-of-missing-stone-repaired/trace.md)) | Two 14 m wide roads are left open in the pyramid itself, higher up one, and filled at the end; almost no ramp | 34 yr (45) | ~15,200 | **Too slow since `v4.27`.** Our first repair rested on an error in the engine. Repaired again by the same rule, its last road is one long narrow lane. A plan designed anew might do better. Up to three sledges must turn at once, and no filled roads have been found |
+| **Two stone ramps on the ground** | Strictly attested methods only: two solid stone ramps on the south side, then levers | 33 yr (41) | ~12,200 | Too slow for its 27 years: its levers can work only on the side where blocks arrive |
+| **Ox-hide air cushions** (invented) | People lift blocks step by step on inflated hides | 18 yr (22) | ~21,600 | Possible under 16 conditions, because the motion of the cushions is not simulated and the steps support too little of each block. No trace of such cushions is known |
 
-**A ramp that leans on the pyramid but stands on the ground** (an idea ascribed to Stadelmann, sizes ours) was added in `v4.24`. It stays up without a joint with the face, but takes over a million m³ of rubble and saves no time: 25 years (slow case 32) with it, 26 without. Its open road needed the same repair. It is possible under 18 conditions ([plan](plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/trace.md)).
+**A ramp that leans on the pyramid but stands on the ground** (an idea ascribed to Stadelmann, sizes ours) was added in `v4.24`. It stays up without a joint with the face, but takes over a million m³ of rubble and saves no time: 26 years (slow case 33). On `v4.28` it took the same time without the leaning ramp. Its open road needed the same repair. It is possible under 18 conditions ([plan](plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/trace.md)).
 
 **A third round, on `v4.24`,** gave four more plans and led to 17 more fixes (`v4.25`):
 
-- **As few open questions as possible:** a wide ramp of rubble and clay to 65 m, then one open channel, then levers for the last 683 blocks. As drawn its road overlaps too. Repaired: **22 years (slow case 30), about 19,200 people, 11 conditions,** in time in 69% of runs with setbacks ([plan](plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)). Its weak spot is the 2 minutes per turn at a bend, which nobody has measured: with 4 it takes 31 years.
+- **As few open questions as possible:** a wide ramp of rubble and clay to 65 m, then one open channel, then levers for the last 683 blocks. As drawn its road overlaps too. Repaired: **23.5 years (slow case 31), about 19,200 people, 11 conditions,** in time in 50% of runs with setbacks ([plan](plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)). Its weak spot is the 2 minutes per turn at a bend, which nobody has measured: with 4 it takes 32 years.
 - **Ropes over the edges, pulled by oxen** (invented): blocked as drawn, because it needs more oxen than it keeps ([plan](plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/trace.md)).
-- **The Red Pyramid run forward:** a stone ramp builds it in 13 years with 17,300 people, or 17 years with 12,200. Marks on its blocks are read as about 17 years, or 10 to 11. So the dates are possible in the engine. That does not confirm it, because nobody knows the workforce or the quarry ([rules and result](docs/ai-workflow/red-pyramid-test-rules.md)).
+- **The Red Pyramid run forward:** a stone ramp builds it in 15 years with 16,700 people, or 18 years with 12,100. Marks on its blocks are read as about 17 years, or 10 to 11. So the dates are possible in the engine. That does not confirm it, because nobody knows the workforce or the quarry ([rules and result](docs/ai-workflow/red-pyramid-test-rules.md)).
 
-**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 3% of runs with setbacks for 27 years, 35% for 30 and 88% for 34.
-The first reaches 4% at 34 years and 61% at 40 ([details](docs/sites/giza-khufu.md)).
+**Two ideas from a brainstorm, tested on 25 December (`v4.29`):**
+
+- **Rolling the blocks** up the steep ramp, with quarter circles of wood strapped round them: [64 years instead of 21](plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/trace.md). The crews are less than half as large, but the rope over the top makes them walk twice as far, and they must stop every 15 m. With an endless rope, which nobody has tried, 26 years.
+- **Raising the granite with the building:** [41 years instead of 36](plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) in the edge ramp. The corners no longer block it, but all beams must be ready before the first course, which costs five years.
+
+**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 2% of runs with setbacks for 27 years, 30% for 30 and 85% for 34.
+The first reaches 2% at 34 years and 52% at 40 ([details](docs/sites/giza-khufu.md)).
 
 **This does not show that ramps could not do it.** The time hangs on numbers nobody knows well:
 
-- **How fast people cut stone with copper tools.** Two trials exist. Between 0.13 and 0.35 m³ per person per day, the second design takes 35 to 20 years.
+- **How fast people cut stone with copper tools.** Two trials exist. Between 0.13 and 0.35 m³ per person per day, the second design takes 36 to 21 years.
 - **How long a turn takes.** We assume 2 minutes per right angle, without a source. Published guesses run from half a minute to 4 minutes.
 
-When our own engineering assumptions vary together, the second design stays possible in 45% of the draws. The first is blocked. Quarry speed, friction, pull and rope strength are kept fixed in that test.
+When our own engineering assumptions vary together, the second design stays possible in 42% of the draws. The first is blocked. Quarry speed, friction, pull and rope strength are kept fixed in that test.
 
 **The white casing is included; the rest of the complex is not.** The queens' pyramids, causeway, temple, court and wall add about two more years. A golden tip hardly matters,
 and there is no evidence that Khufu's had one. See [the finished monument](docs/finished-complex.md).
@@ -106,7 +111,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it, which `v4.28` settles; nobody has reviewed `v4.28` yet. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it, which `v4.28` settles; nobody has reviewed `v4.28` or `v4.29` yet. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

@@ -52,24 +52,24 @@ One crew hauls up, walks back with an empty sledge and starts again, for a norma
 
 ## What each result would mean
 
-Fixed before any test. Years for our four main plans, with only that number changed. Hairpin bends on the ledge ramps are taken as 1.75 times a corner, as now. Worked out on `v4.27` on 2026-12-23 and again on `v4.28` a day later, when the steep ramp became 0.6 to 0.9 years slower:
+Fixed before any test. Years for our four main plans, with only that number changed. Hairpin bends on the ledge ramps are taken as 1.75 times a corner, as now. Worked out on `v4.27` on 2026-12-23 and again on `v4.28` and `v4.29`. In `v4.29` the quarry levels open in turn, which made most plans slower:
 
 | Minutes per corner | 0.5 | 1 | **2 (now)** | 3 | 4 |
 |---|---:|---:|---:|---:|---:|
-| One steep ramp, repaired | 19.4 | 19.4 | **20.9** | 22.4 | 23.8 |
-| One rubble ramp, repaired | 17.9 | 17.9 | **22.1** | 26.4 | 30.8 |
-| Steep ramp, then ledge ramps | 23.1 | 24.4 | **27.7** | 30.9 | 34.2 |
-| Leaning ramp, repaired | 22.3 | 22.6 | **25.5** | 28.4 | 31.4 |
+| One steep ramp, repaired | 19.4 | 19.5 | **20.9** | 22.4 | 23.9 |
+| One rubble ramp, repaired | 19.4 | 19.4 | **23.5** | 27.9 | 32.2 |
+| Steep ramp, then ledge ramps | 23.4 | 24.7 | **28.0** | 31.3 | 34.6 |
+| Leaning ramp, repaired | 22.9 | 23.3 | **26.2** | 29.1 | 32.1 |
 
 | Share of the day worked | 65% | 75% | **85% (now)** | 100% |
 |---|---:|---:|---:|---:|
-| One steep ramp, repaired | 26.4 | 23.3 | **20.9** | 18.1 |
-| One rubble ramp, repaired | 27.0 | 24.0 | **22.1** | 20.0 |
-| Steep ramp, then ledge ramps | 30.5 | 28.9 | **27.7** | 26.3 |
-| Leaning ramp, repaired | 29.1 | 27.0 | **25.5** | 23.9 |
+| One steep ramp, repaired | 26.4 | 23.3 | **20.9** | 18.8 |
+| One rubble ramp, repaired | 28.1 | 25.4 | **23.5** | 21.5 |
+| Steep ramp, then ledge ramps | 30.8 | 29.2 | **28.0** | 26.6 |
+| Leaning ramp, repaired | 29.8 | 27.8 | **26.2** | 24.6 |
 
 - **Corners of about 1 minute:** all four plans take under 27 years.
-- **Corners of 3 minutes:** the ledge ramps and the leaning ramp miss 27 years, and the rubble ramp barely makes it (26.4). **At 4 minutes** only the steep ramp still fits, because most of its stone never turns a corner.
+- **Corners of 3 minutes:** only the steep ramp still fits in 27 years, also **at 4 minutes**, because most of its stone never turns a corner.
 - **A crew that cannot get the sledge round on 4.2 m:** plans with corners that small do not work as drawn.
 - **Whatever the result,** we use the measured average and its spread, also if our plans get worse.
 

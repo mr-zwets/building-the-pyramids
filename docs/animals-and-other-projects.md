@@ -28,7 +28,7 @@ The Traditionalist's stepped ramp does not suit oxen: 47 per block, and they can
 | Project | Known from | Figures |
 |---|---|---|
 | [Red Pyramid](https://en.wikipedia.org/wiki/Red_Pyramid) | Dates on its blocks | 1.694M m³ in about 17 years, or 10 to 11: 100,000 to 161,000 m³ a year |
-| Khufu, our two designs | This model | 2.593M m³ in 34.8 and 27.7 years (`v4.28`): 75,000 and 94,000 m³ a year |
+| Khufu, our two designs | This model | 2.593M m³ in 35.5 and 28.0 years (`v4.29`): 73,000 and 93,000 m³ a year |
 | [Baths of Caracalla](https://bmcr.brynmawr.edu/1998/1998.11.41) | Modern estimate (DeLaine) | 7,200 people plus 1,800 with ox teams, 13,100 at the peak, about 4 years |
 | [Beaumaris Castle](https://en.wikipedia.org/wiki/Beaumaris_Castle) | Wage accounts | 1,800 workmen, 450 masons and 375 quarriers in summer 1295 |
 | [Vale Royal Abbey](https://en.wikipedia.org/wiki/Vale_Royal_Abbey) | Wage accounts | 135 people in an average month |

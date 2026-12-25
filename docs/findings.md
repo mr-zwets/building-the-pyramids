@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.28` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.29` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -11,12 +11,21 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-25 — `v4.29`: Quarry Levels in Turn, Rolling Blocks, Rising Granite
+
+- **What.** Three ideas from a brainstorm with Astra, [fixed before running](ai-workflow/v4.29-decisions.md).
+- **Quarry levels open one after another.** The rubble ramp takes 23.5 years instead of 22.1 (in time in 50% instead of 69% of runs), the leaning ramp 26.2 instead of 25.5, the ledge ramps 28.0 instead of 27.7; the steep ramp stays at 20.9. The order stays the same. The Red Pyramid takes 14.6 years instead of 13.1.
+- **Blocks that roll up the steep ramp: 64.2 years instead of 20.9.** The rope over the top halves the pull and doubles the walk, and the crew stops every 15 m. With an endless rope, never tried at full size, 26.0. My expectation of less labour per block was wrong.
+- **Granite that rises with the building: 40.7 years instead of 35.8** in the edge ramp. Its corners no longer block it. But all beams must be ready before the first course, which costs 5.1 years.
+- **Correction.** The brainstorm said that uneven lifting could break a beam, and that 138 people could raise one. It bends to about 1 MPa against 10 or more, and takes 242 people.
+- **Reproduce:** `uv run pyramids phase5`, `uv run python scripts/quarry_levels_opening.py`, `uv run pytest tests/test_v429_quarry_rolling_rising.py`.
+
 ## 2026-12-25 — The Engine Opens All Quarry Levels on Day One
 
 - **Error in favour of some plans.** Astra asked whether extra quarry levels are too cheap. They are: a plan with five levels has them from the first day, without digging down to them.
 - **Size.** If each level opens a year after the one before, the rubble ramp takes 23.8 years instead of 22.1 (in time in 48% instead of 71% of runs), the leaning ramp 26.3 instead of 25.5, the ledge ramps 28.1 instead of 27.7 and the steep ramp 21.1 instead of 20.9. The order stays the same.
-- **Not in the engine yet.** The time to open a level has no source. The page mentions it.
-- **More:** [the brainstorm and its checks](ai-workflow/brainstorm-2026-12-25.md). Reproduce: `uv run python scripts/quarry_levels_opening.py`.
+- **In the engine since `v4.29`,** see the entry above. The numbers here are from the first side script with a fixed gap.
+- **More:** [the brainstorm and its checks](ai-workflow/brainstorm-2026-12-25.md). The script `scripts/quarry_levels_opening.py` now varies the size of the strip instead.
 
 ## 2026-12-25 — The Last Three Overlapping Roads, Repaired by the Same Rule
 
