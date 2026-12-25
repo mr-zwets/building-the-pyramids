@@ -33,7 +33,12 @@ from pyramids.core.schemas import (
     SiteDossier,
 )
 from pyramids.engine2.quarry import check_quarry_stone
-from pyramids.engine2.schedule import BuildSchedule, level_crew, stone_need_by_course
+from pyramids.engine2.schedule import (
+    BuildSchedule,
+    cut_with_levels_opening,
+    level_crew,
+    stone_need_by_course,
+)
 
 Corner = CornerLiteral
 
@@ -170,7 +175,19 @@ def evaluate_engine2_supply(
     quarry_m3_per_day = max(
         1.0, active_quarrymen_per_shift * daily_shift_mult * m3_per_worker_day * shift_scale
     )
-    quarry_years = v_core_ashlar_equiv / (quarry_m3_per_day * work_days_yr)
+    full_pace_years = v_core_ashlar_equiv / (quarry_m3_per_day * work_days_yr)
+    # A level opens once the one above it has moved back by a working strip (v4.29)
+    men_by_levels = [
+        min(
+            int(base_face_m * (1.0 + ec.extra_bench_face_gain.central * k) * ec.quarrymen_per_m_face.central),
+            workforce_quarry_cap // shifts,
+        )
+        for k in range(da.quarry_active_benches)
+    ]
+    pace_by_levels = [n / max(active_quarrymen_per_shift, 1) for n in men_by_levels]
+    strip_m3 = base_face_m * ec.quarry_level_width_m.central * ec.quarry_level_height_m.central
+    level_gap_years = strip_m3 / (pace_by_levels[0] * quarry_m3_per_day * work_days_yr)
+    quarry_years = sum(cut_with_levels_opening([full_pace_years], pace_by_levels, level_gap_years))
 
     # Course order (v4.16): no course is finished before its own stone is cut
     core_by_course = [w.core_m3 for w in engine1.course_work]
@@ -186,7 +203,11 @@ def evaluate_engine2_supply(
     )
     schedule = BuildSchedule(
         lift_years=tuple(w.lift_days / work_days_yr for w in engine1.course_work),
-        stone_years=tuple(v / (quarry_m3_per_day * work_days_yr) for v in stone_need),
+        stone_years=tuple(
+            cut_with_levels_opening(
+                [v / (quarry_m3_per_day * work_days_yr) for v in stone_need], pace_by_levels, level_gap_years
+            )
+        ),
         pause_years=engine1.pause_years,
         head_start_years=engine1.serial_ramp_build_years,
     )
@@ -195,7 +216,7 @@ def evaluate_engine2_supply(
     # 1.7x return-walk/rigging overhead — closes 4x under-billing artifact in Desert Minimalist!)
     # Haulers keep up with the quarry: all core and ramp stone, for as long as it is being cut (v4.16)
     daily_q_vol = (v_core_net_quarry + engine1.ramp_masonry_volume_m3 + rubble_rock_m3) / max(
-        quarry_years * work_days_yr, 1.0
+        full_pace_years * work_days_yr, 1.0
     )
     local_q_s = next((q for q in site.quarries if q.transport_mode == "overland"), None)
     q_dist_m = engine1.quarry_haul_m
@@ -228,11 +249,23 @@ def evaluate_engine2_supply(
     stack_pool = int(da.peak_workforce * ec.stack_workforce_frac.central)
     granite_courses = {min(g.enclosing_course_min, len(site.courses)) - 1 for g in site.megaliths}
 
+    rising_granite = (
+        plan.megalith_plan.novel_assumption_ref is not None
+        and plan.get_novel_assumption(plan.megalith_plan.novel_assumption_ref).quantitative_params.drive_mode
+        == "rise_with_building"
+    )
+    handover_m = plan.megalith_plan.handover_elevation_m
+    rising_top_m = max((m.elevation_z_m for m in site.megaliths), default=0.0) if rising_granite else -1.0
+
     def stacking_people(i: int, laying_days: float) -> int:
         work = engine1.course_work[i]
         n = work.people(work.n_blocks / laying_days, shifts, stack_pool)
         # Ballast is carried back up only while a counterweight runs, and at its pace (v4.20)
         n += math.ceil(0.60 * work.ballast_people * min(1.0, work.lift_days / laying_days))
+        if rising_granite:
+            row = site.courses[i]
+            at_work = row.z_top_m > handover_m and row.z_bottom_m < rising_top_m
+            return n + (engine1.granite_crew if at_work else 0)
         return max(n + engine1.granite_ballast_people, engine1.granite_crew) if i in granite_courses else n
 
     def people_at_work(i: int, laying_days: float, start_years: float) -> int:
@@ -301,6 +334,9 @@ def evaluate_engine2_supply(
             target_c = (
                 m.enclosing_course_max if m.enclosing_course_max is not None else m.enclosing_course_min
             )
+            if rising_granite:  # it must be ready when the building passes the handover height (v4.29)
+                joins = next((c.course for c in site.courses if c.z_top_m > handover_m), len(site.courses))
+                target_c = min(target_c, joins)
             granite_pre_items.append((target_c, m_hrs))
 
     granite_pre_place_hrs = sum(h for _, h in granite_pre_items)
@@ -448,7 +484,7 @@ def evaluate_engine2_supply(
         plan.megalith_plan.final_lift_mechanism == EdgeType.NOVEL_EDGE
         and plan.megalith_plan.novel_assumption_ref is not None
         and plan.get_novel_assumption(plan.megalith_plan.novel_assumption_ref).quantitative_params.drive_mode
-        == "lever_inching"
+        in ("lever_inching", "rise_with_building")
     )
     meg_rig_timber_m3 = (
         250.0

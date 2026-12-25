@@ -319,6 +319,12 @@ class EngineConstantSet(BaseModel):
     empty_turn_share: BoundedValue
     walk_back_speed_m_s: BoundedValue
     max_haul_speed_m_s: BoundedValue
+    quarry_level_width_m: BoundedValue
+    quarry_level_height_m: BoundedValue
+    rolling_stage_m: BoundedValue
+    rolling_reset_s: BoundedValue
+    rolling_fit_person_s: BoundedValue
+    rising_beam_setting_days: BoundedValue
 
 
 class PrimitiveSet(BaseModel):
@@ -336,6 +342,7 @@ class PrimitiveSet(BaseModel):
     roller_mu_on_rails: BoundedValue
     roller_mu_on_ground: BoundedValue
     roller_mu_ramp: BoundedValue
+    rolling_block_mu: BoundedValue
     sledge_mu_k_wet_sand: BoundedValue
     sledge_mu_k_tafla_sleepers: BoundedValue
     static_breakaway_ratio: BoundedValue  # mu_s / mu_k
@@ -436,8 +443,14 @@ class NovelAssumptionParams(BaseModel):
     # All timber for one line of machines, replacements included. Without it a flat 2,800 m3 is billed.
     timber_m3_per_line: float | None = Field(default=None, ge=50.0)
     drive_mode: Literal[
-        "direct_haul", "counterweight_funicular", "gantry_crane", "capstan_winch", "lever_inching"
+        "direct_haul",
+        "counterweight_funicular",
+        "gantry_crane",
+        "capstan_winch",
+        "lever_inching",
+        "rise_with_building",  # granite only: levered up on packing after each course (v4.29)
     ] = "direct_haul"
+    parallel_crews: int = Field(default=1, ge=1)  # rise_with_building only
     ballast_mode: Literal["none", "living_climbers", "carried_ballast", "gravity_water"] = "none"
     contact_type: Literal["flat_sledge", "wood_rollers", "iron_wheels"] = "flat_sledge"
     mechanical_advantage: float = Field(default=1.0, ge=1.0, le=24.0)
@@ -497,9 +510,10 @@ class LiftingPhase(BaseModel):
         "internal_masonry",
         "rubble_clay_embankment",
     ] = "tafla_mudbrick_cellular"
-    lubricant: Literal["dry_sand", "wetted_sand", "wetted_tafla_sleepers", "rolling_wood"] = (
-        "wetted_tafla_sleepers"
-    )
+    # rolling_block: quarter circles of wood round the block, rope over the top (v4.29)
+    lubricant: Literal[
+        "dry_sand", "wetted_sand", "wetted_tafla_sleepers", "rolling_wood", "rolling_block"
+    ] = "wetted_tafla_sleepers"
     haul_unit: Literal["human_gang", "oxen_team", "elephant_team", "counterweight", "buoyancy"] = "human_gang"
     rope_redirection: Literal["none", "fixed_wood_bollard", "rotating_sheave"] = "none"
     rope_count: int = Field(default=4, ge=1)
@@ -533,6 +547,13 @@ class LiftingPhase(BaseModel):
         if self.edge_type == EdgeType.NOVEL_EDGE and not self.novel_assumption_ref:
             raise ValueError(f"LiftingPhase {self.name}: novel_edge requires novel_assumption_ref")
         _check_haul_unit(f"LiftingPhase {self.name}", self.haul_unit, self.edge_type)
+        if self.lubricant == "rolling_block" and (
+            self.edge_type not in (EdgeType.STRAIGHT_RAMP, EdgeType.HATNUB_RAMP)
+            or self.haul_unit != "human_gang"
+        ):
+            raise ValueError(
+                f"LiftingPhase {self.name}: rolling_block needs people on a straight ramp (no trial of turning)"
+            )
         if self.face_interface_cohesion_pa > 0.0 and not self.face_interface_mechanism.strip():
             raise ValueError(
                 f"LiftingPhase {self.name}: face_interface_cohesion_pa requires face_interface_mechanism"

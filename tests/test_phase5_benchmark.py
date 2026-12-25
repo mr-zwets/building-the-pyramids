@@ -65,6 +65,8 @@ ARCHIVED: dict[str, tuple[str, set[str]]] = {
     "2026-12-23-sequencer-road-of-missing-stone": (BLOCKED, {"G2"}),  # v4.26: its road overlaps itself
     "2026-12-23-sequencer-road-of-missing-stone-repaired": (LATE, {"G6", "G7"}),  # v4.27
     "2026-12-23-traditionalist-staged": (LATE, {"G7"}),
+    "2026-12-25-edge-ramp-rising-granite": (LATE, {"G6", "G7"}),  # v4.29: beams ready before course 1
+    "2026-12-25-steep-ramp-rolling-blocks": (LATE, {"G6", "G7"}),  # v4.29: half the speed, with stops
     "2026-12-25-engineer-long-channel-repaired": (BLOCKED, {"G2", "G6", "G7"}),  # levers without cribs; late
     "2026-12-25-human-counterweights-repaired": (LATE, {"G6", "G7"}),  # late, and 26k people for 25k
     "2026-12-25-rosell-roig-edge-ramp-repaired": (BLOCKED, {"G2", "G6", "G7"}),  # beams cannot turn; late
@@ -128,11 +130,11 @@ def test_staged_levers_lift_the_geometry_failure() -> None:
 
 
 def test_two_teams_on_the_engineers_corner_pads() -> None:
-    """v4.18: one team turns at a time. With two it would take about its 27 years."""
+    """v4.18: one team turns at a time. With two it would take 28 years (v4.29)."""
     one = _archived("2026-12-23-engineer-staged")
     two = _archived("2026-12-23-engineer-staged", turn_box_margin_m=0.3)
     assert one.estimated_years_total - two.estimated_years_total > 6.0
-    assert two.estimated_years_total == pytest.approx(27.4, abs=0.1)
+    assert two.estimated_years_total == pytest.approx(28.1, abs=0.1)
 
 
 def test_hard_realism_stress_pack_mechanisms() -> None:

@@ -54,7 +54,7 @@ def test_two_teams_in_one_corner_need_two_full_boxes_and_give_a_condition() -> N
 
 
 def test_waiting_for_granite_counts_before_the_crew_is_levelled() -> None:
-    saw = PRIMS.copper_saw_granite_cm3_per_hr.model_copy(update={"central": 2.85})
+    saw = PRIMS.copper_saw_granite_cm3_per_hr.model_copy(update={"central": 2.4})
     prims = PRIMS.model_copy(update={"copper_saw_granite_cm3_per_hr": saw})
     share = prims.engine.levelling_delay_share.model_copy(update={"central": 0.0})
     sprint = prims.model_copy(

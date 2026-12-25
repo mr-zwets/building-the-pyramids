@@ -512,3 +512,75 @@ walk_back_speed_m_s:
   adverse_direction: "low"
   notes: >-
     Speed of a hauling crew walking back down with the empty sledge; sets headcount only (G6, G7). [verify in E3].
+
+quarry_level_width_m:
+  low: 10.0
+  central: 15.0
+  high: 20.0
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v4_29"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Strip a quarry level must have moved back before the level below it can start (v4.29). No source.
+
+quarry_level_height_m:
+  low: 3.0
+  central: 5.0
+  high: 7.0
+  unit: "m"
+  source_id: "unsourced_engine_judgement_v4_29"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Height of one quarry level (v4.29). No source.
+
+rolling_stage_m:
+  low: 10.0
+  central: 15.0
+  high: 40.0
+  unit: "m"
+  source_id: "west_gallagher_waters_2014"
+  tier: "T3"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "low"
+  notes: >-
+    How far a rolling block goes before its crew stops and lays the rope again (v4.29). Central is the length of the ramp in Parry's full-size trial; the range is a guess.
+
+rolling_reset_s:
+  low: 60.0
+  central: 120.0
+  high: 300.0
+  unit: "s"
+  source_id: "unsourced_engine_judgement_v4_29"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Wedging a rolling block, walking back and laying the rope again (v4.29). No source.
+
+rolling_fit_person_s:
+  low: 600.0
+  central: 1200.0
+  high: 3600.0
+  unit: "person*s"
+  source_id: "unsourced_engine_judgement_v4_29"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Strapping the quarter circles round a block and taking them off again (v4.29). No source.
+
+rising_beam_setting_days:
+  low: 0.5
+  central: 1.0
+  high: 2.5
+  unit: "d"
+  source_id: "unsourced_engine_judgement_v4_29"
+  tier: "T4"
+  lock_status: "BOUNDED_ESTIMATE"
+  adverse_direction: "high"
+  notes: >-
+    Setting one raised granite beam in its final place (v4.29). No source.

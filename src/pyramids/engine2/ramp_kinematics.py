@@ -6,9 +6,9 @@ Kept apart from the gates so that both engines use one definition and neither im
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from pyramids.bounds.closed_form import min_corner_turn_pad_m
+from pyramids.bounds.closed_form import HaulForceBound, min_corner_turn_pad_m
 from pyramids.core.schemas import (
     ConstructionPlan,
     CornerLiteral,
@@ -51,6 +51,8 @@ def _effective_mu_k(
             primitives.sledge_mu_k_tafla_sleepers.central, 0.05
         )
         return base_mu * t3_mu_scale
+    if lubricant == "rolling_block":
+        return primitives.rolling_block_mu.pick(corner)
     if lubricant == "rolling_wood" and edge_type != EdgeType.ROLLING_CRADLE:
         return primitives.roller_mu_ramp.pick(corner)
     if edge_type == EdgeType.ROLLING_CRADLE:
@@ -164,6 +166,28 @@ def crew_room(phase: LiftingPhase, grade: float, load_width_m: float, file_m: fl
     return CrewRoom(max(1, int(phase.lane_width_m / file_m)), 0, footing_factor(phase, grade))
 
 
+def rope_over_block(phase: LiftingPhase) -> float:
+    """A rope over the top of a rolling block halves the pull; its crew walks twice as far (v4.29)."""
+    return 2.0 if phase.lubricant == "rolling_block" else 1.0
+
+
+def shared_by_rope(
+    hf: HaulForceBound, share: float, primitives: PrimitiveSet, corner: Corner
+) -> HaulForceBound:
+    """The same haul with its pull divided by ``share``."""
+    if share == 1.0:
+        return hf
+    steady, breakaway = hf.steady_pull_n / share, hf.breakaway_pull_n / share
+    return replace(
+        hf,
+        steady_pull_n=steady,
+        breakaway_pull_n=breakaway,
+        design_pull_n=hf.design_pull_n / share,
+        human_haulers_steady=max(1, math.ceil(steady / primitives.human_sustained_pull_n.pick(corner))),
+        human_haulers_breakaway=max(1, math.ceil(breakaway / primitives.human_peak_pull_n.pick(corner))),
+    )
+
+
 def road_width_of(phase: LiftingPhase) -> float:
     """One road with all its lanes."""
     return max(1, phase.lanes_up + phase.lanes_down) * phase.lane_width_m
@@ -230,6 +254,8 @@ def haul_trip(
     # Worker power conservation: P_w = v_haul * (F_pull_per_worker + m_human * g * sin(theta))
     drag_n = block_kg * g * (math.sin(theta) + mu_k * math.cos(theta))
     drag_n *= redirection_force_factor(phase.rope_redirection, phase.edge_type, primitives, corner)
+    walk = rope_over_block(phase)  # metres the crew walks per metre of the block
+    drag_n /= walk
     pull_n = primitives.human_sustained_pull_n.pick(corner)
     room = crew_room(phase, phase.grade_tan_theta, course.turning_width_m, ec.hauler_file_pitch_m.central)
     n_firm = max(4, math.ceil(drag_n / max(pull_n, 50.0)))
@@ -243,6 +269,11 @@ def haul_trip(
         v_ms = max(v_ms, 0.65)
     v_ms = max(v_ms, 0.08)
     team_len_m = ec.sledge_length_m.central + math.ceil(n_crew / room.files) * ec.hauler_rank_pitch_m.central
+    if walk > 1.0:
+        # The crew ends a stage as far ahead of the block as the block has moved. Speed is the average, stops included
+        stage_m = ec.rolling_stage_m.central
+        v_ms = stage_m / (stage_m * walk / v_ms + ec.rolling_reset_s.central)
+        team_len_m += stage_m
     turn_s = 0.0
     if phase.edge_type in (EdgeType.SPIRAL_RAMP, EdgeType.INTEGRATED_EDGE_RAMP):
         turn_s = ec.ramp_turn_90_dwell_s.central

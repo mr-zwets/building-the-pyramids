@@ -25,6 +25,8 @@ from pyramids.engine2.ramp_kinematics import (
     footing_factor,
     hauls_directly,
     redirection_force_factor,
+    rope_over_block,
+    shared_by_rope,
     stepped_lane,
 )
 
@@ -193,6 +195,14 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 )
             )
         hf = compute_haul_force_bound(blk_kg, grade, mu_k, primitives, corner)
+        hf = shared_by_rope(hf, rope_over_block(phase), primitives, corner)
+        if phase.lubricant == "rolling_block":
+            g5_violations.append(
+                soft(
+                    f"Phase '{phase.name}': rolling blocks were tried at full size over 15 m, not on a long ramp with "
+                    f"other crews behind (stops and strapping are charged by figures nobody has measured)"
+                )
+            )
         rope_turn = redirection_force_factor(
             phase.rope_redirection,
             phase.edge_type,
@@ -501,6 +511,27 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 meg_ballast_reset_workers = max(meg_ballast_reset_workers, max(20, int(m_cw_kg / 1500.0)))
             continue
         if mp.final_lift_mechanism == EdgeType.NOVEL_EDGE and meg_na_params is not None:
+            if meg_na_params.drive_mode == "rise_with_building":
+                n_levers = max(4, int((2.0 * meg.length_m + meg.width_m) / 1.0))
+                gain = min(meg_na_params.mechanical_advantage, 8.0) * min(
+                    meg_na_params.mechanical_efficiency, 0.85
+                )
+                need = max(
+                    8, math.ceil(steady_pull_n / (primitives.human_peak_pull_n.pick(corner) * max(gain, 1.0)))
+                )
+                peak_meg_crew_workers = max(peak_meg_crew_workers, need * meg_na_params.parallel_crews)
+                rise_margin = (n_levers * 10 - need) / need
+                if rise_margin < g5_min_margin:
+                    g5_min_margin, g5_worst_z = rise_margin, meg.elevation_z_m
+                    g5_worst_course = meg.enclosing_course_min
+                if rise_margin < 0.0:
+                    g5_violations.append(
+                        soft(
+                            f"Megalith '{meg.id}': raising it takes {need} people, with room for {n_levers * 10} "
+                            f"on {n_levers} levers"
+                        )
+                    )
+                continue
             if meg_na_params.drive_mode == "lever_inching":
                 # v3.3 Short-stroke multi-lever inching (Arnold 1991 / Lehner 1997 Khafre basal lever bosses):
                 # Physically restricted to low-grade aprons (<= 4%) to prevent uncontrolled slip-back,

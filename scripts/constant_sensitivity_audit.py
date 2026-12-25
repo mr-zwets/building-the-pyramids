@@ -135,6 +135,12 @@ CONTESTED: list[tuple[str, list[tuple[str, str, float | None]]]] = [
     ("empty_return_gap_m", [(ENGINE, "empty_return_gap_m", None)]),  # added at v4.22
     ("levelling_delay_share", [(ENGINE, "levelling_delay_share", None)]),
     ("walk_back_speed_m_s", [(ENGINE, "walk_back_speed_m_s", None)]),
+    ("quarry_level_width_m", [(ENGINE, "quarry_level_width_m", None)]),  # added at v4.29
+    ("quarry_level_height_m", [(ENGINE, "quarry_level_height_m", None)]),
+    ("rolling_stage_m", [(ENGINE, "rolling_stage_m", None)]),
+    ("rolling_reset_s", [(ENGINE, "rolling_reset_s", None)]),
+    ("rolling_fit_person_s", [(ENGINE, "rolling_fit_person_s", None)]),
+    ("rising_beam_setting_days", [(ENGINE, "rising_beam_setting_days", None)]),
 ]
 
 # Worker globals (populated before fork).

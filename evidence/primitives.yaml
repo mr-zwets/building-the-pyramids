@@ -121,6 +121,17 @@ roller_mu_ramp:
   notes: >-
     Rollers on a built ramp of unknown firmness (lubricant rolling_wood). Central is the engine value used before v4.6; the range runs from rails to ground.
 
+rolling_block_mu:
+  low: 0.15
+  central: 0.2
+  high: 0.3
+  unit: "dimensionless"
+  source_id: "west_gallagher_waters_2014"
+  tier: "T3"
+  adverse_direction: "high"
+  notes: >-
+    Work per metre over weight for a block made round with wood. 0.2 is derived in the paper from crew sizes in Parry's full-size trial (2.5 t, prepared road, no force meter); 0.30 was measured with a 30 kg block on a sports field. The low end is unsourced.
+
 static_breakaway_ratio:
   low: 1.15
   central: 1.25

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from pyramids.bounds.closed_form import (
     HaulForceBound,
@@ -24,7 +24,12 @@ from pyramids.engine1.gate_common import (
     _megalith_mass,
     _rope_derating_factor,
 )
-from pyramids.engine2.ramp_kinematics import _effective_mu_k, _rope_capstan_multiplier
+from pyramids.engine2.ramp_kinematics import (
+    _effective_mu_k,
+    _rope_capstan_multiplier,
+    rope_over_block,
+    shared_by_rope,
+)
 
 
 @dataclass(frozen=True)
@@ -120,6 +125,7 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
         )
         theta_p = math.atan(grade)
         hf = compute_haul_force_bound(max_blk_kg, grade, mu_k, primitives, corner, mu_s_override)
+        hf = shared_by_rope(hf, rope_over_block(phase), primitives, corner)
         # Rope self-weight along slope (plant fiber rho ~ 800 kg/m3)
         slope_len_m = min(c_end.z_top_m / max(math.sin(theta_p), 0.08), 300.0)
         rope_area_m2 = phase.rope_count * (math.pi * (phase.rope_diameter_m / 2.0) ** 2)
@@ -408,6 +414,28 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
         )
         m_theta = math.atan(m_grade)
         m_hf = compute_haul_force_bound(meg_mass, m_grade, meg_mu, primitives, corner, meg_mu_s_override)
+        rises = meg_na_params is not None and meg_na_params.drive_mode == "rise_with_building"
+        if rises:  # straight up: levers carry the whole weight, nothing slides
+            weight_n = meg_mass * g
+            m_hf = replace(
+                m_hf,
+                steady_pull_n=weight_n,
+                breakaway_pull_n=weight_n,
+                design_pull_n=m_hf.dynamic_surge * weight_n,
+            )
+            if meg.length_m > 0.0 and "granite" in meg.lithology.lower():
+                # Worst case of uneven lifting: held at both ends only, or in the middle only
+                sig_pa = (m_hf.design_pull_n * meg.length_m / 8.0) / (meg.width_m * meg.height_m**2 / 6.0)
+                held_fos = primitives.granite_flexural_tensile_mpa.pick(corner) * 1e6 / sig_pa
+                g4_min_fos = min(g4_min_fos, held_fos)
+                if held_fos < 1.5:
+                    g4_violations.append(
+                        soft(
+                            f"Megalith '{meg.id}': held at its ends only it bends to {sig_pa / 1e6:.1f} MPa "
+                            f"(FoS={held_fos:.2f} < 1.50)",
+                            hard_if=held_fos < 1.0,
+                        )
+                    )
         meg_hfs.append((meg, m_hf.steady_pull_n, m_hf.breakaway_pull_n, m_grade))
         if abs(math.sin(m_theta)) >= 0.05:
             m_slope_len = min(max(meg.elevation_z_m, 10.0) / abs(math.sin(m_theta)), 250.0)
@@ -423,7 +451,10 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
             g4_violations.append(
                 f"Megalith '{meg.id}': contact_type='iron_wheels' requires hardened_alloy_mechanical tier"
             )
-        is_lever_inching = meg_na_params is not None and meg_na_params.drive_mode == "lever_inching"
+        is_lever_inching = meg_na_params is not None and meg_na_params.drive_mode in (
+            "lever_inching",
+            "rise_with_building",
+        )
         ma_factor = meg_na_params.mechanical_advantage if meg_na_params is not None else 1.0
         if is_lever_inching:
             # v3.3 Short-stroke multi-lever inching (Arnold 1991 / Lehner 1997 Khafre basal lever bosses):
@@ -674,6 +705,13 @@ def evaluate_g4(ctx: GateContext) -> G4Result:
             )
         )
         machine = plan.get_novel_assumption(mp.novel_assumption_ref).quantitative_params
+        if machine.drive_mode == "rise_with_building":
+            g4_violations.append(
+                soft(
+                    "Granite beams rise with the building: how blocks are laid under a raised beam, how the rooms are "
+                    "built between the beams and a beam slipping off its packing are not simulated"
+                )
+            )
         climbs = machine.drive_mode in ("gantry_crane", "lever_inching") and mp.grade_tan_theta >= 0.8
         if climbs and machine.cycle_rise_m is None:
             g4_violations.append(

@@ -1,0 +1,166 @@
+# the repaired edge ramp with rising granite, as fixed in docs/ai-workflow/v4.29-decisions.md
+plan_id: 06b-rosell-roig-rising-granite
+site_id: giza-khufu
+mode: mode_b_worldview
+worldview_id: W1b
+description: Edge ramps for the blocks; the granite beams wait on the ground and are levered up with the building.
+disputed_assumptions:
+  epoch_bce: 2560
+  climate_regime: late_ahp_arid
+  max_duration_years: 27.0
+  peak_workforce: 30000
+  working_days_per_year: 300
+  effective_shift_hours: 8.5
+  shifts_per_day: 1
+  labor_regime: rotating_corvee_plus_pros
+  quarry_active_benches: 2
+  nile_access: khufu_branch_seasonal
+  stone_form: solid_quarried
+  draft_animals:
+    donkeys: 0
+    oxen: 0
+    elephants: 0
+  allowed_tech_tiers:
+  - old_kingdom_attested
+  - unpreserved_bronze_age_wood_rope
+novel_assumptions:
+- id: rising_beams
+  category: lifting
+  summary: The granite beams lie on the building from the start and are levered up after each course.
+  physical_mechanism: Levers round the beam raise it 5 cm at a time and packing follows every bite. Four crews go from
+    beam to beam while the blocks are laid. An idea by Astra (brainstorm-2026-12-25.md).
+  quantitative_params:
+    max_payload_kg: 75000.0
+    effective_friction_mu_k: 0.18
+    breakaway_friction_mu_s: 0.225
+    cycle_time_s: 600.0
+    cycle_rise_m: 0.05
+    lane_width_m: 5.0
+    turn_pad_min_m: 5.0
+    mechanical_efficiency: 0.8
+    safety_factor_min: 1.5
+    timber_beam_section_m2: 0.09
+    drive_mode: rise_with_building
+    parallel_crews: 4
+    mechanical_advantage: 8.0
+  predicted_traces:
+  - Rows of lever notches or bosses low on the long sides of the granite beams
+  - Packing stones and crushed wood in the core under the chambers
+  - Core blocks near the chambers laid in short stretches, out of step with the courses around them
+  reconciliation_notes:
+  - No text, picture or find shows beams raised together with a building.
+lifting_phases:
+- name: ier_4channel_helical
+  course_start: 1
+  course_end: 109
+  edge_type: integrated_edge_ramp
+  novel_assumption_ref: null
+  active_faces:
+  - north
+  - east
+  - south
+  - west
+  grade_tan_theta: 0.12
+  lanes_up: 1
+  lanes_down: 1
+  lane_width_m: 3.6
+  corner_turn_pad_m: 4.5
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+- name: narrow_road
+  course_start: 110
+  course_end: 198
+  edge_type: integrated_edge_ramp
+  novel_assumption_ref: null
+  active_faces:
+  - south
+  grade_tan_theta: 0.12
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 4.2
+  corner_turn_pad_m: 4.2
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: ''
+- name: tip_levers
+  course_start: 199
+  course_end: 210
+  edge_type: lever_tier
+  novel_assumption_ref: null
+  active_faces:
+  - south
+  grade_tan_theta: 1.273
+  lanes_up: 1
+  lanes_down: 0
+  lane_width_m: 2.0
+  corner_turn_pad_m: 5.0
+  retaining_wall_type: internal_masonry
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  rope_redirection: none
+  rope_count: 4
+  rope_diameter_m: 0.05
+  runaway_arrest: bollard_chock_stations
+  recycle_into_upper_core_fraction: 0.0
+  spoil_sink: null
+  water_shaft_lined: false
+  water_source: nile_manual_lift
+  parallel_tracks_per_face: 1
+  availability: 0.9
+  face_interface_cohesion_pa: 0.0
+  face_interface_mechanism: ''
+  stands_on_ground: false
+  step_staging: timber cribs wedged under the overhanging half of the block, one crib
+    per step, carried up with the crew
+megalith_plan:
+  delivery_mechanism: novel_edge
+  handover_elevation_m: 0.0
+  final_lift_mechanism: novel_edge
+  grade_tan_theta: 1.2727
+  corridor_width_m: 5.2
+  has_90deg_turns: false
+  lubricant: wetted_tafla_sleepers
+  haul_unit: human_gang
+  runaway_arrest: ratchet_timber_posts
+  bridging_over_grand_gallery: true
+  novel_assumption_ref: rising_beams
+surveying_and_finishing:
+  corners_kept_exposed: 4
+  has_internal_or_notched_sightlines: true
+  casing_sequence: casing_first_rough_boss_top_down_dress
+subterranean_plan:
+  excavation_method: blind_tunnel
+  ventilation_strategy: natural_draft
+  extra_vent_shafts: 0
+  drifts_per_shaft: 1
+  dewatering_method: bucket_brigade
+  reuse_leveling_spoil_fraction: 0.0

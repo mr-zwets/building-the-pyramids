@@ -114,7 +114,7 @@
   },
   {
    "rule": "G2: Megalith '{}' internal counterweight slipway (grade={} from handover z={} m) reaches only z={} m at pyramid center (< {} m; need grade >= {})",
-   "plan": "plans/baselines/03b-hatnub-plus-counterweight.yaml",
+   "plan": "plans/agent-runs/2026-12-25-rosell-roig-edge-ramp-repaired/plan.yaml",
    "input": "megalith_plan/handover_elevation_m",
    "passes": 12.261719,
    "fails": 12.09375
@@ -156,10 +156,10 @@
   },
   {
    "rule": "G2: Phase '{}': corner turn pad {} m takes more than half the {} m side at Course {}",
-   "plan": "plans/wildcards/wildcard-geopolymer-rescue-v1.yaml",
-   "input": "lifting_phases/2/corner_turn_pad_m",
-   "passes": 13.36875,
-   "fails": 13.5125
+   "plan": "plans/agent-runs/2026-12-25-engineer-long-channel-repaired/plan.yaml",
+   "input": "lifting_phases/3/corner_turn_pad_m",
+   "passes": 8.144063,
+   "fails": 8.229375
   },
   {
    "rule": "G2: Phase '{}': hairpin legs rise {} m at Course {} < {} m ramp body height (stacked legs overlap)",
@@ -393,6 +393,13 @@
    "fails": 0.252734
   },
   {
+   "rule": "G4: Granite beams rise with the building: how blocks are laid under a raised beam, how the rooms are built between the beams and a beam slipping off its packing are not simulated",
+   "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+   "input": "novel_assumptions/2/quantitative_params/drive_mode",
+   "passes": "gantry_crane",
+   "fails": "rise_with_building"
+  },
+  {
    "rule": "G4: Granite beams: '{}' climbs step by step, but the plan does not say how far one cycle lifts (cycle_rise_m), so each beam pays for a single cycle",
    "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
    "input": "megalith_plan/grade_tan_theta",
@@ -478,7 +485,7 @@
   },
   {
    "rule": "G4: Megalith '{}': timber lever-inching MA={}x exceeds 8.0x practical rigid cedar pry-beam leverage limit",
-   "plan": "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
    "input": "novel_assumptions/0/quantitative_params/mechanical_advantage",
    "passes": 8.0,
    "fails": 8.0875
@@ -680,6 +687,13 @@
    "fails": 0.032344
   },
   {
+   "rule": "G5: Megalith '{}': raising it takes {} people, with room for {} on {} levers",
+   "plan": "plans/agent-runs/2026-12-22-w6-wildcard-resonant-swings/plan.yaml",
+   "input": "novel_assumptions/2/quantitative_params/drive_mode",
+   "passes": "gantry_crane",
+   "fails": "rise_with_building"
+  },
+  {
    "rule": "G5: Megalith '{}': short-stroke lever-inching unstable on grade {} (exceeds 0.04 level/gentle-apron slip-back limit)",
    "plan": "plans/wildcards/wildcard-khafre-400t-lever-inching-v1.yaml",
    "input": "megalith_plan/grade_tan_theta",
@@ -834,6 +848,13 @@
    "fails": 1.684375
   },
   {
+   "rule": "G5: Phase '{}': rolling blocks were tried at full size over 15 m, not on a long ramp with other crews behind (stops and strapping are charged by figures nobody has measured)",
+   "plan": "plans/agent-runs/2026-12-21-mode-a-blind-funicular-hybrid/plan.yaml",
+   "input": "lifting_phases/0/lubricant",
+   "passes": "wetted_tafla_sleepers",
+   "fails": "rolling_block"
+  },
+  {
    "rule": "G5: Phase '{}': {} oxen hitched in tandem on {} ramp exceeds 24-ox (12-yoke) multi-yoke coordination limit",
    "plan": "plans/wildcards/wildcard-arid-oxen-v1.yaml",
    "input": "lifting_phases/0/grade_tan_theta",
@@ -877,10 +898,10 @@
   },
   {
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
-   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 19601,
-   "fails": 19600
+   "passes": 19381,
+   "fails": 19380
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -919,10 +940,10 @@
   },
   {
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
-   "plan": "plans/agent-runs/2026-12-21-mode-b-strict-w1a-hatnub/plan.yaml",
-   "input": "disputed_assumptions/draft_animals/donkeys",
-   "passes": 43184,
-   "fails": 43186
+   "plan": "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
+   "input": "disputed_assumptions/peak_workforce",
+   "passes": 27019,
+   "fails": 27020
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",
@@ -977,6 +998,7 @@
   "G3: Phase '{}': eccentric ramp toe bearing {} MPa exceeds fractured rock-mass limit {} MPa (FoS={})",
   "G3: Phase '{}': relies on a declared {} kPa bond with the pyramid face (no measured value for such a joint)",
   "G4: Megalith '{}' lever-inching fulcrum bearing FoS={} < 1.20",
+  "G4: Megalith '{}': held at its ends only it bends to {} MPa (FoS={} < 1.50)",
   "G4: Megalith '{}': its own weight bends it to {} MPa over {} m, against a strength of {} MPa (FoS={} < 1.50)",
   "G4: Phase '{}': gravity-fed watershed catchment cannot supply locks above z=60.0 m (phase reaches z={} m, >120 m ASL with no higher natural basin near Giza)",
   "G5: Megalith '{}' novel counterweight ({} t -> {} m trolley) exceeds 65% of ballast track ({} m)",

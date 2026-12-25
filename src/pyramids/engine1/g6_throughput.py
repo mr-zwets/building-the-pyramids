@@ -327,6 +327,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                     + bends * trip.turn_s
                     + path_len / ec.walk_back_speed_m_s.central
                 )
+                if phase.lubricant == "rolling_block":
+                    haul_people_s += ec.rolling_fit_person_s.central
         elif phase.edge_type == EdgeType.COUNTERWEIGHT:
             headway_s = max(420.0, 90.0 + (2.0 * path_len) / 0.40)
         elif phase.edge_type == EdgeType.FLANK_TRACK:
@@ -503,6 +505,8 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
         m_kg = _megalith_mass(meg, corner)
         if m_kg < 25_000.0:
             granite_days += meg.count * 0.08 * (1.2 if mp.has_90deg_turns else 1.0)
+        elif meg_na_params is not None and meg_na_params.drive_mode == "rise_with_building":
+            granite_days += meg.count * ec.rising_beam_setting_days.central
         elif meg_na_params is not None and meg_na_params.drive_mode == "lever_inching":
             # v3.3 Realistic short-stroke lever-inching speed (~35 m/day = ~5 cm/42 s cycle x 8.5 h!)
             inch_dist_m = local_q.distance_m if local_q else 200.0
@@ -529,6 +533,20 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 days_per_beam = max(days_per_beam, cycles * meg_na_params.cycle_time_s / net_daily_s)
             granite_days += meg.count * days_per_beam
         pause_days[min(meg.enclosing_course_min, len(pause_days)) - 1] += granite_days - days_before
+
+    if meg_na_params is not None and meg_na_params.drive_mode == "rise_with_building":
+        # Raising goes on beside the laying; a course waits only for what its own days cannot hold (v4.29)
+        for i, (row, work) in enumerate(zip(site.courses, course_work, strict=True)):
+            bites = sum(
+                m.count * math.ceil(up_m / (meg_na_params.cycle_rise_m or 0.05) - 1e-9)
+                for m in site.megaliths
+                if (up_m := min(row.z_top_m, m.elevation_z_m) - max(row.z_bottom_m, mp.handover_elevation_m))
+                > 0.0
+            )
+            raising_days = bites * meg_na_params.cycle_time_s / net_daily_s / meg_na_params.parallel_crews
+            waits = max(0.0, raising_days - work.lift_days)
+            granite_days += waits
+            pause_days[i] += waits
 
     # Architectural phase transitions (unbundled — NEVER discounted by 0.65!)
     transition_years = 0.0

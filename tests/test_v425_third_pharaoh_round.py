@@ -55,10 +55,10 @@ def _messages(report: FeasibilityReport) -> list[str]:
 def test_the_agents_plans() -> None:
     few = _run(MINIMALIST)
     assert (few.detailed_verdict, len(few.conditions)) == ("CONDITIONAL", 11)
-    assert few.estimated_years_total == pytest.approx(22.1, abs=0.1)
+    assert few.estimated_years_total == pytest.approx(23.5, abs=0.1)  # 22.1 before v4.29
     red = _run(RED)
     assert red.detailed_verdict == "CONDITIONAL"
-    assert red.estimated_years_total == pytest.approx(13.1, abs=0.1)
+    assert red.estimated_years_total == pytest.approx(14.6, abs=0.1)  # 13.1 before v4.29
     assert _run(RED_ROADS).detailed_verdict == "PHYSICALLY_BLOCKED"
 
 

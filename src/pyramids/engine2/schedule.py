@@ -75,6 +75,33 @@ class BuildSchedule:
         return self.course_ends(lift_factor, quarry_factor)[-1] - sum(self.pause_years)
 
 
+def cut_with_levels_opening(
+    full_pace_years: Sequence[float], pace_by_levels: Sequence[float], gap_years: float
+) -> list[float]:
+    """Time to cut the stone of each course if each quarry level opens ``gap_years`` after the one above (v4.29).
+
+    ``full_pace_years`` is that time with every level open; ``pace_by_levels`` the share of the full pace with one
+    level open, with two, and so on.
+    """
+    if len(pace_by_levels) < 2 or gap_years <= 0.0:
+        return list(full_pace_years)
+    levels, now, out = len(pace_by_levels), 0.0, []
+    open_levels = 1
+    for need in full_pace_years:
+        start = now
+        while open_levels < levels:
+            left_years = open_levels * gap_years - now
+            cut = left_years * pace_by_levels[open_levels - 1]
+            if cut > need:
+                break
+            need -= cut
+            now += left_years
+            open_levels += 1
+        now += need / pace_by_levels[open_levels - 1]
+        out.append(now - start)
+    return out
+
+
 def level_crew(
     schedule: BuildSchedule,
     days_per_year: float,
