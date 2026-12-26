@@ -11,6 +11,17 @@ Khufu's construction bottlenecks. Every entry states the exact commands and inpu
 
 ---
 
+## 2026-12-26 — What Sets the Pace at Each Height
+
+- **What.** Gemini asked which limit binds at which height. The page data now splits the laying time of each 10 m into waiting for stone, getting blocks up and laying them, and stops (granite and changes of method).
+- **Low down, stone.** In 9 of the 12 plans on the website the crews wait for the quarry in every band up to at least 40 m; human counterweights do so up to 30 m. The steep ramp, with five levels, hardly waits at all (0.1 of 17.7 years).
+- **Higher up, the road.** Above 70 m no plan waits for stone. Over the whole height getting blocks up and laying them takes more of the time than waiting in all 12.
+- **Caution.** In the sealed test the engine got the pace by height of an edge ramp wrong. This shows what binds in the model, not what bound Khufu's builders.
+- **No engine value, limit or verdict changed.**
+- **Reproduce:** `uv run python scripts/page_timeline_data.py` (field `limits`, years per 10 m).
+
+---
+
 ## 2026-12-25 — Thicker Egyptian Ropes Are Described Than We Said
 
 - **Wrong until now:** our text called 6.4 or about 8 cm the thickest Egyptian rope reported. [Wendrich (2008)](https://link.springer.com/rwe/10.1007/978-1-4020-4425-0_8686) describes papyrus ropes of up to 16 cm. Astra 6.3 found this in a fact check of the website.

@@ -8,6 +8,7 @@ The build times come from the simulator. The shapes that the page draws from the
 from __future__ import annotations
 
 import json
+import math
 from typing import Any
 
 from pyramids.core.loaders import load_plan, load_primitives, load_site, repo_root
@@ -30,6 +31,29 @@ PLANS = {  # key on the page: file
     "two": RUNS + "2026-12-23-mason-two-stone-ramps/plan.yaml",
     "hide": RUNS + "2026-12-23-dreamer-hide-cushions/plan.yaml",
 }
+
+
+BAND_M = 10.0
+
+
+def limits_by_height(schedule: BuildSchedule, tops: list[float]) -> list[list[float]]:
+    """Years spent in each 10 m of height: [waiting for stone, getting blocks up and laying them, stops].
+
+    A layer waits for stone if the quarry is done with it later than the crews could have laid it. Stops are
+    granite work and changes of method. Together they are the time from the first layer to the last.
+    """
+    bands = [[0.0, 0.0, 0.0] for _ in range(math.ceil(tops[-1] / BAND_M))]
+    now, stone, bottom = 0.0, -schedule.head_start_years, 0.0
+    for lift, cut, pause, top in zip(
+        schedule.lift_years, schedule.stone_years, schedule.pause_years, tops, strict=True
+    ):
+        stone += cut
+        wait = max(0.0, stone - (now + pause + lift))
+        band = bands[int((bottom + top) / 2 / BAND_M)]
+        for i, years in enumerate((wait, lift, pause)):
+            band[i] += years
+        now, bottom = now + pause + lift + wait, top
+    return [[round(v, 3) for v in band] for band in bands]
 
 
 def main() -> None:
@@ -71,6 +95,7 @@ def main() -> None:
             "years": round(report.estimated_years_total, 2),
             "head_start": round(head, 2),
             "ends": [round(head + e, 2) for e in ends],
+            "limits": limits_by_height(schedule, [c.z_top_m for c in site.courses]),
             "refill": round(metrics.channel_refill_years, 2),
             "people": engine2.peak_total_headcount_required,
             "jobs": engine2.headcount_by_job,
