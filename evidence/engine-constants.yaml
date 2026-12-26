@@ -307,7 +307,7 @@ extra_bench_face_gain:
   lock_status: "BOUNDED_ESTIMATE"
   adverse_direction: "low"
   notes: >-
-    Effective face-length gain per additional quarry bench (G7). Placeholder +/-25% band; [verify in E3].
+    Length of the face that each additional quarry bench adds, as a share of the first (G7); a deeper bench is shorter, not more crowded (v4.30). Placeholder +/-25% band; [verify in E3].
 
 camp_support_ratio:
   low: 0.21

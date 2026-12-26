@@ -230,7 +230,8 @@ class HaulTrip:
 
     crew: int
     speed_m_s: float
-    team_length_m: float
+    team_length_m: float  # with the free road a rolling block needs ahead of it
+    empty_length_m: float  # on the way back
     turn_s: float  # one bend; 0 on a ramp without bends
 
 
@@ -269,6 +270,7 @@ def haul_trip(
         v_ms = max(v_ms, 0.65)
     v_ms = max(v_ms, 0.08)
     team_len_m = ec.sledge_length_m.central + math.ceil(n_crew / room.files) * ec.hauler_rank_pitch_m.central
+    empty_len_m = team_len_m
     if walk > 1.0:
         # The crew ends a stage as far ahead of the block as the block has moved. Speed is the average, stops included
         stage_m = ec.rolling_stage_m.central
@@ -281,7 +283,7 @@ def haul_trip(
         turn_s = ec.ramp_turn_180_dwell_s.central
     elif phase.edge_type == EdgeType.INTERNAL_RAMP:
         turn_s = ec.ramp_turn_90_dwell_s.central + ec.internal_tunnel_dwell_s.central
-    return HaulTrip(n_crew, v_ms, team_len_m, turn_s)
+    return HaulTrip(n_crew, v_ms, team_len_m, empty_len_m, turn_s)
 
 
 def _ramp_headway_parts_s(
@@ -306,7 +308,7 @@ def _ramp_headway_parts_s(
     straight_s = (trip.team_length_m + ec.ramp_safety_buffer_m.central) / trip.speed_m_s
     if phase.lanes_down > 0:
         # Crews coming back with their empty sledge need road too, at walking speed (v4.21, own gap v4.22)
-        back_s = (trip.team_length_m + ec.empty_return_gap_m.central) / ec.walk_back_speed_m_s.central
+        back_s = (trip.empty_length_m + ec.empty_return_gap_m.central) / ec.walk_back_speed_m_s.central
         straight_s = max(straight_s, back_s * phase.lanes_up / phase.lanes_down)
     if trip.turn_s <= 0.0:
         return straight_s, 0.0

@@ -66,6 +66,7 @@ class Engine1Metrics:
     ramp_growth_m3: list[float]
     quarry_haul_m: float
     granite_crew: int
+    raising_crew: int
     granite_ballast_people: int
 
 
@@ -181,5 +182,6 @@ def evaluate_engine1_gates(
         serial_ramp_build_years=g6.serial_ramp_build_years,
         ramp_growth_m3=g1.ramp_growth_m3,
         granite_crew=g5.peak_meg_crew_workers,
+        raising_crew=g5.raising_crew,
         granite_ballast_people=g5.meg_ballast_reset_workers,
     )

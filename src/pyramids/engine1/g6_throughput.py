@@ -500,13 +500,21 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     # blocks (<25 t, e.g. Menkaure's ~3,500 7 t blocks) place concurrently along the perimeter!
     granite_days = 0.0
     pause_days = [0.0] * len(site.courses)
+    by_ramp_first = mp.delivery_mechanism in CARRYING_RAMPS and mp.handover_elevation_m > 0.0
+    arrives = next((i for i, c in enumerate(site.courses) if c.z_top_m > mp.handover_elevation_m), 0)
     for meg in site.megaliths:
         days_before = granite_days
         m_kg = _megalith_mass(meg, corner)
+        mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
         if m_kg < 25_000.0:
             granite_days += meg.count * 0.08 * (1.2 if mp.has_90deg_turns else 1.0)
         elif meg_na_params is not None and meg_na_params.drive_mode == "rise_with_building":
             granite_days += meg.count * ec.rising_beam_setting_days.central
+            if by_ramp_first:  # the trip to the handover height, at the pace of any other ramp (v4.30)
+                trip_d = (5.5 if mp.has_90deg_turns else 2.5) * (1.6 if mp.burst_heave_and_chock else 1.0)
+                granite_days += meg.count * trip_d * mass_scale
+                pause_days[arrives] += meg.count * trip_d * mass_scale
+                days_before += meg.count * trip_d * mass_scale
         elif meg_na_params is not None and meg_na_params.drive_mode == "lever_inching":
             # v3.3 Realistic short-stroke lever-inching speed (~35 m/day = ~5 cm/42 s cycle x 8.5 h!)
             inch_dist_m = local_q.distance_m if local_q else 200.0
@@ -518,7 +526,6 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
                 base_d *= 1.6
             extra_strokes = max(0, gg_extra_strokes_per_meg.get(meg.id, 1) - 1)
             base_d += 0.8 * extra_strokes
-            mass_scale = max(0.35, (m_kg / 60_000.0) ** 0.70)
             days_per_beam = base_d * mass_scale
             if meg_na_params is not None:  # a machine is never faster than its own cycle (v4.21)
                 cycles = 1
@@ -537,13 +544,15 @@ def evaluate_g6(ctx: GateContext, g1: G1Result, g4: G4Result, g5: G5Result) -> G
     if meg_na_params is not None and meg_na_params.drive_mode == "rise_with_building":
         # Raising goes on beside the laying; a course waits only for what its own days cannot hold (v4.29)
         for i, (row, work) in enumerate(zip(site.courses, course_work, strict=True)):
-            bites = sum(
-                m.count * math.ceil(up_m / (meg_na_params.cycle_rise_m or 0.05) - 1e-9)
+            rising = [
+                (m.count, math.ceil(up_m / (meg_na_params.cycle_rise_m or 0.05) - 1e-9))
                 for m in site.megaliths
                 if (up_m := min(row.z_top_m, m.elevation_z_m) - max(row.z_bottom_m, mp.handover_elevation_m))
                 > 0.0
-            )
-            raising_days = bites * meg_na_params.cycle_time_s / net_daily_s / meg_na_params.parallel_crews
+            ]
+            bites = sum(n * each for n, each in rising)
+            crews = max(1, min(meg_na_params.parallel_crews, sum(n for n, _ in rising)))  # one beam each
+            raising_days = bites * meg_na_params.cycle_time_s / net_daily_s / crews
             waits = max(0.0, raising_days - work.lift_days)
             granite_days += waits
             pause_days[i] += waits

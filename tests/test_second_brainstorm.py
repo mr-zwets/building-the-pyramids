@@ -20,8 +20,8 @@ def _run(plan: ConstructionPlan) -> FeasibilityReport:
 @pytest.mark.parametrize(
     ("name", "years", "possible"),
     [
-        ("steep-ramp-two-roads", 19.9, True),
-        ("edge-ramp-granite-from-20m", 35.6, False),
+        ("steep-ramp-two-roads", 19.8, True),
+        ("edge-ramp-granite-from-20m", 35.5, False),
         ("edge-ramp-low-ramp-four-lanes", 26.6, True),
     ],
 )

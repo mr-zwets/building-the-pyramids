@@ -137,7 +137,8 @@ def evaluate_engine2_supply(
         * rework_mult,
     )
     v_casing_to_extract = v_casing * rework_mult
-    core_waste_m3 = v_core_to_extract * 0.12
+    waste_share = 0.12
+    core_waste_m3 = v_core_to_extract * waste_share
     # Stone in a rubble ramp: quarry waste first, the rest is dug at half the labour of blocks (as soft rubble above)
     rubble_rock_m3 = (
         engine1.ramp_rubble_volume_m3
@@ -147,7 +148,7 @@ def evaluate_engine2_supply(
     )
     rubble_dug_m3 = max(0.0, rubble_rock_m3 - core_waste_m3)
     v_core_ashlar_equiv += 0.50 * rubble_dug_m3
-    casing_waste_m3 = v_casing_to_extract * 0.12
+    casing_waste_m3 = v_casing_to_extract * waste_share
 
     check_mass_conservation(
         sourced_kg=(v_core_to_extract + core_waste_m3) * rho_core
@@ -185,7 +186,9 @@ def evaluate_engine2_supply(
         for k in range(da.quarry_active_benches)
     ]
     pace_by_levels = [n / max(active_quarrymen_per_shift, 1) for n in men_by_levels]
+    # Its volume is rock, the pace is usable stone (v4.30)
     strip_m3 = base_face_m * ec.quarry_level_width_m.central * ec.quarry_level_height_m.central
+    strip_m3 /= 1.0 + waste_share
     level_gap_years = strip_m3 / (pace_by_levels[0] * quarry_m3_per_day * work_days_yr)
     quarry_years = sum(cut_with_levels_opening([full_pace_years], pace_by_levels, level_gap_years))
 
@@ -249,11 +252,7 @@ def evaluate_engine2_supply(
     stack_pool = int(da.peak_workforce * ec.stack_workforce_frac.central)
     granite_courses = {min(g.enclosing_course_min, len(site.courses)) - 1 for g in site.megaliths}
 
-    rising_granite = (
-        plan.megalith_plan.novel_assumption_ref is not None
-        and plan.get_novel_assumption(plan.megalith_plan.novel_assumption_ref).quantitative_params.drive_mode
-        == "rise_with_building"
-    )
+    rising_granite = plan.granite_rises_with_building
     handover_m = plan.megalith_plan.handover_elevation_m
     rising_top_m = max((m.elevation_z_m for m in site.megaliths), default=0.0) if rising_granite else -1.0
 
@@ -265,7 +264,10 @@ def evaluate_engine2_supply(
         if rising_granite:
             row = site.courses[i]
             at_work = row.z_top_m > handover_m and row.z_bottom_m < rising_top_m
-            return n + (engine1.granite_crew if at_work else 0)
+            n += engine1.raising_crew * shifts if at_work else 0
+            # The haulers of the delivery ramp work while the beams arrive (v4.30)
+            arrives = row.z_top_m > handover_m >= row.z_bottom_m
+            return max(n, engine1.granite_crew) if arrives else n
         return max(n + engine1.granite_ballast_people, engine1.granite_crew) if i in granite_courses else n
 
     def people_at_work(i: int, laying_days: float, start_years: float) -> int:
@@ -352,6 +354,8 @@ def evaluate_engine2_supply(
         granite_specialists = min(max_granite_specialists, max(80, int(active_wf_basis * 0.05)))
     granite_prep_years = granite_worker_years / max(granite_specialists, 1)
 
+    head_start = schedule.head_start_years
+
     def granite_stall(ends: list[float]) -> float:
         """Years the build waits for granite, given the end of every course."""
         # Evaluate cumulative granite schedule at each enclosing-course milestone!
@@ -362,8 +366,8 @@ def evaluate_engine2_supply(
         for target_c, m_hrs in sorted(granite_pre_items, key=lambda item: item[0]):
             cum_hrs += m_hrs
             cum_yrs = cum_hrs / max(work_days_yr * da.effective_shift_hours * granite_specialists, 1.0)
-            # Two years of preparation plus the time until laying reaches the course
-            worst = max(worst, cum_yrs - 2.0 - (ends[target_c - 2] if target_c > 1 else 0.0))
+            # Two years of preparation, the first ramp (v4.30), and the time until laying reaches the course
+            worst = max(worst, cum_yrs - 2.0 - head_start - (ends[target_c - 2] if target_c > 1 else 0.0))
         return worst + granite_post_worker_years / max(granite_specialists, 1)
 
     def whole_build(s: BuildSchedule) -> float:

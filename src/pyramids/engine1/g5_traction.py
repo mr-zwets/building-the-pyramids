@@ -58,6 +58,7 @@ class G5Result:
     meg_ballast_reset_workers: int
     peak_deck_workers: int
     peak_meg_crew_workers: int
+    raising_crew: int  # levers under granite that rises with the building, per shift
 
 
 def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
@@ -448,6 +449,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
     gg_extra_strokes_per_meg: dict[str, int] = {}
     meg_ballast_reset_workers = 0
     peak_meg_crew_workers = 0
+    raising_crew = 0
     meg_rope_turn = redirection_force_factor(
         mp.rope_redirection,
         mp.final_lift_mechanism,
@@ -519,7 +521,7 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
                 need = max(
                     8, math.ceil(steady_pull_n / (primitives.human_peak_pull_n.pick(corner) * max(gain, 1.0)))
                 )
-                peak_meg_crew_workers = max(peak_meg_crew_workers, need * meg_na_params.parallel_crews)
+                raising_crew = max(raising_crew, need * meg_na_params.parallel_crews)
                 rise_margin = (n_levers * 10 - need) / need
                 if rise_margin < g5_min_margin:
                     g5_min_margin, g5_worst_z = rise_margin, meg.elevation_z_m
@@ -829,4 +831,5 @@ def evaluate_g5(ctx: GateContext, g4: G4Result) -> G5Result:
         meg_ballast_reset_workers=meg_ballast_reset_workers,
         peak_deck_workers=peak_deck_workers,
         peak_meg_crew_workers=peak_meg_crew_workers,
+        raising_crew=raising_crew,
     )

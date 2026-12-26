@@ -696,6 +696,14 @@ class ConstructionPlan(BaseModel):
                 return na
         raise KeyError(f"Unknown novel_assumption_ref: {ref_id}")
 
+    @property
+    def granite_rises_with_building(self) -> bool:
+        """The granite is levered up on packing after each course (v4.29)."""
+        ref = self.megalith_plan.novel_assumption_ref
+        if ref is None:
+            return False
+        return self.get_novel_assumption(ref).quantitative_params.drive_mode == "rise_with_building"
+
 
 class WorldviewPreset(BaseModel):
     """Frozen disputed-assumption bundle for Mode B evaluation."""

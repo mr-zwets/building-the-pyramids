@@ -201,6 +201,7 @@ def granite_delivery(plan: ConstructionPlan, site: SiteDossier) -> tuple[EdgeTyp
     steepest = max(way, key=lambda p: p.grade_tan_theta)
     if (
         mp.final_lift_mechanism == EdgeType.NOVEL_EDGE
+        and not plan.granite_rises_with_building  # straight up: its own slope means nothing (v4.30)
         and 0.0 < mp.grade_tan_theta <= steepest.grade_tan_theta
         and (by in ABUTTING_RAMPS or separate_granite_ramp_top_m(plan, site) > 0.0)  # v4.23
     ):

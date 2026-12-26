@@ -2,10 +2,10 @@
  "boundaries": [
   {
    "rule": "G1: Phase '{}': disposed temp fill brings it to {} m3, over spoil sink '{}' capacity ({} m3)",
-   "plan": "plans/wildcards/wildcard-stealth-v33-honest-v1.yaml",
-   "input": "lifting_phases/1/lanes_up",
-   "passes": 104,
-   "fails": 105
+   "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
+   "input": "lifting_phases/0/lanes_up",
+   "passes": 158,
+   "fails": 159
   },
   {
    "rule": "G1: Total disposed spoil {} m3 exceeds all site sinks ({} m3)",
@@ -44,10 +44,10 @@
   },
   {
    "rule": "G2: Granite is handed over at z={} m, but the ground ramps wide enough for it end at {} m",
-   "plan": "plans/wildcards/wildcard-stealth-zero-trace-v1.yaml",
+   "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
    "input": "megalith_plan/handover_elevation_m",
-   "passes": 22.263188,
-   "fails": 22.496485
+   "passes": 21.3125,
+   "fails": 21.53125
   },
   {
    "rule": "G2: Granite needs {} m of width on phase '{}', which is {} m wide",
@@ -485,7 +485,7 @@
   },
   {
    "rule": "G4: Megalith '{}': timber lever-inching MA={}x exceeds 8.0x practical rigid cedar pry-beam leverage limit",
-   "plan": "plans/agent-runs/2026-12-25-edge-ramp-rising-granite/plan.yaml",
+   "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
    "input": "novel_assumptions/0/quantitative_params/mechanical_advantage",
    "passes": 8.0,
    "fails": 8.0875
@@ -900,8 +900,8 @@
    "rule": "G7: Coupled schedule ({} yr incl. {} yr granite stall & {} yr transitions) exceeds {} yr limit",
    "plan": "plans/agent-runs/2026-12-23-leaning-rubble-ramp-repaired/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 19381,
-   "fails": 19380
+   "passes": 17101,
+   "fails": 17100
   },
   {
    "rule": "G7: Local quarry ({} m3/day across {} benches, incl. {} m3 ramp masonry) needs {} yr > {} yr limit",
@@ -919,10 +919,10 @@
   },
   {
    "rule": "G7: Main quarry: the stone needed is {}% more than the measured volume can give; it fits only within the uncertainty of that measurement",
-   "plan": "plans/agent-runs/2026-12-22-mode-a-engineer/plan.yaml",
-   "input": "lifting_phases/0/grade_tan_theta",
-   "passes": 0.088945,
-   "fails": 0.089844
+   "plan": "plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/plan.yaml",
+   "input": "lifting_phases/0/lanes_up",
+   "passes": 147,
+   "fails": 148
   },
   {
    "rule": "G7: Structural timber demand ({} m3) exceeds {} supply ceiling ({} m3)",
@@ -942,8 +942,8 @@
    "rule": "G7: Total biomass fuel ({} kt: {} kt mortar + {} kt camp/forging) exceeds {} ceiling ({} kt)",
    "plan": "plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/plan.yaml",
    "input": "disputed_assumptions/peak_workforce",
-   "passes": 27019,
-   "fails": 27020
+   "passes": 27246,
+   "fails": 27247
   },
   {
    "rule": "G8: Confined subterranean rock-cutting ({} yr across {} active headings, vent={}) exceeds {} yr limit",
