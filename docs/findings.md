@@ -1,6 +1,6 @@
 # Findings Log
 
-> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.29` as
+> **Chronological Development Log:** This file records dated findings across Simulator `v1 → v4.30` as
 > each phase was built, so earlier entries reflect earlier engine versions (before Hard Realism,
 > v2 red-team physics, and later AI-audit fixes). **For current, reconciled
 > numbers, counterfactuals, and caveats, see [key-insights-and-caveats.md](key-insights-and-caveats.md)
@@ -10,6 +10,15 @@ Dated findings from closed-form bounds and simulation runs that refine what we b
 Khufu's construction bottlenecks. Every entry states the exact commands and inputs that produced it.
 
 ---
+
+## 2026-12-26 — `v4.30`: Six Errors From Two Gemini Reviews
+
+- **What.** Two separate Gemini reviews of `v4.28` and `v4.29`, [checked point by point](ai-workflow/gemini-review-v4.29-response.md), [fixes written down before running](ai-workflow/v4.30-decisions.md).
+- **Main plans 0 to 0.2 years faster:** steep ramp 20.8 (was 20.9), rubble ramp 23.4 (23.5), leaning ramp 26.1 (26.2), ledge ramps 28.0. A quarry level opens a little sooner, because the strip above it holds 12% waste. No verdict and no order changes.
+- **The most serious error changed no result.** Hauling the granite up a ramp to a handover height took no time; it now takes 0.43 years. Both reviews expected the edge ramp with four lanes to become 0.15 to 0.43 years slower, and one had it pass 27. It takes 26.6 as before: at 20 m the builders are waiting for the quarry anyway.
+- **Granite that rises from the ground: 40.4 years** (was 40.7), because its cutters also work while the first ramp is built. The two plans with granite from 20 m need about 530 people fewer.
+- **One finding was wrong:** waits for levers and for the quarry are not added up. A test records it.
+- **Reproduce:** `uv run pyramids phase5`, `uv run python scripts/quarry_levels_opening.py`, `uv run pytest tests/test_v430_gemini_review.py`.
 
 ## 2026-12-26 — What Sets the Pace at Each Height
 

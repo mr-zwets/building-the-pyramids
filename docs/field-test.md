@@ -52,21 +52,21 @@ One crew hauls up, walks back with an empty sledge and starts again, for a norma
 
 ## What each result would mean
 
-Fixed before any test. Years for our four main plans, with only that number changed. Hairpin bends on the ledge ramps are taken as 1.75 times a corner, as now. Worked out on `v4.27` on 2026-12-23 and again on `v4.28` and `v4.29`. In `v4.29` the quarry levels open in turn, which made most plans slower:
+Fixed before any test. Years for our four main plans, with only that number changed. Hairpin bends on the ledge ramps are taken as 1.75 times a corner, as now. Worked out on `v4.27` on 2026-12-23 and again on `v4.28`, `v4.29` and `v4.30`. In `v4.29` the quarry levels open in turn, which made most plans slower:
 
 | Minutes per corner | 0.5 | 1 | **2 (now)** | 3 | 4 |
 |---|---:|---:|---:|---:|---:|
-| One steep ramp, repaired | 19.4 | 19.5 | **20.9** | 22.4 | 23.9 |
-| One rubble ramp, repaired | 19.4 | 19.4 | **23.5** | 27.9 | 32.2 |
-| Steep ramp, then ledge ramps | 23.4 | 24.7 | **28.0** | 31.3 | 34.6 |
-| Leaning ramp, repaired | 22.9 | 23.3 | **26.2** | 29.1 | 32.1 |
+| One steep ramp, repaired | 19.4 | 19.4 | **20.8** | 22.4 | 23.8 |
+| One rubble ramp, repaired | 19.2 | 19.2 | **23.4** | 27.7 | 32.1 |
+| Steep ramp, then ledge ramps | 23.4 | 24.7 | **28.0** | 31.2 | 34.5 |
+| Leaning ramp, repaired | 22.9 | 23.2 | **26.1** | 29.0 | 32.0 |
 
 | Share of the day worked | 65% | 75% | **85% (now)** | 100% |
 |---|---:|---:|---:|---:|
-| One steep ramp, repaired | 26.4 | 23.3 | **20.9** | 18.8 |
-| One rubble ramp, repaired | 28.1 | 25.4 | **23.5** | 21.5 |
-| Steep ramp, then ledge ramps | 30.8 | 29.2 | **28.0** | 26.6 |
-| Leaning ramp, repaired | 29.8 | 27.8 | **26.2** | 24.6 |
+| One steep ramp, repaired | 26.4 | 23.3 | **20.8** | 18.7 |
+| One rubble ramp, repaired | 28.0 | 25.2 | **23.4** | 21.3 |
+| Steep ramp, then ledge ramps | 30.7 | 29.2 | **28.0** | 26.6 |
+| Leaning ramp, repaired | 29.8 | 27.7 | **26.1** | 24.5 |
 
 - **Corners of about 1 minute:** all four plans take under 27 years.
 - **Corners of 3 minutes:** only the steep ramp still fits in 27 years, also **at 4 minutes**, because most of its stone never turns a corner.

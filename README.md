@@ -37,12 +37,12 @@ All cases, misses included: [docs/real-cases.md](docs/real-cases.md).
 
 ## Newer designs: the time is tight
 
-On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.29`) builds the courses in order,
+On 22 December 2026 four AI agents each designed a new plan. Reviews then kept finding errors in the simulator. The latest engine (`v4.30`) builds the courses in order,
 so stone that is cut late can no longer be used early, and opens the levels of the quarry one after another. That made both ramp designs much slower than first reported:
 
 | Design | How it works | Time (slow case) | People | Result |
 |---|---|---:|---:|---|
-| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35.5 yr (44) | ~13,800 | Blocked as drawn: near the top its open road cuts into itself (`v4.26`). It is also far too slow, because one sledge team at a time can turn in its corners. If two could, it would take about 28 years. [Repaired](plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md): 36 years (46) |
+| **Ramp, then one open channel** | A straight stone ramp to 65 m carries blocks and granite; one channel left open in the outer layers carries the rest; levers at the tip | 35.4 yr (44) | ~13,800 | Blocked as drawn: near the top its open road cuts into itself (`v4.26`). It is also far too slow, because one sledge team at a time can turn in its corners. If two could, it would take about 28 years. [Repaired](plans/agent-runs/2026-12-25-engineer-long-channel-repaired/trace.md): 36 years (46) |
 | **Steep ramp, then ledge ramps** | A steep stone ramp to 65 m, then narrow ramps on the faces; no pulleys or counterweights | 28 yr (35) | ~11,900 | Just too slow, before 0.7 years for the scaffolding are added. The stone for its own ramp now takes up room on that ramp, which costs 0.6 years. The face ramps must be fixed to the pyramid with a strength of 31 kPa, which nobody has measured. On the hairpins levers must finish each turn |
 | **Timber swings** (invented) | Teams swing each block up from landing to landing on large timber frames; almost no ramp | 26 yr (31) | ~12,300 | Blocked as drawn: no scaffolding for its levers, and the swings probably stall at 42 of the 45 degrees they need |
 
@@ -61,22 +61,22 @@ The fourth reused the stone of its lower ramp while it still needed that ramp, s
 
 **A third round, on `v4.24`,** gave four more plans and led to 17 more fixes (`v4.25`):
 
-- **As few open questions as possible:** a wide ramp of rubble and clay to 65 m, then one open channel, then levers for the last 683 blocks. As drawn its road overlaps too. Repaired: **23.5 years (slow case 31), about 19,200 people, 11 conditions,** in time in 50% of runs with setbacks ([plan](plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)). Its weak spot is the 2 minutes per turn at a bend, which nobody has measured: with 4 it takes 32 years.
+- **As few open questions as possible:** a wide ramp of rubble and clay to 65 m, then one open channel, then levers for the last 683 blocks. As drawn its road overlaps too. Repaired: **23.4 years (slow case 31), about 19,200 people, 11 conditions,** in time in 52% of runs with setbacks ([plan](plans/agent-runs/2026-12-23-minimalist-one-rubble-ramp-repaired/trace.md)). Its weak spot is the 2 minutes per turn at a bend, which nobody has measured: with 4 it takes 32 years.
 - **Ropes over the edges, pulled by oxen** (invented): blocked as drawn, because it needs more oxen than it keeps ([plan](plans/agent-runs/2026-12-23-dreamer-ropes-over-the-edge/trace.md)).
 - **The Red Pyramid run forward:** a stone ramp builds it in 15 years with 16,700 people, or 18 years with 12,100. Marks on its blocks are read as about 17 years, or 10 to 11. So the dates are possible in the engine. That does not confirm it, because nobody knows the workforce or the quarry ([rules and result](docs/ai-workflow/red-pyramid-test-rules.md)).
 
 **Two ideas from a brainstorm, tested on 25 December (`v4.29`):**
 
 - **Rolling the blocks** up the steep ramp, with quarter circles of wood strapped round them: [64 years instead of 21](plans/agent-runs/2026-12-25-steep-ramp-rolling-blocks/trace.md). The crews are less than half as large, but the rope over the top makes them walk twice as far, and they must stop every 15 m. With an endless rope, which nobody has tried, 26 years.
-- **Raising the granite with the building:** [41 years instead of 36](plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) in the edge ramp. The corners no longer block it, but all beams must be ready before the first course, which costs five years. With a [low ramp to 20 m](plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/trace.md) that wait disappears: 35.6 years.
+- **Raising the granite with the building:** [40 years instead of 36](plans/agent-runs/2026-12-25-edge-ramp-rising-granite/trace.md) in the edge ramp. The corners no longer block it, but all beams must be ready before the first course, which costs five years. With a [low ramp to 20 m](plans/agent-runs/2026-12-25-edge-ramp-granite-from-20m/trace.md) that wait disappears: 35.5 years.
 
 **Two designs that came out of a second round** ([decisions](docs/ai-workflow/brainstorm-2-decisions.md)):
 
-- **Two roads at the head of the steep ramp:** [19.9 years instead of 20.9](plans/agent-runs/2026-12-25-steep-ramp-two-roads/trace.md), in time in 90% of runs. Where the ramp ends, one road lets through only a third of the blocks.
+- **Two roads at the head of the steep ramp:** [19.8 years instead of 20.8](plans/agent-runs/2026-12-25-steep-ramp-two-roads/trace.md), in time in 90% of runs. Where the ramp ends, one road lets through only a third of the blocks.
 - **The first edge ramp that nothing in the model rules out:** [26.6 years](plans/agent-runs/2026-12-25-edge-ramp-low-ramp-four-lanes/trace.md) with a low ramp, rising granite and four narrow lanes. It has 25 open conditions, is in time in only 9% of runs, and was designed after seeing the results of its parts.
 
-**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 2% of runs with setbacks for 27 years, 30% for 30 and 85% for 34.
-The first reaches 2% at 34 years and 52% at 40 ([details](docs/sites/giza-khufu.md)).
+**27 years is itself an estimate.** Khufu's reign is usually put at about 23 to 29 years; a few readings give 32 to 46. The second design is done in time in 2% of runs with setbacks for 27 years, 30% for 30 and 86% for 34.
+The first reaches 2% at 34 years and 53% at 40 ([details](docs/sites/giza-khufu.md)).
 
 **This does not show that ramps could not do it.** The time hangs on numbers nobody knows well:
 
@@ -117,7 +117,7 @@ Details, numbers and caveats: **[docs/key-insights-and-caveats.md](docs/key-insi
 
 - Most engine constants are still judgements without a source
   ([contested-constants.md](docs/contested-constants.md)).
-- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.27`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it, which `v4.28` settles; nobody has reviewed `v4.28` or `v4.29` yet. No engineer has checked it yet. If you are one, the
+- AI agents wrote the plans, the engine and the reviews. Claude wrote the engine; Gemini reviewed `v4.10` to `v4.29`, and four other Claude agents reviewed `v4.15`. Both kept finding errors; the review of `v4.24` was the first without a material one. In `v4.25` and `v4.26` it found two each. They are fixed in `v4.27`. Gemini found only small points in it, which `v4.28` settles; nobody has reviewed `v4.28` or `v4.29` yet. No engineer has checked it yet. If you are one, the
   [engine review package](docs/engine-review-package.md) takes 30 to 60 minutes.
 - The checks are simplified formulas, not a full structural simulation.
 

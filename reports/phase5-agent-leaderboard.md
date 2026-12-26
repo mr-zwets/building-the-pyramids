@@ -8,35 +8,35 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 
 | Run Slug | Mode / Worldview | Physics (WV) | Base | P50 / P90 | On-Time | T3 Surv. | Temp Fill | Energy | Workers | Slack # | Failing | Concordance |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 20.6 yr | 23.7 / 26.8 yr | 91% | 0% | 0.55M m³ | 9.5 TJ | 27,090 | 5 | G2, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PHYSICALLY_BLOCKED** (PASS) | 30.2 yr | 33.6 / 37.4 yr | 0% | 0% | 0.63M m³ | 9.8 TJ | 13,501 | 0 | G2, G3, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 27.9 yr | 31.7 / 35.9 yr | 3% | 0% | 0.59M m³ | 8.6 TJ | 21,025 | 6 | G2, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 35.5 yr | 39.8 / 44.5 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,755 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 28.0 yr | 31.2 / 34.6 yr | 2% | 33% | 0.52M m³ | 8.7 TJ | 11,878 | 0 | G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 25.7 yr | 27.8 / 31.0 yr | 82% | 0% | 0.06M m³ | 10.5 TJ | 12,295 | 11 | G2 | `TENSIONED` |
-| `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 29.6 yr | 33.2 / 37.1 yr | 0% | 0% | 0.98M m³ | 10.1 TJ | 15,336 | 2 | G2, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-dreamer-hide-cushions` | `mode_a_sandbox` / `open` | **CONDITIONAL** (92%, 16 conditions) (N/A) | 18.1 yr | 20.1 / 22.4 yr | 100% | 67% | 0.06M m³ | 29.5 TJ | 21,644 | 4 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-23-dreamer-ropes-over-the-edge` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 20.6 yr | 23.6 / 26.6 yr | 92% | 33% | 0.05M m³ | 10.0 TJ | 28,338 | 7 | G5 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-engineer-one-steep-ramp` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 21.2 yr | 25.0 / 28.9 yr | 75% | 0% | 0.58M m³ | 8.4 TJ | 17,798 | 2 | G2 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-engineer-one-steep-ramp-repaired` | `mode_a_sandbox` / `open` | **CONDITIONAL** (6%, 10 conditions) (N/A) | 20.9 yr | 24.7 / 28.6 yr | 78% | 44% | 0.58M m³ | 8.4 TJ | 17,787 | 2 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-23-engineer-staged` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 35.5 yr | 39.8 / 44.5 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,755 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-leaning-rubble-ramp` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 26.9 yr | 30.0 / 33.3 yr | 7% | 0% | 1.55M m³ | 9.3 TJ | 15,445 | 2 | G2 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-leaning-rubble-ramp-repaired` | `mode_a_sandbox` / `open` | **CONDITIONAL** (4%, 18 conditions) (N/A) | 26.2 yr | 29.5 / 32.8 yr | 12% | 56% | 1.55M m³ | 9.3 TJ | 15,478 | 2 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 43.1 yr | 49.1 / 56.4 yr | 0% | 0% | 0.36M m³ | 9.3 TJ | 33,628 | 1 | G2, G6, G7 | `ATTESTED` |
-| `2026-12-23-mason-two-stone-ramps` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 33.3 yr | 37.1 / 41.2 yr | 0% | 33% | 0.64M m³ | 8.3 TJ | 12,244 | 0 | G6, G7 | `ATTESTED` |
-| `2026-12-23-minimalist-one-rubble-ramp` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 21.5 yr | 24.6 / 27.8 yr | 84% | 0% | 0.85M m³ | 8.7 TJ | 19,677 | 2 | G2 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-minimalist-one-rubble-ramp-repaired` | `mode_a_sandbox` / `open` | **CONDITIONAL** (12%, 11 conditions) (N/A) | 23.5 yr | 27.0 / 30.8 yr | 50% | 56% | 0.85M m³ | 8.7 TJ | 19,152 | 2 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-23-sequencer-road-of-missing-stone` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 27.0 yr | 30.5 / 34.2 yr | 7% | 0% | 0.01M m³ | 11.6 TJ | 15,765 | 2 | G2 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-sequencer-road-of-missing-stone-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 33.8 yr | 39.2 / 45.4 yr | 0% | 0% | 0.01M m³ | 11.7 TJ | 15,206 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-23-traditionalist-staged` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 28.0 yr | 31.2 / 34.6 yr | 2% | 33% | 0.52M m³ | 8.7 TJ | 11,878 | 0 | G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-25-edge-ramp-granite-from-20m` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (WORLDVIEW_FAIL) | 35.6 yr | 40.8 / 46.5 yr | 0% | 0% | 0.06M m³ | 9.0 TJ | 11,113 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-25-edge-ramp-low-ramp-four-lanes` | `mode_b_worldview` / `W1b` | **CONDITIONAL** (9%, 25 conditions) (WORLDVIEW_FAIL) | 26.6 yr | 30.0 / 33.6 yr | 9% | 56% | 0.06M m³ | 9.0 TJ | 11,389 | 2 | — | `NOVEL_COMPATIBLE` |
-| `2026-12-25-edge-ramp-rising-granite` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (WORLDVIEW_FAIL) | 40.7 yr | 46.5 / 52.4 yr | 0% | 0% | 0.01M m³ | 11.4 TJ | 11,268 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-25-engineer-long-channel-repaired` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 36.0 yr | 40.8 / 45.7 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,748 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-25-human-counterweights-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 29.7 yr | 34.9 / 40.3 yr | 0% | 0% | 0.55M m³ | 9.5 TJ | 25,935 | 5 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-a-blind-funicular-hybrid` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 20.5 yr | 23.6 / 26.8 yr | 92% | 0% | 0.55M m³ | 9.5 TJ | 27,098 | 5 | G2, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-21-mode-b-strict-w1a-hatnub` | `mode_b_worldview` / `W1a` | **PHYSICALLY_BLOCKED** (PASS) | 30.1 yr | 33.5 / 37.3 yr | 0% | 0% | 0.63M m³ | 9.8 TJ | 13,502 | 0 | G2, G3, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-21-w6-wildcard-hydro-roll-tower` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 27.8 yr | 31.7 / 35.8 yr | 3% | 0% | 0.59M m³ | 8.6 TJ | 21,026 | 6 | G2, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-22-mode-a-engineer` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 35.4 yr | 39.7 / 44.5 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,756 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-22-strict-w1a-traditionalist` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 28.0 yr | 31.2 / 34.5 yr | 2% | 33% | 0.52M m³ | 8.7 TJ | 11,878 | 0 | G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-22-w6-wildcard-resonant-swings` | `mode_b_worldview` / `W6` | **PHYSICALLY_BLOCKED** (PASS) | 25.6 yr | 27.8 / 30.9 yr | 82% | 0% | 0.06M m³ | 10.5 TJ | 12,296 | 11 | G2 | `TENSIONED` |
+| `2026-12-22-wildcard-inheritor` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 29.6 yr | 33.2 / 37.0 yr | 0% | 0% | 0.98M m³ | 10.1 TJ | 15,338 | 2 | G2, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-dreamer-hide-cushions` | `mode_a_sandbox` / `open` | **CONDITIONAL** (92%, 16 conditions) (N/A) | 18.0 yr | 20.0 / 22.4 yr | 100% | 67% | 0.06M m³ | 29.5 TJ | 21,646 | 4 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-23-dreamer-ropes-over-the-edge` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 20.5 yr | 23.4 / 26.5 yr | 93% | 33% | 0.05M m³ | 10.0 TJ | 28,342 | 7 | G5 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-engineer-one-steep-ramp` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 21.1 yr | 24.9 / 28.9 yr | 76% | 0% | 0.58M m³ | 8.4 TJ | 17,804 | 2 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-engineer-one-steep-ramp-repaired` | `mode_a_sandbox` / `open` | **CONDITIONAL** (6%, 10 conditions) (N/A) | 20.8 yr | 24.7 / 28.6 yr | 78% | 44% | 0.58M m³ | 8.4 TJ | 17,793 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-23-engineer-staged` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 35.4 yr | 39.7 / 44.5 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,756 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-leaning-rubble-ramp` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 26.8 yr | 29.9 / 33.2 yr | 8% | 0% | 1.55M m³ | 9.3 TJ | 15,448 | 2 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-leaning-rubble-ramp-repaired` | `mode_a_sandbox` / `open` | **CONDITIONAL** (4%, 18 conditions) (N/A) | 26.1 yr | 29.4 / 32.7 yr | 13% | 56% | 1.55M m³ | 9.3 TJ | 15,482 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-23-levers-granite-ramp` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 43.1 yr | 49.0 / 56.4 yr | 0% | 0% | 0.36M m³ | 9.3 TJ | 33,628 | 1 | G2, G6, G7 | `ATTESTED` |
+| `2026-12-23-mason-two-stone-ramps` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 33.2 yr | 37.1 / 41.2 yr | 0% | 33% | 0.64M m³ | 8.3 TJ | 12,275 | 0 | G6, G7 | `ATTESTED` |
+| `2026-12-23-minimalist-one-rubble-ramp` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 21.4 yr | 24.5 / 27.7 yr | 85% | 0% | 0.85M m³ | 8.7 TJ | 19,688 | 2 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-minimalist-one-rubble-ramp-repaired` | `mode_a_sandbox` / `open` | **CONDITIONAL** (12%, 11 conditions) (N/A) | 23.4 yr | 26.8 / 30.6 yr | 52% | 56% | 0.85M m³ | 8.7 TJ | 19,161 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-23-sequencer-road-of-missing-stone` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 26.9 yr | 30.4 / 34.1 yr | 8% | 0% | 0.01M m³ | 11.6 TJ | 15,770 | 2 | G2 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-sequencer-road-of-missing-stone-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 33.7 yr | 39.1 / 45.3 yr | 0% | 0% | 0.01M m³ | 11.7 TJ | 15,207 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-23-traditionalist-staged` | `mode_b_worldview` / `W1a` | **BUDGET_EXCEEDED** (PASS) | 28.0 yr | 31.2 / 34.5 yr | 2% | 33% | 0.52M m³ | 8.7 TJ | 11,878 | 0 | G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-edge-ramp-granite-from-20m` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (WORLDVIEW_FAIL) | 35.5 yr | 40.8 / 46.8 yr | 0% | 0% | 0.06M m³ | 9.0 TJ | 10,575 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-edge-ramp-low-ramp-four-lanes` | `mode_b_worldview` / `W1b` | **CONDITIONAL** (9%, 25 conditions) (WORLDVIEW_FAIL) | 26.6 yr | 30.1 / 33.8 yr | 9% | 56% | 0.06M m³ | 9.0 TJ | 10,856 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-25-edge-ramp-rising-granite` | `mode_b_worldview` / `W1b` | **BUDGET_EXCEEDED** (WORLDVIEW_FAIL) | 40.4 yr | 46.2 / 52.0 yr | 0% | 0% | 0.01M m³ | 11.4 TJ | 11,271 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-engineer-long-channel-repaired` | `mode_a_sandbox` / `open` | **PHYSICALLY_BLOCKED** (N/A) | 35.9 yr | 40.8 / 45.6 yr | 0% | 0% | 0.88M m³ | 9.6 TJ | 13,749 | 3 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
+| `2026-12-25-human-counterweights-repaired` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 29.6 yr | 34.8 / 40.2 yr | 0% | 0% | 0.55M m³ | 9.5 TJ | 25,937 | 5 | G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-25-rosell-roig-edge-ramp-repaired` | `mode_b_worldview` / `W1b` | **PHYSICALLY_BLOCKED** (PASS) | 35.8 yr | 41.0 / 46.7 yr | 0% | 0% | 0.01M m³ | 11.4 TJ | 10,608 | 1 | G2, G6, G7 | `NOVEL_COMPATIBLE` |
 | `2026-12-25-steep-ramp-rolling-blocks` | `mode_a_sandbox` / `open` | **BUDGET_EXCEEDED** (N/A) | 64.2 yr | 74.3 / 86.6 yr | 0% | 0% | 0.58M m³ | 8.6 TJ | 13,682 | 2 | G6, G7 | `NOVEL_COMPATIBLE` |
-| `2026-12-25-steep-ramp-two-roads` | `mode_a_sandbox` / `open` | **CONDITIONAL** (7%, 14 conditions) (N/A) | 19.9 yr | 23.4 / 27.0 yr | 90% | 44% | 0.58M m³ | 8.4 TJ | 17,939 | 2 | — | `NOVEL_COMPATIBLE` |
+| `2026-12-25-steep-ramp-two-roads` | `mode_a_sandbox` / `open` | **CONDITIONAL** (7%, 14 conditions) (N/A) | 19.8 yr | 23.4 / 27.0 yr | 90% | 44% | 0.58M m³ | 8.4 TJ | 17,950 | 2 | — | `NOVEL_COMPATIBLE` |
 
 ## 2. Minimal Necessary Assumptions Frontiers (Tightening Ratchet)
 
@@ -86,8 +86,8 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 ### `2026-12-23-dreamer-hide-cushions` (`p4-dreamer-skin-bag-stairs`)
 - **Description:** Air-filled ox-hide cushions lift blocks up stairs on all four faces; levers finish the tip.
 - **Assumption Deviations from strict W1a (4):** quarry_benches=3 (>2), extra_tech=unpreserved_bronze_age_wood_rope, novel:skin_bag_stair, novel:skin_bag_beam_lift
-- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (100%), calendar_and_shift→`300 d/yr x 8.5 h` (100%), shifts_per_day→`1 shift` (100%), climate_and_nile→`arid + seasonal Nile` (100%), draft_animals→`zero oxen/elephants` (100%)
-- **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (slow), quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (slow)
+- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (100%), duration_cap→`<=20.0 yr (20 yr)` (50%), calendar_and_shift→`300 d/yr x 8.5 h` (100%), shifts_per_day→`1 shift` (100%), climate_and_nile→`arid + seasonal Nile` (100%), draft_animals→`zero oxen/elephants` (100%)
+- **Tightening Ratchet — Breaks or Drops <50%:** quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (slow)
 
 ### `2026-12-23-dreamer-ropes-over-the-edge` (`k4-dreamer-arris-oxen-swelling-jacks`)
 - **Description:** No ramp. Oxen walk away over the level ground west and east of the pyramid; their ropes cross the arrises over log rollers and pull sledges up tracks laid along the arrises of the south and north faces. The granite beams ride up on the rising deck on stacks of dry wood that swell when wetted. Levers set the tip.
@@ -146,7 +146,7 @@ verified identically through Engine 1 (`G1–G6`), Engine 2 (`G7`), 2D `SimPy`/`
 ### `2026-12-23-minimalist-one-rubble-ramp-repaired` (`k3-minimalist-repaired`)
 - **Description:** One rubble-and-clay ramp on the south side for blocks and granite, then one open channel left in the outer courses where at most two sledges turn side by side, then levers only on the ten deep steps of the tip.
 - **Assumption Deviations from strict W1a (2):** labor_regime=permanent_professionals, quarry_benches=5 (>2)
-- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (50%), calendar_and_shift→`300 d/yr x 8.5 h` (50%), shifts_per_day→`1 shift` (50%), climate_and_nile→`arid + seasonal Nile` (50%), draft_animals→`zero oxen/elephants` (50%)
+- **Tightening Ratchet — Survives (≥50% on-time):** duration_cap→`<=27.0 yr (27 yr)` (52%), calendar_and_shift→`300 d/yr x 8.5 h` (52%), shifts_per_day→`1 shift` (52%), climate_and_nile→`arid + seasonal Nile` (52%), draft_animals→`zero oxen/elephants` (52%)
 - **Tightening Ratchet — Breaks or Drops <50%:** duration_cap→`<=20.0 yr (20 yr)` (G6,G7), quarry_benches→`1 bench (Dubray)` (G7), labor_regime→`coerced_slaves` (G6,G7)
 
 ### `2026-12-23-sequencer-road-of-missing-stone` (`p3-sequencer-road-of-missing-stone`)

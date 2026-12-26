@@ -296,6 +296,11 @@ no engine code. In order of priority:
 6. **Treat Heit el-Ghurab headcount, Merer barge cadence and Rosell Roig's published IER timeline as
    held-out validation targets.** Do not tune engine constants while looking at them.
 
+## 7m. Changes in `v4.30`
+
+- Still 48 constants, and no new number. `extra_bench_face_gain` now says what it means: the length of the extra face, not crowding.
+- **The strip counts as usable stone.** With none / 3 by 10 / 5 by 15 / 7 by 20 m the rubble ramp takes 22.1 / 22.6 / 23.4 / 24.5 years and the steep ramp 20.9 / 20.9 / 20.8 / 21.8.
+
 ## 7l. Changes in `v4.29`
 
 - **Now 48 constants, 42 without a source.** New: `quarry_level_width_m` 15 m (10 to 20) and `quarry_level_height_m` 5 m (3 to 7), the strip a level must clear before the one below it starts; `rolling_stage_m` 15 m (10 to 40, the length of the ramp in Parry's trial), `rolling_reset_s` 120 s (60 to 300) and `rolling_fit_person_s` 1,200 (600 to 3,600) for blocks that roll; `rising_beam_setting_days` 1 (0.5 to 2.5).
